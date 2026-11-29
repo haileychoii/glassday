@@ -1150,6 +1150,7 @@ body:has(.mobile-layout) .tab-action-toast {
   }
 }
 
+
 /* 모바일 위젯 간격 및 폰트 밀도 */
 @media (max-width: 767px) {
   .mobile-header {
@@ -1761,6 +1762,19 @@ body:has(.mobile-layout) .mobile-calendar-period-nav > button {
 }
 body:has(.mobile-layout) .mobile-calendar-detail__add {
   justify-self: end;
+}
+
+/* Study Planner starts directly with its summary row. Use a smaller top inset
+   than the default mobile body padding so the title-to-content gap matches the
+   neighboring widgets; the planner keeps its normal spacing after that row. */
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="study"]
+  > .widget-instance-root > .glass-card.study-widget > .widget-frame__body {
+  padding-top: 4px !important;
+}
+
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="study"]
+  .study10-planner--widget {
+  margin-top: 0 !important;
 }
 
 /* Keep Today Focus task text in the widget type scale. The generic mobile
