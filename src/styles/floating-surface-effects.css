@@ -20,6 +20,26 @@
   -webkit-backdrop-filter: blur(38px) saturate(160%) !important;
 }
 
+/* Lightning CSS can keep only Safari's prefixed declaration when both forms
+   are written together. Put the standard form behind feature detection so
+   Chromium production builds retain the widget blur, while WebKit keeps the
+   prefixed fallback above. Pixel Desk and Retro remain intentionally crisp.
+   / Chrome Production에서 위젯 blur가 빠지지 않도록 표준 속성을 별도로 보존합니다. */
+@supports (backdrop-filter: blur(1px)) {
+  :is(
+    html[data-theme="pastel"], body[data-theme="pastel"],
+    html.theme-pastel, body.theme-pastel,
+    html[data-theme="glass-light"], body[data-theme="glass-light"],
+    html.theme-glass-light, body.theme-glass-light,
+    html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+    html.theme-glass-dark, body.theme-glass-dark,
+    html[data-theme="aurora"], body[data-theme="aurora"],
+    html.theme-aurora, body.theme-aurora
+  ) :is(.glass-card, .career-widget, .mobile-career-card, .mobile-calendar-card) {
+    backdrop-filter: blur(38px) saturate(160%) !important;
+  }
+}
+
 /* The dimmer is a sibling behind each window, not a filtered ancestor.
    That lets both the full-screen dimmer and the translucent window surface
    blur the wallpaper independently. */
