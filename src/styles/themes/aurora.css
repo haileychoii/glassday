@@ -65,12 +65,9 @@
   --gd-control-bg: var(--aurora-control-bg);
   --gd-control-border: var(--aurora-control-border);
   --gd-control-active-bg: var(--aurora-active-bg);
-  /* Aurora wallpaper hook:
-     Replace this custom property when the user picks a personal photo.
-     Korean: 직접 넣을 사진은 여기 변수만 바꾸면 배경 레이어 전체에 반영된다. */
+  /* Aurora wallpaper hook: the image is stored in public/glass-background,
+     so this URL also works on production and on mobile screens. */
   --aurora-wallpaper-image: url("/glass-background/aurora1.jpg");
-  --aurora-wallpaper-overlay:
-    linear-gradient(135deg, rgba(6, 10, 20, 0.18), rgba(6, 10, 20, 0.44));
 
   color: hsl(var(--foreground) / 0.94);
 }
@@ -83,19 +80,13 @@ body:is([data-theme="aurora"], .theme-aurora) {
     linear-gradient(135deg, #090d1a, #11162a 46%, #0d1220);
 }
 :is(html, body):is([data-theme="aurora"], .theme-aurora) .bg-glass-gradient{
-  background:
-    var(--aurora-wallpaper-overlay),
-    var(--aurora-wallpaper-image) center / cover no-repeat;
+  background-image: var(--aurora-wallpaper-image) !important;
+  background-position: center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
 }
 :is(html, body):is([data-theme="aurora"], .theme-aurora) .bg-glass-gradient::after{
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 16% 10%, rgba(113, 197, 255, 0.22), transparent 32%),
-    radial-gradient(circle at 80% 12%, rgba(195, 122, 255, 0.18), transparent 28%),
-    linear-gradient(180deg, rgba(7, 10, 18, 0.18), rgba(7, 10, 18, 0.54));
+  content: none;
 }
 
 /* Generic floating dialogs use their own shared role, separate from widgets. */
