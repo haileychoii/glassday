@@ -1,0 +1,60 @@
+/* ============================================================
+   [Final Surface Effects] Frosted widget and floating window glass
+
+   Theme files provide the translucent surface colors. This final layer makes
+   sure later layout rules cannot silently remove the actual backdrop blur.
+   Keep Pixel Desk and Retro crisp; they are deliberately solid themes.
+   ============================================================ */
+
+:is(
+  html[data-theme="pastel"], body[data-theme="pastel"],
+  html.theme-pastel, body.theme-pastel,
+  html[data-theme="glass-light"], body[data-theme="glass-light"],
+  html.theme-glass-light, body.theme-glass-light,
+  html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+  html.theme-glass-dark, body.theme-glass-dark,
+  html[data-theme="aurora"], body[data-theme="aurora"],
+  html.theme-aurora, body.theme-aurora
+) :is(.glass-card, .career-widget, .mobile-career-card, .mobile-calendar-card) {
+  backdrop-filter: blur(38px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(38px) saturate(160%) !important;
+}
+
+/* The dimmer is a sibling behind each window, not a filtered ancestor.
+   That lets both the full-screen dimmer and the translucent window surface
+   blur the wallpaper independently. */
+.floating-window-layer {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.floating-window-layer::before {
+  background: hsl(var(--background) / 0.18) !important;
+  backdrop-filter: blur(30px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(145%) !important;
+}
+
+.floating-window {
+  backdrop-filter: blur(38px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(38px) saturate(160%) !important;
+}
+
+.money-full-view-layer {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.money-full-view-layer::before {
+  background: hsl(var(--background) / 0.3) !important;
+  backdrop-filter: blur(56px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(56px) saturate(155%) !important;
+}
+
+.money-widget.is-full-view {
+  background: hsl(var(--background) / 0.86) !important;
+  background-image: none !important;
+  backdrop-filter: blur(40px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(155%) !important;
+}

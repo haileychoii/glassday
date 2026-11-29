@@ -86,3 +86,7 @@
 
 /* Final mobile widget flow contract; applies the same slot geometry after every theme. */
 @import "./mobile-widget-flow.css";
+
+/* Backdrop effects come last so modal/window and glass-card resets cannot
+   disable the blur after each theme has supplied its surface colors. */
+@import "./floating-surface-effects.css";

@@ -61,15 +61,26 @@
     max(8px, env(safe-area-inset-right))
     max(8px, env(safe-area-inset-bottom))
     max(8px, env(safe-area-inset-left));
-  /* Full view is a floating workspace above the mounted dashboard. Blur the
-     page behind it in every theme so underlying text never competes visually. */
-  background: hsl(var(--background) / 0.72);
-  backdrop-filter: blur(34px) saturate(140%);
-  -webkit-backdrop-filter: blur(34px) saturate(140%);
+  /* Keep the portal clear so its separate backdrop layer can blur the live
+     dashboard without creating a backdrop root above the Money surface. */
+  background: transparent;
+  isolation: isolate;
+}
+
+.money-full-view-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: hsl(var(--background) / 0.3);
+  backdrop-filter: blur(34px) saturate(145%);
+  -webkit-backdrop-filter: blur(34px) saturate(145%);
 }
 
 .money-widget.is-full-view {
   position: relative;
+  z-index: 1;
   inset: auto;
   width: 100%;
   height: 100%;
@@ -1485,8 +1496,18 @@
     html.theme-glass-dark, body.theme-glass-dark,
     html[data-theme="aurora"], body[data-theme="aurora"],
     html.theme-aurora, body.theme-aurora) .money-full-view-layer {
-  isolation: isolate;
-  background: hsl(var(--background) / 0.88) !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:is(html[data-theme="glass-light"], body[data-theme="glass-light"],
+    html.theme-glass-light, body.theme-glass-light,
+    html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+    html.theme-glass-dark, body.theme-glass-dark,
+    html[data-theme="aurora"], body[data-theme="aurora"],
+    html.theme-aurora, body.theme-aurora) .money-full-view-layer::before {
+  background: hsl(var(--background) / 0.28) !important;
   backdrop-filter: blur(64px) saturate(165%) !important;
   -webkit-backdrop-filter: blur(64px) saturate(165%) !important;
 }
@@ -1498,7 +1519,7 @@
     html[data-theme="aurora"], body[data-theme="aurora"],
     html.theme-aurora, body.theme-aurora)
   .money-full-view-layer > .money-widget.is-full-view {
-  background: hsl(var(--background) / 0.985) !important;
+  background: hsl(var(--background) / 0.9) !important;
   background-image: none !important;
   backdrop-filter: blur(52px) saturate(168%) !important;
   -webkit-backdrop-filter: blur(52px) saturate(168%) !important;
