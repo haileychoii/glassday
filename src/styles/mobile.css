@@ -1762,6 +1762,28 @@ body:has(.mobile-layout) .mobile-calendar-period-nav > button {
 body:has(.mobile-layout) .mobile-calendar-detail__add {
   justify-self: end;
 }
+
+/* Keep Today Focus task text in the widget type scale. The generic mobile
+   input zoom rule also reaches these inline text fields; reset it here and
+   remove the extra input chrome so only the task row reads as a card. */
+@media (max-width: 767px) {
+  body:has(.mobile-layout)
+    .mobile-widget-slot[data-widget-id="today"] .today-focus-task-input {
+    box-sizing: border-box;
+    min-height: 30px;
+    padding: 0 4px;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: inherit;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+}
 body:has(.mobile-layout) .mobile-calendar-detail__scroll {
   min-height: 0;
   overflow-y: auto;
