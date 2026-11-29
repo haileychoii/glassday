@@ -411,6 +411,18 @@
   border-radius: 0;
 }
 
+/* Full-screen icon management uses six columns on phones and eight on wider
+   viewports, keeping the catalog dense without shrinking phone targets too far. */
+.workspace-icon-admin.is-fullscreen .workspace-icon-admin-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+@media (min-width: 720px) {
+  .workspace-icon-admin.is-fullscreen .workspace-icon-admin-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
 .workspace-icon-picker-context {
   display: flex;
   flex: 0 0 auto;
