@@ -1467,6 +1467,35 @@
   }
 }
 
+/* The full-screen Money card sits above the still-mounted dashboard. Glass
+   themes use translucent surfaces, so strengthen the blur behind the overlay
+   and give the workspace itself an almost opaque theme-colored backing. This
+   prevents dashboard text and controls from showing through the finance UI. */
+:is(html[data-theme="glass-light"], body[data-theme="glass-light"],
+    html.theme-glass-light, body.theme-glass-light,
+    html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+    html.theme-glass-dark, body.theme-glass-dark,
+    html[data-theme="aurora"], body[data-theme="aurora"],
+    html.theme-aurora, body.theme-aurora) .money-full-view-layer {
+  isolation: isolate;
+  background: hsl(var(--background) / 0.76) !important;
+  backdrop-filter: blur(42px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(42px) saturate(160%) !important;
+}
+
+:is(html[data-theme="glass-light"], body[data-theme="glass-light"],
+    html.theme-glass-light, body.theme-glass-light,
+    html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+    html.theme-glass-dark, body.theme-glass-dark,
+    html[data-theme="aurora"], body[data-theme="aurora"],
+    html.theme-aurora, body.theme-aurora)
+  .money-full-view-layer > .money-widget.is-full-view {
+  background: hsl(var(--background) / 0.96) !important;
+  background-image: none !important;
+  backdrop-filter: blur(52px) saturate(168%) !important;
+  -webkit-backdrop-filter: blur(52px) saturate(168%) !important;
+}
+
 @container money-detail-panel (max-width: 430px) {
   .money-section-tab span {
     display: none;
