@@ -1398,21 +1398,69 @@
   margin-inline: auto;
   padding: 10px clamp(12px, 3vw, 32px) 28px;
   gap: 16px;
+  scroll-padding-top: 54px;
   scrollbar-gutter: stable;
 }
 
 .money-widget.is-full-view .money-section-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   gap: 6px;
-  padding-block: 4px 8px;
-  border-bottom: 1px solid hsl(var(--border) / 0.6);
-  background: var(--gd-widget-panel-bg, hsl(var(--card) / 0.94));
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px 0 10px;
+  border-bottom: 1px solid hsl(var(--border) / 0.72);
+  /* The rail is fixed while the detail scrolls. Use an opaque surface so
+     rows cannot shine through it or make their labels appear doubled. */
+  background: hsl(var(--background)) !important;
+  background-image: none !important;
+  isolation: isolate;
 }
 
 .money-widget.is-full-view .money-section-tab,
 .money-widget.is-full-view .money-pill {
+  flex: 0 0 auto;
   min-height: 36px;
   border-radius: 8px;
   font-size: 13px;
+  white-space: nowrap;
+}
+
+.money-widget.is-full-view .widget-frame__header {
+  position: relative;
+  z-index: 21;
+  background: hsl(var(--background)) !important;
+  background-image: none !important;
+}
+
+/* Dark glass themes keep finance rows dark enough for light labels to remain
+   legible. The regular dashboard may show the more transparent treatment. */
+:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+    html.theme-glass-dark, body.theme-glass-dark,
+    html[data-theme="aurora"], body[data-theme="aurora"],
+    html.theme-aurora, body.theme-aurora)
+  .money-widget.is-full-view :is(
+    .money-detail-card,
+    .money-transaction-row,
+    .money-category-row,
+    .money-wishlist-card,
+    .money-recurring-row
+  ) {
+  color: hsl(var(--foreground) / 0.96) !important;
+  background: linear-gradient(145deg, rgb(34 40 59 / 0.96), rgb(20 25 40 / 0.96)) !important;
+  background-image: linear-gradient(145deg, rgb(34 40 59 / 0.96), rgb(20 25 40 / 0.96)) !important;
+  border-color: rgb(190 205 239 / 0.2) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07) !important;
+}
+
+:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+    html.theme-glass-dark, body.theme-glass-dark,
+    html[data-theme="aurora"], body[data-theme="aurora"],
+    html.theme-aurora, body.theme-aurora)
+  .money-widget.is-full-view :is(.money-transaction-copy span, .money-date-heading) {
+  color: hsl(var(--foreground) / 0.76) !important;
 }
 
 .money-widget.is-full-view .money-overview-grid,
