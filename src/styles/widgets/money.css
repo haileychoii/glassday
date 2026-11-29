@@ -61,7 +61,11 @@
     max(8px, env(safe-area-inset-right))
     max(8px, env(safe-area-inset-bottom))
     max(8px, env(safe-area-inset-left));
-  background: hsl(0 0% 0% / 0.24);
+  /* Full view is a floating workspace above the mounted dashboard. Blur the
+     page behind it in every theme so underlying text never competes visually. */
+  background: hsl(var(--background) / 0.72);
+  backdrop-filter: blur(34px) saturate(140%);
+  -webkit-backdrop-filter: blur(34px) saturate(140%);
 }
 
 .money-widget.is-full-view {
@@ -74,6 +78,10 @@
   min-width: 0;
   min-height: 0;
   border-radius: var(--gd-radius-widget, 12px);
+  background: var(--gd-widget-panel-bg, hsl(var(--card)));
+  background-image: none;
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
 }
 
 .money-widget.is-full-view .glass-card-body {
@@ -1386,7 +1394,7 @@
   gap: 6px;
   padding-block: 4px 8px;
   border-bottom: 1px solid hsl(var(--border) / 0.6);
-  background: hsl(var(--card) / 0.94);
+  background: var(--gd-widget-panel-bg, hsl(var(--card) / 0.94));
 }
 
 .money-widget.is-full-view .money-section-tab,
@@ -1478,9 +1486,9 @@
     html[data-theme="aurora"], body[data-theme="aurora"],
     html.theme-aurora, body.theme-aurora) .money-full-view-layer {
   isolation: isolate;
-  background: hsl(var(--background) / 0.76) !important;
-  backdrop-filter: blur(42px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(42px) saturate(160%) !important;
+  background: hsl(var(--background) / 0.88) !important;
+  backdrop-filter: blur(64px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(64px) saturate(165%) !important;
 }
 
 :is(html[data-theme="glass-light"], body[data-theme="glass-light"],
@@ -1490,7 +1498,7 @@
     html[data-theme="aurora"], body[data-theme="aurora"],
     html.theme-aurora, body.theme-aurora)
   .money-full-view-layer > .money-widget.is-full-view {
-  background: hsl(var(--background) / 0.96) !important;
+  background: hsl(var(--background) / 0.985) !important;
   background-image: none !important;
   backdrop-filter: blur(52px) saturate(168%) !important;
   -webkit-backdrop-filter: blur(52px) saturate(168%) !important;

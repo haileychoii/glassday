@@ -9,8 +9,8 @@
 .money-submit-button,
 .money-pill,
 .money-section-tab {
-  border: 1px solid hsl(var(--border) / 0.78);
-  background: hsl(var(--card) / 0.86);
+  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.78));
+  background: var(--gd-widget-control-bg, hsl(var(--card) / 0.86));
   color: hsl(var(--foreground) / 0.82);
 }
 
@@ -62,7 +62,7 @@
   border: 1px dashed hsl(var(--border) / 0.78);
   border-radius: 8px;
   color: hsl(var(--muted-foreground) / 0.76);
-  background: hsl(var(--card) / 0.62);
+  background: var(--gd-widget-panel-bg, hsl(var(--card) / 0.62));
 }
 
 .money-summary-panel,
@@ -70,10 +70,10 @@
 .money-visual-panel,
 .money-recent-panel,
 .money-detail-card {
-  border: 1px solid hsl(var(--border) / 0.72);
+  border: 1px solid var(--gd-widget-panel-border, hsl(var(--border) / 0.72));
   border-radius: 9px;
-  background: hsl(var(--card) / 0.76);
-  box-shadow: none;
+  background: var(--gd-widget-panel-bg, hsl(var(--card) / 0.76));
+  box-shadow: var(--gd-widget-panel-shadow, none);
 }
 
 .money-summary-copy span,
@@ -133,8 +133,8 @@
 
 .money-donut-center {
   border-radius: 999px;
-  background: hsl(var(--card));
-  border: 1px solid hsl(var(--border) / 0.72);
+  background: var(--gd-widget-panel-bg, hsl(var(--card)));
+  border: 1px solid var(--gd-widget-panel-border, hsl(var(--border) / 0.72));
 }
 
 .money-donut-center span {
@@ -143,8 +143,8 @@
 
 .money-category-row {
   border-radius: 7px;
-  background: hsl(var(--card) / 0.68);
-  border: 1px solid hsl(var(--border) / 0.64);
+  background: var(--gd-widget-panel-bg, hsl(var(--card) / 0.68));
+  border: 1px solid var(--gd-widget-panel-border, hsl(var(--border) / 0.64));
 }
 
 .money-category-row.is-selected {
@@ -191,8 +191,8 @@
 
 .money-period-control {
   border-radius: 8px;
-  background: hsl(var(--card) / 0.72);
-  border: 1px solid hsl(var(--border) / 0.68);
+  background: var(--gd-widget-panel-bg, hsl(var(--card) / 0.72));
+  border: 1px solid var(--gd-widget-panel-border, hsl(var(--border) / 0.68));
 }
 
 .money-period-custom span {
@@ -202,7 +202,7 @@
 .money-period-custom input {
   border-radius: 6px;
   border: 1px solid hsl(var(--border) / 0.72);
-  background: hsl(var(--card));
+  background: var(--gd-widget-control-bg, hsl(var(--card)));
   color: hsl(var(--foreground) / 0.82);
 }
 
@@ -239,8 +239,8 @@
 .money-purchase-dialog input,
 .money-purchase-dialog select {
   border-radius: 6px;
-  border: 1px solid hsl(var(--border) / 0.78);
-  background: hsl(var(--card));
+  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.78));
+  background: var(--gd-widget-control-bg, hsl(var(--card)));
   color: hsl(var(--foreground) / 0.82);
   outline: none;
 }
@@ -256,8 +256,8 @@
 
 .money-transaction-row {
   border-radius: 7px;
-  background: hsl(var(--card) / 0.66);
-  border: 1px solid hsl(var(--border) / 0.66);
+  background: var(--gd-widget-panel-bg, hsl(var(--card) / 0.66));
+  border: 1px solid var(--gd-widget-panel-border, hsl(var(--border) / 0.66));
 }
 
 .money-transaction-row:hover {
@@ -282,8 +282,8 @@
 
 .money-wishlist-card {
   border-radius: 8px;
-  background: hsl(var(--card) / 0.7);
-  border: 1px solid hsl(var(--border) / 0.68);
+  background: var(--gd-widget-panel-bg, hsl(var(--card) / 0.7));
+  border: 1px solid var(--gd-widget-panel-border, hsl(var(--border) / 0.68));
 }
 
 .money-wishlist-card.is-selected {
@@ -309,22 +309,22 @@
 }
 
 .money-purchase-layer {
-  background: hsl(var(--background) / 0.18);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  background: hsl(var(--background) / 0.52);
+  backdrop-filter: blur(28px) saturate(135%);
+  -webkit-backdrop-filter: blur(28px) saturate(135%);
 }
 
 .money-purchase-dialog {
   border-radius: 10px;
   border: 1px solid hsl(var(--border) / 0.78);
-  background: hsl(var(--card));
+  background: var(--gd-widget-panel-bg, hsl(var(--card)));
   box-shadow: 0 10px 32px hsl(0 0% 0% / 0.16);
 }
 
 .money-recurring-row {
   border-radius: 8px;
-  background: hsl(var(--card) / 0.7);
-  border: 1px solid hsl(var(--border) / 0.68);
+  background: var(--gd-widget-panel-bg, hsl(var(--card) / 0.7));
+  border: 1px solid var(--gd-widget-panel-border, hsl(var(--border) / 0.68));
 }
 
 .money-recurring-row span {
