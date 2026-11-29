@@ -24,13 +24,15 @@
  * - Overlay states: Wishlist purchase confirmation only
  * ============================================================
  */
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, FormEvent } from "react";
+import { createPortal } from "react-dom";
 import {
   CalendarDays,
   Check,
   ExternalLink,
   Heart,
+  Maximize2,
   Plus,
   ReceiptText,
   Repeat,
@@ -813,6 +815,7 @@ const Stars = ({ value }: { value: number }) => (
  */
 export const MoneyWidget = () => {
   const [section, setSection] = useState<MoneySection>("overview");
+  const [isFullView, setIsFullView] = useState(false);
   const [spendingView, setSpendingView] = useState<MoneySpendingView>("All");
   const [wishlistView, setWishlistView] = useState<MoneyWishlistView>("All");
   // Expense creation is opt-in inside the widget to keep the ledger compact.
@@ -851,6 +854,20 @@ export const MoneyWidget = () => {
     signature: string;
     submittedAt: number;
   } | null>(null);
+
+  useEffect(() => {
+    if (!isFullView) return;
+    const previousOverflow = document.documentElement.style.overflow;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsFullView(false);
+    };
+    document.documentElement.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.documentElement.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isFullView]);
 
   const { value: storedMoney, setValue: setStoredMoney } =
     useLocalStorage<MoneyStorageShape>("glassday.money", defaultMoneyData);
@@ -1382,14 +1399,12 @@ export const MoneyWidget = () => {
     }));
   };
 
-  return (
-    <>
-      {/* Figma Component: Money Compact Widget / container 크기별 summary density Variant */}
+  const moneyCard = (
       <GlassCard
         title="Money"
         subtitle={`${selectedRange.label} · ${formatWon(totalSpent)} spent`}
         icon={<Wallet className="w-4 h-4" />}
-        className="money-widget"
+        className={cn("money-widget", isFullView && "is-full-view")}
         actions={
           <div className="money-widget-actions">
             <button
@@ -1404,6 +1419,15 @@ export const MoneyWidget = () => {
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Expense</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsFullView((current) => !current)}
+              className="money-icon-button"
+              title={isFullView ? "Close full view" : "Open full view"}
+              aria-label={isFullView ? "Close Money full view" : "Open Money full view"}
+            >
+              {isFullView ? <X size={16} /> : <Maximize2 size={16} />}
             </button>
           </div>
         }
@@ -2615,6 +2639,14 @@ export const MoneyWidget = () => {
           </div>
         )}
       </GlassCard>
-    </>
   );
+
+  return isFullView
+    ? createPortal(
+        <div className="money-full-view-layer app-shell-surface">
+          {moneyCard}
+        </div>,
+        document.body
+      )
+    : moneyCard;
 };

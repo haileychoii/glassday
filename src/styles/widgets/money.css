@@ -48,6 +48,43 @@
   overscroll-behavior: contain;
 }
 
+/* Full view moves the same Money card out of dashboard clipping contexts, so
+   the current section, form drafts, and filters remain the very same state. */
+.money-full-view-layer {
+  position: fixed;
+  z-index: 2147482601;
+  inset: 0;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  padding: max(8px, env(safe-area-inset-top))
+    max(8px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom))
+    max(8px, env(safe-area-inset-left));
+  background: hsl(0 0% 0% / 0.24);
+}
+
+.money-widget.is-full-view {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  min-width: 0;
+  min-height: 0;
+  border-radius: var(--gd-radius-widget, 12px);
+}
+
+.money-widget.is-full-view .glass-card-body {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.money-widget.is-full-view .money-detail {
+  padding: 0 10px 10px;
+}
+
 /* Inline detail shell
    Money now renders its full finance surface directly inside the widget body,
    so the widget body owns scrolling
