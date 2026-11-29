@@ -6639,3 +6639,28 @@ html[data-theme] body .settings-theme-card {
   backdrop-filter: blur(44px) saturate(165%) !important;
   -webkit-backdrop-filter: blur(44px) saturate(165%) !important;
 }
+
+/* Portal header: keep Back close to the screen edge and center the title on
+   the viewport, regardless of the unequal widths of Back and Add controls. */
+body:has(.mobile-layout) .mobile-calendar-detail__header {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  padding-inline-start: max(6px, env(safe-area-inset-left));
+}
+
+body:has(.mobile-layout) .mobile-calendar-detail__back {
+  justify-self: start;
+  justify-content: flex-start;
+  padding-inline: 0;
+}
+
+body:has(.mobile-layout) .mobile-calendar-detail__header h2 {
+  position: absolute;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+body:has(.mobile-layout) .mobile-calendar-detail__add {
+  justify-self: end;
+}
