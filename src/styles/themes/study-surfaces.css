@@ -37,7 +37,6 @@
   border-radius: var(--study10-radius);
   background: var(--study10-panel-bg);
   box-shadow: var(--study10-panel-shadow);
-  backdrop-filter: blur(18px) saturate(116%);
 }
 
 .study10-summary-card > span,
@@ -137,7 +136,6 @@
   border-radius: var(--study10-radius);
   background: var(--study10-panel-bg);
   box-shadow: var(--study10-panel-shadow);
-  backdrop-filter: blur(18px) saturate(116%);
 }
 
 .study10-timer.is-running {
@@ -168,7 +166,6 @@
   border-radius: var(--study10-radius);
   background: var(--study10-panel-bg);
   box-shadow: var(--study10-panel-shadow);
-  backdrop-filter: blur(18px) saturate(116%);
 }
 
 .study10-panel-heading small {
@@ -183,7 +180,6 @@
 
 .study10-minute-head {
   background: var(--study10-panel-bg);
-  backdrop-filter: blur(16px);
 }
 
 .study10-minute-head span {

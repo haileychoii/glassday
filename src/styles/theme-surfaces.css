@@ -183,6 +183,12 @@ html[data-theme="aurora"],
 body[data-theme="aurora"],
 html.theme-aurora,
 body.theme-aurora {
+  /* Aurora also carries theme-glass-dark as a legacy compatibility class.
+     Restore its own translucent outer glass tokens after that class resolves
+     shared Glass Dark values. / 호환 클래스가 Aurora 표면색을 덮지 않게 복구한다. */
+  --gd-surface-bg: var(--aurora-card-bg);
+  --gd-surface-border: var(--aurora-card-border);
+  --gd-surface-shadow: var(--aurora-card-shadow);
   --gd-widget-inner-filter: blur(24px) saturate(150%);
   --gd-widget-panel-bg: var(--aurora-panel-bg);
   --gd-widget-panel-border: var(--aurora-panel-border);
