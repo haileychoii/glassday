@@ -3820,7 +3820,7 @@ body:has(.mobile-layout)
    기존 money.css에서 이미 모바일 한 열 레이아웃으로
    변경하므로 grid-template-columns를 다시 선언하지 않는다.
 
-   iOS 입력창 자동 확대를 줄이기 위해 16px을 사용한다.
+   입력 내용은 화면에서 과하게 커 보이지 않도록 14px로 맞춘다.
    ============================================================================ */
 
 .mobile-layout [data-widget-id="money"] :is(
@@ -3833,7 +3833,7 @@ body:has(.mobile-layout)
   max-width: 100%;
   min-width: 0;
   min-height: 40px;
-  font-size: 16px;
+  font-size: 14px;
 }
 
 
