@@ -6757,18 +6757,19 @@ body:has(.mobile-layout) .mobile-calendar-detail__header {
 }
 
 body:has(.mobile-layout) .mobile-calendar-detail__back {
+  grid-column: 1;
   justify-self: start;
   justify-content: flex-start;
   padding-inline: 0;
 }
 
 body:has(.mobile-layout) .mobile-calendar-detail__header h2 {
-  position: absolute;
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
+  grid-column: 2;
+  justify-self: center;
   white-space: nowrap;
 }
 
 body:has(.mobile-layout) .mobile-calendar-detail__add {
+  grid-column: 3;
   justify-self: end;
 }
