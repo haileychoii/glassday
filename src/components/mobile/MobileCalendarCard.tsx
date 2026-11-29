@@ -93,6 +93,16 @@ const displaySelectedDate = (date: string) => {
   return `${parsed.getMonth() + 1}월 ${parsed.getDate()}일 (${getWeekdayLabel(date)})`;
 };
 
+const displayWeekRange = (dates: string[]) => {
+  const start = parseDate(dates[0]);
+  const end = parseDate(dates[dates.length - 1]);
+  const startLabel = `${start.getMonth() + 1}월 ${start.getDate()}일`;
+  const endLabel = start.getMonth() === end.getMonth()
+    ? `${end.getDate()}일`
+    : `${end.getMonth() + 1}월 ${end.getDate()}일`;
+  return `${startLabel}–${endLabel} 일정`;
+};
+
 /**
  * Month step: 1월 31일 + 1개월을 단순 Date.setMonth로 처리하면 3월로 넘어갈
  * 수 있습니다. 대상 월의 마지막 일로 clamp해서 월간 내비게이션을 안정적으로 만듭니다.
@@ -442,7 +452,11 @@ export const MobileCalendarCard = () => {
             </nav>
 
             <div className="mobile-calendar-period-nav">
-              <button type="button" onClick={() => navigate(-1)} aria-label="이전 기간">
+              <button
+                type="button"
+                onClick={() => navigate(-1)}
+                aria-label={view === "week" ? "이전 주" : view === "month" ? "이전 달" : "이전 날짜"}
+              >
                 <ChevronLeft size={21} aria-hidden="true" />
               </button>
               <div>
@@ -451,7 +465,11 @@ export const MobileCalendarCard = () => {
               </div>
               <button type="button" onClick={() => setSelectedDate(toLocalDateInput())}
                 className="mobile-calendar-period-nav__today">오늘</button>
-              <button type="button" onClick={() => navigate(1)} aria-label="다음 기간">
+              <button
+                type="button"
+                onClick={() => navigate(1)}
+                aria-label={view === "week" ? "다음 주" : view === "month" ? "다음 달" : "다음 날짜"}
+              >
                 <ChevronRight size={21} aria-hidden="true" />
               </button>
             </div>
@@ -463,7 +481,7 @@ export const MobileCalendarCard = () => {
             {view === "week" && renderWeekStrip(weekDates)}
 
             <div className="mobile-calendar-detail__list-heading">
-              <strong>{view === "agenda" ? "다가오는 14일" : view === "week" ? "이번 주 일정" : displaySelectedDate(selectedDate)}</strong>
+              <strong>{view === "agenda" ? "다가오는 14일" : view === "week" ? displayWeekRange(weekDates) : displaySelectedDate(selectedDate)}</strong>
               {view === "month" && <span>{selectedDayEvents.length}개</span>}
             </div>
 

@@ -2107,8 +2107,38 @@ body:has(.mobile-layout) .mobile-calendar-view-switch button {
 }
 
 body:has(.mobile-layout) .mobile-calendar-period-nav {
-  grid-template-columns: 44px minmax(0, 1fr) 44px 44px !important;
+  position: relative;
+  grid-template-columns: 44px minmax(0, 1fr) 48px 44px !important;
   gap: 2px !important;
+}
+
+body:has(.mobile-layout) .mobile-calendar-period-nav > button:first-child {
+  grid-column: 1;
+}
+
+body:has(.mobile-layout) .mobile-calendar-period-nav > div {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  width: max-content;
+  max-width: calc(100% - 180px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+body:has(.mobile-layout) .mobile-calendar-period-nav > div :is(strong, span) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body:has(.mobile-layout) .mobile-calendar-period-nav .mobile-calendar-period-nav__today {
+  grid-column: 3;
+  justify-self: center;
+}
+
+body:has(.mobile-layout) .mobile-calendar-period-nav > button:last-child {
+  grid-column: 4;
 }
 
 body:has(.mobile-layout) .mobile-calendar-period-nav > div strong {
