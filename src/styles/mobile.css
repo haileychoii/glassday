@@ -1777,6 +1777,78 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="stud
   margin-top: 0 !important;
 }
 
+/* Glass Dark does not replace the base --card token, which is white. The
+   icon-picker portal uses that token directly, so give this dialog an explicit
+   dark surface and readable secondary text without changing other cards. */
+:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+    html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout)
+  .mobile-tab-icon-picker {
+  color: #f3f5fa !important;
+  background: #171a21 !important;
+  background-image: none !important;
+  border-color: #343945 !important;
+  box-shadow: 0 18px 54px rgb(0 0 0 / 0.58) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+    html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout)
+  .mobile-tab-icon-picker :is(
+    .workspace-icon-picker-context strong,
+    .workspace-icon-admin-header strong
+  ) {
+  color: #f3f5fa !important;
+}
+
+:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+    html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout)
+  .mobile-tab-icon-picker :is(
+    .workspace-icon-picker-context span,
+    .workspace-icon-admin-header span,
+    .workspace-icon-scope-heading,
+    .workspace-icon-admin-tools > span,
+    .workspace-icon-admin-preview span,
+    .mobile-tab-icon-collection
+  ) {
+  color: #b9c0ce !important;
+}
+
+:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+    html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout)
+  .mobile-tab-icon-picker :is(
+    .workspace-icon-admin-open,
+    .workspace-icon-admin-header > button,
+    .workspace-icon-admin-tools > button,
+    .workspace-icon-admin-tools > select,
+    .workspace-icon-picker-actions button,
+    .workspace-icon-scope-control button
+  ) {
+  color: #edf1f8 !important;
+  background-color: #252b36 !important;
+  border-color: #414958 !important;
+}
+
+:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+    html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout)
+  .mobile-tab-icon-picker :is(
+    .mobile-tab-icon-collection[aria-pressed="true"],
+    .mobile-tab-icon-choice[aria-pressed="true"],
+    .workspace-icon-scope-control button[aria-pressed="true"]
+  ) {
+  color: #f3f5fa !important;
+  background-color: #263a55 !important;
+  border-color: #79adf2 !important;
+}
+
+:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+    html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout)
+  .mobile-tab-icon-picker .workspace-icon-picker-actions .workspace-icon-picker-save {
+  color: #101722 !important;
+  background: #83c8f5 !important;
+  border-color: #83c8f5 !important;
+}
+
 /* Keep Today Focus task text in the widget type scale. The generic mobile
    input zoom rule also reaches these inline text fields; reset it here and
    remove the extra input chrome so only the task row reads as a card. */
