@@ -6443,8 +6443,8 @@ html[data-theme] body .settings-theme-card {
 
 :is(html, body):is([data-theme="glass-light"], .theme-glass-light) .mobile-layout {
   /* Glass material comes from theme-surfaces.css at every viewport size. */
-  --gd-surface-bg: linear-gradient(145deg, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.27));
-  --gd-inner-bg: linear-gradient(145deg, rgb(255 255 255 / 0.3), rgb(235 243 255 / 0.2));
+  --gd-surface-bg: linear-gradient(145deg, rgb(255 255 255 / 0.26), rgb(255 255 255 / 0.12));
+  --gd-inner-bg: linear-gradient(145deg, rgb(255 255 255 / 0.2), rgb(235 243 255 / 0.1));
   --gd-surface-filter: blur(44px) saturate(165%);
   --mobile-glass-control-bg: var(--gd-control-bg);
   --mobile-glass-control-border: var(--gd-control-border);
@@ -6457,8 +6457,8 @@ html[data-theme] body .settings-theme-card {
 
 :is(html, body):is([data-theme="glass-dark"], .theme-glass-dark) .mobile-layout {
   /* Glass material comes from theme-surfaces.css at every viewport size. */
-  --gd-surface-bg: linear-gradient(145deg, rgb(40 47 65 / 0.52), rgb(10 14 25 / 0.42));
-  --gd-inner-bg: linear-gradient(145deg, rgb(255 255 255 / 0.2), rgb(10 15 30 / 0.3));
+  --gd-surface-bg: linear-gradient(145deg, rgb(40 47 65 / 0.26), rgb(10 14 25 / 0.16));
+  --gd-inner-bg: linear-gradient(145deg, rgb(255 255 255 / 0.18), rgb(10 15 30 / 0.14));
   --gd-surface-filter: blur(44px) saturate(165%);
   --mobile-glass-control-bg: var(--gd-control-bg);
   --mobile-glass-control-border: var(--gd-control-border);
@@ -6472,8 +6472,8 @@ html[data-theme] body .settings-theme-card {
 
 /* Aurora shares the mobile frosted-glass strength with Glass Light/Dark. */
 :is(html, body):is([data-theme="aurora"], .theme-aurora) .mobile-layout {
-  --gd-surface-bg: linear-gradient(145deg, rgb(45 57 88 / 0.56), rgb(12 16 30 / 0.44));
-  --gd-inner-bg: linear-gradient(145deg, rgb(46 57 88 / 0.42), rgb(12 17 32 / 0.32));
+  --gd-surface-bg: linear-gradient(145deg, rgb(45 57 88 / 0.26), rgb(12 16 30 / 0.14));
+  --gd-inner-bg: linear-gradient(145deg, rgb(46 57 88 / 0.2), rgb(12 17 32 / 0.12));
   --gd-surface-filter: blur(44px) saturate(165%);
   --mobile-glass-control-bg: var(--aurora-control-bg);
   --mobile-glass-control-border: var(--aurora-control-border);
@@ -6747,8 +6747,8 @@ html[data-theme] body .settings-theme-card {
   .mobile-calendar-card,
   .mobile-career-card
 ) {
-  backdrop-filter: blur(44px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(44px) saturate(165%) !important;
+  backdrop-filter: blur(48px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(48px) saturate(165%) !important;
 }
 
 /* Portal header: keep Back close to the screen edge and center the title on
