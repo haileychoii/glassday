@@ -6773,3 +6773,12 @@ body:has(.mobile-layout) .mobile-calendar-detail__add {
   grid-column: 3;
   justify-self: end;
 }
+
+/* Fixed save feedback is intentionally below modal portals, otherwise it can
+   cover list rows and controls in full-screen widget views. */
+body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .money-full-view-layer)
+  .global-sync-indicator {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

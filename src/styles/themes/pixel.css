@@ -2445,21 +2445,30 @@ html[data-theme="pixel-desk"] .app-shell-main {
     box-shadow: none !important;
   }
 
+  & .mobile-career-detail__scroll {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
   & .mobile-career-status-rail {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    height: auto;
-    min-height: 0;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-auto-rows: minmax(38px, auto) !important;
+    align-content: start !important;
+    flex: none !important;
+    height: auto !important;
+    min-height: 0 !important;
     padding: 0;
     gap: 6px;
-    overflow: visible;
+    overflow: visible !important;
   }
 
   & .mobile-career-status-rail button {
-    width: 100%;
-    min-width: 0;
-    min-height: 38px;
-    padding: 4px 6px;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    padding: 3px 2px !important;
     border: 2px solid !important;
     border-color: #ffffff #404040 #404040 #ffffff !important;
     border-radius: 0 !important;
@@ -2468,6 +2477,12 @@ html[data-theme="pixel-desk"] .app-shell-main {
     box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080 !important;
     white-space: normal;
     line-height: 1.15;
+  }
+
+  & .mobile-career-detail__subhead {
+    flex: none;
+    min-height: 36px;
+    margin-top: 2px;
   }
 
   & .mobile-career-status-rail button.is-active {
