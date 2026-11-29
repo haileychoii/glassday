@@ -368,7 +368,7 @@
   min-height: 34px;
   padding: 0 var(--gd-space-sm);
   display: grid;
-  grid-template-columns: 10px minmax(0, 1fr) auto;
+  grid-template-columns: 10px minmax(0, 1fr) max-content;
   align-items: center;
   gap: var(--gd-space-xs);
   text-align: left;
@@ -395,6 +395,13 @@
 .money-store-row strong {
   font-size: 11px;
   font-weight: 850;
+}
+
+.money-category-row strong {
+  min-width: max-content;
+  white-space: nowrap;
+  word-break: keep-all;
+  font-variant-numeric: tabular-nums;
 }
 
 .money-category-row em {
@@ -1189,6 +1196,14 @@
     justify-items: stretch;
   }
 
+  .money-overview-hero .money-budget-editor {
+    margin-block-start: var(--gd-space-sm);
+  }
+
+  .money-chart-layout .money-category-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .money-chart-layout .money-donut,
   .money-donut {
     width: min(112px, 100%);
@@ -1205,7 +1220,7 @@
 
   .money-category-row {
     min-height: 30px;
-    grid-template-columns: 8px minmax(0, 1fr) auto;
+    grid-template-columns: 8px minmax(0, 1fr) max-content;
     padding-inline: 8px;
   }
 

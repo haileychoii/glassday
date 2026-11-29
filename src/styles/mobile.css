@@ -759,8 +759,8 @@
 }
 
 .mobile-tab-icon-choice-none > svg {
-  width: 28px;
-  height: 28px;
+  width: 20px;
+  height: 20px;
 }
 
 .mobile-tab-icon-choice[aria-pressed="true"] {
