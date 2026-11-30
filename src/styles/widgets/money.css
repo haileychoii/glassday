@@ -409,7 +409,7 @@
   min-height: 34px;
   padding: 0 var(--gd-space-sm);
   display: grid;
-  grid-template-columns: 10px minmax(0, 1fr) auto;
+  grid-template-columns: 10px minmax(0, 1fr) max-content;
   align-items: center;
   gap: var(--gd-space-xs);
   text-align: left;
@@ -453,6 +453,8 @@
 .money-store-row strong {
   font-size: 11px;
   font-weight: 850;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .money-category-row em {

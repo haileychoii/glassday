@@ -52,7 +52,6 @@
  *
  * ============================================================
  */
-
 import {
   useCallback,
   useEffect,
@@ -61,7 +60,7 @@ import {
   useRef,
   useState,
 } from "react";
-
+import { ArrowUpToLine } from "lucide-react";
 import type {
   CSSProperties,
   PointerEvent as ReactPointerEvent,
@@ -162,7 +161,7 @@ const GRID_SETTINGS = {
   },
 
   laptop: {
-    rowHeight: 46,
+    rowHeight: 52,
   },
 };
 
@@ -2166,6 +2165,10 @@ const DashboardCanvas = ({
 
                     if (
                       target.closest(
+                        ".widget-top-button"
+                      ) ||
+
+                      target.closest(
                         ".widget-remove-button"
                       ) ||
 
@@ -2246,10 +2249,56 @@ const DashboardCanvas = ({
                       </div>
 
 
+                      {/*
+                       * KO: 현재 layout mode와 breakpoint에서만 위젯을 맨 위로 옮긴다.
+                       * 다른 화면 크기나 Wide/Laptop 저장 배치는 변경하지 않는다.
+                       * EN: Promote this widget only in the active mode and breakpoint;
+                       * every other saved responsive layout remains unchanged.
+                       */}
+                      <button
+                        type="button"
+                        className="widget-top-button"
+                        title="맨 위로 배치"
+                        aria-label={`${widget?.label ?? widgetId} 맨 위로 배치`}
+                        onPointerDown={(event) => event.stopPropagation()}
+                        onMouseDown={(event) => event.stopPropagation()}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          event.stopPropagation();
+                          cancelInteraction();
+
+                          const modeLayouts = activeTab.layouts[layoutMode];
+                          const layout = modeLayouts[currentBreakpoint] ?? savedLayout;
+                          const targetItem = layout.find((item) => item.i === widgetId);
+                          if (!targetItem) return;
+
+                          const promoted = normalizeLayoutItem({
+                            ...targetItem,
+                            x: 0,
+                            y: 0,
+                          });
+                          const nextLayout = stackLayout(
+                            layout.map((item) => item.i === widgetId ? promoted : item),
+                            widgetId
+                          );
+
+                          onLayoutsChange(layoutMode, {
+                            ...modeLayouts,
+                            [currentBreakpoint]: nextLayout,
+                          });
+                        }}
+                      >
+                        <ArrowUpToLine size={15} aria-hidden="true" />
+                        <span>맨 위</span>
+                      </button>
+
                       {/* Workspace에서 위젯 제거 */}
 
                       <button
                         type="button"
+
+                        onPointerDown={(event) => event.stopPropagation()}
+                        onMouseDown={(event) => event.stopPropagation()}
 
                         className="widget-remove-button"
 

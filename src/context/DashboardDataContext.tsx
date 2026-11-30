@@ -450,14 +450,47 @@ const createCareerStageCalendarEvent = (
   };
 };
 
+const createCareerApplicationCalendarEvent = (
+  career: CareerItem
+): CalendarEvent | null => {
+  const startDate = career.applicationStartDate || career.applicationEndDate;
+  const endDate = career.applicationEndDate || career.applicationStartDate;
+
+  if (!startDate && !endDate) return null;
+
+  return {
+    id: `career-${career.id}`,
+    title: `${career.company || "Company"} · Application Window`,
+    startDate: startDate || endDate,
+    startTime: career.applicationStartTime || "09:00",
+    endDate: endDate || startDate,
+    endTime: career.applicationEndTime || "23:59",
+    location: career.location,
+    notes: [
+      career.role,
+      career.postingUrl ? `Posting: ${career.postingUrl}` : "",
+      career.jobDescription,
+      career.notes,
+    ]
+      .filter(Boolean)
+      .join("\n"),
+    source: "career",
+    sourceId: career.id,
+    careerApplicationId: career.id,
+    color: career.calendarColor ?? getPastelColorById(career.id),
+    googleSyncStatus: "not_synced",
+  };
+};
+
 const createCareerCalendarEvents = (career: CareerItem): CalendarEvent[] => {
-  /* Career Calendar projection
-     Calendar now shows only actionable selection schedule rows. The broad
-     application window remains visible inside Career so Calendar does not get
-     noisy. / 캘린더에는 서류발표·면접 같은 상세 일정만 동기화합니다. */
-  return (career.stages ?? [])
-    .map((stage) => createCareerStageCalendarEvent(career, stage))
-    .filter((event): event is CalendarEvent => Boolean(event));
+  /* Keep both the application window and its dated selection stages linked
+     to the Career record. Calendar edits write back to their owning fields. */
+  return [
+    createCareerApplicationCalendarEvent(career),
+    ...(career.stages ?? []).map((stage) =>
+      createCareerStageCalendarEvent(career, stage)
+    ),
+  ].filter((event): event is CalendarEvent => Boolean(event));
 };
 
 const getCareerDedupeKey = (career: CareerItem) =>

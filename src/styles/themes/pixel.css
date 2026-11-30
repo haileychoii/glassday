@@ -519,6 +519,16 @@ html[data-theme="pixel-desk"] .app-shell-main {
     0 -1px 0 rgb(255 255 255 / 0.18) !important;
 }
 
+/* Floating window titles are separate children, so they cannot rely on the
+   titlebar's inherited color. / 플로팅 창 제목은 자식 요소라 타이틀바의 흰색을
+   상속하지 못할 수 있으므로 Pixel Desk에서 직접 흰색으로 지정한다. */
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .floating-window-title {
+  color: #ffffff !important;
+  text-shadow:
+    1px 1px 0 #000000,
+    0 -1px 0 rgb(255 255 255 / 0.2) !important;
+}
+
 /* =========================================================
    Memo-specific
 ========================================================= */
@@ -1416,12 +1426,9 @@ html[data-theme="pixel-desk"] .app-shell-main {
  *   └─ Pixel theme rules in this file (현재 파일, 마지막 import)
  *
  * src/components/mobile/MobileDashboard.tsx
- *   ├─ MobileCalendarCard.tsx  → .mobile-calendar-card
- *   ├─ MobileCareerCard.tsx    → .mobile-career-card
- *   └─ WidgetSlot.tsx
- *       └─ widgetHostContext.ts
- *           └─ .widget-instance-root
- *               └─ GlassCard.tsx → .glass-card
+ *   └─ WidgetSlot.tsx → shared widgetHostContext host
+ *       └─ .widget-instance-root → existing CalendarWidget/CareerWidget
+ *           └─ GlassCard.tsx → .glass-card
  *
  * [일반 위젯]
  * GlassCard.tsx는 Today, Alert, Journal, Timer, Memo, Money 등에서 공유.
@@ -1481,7 +1488,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
    * 기본 위젯은 중간에 widget-instance-root가 있으므로
    * 직접 자식(>) 대신 하위 선택자를 사용한다.
    *
-   * Study/Calendar/Career는 독립 모바일 카드를 사용한다.
+   * Calendar/Career도 다른 위젯과 같은 인스턴스 및 GlassCard를 사용한다.
    * ========================================================= */
 
   & :is(
@@ -1523,11 +1530,10 @@ html[data-theme="pixel-desk"] .app-shell-main {
 
 
   /* =========================================================
-   * 5. Study / Calendar / Career 자체 카드
+   * 5. Shared GlassCard frame
    *
-   * 이 세 카드는 GlassCard 구조가 아니다.
-   * 실제 제목줄은 전체 폭으로 표시하고
-   * 나머지 콘텐츠에만 8px 여백을 준다.
+   * 모든 위젯이 같은 GlassCard 제목줄과 본문 틀을 사용한다.
+   * 모바일 CSS는 가용 폭에 맞춰 내부 레이아웃만 조정한다.
    * ========================================================= */
 
   & :is(
@@ -2391,9 +2397,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
   box-shadow: var(--w95-shadow-input);
 }
 
-/* Radius is a theme-wide rule, not a per-widget preference. Apply it last to
-   every widget implementation (GlassCard, Career's desktop shell, and the
-   standalone mobile Calendar/Career cards), including their inner controls. */
+/* Pixel Desk shape tokens are centralized in widget-radius-rules.css. */
 
 /* =========================================================
    Pixel Desk final event color bridge

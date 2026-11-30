@@ -19,12 +19,15 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import {
   CalendarDays,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
   Lock,
+  Maximize2,
+  Minimize2,
   Pencil,
   Plus,
   Trash2,
@@ -133,6 +136,16 @@ export const CalendarWidget = () => {
   const [selectedDate, setSelectedDate] = useState(toLocalDateInput());
   const [editingId, setEditingId] = useState<string | null>(null);
   const [weekEditMode, setWeekEditMode] = useState(false);
+  const [isFullView, setIsFullView] = useState(false);
+
+  useEffect(() => {
+    if (!isFullView) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsFullView(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [isFullView]);
 
   useEffect(() => {
     const frame = calendarFrameRef.current;
@@ -324,23 +337,33 @@ export const CalendarWidget = () => {
     openCareerDetail(careerId);
   };
 
-  return (
-    <>
+  const calendarCard = (
       <GlassCard
-        className="calendar-widget calendar-widget-card"
+        className={cn("calendar-widget calendar-widget-card", isFullView && "is-full-view")}
         title="Calendar"
         subtitle={formatCalendarSubtitle(selectedDate)}
         icon={<CalendarDays className="w-4 h-4" />}
         actions={
-          <button
-            type="button"
-            onClick={createManualEvent}
-            className="glass-button h-8 w-8 flex items-center justify-center"
-            title="Add event"
-            aria-label="Add calendar event"
-          >
-            <Plus className="w-3.5 h-3.5" />
-          </button>
+          <div className="calendar-widget-actions">
+            <button
+              type="button"
+              onClick={() => setIsFullView((current) => !current)}
+              className="glass-button calendar-full-view-button"
+              title={isFullView ? "Exit full view" : "Open full view"}
+              aria-label={isFullView ? "Exit Calendar full view" : "Open Calendar full view"}
+            >
+              {isFullView ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+            </button>
+            <button
+              type="button"
+              onClick={createManualEvent}
+              className="glass-button calendar-add-button"
+              title="Add event"
+              aria-label="Add calendar event"
+            >
+              <Plus className="w-3.5 h-3.5" />
+            </button>
+          </div>
         }
       >
         <div ref={calendarFrameRef} className="calendar-widget-frame">
@@ -526,7 +549,18 @@ export const CalendarWidget = () => {
           </div>
         </div>
       </GlassCard>
+  );
 
+  return (
+    <>
+      {isFullView
+        ? createPortal(
+            <div className="calendar-full-view-layer" role="dialog" aria-modal="true" aria-label="Calendar full view">
+              {calendarCard}
+            </div>,
+            document.body,
+          )
+        : calendarCard}
       {/* Figma Component: Event Floating Window / Manual · Career Managed Variant */}
       <FloatingWindow
         open={Boolean(editingEvent)}

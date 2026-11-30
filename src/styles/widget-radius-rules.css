@@ -126,3 +126,16 @@
   :is([class*="-avatar"], [class*="-dot"], [class*="-check"]:not(button)) {
   border-radius: var(--gd-radius-circle);
 }
+
+/* The focus dial is a circular instrument inside the timer widget, not a card. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot)
+  .timer-widget-focus-stage {
+  border-radius: var(--gd-radius-circle);
+}
+
+/* Mobile widget edit controls use the same control radius as widget buttons. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .mobile-widget-size-controls .mobile-widget-move-top {
+  border-radius: var(--gd-radius-control);
+}
