@@ -1360,8 +1360,14 @@ body:has(.mobile-layout) .tab-action-toast {
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-task-input {
     min-width: 0;
-    font-size: 13px;
-    line-height: 1.25;
+    color: hsl(var(--foreground) / 0.94);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-delete {
+    color: hsl(var(--destructive) / 0.92);
+    opacity: 0.78;
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-check,
@@ -1372,7 +1378,8 @@ body:has(.mobile-layout) .tab-action-toast {
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-grid {
-    gap: var(--gd-mobile-section-gap);
+    column-gap: var(--gd-mobile-widget-gap, 8px) !important;
+    row-gap: var(--gd-mobile-widget-gap, 8px) !important;
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-grid > .today-focus-section {
@@ -1870,9 +1877,9 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="stud
     box-shadow: none !important;
     color: inherit;
     font-family: inherit !important;
-    font-size: 13px !important;
+    font-size: 12px !important;
     font-weight: 500;
-    line-height: 1.35;
+    line-height: 1.4;
   }
 }
 body:has(.mobile-layout) .mobile-calendar-detail__scroll {
