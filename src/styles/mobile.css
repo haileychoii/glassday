@@ -6483,9 +6483,11 @@ html[data-theme] body .settings-theme-card {
   --mobile-glass-nav-icon-border: var(--aurora-control-border);
   --mobile-glass-nav-icon-active-bg: var(--aurora-active-bg);
   --mobile-glass-nav-icon-active-border: var(--aurora-control-border);
-  /* Glass widgets need a real image behind their translucent surfaces to
-     blur. The opaque base mobile background hid the Aurora wallpaper here. */
-  background: url("/glass-background/aurora1.jpg") center / cover no-repeat !important;
+  /* Use AppShell's fixed .bg-glass-gradient wallpaper on every viewport.
+     A second cover-sized image here changes the crop at phone aspect ratios
+     and makes the Aurora background appear to switch when entering mobile. */
+  background: transparent !important;
+  background-image: none !important;
 }
 
 /* Give nested panels and controls a clear, smaller radius step than the widget.
