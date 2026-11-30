@@ -32,6 +32,7 @@ import {
   Check,
   ExternalLink,
   Maximize2,
+  Minimize2,
   Heart,
   Plus,
   ReceiptText,
@@ -45,7 +46,6 @@ import {
 import { GlassCard } from "../glass/GlassCard";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
 import { cn } from "../../lib/utils";
-import { openWidgetPopup } from "../../lib/widgetPopup";
 import type {
   MoneyCategory,
   MoneyChannel,
@@ -1410,15 +1410,6 @@ export const MoneyWidget = () => {
           <div className="money-widget-actions">
             <button
               type="button"
-              onClick={() => void openWidgetPopup("money")}
-              className="glass-button money-popout-button"
-              title="Open Money in a separate window"
-              aria-label="Open Money in a separate window"
-            >
-              <Maximize2 className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
               onClick={() => {
                 setSection("spending");
                 setExpenseFormOpen(true);
@@ -1434,10 +1425,10 @@ export const MoneyWidget = () => {
               type="button"
               onClick={() => setIsFullView((current) => !current)}
               className="money-icon-button"
-              title={isFullView ? "Close full view" : "Open full view"}
-              aria-label={isFullView ? "Close Money full view" : "Open Money full view"}
+              title={isFullView ? "Exit full view" : "Open full view"}
+              aria-label={isFullView ? "Exit Money full view" : "Open Money full view"}
             >
-              {isFullView ? <X size={16} /> : <Maximize2 size={16} />}
+              {isFullView ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
             </button>
           </div>
         }
