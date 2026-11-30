@@ -586,3 +586,10 @@
 .timer-widget-layout.is-floating-mode .timer-widget-clock {
   font-size: clamp(38px, 13cqi, 54px);
 }
+
+/* Floating windows fill their content track; the dashboard's 0.75fr layout
+   deliberately reserves room for other content and must not leave a blank
+   quarter below the floating timer controls. */
+.timer-floating-window .timer-widget-layout.is-floating-mode {
+  grid-template-rows: minmax(0, 1fr) !important;
+}

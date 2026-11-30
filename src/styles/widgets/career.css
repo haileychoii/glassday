@@ -438,6 +438,20 @@
   cursor: pointer;
 }
 
+/* Inline status is a compact list control, not a full-size form field. */
+html body .career-widget .career-status-select,
+html body .mobile-layout .career-status-select {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 2px 22px 2px 8px !important;
+  width: auto !important;
+  min-width: 92px;
+  max-width: 132px;
+}
+
 .career-posting-link {
   padding: 0 7px;
   display: inline-flex;
@@ -3271,4 +3285,41 @@ body.theme-retro .career-floating-window {
 .career-list > * + *,
 .career-board-column-body > * + * {
   margin-top: var(--gd-widget-section-margin-y) !important;
+}
+
+/* Document attachments are a row with a shrinkable filename, not inline text. */
+.career-document-list { display: grid; gap: 8px; min-width: 0; }
+.career-document-row {
+  display: flex; align-items: center; gap: 8px; min-width: 0;
+  padding: 10px; border: 1px solid var(--gd-inner-border);
+  border-radius: var(--gd-radius-control); background: var(--gd-inner-bg);
+}
+.career-document-download {
+  display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1;
+  color: inherit; text-decoration: none;
+}
+.career-document-download > svg { flex: 0 0 16px; }
+.career-document-download > span {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.career-document-download > small { flex: none; white-space: nowrap; }
+.career-document-remove { flex: 0 0 32px; height: 32px; display: grid; place-items: center; }
+
+@media (max-width: 767px) {
+  body:has(.mobile-layout) .career-floating-window .career-field :is(input:not([type="file"]), select, textarea) {
+    box-sizing: border-box; width: 100%; min-width: 0;
+    font-family: inherit !important; font-size: 16px !important;
+    line-height: 1.5 !important; padding: 10px 12px !important;
+  }
+  body:has(.mobile-layout) .career-floating-window .career-field :is(input:not([type="file"]), select) {
+    height: 44px !important; min-height: 44px !important;
+  }
+  body:has(.mobile-layout) .career-floating-window .career-field > span {
+    font-size: 12px !important; line-height: 1.4;
+  }
+  body:has(.mobile-layout) .career-floating-window .career-detail-grid { gap: 14px !important; }
+  body:has(.mobile-layout) .career-floating-window .career-job-images-header {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  }
+  body:has(.mobile-layout) .career-floating-window .career-document-download { font-size: 12px; }
 }

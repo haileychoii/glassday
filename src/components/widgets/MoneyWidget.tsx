@@ -2646,7 +2646,7 @@ export const MoneyWidget = () => {
 
   return isFullView
     ? createPortal(
-        <div className="money-full-view-layer app-shell-surface">
+        <div className="money-full-view-layer" role="dialog" aria-modal="true" aria-label="Money full view">
           {moneyCard}
         </div>,
         document.body
