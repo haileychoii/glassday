@@ -820,7 +820,7 @@ aside .sidebar-workspace-list {
 
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--gd-sidebar-tab-icon-gap);
 
   text-align: left;
 

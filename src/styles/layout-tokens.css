@@ -184,6 +184,7 @@
   --gd-sidebar-brand-height: 86px;
   --gd-sidebar-body-pad: 12px;
   --gd-sidebar-section-gap: 8px;
+  --gd-sidebar-tab-icon-gap: 10px;
 
   /* 3. Shared control sizing */
   --gd-control-height-md: 32px;

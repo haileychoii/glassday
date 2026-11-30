@@ -196,7 +196,7 @@
 .app-shell-surface.is-laptop .sidebar-tab-main {
   height: 36px;
   padding: 0 8px;
-  gap: 7px;
+  gap: var(--gd-sidebar-tab-icon-gap);
   font-size: 12px;
   border-radius: 15px;
 }
