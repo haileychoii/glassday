@@ -12,8 +12,22 @@
   grid-template-rows: auto minmax(0, 1fr) auto;
   min-width: 0;
   color: hsl(var(--foreground));
-  background: hsl(var(--background));
+  /* The theme wallpaper is rendered by the shared .bg-glass-gradient child. */
+  background: transparent;
   isolation: isolate;
+}
+
+.mobile-layout > .mobile-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  min-height: 0;
+  pointer-events: none;
+}
+
+.mobile-layout > :not(.mobile-background) {
+  position: relative;
+  z-index: 1;
 }
 
 /* 모바일 전체 레이아웃과 박스 크기 */
@@ -5453,7 +5467,6 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot :is(
   --mobile-glass-nav-icon-border: var(--gd-control-border);
   --mobile-glass-nav-icon-active-bg: var(--gd-control-active-bg);
   --mobile-glass-nav-icon-active-border: var(--gd-control-border);
-  background: var(--gd-theme-wallpaper) center / cover no-repeat !important;
 }
 
 :is(html, body):is([data-theme="glass-dark"], .theme-glass-dark) .mobile-layout {
@@ -5463,7 +5476,6 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot :is(
   --mobile-glass-nav-icon-border: var(--gd-control-border);
   --mobile-glass-nav-icon-active-bg: var(--gd-control-active-bg);
   --mobile-glass-nav-icon-active-border: var(--gd-control-border);
-  background: var(--gd-theme-wallpaper) center / cover no-repeat !important;
 }
 
 /* Aurora shares the mobile frosted-glass strength with Glass Light/Dark. */
@@ -5474,9 +5486,6 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot :is(
   --mobile-glass-nav-icon-border: var(--aurora-control-border);
   --mobile-glass-nav-icon-active-bg: var(--aurora-active-bg);
   --mobile-glass-nav-icon-active-border: var(--aurora-control-border);
-  /* Glass widgets need a real image behind their translucent surfaces to
-     blur. The opaque base mobile background hid the Aurora wallpaper here. */
-  background: var(--gd-theme-wallpaper) center / cover no-repeat !important;
 }
 
 /* Give nested panels and controls a clear, smaller radius step than the widget.

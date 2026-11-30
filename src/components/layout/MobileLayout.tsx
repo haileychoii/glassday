@@ -69,6 +69,9 @@ export const MobileLayout = ({
 
   return (
     <div className="mobile-layout" data-runtime="web" data-display-layout="mobile">
+      {/* Use the same theme-owned wallpaper layer as the desktop/laptop shell.
+          It is absolutely positioned so it does not become a grid row. */}
+      <div className="mobile-background bg-glass-gradient" aria-hidden="true" />
       <header className="mobile-header">
         <div className="mobile-heading">
           <span>Glassday</span>
