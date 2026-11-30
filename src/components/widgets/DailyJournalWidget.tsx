@@ -15,8 +15,8 @@
  * - types/journal.ts
  * - widgets/journal/journalUtils.ts
  * - styles/widgets/journal.css
- * - styles/mobile-journal.css
- * - styles/mobile-finish.css
+ * - styles/mobile.css
+ * - styles/mobile.css
  *
  * [기능]
  * 1. 날짜별 Journal 불러오기 및 저장
@@ -422,7 +422,7 @@ export const DailyJournalWidget = () => {
       actions={
         /*
          * 날짜 탐색은 기존 GlassCard의 actions를 재사용한다.
-         * 모바일 헤더의 크기/배치는 mobile-journal.css에서 담당한다.
+         * 모바일 헤더의 크기/배치는 mobile.css에서 담당한다.
          */
         <div className="journal-date-nav">
           <button
@@ -588,7 +588,7 @@ export const DailyJournalWidget = () => {
             08. JOURNAL CONTENT
             Today / Tomorrow / Work Log / Learned 등
 
-            모바일은 mobile-journal.css에서
+            모바일은 mobile.css에서
             Summary와 기록이 함께 스크롤되도록 설정한다.
            ================================================== */}
 

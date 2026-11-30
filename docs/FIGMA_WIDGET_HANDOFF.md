@@ -241,7 +241,7 @@ Open decisions: (없으면 None)
 | Desktop header/body inset, 제목·부제목·아이콘 규격 | `spacing-tokens.css` → `base.css` → `widget-system.css` |
 | Mobile 공통 frame, title, icon, touch target | `src/styles/mobile-common.css` |
 | 모든 테마의 widget/header 표면 색·재질 | `theme-surfaces.css`, `widget-frame-theme.css`, `themes/*.css` |
-| Pixel/Retro 각진 모서리 | `themes/pixel.css`, `themes/pixel-95css.css`, `themes/retro.css`의 radius 토큰 |
+| Pixel/Retro 각진 모서리 | `themes/pixel.css`, `themes/retro.css`의 radius 토큰 |
 | 특정 위젯의 body 내부 콘텐츠 | `src/components/widgets/[Name]Widget.tsx`, `src/styles/widgets/[name].css` |
 | CSS 적용 순서 | `src/styles/index.css` |
 

@@ -23,7 +23,7 @@
  *    - MobileCalendarCard 안에서 CalendarWidget을 두 번째로 렌더링하지 않습니다.
  * 5. src/components/widgets/calendar/calendarUtils.ts
  *    - 날짜 계산, 여러 날에 걸친 일정 판정, 일정 정렬 등을 공용으로 사용합니다.
- * 6. src/styles/mobile-calendar.css
+ * 6. src/styles/mobile.css Calendar section
  *    - 오직 모바일 셸과 이번 모바일 카드/화면만 스타일링합니다.
  *
  * [기존 데이터 보호]
@@ -69,7 +69,7 @@ import {
 } from "../widgets/calendar/calendarUtils";
 
 // 모바일 스타일은 src/styles/index.css에서 공통으로 로드합니다.
-// 이 컴포넌트는 화면 구조만 제공하고 카드 치수는 mobile-common.css에 맡깁니다.
+// 이 컴포넌트는 화면 구조만 제공하고 카드 치수는 mobile.css shared geometry section에 맡깁니다.
 
 /** '월간 / 주간 / 일정'은 렌더링 방식이며 저장 데이터 형식은 바꾸지 않습니다. */
 type MobileCalendarView = "month" | "week" | "agenda";
@@ -91,6 +91,16 @@ const displayMonth = (date: string) =>
 const displaySelectedDate = (date: string) => {
   const parsed = parseDate(date);
   return `${parsed.getMonth() + 1}월 ${parsed.getDate()}일 (${getWeekdayLabel(date)})`;
+};
+
+const displayWeekRange = (dates: string[]) => {
+  const start = parseDate(dates[0]);
+  const end = parseDate(dates[dates.length - 1]);
+  const startLabel = `${start.getMonth() + 1}월 ${start.getDate()}일`;
+  const endLabel = start.getMonth() === end.getMonth()
+    ? `${end.getDate()}일`
+    : `${end.getMonth() + 1}월 ${end.getDate()}일`;
+  return `${startLabel}–${endLabel} 일정`;
 };
 
 /**
@@ -442,7 +452,11 @@ export const MobileCalendarCard = () => {
             </nav>
 
             <div className="mobile-calendar-period-nav">
-              <button type="button" onClick={() => navigate(-1)} aria-label="이전 기간">
+              <button
+                type="button"
+                onClick={() => navigate(-1)}
+                aria-label={view === "week" ? "이전 주" : view === "month" ? "이전 달" : "이전 날짜"}
+              >
                 <ChevronLeft size={21} aria-hidden="true" />
               </button>
               <div>
@@ -451,7 +465,11 @@ export const MobileCalendarCard = () => {
               </div>
               <button type="button" onClick={() => setSelectedDate(toLocalDateInput())}
                 className="mobile-calendar-period-nav__today">오늘</button>
-              <button type="button" onClick={() => navigate(1)} aria-label="다음 기간">
+              <button
+                type="button"
+                onClick={() => navigate(1)}
+                aria-label={view === "week" ? "다음 주" : view === "month" ? "다음 달" : "다음 날짜"}
+              >
                 <ChevronRight size={21} aria-hidden="true" />
               </button>
             </div>
@@ -463,7 +481,7 @@ export const MobileCalendarCard = () => {
             {view === "week" && renderWeekStrip(weekDates)}
 
             <div className="mobile-calendar-detail__list-heading">
-              <strong>{view === "agenda" ? "다가오는 14일" : view === "week" ? "이번 주 일정" : displaySelectedDate(selectedDate)}</strong>
+              <strong>{view === "agenda" ? "다가오는 14일" : view === "week" ? displayWeekRange(weekDates) : displaySelectedDate(selectedDate)}</strong>
               {view === "month" && <span>{selectedDayEvents.length}개</span>}
             </div>
 

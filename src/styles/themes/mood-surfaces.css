@@ -1,0 +1,42 @@
+/* Mood colors and surfaces. Layout lives in widgets/mood.css. */
+
+
+.mood-row {
+  --mood-accent: hsl(var(--primary));
+  border-radius: var(--gd-radius-card, 12px);
+  background: var(--gd-widget-panel-bg);
+  border: 1px solid var(--gd-widget-panel-border);
+  box-shadow: var(--gd-widget-panel-shadow);
+}
+
+.mood-row[data-metric="energy"] { --mood-accent: #b37cff; }
+.mood-row[data-metric="focus"] { --mood-accent: #7aaeff; }
+.mood-row[data-metric="sleepiness"] { --mood-accent: #f0bf74; }
+.mood-row[data-metric="stress"] { --mood-accent: #79d0a5; }
+.mood-row[data-metric="appetite"] { --mood-accent: #f295b3; }
+
+.mood-label,
+.mood-value {
+  color: hsl(var(--foreground) / 0.78);
+}
+
+.mood-dot {
+  border-radius: var(--gd-radius-button, 999px);
+  background: var(--gd-widget-control-bg);
+  border: 1px solid var(--gd-widget-control-border);
+}
+
+.mood-dot-active {
+  background: var(--mood-accent);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--mood-accent) 18%, transparent),
+    0 6px 16px -10px color-mix(in srgb, var(--mood-accent) 62%, transparent);
+}
+
+.mood-reset-button {
+  color: hsl(var(--muted-foreground) / 0.78);
+}
+
+.mood-reset-button:hover {
+  color: hsl(var(--foreground) / 0.9);
+}

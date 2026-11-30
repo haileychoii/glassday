@@ -13,6 +13,7 @@
  * ============================================================
  */
 import type { ComponentType } from "react";
+import type { ThemeId } from "../constants/themes";
 
 export type WidgetId = string;
 
@@ -42,7 +43,7 @@ export type WorkspaceId = string;
 export type GridLayoutItem = {
   /** Widget Registry와 Component map을 연결하는 영구 key. */
   i: string;
-  /** Desktop 12-column Grid 안의 시작 column과 row. */
+  /** 16-column Grid 안의 시작 column과 row. */
   x: number;
   y: number;
   /** column/row 단위 Frame 크기. 실제 px은 DashboardGrid의 rowHeight/gap에서 계산된다. */
@@ -69,21 +70,26 @@ export type DashboardTab = {
   /** activeTab 및 저장 payload에서 사용하는 Workspace 영구 key. */
   id: WorkspaceId;
   label: string;
-  /**
-   * Workspace navigation icon.
-   *
-   * EN: This may be an emoji, an isolated image URL, or a sprite descriptor
-   * understood by WorkspaceTabIcon.tsx. It is optional in storage so old
-   * localStorage records continue to load with their previous icon fallback.
-   * KO: 기존 저장 데이터와의 호환을 위해 선택 필드로 유지한다.
-   */
   icon: string;
-  /** Optional CSS color/gradient used behind this workspace's dashboard. */
+  /** Shared workspace appearance; grid layouts remain stored per device. */
   background?: string;
-  /** Optional user-selected icon source retained for future asset management. */
+  /** Per-theme tab icon overrides; unset themes use the shared icon above. */
+  iconByTheme?: Partial<Record<"pastel" | "glass-light" | "glass-dark" | "aurora" | "mac-core" | "pixel-desk" | "retro", string>>;
+  /** Optional ID of the selected icon collection entry. */
   iconSource?: string;
   widgetIds: WidgetId[];
   /** Wide Web 편집이 Laptop App 배치를 덮어쓰지 않도록 mode별로 분리된 layout. */
   layouts: DashboardModeLayouts;
+  /** 모바일에서 직접 조정한 위젯 높이(px). Wide/Laptop 배치와 독립적으로 보관한다. */
+  mobileWidgetHeights?: Record<WidgetId, number>;
   locked?: boolean;
+};
+
+/** One pending tab icon update applied as part of the workspace edit action. */
+export type WorkspaceTabIconChange = {
+  tabId: string;
+  icon: string;
+  applyToAllThemes: boolean;
+  /** Theme selected when this draft was created, so later theme changes cannot redirect it. */
+  theme: ThemeId;
 };

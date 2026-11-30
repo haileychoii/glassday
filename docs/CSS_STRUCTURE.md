@@ -34,10 +34,10 @@ flowchart LR
 |---|---|---|
 | 모바일 상단/스크롤/하단 탭 | `src/components/layout/MobileLayout.tsx` | `src/components/layout/MobileNavigation.tsx`, `src/styles/mobile.css` |
 | 모바일 위젯 순서/슬롯 | `src/components/mobile/MobileDashboard.tsx` | `WidgetSlot.tsx`, `mobile-common.css` |
-| 모든 위젯 제목/아이콘/바깥 여백 | `src/components/glass/GlassCard.tsx` | `src/styles/base.css`, `spacing-tokens.css`, `mobile-common.css` |
+| 모든 위젯 제목/아이콘/바깥 여백 | `src/components/glass/GlassCard.tsx` | `src/styles/base.css`, `layout-tokens.css`, `mobile-common.css` |
 | 특정 위젯의 내부 모습 | `src/components/widgets/[Name]Widget.tsx` | `src/styles/widgets/[name].css` |
 | 특정 위젯의 모바일 배치 | 위젯 TSX에서 `className` 찾기 | `src/styles/mobile-[name].css`, `src/styles/index.css` |
-| 테마 색/투명도/blur | `src/styles/theme-surfaces.css` | `src/styles/mobile-glass.css`, `src/styles/themes/[name].css` |
+| 테마 색/투명도/blur | `src/styles/theme-surfaces.css`, `src/styles/themes/[name].css` | `src/styles/floating-surface-effects.css` |
 | Desktop/Laptop 그리드 | `src/components/grid/DashboardGrid.tsx` | `gridDefaults.ts`, `dashboard-grid.css`, `overrides.css` |
 | 새 위젯이 선택 목록에 안 나타남 | `src/constants/widgets.ts` | `WidgetRenderer.tsx`, `DashboardGrid.tsx`, `dashboardTabs.ts` |
 
@@ -46,7 +46,7 @@ flowchart LR
 화살표 아래 순서대로 `src/styles/index.css`에서 불립니다. 같은 중요도의 규칙이 충돌하면 뒤의 파일이 이길 수 있으므로, 값을 바꾸기 전에는 같은 class를 `rg`로 검색해 중복 정의와 뒤쪽 override를 확인합니다.
 
 ```text
-1. spacing-tokens.css, fonts.css, base.css
+1. layout-tokens.css, fonts.css, base.css
    기본 변수, 폰트, 버튼/GlassCard 공통 구조
 2. layout.css, layout-modes.css, controls.css, dashboard-grid.css, overlays.css, command.css
    앱 배치, 그리드, 입력 도구, 팝업
@@ -56,14 +56,14 @@ flowchart LR
    각 위젯 내부의 기본 구성
 5. responsive.css, overrides.css
    화면 크기/호환 보정
-6. mobile.css, mobile-calendar/career/memo/money/timer.css
-   모바일 화면과 기능별 모바일 콘텐츠
-7. mobile-pixel.css, mobile-journal.css, mobile-finish.css
-   Pixel Desk, Journal 배치, Mac Core/설정
-8. pixel-desktop-parity.css, pink-diary.css, desktop-window.css
-   테마 parity와 앱 창 표시
-9. responsive-widgets.css, mobile-common.css, mobile-glass.css, pixel-widget-headers.css
-   반응형 위젯, 모바일 공통 프레임, Glass 재질, Pixel 제목바
+6. mobile.css
+   모바일 화면과 위젯별 모바일 콘텐츠
+7. pink-diary.css, desktop-window.css, widget-frame-theme.css, widget-radius-consistency.css
+   테마 마감, 데스크톱 창 표면, 공통 제목/모서리 재질
+8. widget-system.css, mobile-common.css, interaction-polish.css, mobile-widget-flow.css
+   공통 위젯 프레임/간격, 모바일 공통 규격, 세로 슬롯 흐름
+9. floating-surface-effects.css
+   설정창·유리 카드의 마지막 blur/material 효과
 ```
 
 ## 새 위젯을 추가할 때

@@ -10,7 +10,7 @@
 
    위젯 간격을 수정할 때의 파일 길잡이:
    - 카드와 카드 사이: src/components/grid/DashboardGrid.tsx / GRID_SETTINGS.gap
-   - 공통 header/body 안쪽 여백·제목: spacing-tokens.css -> base.css -> widget-system.css
+   - 공통 header/body 안쪽 여백·제목: layout-tokens.css -> base.css -> widget-system.css
    - Career 본문 내부 섹션 간격: widgets/career.css의 --career-layout-gap
    - 위젯 내부 카드/목록/차트: 해당 widgets/<name>.css
    - 모바일 프레임 예외: mobile*.css
@@ -29,7 +29,7 @@
    전체 앱 공통 여백, 폰트, 기본 디자인 시스템
    ============================================================ */
 
-@import "./spacing-tokens.css";
+@import "./layout-tokens.css";
 @import "./fonts.css";
 @import "./base.css";
 
@@ -65,6 +65,16 @@
 
 @import "./theme-surfaces.css";
 
+/* Shared card materials from mobile-web; these files own surface color only. */
+@import "./themes/career-surfaces.css";
+@import "./themes/diary-workspace-surfaces.css";
+@import "./themes/memo-surfaces.css";
+@import "./themes/money-surfaces.css";
+@import "./themes/mood-surfaces.css";
+@import "./themes/settings-surfaces.css";
+@import "./themes/study-surfaces.css";
+@import "./themes/timer-surfaces.css";
+
 
 /* ============================================================
    04. WIDGET COMPONENTS
@@ -99,6 +109,7 @@
 
 @import "./responsive.css";
 @import "./overrides.css";
+@import "./responsive-widgets.css";
 
 
 /* ============================================================
@@ -109,20 +120,6 @@
    ============================================================ */
 
 @import "./mobile.css";
-@import "./mobile-study.css";
-@import "./mobile-calendar.css";
-@import "./mobile-career.css";
-@import "./mobile-memo.css";
-@import "./mobile-money.css";
-@import "./mobile-timer.css";
-
-
-/* 모바일 테마 및 Journal 전용 디자인 */
-
-@import "./mobile-pixel.css";
-@import "./mobile-journal.css";
-@import "./mobile-finish.css";
-@import "./mobile-glass.css";
 
 
 /* ============================================================
@@ -131,9 +128,7 @@
    Desktop / Mobile 테마 디자인 통일
    ============================================================ */
 
-@import "./themes/pixel-desktop-parity.css";
 @import "./themes/pink-diary.css";
-@import "./themes/pixel-widget-headers.css";
 
 
 /* ============================================================
@@ -149,8 +144,8 @@
 /* ============================================================
    09. FINAL SHARED SYSTEMS
 
-   widget-system = widget frame geometry + narrow-grid safety
-   mobile-common = mobile-only layout and touch sizing
+   widget-system = shared widget frame geometry + narrow-grid safety
+   mobile-common = mobile-only geometry and touch sizing
    interaction-polish = motion, focus and reduced-motion behavior
    ============================================================ */
 
@@ -161,10 +156,11 @@
 /*
  * Shared presentation layers from the mobile-web UI work.
  * EN: Keep widget headers in one shared surface and apply the same radius
- *     scale across themes; Pixel Desk then adds its scoped 95CSS bevels.
+ *     scale across themes; Pixel Desk provides its 95CSS bevels in one file.
  * KO: 위젯 제목 표면과 모서리 단계는 공통 규칙으로 통일하고,
  *     Pixel Desk의 95CSS 입체 효과는 해당 테마에만 적용한다.
  */
-@import "./themes/pixel-95css.css";
 @import "./widget-frame-theme.css";
 @import "./widget-radius-consistency.css";
+@import "./mobile-widget-flow.css";
+@import "./floating-surface-effects.css";

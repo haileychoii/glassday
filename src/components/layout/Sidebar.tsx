@@ -37,11 +37,8 @@ type SidebarProps = {
   onSelectTab: (tabId: string) => void;
   onAddTab: () => void;
   onRenameTab: (tabId: string, label: string) => void;
+  onChangeTabIcon: (tabId: string, icon: string, applyToAllThemes: boolean) => void;
   onRemoveTab: (tabId: string) => void;
-  onUpdateTabAppearance: (
-    tabId: string,
-    appearance: { icon: string; background: string; iconSource?: string }
-  ) => void;
 };
 
 /** Sidebar는 배치와 collapse control만 담당하며 Tab interaction은 WorkspaceTabsNav가 담당한다. */
@@ -54,8 +51,8 @@ export const Sidebar = ({
   onSelectTab,
   onAddTab,
   onRenameTab,
+  onChangeTabIcon,
   onRemoveTab,
-  onUpdateTabAppearance,
 }: SidebarProps) => {
   return (
     <aside
@@ -110,8 +107,8 @@ export const Sidebar = ({
           collapsed={collapsed}
           onSelectTab={onSelectTab}
           onRenameTab={onRenameTab}
+          onChangeTabIcon={onChangeTabIcon}
           onRemoveTab={onRemoveTab}
-          onUpdateTabAppearance={onUpdateTabAppearance}
         />
       </div>
     </aside>

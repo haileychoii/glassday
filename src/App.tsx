@@ -19,7 +19,7 @@
  * │  └─ DashboardGrid.tsx
  * ├─ MobileLayout.tsx
  * │  ├─ MobileDashboard.tsx
- * │  └─ MobileWidgetEditor.tsx
+ * │  └─ MobileNavigation.tsx
  * ├─ WidgetRenderer.tsx
  * └─ DetachedWidgetWindow.tsx
  *
@@ -53,7 +53,6 @@ import { MobileLayout } from "./components/layout/MobileLayout";
 /* 02. MOBILE COMPONENTS */
 
 import { MobileDashboard } from "./components/mobile/MobileDashboard";
-import { MobileWidgetEditor } from "./components/mobile/MobileWidgetEditor";
 
 /* 03. SHARED WIDGETS */
 
@@ -121,7 +120,7 @@ import { GLASSDAY_STORAGE_EVENT } from "./lib/glassdayStorage";
 
 /* 11. TYPES */
 
-import type { DashboardLayoutMode } from "./types/workspace";
+import type { DashboardLayoutMode, WorkspaceTabIconChange } from "./types/workspace";
 import type { PopoutWidgetId } from "./lib/widgetPopup";
 
 
@@ -303,7 +302,8 @@ function App() {
     removeWidgetFromActiveTab,
 
     addTab,
-    updateTabAppearance,
+    updateTabIcon,
+    updateTabIcons,
     renameTab,
     removeTab,
   } = useDashboardTabs();
@@ -343,6 +343,18 @@ function App() {
   ---------------------------------------------------------- */
 
   const mobileWidgetLayout = useMobileWidgetLayout(activeTab);
+
+  /* The mobile screen keeps its independent order, visibility, and height
+     settings while rendering the shared WidgetSlot components. */
+  const mobileDashboardTab = useMemo(() => ({
+    ...activeTab,
+    widgetIds: mobileWidgetLayout.visibleWidgetIds,
+    mobileWidgetHeights: Object.fromEntries(
+      Object.entries(mobileWidgetLayout.sizeById).flatMap(([widgetId, size]) =>
+        size.height === null ? [] : [[widgetId, size.height]]
+      )
+    ),
+  }), [activeTab, mobileWidgetLayout.visibleWidgetIds, mobileWidgetLayout.sizeById]);
 
 
   /* ----------------------------------------------------------
@@ -621,7 +633,7 @@ function App() {
      실제 위젯 좌표 저장은 DashboardGrid에서 담당한다.
   ---------------------------------------------------------- */
 
-  const openMobileWidgetEditor = () => {
+  const enterMobileEditMode = () => {
     setMobileEditState({
       activeTabId,
       isMobileWeb,
@@ -629,7 +641,7 @@ function App() {
     });
   };
 
-  const closeMobileWidgetEditor = () => {
+  const leaveMobileEditMode = () => {
     setMobileEditState({
       activeTabId,
       isMobileWeb,
@@ -640,15 +652,36 @@ function App() {
   const handleToggleEditMode = () => {
     if (isMobileWeb) {
       if (mobileEditMode) {
-        closeMobileWidgetEditor();
+        leaveMobileEditMode();
       } else {
-        openMobileWidgetEditor();
+        enterMobileEditMode();
       }
 
       return;
     }
 
     setEditMode((previous) => !previous);
+  };
+
+  const handleChangeTabIcon = (
+    tabId: string,
+    icon: string,
+    applyToAllThemes: boolean
+  ) => {
+    updateTabIcon(tabId, icon, getCurrentTheme(), applyToAllThemes);
+  };
+
+  const handleChangeTabIcons = (changes: WorkspaceTabIconChange[]) => {
+    updateTabIcons(changes);
+  };
+
+  const handleAddMobileTab = (icon: string) => {
+    const newTabId = addTab(icon);
+    setMobileEditState({
+      activeTabId: newTabId,
+      isMobileWeb: true,
+      open: true,
+    });
   };
 
 
@@ -710,29 +743,19 @@ function App() {
               onOpenSettings={() =>
                 setSettingsOpen(true)
               }
-              widgetEditMode={mobileEditMode}
-              onOpenWidgetEditor={openMobileWidgetEditor}
+              onAddTab={handleAddMobileTab}
+              onRenameTab={renameTab}
+              onChangeTabIcons={handleChangeTabIcons}
+              onRemoveTab={removeTab}
+              editMode={mobileEditMode}
+              onToggleEditMode={handleToggleEditMode}
             >
-
-              {mobileEditMode ? (
-
-                /* 모바일 위젯 편집 화면 */
-
-                <MobileWidgetEditor
-                  layout={mobileWidgetLayout}
-                  onClose={closeMobileWidgetEditor}
-                />
-
-              ) : (
-
-                /* 일반 모바일 Dashboard */
-
-                <MobileDashboard
-                  activeTab={activeTab}
-                  layout={mobileWidgetLayout}
-                />
-
-              )}
+              <MobileDashboard
+                activeTab={mobileDashboardTab}
+                editMode={mobileEditMode}
+                onSetWidgetHeight={mobileWidgetLayout.setHeight}
+                onAddWidget={mobileWidgetLayout.addWidget}
+              />
 
             </MobileLayout>
 
@@ -761,8 +784,8 @@ function App() {
               onSelectTab={setActiveTabId}
               onAddTab={addTab}
               onRenameTab={renameTab}
+              onChangeTabIcon={handleChangeTabIcon}
               onRemoveTab={removeTab}
-              onUpdateTabAppearance={updateTabAppearance}
             >
 
               {/* 실제 위젯 배치 및 크기 변경 영역 */}

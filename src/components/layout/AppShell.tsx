@@ -95,11 +95,8 @@ type AppShellProps = {
   onSelectTab: (tabId: string) => void;
   onAddTab: () => void;
   onRenameTab: (tabId: string, label: string) => void;
+  onChangeTabIcon: (tabId: string, icon: string, applyToAllThemes: boolean) => void;
   onRemoveTab: (tabId: string) => void;
-  onUpdateTabAppearance: (
-    tabId: string,
-    appearance: { icon: string; background: string; iconSource?: string }
-  ) => void;
 };
 
 type FramePosition = {
@@ -175,8 +172,8 @@ export const AppShell = ({
   onSelectTab,
   onAddTab,
   onRenameTab,
+  onChangeTabIcon,
   onRemoveTab,
-  onUpdateTabAppearance,
 }: AppShellProps) => {
 
 
@@ -461,8 +458,8 @@ export const AppShell = ({
           onSelectTab={onSelectTab}
           onAddTab={onAddTab}
           onRenameTab={onRenameTab}
+          onChangeTabIcon={onChangeTabIcon}
           onRemoveTab={onRemoveTab}
-          onUpdateTabAppearance={onUpdateTabAppearance}
         />
 
 
@@ -499,6 +496,7 @@ export const AppShell = ({
             onSelectTab={onSelectTab}
             onAddTab={onAddTab}
             onRenameTab={onRenameTab}
+            onChangeTabIcon={onChangeTabIcon}
             onRemoveTab={onRemoveTab}
           />
 
