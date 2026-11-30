@@ -216,6 +216,15 @@
   border-radius: var(--gd-radius-pill);
 }
 
+/* Timer mode/action buttons touch their clipped inner card edges in compact
+   layouts. Matching the card radius on all four corners prevents the first
+   and last buttons from appearing more rounded on just their outside edge. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .timer-floating-window)
+  :is(.timer-widget-mode-button, .timer-widget-primary, .timer-widget-secondary) {
+  border-radius: var(--gd-radius-card) !important;
+}
+
 /* Inline Career status uses the same compact type and symmetrical corners in
    every layout. Pixel Desk resolves the shared radius token to zero. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
