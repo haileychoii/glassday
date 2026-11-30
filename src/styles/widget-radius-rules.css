@@ -225,25 +225,46 @@
   border-radius: var(--gd-radius-card) !important;
 }
 
-/* The status is a compact custom select so Android cannot enlarge its native
-   control text. Adjacent metadata uses the same height and four-corner shape. */
+/* Render the status label separately so mobile browsers cannot enlarge the
+   native select text. The transparent select still handles taps and changes. */
 .career-widget .career-list-meta > .career-status-control {
   position: relative;
   display: flex;
   align-items: center;
-  flex: 0 0 118px;
+  flex: 0 0 106px;
   box-sizing: border-box !important;
   height: 28px !important;
   min-height: 28px !important;
-  width: 118px !important;
-  min-width: 118px !important;
-  max-width: 118px !important;
+  width: 106px !important;
+  min-width: 106px !important;
+  max-width: 106px !important;
   overflow: hidden;
   background: var(--gd-control-bg);
   border: 1px solid var(--gd-control-border);
   border-radius: var(--gd-radius-card) !important;
 }
+.career-widget .career-status-control > .career-status-label {
+  display: block !important;
+  min-width: 0;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 22px 0 8px !important;
+  overflow: hidden;
+  color: hsl(var(--foreground) / .86) !important;
+  font-family: inherit;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: transparent !important;
+  border: 0 !important;
+  -webkit-text-size-adjust: 100%;
+}
 .career-widget .career-status-control > select.career-status-select {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   box-sizing: border-box !important;
   appearance: none !important;
   -webkit-appearance: none !important;
@@ -263,12 +284,13 @@
   border: 0 !important;
   box-shadow: none !important;
   border-radius: var(--gd-radius-card) !important;
+  opacity: 0 !important;
 }
 .career-widget .career-status-control > svg {
   position: absolute;
   right: 8px;
-  width: 14px;
-  height: 14px;
+  width: 12px !important;
+  height: 12px !important;
   pointer-events: none;
   color: hsl(var(--foreground) / .72);
 }

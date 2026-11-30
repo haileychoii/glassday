@@ -1188,6 +1188,9 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
            * 바꾸도록 이벤트 전파를 막는다.
            */}
           <div className="career-status-control">
+            <span className="career-status-label" aria-hidden="true">
+              {item.status}
+            </span>
             <select
               value={item.status}
               onClick={(event) => event.stopPropagation()}
