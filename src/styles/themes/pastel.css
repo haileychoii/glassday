@@ -16,7 +16,7 @@
   --gd-surface-bg: radial-gradient(circle at 10% 0%, hsl(324 88% 88% / 0.3), transparent 44%), radial-gradient(circle at 96% 4%, hsl(190 86% 82% / 0.26), transparent 48%), linear-gradient(145deg, hsl(0 0% 100% / 0.5), hsl(282 72% 94% / 0.26));
   --gd-surface-border: hsl(0 0% 100% / 0.5);
   --gd-surface-shadow: 0 28px 72px -52px hsl(278 38% 36% / 0.3), 0 12px 30px -26px hsl(188 46% 38% / 0.22), inset 0 1px 0 hsl(0 0% 100% / 0.74), inset 1px 0 0 hsl(324 82% 86% / 0.12), inset -1px 0 0 hsl(190 82% 82% / 0.1), inset 0 -1px 0 hsl(267 44% 76% / 0.08);
-  --gd-surface-filter: blur(30px) saturate(150%);
+  --gd-surface-filter: blur(20px) saturate(150%);
   --gd-widget-inner-filter: var(--gd-surface-filter);
   --gd-widget-frame-bg: var(--gd-surface-bg);
   --gd-inner-bg: linear-gradient(145deg, hsl(0 0% 100% / 0.42), hsl(324 74% 92% / 0.2) 52%, hsl(192 72% 90% / 0.17));
