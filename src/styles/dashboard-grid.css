@@ -292,6 +292,24 @@
   border-radius: 999px;
 }
 
+.widget-top-button {
+  position: absolute;
+  top: 14px;
+  right: 50px;
+  z-index: 50;
+  width: 54px;
+  height: 28px;
+  min-width: 54px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 10px;
+  line-height: 1;
+  border-radius: var(--gd-radius-button);
+}
+
 /* =========================================================
    9. Dragging / resizing layer
 ========================================================= */

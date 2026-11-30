@@ -5494,7 +5494,7 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot :is(
   [data-theme="glass-light"], .theme-glass-light,
   [data-theme="glass-dark"], .theme-glass-dark,
   [data-theme="aurora"], .theme-aurora
-) .mobile-layout :is(
+) :is(.mobile-layout, .app-shell-surface) :is(
   .today-focus-hero,
   .today-focus-section,
   .today-focus-block,
@@ -5519,7 +5519,7 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot :is(
   [data-theme="glass-light"], .theme-glass-light,
   [data-theme="glass-dark"], .theme-glass-dark,
   [data-theme="aurora"], .theme-aurora
-) .mobile-layout :is(
+) :is(.mobile-layout, .app-shell-surface) :is(
   .journal-date-nav :is(button, input),
   .journal-summary-toggle,
   .journal-section :is(input, textarea, select),

@@ -1,6 +1,6 @@
 /*
  * Shared mobile widget geometry for every theme.
- * Connected components: MobileDashboard, MobileCareerCard, MobileCalendarCard,
+ * Connected components: MobileDashboard, shared WidgetSlot instances,
  * and GlassCard's widget-frame header/body.
  * Theme styles keep ownership of color, material, font family, and bevels;
  * this final layer owns only spacing, title scale, and alignment.

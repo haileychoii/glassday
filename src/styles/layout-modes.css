@@ -99,6 +99,28 @@
 .app-shell-surface.is-laptop {
   /* KO: 한 모서리만 둥글던 공통 패널 값을 네 모서리에 똑같이 적용한다.
      EN: Shared by overlays.css, command.css and diary-workspace.css. */
+  /* The desktop grid density belongs to widget tokens, not the app frame.
+     Keep the Laptop shell compact while sharing widget spacing with Wide. */
+  --gd-widget-gap-tight: var(--gd-space-sm);
+  --gd-widget-gap: var(--gd-space-md);
+  --gd-widget-shell-pad-x: var(--gd-widget-frame-pad-x);
+  --gd-widget-shell-pad-bottom: var(--gd-widget-frame-pad-bottom);
+  --gd-widget-header-anchor-y: var(--gd-widget-frame-header-y);
+  --gd-widget-content-gap-top: var(--gd-widget-frame-content-gap-top);
+  --gd-widget-header-row-min-height: 34px;
+  --gd-widget-pad-x: var(--gd-widget-shell-pad-x);
+  --gd-widget-pad-y: var(--gd-widget-shell-pad-bottom);
+  --gd-widget-header-pad-top: var(--gd-widget-header-anchor-y);
+  --gd-widget-header-pad-bottom: var(--gd-widget-desktop-header-bottom);
+  --gd-widget-header-gap: var(--gd-space-md);
+  --gd-widget-title-gap: var(--gd-space-xs);
+  --gd-widget-stack-gap: var(--gd-space-md);
+  --gd-widget-panel-pad: 10px;
+  --gd-widget-section-gap: var(--gd-space-sm);
+  --gd-widget-section-margin-y: var(--gd-space-sm);
+  --gd-widget-content-start-margin: var(--gd-space-lg);
+  --gd-widget-section-title-bottom: var(--gd-space-sm);
+  --gd-control-height-md: 32px;
   /* Laptop/Tauri uses the available canvas for widgets. The old 18px side
      padding was added on top of the main padding and made every widget look
      inset from the window by an unnecessarily wide frame.

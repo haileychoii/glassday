@@ -15,8 +15,6 @@ import { widgetRegistry } from "../../constants/widgets";
 
 import { WidgetSlot } from "../widgets/WidgetSlot";
 
-import { MobileCalendarCard } from "./MobileCalendarCard";
-import { MobileCareerCard } from "./MobileCareerCard";
 
 export const MobileDashboard = ({
   activeTab,
@@ -161,13 +159,10 @@ export const MobileDashboard = ({
             aria-label={widgetLabel}
             style={widgetStyle}
           >
-            {id === "calendar" ? (
-              <MobileCalendarCard />
-            ) : id === "career" ? (
-              <MobileCareerCard />
-            ) : (
-              <WidgetSlot widgetId={id} />
-            )}
+            {/* The same Calendar/Career instance is reattached here by
+                WidgetSlot; its data and in-progress edits survive layout
+                changes instead of being duplicated in mobile-only cards. */}
+            <WidgetSlot widgetId={id} />
             {editMode && (
               <div
                 className="mobile-widget-size-controls"
