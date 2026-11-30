@@ -315,3 +315,12 @@
   line-height: 1.2 !important;
   border-radius: var(--gd-radius-card) !important;
 }
+
+/* Chart geometry must keep its own silhouette. The donut's center is a circle
+   inside the SVG ring, while store tracks and fills are rounded bars. */
+.money-widget .money-donut-center {
+  border-radius: 50% !important;
+}
+.money-widget :is(.money-store-track, .money-store-fill) {
+  border-radius: var(--gd-radius-control) !important;
+}
