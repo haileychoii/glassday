@@ -168,3 +168,11 @@
   .alert-center-title-row > span {
   border-radius: var(--gd-radius-pill) !important;
 }
+
+/* Portal forms must use the same shape rules as forms inside dashboard slots. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.career-floating-window, .floating-window, .calendar-full-view-layer)
+  :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    textarea, select, button, .career-job-image-add) {
+  border-radius: var(--gd-radius-control) !important;
+}
