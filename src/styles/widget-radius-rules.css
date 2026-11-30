@@ -134,6 +134,14 @@
   border-radius: var(--gd-radius-circle);
 }
 
+/* Habit completion is a circular checkbox in rounded themes. Pixel Desk keeps
+   it square because its shared circle token is deliberately zero. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot)
+  .habit-tracker__check {
+  border-radius: var(--gd-radius-circle);
+}
+
 /* Mobile widget edit controls use the same control radius as widget buttons. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   .mobile-widget-size-controls .mobile-widget-move-top {
