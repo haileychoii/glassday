@@ -172,8 +172,8 @@ export const WorkspaceTabsNav = ({
               type="button"
               onClick={() => onSelectTab(tab.id)}
               className="sidebar-tab-main"
+              aria-label={tab.label}
               title={collapsed ? tab.label : undefined}
-              aria-label={collapsed ? tab.label : undefined}
             >
               <span className="sidebar-tab-icon">
                 <WorkspaceTabIcon

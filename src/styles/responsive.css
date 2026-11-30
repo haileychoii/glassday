@@ -629,6 +629,29 @@ main {
   }
 }
 
+/* Landscape phone/tablet shell: keep workspace icons as the navigation,
+   without repeating names such as "Workspaces" and "Home" beside them.
+   This only affects short landscape viewports; normal laptop/desktop sidebars
+   retain their readable labels. WorkspaceTabsNav keeps an accessible name. */
+@media (orientation: landscape) and (max-height: 600px) {
+  .app-mode-stage .sidebar-section-title,
+  .app-mode-stage .sidebar-tab-label,
+  .app-mode-stage .topbar-mobile-workspaces .sidebar-tab-label {
+    display: none !important;
+  }
+
+  .app-mode-stage .sidebar-tab-main {
+    justify-content: center;
+    gap: 0;
+  }
+
+  .app-mode-stage .topbar-mobile-workspaces .sidebar-tab-main {
+    width: 38px;
+    min-width: 38px;
+    padding-inline: 0;
+  }
+}
+
 /* =========================================================
    6. 430 이하: Very small mobile
 ========================================================= */
