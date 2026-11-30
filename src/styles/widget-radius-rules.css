@@ -127,6 +127,14 @@
   border-radius: var(--gd-radius-circle);
 }
 
+/* Mood scores are wide controls, not circular dots. Keep their corners in
+   the control scale across desktop and mobile; Pixel's token remains 0px. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window)
+  .mood-widget .mood-dot {
+  border-radius: var(--gd-radius-control) !important;
+}
+
 /* The focus dial is a circular instrument inside the timer widget, not a card. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   :is(.dashboard-grid-item, .mobile-widget-slot)
