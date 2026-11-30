@@ -17,8 +17,8 @@
   html.theme-aurora, body.theme-aurora
 ) :is(.glass-card, .career-widget, .mobile-career-card, .mobile-calendar-card) {
   background: var(--gd-surface-bg, rgb(255 255 255 / 0.16)) !important;
-  backdrop-filter: blur(48px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(48px) saturate(160%) !important;
+  backdrop-filter: blur(64px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(64px) saturate(160%) !important;
 }
 
 /* Lightning CSS can keep only Safari's prefixed declaration when both forms
@@ -38,7 +38,7 @@
     html.theme-aurora, body.theme-aurora
   ) :is(.glass-card, .career-widget, .mobile-career-card, .mobile-calendar-card) {
     background: var(--gd-surface-bg, rgb(255 255 255 / 0.16)) !important;
-    backdrop-filter: blur(48px) saturate(160%) !important;
+    backdrop-filter: blur(64px) saturate(160%) !important;
   }
 }
 
