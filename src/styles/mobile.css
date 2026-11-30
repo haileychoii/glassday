@@ -3377,7 +3377,13 @@ body:has(.mobile-layout)
 body:has(.mobile-layout)
 .memo-floating-body.is-window-list-hidden
 > .memo-workspace {
-  display: flex;
+  display: grid;
+
+  grid-template-rows:
+    auto
+    auto
+    auto
+    minmax(160px, 1fr);
 
   grid-column: 1;
   grid-row: 1;
@@ -3389,7 +3395,7 @@ body:has(.mobile-layout)
   min-height: 0;
 
   padding: 8px;
-  gap: 6px;
+  gap: 8px;
 
   overflow: hidden;
 }
@@ -3550,13 +3556,13 @@ body:has(.mobile-layout)
 body:has(.mobile-layout)
 .memo-floating-window
 .memo-editor {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
 
   width: 100%;
-  height: auto;
+  height: 100%;
   max-height: none;
 
-  min-height: 96px;
+  min-height: 0;
 
   margin: 0;
   padding: 12px;
