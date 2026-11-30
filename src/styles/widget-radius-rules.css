@@ -324,3 +324,11 @@
 .money-widget :is(.money-store-track, .money-store-fill) {
   border-radius: var(--gd-radius-control) !important;
 }
+
+/* Study subject colors are narrow bars, not oval dots. Keep their four
+   corners lightly rounded; Pixel Desk's zero control radius stays square. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .study10-planner
+  :is(.study10-subject-dot, .study10-task-color) {
+  border-radius: min(2px, var(--gd-radius-control)) !important;
+}
