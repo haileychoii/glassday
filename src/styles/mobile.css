@@ -6472,7 +6472,9 @@ html[data-theme] body .settings-theme-card {
 
 /* Aurora shares the mobile frosted-glass strength with Glass Light/Dark. */
 :is(html, body):is([data-theme="aurora"], .theme-aurora) .mobile-layout {
-  --gd-surface-bg: linear-gradient(145deg, rgb(45 57 88 / 0.16), rgb(12 16 30 / 0.08));
+  /* Match the desktop Aurora card tint so the same wallpaper remains visible
+     through mobile widgets without washing out their text. */
+  --gd-surface-bg: linear-gradient(145deg, rgb(22 28 49 / 0.14), rgb(10 14 28 / 0.07));
   --gd-inner-bg: linear-gradient(145deg, rgb(46 57 88 / 0.12), rgb(12 17 32 / 0.08));
   --gd-surface-filter: blur(64px) saturate(165%);
   --mobile-glass-control-bg: var(--aurora-control-bg);
