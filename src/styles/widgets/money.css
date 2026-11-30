@@ -1513,3 +1513,34 @@ body.theme-retro .money-detail-card {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
+
+/* The full-view portal needs a definite viewport-sized host: size containment
+   otherwise collapses the Money card after it leaves its dashboard slot. */
+.money-full-view-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482500;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  overflow: hidden;
+  isolation: isolate;
+}
+.money-full-view-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.money-full-view-layer > .money-widget {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  border-radius: var(--gd-radius-widget);
+}
+.money-full-view-layer .money-section-tabs { flex-shrink: 0; }
+.money-full-view-layer .money-detail { min-width: 0; }

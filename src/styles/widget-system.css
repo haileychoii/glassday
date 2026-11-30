@@ -78,7 +78,7 @@
 /* This frame contract applies to the desktop shell at every supported window
    width. Portrait phone UI has no dashboard-grid-item and uses mobile-shared-layout.css. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer)
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
     > :is(.glass-card, .widget-frame, .career-widget) {
     box-sizing: border-box !important;
     width: 100% !important;
@@ -97,7 +97,7 @@
   }
 
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer)
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
     > .glass-card.widget-frame {
     position: relative !important;
     display: grid !important;
@@ -106,7 +106,7 @@
   }
 
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer)
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
     > :is(.glass-card, .widget-frame, .career-widget)
     > :where(.glass-card-header, .widget-card-header, .widget-frame__header) {
     box-sizing: border-box !important;
@@ -128,7 +128,7 @@
   }
 
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer)
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
     > :is(.glass-card, .widget-frame, .career-widget)
     > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
     > :where(.glass-card-title-group, .widget-card-title-group, .widget-frame__title-group) {
@@ -145,7 +145,7 @@
   }
 
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer)
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
     > :is(.glass-card, .widget-frame, .career-widget)
     > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
     :where(.glass-card-copy, .widget-card-copy, .widget-frame__copy) {
@@ -161,7 +161,7 @@
   }
 
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer)
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
     > :is(.glass-card, .widget-frame, .career-widget)
     > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
     :where(.glass-card-icon, .widget-card-icon, .widget-frame__icon) {
@@ -177,7 +177,7 @@
   }
 
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer)
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
     > :is(.glass-card, .widget-frame, .career-widget)
     > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
     :where(.glass-card-title, .widget-card-title, .widget-frame__title) {
@@ -192,7 +192,7 @@
   }
 
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer)
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
     > :is(.glass-card, .widget-frame, .career-widget)
     > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
     :where(.glass-card-subtitle, .widget-card-subtitle, .widget-frame__subtitle) {
@@ -208,7 +208,7 @@
   }
 
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer)
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
     > :is(.glass-card, .widget-frame, .career-widget)
     > :where(.glass-card-body, .widget-card-body, .widget-frame__body, .career-widget__body) {
     box-sizing: border-box !important;
@@ -222,7 +222,7 @@
   }
 
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer)
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
     > :is(.glass-card, .widget-frame, .career-widget)
     > :where(.glass-card-actions, .widget-frame__actions) {
     min-width: 0 !important;
@@ -233,7 +233,7 @@
   }
 
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer)
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
     > :is(.glass-card, .widget-frame, .career-widget)
     > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
     :where(.glass-icon-box, .glass-card-icon, .widget-card-icon, .widget-frame__icon) svg {
@@ -242,7 +242,7 @@
   }
 
   :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer)
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
     > :is(.glass-card, .widget-frame, .career-widget)
     > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
     :is(.glass-card-actions, .widget-frame__actions)
@@ -257,7 +257,7 @@
   }
 
   :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer)
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
     > :is(.glass-card, .widget-frame, .career-widget)
     > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
     :is(.glass-card-actions, .widget-frame__actions)
