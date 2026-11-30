@@ -139,3 +139,17 @@
   .mobile-widget-size-controls .mobile-widget-move-top {
   border-radius: var(--gd-radius-control);
 }
+
+/* Shell actions sit outside widget slots and need their own shape contract.
+   Pixel Desk consumes the same tokens with zero radius. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .mobile-layout :is(.mobile-header-actions button, .mobile-navigation-action,
+    .mobile-navigation-capture, .mobile-navigation-item) {
+  border-radius: var(--gd-radius-card) !important;
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.mobile-widget-slot, .calendar-full-view-layer)
+  :is(.today-focus-empty, .today-focus-alert, .today-focus-dday) {
+  border-radius: var(--gd-radius-card);
+}
