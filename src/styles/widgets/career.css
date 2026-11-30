@@ -438,6 +438,20 @@
   cursor: pointer;
 }
 
+/* Inline status is a compact list control, not a full-size form field. */
+html body .career-widget .career-status-select,
+html body .mobile-layout .career-status-select {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 2px 22px 2px 8px !important;
+  width: auto !important;
+  min-width: 92px;
+  max-width: 132px;
+}
+
 .career-posting-link {
   padding: 0 7px;
   display: inline-flex;
