@@ -153,3 +153,18 @@
   :is(.today-focus-empty, .today-focus-alert, .today-focus-dday) {
   border-radius: var(--gd-radius-card);
 }
+
+/* Named surfaces without a generic -card/-panel suffix still belong to the
+   same shape system in both narrow laptop cards and the mobile layout. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window)
+  :is(.study10-timer, .study10-date-control, .alert-center-icon,
+    .today-focus-empty, .today-focus-alert) {
+  border-radius: var(--gd-radius-card) !important;
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window)
+  .alert-center-title-row > span {
+  border-radius: var(--gd-radius-pill) !important;
+}
