@@ -24,7 +24,8 @@ export type WorkspaceIconCollectionId =
   | "emoji-nature"
   | "emoji-food-travel"
   | "emoji-objects"
-  | "outline-icons";
+  | "outline-icons"
+  | "glassday-icons";
 
 export type WorkspaceIconChoice = {
   id: string;
@@ -118,6 +119,34 @@ const outlineIconChoices: WorkspaceIconChoice[] = [
   { id: "outline-memo", src: "outline:memo", label: "메모 선 아이콘" },
   { id: "outline-life", src: "outline:life", label: "라이프 선 아이콘" },
 ];
+
+/**
+ * The three matching Glassday icon sheets are sliced into individual
+ * transparent WebP files in public/workspace-icons/glassday/. Labels follow
+ * the Drive sheets in order, then each sheet left-to-right and top-to-bottom.
+ */
+const glassdayIconLabels = [
+  "홈", "달력", "완료 체크", "알림 종", "설정",
+  "폴더", "검색", "클라우드 업로드", "클라우드 다운로드", "별",
+  "북마크", "하트", "반짝이", "별 반짝이", "링크",
+  "메일", "말풍선", "시계", "새로고침", "조절 슬라이더",
+  "잠금", "열쇠", "원형 차트", "막대 그래프", "체크리스트",
+  "오팔 하트", "반짝이", "초승달", "구름", "토성",
+  "리본", "하트 편지", "하트 달력", "체크리스트", "알림 종",
+  "폴더", "검색", "재생", "일시 정지", "새로고침",
+  "와이파이", "위치", "홈", "설정", "잠금",
+  "조절 슬라이더", "배터리", "막대 그래프", "말풍선", "네잎클로버",
+  "홈", "달력", "폴더", "별", "알림 종",
+  "검색", "설정", "하트", "재생", "일시 정지",
+  "메일", "말풍선", "구름", "초승달", "해",
+  "북마크", "완료 체크", "스위치", "배터리", "와이파이",
+  "다운로드", "업로드", "새로고침", "추가", "닫기",
+];
+
+const glassdayIconChoices = namedIcons(
+  "glassday-icons",
+  glassdayIconLabels.map((label, index) => ({ number: index + 1, label }))
+);
 
 /*
  * Icons from the latest Drive upload are cut from their original 5 × 5 sheets
@@ -553,6 +582,7 @@ const curatedWorkspaceIconCollections: Record<WorkspaceIconCollectionId, Workspa
   // recropped around the complete original artwork.
   "emoji-objects": emojiSheet("emoji-objects", "생활·기호", 140),
   "outline-icons": outlineIconChoices,
+  "glassday-icons": glassdayIconChoices,
 };
 
 type AssetCollectionId = Exclude<WorkspaceIconCollectionId, "outline-icons">;

@@ -41,6 +41,7 @@ const collections: Array<{
   { id: "emoji-food-travel", label: "음식·이동" },
   { id: "emoji-objects", label: "생활·기호" },
   { id: "outline-icons", label: "기본 선" },
+  { id: "glassday-icons", label: "Glassday" },
 ];
 
 type WorkspaceIconPickerProps = {
