@@ -121,14 +121,16 @@ body.theme-glass-light {
     0 34px 110px -72px rgb(0 0 0 / 0.42),
     inset 0 1px 0 rgb(255 255 255 / 0.46);
 
-  --gd-surface-bg: linear-gradient(145deg, rgb(255 255 255 / 0.24), rgb(255 255 255 / 0.09));
+  /* Use the mobile glass recipe as the one shared surface across widths. */
+  --gd-surface-bg: linear-gradient(145deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.08));
   --gd-surface-border: rgb(255 255 255 / 0.34);
   --gd-surface-shadow:
     0 18px 48px rgb(20 24 40 / 0.14),
     inset 0 1px 0 rgb(255 255 255 / 0.48);
 
-  --gd-inner-bg: rgb(255 255 255 / 0.16);
+  --gd-inner-bg: linear-gradient(145deg, rgb(255 255 255 / 0.12), rgb(235 243 255 / 0.08));
   --gd-inner-border: rgb(255 255 255 / 0.26);
+  --gd-surface-filter: blur(64px) saturate(165%);
   --gd-control-bg: rgb(255 255 255 / 0.2);
   --gd-control-border: rgb(255 255 255 / 0.32);
   --gd-control-active-bg: rgb(255 255 255 / 0.5);
@@ -149,7 +151,7 @@ body.theme-glass-dark {
     0 44px 130px -72px rgb(0 0 0 / 0.72),
     inset 0 1px 0 rgb(255 255 255 / 0.18);
 
-  --gd-surface-bg: linear-gradient(145deg, rgb(255 255 255 / 0.13), rgb(8 12 20 / 0.18));
+  --gd-surface-bg: linear-gradient(145deg, rgb(40 47 65 / 0.16), rgb(10 14 25 / 0.08));
   --gd-surface-border: rgb(255 255 255 / 0.18);
   --gd-surface-shadow:
     0 24px 68px rgb(0 0 0 / 0.36),
@@ -162,10 +164,11 @@ body.theme-glass-dark {
   --gd-inner-bg:
     linear-gradient(
       145deg,
-      rgb(255 255 255 / 0.16),
-      rgb(214 225 246 / 0.09)
+      rgb(255 255 255 / 0.12),
+      rgb(10 15 30 / 0.08)
     );
   --gd-inner-border: rgb(225 234 255 / 0.2);
+  --gd-surface-filter: blur(64px) saturate(165%);
   --gd-control-bg: rgb(255 255 255 / 0.13);
   --gd-control-border: rgb(225 234 255 / 0.2);
   --gd-control-active-bg: rgb(255 255 255 / 0.24);
@@ -265,34 +268,23 @@ body[data-theme="glass-dark"] {
 }
 
 html[data-theme="glass-light"] .bg-glass-gradient,
-body[data-theme="glass-light"] .bg-glass-gradient,
-html[data-theme="glass-dark"] .bg-glass-gradient,
-body[data-theme="glass-dark"] .bg-glass-gradient {
-  background:
-    linear-gradient(135deg, rgb(10 12 18 / 0.1), rgb(10 12 18 / 0.42)),
-    url("/glass-background/glass2.jpg") center / cover no-repeat !important;
+body[data-theme="glass-light"] .bg-glass-gradient {
+  background: url("/glass-background/mobile-glass-light.jpg") center / cover no-repeat !important;
 }
 
 html[data-theme="glass-light"] .bg-glass-gradient::after,
 body[data-theme="glass-light"] .bg-glass-gradient::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 18% 8%, rgb(255 255 255 / 0.5), transparent 32%),
-    linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.04));
+  content: none;
+}
+
+html[data-theme="glass-dark"] .bg-glass-gradient,
+body[data-theme="glass-dark"] .bg-glass-gradient {
+  background: url("/glass-background/darkbackground1.jpg") center / cover no-repeat !important;
 }
 
 html[data-theme="glass-dark"] .bg-glass-gradient::after,
 body[data-theme="glass-dark"] .bg-glass-gradient::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 16% 8%, rgb(120 170 255 / 0.2), transparent 34%),
-    linear-gradient(180deg, rgb(6 8 14 / 0.22), rgb(6 8 14 / 0.58));
+  content: none;
 }
 
 html.desktop-transparent[data-theme="glass-light"] body,

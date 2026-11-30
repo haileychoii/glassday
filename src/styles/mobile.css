@@ -6437,32 +6437,27 @@ html[data-theme] body .settings-theme-card {
  */
 
 :is(html, body):is([data-theme="glass-light"], .theme-glass-light) .mobile-layout {
-  /* Glass material comes from theme-surfaces.css at every viewport size. */
-  --gd-surface-bg: linear-gradient(145deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.08));
-  --gd-inner-bg: linear-gradient(145deg, rgb(255 255 255 / 0.12), rgb(235 243 255 / 0.08));
-  --gd-surface-filter: blur(64px) saturate(165%);
+  /* Keep the shared .bg-glass-gradient wallpaper visible behind mobile widgets. */
   --mobile-glass-control-bg: var(--gd-control-bg);
   --mobile-glass-control-border: var(--gd-control-border);
   --mobile-glass-nav-icon-bg: var(--gd-control-bg);
   --mobile-glass-nav-icon-border: var(--gd-control-border);
   --mobile-glass-nav-icon-active-bg: var(--gd-control-active-bg);
   --mobile-glass-nav-icon-active-border: var(--gd-control-border);
-  background: url("/glass-background/mobile-glass-light.jpg") center / cover no-repeat !important;
+  background: transparent !important;
+  background-image: none !important;
 }
 
 :is(html, body):is([data-theme="glass-dark"], .theme-glass-dark) .mobile-layout {
-  /* Glass material comes from theme-surfaces.css at every viewport size. */
-  --gd-surface-bg: linear-gradient(145deg, rgb(40 47 65 / 0.16), rgb(10 14 25 / 0.08));
-  --gd-inner-bg: linear-gradient(145deg, rgb(255 255 255 / 0.12), rgb(10 15 30 / 0.08));
-  --gd-surface-filter: blur(64px) saturate(165%);
+  /* Keep the shared .bg-glass-gradient wallpaper visible behind mobile widgets. */
   --mobile-glass-control-bg: var(--gd-control-bg);
   --mobile-glass-control-border: var(--gd-control-border);
   --mobile-glass-nav-icon-bg: var(--gd-control-bg);
   --mobile-glass-nav-icon-border: var(--gd-control-border);
   --mobile-glass-nav-icon-active-bg: var(--gd-control-active-bg);
   --mobile-glass-nav-icon-active-border: var(--gd-control-border);
-  background:
-    url("/glass-background/darkbackground1.jpg") center / cover no-repeat !important;
+  background: transparent !important;
+  background-image: none !important;
 }
 
 /* Aurora shares the mobile frosted-glass strength with Glass Light/Dark. */
