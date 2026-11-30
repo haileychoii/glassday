@@ -168,7 +168,10 @@
   /* Wide dashboard canvas
      main pad + shell pad is the actual distance from topbar/sidebar to widgets.
      Wide 여백은 아래 다섯 값만 조절하면 되고 위젯 개별 margin은 건드리지 않는다. */
-  --gd-shell-pad-x: clamp(24px, 5.8vw, 112px);
+  /* Keep the 12-column dashboard close to the available window edges.
+     The old 5.8vw/112px cap left large empty gutters beside the grid on wide
+     screens. Mobile and Laptop modes may still override this shell token. */
+  --gd-shell-pad-x: clamp(16px, 2.4vw, 36px);
   --gd-shell-pad-top: 10px;
   --gd-shell-pad-bottom: 24px;
   --gd-main-pad-x: 4px;
