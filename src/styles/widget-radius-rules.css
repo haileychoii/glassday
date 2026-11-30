@@ -241,7 +241,7 @@
   overflow: hidden;
   background: var(--gd-control-bg);
   border: 1px solid var(--gd-control-border);
-  border-radius: var(--gd-radius-control) !important;
+  border-radius: var(--gd-radius-card) !important;
 }
 .career-widget .career-status-control > select.career-status-select {
   box-sizing: border-box !important;
@@ -262,7 +262,7 @@
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
-  border-radius: inherit !important;
+  border-radius: var(--gd-radius-card) !important;
 }
 .career-widget .career-status-control > svg {
   position: absolute;
@@ -279,5 +279,5 @@
   padding: 0 7px !important;
   font-size: 10px !important;
   line-height: 1.2 !important;
-  border-radius: var(--gd-radius-control) !important;
+  border-radius: var(--gd-radius-card) !important;
 }
