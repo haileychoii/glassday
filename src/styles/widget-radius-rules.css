@@ -164,6 +164,15 @@
   border-radius: var(--gd-radius-card) !important;
 }
 
+/* The primary Add action and Money's square header actions need a visibly
+   softer corner than ordinary controls. Pixel Desk resolves this token to 0. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.mobile-layout .mobile-navigation-action,
+    .mobile-layout .money-widget .money-widget-actions > button,
+    .dashboard-grid-item .money-widget .money-widget-actions > button) {
+  border-radius: var(--gd-radius-app) !important;
+}
+
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   :is(.mobile-widget-slot, .calendar-full-view-layer)
   :is(.today-focus-empty, .today-focus-alert, .today-focus-dday) {
