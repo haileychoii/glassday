@@ -186,7 +186,6 @@
   width: 4px;
   min-width: 4px;
   align-self: stretch;
-  border-radius: 99px;
 }
 
 .today-focus-dday {
@@ -246,5 +245,4 @@
   background: var(--gd-widget-panel-bg);
   border: 1px solid var(--gd-widget-panel-border);
   box-shadow: var(--gd-widget-panel-shadow);
-  border-radius: var(--gd-radius-card, 12px);
 }

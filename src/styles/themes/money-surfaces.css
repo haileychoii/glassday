@@ -14,17 +14,6 @@
   color: hsl(var(--foreground) / 0.82);
 }
 
-.money-action-button,
-.money-secondary-button,
-.money-danger-button,
-.money-submit-button {
-  border-radius: 7px;
-}
-
-.money-icon-button {
-  border-radius: 7px;
-}
-
 .money-action-button:hover,
 .money-icon-button:hover,
 .money-text-button:hover,
@@ -50,17 +39,12 @@
   border-color: hsl(352 78% 70% / 0.35);
 }
 
-.money-text-button {
-  border-radius: 6px;
-}
-
 .money-kicker {
   color: hsl(var(--muted-foreground) / 0.72);
 }
 
 .money-empty {
   border: 1px dashed hsl(var(--border) / 0.78);
-  border-radius: 8px;
   color: hsl(var(--muted-foreground) / 0.76);
   background: var(--gd-widget-panel-bg, hsl(var(--card) / 0.62));
 }
@@ -71,7 +55,6 @@
 .money-recent-panel,
 .money-detail-card {
   border: 1px solid var(--gd-widget-panel-border, hsl(var(--border) / 0.72));
-  border-radius: 9px;
   background: var(--gd-widget-panel-bg, hsl(var(--card) / 0.76));
   box-shadow: var(--gd-widget-panel-shadow, none);
 }
@@ -91,7 +74,6 @@
 }
 
 .money-budget-mini {
-  border-radius: 8px;
   background: hsl(var(--muted) / 0.5);
   border: 1px solid hsl(var(--border) / 0.62);
 }
@@ -101,12 +83,10 @@
 }
 
 .money-budget-track {
-  border-radius: 4px;
   background: hsl(var(--muted) / 0.72);
 }
 
 .money-budget-fill {
-  border-radius: inherit;
   background: hsl(var(--primary) / 0.72);
 }
 
@@ -132,7 +112,6 @@
 }
 
 .money-donut-center {
-  border-radius: 999px;
   background: var(--gd-widget-panel-bg, hsl(var(--card)));
   border: 1px solid var(--gd-widget-panel-border, hsl(var(--border) / 0.72));
 }
@@ -142,7 +121,6 @@
 }
 
 .money-category-row {
-  border-radius: 7px;
   background: var(--gd-widget-panel-bg, hsl(var(--card) / 0.68));
   border: 1px solid var(--gd-widget-panel-border, hsl(var(--border) / 0.64));
 }
@@ -159,7 +137,6 @@
 }
 
 .money-color-dot {
-  border-radius: 999px;
   background: var(--money-color);
   box-shadow: none;
 }
@@ -169,12 +146,10 @@
 }
 
 .money-store-track {
-  border-radius: 4px;
   background: hsl(var(--muted) / 0.72);
 }
 
 .money-store-fill {
-  border-radius: inherit;
   background: var(--money-bar-fill, hsl(var(--primary) / 0.42));
 }
 
@@ -185,12 +160,7 @@
   -webkit-backdrop-filter: none;
 }
 
-.money-section-tab {
-  border-radius: 6px;
-}
-
 .money-period-control {
-  border-radius: 8px;
   background: var(--gd-widget-panel-bg, hsl(var(--card) / 0.72));
   border: 1px solid var(--gd-widget-panel-border, hsl(var(--border) / 0.68));
 }
@@ -200,7 +170,6 @@
 }
 
 .money-period-custom input {
-  border-radius: 6px;
   border: 1px solid hsl(var(--border) / 0.72);
   background: var(--gd-widget-control-bg, hsl(var(--card)));
   color: hsl(var(--foreground) / 0.82);
@@ -238,16 +207,10 @@
 .money-budget-editor input,
 .money-purchase-dialog input,
 .money-purchase-dialog select {
-  border-radius: 6px;
   border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.78));
   background: var(--gd-widget-control-bg, hsl(var(--card)));
   color: hsl(var(--foreground) / 0.82);
   outline: none;
-}
-
-.money-quick-add button,
-.money-pill {
-  border-radius: 6px;
 }
 
 .money-date-heading {
@@ -255,7 +218,6 @@
 }
 
 .money-transaction-row {
-  border-radius: 7px;
   background: var(--gd-widget-panel-bg, hsl(var(--card) / 0.66));
   border: 1px solid var(--gd-widget-panel-border, hsl(var(--border) / 0.66));
 }
@@ -268,10 +230,6 @@
   background: hsl(var(--muted) / 0.54);
 }
 
-.money-transaction-mark {
-  border-radius: 999px;
-}
-
 .money-transaction-copy span {
   color: hsl(var(--muted-foreground) / 0.72);
 }
@@ -281,7 +239,6 @@
 }
 
 .money-wishlist-card {
-  border-radius: 8px;
   background: var(--gd-widget-panel-bg, hsl(var(--card) / 0.7));
   border: 1px solid var(--gd-widget-panel-border, hsl(var(--border) / 0.68));
 }
@@ -293,7 +250,6 @@
 
 .money-wishlist-image,
 .money-image-empty {
-  border-radius: 6px;
   background: hsl(var(--muted) / 0.62);
   border: 1px solid hsl(var(--border) / 0.72);
   color: hsl(var(--muted-foreground) / 0.72);
@@ -315,14 +271,12 @@
 }
 
 .money-purchase-dialog {
-  border-radius: 10px;
   border: 1px solid hsl(var(--border) / 0.78);
   background: var(--gd-widget-panel-bg, hsl(var(--card)));
   box-shadow: 0 10px 32px hsl(0 0% 0% / 0.16);
 }
 
 .money-recurring-row {
-  border-radius: 8px;
   background: var(--gd-widget-panel-bg, hsl(var(--card) / 0.7));
   border: 1px solid var(--gd-widget-panel-border, hsl(var(--border) / 0.68));
 }
@@ -332,53 +286,21 @@
 }
 
 @container money-widget (max-width: 420px) {
-
-  .money-summary-panel,
-  .money-budget-panel,
-  .money-visual-panel,
-  .money-recent-panel {
-    border-radius: 15px;
-  }
 }
 
 @container money-widget (max-height: 360px) {
-
-  .money-summary-panel,
-  .money-budget-panel,
-  .money-visual-panel,
-  .money-recent-panel {
-    border-radius: 14px;
-  }
 }
 
 @container money-widget (max-height: 360px) {
-
-  .money-budget-mini {
-    border-radius: 13px;
-  }
 }
 
 @container money-detail-panel (max-width: 560px) {
-
-  .money-detail-card {
-    border-radius: 15px;
-  }
 }
 
 @container money-detail-panel (max-height: 460px) {
-
-  .money-detail-card {
-    border-radius: 14px;
-  }
 }
 
 @container money-detail-panel (max-width: 430px) {
-
-  .money-summary-card,
-  .money-wishlist-card,
-  .money-transaction-row {
-    border-radius: 13px;
-  }
 }
 
 html[data-theme="glass-dark"] .money-purchase-dialog,
@@ -398,7 +320,6 @@ html[data-theme="retro"] .money-detail-card,
 body[data-theme="retro"] .money-detail-card,
 html.theme-retro .money-detail-card,
 body.theme-retro .money-detail-card {
-  border-radius: 0;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }

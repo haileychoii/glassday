@@ -468,27 +468,6 @@
 
 /* Pixel Desk / Retro의 직각 Settings Card */
 
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html[data-theme="retro"],
-  body[data-theme="retro"],
-  html.theme-retro,
-  body.theme-retro
-)
-:is(
-  .settings-theme-card,
-  .settings-theme-preview,
-  .settings-action-card,
-  .settings-backup-button,
-  .settings-reset-button
-) {
-  border-radius: 0 !important;
-}
-
-
 /* ============================================================
    02. SETTINGS RESPONSIVE LAYOUT
 

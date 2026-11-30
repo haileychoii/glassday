@@ -465,7 +465,6 @@ html[data-theme="retro"] .calendar-view-button,
 body[data-theme="retro"] .calendar-view-button,
 html.theme-retro .calendar-view-button,
 body.theme-retro .calendar-view-button {
-  border-radius: 0;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }

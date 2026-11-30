@@ -34,7 +34,6 @@
 /* 01. Journal 전용 설정값. Figma에서도 같은 토큰으로 매핑 가능. */
 .daily-journal-widget {
   --journal-gap: 8px;
-  --journal-radius: var(--gd-radius-card, 12px);
   --journal-panel: var(--gd-widget-panel-bg, hsl(var(--card)));
   --journal-panel-border: var(--gd-widget-panel-border, hsl(var(--border)));
   --journal-panel-shadow: var(--gd-widget-panel-shadow, none);
@@ -99,7 +98,6 @@
   height: 30px;
   min-width: 0;
   border: 1px solid var(--journal-control-border);
-  border-radius: var(--gd-radius-button, 8px);
   background: var(--journal-control);
   color: var(--journal-text);
 }
@@ -133,7 +131,6 @@
   min-height: 48px;
   padding: 7px 9px;
   border: 1px solid var(--journal-panel-border);
-  border-radius: var(--journal-radius);
   background: var(--journal-panel);
   box-shadow: var(--journal-panel-shadow);
   display: grid;
@@ -190,7 +187,6 @@
   padding: 5px 3px;
   text-align: center;
   border: 1px solid var(--journal-control-border);
-  border-radius: var(--journal-radius);
   background: var(--journal-control);
 }
 
@@ -218,7 +214,6 @@
   display: grid;
   place-items: center;
   border: 1px solid var(--journal-control-border);
-  border-radius: var(--gd-radius-button, 8px);
   background: var(--journal-control);
   color: var(--journal-text);
   font-size: 12px;
@@ -239,7 +234,6 @@
   min-width: 0;
   padding: 10px;
   border: 1px solid var(--journal-panel-border);
-  border-radius: var(--journal-radius);
   background: var(--journal-panel);
   box-shadow: var(--journal-panel-shadow);
 }
@@ -279,7 +273,6 @@
   width: 100%;
   min-width: 0;
   border: 1px solid var(--journal-control-border);
-  border-radius: var(--gd-radius-button, 8px);
   background: var(--journal-control);
   color: var(--journal-text);
   outline-offset: 2px;
@@ -300,7 +293,6 @@
   min-width: 0;
   min-height: 38px;
   border: 1px solid var(--journal-control-border);
-  border-radius: var(--gd-radius-button, 8px);
   background: var(--journal-control);
   color: var(--journal-text);
   font-size: 12px;
@@ -332,7 +324,6 @@
   min-height: 36px;
   padding: 5px 7px;
   border: 1px solid var(--journal-control-border);
-  border-radius: var(--journal-radius);
   background: var(--journal-control);
 }
 
@@ -348,7 +339,6 @@
   height: 18px;
   padding: 0;
   border: 1px solid var(--journal-control-border);
-  border-radius: var(--gd-radius-button, 8px);
   background: var(--journal-control);
   color: var(--journal-text);
 }
@@ -360,7 +350,6 @@
   width: 6px;
   height: 6px;
   background: var(--journal-muted);
-  border-radius: inherit;
 }
 
 .journal-task-delete-confirm {
@@ -392,7 +381,6 @@
   min-width: 0;
   padding: 8px;
   border: 1px solid var(--journal-control-border);
-  border-radius: var(--journal-radius);
   background: var(--journal-control);
 }
 
@@ -415,7 +403,6 @@
   height: 30px;
   padding: 0;
   border: 1px solid var(--journal-control-border);
-  border-radius: var(--gd-radius-button, 8px);
   background: var(--journal-control);
   color: var(--journal-text);
 }
@@ -441,7 +428,6 @@
   min-height: 26px;
   padding: 0 8px;
   border: 1px solid var(--journal-control-border);
-  border-radius: var(--gd-radius-button, 8px);
   background: var(--journal-control);
   color: var(--journal-text);
   font-size: 10px;
@@ -452,7 +438,6 @@
 .journal-empty-box {
   padding: 10px;
   border: 1px dashed var(--journal-panel-border);
-  border-radius: var(--journal-radius);
   background: var(--journal-control);
   color: var(--journal-muted);
   font-size: 12px;

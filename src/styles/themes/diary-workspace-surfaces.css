@@ -15,7 +15,6 @@
 /* Canvas controls use the active theme's normal control and accent colors. */
 .diary-workspace__action {
   border: 1px solid hsl(var(--border) / 0.72);
-  border-radius: var(--gd-radius-button, 999px);
   background: hsl(var(--card) / 0.62);
   color: hsl(var(--foreground) / 0.86);
 }
@@ -28,7 +27,6 @@
 
 .diary-workspace__canvas {
   border: 1px solid hsl(var(--border) / 0.62);
-  border-radius: var(--gd-radius-panel, 18px);
   background:
     linear-gradient(hsl(var(--foreground) / 0.035) 1px, transparent 1px),
     linear-gradient(90deg, hsl(var(--foreground) / 0.035) 1px, transparent 1px),
@@ -44,7 +42,6 @@
 /* Diary's freeform note uses the same theme-owned panel roles as its widgets. */
 .diary-note-block {
   border: 1px solid var(--gd-widget-panel-border);
-  border-radius: var(--gd-radius-card, 12px);
   background: var(--gd-widget-panel-bg);
   color: hsl(var(--foreground));
   box-shadow: var(--gd-widget-panel-shadow);

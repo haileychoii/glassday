@@ -3,7 +3,6 @@
 
 .mood-row {
   --mood-accent: hsl(var(--primary));
-  border-radius: var(--gd-radius-card, 12px);
   background: var(--gd-widget-panel-bg);
   border: 1px solid var(--gd-widget-panel-border);
   box-shadow: var(--gd-widget-panel-shadow);
@@ -21,7 +20,6 @@
 }
 
 .mood-dot {
-  border-radius: var(--gd-radius-button, 999px);
   background: var(--gd-widget-control-bg);
   border: 1px solid var(--gd-widget-control-border);
 }

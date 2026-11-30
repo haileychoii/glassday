@@ -492,7 +492,6 @@ body[data-theme="glass-light"] ::-webkit-scrollbar {
 html[data-theme="glass-light"] ::-webkit-scrollbar-track,
 body[data-theme="glass-light"] ::-webkit-scrollbar-track {
   background: rgba(255, 255, 255, 0.05);
-  border-radius: 999px;
 }
 
 html[data-theme="glass-light"] ::-webkit-scrollbar-thumb,
@@ -504,7 +503,6 @@ body[data-theme="glass-light"] ::-webkit-scrollbar-thumb {
       rgba(175, 191, 223, 0.42)
     );
   border: 2px solid transparent;
-  border-radius: 999px;
   background-clip: padding-box;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.62),
@@ -692,9 +690,6 @@ body.desktop-transparent[data-theme="glass-light"] .topbar {
 
   border:
     1px solid rgba(255, 255, 255, 0.28) !important;
-
-  border-radius:
-    var(--gd-radius-panel) !important;
 
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.42),

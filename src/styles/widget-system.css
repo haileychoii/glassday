@@ -94,11 +94,6 @@
     box-shadow: var(--gd-surface-shadow);
     backdrop-filter: var(--gd-surface-filter);
     -webkit-backdrop-filter: var(--gd-surface-filter);
-    --gd-widget-inner-radius: max(
-      0px,
-      calc(var(--gd-radius-widget) - var(--gd-widget-panel-pad))
-    );
-    --gd-radius-inner: var(--gd-widget-inner-radius);
   }
 
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])

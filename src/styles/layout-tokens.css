@@ -109,10 +109,6 @@
      token 하나로 조절합니다. */
   --gd-widget-section-margin-y: var(--gd-space-sm);
   --gd-widget-content-start-margin: var(--gd-space-lg);
-  /* Inner panel geometry
-     This aliases the active theme radius, so Pixel Desk and Retro remain
-     square while glass themes share one rounded panel shape. */
-  --gd-widget-inner-radius: var(--gd-radius-inner);
   --gd-widget-section-title-bottom: var(--gd-space-sm);
   --gd-section-title-size: 12px;
   --gd-section-title-weight: 800;

@@ -4,7 +4,6 @@
 /* Shared Study materials use the same panel/control tokens as other widgets. */
 .study-widget,
 .study10-detail-body {
-  --study10-radius: var(--gd-radius-inner, 14px);
   --study10-panel-bg: var(--gd-widget-panel-bg);
   --study10-panel-border: var(--gd-widget-panel-border);
   --study10-panel-shadow: var(--gd-widget-panel-shadow);
@@ -34,7 +33,6 @@
 
 .study10-summary-card {
   border: 1px solid var(--study10-panel-border);
-  border-radius: var(--study10-radius);
   background: var(--study10-panel-bg);
   box-shadow: var(--study10-panel-shadow);
 }
@@ -46,24 +44,20 @@
 
 .study10-goal-line input {
   border: 1px solid var(--study10-control-border);
-  border-radius: calc(var(--study10-radius) * 0.6);
   background: var(--study10-control-bg);
 }
 
 .study10-progress {
-  border-radius: 999px;
   background: hsl(var(--foreground) / 0.09);
 }
 
 .study10-progress span {
-  border-radius: inherit;
   background: var(--study10-accent-gradient);
 }
 
 .study10-icon-button,
 .study10-today-button {
   border: 1px solid var(--study10-control-border);
-  border-radius: calc(var(--study10-radius) * 0.8);
   background: var(--study10-control-bg);
 }
 
@@ -73,7 +67,6 @@
 
 .study10-date-control {
   border: 1px solid var(--study10-control-border);
-  border-radius: calc(var(--study10-radius) * 0.8);
   background: var(--study10-control-bg);
 }
 
@@ -84,7 +77,6 @@
 
 .study10-subject-tool {
   border: 1px solid var(--study10-control-border);
-  border-radius: calc(var(--study10-radius) * 0.75);
   background: var(--study10-control-bg);
 }
 
@@ -114,7 +106,6 @@
 
 .study10-subject-dot,
 .study10-task-color {
-  border-radius: 999px;
   background: var(--study-subject-color);
 }
 
@@ -133,7 +124,6 @@
 
 .study10-timer {
   border: 1px solid var(--study10-panel-border);
-  border-radius: var(--study10-radius);
   background: var(--study10-panel-bg);
   box-shadow: var(--study10-panel-shadow);
 }
@@ -150,7 +140,6 @@
 .study10-timer-button,
 .study10-add-button {
   border: 1px solid hsl(var(--primary) / 0.4);
-  border-radius: calc(var(--study10-radius) * 0.72);
   background: hsl(var(--primary) / 0.13);
   color: hsl(var(--foreground) / 0.9);
 }
@@ -163,7 +152,6 @@
 
 .study10-panel {
   border: 1px solid var(--study10-panel-border);
-  border-radius: var(--study10-radius);
   background: var(--study10-panel-bg);
   box-shadow: var(--study10-panel-shadow);
 }
@@ -192,7 +180,6 @@
 
 .study10-slot {
   border: 1px solid var(--study10-control-border);
-  border-radius: calc(var(--study10-radius) * 0.38);
   background: var(--study10-control-bg);
 }
 
@@ -324,7 +311,6 @@
 .study10-estimate-input,
 .study10-note-panel textarea {
   border: 1px solid var(--study10-control-border);
-  border-radius: calc(var(--study10-radius) * 0.65);
   background: var(--study10-control-bg);
   outline: none;
 }
@@ -341,7 +327,6 @@
 
 .study10-task-row {
   border: 1px solid var(--study10-panel-border);
-  border-radius: calc(var(--study10-radius) * 0.68);
   background: var(--study10-panel-bg);
   box-shadow: var(--study10-panel-shadow);
 }
@@ -352,12 +337,7 @@
   background: var(--study10-control-bg);
 }
 
-.study10-task-check {
-  border-radius: 50%;
-}
-
 .study10-task-delete {
-  border-radius: calc(var(--study10-radius) * 0.55);
   color: hsl(var(--muted-foreground) / 0.78);
 }
 
@@ -376,7 +356,6 @@
 
 .study10-legacy-note {
   border: 1px dashed var(--study10-panel-border);
-  border-radius: calc(var(--study10-radius) * 0.75);
   background: var(--study10-panel-bg);
 }
 
@@ -393,7 +372,6 @@
   --study10-accent-gradient:
     linear-gradient(100deg, #d9f1f5, #ddd2f3 48%, #f6d8e5 76%, #d9eee8);
   border: 1px solid hsl(var(--border) / 0.72);
-  border-radius: var(--gd-radius-card, 18px);
   background:
     linear-gradient(
       145deg,
@@ -416,20 +394,17 @@
 
 .study10-subject-dialog-close {
   border: 1px solid hsl(var(--border) / 0.68);
-  border-radius: 50%;
   background: hsl(var(--card) / 0.72);
 }
 
 .study10-subject-total {
   border: 1px solid color-mix(in srgb, var(--study-subject-color) 36%, hsl(var(--border)));
-  border-radius: calc(var(--gd-radius-inner, 14px) * 0.8);
   background: color-mix(in srgb, var(--study-subject-color) 16%, hsl(var(--card)));
 }
 
 .study10-subject-dialog-field input:not([type="color"]),
 .study10-subject-dialog-field textarea {
   border: 1px solid hsl(var(--border) / 0.66);
-  border-radius: calc(var(--gd-radius-inner, 14px) * 0.72);
   background: hsl(var(--card) / 0.72);
   color: hsl(var(--foreground) / 0.94);
   outline: none;
@@ -443,13 +418,11 @@
 
 .study10-subject-color-field > div {
   border: 1px solid hsl(var(--border) / 0.66);
-  border-radius: calc(var(--gd-radius-inner, 14px) * 0.72);
   background: hsl(var(--card) / 0.72);
 }
 
 .study10-subject-color-field input[type="color"] {
   border: 0;
-  border-radius: 8px;
   background: transparent;
 }
 
@@ -459,7 +432,6 @@
 
 .study10-subject-dialog-apply {
   border: 1px solid color-mix(in srgb, var(--study-subject-color) 46%, hsl(var(--border)));
-  border-radius: calc(var(--gd-radius-inner, 14px) * 0.78);
   background: var(--study10-accent-gradient);
   color: hsl(var(--foreground) / 0.92);
 }
@@ -487,20 +459,9 @@
     .study10-subject-dialog-field input,
     .study10-subject-dialog-field textarea
   ) {
-  border-radius: 0;
   background: hsl(var(--card));
   backdrop-filter: none;
   box-shadow: none;
-}
-
-:where(
-    html[data-theme="pixel-desk"],
-    body[data-theme="pixel-desk"],
-    html[data-theme="retro"],
-    body[data-theme="retro"]
-  )
-  :is(.study10-slot, .study10-task-check, .study10-task-delete) {
-  border-radius: 0;
 }
 
 :where(
@@ -574,7 +535,6 @@
   :is(.study10-subject-dot, .study10-task-color) {
   background:
     color-mix(in srgb, var(--study-subject-color) 72%, #d8d8cc 28%) !important;
-  border-radius: 0 !important;
   box-shadow:
     inset 1px 1px 0 color-mix(in srgb, var(--study-subject-color) 10%, #ffffff 90%),
     inset -1px -1px 0 color-mix(in srgb, var(--study-subject-color) 22%, #707068 78%) !important;
@@ -699,7 +659,6 @@
   :is(.study10-subject-dot, .study10-task-color) {
   background: var(--study-subject-color) !important;
   background-image: none !important;
-  border-radius: 0 !important;
   box-shadow:
     inset 1px 1px 0 color-mix(in srgb, var(--study-subject-color) 16%, #ffffff 84%),
     inset -1px -1px 0 color-mix(in srgb, var(--study-subject-color) 64%, #505050 36%) !important;

@@ -162,7 +162,6 @@
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .main-shell,
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .dashboard-layout,
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .app-layout {
-  border-radius: 0 !important;
   background: #c0c0c0 !important;
   border-top: 2px solid #ffffff !important;
   border-left: 2px solid #ffffff !important;
@@ -205,7 +204,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   width: 100% !important;
   height: 56px !important;
   min-height: 56px !important;
-  border-radius: 0 !important;
   background: #c0c0c0 !important;
   border-bottom: 2px solid #404040 !important;
   box-shadow:
@@ -227,7 +225,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   opacity: 1 !important;
   gap: 8px !important;
   padding: 0 !important;
-  border-radius: 0 !important;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
@@ -241,7 +238,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .layout-mode-toggle {
   gap: 0 !important;
   padding: 0 !important;
-  border-radius: 0 !important;
   background: #c0c0c0 !important;
   border-top: 2px solid #ffffff !important;
   border-left: 2px solid #ffffff !important;
@@ -255,12 +251,10 @@ html[data-theme="pixel-desk"] .app-shell-main {
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .layout-mode-button {
   height: 26px !important;
   padding: 0 8px !important;
-  border-radius: 0 !important;
   box-shadow: none !important;
 }
 
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .theme-segmented-control {
-  border-radius: 0 !important;
   background: #c0c0c0 !important;
   border-top: 2px solid #ffffff !important;
   border-left: 2px solid #ffffff !important;
@@ -333,7 +327,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .calendar-view-button,
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .widget-picker-button,
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .sidebar-tab-item {
-  border-radius: 0 !important;
   background: #c0c0c0 !important;
   color: #000000 !important;
   border-top: 2px solid #ffffff !important;
@@ -364,7 +357,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-editor,
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .calendar-date-input,
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .theme-select-mobile {
-  border-radius: 0 !important;
   background: #ffffff !important;
   color: #000000 !important;
   border-top: 2px solid #404040 !important;
@@ -387,7 +379,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   background: transparent !important;
   color: inherit !important;
   border: 0 !important;
-  border-radius: 0 !important;
   box-shadow: none !important;
 }
 
@@ -398,7 +389,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .sidebar-tab-main {
   height: 30px !important;
   padding: 0 8px !important;
-  border-radius: 0 !important;
   background: #c0c0c0 !important;
   color: #000000 !important;
   border-top: 2px solid #ffffff !important;
@@ -414,12 +404,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   width: 28px !important;
   height: 28px !important;
   padding: 0 !important;
-  border-radius: 0 !important;
-}
-
-:is(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .app-mode-stage.is-laptop-mode .sidebar-tab-main,
-:is(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .app-mode-stage.is-laptop-mode .sidebar-tab-item.is-collapsed .sidebar-tab-main {
-  border-radius: 0 !important;
 }
 
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .sidebar-tab-item.is-active {
@@ -432,7 +416,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .sidebar-tab-item.is-active .sidebar-tab-main {
   background: #000080 !important;
   color: #ffffff !important;
-  border-radius: 0 !important;
   border-top: 2px solid #404040 !important;
   border-left: 2px solid #404040 !important;
   border-right: 2px solid #ffffff !important;
@@ -456,7 +439,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .react-grid-item,
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .dashboard-grid-item,
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .dashboard-grid-item-content {
-  border-radius: 0 !important;
   overflow: visible !important;
   clip-path: none !important;
   box-shadow: none !important;
@@ -468,7 +450,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 ========================================================= */
 
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .glass-card:where(:not(body:has(.mobile-layout) *)) {
-  border-radius: 0 !important;
   overflow: hidden !important;
   clip-path: none !important;
 
@@ -500,7 +481,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .settings-modal-window,
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .career-modal-window,
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .floating-window {
-  border-radius: 0 !important;
   background: #c0c0c0 !important;
   border-top: 2px solid #ffffff !important;
   border-left: 2px solid #ffffff !important;
@@ -555,8 +535,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
-
-  border-radius: 0 !important;
 
   border-top: 1px solid #ffffff !important;
   border-left: 1px solid #ffffff !important;
@@ -618,11 +596,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 }
 
 /* Calendar and memo color chips follow the shared square Pixel radius. */
-
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .event-color-chip,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-color-chip {
-  border-radius: 0 !important;
-}
 
 /* settings preview */
 .settings-theme-preview.theme-pixel,
@@ -766,7 +739,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 
   background: var(--pixel-desktop-bg) !important;
   background-image: none !important;
-  border-radius: 0 !important;
   border: var(--pixel-desktop-bevel-width) solid !important;
   border-color:
     var(--pixel-desktop-light)
@@ -807,7 +779,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 ) .app-shell-surface :is(aside, .topbar) {
   background: var(--pixel-desktop-bg) !important;
   background-image: none !important;
-  border-radius: 0 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -829,7 +800,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 ) .app-shell-surface .glass-card {
   background: var(--pixel-desktop-bg) !important;
   background-image: none !important;
-  border-radius: 0 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
@@ -903,7 +873,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   background: var(--pixel-desktop-panel) !important;
   background-image: none !important;
   border: var(--pixel-desktop-flat-width) solid var(--pixel-desktop-shadow) !important;
-  border-radius: 0 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -929,7 +898,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
     var(--pixel-desktop-dark)
     var(--pixel-desktop-dark)
     var(--pixel-desktop-light) !important;
-  border-radius: 0 !important;
   box-shadow: none !important;
   filter: none !important;
 }
@@ -997,7 +965,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   background-image: none !important;
   color: var(--pixel-desktop-text) !important;
   border: 0 !important;
-  border-radius: 0 !important;
   box-shadow: var(--w95-shadow-input) !important;
 }
 
@@ -1027,7 +994,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   min-height: 28px !important;
   padding: 0 !important;
   border: 0 !important;
-  border-radius: 0 !important;
   background-image: url("/windows95-app-icons-1.png") !important;
   background-repeat: no-repeat !important;
   background-size: 247px 308px !important;
@@ -1377,7 +1343,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   [class*="row"], [class*="item"], [class*="card"], [class*="task"]
 ) {
   border: 0 !important;
-  border-radius: 0 !important;
   box-shadow: var(--w95-shadow-raised) !important;
 }
 
@@ -1506,13 +1471,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   --w95-flat-width: 1px;
   /* The shared mobile frame runs later in index.css; zero radius tokens keep
    * its geometry rule aligned with this theme instead of reintroducing pills. */
-  --gd-radius-app: 0px;
-  --gd-radius-panel: 0px;
-  --gd-radius-widget: 0px;
-  --gd-radius-card: 0px;
-  --gd-radius-inner: 0px;
-  --gd-radius-button: 0px;
-  --gd-widget-inner-radius: 0px;
 
   background: #008080;
   color: var(--w95-text);
@@ -1542,8 +1500,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
       var(--w95-dark)
       var(--w95-dark)
       var(--w95-light) !important;
-
-    border-radius: 0 !important;
 
     /* The light/dark border edges already form the Win95 raised bevel.
      * Adding inset shadows here draws a second frame around every widget. */
@@ -1593,7 +1549,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
     .mobile-career-card__heading > svg
   ) {
     border: 0 !important;
-    border-radius: 0 !important;
     background: transparent !important;
 
     color: #ffffff !important;
@@ -1694,8 +1649,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
       var(--w95-dark)
       var(--w95-light) !important;
 
-    border-radius: 0 !important;
-
     background: var(--w95-bg) !important;
     color: var(--w95-text) !important;
 
@@ -1760,7 +1713,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
     .journal-empty-box
   ) {
     border: var(--w95-flat-width) solid var(--w95-shadow) !important;
-    border-radius: 0 !important;
 
     background: var(--w95-panel) !important;
     background-image: none !important;
@@ -1779,7 +1731,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 
   & .alert-center-item {
     border: var(--w95-flat-width) solid var(--w95-shadow) !important;
-    border-radius: 0 !important;
 
     background: var(--w95-panel) !important;
     background-image: none !important;
@@ -1813,7 +1764,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
     .alert-center-icon,
     .alert-center-title-row span
   ) {
-    border-radius: 0 !important;
     background: var(--w95-bg) !important;
     box-shadow: none !important;
   }
@@ -1859,8 +1809,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
       var(--w95-dark)
       var(--w95-light) !important;
 
-    border-radius: 0 !important;
-
     background: var(--w95-bg) !important;
     color: var(--w95-text) !important;
 
@@ -1898,7 +1846,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
    * ========================================================= */
 
   & :is(.mobile-header, .mobile-navigation) {
-    border-radius: 0 !important;
     background: var(--w95-bg) !important;
 
     backdrop-filter: none !important;
@@ -1917,8 +1864,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
       var(--w95-dark)
       var(--w95-dark)
       var(--w95-light) !important;
-
-    border-radius: 0 !important;
 
     background: var(--w95-bg) !important;
     color: var(--w95-text) !important;
@@ -1939,7 +1884,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
    * keep their icon itself visible without drawing a frame around it. */
   & :is(.mobile-navigation-action, .mobile-tab-icon-choice, .mobile-widget-size-controls button) {
     border: 0 !important;
-    border-radius: 0 !important;
     background: transparent !important;
     color: var(--w95-text) !important;
     box-shadow: none !important;
@@ -1954,7 +1898,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
       var(--w95-dark)
       var(--w95-dark)
       var(--w95-light) !important;
-    border-radius: 0 !important;
     box-shadow: var(--w95-shadow-raised) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -2049,7 +1992,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
     textarea,
     select
   ) {
-    border-radius: 0 !important;
 
     background: #ffffff !important;
 
@@ -2064,28 +2006,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   /* Pixel Desk is intentionally rectangular: only corners change here.
    * Shared spacing, typography, widths, and control sizes stay in the common layer.
    * Pixel Desk에서는 모서리만 직각으로 만들고 공통 간격·글자·치수는 유지합니다. */
-  & .mobile-widget-slot :is(
-    [class*="panel"],
-    [class*="card"],
-    [class*="item"],
-    [class*="section"],
-    [class*="agenda"],
-    [class*="preview"],
-    [class*="transaction"],
-    [class*="store-row"],
-    [class*="editor"],
-    [class*="note"],
-    [class*="pill"],
-    [class*="tab"]
-  ),
-  & .mobile-widget-slot :is(
-    button,
-    input:not(.study10-estimate-input input):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
-    textarea,
-    select
-  ) {
-    border-radius: 0 !important;
-  }
 
   /* =========================================================
    * 18. Windows 95 border grammar
@@ -2098,7 +2018,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 
   & .mobile-widget-slot :is(button, [role="button"], .glass-button):not(.mobile-career-row__main) {
     border: 0 !important;
-    border-radius: 0 !important;
     box-shadow: var(--w95-shadow-raised) !important;
   }
 
@@ -2117,7 +2036,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
     .today-focus-career-item, .today-focus-memo, .today-focus-alert
   ) {
     border: var(--w95-flat-width) solid var(--w95-shadow) !important;
-    border-radius: 0 !important;
     box-shadow: none !important;
   }
 
@@ -2176,8 +2094,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   ) {
     background: #000080 !important;
     color: #ffffff !important;
-
-    border-radius: 0 !important;
     border-bottom: 2px solid #404040 !important;
   }
 
@@ -2198,7 +2114,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 
   & .mobile-career-search {
     border: 1px solid #808080 !important;
-    border-radius: 0 !important;
     background: #dfdfdf !important;
     box-shadow: inset 1px 1px 0 #808080 !important;
   }
@@ -2217,7 +2132,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   & .mobile-career-status-rail button {
     border: 2px solid !important;
     border-color: #ffffff #404040 #404040 #ffffff !important;
-    border-radius: 0 !important;
     background: #c0c0c0 !important;
     color: #000000 !important;
     box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080 !important;
@@ -2232,14 +2146,12 @@ html[data-theme="pixel-desk"] .app-shell-main {
 
   & .mobile-career-detail .mobile-career-row {
     border: 1px solid #808080 !important;
-    border-radius: 0 !important;
     background: #dfdfdf !important;
     box-shadow: inset 1px 1px 0 #ffffff !important;
   }
 
   & .mobile-career-detail .mobile-career-row__main {
     border: 0 !important;
-    border-radius: 0 !important;
     background: transparent !important;
     color: #000000 !important;
     box-shadow: none !important;
@@ -2247,14 +2159,12 @@ html[data-theme="pixel-desk"] .app-shell-main {
 
   & .mobile-career-detail .mobile-career-row__posting-link {
     border: 0 !important;
-    border-radius: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
   }
 
   & .mobile-career-detail .mobile-career-status {
     border: 1px solid #808080 !important;
-    border-radius: 0 !important;
     background: #c0c0c0 !important;
     color: #000000 !important;
   }
@@ -2296,13 +2206,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   --w95-inner-face: #dedede;
   --w95-inner-line: #808080;
   /* Pixel Desk has one radius rule: every widget surface is square. */
-  --gd-radius-app: 0px;
-  --gd-radius-panel: 0px;
-  --gd-radius-widget: 0px;
-  --gd-radius-card: 0px;
-  --gd-radius-inner: 0px;
-  --gd-radius-button: 0px;
-  --gd-widget-inner-radius: 0px;
   --gd-widget-header-bg: var(--w95-navy);
   --gd-widget-header-color: var(--w95-white);
 
@@ -2346,7 +2249,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 ) {
   background-color: var(--w95-face);
   background-image: none;
-  border-radius: 0;
 }
 
 /* One interior panel rule for every widget. Earlier theme files had separate
@@ -2378,7 +2280,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   .study10-empty, .timer-widget-main-card
 ) {
   border: 1px solid var(--w95-inner-line) !important;
-  border-radius: 0 !important;
   background: var(--w95-inner-face) !important;
   background-image: none !important;
   box-shadow: none !important;
@@ -2398,7 +2299,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   .settings-theme-card, .mobile-career-status-rail button
 ) {
   border: 0;
-  border-radius: 0;
   background-color: var(--w95-face);
   box-shadow: var(--w95-shadow-raised);
 }
@@ -2412,7 +2312,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   html.theme-pixel, body.theme-pixel
 ) .mobile-layout .mobile-widget-slot .daily-journal-widget .journal-task-item > input {
   border: 0 !important;
-  border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
 }
@@ -2441,7 +2340,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   textarea, select, [contenteditable="true"]
 ) {
   border: 0;
-  border-radius: 0;
   background-color: var(--w95-white);
   box-shadow: var(--w95-shadow-input);
 }
@@ -2458,7 +2356,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   background: var(--w95-navy);
   color: var(--w95-white);
   border: 0;
-  border-radius: 0;
   box-shadow: var(--gd-widget-header-shadow) !important;
 }
 
@@ -2497,19 +2394,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 /* Radius is a theme-wide rule, not a per-widget preference. Apply it last to
    every widget implementation (GlassCard, Career's desktop shell, and the
    standalone mobile Calendar/Career cards), including their inner controls. */
-:is(
-  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
-  html.theme-pixel-desk, body.theme-pixel-desk,
-  html.pixel-desk, body.pixel-desk,
-  html.theme-pixel, body.theme-pixel
-) :is(.mobile-layout, .app-shell-surface) :is(
-  .glass-card, .glass-card *,
-  .career-widget, .career-widget *,
-  .mobile-calendar-card, .mobile-calendar-card *,
-  .mobile-career-card, .mobile-career-card *
-) {
-  border-radius: 0 !important;
-}
 
 /* =========================================================
    Pixel Desk final event color bridge
@@ -2538,7 +2422,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   background:
     color-mix(in srgb, var(--event-color, #fff3b0) 86%, #ffffff 14%) !important;
   color: #111111 !important;
-  border-radius: 0 !important;
   border-top: 1px solid #ffffff !important;
   border-left: 1px solid #ffffff !important;
   border-right: 1px solid #606060 !important;

@@ -72,7 +72,6 @@
   min-height: 32px;
   padding: 7px 10px;
   border: 1px solid hsl(var(--border) / 0.72);
-  border-radius: var(--gd-radius-button, 999px);
   background: hsl(var(--card) / 0.62);
   color: hsl(var(--foreground) / 0.86);
   font-size: 12px;
@@ -96,7 +95,6 @@
   min-height: 460px;
   padding: 8px;
   border: 1px solid hsl(var(--border) / 0.62);
-  border-radius: var(--gd-radius-panel, 18px);
   background:
     linear-gradient(hsl(var(--foreground) / 0.035) 1px, transparent 1px),
     linear-gradient(90deg, hsl(var(--foreground) / 0.035) 1px, transparent 1px),
@@ -155,7 +153,6 @@
   gap: 8px;
   padding: 12px;
   border: 1px solid hsl(42 58% 55% / 0.64);
-  border-radius: 12px;
   background: hsl(48 92% 88% / 0.9);
   color: hsl(38 35% 20%);
   box-shadow: 0 8px 20px hsl(38 40% 24% / 0.12);
@@ -254,4 +251,3 @@
     padding: 5px;
   }
 }
-

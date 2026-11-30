@@ -11,7 +11,6 @@
   /* The modal shell uses the same theme role as the app's other large
      floating windows. Theme files change these tokens, never this geometry. */
   color: hsl(var(--foreground));
-  border-radius: var(--gd-radius-app, 24px);
   background: var(--gd-app-bg);
   border: 1px solid var(--gd-app-border);
   box-shadow: var(--gd-app-shadow);
@@ -25,14 +24,12 @@
 }
 
 .settings-modal-icon {
-  border-radius: var(--gd-radius-button, 8px);
   background: var(--gd-control-bg);
   border: 1px solid var(--gd-control-border);
 }
 
 .settings-section {
   /* Repeated settings sections share the dashboard's inner-panel material. */
-  border-radius: var(--gd-radius-card, 12px);
   background: var(--gd-widget-panel-bg);
   border: 1px solid var(--gd-widget-panel-border);
   box-shadow: var(--gd-widget-panel-shadow);
@@ -45,7 +42,6 @@
 }
 
 .settings-theme-card {
-  border-radius: var(--gd-radius-card, 12px);
   background: var(--gd-widget-panel-bg);
   border: 1px solid var(--gd-widget-panel-border);
   box-shadow: var(--gd-widget-panel-shadow);
@@ -56,31 +52,19 @@
   background: var(--gd-widget-control-active-bg);
 }
 
-.settings-theme-preview {
-  border-radius: 16px;
-}
-
-.settings-preview-window {
-  border-radius: 13px;
-}
-
 .settings-preview-lights > span {
-  border-radius: 999px;
   background: rgb(255 255 255 / 0.72);
 }
 
 .settings-preview-title-chip {
-  border-radius: 999px;
   background: rgb(255 255 255 / 0.54);
 }
 
 .settings-preview-sidebar {
-  border-radius: 8px;
   background: rgb(255 255 255 / 0.24);
 }
 
 .settings-preview-panel {
-  border-radius: 9px;
   background: rgb(255 255 255 / 0.72);
 }
 
@@ -93,7 +77,6 @@
 }
 
 .settings-input {
-  border-radius: var(--gd-radius-button, 8px);
   background: var(--gd-widget-control-bg);
   border: 1px solid var(--gd-widget-control-border);
   color: hsl(var(--foreground) / 0.9);
@@ -105,7 +88,6 @@
 }
 
 .settings-custom-font-item {
-  border-radius: var(--gd-radius-card, 12px);
   background: var(--gd-widget-panel-bg);
   border: 1px solid var(--gd-widget-panel-border);
 }
@@ -288,7 +270,6 @@
   border-right: 2px solid #404040;
   border-bottom: 2px solid #404040;
   box-shadow: inset 1px 1px 0 #dfdfdf;
-  border-radius: 0;
 }
 
 .settings-theme-preview-pixel-desk .settings-preview-titlebar {
@@ -297,7 +278,6 @@
 
 .settings-theme-preview-pixel-desk .settings-preview-title-chip {
   background: #dbe6ff;
-  border-radius: 0;
 }
 
 .settings-theme-preview-pixel-desk .settings-preview-lights > span,
@@ -308,7 +288,6 @@
   border-left: 1px solid #dfdfdf;
   border-right: 1px solid #808080;
   border-bottom: 1px solid #808080;
-  border-radius: 0;
 }
 
 .settings-theme-preview-retro {
@@ -333,7 +312,6 @@
   box-shadow:
     inset 1px 1px 0 #ffd7e9,
     3px 3px 0 rgb(126 62 98 / 0.24);
-  border-radius: 0;
 }
 
 .settings-theme-preview-retro .settings-preview-titlebar {
@@ -345,7 +323,6 @@
 }
 
 .settings-theme-preview-retro .settings-preview-lights > span {
-  border-radius: 0;
   background: #f8bfd9;
   border-top: 1px solid #ffffff;
   border-left: 1px solid #ffffff;
@@ -354,7 +331,6 @@
 }
 
 .settings-theme-preview-retro .settings-preview-title-chip {
-  border-radius: 0;
   background: #fff7fb;
 }
 
@@ -365,11 +341,9 @@
   border-left: 1px solid #ffffff;
   border-right: 1px solid #d37ca8;
   border-bottom: 1px solid #d37ca8;
-  border-radius: 0;
 }
 
 .settings-action-card {
-  border-radius: var(--gd-radius-card, 12px);
   border: 1px solid var(--gd-widget-panel-border);
   background: var(--gd-widget-panel-bg);
   box-shadow: var(--gd-widget-panel-shadow);
@@ -380,7 +354,6 @@
 }
 
 .settings-toggle-row {
-  border-radius: var(--gd-radius-card, 12px);
   background: var(--gd-widget-panel-bg);
   border: 1px solid var(--gd-widget-panel-border);
 }
@@ -390,13 +363,11 @@
 }
 
 .settings-toggle-group {
-  border-radius: var(--gd-radius-button, 8px);
   background: var(--gd-widget-control-bg);
   border: 1px solid var(--gd-widget-control-border);
 }
 
 .settings-toggle-button {
-  border-radius: var(--gd-radius-button, 8px);
   color: hsl(var(--foreground) / 0.58);
 }
 
@@ -407,7 +378,6 @@
 }
 
 .settings-reset-button {
-  border-radius: var(--gd-radius-button, 8px);
   background: var(--gd-widget-control-bg);
   border: 1px solid var(--gd-widget-control-border);
 }
@@ -419,7 +389,6 @@
 }
 
 .settings-sync-box {
-  border-radius: var(--gd-radius-card, 12px);
   background: var(--gd-widget-panel-bg);
   border: 1px solid var(--gd-widget-panel-border);
 }
@@ -429,7 +398,6 @@
 }
 
 .settings-status {
-  border-radius: var(--gd-radius-card, 12px);
   color: hsl(var(--foreground) / 0.62);
   background: var(--gd-widget-panel-bg);
   border: 1px solid var(--gd-widget-panel-border);

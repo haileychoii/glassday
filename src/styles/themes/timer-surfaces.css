@@ -3,8 +3,6 @@
 /* Main and settings panels use the same shared card material. */
 .timer-widget-main-card,
 .timer-widget-settings-card {
-
-  border-radius: var(--gd-radius-card, 22px);
   border: 1px solid hsl(var(--border) / 0.34);
 
   background: hsl(var(--card) / 0.48);
@@ -45,8 +43,6 @@
 .timer-widget-time-button:focus-visible {
   outline: 2px solid hsl(var(--primary) / 0.58);
   outline-offset: 5px;
-
-  border-radius: 999px;
 }
 
 /* The ring track uses muted text color; progress and marker use the theme accent. */
@@ -64,8 +60,6 @@
 }
 
 .timer-widget-progress-dot {
-
-  border-radius: 999px;
 
   background: hsl(var(--primary));
 
@@ -94,8 +88,6 @@
 .timer-widget-mode-button,
 .timer-widget-primary,
 .timer-widget-secondary {
-
-  border-radius: 999px;
   border: 1px solid hsl(0 0% 100% / 0.34);
 }
 
@@ -124,8 +116,6 @@
 }
 
 .timer-widget-stepper button {
-
-  border-radius: 999px;
   border: 1px solid hsl(var(--border) / 0.34);
 
   color: hsl(var(--foreground) / 0.62);
@@ -139,8 +129,6 @@
 
 /* Time editing popover and controls reuse the shared theme surface tokens. */
 .timer-widget-time-popover {
-
-  border-radius: 16px;
   border: 1px solid hsl(var(--border) / 0.52);
 
   color: hsl(var(--foreground) / 0.9);
@@ -167,8 +155,6 @@
 
 .timer-widget-time-edit-row button,
 .timer-widget-time-apply {
-
-  border-radius: 999px;
   border: 1px solid hsl(var(--border) / 0.42);
 
   color: hsl(var(--foreground) / 0.8);
@@ -176,8 +162,6 @@
 }
 
 .timer-widget-time-edit-row input {
-
-  border-radius: 999px;
   border: 1px solid hsl(var(--primary) / 0.28);
 
   color: hsl(var(--foreground) / 0.9);
@@ -193,8 +177,6 @@
 
 /* Completion prompt uses a light tint of the primary theme color. */
 .timer-widget-prompt {
-
-  border-radius: 18px;
   border: 1px solid hsl(var(--primary) / 0.16);
 
   background: hsl(var(--primary) / 0.08);

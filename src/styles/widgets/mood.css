@@ -35,7 +35,6 @@
   min-width: 0;
   min-height: 64px;
   padding: var(--gd-widget-panel-pad, 10px);
-  border-radius: var(--gd-widget-inner-radius, 14px);
   display: grid;
   grid-template-rows: auto auto;
   align-content: center;
@@ -132,7 +131,6 @@
 .mood-dot {
   min-width: 0;
   height: 24px;
-  border-radius: 999px;
   display: grid;
   place-items: center;
   color: hsl(var(--foreground) / 0.62);
@@ -227,7 +225,6 @@ body.theme-pixel-desk .mood-row,
 html.theme-pixel .mood-row,
 body.theme-pixel .mood-row {
   padding: 5px 7px;
-  border-radius: 0;
   /* Pixel Desk mood rows use Win98 raised panels while keeping the metric
      color visible. / 회색 평면 패널이 아니라 지표색이 보이는 입체 패널로 둔다. */
   background:
@@ -252,7 +249,6 @@ body.theme-pixel-desk .mood-dot,
 html.theme-pixel .mood-dot,
 body.theme-pixel .mood-dot {
   background: color-mix(in srgb, var(--mood-accent) 16%, #b8b8b0 84%);
-  border-radius: 0;
   border-top: 1px solid #808080;
   border-left: 1px solid #808080;
   border-right: 1px solid #ffffff;

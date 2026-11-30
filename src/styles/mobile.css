@@ -82,7 +82,6 @@
   color: hsl(var(--destructive));
   background: transparent;
   border: 1px solid var(--gd-surface-border, hsl(var(--border)));
-  border-radius: var(--gd-radius-control, 8px);
 }
 
 .mobile-heading-name-input {
@@ -98,7 +97,6 @@
   background: transparent;
   border: 0;
   border-bottom: 1px solid var(--gd-surface-border, hsl(var(--border)));
-  border-radius: 0;
   outline-offset: 2px;
 }
 
@@ -117,7 +115,6 @@
   color: inherit;
   background: transparent;
   border: 0;
-  border-radius: 6px;
   cursor: pointer;
 }
 
@@ -147,7 +144,6 @@
   margin: 12px;
   padding: 12px;
   border: 1px solid var(--gd-surface-border, hsl(var(--border)));
-  border-radius: var(--gd-radius-widget, 12px);
   background: var(--gd-surface-bg, hsl(var(--card)));
 }
 
@@ -184,7 +180,6 @@
   color: inherit;
   background: transparent;
   border: 1px solid var(--gd-surface-border, hsl(var(--border)));
-  border-radius: var(--gd-radius-control, 8px);
 }
 
 .mobile-widget-picker-option strong,
@@ -223,7 +218,6 @@
   color: hsl(var(--foreground));
   background: transparent;
   border: 0;
-  border-radius: 0;
   box-shadow: none;
   touch-action: none;
   cursor: ns-resize;
@@ -282,7 +276,6 @@
   color: inherit;
   background: transparent;
   border: 0;
-  border-radius: 6px;
   cursor: pointer;
 }
 
@@ -355,7 +348,6 @@
   width: 16px;
   height: 3px;
   background: hsl(var(--primary));
-  border-radius: 999px;
   content: "";
   transform: translateX(-50%);
   pointer-events: none;
@@ -370,7 +362,6 @@
   color: inherit;
   background: transparent;
   border: 0;
-  border-radius: 0;
 }
 
 /* A large image library needs a scrollable picker above the bottom navigation;
@@ -394,7 +385,6 @@
   background-color: hsl(var(--card));
   background-image: none;
   border: 1px solid hsl(var(--border));
-  border-radius: var(--gd-radius-widget, 12px);
   box-shadow: var(--gd-surface-shadow, 0 8px 24px hsl(0 0% 0% / 0.12));
 }
 
@@ -422,7 +412,6 @@
     max(10px, env(safe-area-inset-right))
     calc(10px + env(safe-area-inset-bottom))
     max(10px, env(safe-area-inset-left));
-  border-radius: 0;
 }
 
 /* Full-screen icon management uses six columns on phones and eight on wider
@@ -464,7 +453,6 @@
   color: hsl(var(--foreground));
   background: var(--gd-control-bg, hsl(var(--background) / 0.7));
   border: 1px solid var(--gd-control-border, hsl(var(--border)));
-  border-radius: var(--gd-radius-control, 8px);
   font: inherit;
   font-size: 11px;
   cursor: pointer;
@@ -538,7 +526,6 @@
   padding: 18px 3px 3px;
   background: var(--gd-control-bg, hsl(var(--background) / 0.7));
   border: 1px solid hsl(var(--border));
-  border-radius: var(--gd-radius-control, 8px);
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -551,7 +538,6 @@
   min-width: 0;
   min-height: 76px;
   border: 2px dashed hsl(var(--primary) / 0.78);
-  border-radius: var(--gd-radius-control, 8px);
   background: hsl(var(--primary) / 0.1);
   animation: workspace-icon-slot-arrive 140ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
@@ -596,7 +582,6 @@
   color: hsl(var(--foreground));
   background: hsl(var(--card) / 0.94);
   border: 1px solid hsl(var(--border));
-  border-radius: var(--gd-radius-control, 8px);
   box-shadow: 0 8px 18px hsl(0 0% 0% / 0.3);
   opacity: 0.97;
 }
@@ -633,7 +618,6 @@
   color: hsl(var(--muted-foreground));
   background: transparent;
   border: 0;
-  border-radius: 5px;
   cursor: grab;
 }
 
@@ -713,7 +697,6 @@
   color: hsl(var(--muted-foreground));
   background: transparent;
   border: 0;
-  border-radius: var(--gd-radius-control, 8px);
   font: inherit;
   font-size: 10px;
   line-height: 1.15;
@@ -749,7 +732,6 @@
   color: inherit;
   background: transparent;
   border: 0;
-  border-radius: 0;
   box-shadow: none;
 }
 
@@ -764,7 +746,6 @@
   color: hsl(var(--primary-foreground, 0 0% 100%));
   background: hsl(var(--primary));
   border: 1px solid hsl(var(--card));
-  border-radius: var(--gd-radius-button, 999px);
   box-shadow: 0 1px 3px hsl(0 0% 0% / 0.24);
 }
 
@@ -810,7 +791,6 @@
   color: inherit;
   background: var(--gd-control-bg, hsl(var(--background) / 0.7));
   border: 1px solid var(--gd-control-border, hsl(var(--border)));
-  border-radius: var(--gd-radius-control, 8px);
   font: inherit;
   font-size: 12px;
   cursor: pointer;
@@ -851,7 +831,6 @@
   color: hsl(var(--muted-foreground));
   background: var(--gd-control-bg, hsl(var(--background) / 0.7));
   border: 1px solid var(--gd-control-border, hsl(var(--border)));
-  border-radius: var(--gd-radius-control, 8px);
   font: inherit;
   font-size: 11px;
   line-height: 1.2;
@@ -966,7 +945,6 @@ body:has(.mobile-layout) .command-overlay:has(.quick-capture-panel) {
 body:has(.mobile-layout) .quick-capture-panel {
   width: 100%;
   max-height: min(84dvh, 680px);
-  border-radius: 24px 24px 0 0;
   padding-bottom: env(safe-area-inset-bottom);
 }
 
@@ -1057,7 +1035,6 @@ body:has(.mobile-layout) .tab-action-toast {
     max-width: none !important;
     height: 100dvh !important;
     max-height: 100dvh !important;
-    border-radius: 0 !important;
     transform: none !important;
     display: grid !important;
     grid-template-rows: auto auto minmax(0, 1fr) !important;
@@ -1147,7 +1124,6 @@ body:has(.mobile-layout) .tab-action-toast {
     min-height: 52px !important;
     padding: 10px !important;
     gap: 8px !important;
-    border-radius: 14px !important;
   }
 }
 
@@ -1189,7 +1165,6 @@ body:has(.mobile-layout) .tab-action-toast {
     .mobile-widget-slot[data-widget-id="career"] .career-summary-card {
     min-height: 46px !important;
     padding: 5px 3px !important;
-    border-radius: 10px !important;
   }
 
   body:has(.mobile-layout)
@@ -1226,7 +1201,6 @@ body:has(.mobile-layout) .tab-action-toast {
     .mobile-widget-slot[data-widget-id="career"] .career-list-item {
     padding: 8px !important;
     gap: 5px !important;
-    border-radius: 12px !important;
   }
 
   body:has(.mobile-layout)
@@ -1527,7 +1501,6 @@ body:has(.mobile-layout) .mobile-calendar-detail * {
 .mobile-layout .mobile-calendar-card__summary {
   padding: 12px;
   border: 1px solid var(--mc-border);
-  border-radius: 16px;
   background: var(--mc-surface);
 }
 .mobile-layout .mobile-calendar-card__summary > div {
@@ -1554,7 +1527,6 @@ body:has(.mobile-layout) .mobile-calendar-detail__add {
   background: hsl(var(--primary) / 0.14);
   color: hsl(var(--foreground));
   border: 1px solid hsl(var(--primary) / 0.26);
-  border-radius: 14px;
   cursor: pointer;
 }
 .mobile-layout .mobile-calendar-card__agenda-heading strong { font-size: 13px; }
@@ -1587,7 +1559,6 @@ body:has(.mobile-layout) .mobile-calendar-week-day {
   min-height: 64px;
   padding: 7px 1px;
   border: 1px solid transparent;
-  border-radius: 14px;
   background: transparent;
   color: hsl(var(--foreground) / 0.78);
   cursor: pointer;
@@ -1605,7 +1576,6 @@ body:has(.mobile-layout) .mobile-calendar-week-day strong {
 body:has(.mobile-layout) .mobile-calendar-week-day i {
   width: 4px;
   height: 4px;
-  border-radius: 100%;
   background: transparent;
 }
 .mobile-layout .mobile-calendar-week-day i.has-event,
@@ -1649,7 +1619,6 @@ body:has(.mobile-layout) .mobile-calendar-event {
   align-items: center;
   padding: 9px 11px;
   border: 1px solid var(--mc-border);
-  border-radius: 13px;
   background: var(--mc-surface);
   text-align: left;
   color: inherit;
@@ -1659,7 +1628,6 @@ body:has(.mobile-layout) .mobile-calendar-event {
 body:has(.mobile-layout) .mobile-calendar-event__accent {
   height: 100%;
   min-height: 32px;
-  border-radius: 999px;
   background: var(--mobile-calendar-event-color, hsl(var(--primary)));
 }
 .mobile-layout .mobile-calendar-event__content,
@@ -1683,7 +1651,6 @@ body:has(.mobile-layout) .mobile-calendar-event__career {
   padding: 2px 5px;
   font-size: 9px;
   font-weight: 800;
-  border-radius: 5px;
   background: hsl(var(--primary) / 0.13);
 }
 .mobile-layout .mobile-calendar-event__meta,
@@ -1703,7 +1670,6 @@ body:has(.mobile-layout) .mobile-calendar-event__chevron {
 .mobile-layout .mobile-calendar-empty,
 body:has(.mobile-layout) .mobile-calendar-empty {
   border: 1px dashed var(--mc-border);
-  border-radius: 12px;
   padding: 15px 12px;
   margin: 0;
   font-size: 12px;
@@ -1856,7 +1822,6 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="stud
     min-height: 30px;
     padding: 0 4px;
     border: 0 !important;
-    border-radius: 0 !important;
     outline: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
@@ -1884,13 +1849,11 @@ body:has(.mobile-layout) .mobile-calendar-view-switch {
   gap: 4px;
   padding: 4px;
   border: 1px solid var(--mc-border);
-  border-radius: 15px;
   background: var(--mc-surface);
 }
 body:has(.mobile-layout) .mobile-calendar-view-switch button {
   min-height: 41px;
   border: 0;
-  border-radius: 11px;
   background: transparent;
   color: hsl(var(--foreground) / 0.74);
   font-size: 13px;
@@ -1923,7 +1886,6 @@ body:has(.mobile-layout) .mobile-calendar-period-nav > div span {
 }
 body:has(.mobile-layout) .mobile-calendar-period-nav .mobile-calendar-period-nav__today {
   font-size: 12px;
-  border-radius: 10px;
   background: var(--mc-control);
   border: 1px solid var(--mc-border);
 }
@@ -1966,7 +1928,6 @@ body:has(.mobile-layout) .mobile-calendar-month {
   padding: 10px 6px;
   background: var(--mc-surface);
   border: 1px solid var(--mc-border);
-  border-radius: 17px;
 }
 body:has(.mobile-layout) .mobile-calendar-month__weekdays,
 body:has(.mobile-layout) .mobile-calendar-month__grid {
@@ -1989,7 +1950,6 @@ body:has(.mobile-layout) .mobile-calendar-month__day {
   gap: 5px;
   min-height: 45px;
   min-width: 0;
-  border-radius: 10px;
   border: 1px solid transparent;
   padding: 5px 0;
   background: transparent;
@@ -2016,7 +1976,6 @@ body:has(.mobile-layout) .mobile-calendar-month__dots {
 body:has(.mobile-layout) .mobile-calendar-month__dots i {
   width: 4px;
   height: 4px;
-  border-radius: 50%;
   background: hsl(var(--primary));
 }
 
@@ -2042,7 +2001,6 @@ body:has(.mobile-layout) .floating-window.calendar-floating-window {
   min-height: 0 !important;
   max-width: none !important;
   max-height: none !important;
-  border-radius: 0 !important;
   resize: none !important;
   grid-template-rows: auto minmax(0, 1fr) !important;
   background: hsl(var(--background) / 0.98);
@@ -2109,16 +2067,6 @@ body:has(.mobile-layout) .calendar-floating-window button:focus-visible {
 }
 
 /* Pixel Desk: square visual language is preserved; layout/interaction stays mobile. */
-:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"])
-  .mobile-layout .mobile-calendar-card,
-:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"])
-  .mobile-layout .mobile-calendar-event,
-:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"])
-  .mobile-layout .mobile-calendar-card__summary,
-:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"])
-  .mobile-calendar-detail :is(.mobile-calendar-month, .mobile-calendar-month__day, .mobile-calendar-week-day, .mobile-calendar-event) {
-  border-radius: 0 !important;
-}
 
 /* ===========================================================================
    6. CALENDAR MOBILE DENSITY PASS — one inset, fewer nested panels
@@ -2137,7 +2085,6 @@ body:has(.mobile-layout) .calendar-floating-window button:focus-visible {
   .mobile-calendar-card__summary {
   padding: 8px !important;
   gap: 8px !important;
-  border-radius: 12px !important;
 }
 
 .mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
@@ -2156,7 +2103,6 @@ body:has(.mobile-layout) .calendar-floating-window button:focus-visible {
   min-height: 54px !important;
   padding-block: 6px !important;
   gap: 3px !important;
-  border-radius: 11px !important;
 }
 
 .mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
@@ -2175,7 +2121,6 @@ body:has(.mobile-layout) .calendar-floating-window button:focus-visible {
   grid-template-columns: 3px minmax(0, 1fr) 16px !important;
   gap: 8px !important;
   padding: 8px !important;
-  border-radius: 10px !important;
 }
 
 .mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
@@ -2203,12 +2148,10 @@ body:has(.mobile-layout) .mobile-calendar-detail__header {
 
 body:has(.mobile-layout) .mobile-calendar-view-switch {
   padding: 3px !important;
-  border-radius: 12px !important;
 }
 
 body:has(.mobile-layout) .mobile-calendar-view-switch button {
   min-height: 38px !important;
-  border-radius: 9px !important;
 }
 
 body:has(.mobile-layout) .mobile-calendar-period-nav {
@@ -2409,7 +2352,6 @@ body:has(.mobile-layout)
   min-height: 40px;
   padding: 0;
   border: 1px solid var(--mc-border);
-  border-radius: 10px;
   background: var(--mc-surface);
 }
 
@@ -2429,7 +2371,6 @@ body:has(.mobile-layout)
   padding: 6px 3px;
   gap: 2px;
   border: 1px solid var(--mc-border);
-  border-radius: 10px;
   background: var(--mc-surface);
 }
 
@@ -2456,7 +2397,6 @@ body:has(.mobile-layout)
   padding: 7px 9px;
   gap: 2px 6px;
   border: 1px solid var(--mc-border);
-  border-radius: 10px;
   background: var(--mc-surface);
 }
 
@@ -2495,7 +2435,6 @@ body:has(.mobile-layout)
   margin: 0;
   padding: 10px 8px;
   border: 1px dashed var(--mc-border);
-  border-radius: 10px;
   color: hsl(var(--muted-foreground));
   font-size: 12px;
 }
@@ -2511,7 +2450,6 @@ body:has(.mobile-layout)
   padding: var(--gd-mobile-row-pad-y) var(--gd-mobile-row-pad-x);
   gap: 2px 7px;
   border: 1px solid var(--mc-border);
-  border-radius: 10px;
   background: var(--mc-surface);
   color: inherit;
   text-align: left;
@@ -2523,7 +2461,6 @@ body:has(.mobile-layout)
   width: 4px;
   min-height: 33px;
   align-self: stretch;
-  border-radius: 99px;
   background: var(--mc-company-color, #c6def1);
 }
 
@@ -2571,7 +2508,6 @@ body:has(.mobile-layout)
 .mobile-career-row__main:focus-visible {
   outline: 2px solid hsl(var(--primary));
   outline-offset: 2px;
-  border-radius: 6px;
 }
 .mobile-career-row--compact .mobile-career-row__accent {
   grid-row: 1;
@@ -2628,7 +2564,6 @@ body:has(.mobile-layout)
 .mobile-career-status {
   flex: none;
   padding: 2px 5px;
-  border-radius: 6px;
   color: hsl(var(--foreground) / 0.8);
   background: hsl(var(--primary) / 0.1);
   font-size: 10px;
@@ -2697,7 +2632,6 @@ body:has(.mobile-layout)
   width: 42px;
   height: 42px;
   border: 1px solid var(--mc-border);
-  border-radius: 10px;
   background: var(--mc-control);
   color: inherit;
   cursor: pointer;
@@ -2723,7 +2657,6 @@ body:has(.mobile-layout)
   padding: 0 9px;
   gap: 6px;
   border: 1px solid var(--mc-border);
-  border-radius: 10px;
   background: var(--mc-control);
 }
 .mobile-career-search input {
@@ -2769,7 +2702,6 @@ body:has(.mobile-layout)
   min-height: 36px;
   padding: 0 10px;
   border: 1px solid var(--mc-border);
-  border-radius: 10px;
   background: var(--mc-control);
   color: hsl(var(--foreground) / 0.7);
   font-size: 12px;
@@ -2804,7 +2736,6 @@ body:has(.mobile-layout)
 .mobile-career-detail__empty {
   padding: 22px 8px;
   border: 1px dashed var(--mc-border);
-  border-radius: 10px;
   color: hsl(var(--muted-foreground));
   font-size: 13px;
   text-align: center;
@@ -2823,7 +2754,6 @@ body:has(.mobile-layout) .career-floating-window {
   min-height: 0 !important;
   max-width: none !important;
   max-height: none !important;
-  border-radius: 0 !important;
   resize: none !important;
   grid-template-rows: auto minmax(0, 1fr) !important;
   overflow: hidden !important;
@@ -2871,7 +2801,6 @@ body:has(.mobile-layout) .career-floating-body > .career-detail-section {
   padding: 8px 2px;
   border: 0;
   border-bottom: 1px solid hsl(var(--border) / 0.28);
-  border-radius: 0;
   background: transparent;
   box-shadow: none;
 }
@@ -2885,7 +2814,6 @@ body:has(.mobile-layout) .career-floating-body :is(
 }
 body:has(.mobile-layout) .career-floating-body  {
   padding: 8px;
-  border-radius: 12px;
 }
 body:has(.mobile-layout) .career-floating-body .career-stage-item {
   grid-template-columns: 24px minmax(0, 1fr);
@@ -3098,8 +3026,6 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
   width: 100%;
   max-width: none;
   height: 100%;
-
-  border-radius: var(--gd-radius-card, 12px);
   padding: 8px;
 }
 
@@ -3135,8 +3061,6 @@ body:has(.mobile-layout)
   max-height: none !important;
 
   resize: none !important;
-
-  border-radius: 0 !important;
 
   grid-template-rows:
     auto minmax(0, 1fr) !important;
@@ -3308,7 +3232,6 @@ body:has(.mobile-layout)
   padding: 8px;
 
   border: 0;
-  border-radius: 0;
 
   overflow-y: auto;
 }
@@ -3328,8 +3251,6 @@ body:has(.mobile-layout)
   min-height: 58px;
 
   padding: 8px 10px;
-
-  border-radius: var(--gd-radius-card, 12px);
   gap: 8px;
 }
 
@@ -3472,8 +3393,6 @@ body:has(.mobile-layout)
 
   min-width: 36px;
   height: 36px;
-
-  border-radius: var(--gd-radius-button, 8px);
 }
 
 
@@ -3510,8 +3429,6 @@ body:has(.mobile-layout)
   padding: 6px 8px;
 
   gap: 8px;
-
-  border-radius: var(--gd-radius-card, 12px);
 }
 
 body:has(.mobile-layout)
@@ -3578,8 +3495,6 @@ body:has(.mobile-layout)
   max-height: 90dvh;
 
   padding: 12px;
-
-  border-radius: var(--gd-radius-card, 12px);
 
   overflow-y: auto;
 }
@@ -3752,7 +3667,6 @@ body:has(.mobile-layout)
   min-height: 36px;
 
   padding: 0 10px;
-  border-radius: 10px;
 
   font-size: 12px;
 }
@@ -3782,7 +3696,6 @@ body:has(.mobile-layout)
 .mobile-layout [data-widget-id="money"] .money-period-control {
   padding: 0;
   border: 0;
-  border-radius: 0;
   background: transparent;
 }
 
@@ -3828,8 +3741,6 @@ body:has(.mobile-layout)
   min-width: 0;
   padding: 9px;
   gap: 8px;
-
-  border-radius: 12px;
   box-shadow: none;
 
   backdrop-filter: none;
@@ -3911,7 +3822,6 @@ body:has(.mobile-layout)
   grid-template-columns: 6px minmax(0, 1fr) auto;
   gap: 6px;
   padding: 8px;
-  border-radius: 10px;
 }
 
 .mobile-layout [data-widget-id="money"] .money-transaction-side {
@@ -4000,7 +3910,6 @@ body:has(.mobile-layout)
   overflow-y: auto;
 
   padding: 12px;
-  border-radius: 14px;
 }
 
 
@@ -4130,7 +4039,6 @@ body:has(.mobile-layout)
     background: transparent !important;
     background-image: none !important;
     border: 0 !important;
-    border-radius: 0 !important;
     box-shadow: none !important;
   }
 
@@ -4163,7 +4071,6 @@ body:has(.mobile-layout)
     height: 40px !important;
     min-height: 40px !important;
     padding: 0 var(--gd-mobile-space-1) !important;
-    border-radius: 10px !important;
     font-size: 11px !important;
     white-space: nowrap !important;
   }
@@ -4205,7 +4112,6 @@ body:has(.mobile-layout)
     align-self: center !important;
     padding: 0 !important;
     border: 0 !important;
-    border-radius: 50% !important;
     background: transparent !important;
     box-shadow: none !important;
     transform: none !important;
@@ -4284,7 +4190,6 @@ body:has(.mobile-layout)
     height: 44px !important;
     min-height: 44px !important;
     padding: 0 var(--gd-mobile-space-2) !important;
-    border-radius: 10px !important;
     font-size: 12px !important;
   }
 }
@@ -4306,8 +4211,6 @@ body:has(.mobile-layout)
 
   padding: 10px;
   overflow-y: auto;
-
-  border-radius: 12px;
 }
 
 :is(
@@ -4363,7 +4266,6 @@ body:has(.mobile-layout)
   height: 34px;
 
   border: 1px solid hsl(var(--border) / 0.4);
-  border-radius: 8px;
 
   background: hsl(var(--card) / 0.5);
 }
@@ -4657,7 +4559,6 @@ body:has(.mobile-layout)
   margin: 0 !important;
   gap: 8px !important;
   border: 1px solid var(--journal-panel-border) !important;
-  border-radius: var(--journal-radius) !important;
   background: var(--journal-panel) !important;
   color: var(--journal-text) !important;
   text-align: left !important;
@@ -4739,7 +4640,6 @@ body:has(.mobile-layout)
   height: auto !important;
   padding: 0 !important;
   border: 0 !important;
-  border-radius: 0 !important;
   outline: 0 !important;
   background: transparent !important;
   background-image: none !important;
@@ -4886,7 +4786,6 @@ body:has(.mobile-layout)
     background: rgb(249 249 251 / 0.88) !important;
     border: 0 !important;
     border-bottom: 0.5px solid var(--ios-separator) !important;
-    border-radius: 0 !important;
     box-shadow: none !important;
     backdrop-filter: saturate(180%) blur(18px) !important;
     -webkit-backdrop-filter: saturate(180%) blur(18px) !important;
@@ -4905,7 +4804,6 @@ body:has(.mobile-layout)
     color: var(--ios-tint) !important;
     background: transparent !important;
     border: 0 !important;
-    border-radius: 12px !important;
     box-shadow: none !important;
   }
   & .mobile-header-actions button:active { background: var(--ios-tint-soft) !important; }
@@ -4921,7 +4819,6 @@ body:has(.mobile-layout)
     min-width: 0;
     color: var(--ios-label) !important;
     border: 1px solid var(--ios-separator) !important;
-    border-radius: var(--ios-radius) !important;
     box-shadow: var(--ios-shadow) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -4936,7 +4833,6 @@ body:has(.mobile-layout)
     color: var(--ios-tint) !important;
     background: transparent !important;
     border: 0 !important;
-    border-radius: 0 !important;
     box-shadow: none !important;
   }
   & :is(.widget-frame__title, .mobile-calendar-card__label,
@@ -4957,7 +4853,6 @@ body:has(.mobile-layout)
     background: var(--ios-secondary-surface) !important;
     background-image: none !important;
     border: 0 !important;
-    border-radius: 10px !important;
     box-shadow: none !important;
     font-weight: 650 !important;
   }
@@ -4984,7 +4879,6 @@ body:has(.mobile-layout)
     .memo-list-panel,
     .memo-workspace
   ) {
-    border-radius: var(--ios-inner-radius) !important;
     border: 1px solid var(--ios-separator) !important;
     background: var(--ios-secondary-surface) !important;
     background-image: none !important;
@@ -4996,12 +4890,10 @@ body:has(.mobile-layout)
   & .journal-score-strip-card {
     padding: 0 !important;
     border: 0 !important;
-    border-radius: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
   }
   & .daily-journal-widget .journal-date-nav :is(button, input) {
-    border-radius: 10px !important;
     color: var(--ios-label) !important;
     background: var(--ios-surface) !important;
     border: 1px solid var(--ios-separator) !important;
@@ -5015,20 +4907,17 @@ body:has(.mobile-layout)
   }
   & .mobile-widget-slot[data-widget-id="memo"] .memo-editor {
     border: 0 !important;
-    border-radius: var(--gd-radius-button, 8px) !important;
     background: var(--memo-paper-surface, var(--ios-surface)) !important;
     color: var(--memo-editor-color, var(--ios-label)) !important;
     box-shadow: none !important;
   }
   /* Alert rows: 통일된 형태만 주고 tone별 경고색은 유지한다. */
   & .alert-center-item {
-    border-radius: var(--ios-inner-radius) !important;
     box-shadow: none !important;
   }
   /* 7. PRIMARY CONTROLS — iOS Segmented Controls / inputs / focus ring. */
   & :is(.money-pill, .money-section-tab, .timer-widget-mode-button,
       .mobile-calendar-week-day, .journal-score-stepper button) {
-    border-radius: 9px !important;
     border: 1px solid var(--ios-separator) !important;
     box-shadow: none !important;
   }
@@ -5047,7 +4936,6 @@ body:has(.mobile-layout)
   & .mobile-navigation {
     border: 0 !important;
     border-top: 0.5px solid var(--ios-separator) !important;
-    border-radius: 0 !important;
     background: rgb(249 249 251 / 0.88) !important;
     box-shadow: none !important;
     backdrop-filter: saturate(180%) blur(24px) !important;
@@ -5055,7 +4943,6 @@ body:has(.mobile-layout)
   }
   & :is(.mobile-navigation-item, .mobile-navigation-action) {
     border: 0 !important;
-    border-radius: 11px !important;
     background: transparent !important;
     box-shadow: none !important;
     color: var(--ios-secondary-label) !important;
@@ -5082,7 +4969,6 @@ body:has(.mobile-layout)
   & .mobile-navigation-action {
     background: var(--ios-tint) !important;
     color: #ffffff !important;
-    border-radius: 13px !important;
   }
 }
 /* 9. SETTINGS PORTAL — body에 렌더링되므로 .mobile-layout 선택자로는 불가.
@@ -5101,7 +4987,6 @@ body:has(.mobile-layout)
   }
   & .settings-modal-window {
     border: 0 !important;
-    border-radius: 0 !important;
     background: #f2f2f7 !important;
     box-shadow: none !important;
     backdrop-filter: none !important;
@@ -5120,7 +5005,6 @@ body:has(.mobile-layout)
     background: #fbfbfd !important;
     border: 0 !important;
     border-bottom: 0.5px solid rgb(60 60 67 / 0.13) !important;
-    border-radius: 0 !important;
     cursor: default !important;
     touch-action: auto !important;
   }
@@ -5174,7 +5058,6 @@ body:has(.mobile-layout)
     padding: 0 !important;
     color: #007aff !important;
     border: 0 !important;
-    border-radius: 50% !important;
     background: #e9e9ee !important;
     box-shadow: none !important;
   }
@@ -5186,13 +5069,11 @@ body:has(.mobile-layout)
   }
   & :is(.settings-section, .settings-card) {
     border: 0 !important;
-    border-radius: 16px !important;
     background: #ffffff !important;
     box-shadow: none !important;
   }
   & :is(.settings-theme-card, .settings-action-card, .settings-reset-button) {
     border: 1px solid rgb(60 60 67 / 0.12) !important;
-    border-radius: 12px !important;
     background: #f8f8fa !important;
     box-shadow: none !important;
   }
@@ -5218,14 +5099,6 @@ body:has(.mobile-layout)
 
 /* In glass themes Memo's workspace is a transparent layout wrapper, not a
  * second card. Keep its paper editor as the only rounded inset surface. */
-:is(html, body):is(
-  [data-theme="pastel"], .theme-pastel,
-  [data-theme="glass-light"], .theme-glass-light,
-  [data-theme="glass-dark"], .theme-glass-dark,
-  [data-theme="aurora"], .theme-aurora,
-  [data-theme="retro"], .theme-retro
-) .mobile-layout .mobile-widget-slot[data-widget-id="memo"] {
-}
 
 /* A compact, shared 4-point rhythm for the mobile shell and navigation. */
 
@@ -5277,7 +5150,6 @@ body:has(.mobile-layout)
   .mobile-career-card,
   .mobile-calendar-card
 ) {
-  border-radius: var(--gd-radius-widget);
   overflow: hidden;
 }
 
@@ -5391,7 +5263,6 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
-  border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
   line-height: 1 !important;
@@ -5412,27 +5283,6 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
 
 /* All mobile widget content surfaces use the same nested radius step. Color,
    fill, shadow and borders still come from their active theme. */
-body:has(.mobile-layout) .mobile-layout .mobile-widget-slot :is(
-  .today-focus-hero, .today-focus-section, .today-focus-block,
-  .today-focus-task, .today-focus-mini-item, .today-focus-career-item,
-  .today-focus-memo, .today-focus-alert, .calendar-event-item, .calendar-event-card,
-  .calendar-mini-card, .career-summary-card, .career-list-item, .career-board-card,
-  .memo-note-item, .memo-workspace, .memo-list-panel, .memo-editor,
-  .alert-item, .alert-center-item, .journal-summary-card, .journal-section,
-  .journal-score-inline, .journal-task-item, .journal-clip-item,
-  .study-card, .study-overview-panel, .study-input-panel, .study-goal-panel,
-  .study-week-panel, .study-task-panel, .study-record-list-panel,
-  .study10-summary-card, .study10-timer, .study10-panel, .study10-task-row,
-  .study10-subject-total, .study10-empty,
-  .timer-widget-main-card, .timer-widget-settings-card,
-  .money-summary-panel, .money-budget-panel, .money-visual-panel,
-  .money-recent-panel, .money-detail-card,
-  .habit-tracker-panel, .habit-tracker-row, .mood-row,
-  .mobile-calendar-card__summary, .mobile-career-metrics > div,
-  .mobile-career-next
-) {
-  border-radius: var(--gd-radius-card) !important;
-}
 
 /* Settings geometry has one owner across every theme. Theme styles may paint
    these same boxes, but cannot change their dimensions or spacing. */
@@ -5490,46 +5340,6 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot :is(
 
 /* Give nested panels and controls a clear, smaller radius step than the widget.
  * Keep circular icon buttons circular; these rules target content surfaces. */
-:is(html, body):is(
-  [data-theme="glass-light"], .theme-glass-light,
-  [data-theme="glass-dark"], .theme-glass-dark,
-  [data-theme="aurora"], .theme-aurora
-) .mobile-layout :is(
-  .today-focus-hero,
-  .today-focus-section,
-  .today-focus-block,
-  .calendar-event-item,
-  .calendar-event-card,
-  .calendar-mini-card,
-  .career-list-item,
-  .memo-note-item,
-  .alert-item,
-  .journal-section,
-  .study-card,
-  .mobile-calendar-card__summary,
-  .mobile-career-metrics > div,
-  .mobile-career-next,
-  .timer-widget-main-card,
-  .timer-widget-settings-card
-) {
-  border-radius: var(--gd-radius-card) !important;
-}
-
-:is(html, body):is(
-  [data-theme="glass-light"], .theme-glass-light,
-  [data-theme="glass-dark"], .theme-glass-dark,
-  [data-theme="aurora"], .theme-aurora
-) .mobile-layout :is(
-  .journal-date-nav :is(button, input),
-  .journal-summary-toggle,
-  .journal-section :is(input, textarea, select),
-  .journal-mood-select,
-  .mobile-calendar-card__day,
-  .timer-widget-mode-button,
-  .timer-widget-secondary
-) {
-  border-radius: var(--gd-radius-inner) !important;
-}
 
 :is(html, body):is(
   [data-theme="glass-light"], .theme-glass-light,
@@ -5588,7 +5398,6 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot :is(
   background: var(--gd-inner-bg) !important;
   background-image: var(--gd-inner-bg) !important;
   border: 1px solid var(--gd-inner-border) !important;
-  border-radius: var(--gd-widget-inner-radius, var(--gd-radius-card, 18px)) !important;
   box-shadow: var(--gd-widget-panel-shadow) !important;
 }
 
@@ -5618,7 +5427,6 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot :is(
   [data-theme="aurora"], .theme-aurora
 ) .mobile-layout .mobile-navigation-item {
   gap: 2px !important;
-  border-radius: 12px !important;
   background: transparent !important;
 }
 
@@ -5632,7 +5440,6 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot :is(
   width: 28px !important;
   height: 28px !important;
   border: 0 !important;
-  border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
@@ -5691,7 +5498,6 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot :is(
 ) {
   color: hsl(var(--primary)) !important;
   border: 1px solid var(--mobile-glass-nav-icon-active-border) !important;
-  border-radius: 12px !important;
   background: var(--mobile-glass-nav-icon-active-bg) !important;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.72),

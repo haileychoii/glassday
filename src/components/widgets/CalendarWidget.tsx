@@ -383,28 +383,28 @@ export const CalendarWidget = () => {
               </button>
             </div>
 
-            <div className="calendar-view-toggle">
-              {(["day", "week", "month"] as CalendarView[]).map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  onClick={() => {
-                    hasChosenViewRef.current = true;
-                    setView(item);
-                  }}
-                  className={cn(
-                    "calendar-view-button",
-                    view === item && "is-active"
-                  )}
-                  aria-pressed={view === item}
-                  aria-label={`Show ${item} view`}
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
+            <div className="calendar-view-tools">
+              <div className="calendar-view-toggle">
+                {(["day", "week", "month"] as CalendarView[]).map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => {
+                      hasChosenViewRef.current = true;
+                      setView(item);
+                    }}
+                    className={cn(
+                      "calendar-view-button",
+                      view === item && "is-active"
+                    )}
+                    aria-pressed={view === item}
+                    aria-label={`Show ${item} view`}
+                  >
+                    {item}
+                  </button>
+                ))}
+              </div>
 
-            {view === "week" && (
               <button
                 type="button"
                 onClick={() => setWeekEditMode((current) => !current)}
@@ -419,7 +419,7 @@ export const CalendarWidget = () => {
                 <Pencil className="w-3.5 h-3.5" />
                 <span>Edit</span>
               </button>
-            )}
+            </div>
           </div>
 
           <div className="calendar-current-label">

@@ -319,14 +319,12 @@
   padding: 0 8px !important;
   gap: 7px !important;
   font-size: 12px !important;
-  border-radius: 12px !important;
 }
 
 .app-mode-stage.is-laptop-mode .sidebar-tab-item.is-collapsed .sidebar-tab-main {
   width: 28px !important;
   height: 28px !important;
   padding: 0 !important;
-  border-radius: 9px !important;
 }
 
 .app-mode-stage.is-laptop-mode .sidebar-tab-icon svg {
@@ -400,7 +398,6 @@
 .app-mode-stage.is-laptop-mode .today-focus-section,
 .app-mode-stage.is-laptop-mode .today-focus-block {
   padding: 12px !important;
-  border-radius: 16px !important;
 }
 
 .app-mode-stage.is-laptop-mode .today-focus-section-title {
@@ -410,7 +407,6 @@
 .app-mode-stage.is-laptop-mode .today-focus-task {
   min-height: 34px !important;
   padding: 8px 10px !important;
-  border-radius: 14px !important;
 }
 
 .app-mode-stage.is-laptop-mode .today-focus-task-input {
@@ -422,7 +418,6 @@
 .app-mode-stage.is-laptop-mode .today-focus-memo {
   min-height: 40px !important;
   padding: 8px !important;
-  border-radius: 14px !important;
 }
 
 .app-mode-stage.is-laptop-mode .today-focus-mini-item strong,
@@ -472,7 +467,6 @@
   .calendar-event-item,
   .career-list-item,
   .today-focus-section {
-    border-radius: 16px !important;
     padding: var(--gd-widget-panel-pad) !important;
   }
 }
@@ -633,7 +627,6 @@
     .timer-widget-main-card,
     .timer-widget-settings-card
   ) {
-  border-radius: var(--gd-widget-inner-radius) !important;
   background: var(--gd-widget-panel-bg) !important;
   border-color: var(--gd-widget-panel-border) !important;
   box-shadow: var(--gd-widget-panel-shadow) !important;
@@ -661,7 +654,6 @@
   background: #c0c0c0 !important;
   border: 2px solid !important;
   border-color: #ffffff #404040 #404040 #ffffff !important;
-  border-radius: 0 !important;
   box-shadow:
     inset 1px 1px 0 #dfdfdf,
     inset -1px -1px 0 #808080,
@@ -719,7 +711,6 @@
   background: #e7e7d7 !important;
   border: 2px solid !important;
   border-color: #808080 #ffffff #ffffff #808080 !important;
-  border-radius: 0 !important;
   box-shadow: inset 1px 1px 0 #404040 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -735,7 +726,6 @@
   background: #ffffff !important;
   border: 2px solid !important;
   border-color: #404040 #ffffff #ffffff #404040 !important;
-  border-radius: 0 !important;
   box-shadow: inset 1px 1px 0 #808080 !important;
 }
 
@@ -896,7 +886,6 @@
     .study10-empty,
     .study10-subject-dialog
   ) {
-  border-radius: 0 !important;
   background: var(--pixel-inner-face) !important;
   border-top: 2px solid var(--pixel-inner-light) !important;
   border-left: 2px solid var(--pixel-inner-light) !important;
@@ -1011,7 +1000,6 @@
     .study10-subject-control input,
     .study10-subject-dialog-field input
   ) {
-  border-radius: 0 !important;
   color: #111111 !important;
   background: #f7f7ef !important;
   border-top: 2px solid var(--pixel-inner-dark) !important;
@@ -1079,7 +1067,6 @@
     .study10-subject-dialog-apply,
     .study10-subject-dialog-close
   ) {
-  border-radius: 0 !important;
   background: var(--pixel-inner-face-soft) !important;
   border-top: 2px solid var(--pixel-inner-light) !important;
   border-left: 2px solid var(--pixel-inner-light) !important;
@@ -1208,7 +1195,6 @@
   body.theme-mac-core
 )
   :is(.glass-card, .widget-frame, .widget-card) {
-  border-radius: 14px !important;
   background: var(--mac-widget-bg) !important;
   border: 1px solid var(--mac-widget-border) !important;
   box-shadow: var(--mac-widget-shadow) !important;
@@ -1271,7 +1257,6 @@
     .study10-task-row,
     .study10-empty
   ) {
-  border-radius: 12px !important;
   color: var(--mac-text, #1d1d1f) !important;
   background: var(--mac-app-surface) !important;
   border: 1px solid var(--mac-app-grouped-border) !important;
@@ -1354,33 +1339,10 @@
   color: var(--mac-text, #1d1d1f) !important;
   background: var(--mac-app-control) !important;
   border: 1px solid rgb(60 60 67 / 0.14) !important;
-  border-radius: 9px !important;
   box-shadow:
     0 1px 2px rgb(22 24 32 / 0.06),
     inset 0 1px 0 rgb(255 255 255 / 0.88) !important;
   transform: none !important;
-}
-
-:where(
-  html[data-theme="mac-core"],
-  body[data-theme="mac-core"],
-  html.theme-mac-core,
-  body.theme-mac-core
-)
-  :is(
-    .career-icon-button,
-    .career-delete-button,
-    .money-icon-button,
-    .journal-task-check,
-    .memo-tool-button,
-    .memo-mini-button,
-    .memo-list-close,
-    .memo-note-delete,
-    .study10-icon-button,
-    .study10-task-check,
-    .study10-task-delete
-  ) {
-  border-radius: 999px !important;
 }
 
 :where(
@@ -1448,7 +1410,6 @@
   :is(.money-section-tabs, .career-filter-row, .study10-subject-tools, .memo-toolbar, .memo-editor-toolbar) {
   background: rgb(118 118 128 / 0.12) !important;
   border: 1px solid rgb(60 60 67 / 0.08) !important;
-  border-radius: 11px !important;
   box-shadow:
     inset 0 1px 2px rgb(22 24 32 / 0.05),
     0 1px 0 rgb(255 255 255 / 0.72) !important;
@@ -1487,7 +1448,6 @@
   color: var(--mac-text, #1d1d1f) !important;
   background: rgb(255 255 255 / 0.86) !important;
   border: 1px solid rgb(60 60 67 / 0.16) !important;
-  border-radius: 8px !important;
   box-shadow:
     inset 0 1px 2px rgb(22 24 32 / 0.05),
     0 1px 0 rgb(255 255 255 / 0.72) !important;
@@ -1563,7 +1523,6 @@
   :is(.money-budget-track, .money-store-track) {
   background: rgb(118 118 128 / 0.16) !important;
   border: 0 !important;
-  border-radius: 999px !important;
   box-shadow: inset 0 1px 2px rgb(22 24 32 / 0.08) !important;
 }
 
@@ -1575,7 +1534,6 @@
 )
   :is(.money-budget-fill, .money-store-fill) {
   background: linear-gradient(90deg, #64d2ff, #0a84ff) !important;
-  border-radius: 999px !important;
   box-shadow: 0 4px 12px -8px rgb(10 132 255 / 0.72) !important;
 }
 
@@ -1586,7 +1544,6 @@
   body.theme-mac-core
 )
   :is(.money-color-dot, .money-transaction-mark) {
-  border-radius: 999px !important;
   box-shadow:
     0 0 0 1px rgb(255 255 255 / 0.72),
     0 3px 8px -6px currentColor !important;
@@ -1644,7 +1601,6 @@
     .study-record-item,
     .study-empty
   ) {
-  border-radius: 0 !important;
   background:
     linear-gradient(180deg, #eeeeea 0%, #d8d8cc 100%) !important;
   border-top: 2px solid #ffffff !important;
@@ -1681,7 +1637,6 @@
     .study10-timeline-grid,
     .today-focus-ring
   ) {
-  border-radius: 0 !important;
   background: #ffffff !important;
   border-top: 2px solid #404040 !important;
   border-left: 2px solid #404040 !important;
@@ -1714,7 +1669,6 @@
     .journal-score-stepper button,
     .mood-step-button
   ) {
-  border-radius: 0 !important;
   background:
     linear-gradient(180deg, #eeeeea 0%, #c0c0c0 100%) !important;
   color: #000000 !important;
@@ -1986,7 +1940,6 @@
   color: rgb(60 60 67 / 0.72) !important;
   background: rgb(255 255 255 / 0.72) !important;
   border: 1px solid rgb(60 60 67 / 0.16) !important;
-  border-radius: 999px !important;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.9),
     0 8px 18px rgb(20 24 36 / 0.1) !important;
@@ -2055,7 +2008,6 @@
     .career-list-item,
     .career-summary-card
   ) {
-  border-radius: 0 !important;
   background: #d8d8cc !important;
   border-top: 2px solid #ffffff !important;
   border-left: 2px solid #ffffff !important;
@@ -2112,7 +2064,6 @@
     .study10-subject-dialog-apply,
     .study10-subject-dialog-close
   ) {
-  border-radius: 0 !important;
   color: #000000 !important;
   background: #d4d0c8 !important;
   background-image: none !important;
@@ -2182,7 +2133,6 @@
     .study10-timeline-grid,
     .today-focus-ring
   ) {
-  border-radius: 0 !important;
   background: #fffef4 !important;
   border-top: 2px solid #404040 !important;
   border-left: 2px solid #404040 !important;
@@ -2405,7 +2355,6 @@
   color: rgb(60 60 67 / 0.72) !important;
   background: rgb(255 255 255 / 0.72) !important;
   border: 1px solid rgb(60 60 67 / 0.16) !important;
-  border-radius: 999px !important;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.9),
     0 8px 18px rgb(20 24 36 / 0.1) !important;

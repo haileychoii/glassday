@@ -45,7 +45,6 @@
   min-height: 30px;
   padding: 0 10px;
   border: 1px solid var(--gd-widget-control-border, hsl(var(--border)));
-  border-radius: var(--gd-radius-button, 8px);
   background: var(--gd-widget-control-bg, hsl(var(--secondary)));
   color: hsl(var(--foreground));
   font-size: 11px;

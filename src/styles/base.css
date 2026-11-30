@@ -37,14 +37,6 @@
   --input: 250 35% 88%;
   --ring: 268 78% 66%;
 
-  /* One cross-theme widget radius ladder. Pixel Desk is the sole zero-radius
-     exception; themes may recolor these surfaces but do not reshape them. */
-  --gd-radius-app: 24px;
-  --gd-radius-panel: 20px;
-  --gd-radius-widget: 20px;
-  --gd-radius-card: 12px;
-  --gd-radius-inner: 8px;
-  --gd-radius-button: 8px;
   /* Semantic material fallbacks: themes override color/material in themes/*.css.
      App/shell → widget frame → inner panel → interactive control. */
   --gd-app-bg: hsl(0 0% 100% / 0.2);
@@ -151,7 +143,6 @@ main {
 /* app shell */
 .glass-panel,
 .liquid-shell {
-  border-radius: var(--gd-radius-app);
   background: var(--gd-app-bg);
   border: 1px solid var(--gd-app-border);
   box-shadow: var(--gd-app-shadow);

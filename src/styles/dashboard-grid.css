@@ -176,7 +176,6 @@
   z-index: 80;
 
   border: 2px solid hsl(var(--primary) / 0.72);
-  border-radius: var(--gd-radius-widget, 20px);
 
   box-shadow:
     0 0 0 4px hsl(var(--primary) / 0.1);
@@ -317,8 +316,6 @@
     1px solid
     hsl(var(--primary) / 0.42);
 
-  border-radius:
-    var(--gd-radius-widget, 20px);
 
   background:
     hsl(var(--primary) / 0.12);
@@ -685,8 +682,6 @@
     1px solid
     hsl(var(--primary) / 0.42) !important;
 
-  border-radius:
-    var(--gd-radius-widget, 20px);
 }
 
 /* =========================================================

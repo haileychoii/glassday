@@ -1,84 +1,128 @@
 /*
- * One radius hierarchy for every widget in every theme.
+ * Shared corner-radius system for the app shell and every widget.
  *
- * Theme files may choose the radius tokens (Pixel Desk sets them to zero),
- * but individual widgets do not get their own corner rules. This late shared
- * layer covers desktop widget roots and inner panels, as well as standalone
- * Calendar/Career cards used by the mobile dashboard.
+ * Figma mapping:
+ *   App frame       → --gd-radius-app
+ *   Widget frame    → --gd-radius-widget
+ *   Inset surfaces  → --gd-radius-card
+ *   Controls        → --gd-radius-control
+ *   Pills / circles → --gd-radius-pill / --gd-radius-circle
+ *
+ * This file is imported last by index.css. Theme files own color, border,
+ * shadow, and glass material only. Widget styles own content/layout only.
+ * Pixel Desk is the one shape exception and sets the same tokens to zero.
  */
 
+:root {
+  --gd-radius-app: 24px;
+  --gd-radius-widget: 20px;
+  --gd-radius-card: 12px;
+  --gd-radius-control: 8px;
+  /* Compatibility aliases for existing non-widget controls and primitives. */
+  --gd-radius-panel: var(--gd-radius-card);
+  --gd-radius-inner: var(--gd-radius-card);
+  --gd-radius-button: var(--gd-radius-control);
+  --gd-widget-inner-radius: var(--gd-radius-card);
+  --gd-radius-pill: 999px;
+  --gd-radius-circle: 50%;
+}
+
+/* Pixel Desk's geometry is intentionally square across the whole interface. */
 :is(
-  html[data-theme], body[data-theme],
-  html[class*="theme-"], body[class*="theme-"],
-  html.pixel-desk, body.pixel-desk
-) :is(
-  .mobile-layout .mobile-widget-slot .glass-card,
-  .app-shell-surface .glass-card,
-  .app-shell-surface .career-widget,
-  .mobile-layout .mobile-calendar-card,
-  .mobile-layout .mobile-career-card
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
 ) {
-  border-radius: var(--gd-radius-widget, 20px) !important;
+  --gd-radius-app: 0px;
+  --gd-radius-widget: 0px;
+  --gd-radius-card: 0px;
+  --gd-radius-control: 0px;
+  --gd-radius-panel: 0px;
+  --gd-radius-inner: 0px;
+  --gd-radius-pill: 0px;
+  --gd-radius-circle: 0px;
+  --gd-widget-inner-radius: 0px;
 }
 
-/* Desktop grid cards and their named inner panels use the same radius steps.
-   This is the single owner for frame and inner-card radii across layouts. */
+/* App/window surfaces use one shared outer frame radius. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-  .dashboard-grid-item > :is(.glass-card, .career-widget) {
-  border-radius: var(--gd-radius-widget, 20px) !important;
-}
-
-:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-  .dashboard-grid-item :is(
-    .today-focus-hero, .today-focus-section, .today-focus-block,
-    .today-focus-task, .today-focus-mini-item, .calendar-event-item, .calendar-event-card,
-    .calendar-mini-card, .career-summary-card, .career-list-item, .career-board-card,
-    .memo-note-item, .memo-workspace, .memo-list-panel, .memo-editor,
-    .alert-item, .alert-center-item, .journal-summary-card, .journal-section,
-    .journal-score-inline, .journal-task-item, .journal-clip-item,
-    .study-card, .study-overview-panel, .study-input-panel, .study-goal-panel,
-    .study-week-panel, .study-task-panel, .study-record-list-panel,
-    .timer-widget-main-card, .timer-widget-settings-card,
-    .money-summary-panel, .money-budget-panel, .money-visual-panel,
-    .money-recent-panel, .money-detail-card,
-    .habit-tracker-panel, .habit-tracker-row, .mood-row
+  :is(
+    .app-shell-surface, .glass-panel, .liquid-shell,
+    .settings-window, .settings-modal-window
   ) {
-  border-radius: var(--gd-radius-card, 12px) !important;
+  border-radius: var(--gd-radius-app);
 }
 
-/* Mobile cards and nested panels share the same inset radius regardless of
-   which widget renders them. */
-:is(
-  html[data-theme], body[data-theme],
-  html[class*="theme-"], body[class*="theme-"],
-  html.pixel-desk, body.pixel-desk
-) :is(
-  .mobile-layout .mobile-widget-slot .glass-card,
-  .app-shell-surface .glass-card,
-  .app-shell-surface .career-widget,
-  .mobile-layout .mobile-calendar-card,
-  .mobile-layout .mobile-career-card
-) :is(
-  [class*="-panel"], [class*="-card"], [class*="-section"],
-  [class*="-item"], [class*="-row"], [class*="-workspace"]
-) {
-  border-radius: var(--gd-radius-card, 12px) !important;
+/* Every desktop and mobile widget frame gets the same outer radius. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.app-shell-surface, .mobile-layout) :is(
+    .dashboard-grid-item > .glass-card,
+    .dashboard-grid-item > .career-widget,
+    .dashboard-grid-item > .widget-instance-root > .glass-card,
+    .dashboard-grid-item > .widget-instance-root > .career-widget,
+    .mobile-widget-slot > .glass-card,
+    .mobile-widget-slot > .widget-instance-root > .glass-card,
+    .mobile-calendar-card,
+    .mobile-career-card
+  ) {
+  border-radius: var(--gd-radius-widget);
 }
 
-/* Interactive controls use the shared control radius. */
-:is(
-  html[data-theme], body[data-theme],
-  html[class*="theme-"], body[class*="theme-"],
-  html.pixel-desk, body.pixel-desk
-) :is(
-  .mobile-layout .mobile-widget-slot .glass-card,
-  .app-shell-surface .glass-card,
-  .app-shell-surface .career-widget,
-  .mobile-layout .mobile-calendar-card,
-  .mobile-layout .mobile-career-card
-) :is(
-  button, input, textarea, select, [role="button"],
-  .glass-button, .career-icon-button
-) {
-  border-radius: var(--gd-radius-button, 8px) !important;
+/* React Grid's selection outline and empty placement preview follow the same
+   outer widget radius while keeping their borders/backgrounds in grid CSS. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-tab-space, .app-shell-surface)
+  :is(.dashboard-grid-item.is-selected::after, .react-grid-placeholder) {
+  border-radius: var(--gd-radius-widget);
+}
+
+/* Semantic inset surfaces use one step down from the widget frame. The class
+   families cover current and future widgets without per-widget radius rules. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(
+    .dashboard-grid-item, .mobile-widget-slot, .mobile-calendar-card,
+    .mobile-career-card, .settings-modal-window, .settings-panel
+  )
+  :is(
+    [class*="-panel"], [class*="-card"], [class*="-section"],
+    [class*="-item"], [class*="-row"], [class*="-workspace"],
+    [class*="-timeline"], [class*="-board"], [class*="-cell"],
+    [class*="-preview"], [class*="-editor"], [class*="-bar"],
+    [class*="-hero"], [class*="-all-day"], [class*="-summary"],
+    [class*="-day-column"], [class*="-event"], [class*="-block"],
+    [class*="-task"], [class*="-note"], [class*="-list"], [class*="-group"]
+  ) {
+  border-radius: var(--gd-radius-card);
+}
+
+/* Controls inside any widget share one radius, including Calendar's date
+   navigation, segmented view selector, Edit, and event editor fields. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(
+    .dashboard-grid-item, .mobile-widget-slot, .mobile-calendar-card,
+    .mobile-career-card, .settings-modal-window, .settings-panel
+  )
+  :is(button, input, textarea, select, [role="button"], .glass-button) {
+  border-radius: var(--gd-radius-control);
+}
+
+/* Preserve intentional silhouettes (chips and circular indicators) through
+   common shape tokens rather than individual widget declarations. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(
+    .dashboard-grid-item, .mobile-widget-slot, .mobile-calendar-card,
+    .mobile-career-card, .settings-modal-window, .settings-panel
+  )
+  :is([class*="-badge"], [class*="-chip"], [class*="-pill"], progress) {
+  border-radius: var(--gd-radius-pill);
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(
+    .dashboard-grid-item, .mobile-widget-slot, .mobile-calendar-card,
+    .mobile-career-card, .settings-modal-window, .settings-panel
+  )
+  :is([class*="-avatar"], [class*="-dot"], [class*="-check"]:not(button)) {
+  border-radius: var(--gd-radius-circle);
 }
