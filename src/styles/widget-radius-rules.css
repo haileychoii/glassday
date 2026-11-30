@@ -252,15 +252,15 @@
   overflow: hidden;
   color: hsl(var(--foreground) / .86) !important;
   font-family: inherit;
-  font-size: 8px !important;
+  /* Keep the visible label the same size as the transparent native select. */
+  font-size: 12px !important;
   font-weight: 500 !important;
-  line-height: 1 !important;
+  line-height: 1.2 !important;
   white-space: nowrap;
   text-overflow: ellipsis;
   background: transparent !important;
   border: 0 !important;
   -webkit-text-size-adjust: 100%;
-  transform: translateY(1px);
 }
 @media (max-width: 767px) {
   body:has(.mobile-layout)
@@ -269,9 +269,8 @@
     height: auto !important;
     min-height: 0 !important;
     padding: 0 22px 0 8px !important;
-    font-size: 6px !important;
-    line-height: 1 !important;
-    transform: translateY(2px);
+    font-size: 12px !important;
+    line-height: 1.2 !important;
   }
 }
 .career-widget .career-status-control > select.career-status-select {
