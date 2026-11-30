@@ -5527,12 +5527,13 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot :is(
 }
 
 /* Give nested panels and controls a clear, smaller radius step than the widget.
- * Keep circular icon buttons circular; these rules target content surfaces. */
+ * Share it with the Laptop/Wide shell so shape tokens stay independent of
+ * orientation. Keep circular icon buttons circular. */
 :is(html, body):is(
   [data-theme="glass-light"], .theme-glass-light,
   [data-theme="glass-dark"], .theme-glass-dark,
   [data-theme="aurora"], .theme-aurora
-) .mobile-layout :is(
+) :is(.mobile-layout, .app-shell-surface) :is(
   .today-focus-hero,
   .today-focus-section,
   .today-focus-block,
@@ -5557,7 +5558,7 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot :is(
   [data-theme="glass-light"], .theme-glass-light,
   [data-theme="glass-dark"], .theme-glass-dark,
   [data-theme="aurora"], .theme-aurora
-) .mobile-layout :is(
+) :is(.mobile-layout, .app-shell-surface) :is(
   .journal-date-nav :is(button, input),
   .journal-summary-toggle,
   .journal-section :is(input, textarea, select),
