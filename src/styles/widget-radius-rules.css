@@ -192,3 +192,20 @@
     textarea, select, button, .career-job-image-add) {
   border-radius: var(--gd-radius-control) !important;
 }
+
+/* Inline Career status uses the same compact type and symmetrical corners in
+   every layout. Pixel Desk resolves the shared radius token to zero. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .career-widget)
+  select.career-status-select {
+  box-sizing: border-box !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-width: 122px !important;
+  padding: 2px 20px 2px 8px !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  border-radius: var(--gd-radius-control) !important;
+}

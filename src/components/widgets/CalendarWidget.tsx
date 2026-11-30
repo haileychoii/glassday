@@ -380,12 +380,18 @@ export const CalendarWidget = () => {
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
 
-              <input
-                type="date"
-                value={selectedDate}
-                onChange={(event) => setSelectedDate(event.target.value)}
-                className="calendar-date-input"
-              />
+              {view === "week" ? (
+                <span className="calendar-week-navigation-label" aria-live="polite">
+                  {formatHeaderLabel(selectedDate, "week")}
+                </span>
+              ) : (
+                <input
+                  type="date"
+                  value={selectedDate}
+                  onChange={(event) => setSelectedDate(event.target.value)}
+                  className="calendar-date-input"
+                />
+              )}
 
               <button
                 type="button"
@@ -445,7 +451,7 @@ export const CalendarWidget = () => {
             </div>
           </div>
 
-          <div className="calendar-current-label">
+          <div className={cn("calendar-current-label", view === "week" && "is-week-view") }>
             {formatHeaderLabel(selectedDate, view)}
           </div>
 
@@ -469,7 +475,23 @@ export const CalendarWidget = () => {
                 onEventClick={openEvent}
               />
             ) : view === "week" ? (
-              <WeekTimeline
+              <><div className="calendar-week-compact">
+                {getWeekDates(selectedDate).map((date) => {
+                  const dateEvents = visibleEvents.filter((event) => eventTouchesDate(event, date));
+                  return <section key={date} className={cn("calendar-week-compact-day", date === selectedDate && "is-selected")}>
+                    <button type="button" className="calendar-week-compact-date" onClick={() => setSelectedDate(date)}>
+                      {new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric" }).format(new Date(`${date}T00:00:00`))}
+                      <span>{dateEvents.length}</span>
+                    </button>
+                    {dateEvents.length === 0 ? <p className="calendar-week-compact-empty">No events</p> : dateEvents.map((event) => (
+                      <button key={event.id} type="button" className="calendar-week-compact-event" onClick={() => openEvent(event)} style={{ "--event-color": getEventColor(event) } as CSSProperties}>
+                        <strong>{event.title}</strong>
+                        <small>{formatEventTime(event)}</small>
+                      </button>
+                    ))}
+                  </section>;
+                })}
+              </div><WeekTimeline
                 selectedDate={selectedDate}
                 events={visibleEvents}
                 onSelectDate={setSelectedDate}
@@ -478,7 +500,7 @@ export const CalendarWidget = () => {
                 selectedEventId={editingId}
                 onCreateBlock={createManualEventFromWeekBlock}
                 onResizeEvent={resizeEventFromWeekBlock}
-              />
+              /></>
             ) : (
               <div className="calendar-event-list">
                 {dayEvents.length === 0 && (

@@ -262,11 +262,17 @@ export const WeekTimeline = ({
     useState<WeekResizeSelection | null>(null);
   const [overflowPreview, setOverflowPreview] =
     useState<WeekOverflowPreview | null>(null);
+  const [allDayExpanded, setAllDayExpanded] = useState(false);
   const [currentTime, setCurrentTime] = useState(() => new Date());
   const baseDate = selectedDate ?? currentDate ?? toDateString(new Date());
   const weekStart = weekStartDate ?? getMonday(baseDate);
   const weekEnd = addDays(weekStart, 6);
   const todayString = toDateString(currentTime);
+
+  useEffect(() => {
+    setAllDayExpanded(false);
+    setOverflowPreview(null);
+  }, [weekStart]);
 
   useEffect(() => {
     /* Keep the schedule's current-time marker moving while the dashboard stays
@@ -342,9 +348,9 @@ export const WeekTimeline = ({
       });
   }, [events, weekDays, weekStart, weekEnd]);
 
-  const visibleRangeEvents = rangeEvents.filter(
-    (event) => event.laneIndex < MAX_ALL_DAY_LANES
-  );
+  const visibleRangeEvents = allDayExpanded
+    ? rangeEvents
+    : rangeEvents.filter((event) => event.laneIndex < MAX_ALL_DAY_LANES);
   const hiddenRangeEvents = rangeEvents.filter(
     (event) => event.laneIndex >= MAX_ALL_DAY_LANES
   );
@@ -592,24 +598,12 @@ export const WeekTimeline = ({
               <button
                 type="button"
                 className="calendar-week-more-bar"
-                style={{ gridColumn: "1 / -1", gridRow: MAX_ALL_DAY_LANES + 1 }}
-                onPointerEnter={(pointerEvent) =>
-                  showOverflowPreview(
-                    `+${hiddenRangeEvents.length} range schedules`,
-                    hiddenRangeEvents,
-                    pointerEvent
-                  )
-                }
-                onPointerMove={(pointerEvent) =>
-                  showOverflowPreview(
-                    `+${hiddenRangeEvents.length} range schedules`,
-                    hiddenRangeEvents,
-                    pointerEvent
-                  )
-                }
+                style={{ gridColumn: "1 / -1", gridRow: allDayExpanded ? Math.max(...rangeEvents.map((event) => event.laneIndex)) + 2 : MAX_ALL_DAY_LANES + 1 }}
+                onClick={() => { setAllDayExpanded((current) => !current); setOverflowPreview(null); }}
                 onPointerDown={(pointerEvent) => pointerEvent.stopPropagation()}
+                aria-expanded={allDayExpanded}
               >
-                +{hiddenRangeEvents.length}
+                {allDayExpanded ? "Show less" : `+${hiddenRangeEvents.length} · Show all`}
               </button>
             )}
             </>
