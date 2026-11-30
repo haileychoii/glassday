@@ -4465,6 +4465,47 @@ body:has(.mobile-layout)
   padding: 6px;
 }
 
+/* Mobile timer dialog / 모바일 타이머 창은 데스크톱 저장 좌표 대신 화면 중앙에 표시한다.
+ * The inline desktop rectangle remains untouched in localStorage; these rules only
+ * control its temporary phone presentation and keep the close action in reach.
+ */
+@media (max-width: 767px) {
+  body:has(.mobile-layout)
+  .floating-window-layer:has(.timer-floating-window)::before {
+    background: rgb(18 18 24 / 0.3) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+  }
+
+  body:has(.mobile-layout) .timer-floating-window {
+    left: 50% !important;
+    top: 50% !important;
+    width: min(360px, calc(100vw - 24px)) !important;
+    height: min(300px, calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 32px)) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: calc(100vw - 24px) !important;
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 32px) !important;
+    grid-template-rows: 44px minmax(0, 1fr) !important;
+    transform: translate(-50%, -50%) !important;
+    resize: none !important;
+  }
+
+  body:has(.mobile-layout)
+  .timer-floating-window .floating-window-titlebar {
+    height: 44px;
+    min-height: 44px;
+    padding-inline: 12px;
+  }
+
+  body:has(.mobile-layout)
+  .timer-floating-window .floating-window-actions > button {
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+  }
+}
+
 
 /* 10. 키보드 접근성
  *

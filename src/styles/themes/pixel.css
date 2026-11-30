@@ -539,6 +539,16 @@ html[data-theme="pixel-desk"] .app-shell-main {
     0 -1px 0 rgb(255 255 255 / 0.18) !important;
 }
 
+/* Floating window titles are separate children, so they cannot rely on the
+   titlebar's inherited color. / 플로팅 창 제목은 자식 요소라 타이틀바의 흰색을
+   상속하지 못할 수 있으므로 Pixel Desk에서 직접 흰색으로 지정한다. */
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .floating-window-title {
+  color: #ffffff !important;
+  text-shadow:
+    1px 1px 0 #000000,
+    0 -1px 0 rgb(255 255 255 / 0.2) !important;
+}
+
 /* =========================================================
    Memo-specific
 ========================================================= */
