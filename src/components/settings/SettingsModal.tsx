@@ -642,8 +642,10 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
                 >
                   {renderThemePreview(item.id)}
 
-                  <strong>{item.label}</strong>
-                  <small>{item.description}</small>
+                  <strong className="settings-theme-name">{item.label}</strong>
+                  <small className="settings-theme-description">
+                    {item.description}
+                  </small>
                 </button>
               ))}
             </div>

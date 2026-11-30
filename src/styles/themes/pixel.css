@@ -341,6 +341,42 @@ html[data-theme="pixel-desk"] .app-shell-main {
   opacity: 1 !important;
 }
 
+/* Pixel theme cards must retain both text levels: the theme name is the
+   primary label and the description is the secondary line beneath it. Keep
+   both high contrast on the gray 95CSS face, including the pressed/selected
+   card variant. / 픽셀 설정 카드에서도 테마명과 설명을 각각 읽을 수 있게 한다. */
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel))
+  .settings-theme-card .settings-theme-name {
+  display: block !important;
+  visibility: visible !important;
+  min-height: 1.25em !important;
+  color: #111111 !important;
+  font-family: var(--pixel-font-stack) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  opacity: 1 !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel))
+  .settings-theme-card .settings-theme-description {
+  display: block !important;
+  visibility: visible !important;
+  color: #303030 !important;
+  font-family: var(--pixel-font-stack) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  opacity: 1 !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel))
+  .settings-theme-card.is-active .settings-theme-name,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel))
+  .settings-theme-card.is-active .settings-theme-description {
+  color: #ffffff !important;
+}
+
 /* =========================================================
    Buttons / inputs
 ========================================================= */
