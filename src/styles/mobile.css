@@ -1236,6 +1236,11 @@ body:has(.mobile-layout) .tab-action-toast {
   }
 
   body:has(.mobile-layout)
+    .mobile-widget-slot[data-widget-id="career"] .career-dday-text {
+    font-size: 6.5px !important;
+  }
+
+  body:has(.mobile-layout)
     .mobile-widget-slot[data-widget-id="career"] .career-delete-button {
     width: 24px !important;
     min-width: 24px !important;

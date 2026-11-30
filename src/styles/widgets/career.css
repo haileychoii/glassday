@@ -500,6 +500,14 @@ html body .mobile-layout .career-status-select {
   vertical-align: middle;
 }
 
+.career-dday-pill > .career-dday-text {
+  display: block;
+  font-size: 7px !important;
+  line-height: 1.1 !important;
+  white-space: nowrap;
+  transform: translateY(2px);
+}
+
 .career-priority-tag.is-high {
   color: hsl(350 70% 44%);
   background: hsl(350 100% 96% / 0.72);
