@@ -17,8 +17,8 @@
   html.theme-aurora, body.theme-aurora
 ) :is(.glass-card, .career-widget, .mobile-career-card, .mobile-calendar-card) {
   background: var(--gd-surface-bg, rgb(255 255 255 / 0.16)) !important;
-  backdrop-filter: blur(64px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(64px) saturate(160%) !important;
+  backdrop-filter: var(--gd-surface-filter, blur(64px) saturate(160%)) !important;
+  -webkit-backdrop-filter: var(--gd-surface-filter, blur(64px) saturate(160%)) !important;
 }
 
 /* Lightning CSS can keep only Safari's prefixed declaration when both forms
@@ -38,7 +38,7 @@
     html.theme-aurora, body.theme-aurora
   ) :is(.glass-card, .career-widget, .mobile-career-card, .mobile-calendar-card) {
     background: var(--gd-surface-bg, rgb(255 255 255 / 0.16)) !important;
-    backdrop-filter: blur(64px) saturate(160%) !important;
+    backdrop-filter: var(--gd-surface-filter, blur(64px) saturate(160%)) !important;
   }
 }
 
@@ -53,13 +53,13 @@
 
 .floating-window-layer::before {
   background: hsl(var(--background) / 0.18) !important;
-  backdrop-filter: blur(30px) saturate(145%) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(145%) !important;
+  backdrop-filter: blur(24px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(145%) !important;
 }
 
 .floating-window {
-  backdrop-filter: blur(38px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(38px) saturate(160%) !important;
+  backdrop-filter: blur(30px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(155%) !important;
 }
 
 .money-full-view-layer {
@@ -70,13 +70,13 @@
 
 .money-full-view-layer::before {
   background: hsl(var(--background) / 0.3) !important;
-  backdrop-filter: blur(56px) saturate(155%) !important;
-  -webkit-backdrop-filter: blur(56px) saturate(155%) !important;
+  backdrop-filter: blur(44px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(44px) saturate(150%) !important;
 }
 
 .money-widget.is-full-view {
-  background: hsl(var(--background) / 0.86) !important;
+  background: hsl(var(--background) / 0.76) !important;
   background-image: none !important;
-  backdrop-filter: blur(40px) saturate(155%) !important;
-  -webkit-backdrop-filter: blur(40px) saturate(155%) !important;
+  backdrop-filter: blur(32px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(150%) !important;
 }
