@@ -444,3 +444,63 @@
     -webkit-backdrop-filter: blur(8px);
   }
 }
+
+/* Preview artwork carries each theme's colors; card copy uses one readable
+   palette so changing the current theme cannot invert only half of a card. */
+html body .settings-modal-window .settings-theme-card {
+  color: #202735 !important;
+  background: #f8fafc !important;
+  border: 1px solid #ccd3df !important;
+  border-radius: 16px !important;
+}
+html body .settings-modal-window .settings-theme-card .settings-theme-name {
+  color: #202735 !important;
+  opacity: 1 !important;
+}
+html body .settings-modal-window .settings-theme-card .settings-theme-description {
+  color: #535f72 !important;
+  opacity: 1 !important;
+  line-height: 1.45 !important;
+}
+html body .settings-modal-window .settings-theme-card.is-active {
+  background: #e5efff !important;
+  border: 2px solid #4277c3 !important;
+  box-shadow: inset 0 0 0 1px #4277c3 !important;
+}
+html body .settings-modal-window .settings-section-title {
+  color: inherit !important;
+  opacity: 1 !important;
+}
+
+@media (max-width: 767px) {
+  html body:has(.mobile-layout) .settings-modal-window {
+    display: grid !important;
+    grid-template-rows: 58px auto minmax(0, 1fr) !important;
+  }
+  html body:has(.mobile-layout) .settings-section-tabs {
+    position: relative !important;
+    top: auto !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    padding: 8px 12px !important;
+    gap: 4px !important;
+  }
+  html body:has(.mobile-layout) .settings-section-tab {
+    min-height: 38px !important;
+    font-size: 12px !important;
+    border-radius: 10px !important;
+  }
+  html body:has(.mobile-layout) .settings-modal-body {
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    margin: 0 !important;
+    padding-top: 16px !important;
+  }
+  html body:has(.mobile-layout) .settings-theme-grid { gap: 10px !important; }
+  html body:has(.mobile-layout) .settings-theme-card {
+    padding: 10px !important;
+    min-height: 124px !important;
+    gap: 8px !important;
+  }
+}
