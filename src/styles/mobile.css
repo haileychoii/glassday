@@ -1437,18 +1437,16 @@ body:has(.mobile-layout) .tab-action-toast {
    Glassday / Mobile Calendar UI
    ===========================================================================
    [이 CSS가 연결되는 파일]
-   - MobileDashboard.tsx -> MobileCalendarCard.tsx 의 className을 꾸밉니다.
+   - MobileDashboard.tsx -> WidgetSlot.tsx -> 기존 CalendarWidget.tsx의 좁은 화면 배치.
    - DashboardDataContext의 저장 방식과 기능 코드는 수정하지 않습니다.
    - CalendarWidget.tsx의 기존 일정 편집 FloatingWindow만 휴대폰에서 전체화면화.
    - MobileLayout이 렌더될 때만 적용하도록 .mobile-layout 또는
      body:has(.mobile-layout)로 모든 셀렉터의 범위를 제한합니다.
 
    [수정할 때 이 파일에서 찾을 곳]
-   1. slot & shell: 홈 카드의 전체 높이, 배경, 테두리
-   2. mobile card: 상단, 7일 선택, 일정 목록
-   3. detail: 전체화면, 월간 그리드, 보기 탭, 스크롤
-   4. event editor bridge: CalendarWidget의 기존 편집창 전체화면 처리
-   5. theme adaptation: Mac / Pixel 등 디자인과 공통 token 호환
+   1. shared widget: 같은 CalendarWidget의 좁은 화면 배치
+   2. mobile editor: 기존 편집창 전체화면 처리와 터치 대상 크기
+   3. theme adaptation: Mac / Pixel 등 디자인과 공통 token 호환
 
    [중요] desktop grid 좌표, .calendar-widget-card 범용 스타일은 건드리지 마세요.
    =========================================================================== */
@@ -2127,13 +2125,13 @@ body:has(.mobile-layout) .calendar-floating-window button:focus-visible {
    6. CALENDAR MOBILE DENSITY PASS — one inset, fewer nested panels
    ===========================================================================
    연결 / Connected files:
-   - MobileCalendarCard.tsx: summary, week strip, agenda rows, detail portal
+   - CalendarWidget.tsx: shared date toolbar, view switch and event editor
    - mobile.css shared geometry section: shared --mobile-widget-inset
 
    Calendar는 바깥 카드 1개와 실제 조작 요소만 남겨야 합니다.
    날짜 요약과 일정 행은 의미가 있는 콘텐츠이므로 유지하되,
    각 요소가 서로 다른 padding을 가져 세로로 늘어나던 부분만 줄입니다.
-   터치 대상은 44px 안팎을 유지하고, PC/Tauri CalendarWidget은 건드리지 않습니다.
+   터치 대상은 44px 안팎을 유지하고, 좁은 화면에서 같은 위젯의 배치를 조정합니다.
    =========================================================================== */
 
 .mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
@@ -2288,9 +2286,7 @@ body:has(.mobile-layout)
  * File: src/styles/mobile.css
  *
  * Components:
- *   MobileDashboard.tsx -> .mobile-widget-slot[data-widget-id="career"]
- *   MobileCareerCard.tsx -> .mobile-career-card (dashboard summary)
- *                          .mobile-career-detail (full-screen list portal)
+ *   MobileDashboard.tsx -> WidgetSlot.tsx -> CareerWidget.tsx
  *   CareerWidget.tsx -> .career-floating-* (company editor portal)
  *   DashboardDataContext.tsx -> data/state only, unchanged by this stylesheet
  *
@@ -2641,8 +2637,8 @@ body:has(.mobile-layout)
 .mobile-career-status--rejected { background: #e7e7e7; color: #555; }
 .mobile-career-status--offer { background: #d5eee4; color: #286851; }
 
-/* 07. 'View all' full-screen list. Rendered via createPortal(document.body)
- * from MobileCareerCard.tsx, not inside .mobile-layout. */
+/* Legacy selectors below supported the retired separate mobile career list.
+ * The active UI now uses CareerWidget inside the shared widget host. */
 .mobile-career-detail {
   position: fixed;
   inset: 0;
@@ -4912,9 +4908,8 @@ body:has(.mobile-layout)
     box-shadow: none !important;
   }
   & .mobile-header-actions button:active { background: var(--ios-tint-soft) !important; }
-  /* 3. WIDGET CONTAINERS — GlassCard와 자체 모바일 카드의 동일한 외곽.
-   * 일반 Widget: WidgetSlot → widget-instance-root → GlassCard
-   * 별도 Widget: Study/Calendar/Career → 전용 card
+  /* 3. WIDGET CONTAINERS — 같은 GlassCard 외곽을 모바일 폭에 맞춰 배치.
+   * MobileDashboard → WidgetSlot → widget-instance-root → GlassCard
    */
   & :is(
     .mobile-widget-slot .glass-card,
@@ -5222,8 +5217,8 @@ body:has(.mobile-layout)
 
 /*
  * Shared mobile widget geometry for every theme.
- * Connected components: MobileDashboard, MobileCareerCard, MobileCalendarCard,
- * and GlassCard's widget-frame header/body.
+ * Connected components: MobileDashboard, WidgetSlot, WidgetRenderer,
+ * GlassCard's widget-frame header/body, and each shared widget component.
  * Theme styles keep ownership of color, material, font family, and bevels;
  * this final layer owns only spacing, title scale, and alignment.
  * 모든 테마의 모바일 공통 규격 파일입니다. 테마 CSS는 색과 표면 재질을,

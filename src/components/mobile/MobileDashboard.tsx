@@ -15,9 +15,6 @@ import { widgetRegistry } from "../../constants/widgets";
 
 import { WidgetSlot } from "../widgets/WidgetSlot";
 
-import { MobileCalendarCard } from "./MobileCalendarCard";
-import { MobileCareerCard } from "./MobileCareerCard";
-
 export const MobileDashboard = ({
   activeTab,
   editMode,
@@ -124,23 +121,15 @@ export const MobileDashboard = ({
        * 위젯 표시 순서가 됩니다.
        */}
       {activeTab.widgetIds.map((id) => {
-        /*
-         * Special cards need a slot class for their card-specific rules.
-         * Shared frame geometry stays in mobile.css shared geometry section.
-         */
+        /* Every viewport attaches the same registered widget instance here.
+         * Mobile CSS changes its layout at the available width; it does not
+         * replace Calendar or Career with a second card implementation. */
         const slotClassName = [
           "mobile-widget-slot",
           activeTab.mobileWidgetHeights?.[id] || previewHeight?.widgetId === id
             ? "has-mobile-widget-height"
             : "",
 
-          id === "calendar"
-            ? "mobile-widget-slot--calendar"
-            : "",
-
-          id === "career"
-            ? "mobile-widget-slot--career"
-            : "",
         ]
           .filter(Boolean)
           .join(" ");
@@ -161,13 +150,7 @@ export const MobileDashboard = ({
             aria-label={widgetLabel}
             style={widgetStyle}
           >
-            {id === "calendar" ? (
-              <MobileCalendarCard />
-            ) : id === "career" ? (
-              <MobileCareerCard />
-            ) : (
-              <WidgetSlot widgetId={id} attachToParent />
-            )}
+            <WidgetSlot widgetId={id} attachToParent />
             {editMode && (
               <div
                 className="mobile-widget-size-controls"
