@@ -23,10 +23,6 @@
 //     label: "Memo",
 //     className: "apple-folder-memo",
 //   },
-//   {
-//     label: "Health",
-//     className: "apple-folder-health",
-//   },
 // ];
 
 // const dockItems = [

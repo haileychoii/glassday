@@ -50,13 +50,6 @@ export const widgetRegistry: Record<WidgetId, WidgetMeta> = {
     category: "life",
     defaultSize: "large",
   },
-  health: {
-    id: "health",
-    label: "Health",
-    description: "몸무게와 컨디션",
-    category: "life",
-    defaultSize: "small",
-  },
   money: {
     id: "money",
     label: "Wealth",

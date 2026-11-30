@@ -32,7 +32,6 @@ const homeWidgetIds: WidgetId[] = [
   "memo",
   "career",
   "study",
-  "health",
   "money",
   "mood",
 ];
@@ -65,7 +64,6 @@ const memoWidgetIds: WidgetId[] = [
 const lifeWidgetIds: WidgetId[] = [
   "alerts",
   "journal",
-  "health",
   "mood",
   "money",
   "calendar",

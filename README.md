@@ -121,7 +121,6 @@ A customizable personal dashboard for career planning, studying, journaling, and
 
 일상 컨디션과 개인 목표를 기록합니다.
 
-- Health: 건강 관련 지표와 목표
 - Mood: 기분, 에너지, 스트레스 기록
 - 개인 생활 기록 관리
 

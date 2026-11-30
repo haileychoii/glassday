@@ -23,7 +23,6 @@ import { CalendarWidget } from "../widgets/CalendarWidget";
 import { MemoWidget } from "../widgets/MemoWidget";
 import { StudyWidget } from "../widgets/StudyWidget";
 import { CareerWidget } from "../widgets/CareerWidget";
-import { HealthWidget } from "../widgets/HealthWidget";
 import { MoneyWidget } from "../widgets/MoneyWidget";
 import { MoodWidget } from "../widgets/MoodWidget";
 
@@ -105,7 +104,6 @@ const widgetMap: Partial<Record<WidgetId, ReactNode>> = {
   memo: <MemoWidget />,
   study: <StudyWidget />,
   career: <CareerWidget />,
-  health: <HealthWidget />,
   money: <MoneyWidget />,
   wealth: <MoneyWidget />,
   mood: <MoodWidget />,

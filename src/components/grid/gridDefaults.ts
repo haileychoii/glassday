@@ -60,18 +60,10 @@ export const defaultLayouts: Layouts = {
     },
 
     {
-      i: "health",
+      i: "money",
       x: 8,
       y: 54,
-      w: 4,
-      h: 8,
-    },
-
-    {
-      i: "money",
-      x: 12,
-      y: 54,
-      w: 4,
+      w: 8,
       h: 8,
     },
 
@@ -143,18 +135,10 @@ export const defaultLayouts: Layouts = {
     },
 
     {
-      i: "health",
+      i: "money",
       x: 8,
       y: 54,
-      w: 4,
-      h: 8,
-    },
-
-    {
-      i: "money",
-      x: 12,
-      y: 54,
-      w: 4,
+      w: 8,
       h: 8,
     },
 
@@ -227,7 +211,7 @@ export const defaultLayouts: Layouts = {
     },
 
     {
-      i: "health",
+      i: "money",
       x: 0,
       y: 119,
       w: 16,
@@ -235,17 +219,9 @@ export const defaultLayouts: Layouts = {
     },
 
     {
-      i: "money",
-      x: 0,
-      y: 128,
-      w: 16,
-      h: 9,
-    },
-
-    {
       i: "mood",
       x: 0,
-      y: 137,
+      y: 128,
       w: 16,
       h: 9,
     },
