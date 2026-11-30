@@ -490,14 +490,21 @@ html body .mobile-layout .career-status-select {
   text-transform: capitalize;
 }
 
-/* The deadline chip has a minimum height on compact cards. Inline text sits
-   on its baseline and looks high; flex alignment centers it in that height. */
+/* Center the chip itself, then correct the font's low optical baseline without
+   shifting the badge frame or the neighboring delete button. */
 .career-dday-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
   vertical-align: middle;
+}
+
+.career-dday-pill > .career-dday-text {
+  display: block;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateY(-2px);
 }
 
 .career-priority-tag.is-high {

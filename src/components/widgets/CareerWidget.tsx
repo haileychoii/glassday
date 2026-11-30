@@ -1159,9 +1159,11 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
 
           <div className="career-list-side">
             <span className={`career-dday-pill ${ddayTone}`}>
-              {nextSchedule
-                ? `${nextSchedule.label} · ${getDdayLabel(nextSchedule.date)}`
-                : "No date"}
+              <span className="career-dday-text">
+                {nextSchedule
+                  ? `${nextSchedule.label} · ${getDdayLabel(nextSchedule.date)}`
+                  : "No date"}
+              </span>
             </span>
 
             <button
