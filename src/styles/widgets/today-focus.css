@@ -12,6 +12,38 @@
   min-width: 0;
 }
 
+/* SVG keeps the progress arc independent of theme panel backgrounds and
+   corner-radius rules. The center inherits the actual hero surface. */
+.today-focus-progress {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: grid;
+  place-items: center;
+  color: hsl(var(--foreground));
+}
+
+.today-focus-progress svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-width: 3;
+  transform: rotate(-90deg);
+}
+
+.today-focus-progress-track { stroke: hsl(var(--foreground) / 0.18); }
+.today-focus-progress-value { stroke: hsl(var(--primary)); stroke-linecap: round; }
+.today-focus-progress span {
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 750;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
 .today-focus {
   min-width: 0;
   display: grid;

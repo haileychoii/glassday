@@ -254,7 +254,11 @@ export const TodayFocusWidget = () => {
             </div>
           </div>
 
-          <div className="today-focus-ring">
+          <div className="today-focus-progress" role="progressbar" aria-label="Focus tasks completed" aria-valuemin={0} aria-valuemax={100} aria-valuenow={taskProgress}>
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle className="today-focus-progress-track" cx="24" cy="24" r="20" />
+              <circle className="today-focus-progress-value" cx="24" cy="24" r="20" pathLength="100" strokeDasharray={`${taskProgress} 100`} />
+            </svg>
             <span>{taskProgress}%</span>
           </div>
         </section>
