@@ -8,24 +8,25 @@ import {
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import { GripHorizontal, RotateCcw } from "lucide-react";
+import { ArrowUpToLine, GripHorizontal, RotateCcw } from "lucide-react";
 import type { DashboardTab, WidgetId } from "../../types/workspace";
 
 import { widgetRegistry } from "../../constants/widgets";
 
 import { WidgetSlot } from "../widgets/WidgetSlot";
 
-
 export const MobileDashboard = ({
   activeTab,
   editMode,
   onSetWidgetHeight,
   onAddWidget,
+  onMoveWidgetToTop,
 }: {
   activeTab: DashboardTab;
   editMode: boolean;
   onSetWidgetHeight: (widgetId: string, height: number | null) => void;
   onAddWidget: (widgetId: WidgetId) => void;
+  onMoveWidgetToTop: (widgetId: WidgetId) => void;
 }) => {
   // A mobile size edit is only the card height. The card keeps its phone width,
   // and the desktop Wide/Laptop layouts remain completely untouched.
@@ -122,23 +123,15 @@ export const MobileDashboard = ({
        * 위젯 표시 순서가 됩니다.
        */}
       {activeTab.widgetIds.map((id) => {
-        /*
-         * Special cards need a slot class for their card-specific rules.
-         * Shared frame geometry stays in mobile.css shared geometry section.
-         */
+        /* Every viewport attaches the same registered widget instance here.
+         * Mobile CSS changes its layout at the available width; it does not
+         * replace Calendar or Career with a second card implementation. */
         const slotClassName = [
           "mobile-widget-slot",
           activeTab.mobileWidgetHeights?.[id] || previewHeight?.widgetId === id
             ? "has-mobile-widget-height"
             : "",
 
-          id === "calendar"
-            ? "mobile-widget-slot--calendar"
-            : "",
-
-          id === "career"
-            ? "mobile-widget-slot--career"
-            : "",
         ]
           .filter(Boolean)
           .join(" ");
@@ -162,13 +155,27 @@ export const MobileDashboard = ({
             {/* The same Calendar/Career instance is reattached here by
                 WidgetSlot; its data and in-progress edits survive layout
                 changes instead of being duplicated in mobile-only cards. */}
-            <WidgetSlot widgetId={id} />
+            <WidgetSlot widgetId={id} attachToParent />
             {editMode && (
               <div
                 className="mobile-widget-size-controls"
                 role="group"
                 aria-label={`${widgetLabel} size controls`}
               >
+                <button
+                  type="button"
+                  className="mobile-widget-move-top"
+                  aria-label={`${widgetLabel} 맨 위로 배치`}
+                  title="맨 위로 배치"
+                  onPointerDown={(event) => event.stopPropagation()}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    onMoveWidgetToTop(id);
+                  }}
+                >
+                  <ArrowUpToLine size={16} aria-hidden="true" />
+                </button>
                 <button
                   type="button"
                   className="mobile-widget-size-handle"

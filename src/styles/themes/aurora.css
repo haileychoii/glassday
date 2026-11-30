@@ -25,13 +25,16 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.12);
 
   --aurora-card-bg:
-    linear-gradient(145deg, rgba(45, 57, 88, 0.16), rgba(12, 16, 30, 0.08));
+    linear-gradient(145deg, rgba(22, 28, 49, 0.14), rgba(10, 14, 28, 0.07));
   --aurora-card-border: rgba(168, 198, 255, 0.18);
   --aurora-card-shadow:
     0 20px 56px rgba(2, 4, 12, 0.26),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
 
   --aurora-panel-bg:
+    /* Keep nested panels at the restrained opacity used by the latest mobile
+       Aurora treatment, so text stays readable while the shared wallpaper
+       remains visible through every widget at every viewport width. */
     linear-gradient(145deg, rgba(46, 57, 88, 0.12), rgba(12, 17, 32, 0.08));
   --aurora-panel-border: rgba(170, 191, 240, 0.16);
   --aurora-panel-shadow:

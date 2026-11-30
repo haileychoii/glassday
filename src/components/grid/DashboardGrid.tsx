@@ -52,7 +52,6 @@
  *
  * ============================================================
  */
-
 import {
   useCallback,
   useEffect,
@@ -62,7 +61,6 @@ import {
   useState,
 } from "react";
 import { ArrowUpToLine } from "lucide-react";
-
 import type {
   CSSProperties,
   PointerEvent as ReactPointerEvent,
@@ -2298,6 +2296,9 @@ const DashboardCanvas = ({
 
                       <button
                         type="button"
+
+                        onPointerDown={(event) => event.stopPropagation()}
+                        onMouseDown={(event) => event.stopPropagation()}
 
                         className="widget-remove-button"
 

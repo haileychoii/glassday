@@ -16,17 +16,21 @@
 import { useCallback, useContext } from "react";
 import { WidgetHostContext } from "./widgetHostContext";
 
-export const WidgetSlot = ({ widgetId, editMode = false }: {
+export const WidgetSlot = ({ widgetId, editMode = false, attachToParent = false }: {
   widgetId: string;
   editMode?: boolean;
+  /** Attach the shared widget host directly to MobileDashboard's outer slot. */
+  attachToParent?: boolean;
 }) => {
   const host = useContext(WidgetHostContext)[widgetId];
 
   // React ref lifecycle handles attach/detach when a responsive layout moves this slot.
   const attach = useCallback((slot: HTMLDivElement | null) => {
     if (!host || !slot) return;
-    return host.attach(slot, editMode);
-  }, [host, editMode]);
+    // Mobile styles the outer slot; laptop/Tauri keeps the original inner-slot placement.
+    const target = attachToParent ? slot.parentElement ?? slot : slot;
+    return host.attach(target, editMode);
+  }, [host, editMode, attachToParent]);
 
   // `display: contents` avoids adding a visual box around the widget itself.
   return host ? <div ref={attach} style={{ display: "contents" }} /> : (

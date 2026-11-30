@@ -97,10 +97,10 @@
 }
 
 .app-shell-surface.is-laptop {
-  /* KO: 한 모서리만 둥글던 공통 패널 값을 네 모서리에 똑같이 적용한다.
-     EN: Shared by overlays.css, command.css and diary-workspace.css. */
-  /* The desktop grid density belongs to widget tokens, not the app frame.
-     Keep the Laptop shell compact while sharing widget spacing with Wide. */
+  /* Laptop keeps its own shell and sidebar density, but widgets inherit the
+     same spacing system used by Wide and the shared mobile component styles.
+     This avoids shrinking widget corners/insets just because the preview is
+     landscape while preserving the selected theme's shared radius tokens. */
   --gd-widget-gap-tight: var(--gd-space-sm);
   --gd-widget-gap: var(--gd-space-md);
   --gd-widget-shell-pad-x: var(--gd-widget-frame-pad-x);

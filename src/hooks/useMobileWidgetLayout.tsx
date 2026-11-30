@@ -103,6 +103,7 @@ export type MobileWidgetLayoutController = {
 
   setWidgetVisible: (id: string, visible: boolean) => void;
   moveWidget: (id: string, direction: -1 | 1) => void;
+  moveWidgetToTop: (id: string) => void;
 
   setWidth: (id: string, width: MobileWidgetWidth) => void;
   setHeight: (id: string, height: number | null) => void;
@@ -472,6 +473,23 @@ export const useMobileWidgetLayout = (
     [updateTab]
   );
 
+  /** Move a phone card to the first mobile slot without changing desktop grid coordinates. */
+  const moveWidgetToTop = useCallback(
+    (id: string) => {
+      updateTab((current) => {
+        if (!current.order.includes(id) || current.order[0] === id) {
+          return current;
+        }
+
+        return {
+          ...current,
+          order: [id, ...current.order.filter((widgetId) => widgetId !== id)],
+        };
+      });
+    },
+    [updateTab]
+  );
+
   /* 08. SIZE */
 
   /** 가로: 전체 폭 또는 절반 폭 */
@@ -601,6 +619,7 @@ export const useMobileWidgetLayout = (
     removeMobileWidget,
     setWidgetVisible,
     moveWidget,
+    moveWidgetToTop,
     setWidth,
     setHeight,
     resetTab,

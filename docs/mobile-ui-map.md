@@ -83,7 +83,7 @@ mobile-shared-layout.css        모든 위젯에 공통인 외부 카드와 제�
 | `src/hooks/useResponsiveLayout.ts` | 세로 모바일 viewport 판정; 가로 방향이면 desktop AppShell 선택 | `App.tsx` |
 | `src/components/layout/MobileLayout.tsx` | 모바일 화면의 위/가운데/아래 뼈대, 상단 버튼, 스크롤, 하단 탭 배치 | `mobile.css`, `MobileNavigation.tsx` |
 | `src/components/layout/MobileNavigation.tsx` | 아이콘 중심 하단 탭과 빠른 추가 버튼. 탭 이름 표시 여부는 Display 환경설정에서 제어 | `WorkspaceTabIcon.tsx`, `mobile.css`, `SettingsModal.tsx`, `uiPreferences.ts` |
-| `src/components/mobile/MobileDashboard.tsx` | 모바일 저장 순서대로 슬롯을 만들고 편집 모드에서 위젯 추가·높이 조정을 표시 | `useMobileWidgetLayout.tsx`, `WidgetSlot.tsx` |
+| `src/components/mobile/MobileDashboard.tsx` | 활성 탭의 `widgetIds` 순서대로 공통 위젯 슬롯을 만들고 모바일 크기 편집을 제공 | `WidgetSlot.tsx`, `mobile.css` |
 | `src/components/widgets/WidgetRenderer.tsx` | 위젯 이름을 실제 TSX 컴포넌트와 연결하고 각 위젯 인스턴스 한 벌을 생성 | 모든 `*Widget.tsx`, `widgetHostContext.ts` |
 | `src/components/widgets/WidgetSlot.tsx` | 이미 만들어진 위젯 화면을 현재 슬롯 위치로 옮김 | `widgetHostContext.ts`, `MobileDashboard.tsx`, `DashboardGrid.tsx` |
 | `src/components/widgets/widgetHostContext.ts` | 위젯 화면을 담아 이동시키는 임시 host 생성, 화면 전환 시 입력 커서 보존 | `WidgetRenderer.tsx`, `WidgetSlot.tsx` |

@@ -755,6 +755,7 @@ function App() {
                 editMode={mobileEditMode}
                 onSetWidgetHeight={mobileWidgetLayout.setHeight}
                 onAddWidget={mobileWidgetLayout.addWidget}
+                onMoveWidgetToTop={mobileWidgetLayout.moveWidgetToTop}
               />
 
             </MobileLayout>
