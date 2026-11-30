@@ -25,10 +25,8 @@ flowchart TD
   ML --> M[스크롤 가능한 본문]
   ML --> N[하단 워크스페이스 탭]
   M --> MD[MobileDashboard]
-  MD --> SLOT[모바일 저장 순서대로 슬롯 생성]
-  SLOT -->|Calendar| MC[MobileCalendarCard 요약]
-  SLOT -->|Career| MR[MobileCareerCard 요약]
-  SLOT -->|그 외| WS[WidgetSlot]
+  MD --> SLOT[위젯 순서대로 슬롯 생성]
+  SLOT --> WS[모든 위젯에 같은 WidgetSlot]
   WS --> HOST[기존 widget-instance-root 이동]
   HOST --> GC[GlassCard 공통 제목줄과 본문]
   GC --> CONTENT[위젯별 실제 내용]
@@ -54,7 +52,7 @@ MobileLayout                         화면 전체 높이와 3단 배치
 └── MobileNavigation                 하단 탭과 빠른 추가 버튼
 ```
 
-Calendar와 Career는 모바일에서 자체 요약 카드를 씁니다. Calendar 요약은 `MobileCalendarCard.tsx`, Career 요약은 `MobileCareerCard.tsx`입니다. **Study는 별도 모바일 요약 컴포넌트가 아니라 기존 `StudyWidget` 전체를 `WidgetSlot`으로 표시합니다.** 모바일 전용 화면·위젯 규칙은 `mobile.css`에 모여 있고, 자동 높이 카드가 겹치지 않도록 하는 공통 세로 흐름은 `mobile-widget-flow.css`가 맡습니다.
+Calendar와 Career를 포함한 모든 위젯은 `WidgetRenderer`가 만든 같은 React 인스턴스를 `WidgetSlot`으로 표시합니다. 화면 폭에 따라 달라지는 것은 CSS의 배치·간격·크기입니다. 모바일은 헤더, 스크롤 영역, 하단 탭을 제공하는 화면 껍데기만 별도로 둡니다. 위젯 데이터, 동작, 테마 표면은 공통 위젯과 공통 테마 토큰을 사용합니다.
 
 ## 2. TSX는 무엇이고 CSS와 어떻게 연결되나요?
 
@@ -85,9 +83,7 @@ mobile-shared-layout.css        모든 위젯에 공통인 외부 카드와 제�
 | `src/hooks/useResponsiveLayout.ts` | 세로 모바일 viewport 판정; 가로 방향이면 desktop AppShell 선택 | `App.tsx` |
 | `src/components/layout/MobileLayout.tsx` | 모바일 화면의 위/가운데/아래 뼈대, 상단 버튼, 스크롤, 하단 탭 배치 | `mobile.css`, `MobileNavigation.tsx` |
 | `src/components/layout/MobileNavigation.tsx` | 아이콘 중심 하단 탭과 빠른 추가 버튼. 탭 이름 표시 여부는 Display 환경설정에서 제어 | `WorkspaceTabIcon.tsx`, `mobile.css`, `SettingsModal.tsx`, `uiPreferences.ts` |
-| `src/components/mobile/MobileDashboard.tsx` | 모바일 저장 순서대로 슬롯을 만들고 편집 모드에서 위젯 추가·높이 조정을 표시 | `useMobileWidgetLayout.tsx`, `WidgetSlot.tsx`, 두 요약 카드 |
-| `src/components/mobile/MobileCalendarCard.tsx` | 모바일 달력 요약/전체 화면 | `mobile.css`, 기존 Calendar 기능 |
-| `src/components/mobile/MobileCareerCard.tsx` | 모바일 지원 현황 요약/목록 | `mobile.css`, 기존 Career 기능 |
+| `src/components/mobile/MobileDashboard.tsx` | 활성 탭의 `widgetIds` 순서대로 공통 위젯 슬롯을 만들고 모바일 크기 편집을 제공 | `WidgetSlot.tsx`, `mobile.css` |
 | `src/components/widgets/WidgetRenderer.tsx` | 위젯 이름을 실제 TSX 컴포넌트와 연결하고 각 위젯 인스턴스 한 벌을 생성 | 모든 `*Widget.tsx`, `widgetHostContext.ts` |
 | `src/components/widgets/WidgetSlot.tsx` | 이미 만들어진 위젯 화면을 현재 슬롯 위치로 옮김 | `widgetHostContext.ts`, `MobileDashboard.tsx`, `DashboardGrid.tsx` |
 | `src/components/widgets/widgetHostContext.ts` | 위젯 화면을 담아 이동시키는 임시 host 생성, 화면 전환 시 입력 커서 보존 | `WidgetRenderer.tsx`, `WidgetSlot.tsx` |
@@ -100,17 +96,17 @@ mobile-shared-layout.css        모든 위젯에 공통인 외부 카드와 제�
 
 | 화면의 위젯 | 화면/동작 TSX | 공통/큰 화면 CSS | 모바일 CSS | 데이터·동작의 주요 위치 |
 |---|---|---|---|---|
-| 오늘 집중 | `widgets/TodayFocusWidget.tsx` | `widgets/today-focus.css` | `mobile.css`, `mobile-shared-layout.css` | 공유 일정/커리어 요약 및 오늘 할 일 |
-| 알림 | `widgets/AlertCenterWidget.tsx` | `widgets/alert-center.css` | `mobile.css`, `mobile-shared-layout.css` | 알림 행과 새로고침 |
-| Calendar | `widgets/CalendarWidget.tsx`, `mobile/MobileCalendarCard.tsx` | `widgets/calendar.css` | `mobile.css` | `DashboardDataContext`, 달력의 월/주/일정 구성요소 |
-| Career | `widgets/CareerWidget.tsx`, `mobile/MobileCareerCard.tsx` | `widgets/career.css` | `mobile.css` | `DashboardDataContext`, `widgets/career/` 안의 데이터·편집 구성요소 |
-| Study Planner | `widgets/StudyWidget.tsx`, `widgets/study/StudyDetailWindow.tsx` | `widgets/study.css` | `widgets/study.css`의 폭별 구성과 `mobile-shared-layout.css`의 바깥 카드 규칙 | `studyUtils.ts`, 학습 기록과 과목 관리 |
-| Timer | `widgets/TimerWidget.tsx` | `widgets/timer.css` | `mobile.css` | `widgets/timer/usePomodoroTimer.ts` |
-| Memo | `widgets/MemoWidget.tsx` | `widgets/memo.css` | `mobile.css` | 메모 데이터, 편집기, 글꼴/종이 색 |
-| Daily Journal | `widgets/DailyJournalWidget.tsx` | `widgets/journal.css` | `mobile.css` | `widgets/journal/journalUtils.ts`, 날짜별 기록 |
-| Habit Tracker | `widgets/HabitTrackerWidget.tsx` | `widgets/habit-tracker.css` | `mobile-shared-layout.css`와 위젯 CSS의 모바일 규칙 | 습관/색상/완료 기록 |
-| Money | `widgets/MoneyWidget.tsx` | `widgets/money.css` | `mobile.css` | `widgets/money/moneyUtils.ts`, 거래/예산/위시리스트 |
-| Mood | `widgets/MoodWidget.tsx` | `widgets/mood.css` | `mobile-shared-layout.css`와 위젯 CSS의 반응형 규칙 | 기분 수치와 날짜별 값 |
+| 오늘 집중 | `widgets/TodayFocusWidget.tsx` | `widgets/today-focus.css` | `mobile.css`, `mobile-common.css` | 공유 일정/커리어 요약 및 오늘 할 일 |
+| 알림 | `widgets/AlertCenterWidget.tsx` | `widgets/alert-center.css` | `mobile.css`, `mobile-common.css` | 알림 행과 새로고침 |
+| Calendar | `widgets/CalendarWidget.tsx` | `widgets/calendar.css` | `mobile.css`의 좁은 슬롯 배치 규칙 | `DashboardDataContext`, 달력의 월/주/일정 구성요소 |
+| Career | `widgets/CareerWidget.tsx` | `widgets/career.css` | `mobile.css`의 좁은 슬롯 배치 규칙 | `DashboardDataContext`, `widgets/career/` 안의 데이터·편집 구성요소 |
+| Study Planner | `widgets/StudyWidget.tsx`, `widgets/study/StudyDetailWindow.tsx` | `widgets/study.css` | `widgets/study.css`의 폭별 구성과 `mobile-common.css`의 바깥 카드 규칙 | `studyUtils.ts`, 학습 기록과 과목 관리 |
+| Timer | `widgets/TimerWidget.tsx` | `widgets/timer.css` | `mobile-timer.css` | `widgets/timer/usePomodoroTimer.ts` |
+| Memo | `widgets/MemoWidget.tsx` | `widgets/memo.css` | `mobile-memo.css` | 메모 데이터, 편집기, 글꼴/종이 색 |
+| Daily Journal | `widgets/DailyJournalWidget.tsx` | `widgets/journal.css` | `mobile-journal.css` | `widgets/journal/journalUtils.ts`, 날짜별 기록 |
+| Habit Tracker | `widgets/HabitTrackerWidget.tsx` | `widgets/habit-tracker.css` | `mobile-common.css`와 위젯 CSS의 모바일 규칙 | 습관/색상/완료 기록 |
+| Money | `widgets/MoneyWidget.tsx` | `widgets/money.css` | `mobile-money.css` | `widgets/money/moneyUtils.ts`, 거래/예산/위시리스트 |
+| Mood | `widgets/MoodWidget.tsx` | `widgets/mood.css` | `mobile-common.css`와 위젯 CSS의 반응형 규칙 | 기분 수치와 날짜별 값 |
 
 위젯이 현재 보이지 않거나 불러오지 않는다고 추정되는 옛 파일을 고치기 전에 `WidgetRenderer.tsx`의 `widgetComponents` 목록에 실제로 연결되어 있는지 확인합니다. Health는 현재 렌더러/레지스트리의 위젯이 아닙니다. 새 Habit Tracker는 `habitTracker` ID를 사용합니다.
 
