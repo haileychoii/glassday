@@ -3569,6 +3569,41 @@ body.theme-glass-dark .calendar-floating-window .event-color-picker {
   color: hsl(var(--foreground) / 0.85);
 }
 
+/* A narrow widget cannot fit a seven-column time grid. Use the same events in
+   a complete Monday–Sunday list at any viewport size, including narrow laptop
+   widgets and the full-view portal on a phone. */
+.calendar-week-compact { display: none; }
+.calendar-week-navigation-label {
+  min-width: 0; flex: 1 1 auto; text-align: center;
+  font-size: 13px; font-weight: 750; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.calendar-current-label.is-week-view { display: none; }
+.calendar-week-compact-day { display: grid; gap: 6px; padding: 9px 2px 12px; border-bottom: 1px solid var(--gd-inner-border); }
+.calendar-week-compact-date {
+  width: 100%; min-height: 30px; padding: 3px 8px;
+  display: flex; align-items: center; justify-content: space-between;
+  text-align: left; font-size: 12px; font-weight: 750;
+  background: var(--gd-inner-bg); border: 1px solid var(--gd-inner-border);
+  border-radius: var(--gd-radius-control);
+}
+.calendar-week-compact-day.is-selected .calendar-week-compact-date { color: hsl(var(--primary)); }
+.calendar-week-compact-date span { font-size: 11px; font-weight: 650; opacity: .72; }
+.calendar-week-compact-event {
+  min-width: 0; width: 100%; padding: 8px 10px;
+  display: grid; gap: 3px; text-align: left;
+  background: var(--gd-inner-bg); border: 1px solid var(--gd-inner-border);
+  border-left: 4px solid var(--event-color, hsl(var(--primary)));
+  border-radius: var(--gd-radius-control);
+}
+.calendar-week-compact-event strong { min-width: 0; font-size: 12px; overflow-wrap: anywhere; }
+.calendar-week-compact-event small { min-width: 0; font-size: 10px; opacity: .72; }
+.calendar-week-compact-empty { margin: 0; padding: 5px 10px; font-size: 11px; opacity: .65; }
+@container calendar-widget (max-width: 680px) {
+  .calendar-week-compact { display: grid; flex: 1 1 0; min-height: 0; overflow-y: auto; align-content: start; }
+  .calendar-week-timeline { display: none !important; }
+}
+
 .calendar-widget-actions {
   display: flex;
   align-items: center;

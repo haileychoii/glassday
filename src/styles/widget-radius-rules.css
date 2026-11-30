@@ -164,6 +164,15 @@
   border-radius: var(--gd-radius-card) !important;
 }
 
+/* The primary Add action and Money's square header actions need a visibly
+   softer corner than ordinary controls. Pixel Desk resolves this token to 0. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.mobile-layout .mobile-navigation-action,
+    .mobile-layout .money-widget .money-widget-actions > button,
+    .dashboard-grid-item .money-widget .money-widget-actions > button) {
+  border-radius: var(--gd-radius-app) !important;
+}
+
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   :is(.mobile-widget-slot, .calendar-full-view-layer)
   :is(.today-focus-empty, .today-focus-alert, .today-focus-dday) {
@@ -205,4 +214,21 @@
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   .settings-modal-window .settings-theme-preview > span {
   border-radius: var(--gd-radius-pill);
+}
+
+/* Inline Career status uses the same compact type and symmetrical corners in
+   every layout. Pixel Desk resolves the shared radius token to zero. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .career-widget)
+  select.career-status-select {
+  box-sizing: border-box !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-width: 122px !important;
+  padding: 2px 20px 2px 8px !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  border-radius: var(--gd-radius-control) !important;
 }
