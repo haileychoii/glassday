@@ -192,3 +192,17 @@
     textarea, select, button, .career-job-image-add) {
   border-radius: var(--gd-radius-control) !important;
 }
+
+/* Settings surfaces use these shared roles instead of local/theme radii.
+   This keeps Pixel Desk square while the rounded themes retain the same
+   widget/control scale used elsewhere. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.settings-modal-window, .settings-window, .settings-panel)
+  :is(.settings-section-tabs, .settings-sync-box, .settings-status) {
+  border-radius: var(--gd-radius-card);
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .settings-modal-window .settings-theme-preview > span {
+  border-radius: var(--gd-radius-pill);
+}

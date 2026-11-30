@@ -451,7 +451,6 @@ html body .settings-modal-window .settings-theme-card {
   color: #202735 !important;
   background: #f8fafc !important;
   border: 1px solid #ccd3df !important;
-  border-radius: 16px !important;
 }
 html body .settings-modal-window .settings-theme-card .settings-theme-name {
   color: #202735 !important;
@@ -481,14 +480,12 @@ html body .settings-modal-window .settings-section-title {
     position: relative !important;
     top: auto !important;
     margin: 0 !important;
-    border-radius: 0 !important;
     padding: 8px 12px !important;
     gap: 4px !important;
   }
   html body:has(.mobile-layout) .settings-section-tab {
     min-height: 38px !important;
     font-size: 12px !important;
-    border-radius: 10px !important;
   }
   html body:has(.mobile-layout) .settings-modal-body {
     min-height: 0 !important;
