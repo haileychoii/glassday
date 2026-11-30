@@ -13,7 +13,6 @@
 | 음식·이동 | `food-travel/` | `001.webp`, `002.webp`, ... |
 | 생활·기호 | `lifestyle-symbols/` | `001.webp`, `002.webp`, ... |
 | 기본 선 | `basic-line/` | `home.svg`, `career.svg`, `study.svg`, `memo.svg`, `life.svg` |
-| Glassday | `glassday/` | `001.webp`–`075.webp` |
 
 픽셀 탭의 `retro-` 파일은 원래 픽셀 아이콘이고, `pink-` 파일은 일러스트 묶음에서
 픽셀 아이콘으로 옮긴 파일입니다. 기존 탭 설정이 참조하는 주소를 유지하기 위해

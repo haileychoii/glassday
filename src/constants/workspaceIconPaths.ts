@@ -12,7 +12,6 @@ const categoryFolderByCollection: Record<string, string> = {
   "emoji-nature": "nature-food",
   "emoji-food-travel": "food-travel",
   "emoji-objects": "lifestyle-symbols",
-  "glassday-icons": "glassday",
 };
 
 /**

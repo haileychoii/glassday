@@ -24,8 +24,7 @@ export type WorkspaceIconCollectionId =
   | "emoji-nature"
   | "emoji-food-travel"
   | "emoji-objects"
-  | "outline-icons"
-  | "glassday-icons";
+  | "outline-icons";
 
 export type WorkspaceIconChoice = {
   id: string;
@@ -119,35 +118,6 @@ const outlineIconChoices: WorkspaceIconChoice[] = [
   { id: "outline-memo", src: "outline:memo", label: "메모 선 아이콘" },
   { id: "outline-life", src: "outline:life", label: "라이프 선 아이콘" },
 ];
-
-/**
- * Glassday's three Drive sheets are sliced into individual transparent WebP
- * assets in public/workspace-icons/glassday/. Keep the human-readable labels
- * in the same source catalog so users can identify an icon without opening
- * the source sheet. Numbers follow sheet order, left-to-right and top-to-bottom.
- */
-const glassdayIconLabels = [
-  "오팔 하트", "유성", "초승달", "구름", "토성",
-  "리본", "하트 편지", "하트 달력", "체크리스트", "알림 종",
-  "폴더", "검색", "재생", "일시 정지", "동기화",
-  "와이파이", "위치", "홈", "설정", "잠금",
-  "슬라이더", "배터리", "막대 그래프", "말풍선", "네잎클로버",
-  "유성", "초승달", "보름달", "토성", "빨간 장미",
-  "남색 장미", "검은 장미", "와인색 꽃", "남색 꽃", "히비스커스",
-  "벚꽃 가지", "수국", "체리", "딸기", "산딸기",
-  "블랙베리", "블루베리", "석류", "마카롱", "체리 컵케이크",
-  "케이크 조각", "레드 와인", "아이스 커피", "향수", "유리 촛불",
-  "분홍 하트", "파란 하트", "보라 하트", "민트 하트", "노란 하트",
-  "노란 하트", "분홍 하트", "남색 하트", "흰 리본", "분홍 리본",
-  "보라 리본", "파란 리본", "민트 리본", "금빛 리본", "분홍 리본",
-  "회색 리본", "은빛 별 반짝이", "분홍 별 반짝이", "보라 별 반짝이", "파란 별 반짝이",
-  "분홍 벚꽃", "흰 꽃", "보라 꽃", "파란 꽃", "백합",
-];
-
-const glassdayIconChoices = namedIcons(
-  "glassday-icons",
-  glassdayIconLabels.map((label, index) => ({ number: index + 1, label }))
-);
 
 /*
  * Icons from the latest Drive upload are cut from their original 5 × 5 sheets
@@ -583,7 +553,6 @@ const curatedWorkspaceIconCollections: Record<WorkspaceIconCollectionId, Workspa
   // recropped around the complete original artwork.
   "emoji-objects": emojiSheet("emoji-objects", "생활·기호", 140),
   "outline-icons": outlineIconChoices,
-  "glassday-icons": glassdayIconChoices,
 };
 
 type AssetCollectionId = Exclude<WorkspaceIconCollectionId, "outline-icons">;
