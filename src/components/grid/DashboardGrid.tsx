@@ -183,7 +183,9 @@ const normalizeLayoutItem = (item: GridLayoutItem): GridLayoutItem => {
     ...constraints,
     i: item.i,
     x: safeX,
-    y: Number.isFinite(item.y) ? Math.max(0, item.y) : item.y,
+    // Never let an auto-placement sentinel (Infinity) escape into saved/edit
+    // coordinates. Manual pointer math needs a finite starting row.
+    y: Number.isFinite(item.y) ? Math.max(0, item.y) : 0,
     w: safeWidth,
     h: Math.max(minHeight, item.h || 5),
   };
@@ -234,11 +236,27 @@ const ensureLayoutForWidgets = (
   );
   const existingIds = new Set(filteredLayout.map((item) => item.i));
 
+  let nextFreeRow = filteredLayout.reduce((bottom, item) => {
+    return Number.isFinite(item.y) ? Math.max(bottom, item.y + item.h) : bottom;
+  }, 0);
   const missingLayout = widgetIds
     .filter((widgetId) => !existingIds.has(widgetId))
-    .map((widgetId, index) =>
-      getDefaultLayoutForWidget(layoutMode, widgetId, breakpoint, index)
-    );
+    .map((widgetId, index) => {
+      const item = getDefaultLayoutForWidget(
+        layoutMode,
+        widgetId,
+        breakpoint,
+        index
+      );
+      if (Number.isFinite(item.y)) {
+        nextFreeRow = Math.max(nextFreeRow, item.y + item.h);
+        return item;
+      }
+
+      const placed = { ...item, y: nextFreeRow };
+      nextFreeRow += Math.max(placed.h, 3);
+      return placed;
+    });
 
   return [...filteredLayout, ...missingLayout];
 };
