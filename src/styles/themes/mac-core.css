@@ -122,7 +122,7 @@
   --gd-surface-bg: var(--mac-widget-bg);
   --gd-surface-border: var(--mac-widget-border);
   --gd-surface-shadow: var(--mac-widget-shadow);
-  --gd-surface-filter: blur(26px) saturate(168%);
+  --gd-surface-filter: blur(18px) saturate(168%);
   --gd-widget-frame-bg: var(--gd-surface-bg);
   --gd-inner-bg: var(--mac-inner-bg);
   --gd-inner-border: var(--mac-inner-border);

@@ -62,7 +62,7 @@
   --gd-surface-bg: var(--aurora-card-bg);
   --gd-surface-border: var(--aurora-card-border);
   --gd-surface-shadow: var(--aurora-card-shadow);
-  --gd-surface-filter: blur(48px) saturate(165%);
+  --gd-surface-filter: blur(28px) saturate(165%);
   --gd-widget-frame-bg: var(--gd-surface-bg);
   --gd-widget-inner-filter: var(--gd-surface-filter);
   --gd-inner-bg: var(--aurora-panel-bg);

@@ -5655,7 +5655,7 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
   filter: drop-shadow(0 1px 2px rgb(31 42 71 / 0.14));
 }
 
-/* Use the same strong blur on outer glass cards across the three glass themes. */
+/* Use the same theme blur on outer glass cards at narrow widths. */
 :is(html, body):is(
   [data-theme="glass-light"], .theme-glass-light,
   [data-theme="glass-dark"], .theme-glass-dark,
@@ -5665,8 +5665,8 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
   .mobile-calendar-card,
   .mobile-career-card
 ) {
-  backdrop-filter: var(--gd-surface-filter, blur(48px) saturate(160%)) !important;
-  -webkit-backdrop-filter: var(--gd-surface-filter, blur(48px) saturate(160%)) !important;
+  backdrop-filter: var(--gd-surface-filter, blur(28px) saturate(160%)) !important;
+  -webkit-backdrop-filter: var(--gd-surface-filter, blur(28px) saturate(160%)) !important;
 }
 
 /* Portal header: keep Back close to the screen edge and center the title on
