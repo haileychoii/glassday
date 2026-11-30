@@ -52,7 +52,6 @@
  *
  * ============================================================
  */
-
 import {
   useCallback,
   useEffect,
@@ -61,7 +60,7 @@ import {
   useRef,
   useState,
 } from "react";
-
+import { ArrowUpToLine } from "lucide-react";
 import type {
   CSSProperties,
   PointerEvent as ReactPointerEvent,
@@ -2246,10 +2245,54 @@ const DashboardCanvas = ({
                       </div>
 
 
+                      {/* 현재 Breakpoint에서 위젯을 맨 위로 이동 */}
+
+                      <button
+                        type="button"
+
+                        onPointerDown={(event) => event.stopPropagation()}
+                        onMouseDown={(event) => event.stopPropagation()}
+
+                        onClick={(event) => {
+                          event.preventDefault();
+                          event.stopPropagation();
+
+                          const currentLayout =
+                            displayedLayout.find((item) => item.i === widgetId);
+                          if (!currentLayout) return;
+
+                          const movedLayout = stackLayout(
+                            displayedLayout.map((item) =>
+                              item.i === widgetId
+                                ? { ...item, x: 0, y: 0 }
+                                : item
+                            ),
+                            widgetId
+                          );
+
+                          onLayoutsChange(layoutMode, {
+                            ...activeTab.layouts[layoutMode],
+                            [currentBreakpoint]: movedLayout,
+                          });
+                        }}
+
+                        className="widget-top-button"
+
+                        title="맨 위로 배치"
+
+                        aria-label={`Move ${widget?.label ?? widgetId} to top`}
+                      >
+                        <ArrowUpToLine size={15} aria-hidden="true" />
+                        <span>맨 위</span>
+                      </button>
+
                       {/* Workspace에서 위젯 제거 */}
 
                       <button
                         type="button"
+
+                        onPointerDown={(event) => event.stopPropagation()}
+                        onMouseDown={(event) => event.stopPropagation()}
 
                         className="widget-remove-button"
 
