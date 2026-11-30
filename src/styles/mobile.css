@@ -5665,8 +5665,8 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
   .mobile-calendar-card,
   .mobile-career-card
 ) {
-  backdrop-filter: blur(64px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(64px) saturate(165%) !important;
+  backdrop-filter: var(--gd-surface-filter, blur(48px) saturate(160%)) !important;
+  -webkit-backdrop-filter: var(--gd-surface-filter, blur(48px) saturate(160%)) !important;
 }
 
 /* Portal header: keep Back close to the screen edge and center the title on
