@@ -8,9 +8,9 @@
  * - 제목 위치와 내부 시작선을 통일하는 코드 측 Design System 기준점이다.
  *
  * 스타일 연결:
- * - Base structure: `src/styles/base.css`
- * - Layout and size tokens: `src/styles/layout-tokens.css`
- * - Theme surface: `src/styles/theme-surfaces.css`, `src/styles/themes/*.css`
+ * - Shared desktop frame: `src/styles/widget-system.css`
+ * - Shared spacing and size tokens: `src/styles/layout-tokens.css`
+ * - Theme surface: `src/styles/themes/*.css`
  * - Grid shell: `src/styles/dashboard-grid.css`
  *
  * Figma 구조:

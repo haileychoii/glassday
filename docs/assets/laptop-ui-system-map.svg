@@ -22,7 +22,7 @@
   <path d="M286 244h55M600 244h60M938 244h61" class="edge"/>
 
   <rect x="350" y="392" width="270" height="128" rx="17" class="blue"/>
-  <text x="379" y="432" class="t">Shared tokens</text><text x="379" y="461" class="s">spacing-tokens.css</text><text x="379" y="487" class="s">base.css · typography · radius</text>
+  <text x="379" y="432" class="t">Shared tokens</text><text x="379" y="461" class="s">layout-tokens.css</text><text x="379" y="487" class="s">widget-system.css · base.css fallback</text>
   <rect x="708" y="392" width="270" height="128" rx="17" class="pink"/>
   <text x="737" y="432" class="t">Widget body</text><text x="737" y="461" class="s">widgets/[name].css</text><text x="737" y="487" class="s">feature content and behavior</text>
   <rect x="1066" y="392" width="270" height="128" rx="17" class="purple"/>

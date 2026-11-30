@@ -1,13 +1,17 @@
 /* ============================================================
-   [CSS Final Layer] Cross-component Safety Overrides
+   Shared Layout and Theme Fixes — 마지막 공통 보정 레이어
 
-   import 순서상 모든 Theme/Widget/Responsive CSS 뒤에 적용된다.
-   역할: box sizing, Grid item min-size, Scroll Container, modal overflow처럼
-   여러 파일이 충돌해도 반드시 유지해야 하는 safety contract를 모은다.
+   연결: index.css에서 responsive.css 뒤, widget-system.css 앞에 로드한다.
+   이 파일은 공통 grid/scroll 안전 규칙, Laptop 미리보기 레이아웃 보정,
+   그리고 기존 Pixel Desk·Mac Core 등 테마의 마감 보정을 포함한다.
+   섹션 번호와 주석으로 대상 화면/테마를 구분한다.
 
-   Figma에서 별도 Component가 아니라 구현 제약 조건으로 해석한다.
-   !important를 추가하기 전 원래 component CSS에서 해결 가능한지 먼저 확인한다.
-   Theme 색상/Widget 전용 spacing을 이 파일에 새로 넣지 않는다.
+   새 위젯 내부 스타일은 widgets/<name>.css에, 새 테마 표면 스타일은
+   themes/<theme>.css에 둔다. 공통 간격·크기 토큰은 layout-tokens.css에서
+   관리하며, 이 파일에 새 spacing 예외를 추가하지 않는다.
+   이 파일은 cascade 마지막에 필요한 호환 규칙만 유지하는 전환 레이어다.
+   !important는 기존 규칙과 실제 충돌하는 경우에만 사용하고 원 소유 파일에서
+   해결할 수 있는지 먼저 확인한다.
    ============================================================ */
 
 /* =========================================================
@@ -27,24 +31,6 @@
    2. Dashboard grid spacing / width
 ========================================================= */
 
-.dashboard-tab-space {
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  padding:
-    var(--gd-shell-pad-top)
-    var(--gd-shell-pad-x)
-    var(--gd-shell-pad-bottom);
-  overflow-x: hidden;
-}
-
-.dashboard-edit-canvas {
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  overflow: visible;
-}
-
 .react-grid-layout {
   width: 100%;
   min-width: 0;
@@ -56,18 +42,6 @@
   min-width: 0;
   min-height: 0;
   max-width: 100%;
-}
-
-.dashboard-grid-item {
-  overflow: visible;
-}
-
-.dashboard-grid-item > .glass-card,
-.dashboard-grid-item-content > .glass-card {
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
 }
 
 /* =========================================================
@@ -114,94 +88,6 @@
 
 .dashboard-grid-item:not(.is-editing) .widget-drag-handle {
   display: none;
-}
-
-/* =========================================================
-   4. Topbar base layout
-   Shared structure lives here; theme look stays in theme CSS
-========================================================= */
-
-.topbar {
-  position: relative;
-  z-index: 50;
-  width: 100%;
-  min-height: var(--gd-topbar-min-height);
-  overflow: visible;
-}
-
-.topbar-inner {
-  width: 100%;
-  min-height: var(--gd-topbar-min-height);
-  padding: 0 var(--gd-topbar-pad-x);
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  gap: var(--gd-topbar-gap);
-}
-
-.topbar-heading {
-  width: 100%;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
-
-.topbar-title {
-  min-width: 0;
-  flex: 1 1 auto;
-}
-
-.topbar-title-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.topbar-sparkle {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-}
-
-.topbar-title h1 {
-  margin: 0;
-  font-size: 24px;
-  line-height: 1.15;
-  font-weight: 750;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.topbar-title p {
-  margin: 3px 0 0;
-  font-size: 13px;
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.topbar-actions {
-  margin-left: auto;
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
-  visibility: visible;
-  opacity: 1;
-  position: relative;
-  z-index: 60;
-  overflow: visible;
-}
-
-.app-shell-main {
-  padding: var(--gd-main-pad-y) var(--gd-main-pad-x);
 }
 
 /* =========================================================
@@ -556,331 +442,6 @@
   font-size: 10.5px !important;
 }
 
-@media (min-width: 921px) {
-  .topbar {
-    border-top-left-radius: 0 !important;
-    border-bottom-left-radius: 0 !important;
-    border-left-width: 0 !important;
-  }
-}
-
-.topbar-mobile-workspaces {
-  display: none;
-}
-
-.topbar-mobile-workspace-list {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.topbar-mobile-add-button {
-  width: 34px;
-  min-width: 34px;
-  height: 34px;
-  padding: 0;
-  flex: 0 0 auto;
-}
-
-@media (max-width: 920px) {
-  .topbar-mobile-workspaces {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
-
-  .topbar-mobile-workspace-list {
-    /* This rule is intentionally later than responsive.css: overrides.css
-       used to turn the one-tap workspace grid back into a horizontal scroller.
-       Keep the whole workspace set visible so a phone user never has to swipe
-       a navigation bar before finding a tab. / responsive.css의 한 줄 그리드
-       규칙을 다시 flex 스크롤로 덮어쓰지 않도록 마지막 계층에서 고정한다. */
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-    gap: 5px;
-    width: 100%;
-    overflow: visible;
-    overflow-x: visible;
-    overflow-y: visible;
-    padding-bottom: 0;
-    scrollbar-width: none;
-  }
-
-  .topbar-mobile-workspace-list::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* Compact fallback shell for 768-920px web widths. The dedicated
-     MobileLayout owns widths below 768px; this only prevents the existing
-     responsive desktop shell from becoming oversized on small browsers. /
-     768~920px 구간의 기존 웹 셸도 모바일처럼 읽히도록 압축한다. */
-  .app-mode-stage .topbar-inner {
-    padding-top: 7px !important;
-  }
-
-  .app-mode-stage .topbar-title h1 {
-    font-size: 16px !important;
-    line-height: 1.2 !important;
-  }
-
-  .app-mode-stage .topbar-title p {
-    display: none !important;
-  }
-
-  .app-mode-stage .topbar-actions {
-    gap: 5px !important;
-    padding-top: 6px !important;
-  }
-
-  .app-mode-stage .topbar-action-button,
-  .app-mode-stage .layout-mode-button {
-    width: 36px !important;
-    min-width: 36px !important;
-    height: 36px !important;
-    padding: 0 !important;
-    justify-content: center !important;
-  }
-
-  .app-mode-stage .topbar-mobile-workspaces .sidebar-tab-main {
-    width: 100%;
-    min-width: 0;
-    height: 36px;
-    padding-inline: 6px;
-    gap: 5px;
-    font-size: 11px;
-  }
-
-  .app-mode-stage .topbar-mobile-workspaces .sidebar-tab-label,
-  .app-mode-stage .topbar-mobile-workspaces .sidebar-tab-main span:last-child {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-}
-
-/* Pixel Desk small-web fallback
-   This applies only to the pre-MobileLayout web shell at 768-920px. The
-   dedicated mobile shell has its matching surface in mobile.css. / 768~920px
-   구간의 Pixel 탭도 투명한 바가 아니라 실제 윈도우 패널처럼 보이게 한다. */
-@media (max-width: 920px) {
-  :is(
-    html[data-theme="pixel-desk"],
-    body[data-theme="pixel-desk"],
-    html.theme-pixel-desk,
-    body.theme-pixel-desk,
-    html.pixel-desk,
-    body.pixel-desk,
-    html.theme-pixel,
-    body.theme-pixel
-  ) .app-mode-stage .topbar,
-  :is(
-    html[data-theme="pixel-desk"],
-    body[data-theme="pixel-desk"],
-    html.theme-pixel-desk,
-    body.theme-pixel-desk,
-    html.pixel-desk,
-    body.pixel-desk,
-    html.theme-pixel,
-    body.theme-pixel
-  ) .app-mode-stage .topbar-inner {
-    height: auto !important;
-    min-height: 0 !important;
-  }
-
-  :is(
-    html[data-theme="pixel-desk"],
-    body[data-theme="pixel-desk"],
-    html.theme-pixel-desk,
-    body.theme-pixel-desk,
-    html.pixel-desk,
-    body.pixel-desk,
-    html.theme-pixel,
-    body.theme-pixel
-  ) .app-mode-stage .topbar-mobile-workspaces {
-    margin-inline: 0 !important;
-    padding: 4px 8px 5px !important;
-    background: #c0c0c0 !important;
-    border-top: 2px solid #fff !important;
-    border-bottom: 2px solid #404040 !important;
-    box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080 !important;
-  }
-
-  :is(
-    html[data-theme="pixel-desk"],
-    body[data-theme="pixel-desk"],
-    html.theme-pixel-desk,
-    body.theme-pixel-desk,
-    html.pixel-desk,
-    body.pixel-desk,
-    html.theme-pixel,
-    body.theme-pixel
-  ) .app-mode-stage .topbar-mobile-workspaces .sidebar-tab-main {
-    height: 32px !important;
-    padding-inline: 6px !important;
-    font-size: 11px !important;
-  }
-
-  :is(
-    html[data-theme="pixel-desk"],
-    body[data-theme="pixel-desk"],
-    html.theme-pixel-desk,
-    body.theme-pixel-desk,
-    html.pixel-desk,
-    body.pixel-desk,
-    html.theme-pixel,
-    body.theme-pixel
-  ) .app-mode-stage .topbar-title h1 {
-    font-size: 15px !important;
-  }
-
-  :is(
-    html[data-theme="pixel-desk"],
-    body[data-theme="pixel-desk"],
-    html.theme-pixel-desk,
-    body.theme-pixel-desk,
-    html.pixel-desk,
-    body.pixel-desk,
-    html.theme-pixel,
-    body.theme-pixel
-  ) .app-mode-stage .dashboard-grid-item > .glass-card > .widget-frame__header {
-    min-height: 0 !important;
-    padding: 6px 8px !important;
-  }
-}
-
-.theme-segmented-control.theme-button-group {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  white-space: nowrap;
-}
-
-.theme-select-mobile {
-  display: none;
-  height: 36px;
-  min-width: 118px;
-  max-width: 150px;
-  padding: 0 34px 0 12px;
-  border-radius: 14px;
-  font-size: 12px;
-  font-weight: 800;
-  outline: none;
-}
-
-.topbar-action-button {
-  height: 36px;
-  padding: 0 12px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  white-space: nowrap;
-}
-
-/* =========================================================
-   5. Calendar modal
-========================================================= */
-
-.calendar-modal-window {
-  width: min(620px, calc(100vw - 48px)) !important;
-  max-height: min(760px, calc(100vh - 48px)) !important;
-  border-radius: 30px !important;
-  overflow: hidden !important;
-  box-sizing: border-box !important;
-  position: fixed !important;
-  left: 50% !important;
-  top: 50% !important;
-  transform: translate(-50%, -50%) !important;
-  pointer-events: auto !important;
-}
-
-.calendar-modal-header {
-  min-height: 76px !important;
-  padding: 22px 24px 18px 24px !important;
-  display: flex !important;
-  align-items: flex-start !important;
-  justify-content: space-between !important;
-  gap: 16px !important;
-  box-sizing: border-box !important;
-}
-
-.calendar-modal-header > div {
-  min-width: 0 !important;
-  padding-left: 0 !important;
-}
-
-.calendar-modal-header .glass-button {
-  flex-shrink: 0 !important;
-}
-
-.calendar-modal-body {
-  padding: 18px 24px 24px 24px !important;
-  max-height: calc(min(760px, calc(100vh - 48px)) - 76px) !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  box-sizing: border-box !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 14px !important;
-}
-
-.calendar-detail-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 14px !important;
-}
-
-.calendar-field {
-  min-width: 0 !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-.calendar-field input,
-.calendar-field textarea {
-  width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-.event-color-picker {
-  width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-.calendar-modal-actions {
-  padding-top: 2px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 12px !important;
-}
-
-/* =========================================================
-   6. Calendar modal responsive
-   Keep modal-specific viewport fixes here.
-   Global mobile topbar/sidebar behavior now lives in responsive.css.
-========================================================= */
-
-@media (max-width: 768px) {
-  .calendar-detail-grid {
-    grid-template-columns: 1fr !important;
-  }
-
-  .calendar-modal-window {
-    width: calc(100vw - 28px) !important;
-    max-height: calc(100vh - 28px) !important;
-    border-radius: 24px !important;
-  }
-
-  .calendar-modal-body {
-    max-height: calc(100vh - 112px) !important;
-    padding: 16px !important;
-  }
-}
-
 /* =========================================================
    7. Widget-width responsive behavior
    These rules react to the grid item width, not only viewport width.
@@ -894,27 +455,13 @@
   min-height: 0;
 }
 
-.dashboard-grid-item > .glass-card,
-.dashboard-grid-item > .career-widget {
+.dashboard-grid-item > .glass-card {
   container-type: inline-size;
   container-name: gd-widget;
 }
 
-/* Study uses the same responsive container as the other widgets.
-   Keep this late in the cascade so generic grid rules cannot silently
-   disable the Study Planner structure again. */
-.dashboard-grid-item > .glass-card.study-widget {
-  container-type: size;
-  container-name: gd-widget study-widget;
-}
-
 .dashboard-grid-item > .glass-card > .widget-frame__header {
   min-width: 0;
-}
-
-.dashboard-grid-item > .glass-card > .widget-frame__body {
-  min-width: 0;
-  min-height: 0;
 }
 
 /* Career card rows are owned by widgets/career.css. A generic narrow-widget
@@ -922,35 +469,6 @@
    Career metadata remains one row and follows its widget's own container rules. */
 
 @container gd-widget (max-width: 440px) {
-  .glass-card > .widget-frame__header {
-    padding:
-      var(--gd-widget-header-pad-top)
-      var(--gd-widget-pad-x)
-      var(--gd-widget-header-pad-bottom);
-  }
-
-  .glass-card > .widget-frame__body {
-    padding:
-      var(--gd-widget-content-gap-top)
-      var(--gd-widget-pad-x)
-      var(--gd-widget-pad-y);
-  }
-
-  .glass-card h3,
-  .career-widget h3 {
-    font-size: 13px !important;
-  }
-
-  .glass-card p,
-  .career-widget p {
-    font-size: 11px !important;
-  }
-
-  .today-focus-ring {
-    width: 54px !important;
-    height: 54px !important;
-  }
-
   .calendar-event-item,
   .career-list-item,
   .today-focus-section {
@@ -968,14 +486,7 @@
 @container gd-widget (max-width: 620px) {
   /* Keep compact header and body geometry in one shared rule. Theme files
      should override tokens or add a narrowly scoped visual difference. */
-  .glass-card > .widget-frame__header {
-    align-items: center;
-    gap: var(--gd-widget-header-gap);
-    padding:
-      var(--gd-widget-header-pad-top)
-      var(--gd-widget-pad-x)
-      var(--gd-widget-header-pad-bottom);
-  }
+  .glass-card > .widget-frame__header { align-items: center; }
 
   /* Keep header sizing semantic:
      the title block should be targeted by its shared frame class rather than
@@ -996,26 +507,15 @@
     gap: var(--gd-space-xs);
   }
 
-  .glass-card > .widget-frame__body {
-    padding:
-      var(--gd-widget-content-gap-top)
-      var(--gd-widget-pad-x)
-      var(--gd-widget-pad-y);
-  }
-
   .glass-card > .widget-frame__header h3 {
     color: hsl(var(--foreground) / 0.92);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-size: 13px;
-    line-height: 1.15;
   }
 
   .glass-card > .widget-frame__header p {
     color: hsl(var(--muted-foreground) / 0.8);
-    font-size: 11px;
-    line-height: 1.25;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1060,39 +560,10 @@
   container-name: gd-widget timer-widget !important;
 }
 
-.dashboard-grid-item > .glass-card.today-focus-widget {
-  container-type: inline-size !important;
-  container-name: gd-widget today-focus-widget !important;
-}
-
+/* Career's manual frame and its query container share one root contract. */
 .dashboard-grid-item > .career-widget {
   container-type: inline-size !important;
   container-name: gd-widget career-widget !important;
-}
-
-/* Career dashboard frame stabilization
-   Legacy viewport rules still switch the Career card to content-sized flex on
-   narrow browsers. The Dashboard Grid owns card height, so restore the native
-   four-row composition here; width adaptation remains inside career-widget
-   container queries. 브라우저 폭이 아니라 실제 카드 크기만 기준으로 삼는다. */
-.dashboard-grid-item > .career-widget {
-  height: 100% !important;
-  display: grid !important;
-  grid-template-rows: auto auto auto minmax(0, 1fr) !important;
-  overflow: hidden !important;
-}
-
-.dashboard-grid-item > .career-widget > .career-list {
-  min-height: 0 !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  overscroll-behavior: contain !important;
-}
-
-.dashboard-grid-item > .glass-card.study-widget,
-.dashboard-grid-item > .glass-card.alert-center-widget {
-  container-type: inline-size !important;
-  container-name: gd-widget !important;
 }
 
 .dashboard-grid-item > .glass-card.alert-center-widget {
@@ -1105,9 +576,6 @@
   container-name: gd-widget today-focus-widget !important;
 }
 
-/* Study needs height queries as well as width queries. Keep both container
-   names so shared gd-widget rules and Study-specific rules can coexist.
-   / 위젯 높이가 낮을 때 내부 스크롤을 줄이기 위해 size 컨테이너를 사용합니다. */
 .dashboard-grid-item > .glass-card.study-widget {
   container-type: size !important;
   container-name: gd-widget study-widget !important;
@@ -1118,60 +586,13 @@
    grid item shorter than its ideal content. Widget-local CSS can still place a
    more specific internal scroller inside this body. */
 .dashboard-grid-item > .glass-card > .widget-frame__body {
+  min-width: 0 !important;
   min-height: 0 !important;
-  padding-inline: var(--gd-widget-pad-x) !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
   overscroll-behavior: contain !important;
   scrollbar-gutter: auto !important;
   -webkit-overflow-scrolling: touch !important;
-}
-
-/* One dashboard frame geometry for every theme and widget. Theme CSS owns
-   colors, surfaces, blur, and borders; Pixel changes only the radius tokens. */
-.dashboard-grid-item > :is(.glass-card, .career-widget) {
-  border-radius: var(--gd-radius-widget) !important;
-}
-
-.dashboard-grid-item :is(
-  .today-focus-hero, .today-focus-section, .today-focus-block,
-  .today-focus-task, .today-focus-mini-item, .calendar-event-item, .calendar-event-card,
-  .calendar-mini-card, .career-summary-card, .career-list-item, .career-board-card,
-  .memo-note-item, .memo-workspace, .memo-list-panel, .memo-editor,
-  .alert-item, .alert-center-item, .journal-summary-card, .journal-section,
-  .journal-score-inline, .journal-task-item, .journal-clip-item,
-  .study-card, .study-overview-panel, .study-input-panel, .study-goal-panel,
-  .study-week-panel, .study-task-panel, .study-record-list-panel,
-  .timer-widget-main-card, .timer-widget-settings-card,
-  .money-summary-panel, .money-budget-panel, .money-visual-panel,
-  .money-recent-panel, .money-detail-card,
-  .habit-tracker-panel, .habit-tracker-row, .mood-row
-) {
-  border-radius: var(--gd-radius-card) !important;
-}
-
-/* Nested widget scrollers
-   Money and Memo own dedicated inner scroll areas. Their shared card body only
-   measures the remaining height below the header, so the final rows never sit
-   underneath the clipped card edge. Money/Memo 스크롤은 내부 요소 한 곳만 담당한다. */
-.dashboard-grid-item > .money-widget > .widget-frame__body,
-.dashboard-grid-item > .memo-widget > .widget-frame__body {
-  height: auto !important;
-  display: grid !important;
-  grid-template-rows: minmax(0, 1fr) !important;
-  overflow: hidden !important;
-}
-
-@container gd-widget (max-width: 520px) {
-  .glass-card > .widget-frame__header {
-    gap: 8px !important;
-  }
-
-  .glass-card > .widget-frame__header > .widget-frame__actions,
-  .glass-card > .widget-frame__header > .glass-card-actions {
-    flex-wrap: nowrap !important;
-    gap: 6px !important;
-  }
 }
 
 /* =========================================================
@@ -1191,72 +612,6 @@
 /* Career is the only dashboard widget that manually renders the shared frame.
    Remove its outer padding so its title begins on the exact same header inset
    as every GlassCard, then place body rows with explicit margins. */
-.dashboard-grid-item > .career-widget {
-  padding: 0 !important;
-  gap: 0 !important;
-}
-
-.dashboard-grid-item > .career-widget > :is(
-    .career-summary-grid,
-    .career-filter-row,
-    .career-list,
-    .career-board
-  ) {
-  width: auto !important;
-  min-width: 0 !important;
-  margin-inline: var(--gd-widget-pad-x) !important;
-}
-
-.dashboard-grid-item > .career-widget > .career-summary-grid {
-  margin-top: var(--gd-widget-content-start-margin) !important;
-}
-
-.dashboard-grid-item > .career-widget > :is(
-    .career-filter-row,
-    .career-list,
-    .career-board
-  ) {
-  margin-top: var(--gd-widget-section-margin-y) !important;
-}
-
-.dashboard-grid-item > .career-widget > :is(.career-list, .career-board) {
-  margin-bottom: var(--gd-widget-pad-y) !important;
-}
-
-/* Lists use sibling margins for vertical rhythm. This avoids stacking a Grid
-   gap with child margins when cards are moved or filtered. */
-.career-list,
-.career-board-column-body,
-.alert-center-list {
-  gap: 0 !important;
-}
-
-.career-list > * + *,
-.career-board-column-body > * + *,
-.alert-center-list > * + * {
-  margin-top: var(--gd-widget-section-margin-y) !important;
-}
-
-/* Study content start
-   The planner previously inherited a compact body padding that made the first
-   Summary row visually collide with the title. The planner itself now owns a
-   single top margin, while all following sections share the same rhythm. */
-.dashboard-grid-item > .glass-card.study-widget > .widget-frame__body {
-  padding-top: 0 !important;
-}
-
-.dashboard-grid-item .study10-planner--widget {
-  gap: 0 !important;
-  margin-top: var(--gd-widget-content-start-margin) !important;
-}
-
-.dashboard-grid-item .study10-planner--widget > * {
-  margin-block: 0 !important;
-}
-
-.dashboard-grid-item .study10-planner--widget > * + * {
-  margin-top: var(--gd-widget-section-margin-y) !important;
-}
 
 /* Neutral inner panels share one theme-owned material. Tone/urgency variants
    are intentionally excluded so warnings and deadlines remain recognizable. */
@@ -1282,12 +637,6 @@
   background: var(--gd-widget-panel-bg) !important;
   border-color: var(--gd-widget-panel-border) !important;
   box-shadow: var(--gd-widget-panel-shadow) !important;
-}
-
-/* Stateful Alert rows keep their tone fills but use the same shape as every
-   other inner panel in the active theme. */
-.alert-center-item {
-  border-radius: var(--gd-widget-inner-radius) !important;
 }
 
 /* =========================================================
@@ -1766,155 +1115,10 @@
     inset -1px -1px 0 #c0c0b6 !important;
 }
 
-:where(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-)
-  :is(
-    .career-filter-pill.is-active,
-    .career-view-toggle button.is-active,
-    .money-section-tab.is-active,
-    .memo-note-item.is-active,
-    .memo-save-option.is-active,
-    .mood-dot-active,
-    .study10-subject-tool.is-active,
-    .study10-icon-button.is-active,
-    .study10-today-button:active,
-    .study10-timer-button:active,
-    .study10-task-check.is-checked
-  ) {
-  background: #c8c8bc !important;
-  border-top-color: var(--pixel-inner-dark) !important;
-  border-left-color: var(--pixel-inner-dark) !important;
-  border-right-color: var(--pixel-inner-light) !important;
-  border-bottom-color: var(--pixel-inner-light) !important;
-  box-shadow:
-    inset 1px 1px 0 var(--pixel-inner-shadow),
-    inset -1px -1px 0 #eeeee4 !important;
-}
-
 /* Pixel Desk color surfaces
    Keep user data color legible and distinct while retaining the bevel frame.
    Korean: Study/Mood 색상은 베이지에 묻히지 않게 충분히 살리고,
    입체 테두리만 Pixel 표면으로 맞춘다. */
-:where(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-)
-  .study10-slot:not(.is-filled) {
-  border-radius: 0 !important;
-  background: #efefe4 !important;
-  border-top: 2px solid var(--pixel-inner-light) !important;
-  border-left: 2px solid var(--pixel-inner-light) !important;
-  border-right: 2px solid var(--pixel-inner-shadow) !important;
-  border-bottom: 2px solid var(--pixel-inner-shadow) !important;
-  box-shadow:
-    inset 1px 1px 0 #fafaf2,
-    inset -1px -1px 0 #a0a098 !important;
-}
-
-:where(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-)
-  .study10-slot.is-filled {
-  border-radius: 0 !important;
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--study-subject-color) 78%, #fff7de 22%),
-      color-mix(in srgb, var(--study-subject-color) 68%, #cfcfc4 32%)
-    ) !important;
-  border-top: 2px solid color-mix(in srgb, var(--study-subject-color) 28%, #ffffff 72%) !important;
-  border-left: 2px solid color-mix(in srgb, var(--study-subject-color) 28%, #ffffff 72%) !important;
-  border-right: 2px solid color-mix(in srgb, var(--study-subject-color) 56%, #404040 44%) !important;
-  border-bottom: 2px solid color-mix(in srgb, var(--study-subject-color) 56%, #404040 44%) !important;
-  box-shadow:
-    inset 1px 1px 0 color-mix(in srgb, var(--study-subject-color) 28%, #ffffff 72%),
-    inset -1px -1px 0 color-mix(in srgb, var(--study-subject-color) 62%, #707068 38%) !important;
-}
-
-:where(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-)
-  .study10-subject-tool.is-active {
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--study-subject-color) 54%, #fff7de 46%),
-      color-mix(in srgb, var(--study-subject-color) 42%, #d8d8cc 58%)
-    ) !important;
-  border-top-color: color-mix(in srgb, var(--study-subject-color) 18%, #ffffff 82%) !important;
-  border-left-color: color-mix(in srgb, var(--study-subject-color) 18%, #ffffff 82%) !important;
-  border-right-color: color-mix(in srgb, var(--study-subject-color) 48%, #404040 52%) !important;
-  border-bottom-color: color-mix(in srgb, var(--study-subject-color) 48%, #404040 52%) !important;
-}
-
-:where(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-)
-  .study10-task-row {
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--study-subject-color, #d8d8cc) 34%, #f3f0df 66%),
-      color-mix(in srgb, var(--study-subject-color, #d8d8cc) 24%, #d8d8cc 76%)
-    ) !important;
-  border-top-color: color-mix(in srgb, var(--study-subject-color, #ffffff) 16%, #ffffff 84%) !important;
-  border-left-color: color-mix(in srgb, var(--study-subject-color, #ffffff) 16%, #ffffff 84%) !important;
-  border-right-color: color-mix(in srgb, var(--study-subject-color, #404040) 32%, #404040 68%) !important;
-  border-bottom-color: color-mix(in srgb, var(--study-subject-color, #404040) 32%, #404040 68%) !important;
-}
-
-:where(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-)
-  :is(.study10-subject-dot, .study10-task-color) {
-  background: var(--study-subject-color) !important;
-  border-radius: 0 !important;
-  box-shadow:
-    inset 1px 1px 0 color-mix(in srgb, var(--study-subject-color) 16%, #ffffff 84%),
-    inset -1px -1px 0 color-mix(in srgb, var(--study-subject-color) 64%, #505050 36%) !important;
-}
 
 :where(
   html[data-theme="pixel-desk"],
@@ -2306,88 +1510,6 @@
 /* Mac Core Study and Mood semantic color
    Preserve planner and mood colors, but render them as soft native tints.
    Korean: 과목/기분 색상은 유지하되 Apple 기본 앱의 은은한 tint처럼 정리한다. */
-:where(
-  html[data-theme="mac-core"],
-  body[data-theme="mac-core"],
-  html.theme-mac-core,
-  body.theme-mac-core
-)
-  .study10-slot:not(.is-filled) {
-  border-radius: 5px !important;
-  background: rgb(255 255 255 / 0.72) !important;
-  border: 1px solid rgb(60 60 67 / 0.12) !important;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.64) !important;
-}
-
-:where(
-  html[data-theme="mac-core"],
-  body[data-theme="mac-core"],
-  html.theme-mac-core,
-  body.theme-mac-core
-)
-  .study10-slot.is-filled {
-  border-radius: 5px !important;
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--study-subject-color) 72%, white 28%),
-      color-mix(in srgb, var(--study-subject-color) 58%, #f5f5f7 42%)
-    ) !important;
-  border-color: color-mix(in srgb, var(--study-subject-color) 62%, #8e8e93 38%) !important;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.46),
-    0 2px 7px -5px color-mix(in srgb, var(--study-subject-color) 58%, transparent) !important;
-}
-
-:where(
-  html[data-theme="mac-core"],
-  body[data-theme="mac-core"],
-  html.theme-mac-core,
-  body.theme-mac-core
-)
-  .study10-subject-tool.is-active {
-  color: var(--mac-text, #1d1d1f) !important;
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--study-subject-color) 28%, white 72%),
-      color-mix(in srgb, var(--study-subject-color) 16%, white 84%)
-    ) !important;
-  border-color: color-mix(in srgb, var(--study-subject-color) 46%, #8e8e93 54%) !important;
-  box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--study-subject-color) 12%, transparent),
-    inset 0 1px 0 rgb(255 255 255 / 0.86) !important;
-}
-
-:where(
-  html[data-theme="mac-core"],
-  body[data-theme="mac-core"],
-  html.theme-mac-core,
-  body.theme-mac-core
-)
-  .study10-task-row {
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--study-subject-color, #ffffff) 12%, white 88%),
-      color-mix(in srgb, var(--study-subject-color, #ffffff) 7%, #f5f5f7 93%)
-    ) !important;
-  border-color: color-mix(in srgb, var(--study-subject-color, #8e8e93) 24%, rgb(60 60 67 / 0.12) 76%) !important;
-}
-
-:where(
-  html[data-theme="mac-core"],
-  body[data-theme="mac-core"],
-  html.theme-mac-core,
-  body.theme-mac-core
-)
-  :is(.study10-subject-dot, .study10-task-color) {
-  background: var(--study-subject-color) !important;
-  border-radius: 999px !important;
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--study-subject-color) 42%, white 58%),
-    0 3px 8px -6px color-mix(in srgb, var(--study-subject-color) 68%, transparent) !important;
-}
 
 :where(
   html[data-theme="mac-core"],
@@ -2468,37 +1590,6 @@
   box-shadow:
     0 0 0 1px rgb(255 255 255 / 0.72),
     0 3px 8px -6px currentColor !important;
-}
-
-/* All dashboard widget titles use the same left anchored icon/title cluster.
-   Theme styles can recolor the bar and text, but cannot recenter one widget. */
-.dashboard-grid-item > .glass-card > .widget-frame__header {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  text-align: left !important;
-}
-
-.dashboard-grid-item > .glass-card > .widget-frame__header > .widget-frame__title-group {
-  display: flex !important;
-  flex: 1 1 auto !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  min-width: 0 !important;
-  margin: 0 auto 0 0 !important;
-  text-align: left !important;
-}
-
-.dashboard-grid-item > .glass-card > .widget-frame__header .widget-frame__copy {
-  align-items: flex-start !important;
-  justify-content: center !important;
-  text-align: left !important;
-}
-
-.dashboard-grid-item > .glass-card > .widget-frame__header .widget-frame__title,
-.dashboard-grid-item > .glass-card > .widget-frame__header .widget-frame__subtitle {
-  width: 100% !important;
-  text-align: left !important;
 }
 
 :is(
@@ -3112,111 +2203,6 @@
     html.theme-pixel,
     body.theme-pixel
   )
-  .study10-slot:not(.is-filled) {
-  background: #eeeede !important;
-  background-image: none !important;
-  border-top: 2px solid #ffffff !important;
-  border-left: 2px solid #ffffff !important;
-  border-right: 2px solid #808080 !important;
-  border-bottom: 2px solid #808080 !important;
-  box-shadow:
-    inset 1px 1px 0 #fafaf0,
-    inset -1px -1px 0 #aaa9a0 !important;
-}
-
-:is(
-    html[data-theme="pixel-desk"],
-    body[data-theme="pixel-desk"],
-    html.theme-pixel-desk,
-    body.theme-pixel-desk,
-    html.pixel-desk,
-    body.pixel-desk,
-    html.theme-pixel,
-    body.theme-pixel
-  )
-  .study10-slot.is-filled {
-  background:
-    color-mix(in srgb, var(--study-subject-color) 72%, #e8e4d0 28%) !important;
-  background-image: none !important;
-  border-top: 2px solid color-mix(in srgb, var(--study-subject-color) 30%, #ffffff 70%) !important;
-  border-left: 2px solid color-mix(in srgb, var(--study-subject-color) 30%, #ffffff 70%) !important;
-  border-right: 2px solid color-mix(in srgb, var(--study-subject-color) 62%, #303030 38%) !important;
-  border-bottom: 2px solid color-mix(in srgb, var(--study-subject-color) 62%, #303030 38%) !important;
-  box-shadow:
-    inset 1px 1px 0 color-mix(in srgb, var(--study-subject-color) 24%, #ffffff 76%),
-    inset -1px -1px 0 color-mix(in srgb, var(--study-subject-color) 66%, #686860 34%) !important;
-}
-
-:is(
-    html[data-theme="pixel-desk"],
-    body[data-theme="pixel-desk"],
-    html.theme-pixel-desk,
-    body.theme-pixel-desk,
-    html.pixel-desk,
-    body.pixel-desk,
-    html.theme-pixel,
-    body.theme-pixel
-  )
-  .study10-subject-tool.is-active {
-  background:
-    color-mix(in srgb, var(--study-subject-color) 54%, #d4d0c8 46%) !important;
-  background-image: none !important;
-  color: #000000 !important;
-  border-top-color: color-mix(in srgb, var(--study-subject-color) 18%, #ffffff 82%) !important;
-  border-left-color: color-mix(in srgb, var(--study-subject-color) 18%, #ffffff 82%) !important;
-  border-right-color: color-mix(in srgb, var(--study-subject-color) 48%, #404040 52%) !important;
-  border-bottom-color: color-mix(in srgb, var(--study-subject-color) 48%, #404040 52%) !important;
-}
-
-:is(
-    html[data-theme="pixel-desk"],
-    body[data-theme="pixel-desk"],
-    html.theme-pixel-desk,
-    body.theme-pixel-desk,
-    html.pixel-desk,
-    body.pixel-desk,
-    html.theme-pixel,
-    body.theme-pixel
-  )
-  .study10-task-row {
-  background:
-    color-mix(in srgb, var(--study-subject-color, #d4d0c8) 36%, #d8d8cc 64%) !important;
-  background-image: none !important;
-  border-top-color: color-mix(in srgb, var(--study-subject-color, #ffffff) 18%, #ffffff 82%) !important;
-  border-left-color: color-mix(in srgb, var(--study-subject-color, #ffffff) 18%, #ffffff 82%) !important;
-  border-right-color: color-mix(in srgb, var(--study-subject-color, #505050) 36%, #505050 64%) !important;
-  border-bottom-color: color-mix(in srgb, var(--study-subject-color, #505050) 36%, #505050 64%) !important;
-}
-
-:is(
-    html[data-theme="pixel-desk"],
-    body[data-theme="pixel-desk"],
-    html.theme-pixel-desk,
-    body.theme-pixel-desk,
-    html.pixel-desk,
-    body.pixel-desk,
-    html.theme-pixel,
-    body.theme-pixel
-  )
-  :is(.study10-subject-dot, .study10-task-color) {
-  background: var(--study-subject-color) !important;
-  background-image: none !important;
-  border-radius: 0 !important;
-  box-shadow:
-    inset 1px 1px 0 color-mix(in srgb, var(--study-subject-color) 16%, #ffffff 84%),
-    inset -1px -1px 0 color-mix(in srgb, var(--study-subject-color) 64%, #505050 36%) !important;
-}
-
-:is(
-    html[data-theme="pixel-desk"],
-    body[data-theme="pixel-desk"],
-    html.theme-pixel-desk,
-    body.theme-pixel-desk,
-    html.pixel-desk,
-    body.pixel-desk,
-    html.theme-pixel,
-    body.theme-pixel
-  )
   .mood-row {
   background: color-mix(in srgb, var(--mood-accent) 48%, #d8d8cc 52%) !important;
   background-image: none !important;
@@ -3431,13 +2417,7 @@
     html.theme-mac-core,
     body.theme-mac-core
   )
-  .career-floating-titlebar
-  .career-floating-close-button
-  svg {
-  width: 13px !important;
-  height: 13px !important;
-  stroke-width: 2 !important;
-}
+
 
 /* Mac Core Career list borders:
    Every summary/list/board card receives the same subtle system separator, so
@@ -3651,101 +2631,4 @@
   flex-basis: 28px !important;
   padding: 0 !important;
   box-sizing: border-box !important;
-}
-
-/* Tauri desktop type density:
-   English: The native app uses the same laptop layout as the web preview, but
-   in a real always-on desktop window the previous type scale felt oversized.
-   This late layer trims only text density under the Tauri host, so web wide,
-   laptop preview, theme selection, and saved widget data stay unchanged.
-   Korean: Tauri 실제 앱에서만 글씨를 1px 안팎으로 낮춰 오래 띄워두기 좋은
-   밀도로 맞춘다. 메모 본문처럼 사용자가 직접 글꼴/크기를 정하는 영역은
-   건드리지 않는다. */
-.tauri-app-window {
-  --gd-tauri-type-root: 15px;
-  --gd-tauri-type-topbar-title: 15px;
-  --gd-tauri-type-widget-title: 11px;
-  --gd-tauri-type-widget-subtitle: 9.5px;
-  --gd-tauri-type-control: 10.5px;
-  --gd-tauri-type-body: 11px;
-  --gd-tauri-type-meta: 9.5px;
-
-  font-size: var(--gd-tauri-type-root);
-}
-
-.tauri-app-window > .app-shell-surface {
-  /* Tauri topbar sizing is host-specific. Widget geometry stays shared with
-     the web app so the same dashboard looks and behaves consistently. */
-  --gd-topbar-min-height: 46px;
-  --gd-control-height-md: 28px;
-}
-
-.tauri-app-window .topbar,
-.tauri-app-window .topbar-inner {
-  min-height: var(--gd-topbar-min-height) !important;
-}
-
-.tauri-app-window .topbar-title h1 {
-  font-size: var(--gd-tauri-type-topbar-title) !important;
-}
-
-.tauri-app-window .topbar-action-button {
-  height: 26px !important;
-  font-size: var(--gd-tauri-type-control) !important;
-}
-
-.tauri-app-window
-  :is(.glass-card-title, .widget-card-title, .widget-frame__title) {
-  font-size: var(--gd-tauri-type-widget-title) !important;
-  line-height: 1.15 !important;
-}
-
-.tauri-app-window
-  :is(.glass-card-subtitle, .widget-card-subtitle, .widget-frame__subtitle) {
-  font-size: var(--gd-tauri-type-widget-subtitle) !important;
-  line-height: 1.2 !important;
-}
-
-.tauri-app-window
-  :is(
-    button,
-    input,
-    textarea,
-    select,
-    .calendar-date-input,
-    .career-filter-pill,
-    .money-pill,
-    .calendar-view-button,
-    .layout-mode-button
-  ) {
-  font-size: var(--gd-tauri-type-control) !important;
-}
-
-.tauri-app-window
-  :is(
-    .career-list-title strong,
-    .calendar-event-title,
-    .money-transaction-title,
-    .memo-note-title,
-    .study10-task-title,
-    .today-focus-task input,
-    .journal-task input,
-    .mood-row-title
-  ) {
-  font-size: var(--gd-tauri-type-body) !important;
-}
-
-.tauri-app-window
-  :is(
-    .career-list-title span,
-    .career-list-meta span,
-    .calendar-event-time,
-    .money-transaction-meta,
-    .memo-note-preview,
-    .study10-task-meta,
-    .today-focus-mini-meta,
-    .mood-row-subtitle
-  ) {
-  font-size: var(--gd-tauri-type-meta) !important;
-  line-height: 1.2 !important;
 }

@@ -10,15 +10,18 @@
 
    위젯 간격을 수정할 때의 파일 길잡이:
    - 카드와 카드 사이: src/components/grid/DashboardGrid.tsx / GRID_SETTINGS.gap
-   - 공통 header/body 안쪽 여백·제목: layout-tokens.css -> base.css -> widget-system.css
+   - 공통 header/body 안쪽 여백·제목: layout-tokens.css -> widget-system.css
    - Career 본문 내부 섹션 간격: widgets/career.css의 --career-layout-gap
    - 위젯 내부 카드/목록/차트: 해당 widgets/<name>.css
-   - 모바일 프레임 예외: mobile*.css
+   - 모바일 브라우저 기본값: base.css
+   - 모바일 앱 셸·하단 내비게이션: mobile.css
+   - 모바일 공통 그리드·위젯 간격·헤더 규격: mobile-shared-layout.css
+     (값은 layout-tokens.css의 --gd-mobile-* 토큰에서 관리)
    - 테마는 프레임의 색·재질·테두리·그림자·모양만 담당한다.
      모든 데스크톱 위젯 프레임 크기와 글자는 마지막 widget-system.css에서 통일한다.
 
    아래 import 순서는 CSS cascade에 영향을 준다. 특히 widget-system.css가
-   widget CSS 뒤에 와서 데스크톱 공통 geometry를 적용하고, mobile-common.css는
+   widget CSS 뒤에 와서 데스크톱 공통 geometry를 적용하고, mobile-shared-layout.css는
    모바일 전용 공통값을 마지막에 적용한다. 순서를 바꾸면 우선순위가 달라질 수 있다.
    ============================================================ */
 
@@ -42,7 +45,7 @@
 
 @import "./layout.css";
 @import "./layout-modes.css";
-@import "./workspace-appearance.css";
+@import "./workspace-appearance-picker.css";
 @import "./controls.css";
 @import "./dashboard-grid.css";
 @import "./overlays.css";
@@ -63,15 +66,12 @@
 @import "./themes/pixel.css";
 @import "./themes/retro.css";
 
-@import "./theme-surfaces.css";
-
 /* Shared card materials from mobile-web; these files own surface color only. */
 @import "./themes/career-surfaces.css";
 @import "./themes/diary-workspace-surfaces.css";
 @import "./themes/memo-surfaces.css";
 @import "./themes/money-surfaces.css";
 @import "./themes/mood-surfaces.css";
-@import "./themes/settings-surfaces.css";
 @import "./themes/study-surfaces.css";
 @import "./themes/timer-surfaces.css";
 
@@ -102,14 +102,13 @@
 
 
 /* ============================================================
-   05. RESPONSIVE / SAFETY OVERRIDES
+   05. RESPONSIVE / CROSS-COMPONENT FIXES
 
    화면 크기에 따른 레이아웃 및 공통 보정
    ============================================================ */
 
 @import "./responsive.css";
-@import "./overrides.css";
-@import "./responsive-widgets.css";
+@import "./shared-layout-and-theme-fixes.css";
 
 
 /* ============================================================
@@ -144,23 +143,22 @@
 /* ============================================================
    09. FINAL SHARED SYSTEMS
 
-   widget-system = shared widget frame geometry + narrow-grid safety
-   mobile-common = mobile-only geometry and touch sizing
-   interaction-polish = motion, focus and reduced-motion behavior
+   widget-system.css = shared widget frame geometry + narrow-grid safety
+   base.css = document reset plus mobile browser/tap baseline
+   mobile-shared-layout.css = shared mobile geometry and touch sizing
+   motion-focus-and-accessibility.css = motion, focus and reduced-motion behavior
    ============================================================ */
 
 @import "./widget-system.css";
-@import "./mobile-common.css";
-@import "./interaction-polish.css";
+@import "./mobile-shared-layout.css";
+@import "./motion-focus-and-accessibility.css";
 
-/*
- * Shared presentation layers from the mobile-web UI work.
- * EN: Keep widget headers in one shared surface and apply the same radius
- *     scale across themes; Pixel Desk provides its 95CSS bevels in one file.
- * KO: 위젯 제목 표면과 모서리 단계는 공통 규칙으로 통일하고,
- *     Pixel Desk의 95CSS 입체 효과는 해당 테마에만 적용한다.
- */
-@import "./widget-frame-theme.css";
-@import "./widget-radius-consistency.css";
+/* Header material and radius hierarchy are distinct shared appearance roles.
+   widget-system.css above remains the sole desktop frame geometry owner. */
+@import "./widget-header-surfaces.css";
+@import "./widget-radius-rules.css";
 @import "./mobile-widget-flow.css";
-@import "./floating-surface-effects.css";
+@import "./glass-blur-surfaces.css";
+/* Settings surface comes after the settings component CSS so glass themes can
+   provide the final material without replacing the modal's layout rules. */
+@import "./themes/settings-surfaces.css";

@@ -233,3 +233,18 @@
     flex-basis: 42px;
   }
 }
+
+
+/* Shared semantic material for Today Focus inner panels.
+   Geometry stays above; the active theme supplies the same panel tokens used
+   by other widgets, so this component does not invent its own palette. */
+.today-focus-hero,
+.today-focus-section,
+.today-focus-block,
+.today-focus-task {
+  color: hsl(var(--foreground));
+  background: var(--gd-widget-panel-bg);
+  border: 1px solid var(--gd-widget-panel-border);
+  box-shadow: var(--gd-widget-panel-shadow);
+  border-radius: var(--gd-radius-card, 12px);
+}

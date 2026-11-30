@@ -15,8 +15,8 @@
  *           └─ .journal-main-scroll (Today, Tomorrow, Memo, Clips 등)
  *
  * [다른 파일의 책임]
- * - base.css: GlassCard 공통 헤더·본문 구조
- * - theme-surfaces.css: 테마별 표면·테두리·버튼 토큰
+ * - widget-system.css: 모든 데스크톱 위젯의 공통 프레임
+ * - themes/*.css: 테마별 표면·테두리·버튼 토큰
  * - themes/mac-core.css: Mac Core 전체의 재질과 타이포그래피
  * - themes/pixel.css: Pixel Desk의 PC 창 스타일
  * - mobile.css: 휴대폰 헤더·날짜 컨트롤 배치
@@ -43,7 +43,6 @@
   --journal-accent: hsl(var(--primary));
   --journal-text: hsl(var(--foreground));
   --journal-muted: hsl(var(--muted-foreground));
-  --journal-body-pad-x: var(--gd-widget-pad-x, 8px);
 
   height: 100%;
   min-width: 0;
@@ -62,7 +61,6 @@
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  padding-inline: var(--journal-body-pad-x);
 }
 
 /* 03. 화면의 두 영역: 위 요약(고정) / 아래 목록(스크롤). */

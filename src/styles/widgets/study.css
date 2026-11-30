@@ -915,3 +915,11 @@
     transition: none;
   }
 }
+
+/* Study Planner regions follow the shared vertical section token. The planner
+   keeps its own inner structure in this file instead of the global override layer. */
+.dashboard-grid-item .study10-planner--widget { gap: 0 !important; }
+.dashboard-grid-item .study10-planner--widget > * { margin-block: 0 !important; }
+.dashboard-grid-item .study10-planner--widget > * + * {
+  margin-top: var(--gd-widget-section-margin-y) !important;
+}

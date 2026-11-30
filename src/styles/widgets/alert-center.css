@@ -1,15 +1,15 @@
 /* ============================================================
    [Figma Mapping] Alert Center Widget
    TSX: src/components/widgets/AlertCenterWidget.tsx
-   Root: .alert-center-widget (공통 Widget Frame은 base.css)
+   Root: .alert-center-widget (공통 데스크톱 Widget Frame은 widget-system.css)
    Frames: Scrollable Alert List -> Alert Row -> Icon/Content/Severity.
    Variants: .tone-danger/.tone-warning/.tone-info/.tone-success.
-   행의 표면과 글자색은 theme-surfaces.css가 결정한다.
+   행의 표면과 글자색은 이 위젯 파일이 공통 semantic surface 토큰을 연결한다.
    ============================================================ */
 /* =========================================================
    ALERT CENTER LAYOUT
    This file only controls list flow and responsive row geometry.
-   Alert surfaces, borders, and severity colors live in theme-surfaces.css.
+   The active theme supplies shared surface tokens; severity colors remain semantic.
 ========================================================= */
 
 /* =========================================================
@@ -141,4 +141,35 @@
   .alert-center-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+
+/* Alert row and marker appearance uses shared theme roles. This component
+   owns which elements receive those roles, while themes own their values. */
+.alert-center-item {
+  color: hsl(var(--foreground));
+  background: var(--gd-widget-panel-bg);
+  border: 1px solid var(--gd-widget-panel-border);
+  box-shadow: var(--gd-widget-panel-shadow);
+  border-radius: var(--gd-radius-card, 12px);
+}
+
+:is(.alert-center-icon, .alert-center-title-row span) {
+  color: hsl(var(--foreground));
+  background: var(--gd-widget-control-bg);
+  border: 1px solid var(--gd-widget-control-border);
+  border-radius: var(--gd-radius-button, 8px);
+}
+.alert-center-title-row strong { color: hsl(var(--foreground)); }
+.alert-center-content p { color: hsl(var(--muted-foreground)); }
+.alert-center-danger-icon { color: hsl(var(--destructive, 0 72% 42%)); }
+:is(.today-focus-progress-ring, .today-progress-ring, .today-focus-task-check, .alert-item-icon, .alert-icon) {
+  border-radius: var(--gd-radius-button, 8px);
+}
+
+/* Alert rows use the shared section interval so list spacing is independent
+   of whether the widget is rendered in a narrow or wide grid cell. */
+.alert-center-list { gap: 0 !important; }
+.alert-center-list > * + * {
+  margin-top: var(--gd-widget-section-margin-y) !important;
 }

@@ -1332,7 +1332,7 @@
 
 /* =========================================================
    29. LATE COMPACT GUARDS
-   These rules used to live in overrides.css.
+   These rules used to live in shared-layout-and-theme-fixes.css.
    Keep them here so memo-specific responsive behavior is readable in one file.
    ========================================================= */
 

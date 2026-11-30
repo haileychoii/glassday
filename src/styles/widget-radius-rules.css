@@ -3,8 +3,8 @@
  *
  * Theme files may choose the radius tokens (Pixel Desk sets them to zero),
  * but individual widgets do not get their own corner rules. This late shared
- * layer covers both standard GlassCards and the standalone Calendar/Career
- * cards used by the mobile dashboard.
+ * layer covers desktop widget roots and inner panels, as well as standalone
+ * Calendar/Career cards used by the mobile dashboard.
  */
 
 :is(
@@ -21,9 +21,33 @@
   border-radius: var(--gd-radius-widget, 20px) !important;
 }
 
-/* Panels and rows share the same inset radius regardless of which widget
-   renders them. Keep matching class names in this one shared rule instead of
-   re-declaring radius values in each widget stylesheet. */
+/* Desktop grid cards and their named inner panels use the same radius steps.
+   This is the single owner for frame and inner-card radii across layouts. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .dashboard-grid-item > :is(.glass-card, .career-widget) {
+  border-radius: var(--gd-radius-widget, 20px) !important;
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .dashboard-grid-item :is(
+    .today-focus-hero, .today-focus-section, .today-focus-block,
+    .today-focus-task, .today-focus-mini-item, .calendar-event-item, .calendar-event-card,
+    .calendar-mini-card, .career-summary-card, .career-list-item, .career-board-card,
+    .memo-note-item, .memo-workspace, .memo-list-panel, .memo-editor,
+    .alert-item, .alert-center-item, .journal-summary-card, .journal-section,
+    .journal-score-inline, .journal-task-item, .journal-clip-item,
+    .study-card, .study-overview-panel, .study-input-panel, .study-goal-panel,
+    .study-week-panel, .study-task-panel, .study-record-list-panel,
+    .timer-widget-main-card, .timer-widget-settings-card,
+    .money-summary-panel, .money-budget-panel, .money-visual-panel,
+    .money-recent-panel, .money-detail-card,
+    .habit-tracker-panel, .habit-tracker-row, .mood-row
+  ) {
+  border-radius: var(--gd-radius-card, 12px) !important;
+}
+
+/* Mobile cards and nested panels share the same inset radius regardless of
+   which widget renders them. */
 :is(
   html[data-theme], body[data-theme],
   html[class*="theme-"], body[class*="theme-"],

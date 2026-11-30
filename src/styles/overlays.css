@@ -10,7 +10,7 @@
    높은 z-index는 Grid drag layer보다 위에 detail window를 유지한다.
    layer 전체는 Dashboard interaction을 막지 않고 실제 window만 pointer event를 받는다.
    공통 창의 크기·배치·스크롤은 이 파일이 맡고, 표면 재질은
-   theme-surfaces.css의 의미 토큰을 사용한다. 테마별 창 장식은 themes/*.css에 둔다.
+   themes/*.css의 semantic token을 사용한다. 테마별 창 장식은 themes/*.css에 둔다.
    ============================================================ */
 
 /* =========================================================

@@ -94,9 +94,9 @@ Figma의 Variable 이름은 코드의 CSS custom property를 찾을 수 있게 �
 | `Color` | `border/widget` | `--gd-widget-header-border`, theme border token | 위젯/제목선 |
 | `Effect` | `shadow/widget` | `--gd-widget-panel-shadow` 및 theme shadow token | 표면 그림자 |
 
-`spacing-tokens.css`가 간격·desktop typography의 원본이고, `base.css`가 기본 컴포넌트에
-연결하며, `widget-system.css`가 모든 Desktop/Tauri 위젯 프레임에 최종 적용한다. 모바일 값은
-`mobile-common.css`가 같은 프레임을 모바일 화면에 맞춘다. 카드 사이 간격은 CSS margin이
+`layout-tokens.css`가 간격·desktop typography의 원본이고, `widget-system.css`가 모든
+Desktop/Tauri 위젯 프레임에 최종 적용한다. `base.css`는 전역 초기화와 fallback만 맡는다. 모바일 값은
+`mobile-shared-layout.css`가 같은 프레임을 모바일 화면에 맞춘다. 카드 사이 간격은 CSS margin이
 아니라 `DashboardGrid.tsx`의 React Grid Layout `margin` 값으로 들어가므로
 `--gd-widget-outer-gap`을 수정한다.
 
@@ -230,17 +230,17 @@ Open decisions: (없으면 None)
 5. 색·표면·border·shadow·테마 모양은 기존 theme token을 연결한다. 공통 frame spacing을
    widget CSS나 theme CSS에 복사하지 않는다.
 6. Desktop/Laptop과 Mobile에서 같은 frame에 연결되는지 확인한다. 레이아웃이 다른 경우에도
-   모바일 공통 스타일은 `src/styles/mobile-common.css`를 우선 확인한다.
+   모바일 공통 스타일은 `src/styles/mobile-shared-layout.css`를 우선 확인한다.
 7. 새 위젯이면 `DashboardGrid` renderer/map, registry, default layout 및 필요한 문서를 갱신한다.
 
 ### 바꾸려는 항목별 시작 위치
 
 | 바꾸려는 항목 | 수정 시작 위치 |
 |---|---|
-| 위젯 사이 간격 | `src/styles/spacing-tokens.css`의 `--gd-widget-outer-gap` → `DashboardGrid.tsx` |
-| Desktop header/body inset, 제목·부제목·아이콘 규격 | `spacing-tokens.css` → `base.css` → `widget-system.css` |
-| Mobile 공통 frame, title, icon, touch target | `src/styles/mobile-common.css` |
-| 모든 테마의 widget/header 표면 색·재질 | `theme-surfaces.css`, `widget-frame-theme.css`, `themes/*.css` |
+| 위젯 사이 간격 | `src/styles/layout-tokens.css`의 `--gd-widget-outer-gap` → `DashboardGrid.tsx` |
+| Desktop header/body inset, 제목·부제목·아이콘 규격 | `layout-tokens.css` → `widget-system.css` |
+| Mobile 공통 frame, title, icon, touch target | `src/styles/mobile-shared-layout.css` |
+| 모든 테마의 widget/header 표면 색·재질 | `themes/*.css`, `widget-header-surfaces.css`, `themes/*.css` |
 | Pixel/Retro 각진 모서리 | `themes/pixel.css`, `themes/retro.css`의 radius 토큰 |
 | 특정 위젯의 body 내부 콘텐츠 | `src/components/widgets/[Name]Widget.tsx`, `src/styles/widgets/[name].css` |
 | CSS 적용 순서 | `src/styles/index.css` |

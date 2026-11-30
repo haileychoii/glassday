@@ -392,10 +392,11 @@ main {
        추가 스크롤 없이 바로 선택할 수 있게 한다. */
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-    gap: 6px;
+    gap: 5px;
     width: 100%;
     overflow: visible;
-    overflow-y: hidden;
+    overflow-x: visible;
+    overflow-y: visible;
     padding-bottom: 0;
     scrollbar-width: none;
   }
@@ -749,3 +750,39 @@ main {
    Today Focus, Calendar, Study, and the other cards own their responsive
    transitions in `styles/widgets/*.css` through named container queries.
    위젯 크기가 같다면 브라우저 크기와 관계없이 같은 레이아웃을 유지합니다. */
+
+
+/* Responsive topbar workspace picker and compact pre-mobile web shell. */
+.topbar-mobile-workspaces { display: none; }
+.topbar-mobile-workspace-list { flex: 1 1 auto; min-width: 0; }
+.topbar-mobile-add-button {
+  width: 34px; min-width: 34px; height: 34px; padding: 0; flex: 0 0 auto;
+}
+
+@media (min-width: 921px) {
+  .topbar {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-left-width: 0 !important;
+  }
+}
+
+@media (max-width: 920px) {
+  /* Compact controls for the responsive desktop shell, before MobileLayout takes over. */
+  .app-mode-stage .topbar-inner { padding-top: 7px !important; }
+  .app-mode-stage .topbar-title h1 { font-size: 16px !important; line-height: 1.2 !important; }
+  .app-mode-stage .topbar-title p { display: none !important; }
+  .app-mode-stage .topbar-actions { gap: 5px !important; padding-top: 6px !important; }
+  .app-mode-stage .topbar-action-button,
+  .app-mode-stage .layout-mode-button {
+    width: 36px !important; min-width: 36px !important; height: 36px !important;
+    padding: 0 !important; justify-content: center !important;
+  }
+  .app-mode-stage .topbar-mobile-workspaces .sidebar-tab-main {
+    width: 100%; min-width: 0; height: 36px; padding-inline: 6px; gap: 5px; font-size: 11px;
+  }
+  .app-mode-stage .topbar-mobile-workspaces .sidebar-tab-label,
+  .app-mode-stage .topbar-mobile-workspaces .sidebar-tab-main span:last-child {
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+}

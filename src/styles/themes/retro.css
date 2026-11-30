@@ -10,6 +10,27 @@ html[data-theme="retro"],
 body[data-theme="retro"],
 html.theme-retro,
 body.theme-retro {
+  /* Shared semantic surface roles resolve to the pink Windows panel palette. */
+  --gd-app-bg: var(--retro-panel);
+  --gd-app-border: hsl(var(--border));
+  --gd-app-shadow: var(--retro-raised-border);
+  --gd-app-filter: none;
+  --gd-surface-bg: var(--retro-window);
+  --gd-surface-border: hsl(var(--border));
+  --gd-surface-shadow: var(--retro-raised-border);
+  --gd-surface-filter: none;
+  --gd-widget-frame-bg: var(--gd-surface-bg);
+  --gd-inner-bg: var(--retro-panel-light);
+  --gd-inner-border: hsl(var(--border));
+  --gd-control-bg: var(--retro-field);
+  --gd-control-border: hsl(var(--border));
+  --gd-control-active-bg: hsl(var(--accent));
+  --gd-widget-panel-bg: var(--gd-inner-bg);
+  --gd-widget-panel-border: var(--gd-inner-border);
+  --gd-widget-panel-shadow: var(--retro-raised-border);
+  --gd-widget-control-bg: var(--gd-control-bg);
+  --gd-widget-control-border: var(--gd-control-border);
+  --gd-widget-control-active-bg: var(--gd-control-active-bg);
   --background: 345 42% 83%;
   --foreground: 338 30% 24%;
 
@@ -515,7 +536,6 @@ body.theme-retro .calendar-event-time {
 ========================================================= */
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro) {
-  --retro-control-height: 24px;
   --retro-titlebar-height: 28px;
   --retro-titlebar-control-height: 22px;
   --retro-window-gap: 4px;
@@ -537,39 +557,20 @@ body.theme-retro .calendar-event-time {
   opacity: 1 !important;
 }
 
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  :is(.widget-frame__title-group, .widget-frame__copy) {
-  min-width: 0 !important;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  .widget-frame__copy {
-  gap: 0 !important;
-}
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card-title, .widget-card-title, .widget-frame__title, .widget-frame__header h3) {
   color: var(--retro-white) !important;
-  font-family: "MS Sans Serif", Tahoma, sans-serif !important;
-  font-size: 11px !important;
-  font-weight: 800 !important;
-  line-height: 11px !important;
   text-shadow: none !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card-subtitle, .widget-card-subtitle, .widget-frame__subtitle, .widget-frame__header p) {
   color: rgb(255 255 255 / 0.78) !important;
-  font-size: 8px !important;
-  line-height: 9px !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card-icon, .widget-card-icon, .widget-frame__icon) {
-  width: 18px !important;
-  height: 18px !important;
-  min-width: 18px !important;
-  flex-basis: 18px !important;
   color: var(--retro-white) !important;
   border-radius: 0 !important;
   background: transparent !important;
@@ -579,25 +580,12 @@ body.theme-retro .calendar-event-time {
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card-actions, .widget-frame__actions) {
-  height: var(--retro-titlebar-control-height) !important;
-  margin-left: auto !important;
   align-self: center !important;
-  gap: 3px !important;
 }
 
 /* Real widget commands occupy the native titlebar slot. The previous fake
    minimize/close decoration was removed because it collided with Add/Refresh.
    실제 기능 버튼만 같은 높이로 정렬합니다. */
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  .widget-frame__actions > :is(button, .glass-button, .career-icon-button) {
-  width: auto !important;
-  min-width: var(--retro-titlebar-control-height) !important;
-  height: var(--retro-titlebar-control-height) !important;
-  min-height: var(--retro-titlebar-control-height) !important;
-  padding: 0 6px !important;
-  margin: 0 !important;
-  line-height: 1 !important;
-}
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card-body, .widget-frame__body, .floating-window-body, .settings-modal-body) {
@@ -647,7 +635,6 @@ body.theme-retro .calendar-event-time {
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(input, textarea, select, .memo-editor, .memo-window-editor, [contenteditable="true"].memo-editor) {
-  min-height: var(--retro-control-height) !important;
   border-radius: 0 !important;
   background: var(--retro-field) !important;
   color: var(--retro-text) !important;
@@ -663,15 +650,12 @@ body.theme-retro .calendar-event-time {
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   select {
-  height: var(--retro-control-height) !important;
-  padding: 1px 22px 1px 4px !important;
   appearance: auto !important;
   -webkit-appearance: menulist !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(button, .glass-button, .money-action-button, .money-icon-button, .money-secondary-button, .money-submit-button, .calendar-nav-button, .career-icon-button, .career-small-button) {
-  min-height: var(--retro-control-height) !important;
   border-radius: 0 !important;
   background: var(--retro-panel) !important;
   color: var(--retro-text) !important;
@@ -895,7 +879,6 @@ body.theme-retro {
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card-title, .widget-card-title, .widget-frame__title, .widget-frame__header h3, .floating-window-title, .settings-modal-header h2) {
   color: #ffffff !important;
-  font-weight: 900 !important;
   text-shadow: 1px 1px 0 #7a2f5f !important;
 }
 
@@ -1216,7 +1199,6 @@ body.theme-retro {
   --retro-blue: #f0d8ff;
   --retro-menu: #ffd1e6;
   --retro-menu-border: #c56b99;
-  --retro-control-height: 25px;
   --retro-titlebar-height: 29px;
   --retro-titlebar-control-height: 21px;
   --retro-font-stack:
@@ -1235,7 +1217,6 @@ body.theme-retro {
     inset 1px 1px 0 #6f7480,
     inset -1px -1px 0 var(--retro-white);
   font-family: var(--glassday-app-font, var(--retro-font-stack)) !important;
-  letter-spacing: 0 !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro),
@@ -1313,7 +1294,6 @@ body.theme-retro {
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card, .floating-window, .settings-modal-window, .memo-window, .memo-floating-window) {
   font-family: var(--glassday-app-font, var(--retro-font-stack)) !important;
-  font-size: 11px !important;
   line-height: 1.25 !important;
   box-shadow:
     var(--retro-raised-border),
@@ -1331,33 +1311,18 @@ body.theme-retro {
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.widget-frame__title-group, .glass-card-title-group, .widget-card-title-group) {
-  min-width: 0 !important;
-  min-height: 0 !important;
-  height: 100% !important;
   align-items: center !important;
-  gap: 5px !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.widget-frame__copy, .glass-card-copy, .widget-card-copy) {
-  min-width: 0 !important;
-  min-height: 0 !important;
-  height: 100% !important;
   justify-content: center !important;
-  gap: 0 !important;
   overflow: hidden !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card-title, .widget-card-title, .widget-frame__title, .widget-frame__header h3, .floating-window-title, .settings-modal-header h2) {
-  max-width: 100% !important;
-  margin: 0 !important;
   color: var(--retro-white) !important;
-  font-family: var(--glassday-app-font, var(--retro-font-stack)) !important;
-  font-size: 11px !important;
-  font-weight: 800 !important;
-  line-height: 12px !important;
-  letter-spacing: 0 !important;
   text-shadow: 1px 1px 0 var(--retro-title-2) !important;
   white-space: nowrap !important;
   overflow: hidden !important;
@@ -1366,12 +1331,6 @@ body.theme-retro {
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card-subtitle, .widget-card-subtitle, .widget-frame__subtitle, .widget-frame__header p, .floating-window-subtitle, .settings-modal-header p) {
-  max-width: 100% !important;
-  margin: 0 !important;
-  font-size: 8px !important;
-  font-weight: 700 !important;
-  line-height: 9px !important;
-  letter-spacing: 0 !important;
   text-shadow: 1px 1px 0 var(--retro-title-2) !important;
   white-space: nowrap !important;
   overflow: hidden !important;
@@ -1380,10 +1339,6 @@ body.theme-retro {
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card-icon, .widget-card-icon, .widget-frame__icon, .settings-modal-icon) {
-  width: 18px !important;
-  height: 18px !important;
-  min-width: 18px !important;
-  flex: 0 0 18px !important;
   color: var(--retro-white) !important;
   border: 0 !important;
   border-radius: 0 !important;
@@ -1393,19 +1348,15 @@ body.theme-retro {
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card-icon svg, .widget-card-icon svg, .widget-frame__icon svg) {
-  width: 14px !important;
-  height: 14px !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card-actions, .widget-frame__actions) {
-  min-width: 0 !important;
   align-items: center !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card-body, .widget-frame__body, .floating-window-body, .settings-modal-body) {
-  min-height: 0 !important;
   overflow: auto !important;
   border-top: 2px solid #727884 !important;
   border-left: 2px solid #727884 !important;
@@ -1470,91 +1421,8 @@ body.theme-retro {
   background: var(--memo-note-surface-active, var(--retro-pink-soft)) !important;
 }
 
-/* Career list density
-   Retro's compact bitmap type should not collapse Career rows into thin strips.
-   These rows stay chunky enough to read company, role, metadata, and D-day at a
-   glance while preserving the raised Win95 panel shape. / Career 목록은 매일
-   보는 핵심 정보라서 레트로 폰트가 작아져도 카드 두께와 패딩을 유지한다. */
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  .career-widget
-  .career-summary-grid {
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  align-items: start !important;
-  gap: 8px !important;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  .career-widget
-  .career-summary-card {
-  min-height: 64px !important;
-  padding: 10px 12px !important;
-  display: grid !important;
-  align-content: center !important;
-  gap: 4px !important;
-  background: #ffe4f1 !important;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  .career-widget
-  .career-summary-card
-  strong {
-  font-size: 17px !important;
-  line-height: 1.05 !important;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  .career-widget
-  .career-summary-card
-  span {
-  font-size: 10px !important;
-  line-height: 1.2 !important;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  .career-widget
-  .career-list {
-  gap: 8px !important;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  .career-widget
-  .career-list-item {
-  min-height: 78px !important;
-  padding: 12px 13px !important;
-  gap: 9px !important;
-  align-content: center !important;
-  background: var(--retro-cream) !important;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  .career-widget
-  .career-list-title {
-  gap: 3px !important;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  .career-widget
-  .career-list-title
-  strong {
-  font-size: 13px !important;
-  line-height: 1.18 !important;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  .career-widget
-  .career-list-title
-  span {
-  font-size: 10.5px !important;
-  line-height: 1.2 !important;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  .career-widget
-  .career-list-meta {
-  gap: 5px !important;
-}
-
+/* Career content layout, typography, and spacing live in widgets/career.css.
+   Retro changes only the material tokens and border treatment for its cards. */
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.memo-color-chip, .memo-note-color, .memo-note-color-chip, .memo-note-accent, .memo-note-color-dot) {
   border-radius: 0 !important;
@@ -1567,7 +1435,6 @@ body.theme-retro {
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(input, textarea, select) {
-  min-height: var(--retro-control-height) !important;
   border-radius: 0 !important;
   background: var(--retro-field) !important;
   color: var(--retro-text) !important;
@@ -1579,8 +1446,6 @@ body.theme-retro {
     inset 1px 1px 0 var(--retro-panel-dark),
     inset -1px -1px 0 var(--retro-panel-light) !important;
   font-family: var(--glassday-app-font, var(--retro-font-stack)) !important;
-  font-size: 12px !important;
-  line-height: 1.2 !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
@@ -1597,7 +1462,6 @@ body.theme-retro {
     inset 1px 1px 0 rgb(118 124 136 / 0.76),
     inset -1px -1px 0 rgb(255 255 255 / 0.9) !important;
   font-family: var(--memo-title-font, inherit) !important;
-  line-height: 1.55 !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
@@ -1607,7 +1471,6 @@ body.theme-retro {
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(button, .glass-button, .money-action-button, .money-icon-button, .money-secondary-button, .money-submit-button, .calendar-nav-button, .calendar-view-button, .career-icon-button, .career-small-button, .theme-segment-button, .memo-tool-button, .memo-mini-button) {
-  min-height: var(--retro-control-height) !important;
   border-radius: 0 !important;
   background: var(--retro-panel) !important;
   color: var(--retro-text) !important;
@@ -1619,18 +1482,10 @@ body.theme-retro {
   transform: none !important;
   text-shadow: none !important;
   font-family: var(--glassday-app-font, var(--retro-font-stack)) !important;
-  font-size: 11px !important;
-  line-height: 1 !important;
-  letter-spacing: 0 !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.widget-frame__actions > button, .widget-frame__actions > .glass-button, .floating-window-actions .glass-button, .settings-close-button) {
-  width: var(--retro-titlebar-control-height) !important;
-  min-width: var(--retro-titlebar-control-height) !important;
-  height: var(--retro-titlebar-control-height) !important;
-  min-height: var(--retro-titlebar-control-height) !important;
-  padding: 0 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -1696,7 +1551,6 @@ body.theme-retro {
     .sidebar, aside, .topbar, .floating-window, .settings-modal, .settings-modal-content,
     button, .glass-button, input, select, textarea) {
   image-rendering: auto !important;
-  font-family: var(--glassday-app-font, "Pretendard", "Malgun Gothic", sans-serif) !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
@@ -1782,25 +1636,17 @@ body.theme-retro {
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card-title, .widget-card-title, .widget-frame__title, .widget-frame__header h3, .floating-window-title, .settings-modal-header h2) {
   color: #493740 !important;
-  font-family: var(--glassday-app-font, "Pretendard", "Malgun Gothic", sans-serif) !important;
-  font-size: 13px !important;
-  font-weight: 700 !important;
-  line-height: 1.25 !important;
   text-shadow: none !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card-subtitle, .widget-card-subtitle, .widget-frame__subtitle, .widget-frame__header p, .floating-window-subtitle, .settings-modal-header p) {
   color: #806c77 !important;
-  font-size: 10px !important;
-  line-height: 1.3 !important;
   text-shadow: none !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card-body, .widget-frame__body, .floating-window-body, .settings-modal-body) {
-  margin: 0 !important;
-  padding: 12px !important;
   background: #fffafb !important;
   color: #493740 !important;
   border: 0 !important;
@@ -1809,11 +1655,6 @@ body.theme-retro {
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.widget-frame__icon, .glass-card-icon, .widget-card-icon) {
-  width: 24px !important;
-  height: 24px !important;
-  min-width: 24px !important;
-  flex: 0 0 24px !important;
-  padding: 0 !important;
   color: #b65d80 !important;
   background: transparent !important;
   border: 0 !important;
@@ -1824,14 +1665,11 @@ body.theme-retro {
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.widget-frame__icon, .glass-card-icon, .widget-card-icon) svg {
-  width: 17px !important;
-  height: 17px !important;
   visibility: visible !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(button, .glass-button, input, select, textarea, .calendar-nav-button, .calendar-view-button, .career-icon-button, .career-small-button, .theme-segment-button, .memo-tool-button, .memo-mini-button) {
-  min-height: 32px !important;
   color: #59434d !important;
   background: #fffafb !important;
   border: 1px solid #dfc7d1 !important;
@@ -1839,8 +1677,6 @@ body.theme-retro {
   box-shadow: 0 1px 2px rgb(89 54 70 / 0.06) !important;
   text-shadow: none !important;
   font-family: var(--glassday-app-font, "Pretendard", "Malgun Gothic", sans-serif) !important;
-  font-size: 12px !important;
-  letter-spacing: 0 !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)

@@ -1074,3 +1074,9 @@
     opacity: 0.62;
   }
 }
+
+
+/* The ring uses the same 54px size for the narrow shared grid container. */
+@container gd-widget (max-width: 440px) {
+  .today-focus-ring { width: 54px !important; height: 54px !important; }
+}

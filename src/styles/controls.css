@@ -8,7 +8,7 @@
    - Input, Select, Icon Button
 
    이 파일은 control의 size, alignment, interaction 구조만 담당한다.
-   색상/blur/border surface는 theme-surfaces.css와 themes/*.css가 결정한다.
+   색상·blur·border material은 themes/*.css의 semantic control token을 사용한다.
    개별 Widget 전용 button은 해당 widgets/*.css에 둔다.
    ============================================================ */
 
@@ -51,15 +51,15 @@ textarea {
   gap: var(--gd-ratio-1);
 
   color: hsl(var(--foreground) / 0.72);
-  background: hsl(0 0% 100% / 0.34);
-  border: 1px solid hsl(0 0% 100% / 0.48);
+  background: var(--gd-control-bg);
+  border: 1px solid var(--gd-control-border);
 
   box-shadow:
     inset 0 1px 0 hsl(0 0% 100% / 0.58),
     0 12px 30px -24px hsl(245 35% 32% / 0.22);
 
-  backdrop-filter: blur(16px) saturate(145%);
-  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  backdrop-filter: var(--gd-surface-filter);
+  -webkit-backdrop-filter: var(--gd-surface-filter);
 
   transition:
     background 160ms ease,
@@ -89,8 +89,8 @@ textarea {
 .icon-button.is-active,
 .control-button.is-active {
   color: hsl(var(--foreground) / 0.94);
-  background: hsl(0 0% 100% / 0.72);
-  border-color: hsl(0 0% 100% / 0.68);
+  background: var(--gd-control-active-bg);
+  border-color: var(--gd-control-border);
   box-shadow:
     inset 0 1px 0 hsl(0 0% 100% / 0.78),
     0 12px 28px -22px hsl(var(--primary) / 0.3);
@@ -120,8 +120,8 @@ textarea {
   white-space: nowrap;
   scrollbar-width: none;
 
-  background: hsl(0 0% 100% / 0.42);
-  border: 1px solid hsl(0 0% 100% / 0.58);
+  background: var(--gd-control-bg);
+  border: 1px solid var(--gd-control-border);
 
   box-shadow:
     inset 0 1px 0 hsl(0 0% 100% / 0.82),
@@ -254,7 +254,7 @@ textarea {
 
 /* =========================================================
    5. Topbar action button sizing
-   Layout position is handled in layout.css / overrides.css
+   Layout position is handled in layout.css / shared-layout-and-theme-fixes.css
 ========================================================= */
 
 .topbar-action-button {
@@ -262,7 +262,7 @@ textarea {
   padding: 0 var(--gd-ratio-3);
   white-space: nowrap;
   flex: 0 0 auto;
-  gap: 7px;
+  gap: 6px;
   font-family: inherit;
   font-size: clamp(12px, 0.76vw, 14px);
   font-weight: 760;
@@ -335,6 +335,8 @@ input,
 select,
 textarea {
   color: hsl(var(--foreground) / 0.86);
+  background: var(--gd-control-bg);
+  border-color: var(--gd-control-border);
 }
 
 input::placeholder,
@@ -365,8 +367,8 @@ select option {
   flex: 0 0 auto;
   white-space: nowrap;
 
-  background: hsl(0 0% 100% / 0.36);
-  border: 1px solid hsl(0 0% 100% / 0.52);
+  background: var(--gd-control-bg);
+  border: 1px solid var(--gd-control-border);
 
   box-shadow:
     inset 0 1px 0 hsl(0 0% 100% / 0.7),
@@ -404,7 +406,7 @@ select option {
 
 .calendar-view-button.is-active {
   color: hsl(var(--foreground) / 0.92);
-  background: hsl(0 0% 100% / 0.82);
+  background: var(--gd-control-active-bg);
   box-shadow:
     0 8px 18px -14px hsl(245 35% 32% / 0.24),
     inset 0 1px 0 hsl(0 0% 100% / 0.9);
@@ -499,4 +501,15 @@ body.theme-retro .calendar-view-button {
     max-width: 132px;
     height: 36px;
   }
+}
+
+
+/* Combined class used by the theme picker keeps the same shared control flow. */
+.theme-segmented-control.theme-button-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
 }

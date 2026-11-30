@@ -1,24 +1,21 @@
 /* ============================================================
-   [Figma Mapping] Global Defaults + Widget Frame Primitive
+   [Figma Mapping] Global CSS Baseline
 
    연결 컴포넌트:
-   - src/components/glass/GlassCard.tsx, GlassPanel.tsx
-   - CareerWidget의 widget-frame 호환 header
-   - AppShell의 공통 surface
+   - AppShell / GlassPanel의 전역 fallback surface
 
    Figma 구조:
-   - :root = Variables collection (Color, Radius, Typography)
-   - .glass-card/.widget-frame = Widget Root Component
-   - header/body/title/icon/actions = Widget 공통 child Frame
+   - :root = fallback Color, Radius, Typography values
+   - html/body/#root = app-wide document baseline
 
    Theme Connection:
    - 이 파일은 fallback token과 구조를 선언한다.
-   - src/styles/themes/*.css와 theme-surfaces.css가 theme별 값을 덮어쓴다.
+   - src/styles/themes/*.css가 theme별 surface 재질 토큰을 덮어쓴다.
 
    이 파일이 맡는 일:
-   - 테마가 바꾸기 전의 기본 색·모서리·글꼴 값과 html/body 초기 크기
-   - GlassCard의 공통 제목줄/아이콘/본문 배치
-   - 별도 테마가 지정되지 않은 경우 사용할 기본 스크롤바
+   - fallback palette, shared radius/font, document reset, basic controls
+   - app shell fallback surface and shared scrollbar behavior
+   - 위젯 프레임 치수·타이포그래피는 widget-system.css 한 곳에서 관리한다.
 
    Tauri 전용 창 배치와 투명 배경은 layout.css / desktop-window.css에서 관리한다.
    ============================================================ */
@@ -48,6 +45,30 @@
   --gd-radius-card: 12px;
   --gd-radius-inner: 8px;
   --gd-radius-button: 8px;
+  /* Semantic material fallbacks: themes override color/material in themes/*.css.
+     App/shell → widget frame → inner panel → interactive control. */
+  --gd-app-bg: hsl(0 0% 100% / 0.2);
+  --gd-app-border: hsl(0 0% 100% / 0.38);
+  --gd-app-shadow: 0 44px 120px -72px hsl(250 40% 34% / 0.32);
+  --gd-app-filter: blur(30px) saturate(165%);
+  --gd-surface-bg: hsl(0 0% 100% / 0.5);
+  --gd-surface-border: hsl(0 0% 100% / 0.56);
+  --gd-surface-shadow: 0 24px 70px -50px hsl(248 38% 36% / 0.26), inset 0 1px 0 hsl(0 0% 100% / 0.72);
+  --gd-surface-filter: blur(24px) saturate(165%);
+  --gd-widget-inner-filter: var(--gd-surface-filter);
+  --gd-widget-frame-bg: var(--gd-surface-bg);
+  --gd-inner-bg: hsl(0 0% 100% / 0.3);
+  --gd-inner-border: hsl(0 0% 100% / 0.42);
+  --gd-control-bg: hsl(0 0% 100% / 0.42);
+  --gd-control-border: hsl(0 0% 100% / 0.54);
+  --gd-control-active-bg: hsl(0 0% 100% / 0.72);
+  --gd-widget-panel-bg: var(--gd-inner-bg);
+  --gd-widget-panel-border: var(--gd-inner-border);
+  --gd-widget-panel-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.28);
+  --gd-widget-control-bg: var(--gd-control-bg);
+  --gd-widget-control-border: var(--gd-control-border);
+  --gd-widget-control-active-bg: var(--gd-control-active-bg);
+
   --glassday-app-font:
     Pretendard,
     "Apple SD Gothic Neo",
@@ -81,6 +102,20 @@ body {
     radial-gradient(circle at 88% 10%, hsl(204 100% 92% / 0.8), transparent 34%),
     linear-gradient(135deg, hsl(280 76% 97%), hsl(205 84% 96%));
   font-family: var(--glassday-app-font);
+}
+
+/* Mobile browser baseline belongs with the document reset, not inside the
+   Mac Core theme. These platform defaults apply only while the mobile app
+   shell is mounted; mobile.css still owns its page/header/navigation layout. */
+html:has(.mobile-layout),
+body:has(.mobile-layout) {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body:has(.mobile-layout) .mobile-layout button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 button,
@@ -117,236 +152,23 @@ main {
 .glass-panel,
 .liquid-shell {
   border-radius: var(--gd-radius-app);
-  background: hsl(0 0% 100% / 0.19);
-  border: 1px solid hsl(0 0% 100% / 0.32);
-  box-shadow: 0 4px 30px rgb(0 0 0 / 0.1);
-  backdrop-filter: blur(11px) saturate(145%);
-  -webkit-backdrop-filter: blur(11px) saturate(145%);
+  background: var(--gd-app-bg);
+  border: 1px solid var(--gd-app-border);
+  box-shadow: var(--gd-app-shadow);
+  backdrop-filter: var(--gd-app-filter);
+  -webkit-backdrop-filter: var(--gd-app-filter);
   overflow: hidden;
 }
 
-/* =========================================================
-   Core widget frame
-   These aliases are the Figma-facing names to reuse:
-   - widget-frame
-   - widget-frame__header
-   - widget-frame__title-group
-   - widget-frame__icon
-   - widget-frame__copy
-   - widget-frame__title
-   - widget-frame__subtitle
-   - widget-frame__actions
-   - widget-frame__body
-========================================================= */
-
-.glass-card,
-.widget-frame {
-  position: relative;
-  /*
-   * Outer spacing / 위젯 바깥 간격:
-   * These are the root elements rendered by GlassCard.tsx and CareerWidget.tsx.
-   * `margin: 0` prevents an individual widget stylesheet from adding distance
-   * outside its card. The distance between sibling cards is owned by
-   * `GRID_SETTINGS.gap` in src/components/grid/DashboardGrid.tsx (applied as
-   * React Grid Layout's `margin` prop), not by a widget stylesheet.
-   * 이 margin은 카드 바깥 여백만 초기화합니다. 카드 안쪽 header/body padding은
-   * 아래의 공통 child rules와 widget-system.css가 관리합니다.
-   */
-  margin: 0;
-  min-width: 0;
-  min-height: 0;
-  border-radius: var(--gd-radius-widget);
-  background:
-    linear-gradient(
-      145deg,
-      hsl(0 0% 100% / 0.5),
-      hsl(0 0% 100% / 0.22)
-    );
-  border: 1px solid hsl(0 0% 100% / 0.5);
-  box-shadow:
-    0 24px 70px -48px hsl(248 38% 36% / 0.28),
-    inset 0 1px 0 hsl(0 0% 100% / 0.72);
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  overflow: hidden;
-}
-
-/*
- * Widget Frame layout contract
- * Figma: Root Frame / Vertical Auto Layout / Header + Fill Content
- *
- * Every dashboard widget renders the shared header first and the body second.
- * Defining those rows here keeps the header fixed while `widget-frame__body`
- * receives only the remaining Grid height. 위젯별로 height 계산을 반복하지
- * 않아도 낮은 카드에서 본문만 스크롤되도록 하는 공통 구조다.
- *
- * Feature widgets such as Career may declare additional rows in their own CSS;
- * their later, more specific rule intentionally replaces this two-row default.
- */
-.widget-frame {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-}
-
-.glass-card-header,
-.widget-card-header,
-.widget-frame__header {
-  min-width: 0;
-  min-height: var(--gd-widget-header-row-min-height);
-  /*
-   * Shared header geometry / 공통 헤더 영역:
-   * GlassCard.tsx emits these classes on its direct header child; CareerWidget
-   * emits the same aliases on `.career-widget-header`. Padding values resolve
-   * through spacing-tokens.css (`--gd-widget-header-*`, `--gd-widget-pad-x`).
-   * widget-system.css reapplies the desktop frame values to direct header
-   * children inside `.app-mode-stage`; theme CSS may change the header's
-   * appearance but the shared spacing stays here. Keep this row from shrinking
-   * so a short widget retains the same title anchor as a tall one.
-   */
-  flex: 0 0 auto;
-  padding:
-    var(--gd-widget-header-pad-top)
-    var(--gd-widget-pad-x)
-    var(--gd-widget-header-pad-bottom);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--gd-widget-header-gap);
-  position: relative;
-  z-index: 2;
-  isolation: isolate;
-}
-
-.glass-card-title,
-.widget-frame__title {
-  font-size: var(--gd-widget-title-size);
-  font-weight: var(--gd-widget-title-weight);
-  line-height: var(--gd-widget-title-line-height);
-  letter-spacing: var(--gd-widget-title-tracking);
-  color: hsl(var(--foreground) / 0.86);
-  display: block;
-  opacity: 1;
-  visibility: visible;
-}
-
-.glass-card-subtitle,
-.widget-frame__subtitle {
-  margin: 0;
-  font-size: var(--gd-widget-subtitle-size);
-  font-weight: var(--gd-widget-subtitle-weight);
-  line-height: var(--gd-widget-subtitle-line-height);
-  letter-spacing: var(--gd-widget-subtitle-tracking);
-  color: hsl(var(--muted-foreground) / 0.68);
-  display: block;
-  opacity: 1;
-  visibility: visible;
-}
-
-.glass-card-body,
-.widget-frame__body {
-  min-height: 0;
-  /*
-   * Shared body inset / 공통 본문 안쪽 여백:
-   * This targets the body child emitted by GlassCard.tsx and the matching
-   * Career body wrapper in CareerWidget.tsx. Horizontal inset and bottom
-   * inset come from spacing-tokens.css; the small header-to-content start
-   * offset is `--gd-widget-content-gap-top`. widget-system.css locks these
-   * values for desktop frames. Do not add another root padding in widget CSS;
-   * use a child content panel's own padding only when that panel needs it.
-   */
-  padding:
-    var(--gd-widget-content-gap-top)
-    var(--gd-widget-pad-x)
-    var(--gd-widget-pad-y);
-  overflow: auto;
-}
-
-.glass-card-title-group,
-.widget-card-title-group,
-.widget-frame__title-group {
-  min-width: 0;
-  min-height: 32px;
-  flex: 1 1 auto;
-  display: flex;
-  align-items: flex-start;
-  gap: var(--gd-widget-title-gap);
-}
-
-.glass-card-copy,
-.widget-card-copy,
-.widget-frame__copy {
-  min-width: 0;
-  min-height: 32px;
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-start;
-  gap: var(--gd-widget-copy-gap);
-  position: relative;
-  z-index: 2;
-  opacity: 1;
-  visibility: visible;
-}
-
-.glass-card-actions,
-.widget-frame__actions {
-  min-width: 0;
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-}
-
-.glass-icon-box,
-.glass-card-icon,
-.widget-card-icon,
-.widget-frame__icon {
-  width: var(--gd-widget-desktop-icon-size);
-  height: var(--gd-widget-desktop-icon-size);
-  min-width: var(--gd-widget-desktop-icon-size);
-  flex: 0 0 var(--gd-widget-desktop-icon-size);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: hsl(var(--foreground) / 0.72);
-}
-
-.glass-card-icon {
-  border-radius: var(--gd-radius-inner);
-}
-
-.glass-icon-box svg,
-.glass-card-icon svg,
-.widget-card-icon svg,
-.widget-frame__icon svg {
-  width: clamp(14px, 0.75vw, 16px);
-  height: clamp(14px, 0.75vw, 16px);
-}
-
-.widget-card-copy h3,
-.widget-frame__copy > h3 {
-  margin: 0;
-  font-size: var(--gd-widget-title-size);
-  font-weight: var(--gd-widget-title-weight);
-  line-height: var(--gd-widget-title-line-height);
-  letter-spacing: var(--gd-widget-title-tracking);
-  color: hsl(var(--foreground) / 0.86);
-  display: block;
-  opacity: 1;
-  visibility: visible;
-}
-
-.widget-card-copy p,
-.widget-frame__copy > p {
-  margin: 0;
-  font-size: var(--gd-widget-subtitle-size);
-  font-weight: var(--gd-widget-subtitle-weight);
-  line-height: var(--gd-widget-subtitle-line-height);
-  letter-spacing: var(--gd-widget-subtitle-tracking);
-  color: hsl(var(--muted-foreground) / 0.68);
-  display: block;
-  opacity: 1;
-  visibility: visible;
+/* App chrome fallback. Theme selectors later replace only these surface roles. */
+.topbar,
+aside {
+  color: hsl(var(--foreground));
+  background: var(--gd-surface-bg);
+  border-color: var(--gd-surface-border);
+  box-shadow: var(--gd-surface-shadow);
+  backdrop-filter: var(--gd-surface-filter);
+  -webkit-backdrop-filter: var(--gd-surface-filter);
 }
 
 /* =========================================================

@@ -1113,6 +1113,95 @@ aside .sidebar-workspace-list {
    기존 Glassday Topbar를 활용한다.
    ============================================================ */
 
+/* =========================================================
+   4. Topbar base layout
+   Shared structure lives here; theme look stays in theme CSS
+========================================================= */
+
+.topbar {
+  position: relative;
+  z-index: 50;
+  width: 100%;
+  min-height: var(--gd-topbar-min-height);
+  overflow: visible;
+}
+
+.topbar-inner {
+  width: 100%;
+  min-height: var(--gd-topbar-min-height);
+  padding: 0 var(--gd-topbar-pad-x);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--gd-topbar-gap);
+}
+
+.topbar-heading {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.topbar-title {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.topbar-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.topbar-sparkle {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.topbar-title h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-title p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-actions {
+  margin-left: auto;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  visibility: visible;
+  opacity: 1;
+  position: relative;
+  z-index: 60;
+  overflow: visible;
+}
+
+.app-shell-main {
+  padding: var(--gd-main-pad-y) var(--gd-main-pad-x);
+}
+
+
 .topbar.is-tauri-topbar {
   position: relative;
 }

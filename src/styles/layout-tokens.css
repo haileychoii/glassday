@@ -8,7 +8,7 @@
    4) Shared control size
 
    여러 Widget의 여백을 통일할 때 개별 margin을 늘리기보다 이 token과
-   base.css의 Widget Frame 연결을 먼저 확인한다. theme 색상/반응형 breakpoint와는 분리한다.
+   widget-system.css의 Widget Frame 연결을 확인한다. theme 색상/반응형 breakpoint와는 분리한다.
    ============================================================ */
 
 :root {
@@ -27,8 +27,6 @@
   --gd-ratio-1: calc(var(--gd-ratio-unit) * 1);
   --gd-ratio-2: calc(var(--gd-ratio-unit) * 2);
   --gd-ratio-3: calc(var(--gd-ratio-unit) * 3);
-  --gd-ratio-4: calc(var(--gd-ratio-unit) * 4);
-  --gd-ratio-6: calc(var(--gd-ratio-unit) * 6);
   --gd-widget-outer-gap: 12px;
   /* Desktop 12-column column gap: grows with the canvas to echo the Figma
      margin/gutter proportions. The row gap above remains the same 12px. */
@@ -120,6 +118,7 @@
   --gd-section-title-weight: 800;
   --gd-section-title-line-height: 1.2;
   --gd-section-title-tracking: -0.01em;
+  --gd-widget-section-title-gap: var(--gd-space-xs);
   --gd-section-title-gap: var(--gd-widget-section-title-gap);
   --gd-section-title-margin-bottom: var(--gd-widget-section-title-bottom);
 
@@ -132,17 +131,35 @@
   --gd-scrollbar-thumb-hover: hsl(var(--foreground) / 0.34);
   --gd-scrollbar-border: hsl(0 0% 100% / 0.18);
 
-  /* Mobile rhythm uses a dedicated 4-point scale. The values are deliberately
-   * semantic: page/widget spacing is larger than card inset, and related
-   * controls use the compact steps. / 모바일 간격은 4px 단위의 단계로 관리합니다. */
+  /* Mobile rhythm uses a dedicated 4-point scale. The page gutter and inner
+   * widget inset are larger than the 8px gap between widget cards; compact
+   * controls use the smaller steps. / 모바일 간격은 4px 단위로 관리합니다. */
   --gd-mobile-space-1: 4px;
   --gd-mobile-space-2: 8px;
   --gd-mobile-space-3: 12px;
   --gd-mobile-space-4: 16px;
-  --gd-mobile-widget-gap: var(--gd-mobile-space-4);
-  --gd-mobile-widget-inset: var(--gd-mobile-space-3);
-  --gd-mobile-widget-header-height: 48px;
-  --gd-mobile-widget-header-pad-y: var(--gd-mobile-space-1);
+  --gd-mobile-widget-gap: var(--gd-mobile-space-2);
+  --gd-mobile-widget-inset: clamp(12px, 3vw, 16px);
+  /* These are the shared aliases consumed by mobile-shared-layout.css. Keep their
+     source values here so the final mobile frame never points at an undefined
+     custom property. */
+  --gd-mobile-content-gap: var(--gd-mobile-space-2);
+  --gd-mobile-tight-gap: var(--gd-mobile-space-1);
+  --gd-mobile-control-gap: 6px;
+  --gd-mobile-page-gutter: clamp(12px, 4.25vw, 16px);
+  --gd-mobile-action-size: clamp(44px, 11vw, 48px);
+  --gd-mobile-widget-title-size: clamp(14px, 3.7vw, 16px);
+  --gd-mobile-widget-subtitle-size: clamp(11px, 3vw, 12px);
+  --gd-mobile-widget-icon-size: clamp(22px, 6vw, 26px);
+  --gd-mobile-widget-icon-glyph-size: clamp(16px, 4.5vw, 18px);
+  --gd-mobile-widget-min-body-height: 120px;
+  --gd-mobile-widget-action-size: var(--gd-mobile-action-size);
+  --gd-mobile-widget-header-pad-y: clamp(8px, 2.1vw, 10px);
+  --gd-mobile-widget-header-height: calc(
+    max(var(--gd-mobile-widget-icon-size), var(--gd-mobile-widget-action-size)) +
+    var(--gd-mobile-widget-header-pad-y) +
+    var(--gd-mobile-widget-header-pad-y)
+  );
   --gd-mobile-widget-long-height: clamp(320px, 52svh, 460px);
   --gd-mobile-widget-timer-height: clamp(260px, 38svh, 336px);
 

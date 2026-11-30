@@ -26,6 +26,8 @@
   position: relative;
 
   box-sizing: border-box;
+  padding: var(--gd-shell-pad-top) var(--gd-shell-pad-x) var(--gd-shell-pad-bottom);
+  overflow-x: hidden;
 }
 
 .dashboard-edit-canvas {

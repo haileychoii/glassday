@@ -434,3 +434,45 @@
   background: var(--gd-widget-panel-bg);
   border: 1px solid var(--gd-widget-panel-border);
 }
+
+/* Frost the page behind glass-theme settings as well as the translucent
+   settings window itself. This visual rule is deliberately here, after
+   widgets/settings.css, so that file remains the sole owner of modal layout. */
+:is(
+  html[data-theme="pastel"], body[data-theme="pastel"],
+  html.theme-pastel, body.theme-pastel,
+  html[data-theme="glass-light"], body[data-theme="glass-light"],
+  html.theme-glass-light, body.theme-glass-light,
+  html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+  html.theme-glass-dark, body.theme-glass-dark,
+  html[data-theme="aurora"], body[data-theme="aurora"],
+  html.theme-aurora, body.theme-aurora
+):not(:has(.mobile-layout)) .settings-modal-backdrop {
+  background: hsl(var(--background) / 0.12) !important;
+  backdrop-filter: blur(18px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+}
+
+:is(
+  html[data-theme="pastel"], body[data-theme="pastel"],
+  html.theme-pastel, body.theme-pastel,
+  html[data-theme="glass-light"], body[data-theme="glass-light"],
+  html.theme-glass-light, body.theme-glass-light,
+  html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+  html.theme-glass-dark, body.theme-glass-dark,
+  html[data-theme="aurora"], body[data-theme="aurora"],
+  html.theme-aurora, body.theme-aurora
+):not(:has(.mobile-layout)) .settings-modal-window {
+  backdrop-filter: blur(40px) saturate(158%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(158%) !important;
+}
+
+/* On phones the dimmed glass behind the full-screen Settings sheet is the
+   overlay surface; the sheet itself keeps the active theme's own material. */
+@media (max-width: 767px) {
+  body:has(.mobile-layout) .settings-modal-backdrop {
+    background: rgb(14 18 28 / 0.48);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}

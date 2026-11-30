@@ -41,6 +41,28 @@
 ========================================================= */
 
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) {
+  /* Shared semantic surface roles resolve to native solid Pixel panels. */
+  --gd-app-bg: hsl(var(--card));
+  --gd-app-border: hsl(var(--border));
+  --gd-app-shadow: none;
+  --gd-app-filter: none;
+  --gd-surface-bg: hsl(var(--card));
+  --gd-surface-border: hsl(var(--border));
+  --gd-surface-shadow: none;
+  --gd-surface-filter: none;
+  --gd-widget-frame-bg: var(--gd-surface-bg);
+  --gd-inner-bg: hsl(var(--card));
+  --gd-inner-border: hsl(var(--border));
+  --gd-control-bg: hsl(var(--secondary));
+  --gd-control-border: hsl(var(--border));
+  --gd-control-active-bg: hsl(var(--accent));
+  --gd-widget-panel-bg: var(--gd-inner-bg);
+  --gd-widget-panel-border: var(--gd-inner-border);
+  --gd-widget-panel-shadow: none;
+  --gd-widget-control-bg: var(--gd-control-bg);
+  --gd-widget-control-border: var(--gd-control-border);
+  --gd-widget-control-active-bg: var(--gd-control-active-bg);
+
   --background: 174 100% 25%;
   --foreground: 0 0% 0%;
   --card: 0 0% 78%;
@@ -446,12 +468,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 ========================================================= */
 
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .glass-card:where(:not(body:has(.mobile-layout) *)) {
-  position: relative !important;
-  height: 100% !important;
-  min-height: 0 !important;
-
-  padding: 0 !important;
-
   border-radius: 0 !important;
   overflow: hidden !important;
   clip-path: none !important;
@@ -527,18 +543,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
    Memo-specific
 ========================================================= */
 
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-note-item {
-  display: grid !important;
-  grid-template-columns: 14px minmax(0, 1fr) 24px !important;
-  align-items: center !important;
-  gap: 8px !important;
-
-  min-height: 52px !important;
-  padding: 8px !important;
-
-  overflow: hidden !important;
-}
-
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-note-item::before {
   display: none !important;
   content: none !important;
@@ -552,14 +556,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
   visibility: visible !important;
   opacity: 1 !important;
 
-  width: 12px !important;
-  min-width: 12px !important;
-  height: 12px !important;
-  min-height: 12px !important;
-
   border-radius: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
 
   border-top: 1px solid #ffffff !important;
   border-left: 1px solid #ffffff !important;
@@ -567,14 +564,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   border-bottom: 1px solid #606060 !important;
 
   box-shadow: none !important;
-}
-
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-note-delete {
-  position: static !important;
-  transform: none !important;
-  width: 22px !important;
-  height: 22px !important;
-  justify-self: end !important;
 }
 
 /* Memo color dots use the palette chosen for each saved note in MemoWidget.tsx.
@@ -588,32 +577,17 @@ html[data-theme="pixel-desk"] .app-shell-main {
 }
 
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-editor-shell {
-  flex: 1 1 auto !important;
-  min-height: 220px !important;
-  display: grid !important;
-  grid-template-rows: 24px minmax(0, 1fr) !important;
-  overflow: hidden !important;
   background: var(--w95-bg, #d8d8cc) !important;
   border: none !important;
 }
 
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-editor-label {
-  height: 24px !important;
-  padding: 0 2px !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 4px !important;
   color: #111111 !important;
   background: transparent !important;
   border: none !important;
 }
 
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-editor {
-  flex: 1 1 auto !important;
-  min-height: 0 !important;
-  height: auto !important;
-  padding: 14px !important;
-
   background:
     var(
       --memo-paper-surface,
@@ -640,8 +614,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-widget .memo-list-panel,
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-widget .memo-note-list,
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-widget .memo-editor {
-  min-height: 0 !important;
-  overflow: auto !important;
   scrollbar-color: #c0c0c0 var(--w95-bg, #d4d0c8) !important;
 }
 
@@ -878,179 +850,10 @@ html[data-theme="pixel-desk"] .app-shell-main {
   color: var(--pixel-desktop-text);
 }
 
-/*
- * EN: Use a desktop-sized rhythm while keeping the mobile Pixel visual language.
- * KO: 모바일의 색상/테두리 문법만 가져오고, 간격과 크기는 데스크톱 기준을 사용한다.
- *
- * Desktop references:
- * - src/styles/layout-modes.css: desktop widget row and spacing tokens
- * - src/styles/base.css: shared widget icon and title primitives
- *
- * The old desktop Pixel theme reserved 30px for a decorative fake title bar.
- * The real `.widget-frame__header` is now the only title bar, so that extra
- * space must be removed or every widget gets a different-looking top inset.
- */
-/* Keep the desktop grid's existing sizing, but use one desktop widget gap. */
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-) .app-shell-surface .dashboard-grid {
-  gap: var(--gd-widget-stack-gap) !important;
-}
-
-/* Every GlassCard widget uses one real title row and one padded body row. */
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-) .app-shell-surface :is(.glass-card, .career-widget) {
-  display: grid !important;
-  grid-template-rows: var(--gd-widget-header-row-min-height) minmax(0, 1fr) !important;
-  height: 100% !important;
-  min-height: 0 !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-}
-
-/* Study/Calendar/Career use the same desktop title geometry as GlassCard widgets. */
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-) .app-shell-surface :is(
-  .glass-card > .widget-frame__header,
-  .career-widget > .widget-frame__header,
-  .mobile-calendar-card__header,
-  .mobile-career-card__header
-) {
-  box-sizing: border-box;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  flex-wrap: nowrap !important;
-  height: var(--gd-widget-header-row-min-height) !important;
-  min-height: var(--gd-widget-header-row-min-height) !important;
-  padding: var(--gd-widget-header-pad-top) var(--gd-widget-pad-x) var(--gd-widget-header-pad-bottom) !important;
-  gap: var(--gd-widget-header-gap) !important;
-}
-
-/* Keep title groups, icons, and actions aligned to one desktop baseline. */
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-) .app-shell-surface :is(
-  .widget-frame__title-group,
-  .widget-frame__copy,
-  .career-widget-title-wrap,
-  .mobile-calendar-card__label,
-  .mobile-career-card__heading
-) {
-  min-width: 0;
-  min-height: 32px !important;
-  align-items: center !important;
-  gap: var(--gd-widget-title-gap) !important;
-}
-
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-) .app-shell-surface :is(
-  .widget-frame__icon,
-  .mobile-calendar-card__label > svg,
-  .mobile-career-card__heading > svg
-) {
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-) .app-shell-surface :is(
-  .widget-frame__title,
-  .mobile-calendar-card__label,
-  .mobile-career-card__heading,
-  .mobile-career-card__heading strong
-) {
-  margin: 0 !important;
-  font-size: var(--gd-widget-desktop-title-size) !important;
-  font-weight: 800 !important;
-  line-height: 1.2 !important;
-  letter-spacing: 0 !important;
-}
-
-/* Pixel Desk keeps the compact desktop title row without a second subtitle line. */
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-) .app-shell-surface .widget-frame__subtitle {
-  display: none !important;
-}
-
-/* All desktop widget bodies start at the same inset, regardless of widget type. */
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-) .app-shell-surface :is(
-  .glass-card > .widget-frame__body,
-  .career-widget > .widget-frame__body
-) {
-  box-sizing: border-box;
-  min-width: 0;
-  min-height: 0 !important;
-  height: auto !important;
-  padding: var(--gd-widget-content-gap-top) var(--gd-widget-pad-x) var(--gd-widget-pad-y) !important;
-  overflow: auto;
-}
+/* Desktop widget shell size, header spacing, title typography, and body inset
+   are intentionally absent here. layout-tokens.css + widget-system.css own
+   those shared measurements; Pixel owns only its color, border, shadow, and
+   square-window appearance. Pixel mobile content sizing stays in mobile.css. */
 
 /* Shared inner panels: same light gray surface, no glossy gradients. */
 :is(
@@ -1538,40 +1341,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   display: none !important;
 }
 
-/* Career's add button matches the compact Pixel Desk title action. */
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-) .app-shell-surface .career-widget-actions > .career-icon-button {
-  flex: 0 0 28px !important;
-  width: 28px !important;
-  min-width: 28px !important;
-  height: 28px !important;
-  min-height: 28px !important;
-  padding: 0 !important;
-  border-radius: 0 !important;
-}
-
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-) .app-shell-surface .career-widget-actions > .career-icon-button svg {
-  width: 14px !important;
-  height: 14px !important;
-}
-
 /* Final Windows 95 frame rule for desktop widget contents.
  * Outer windows and real controls keep a 2px bevel; inset content rows keep
  * one 1px outline. This removes legacy per-widget inset shadows and widths. */
@@ -1631,7 +1400,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
 
 /* Pixel title text inherits the shared title-bar color. Keep this selector for
    aliases in older saved dashboards; the shared surface is in
-   src/styles/widget-frame-theme.css. */
+   src/styles/widget-header-surfaces.css. */
 :is(
   html[data-theme="pixel-desk"],
   body[data-theme="pixel-desk"],
@@ -1812,7 +1581,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
     overflow: hidden;
   }
 
-  /* widget-frame-theme.css supplies the common title surface; this file only
+  /* widget-header-surfaces.css supplies the common title surface; this file only
    * provides Pixel's navy and white theme tokens. */
 
   /* Shared mobile.css shared geometry section owns title alignment and icon dimensions.
@@ -1894,8 +1663,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
     .mobile-career-card__heading strong
   ) {
     color: #ffffff !important;
-    font-weight: 800 !important;
-    letter-spacing: 0 !important;
   }
 
   /* 좁은 휴대폰에서 제목이 두 줄로 내려가지 않도록 한다. */
@@ -2430,7 +2197,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   }
 
   & .mobile-career-search {
-    min-width: 0;
     border: 1px solid #808080 !important;
     border-radius: 0 !important;
     background: #dfdfdf !important;
@@ -2438,51 +2204,23 @@ html[data-theme="pixel-desk"] .app-shell-main {
   }
 
   & .mobile-career-search input {
-    min-width: 0;
     border: 0 !important;
     outline: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
   }
 
-  & .mobile-career-detail__scroll {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-  }
-
   & .mobile-career-status-rail {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    grid-auto-rows: minmax(38px, auto) !important;
-    align-content: start !important;
-    flex: none !important;
-    height: auto !important;
-    min-height: 0 !important;
-    padding: 0;
-    gap: 6px;
     overflow: visible !important;
   }
 
   & .mobile-career-status-rail button {
-    width: 100% !important;
-    min-width: 0 !important;
-    min-height: 38px !important;
-    padding: 3px 2px !important;
     border: 2px solid !important;
     border-color: #ffffff #404040 #404040 #ffffff !important;
     border-radius: 0 !important;
     background: #c0c0c0 !important;
     color: #000000 !important;
     box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080 !important;
-    white-space: normal;
-    line-height: 1.15;
-  }
-
-  & .mobile-career-detail__subhead {
-    flex: none;
-    min-height: 36px;
-    margin-top: 2px;
   }
 
   & .mobile-career-status-rail button.is-active {
@@ -2492,8 +2230,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
     box-shadow: inset 1px 1px 0 #000040 !important;
   }
 
-  & .mobile-career-detail__list { gap: 8px; }
-
   & .mobile-career-detail .mobile-career-row {
     border: 1px solid #808080 !important;
     border-radius: 0 !important;
@@ -2502,7 +2238,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   }
 
   & .mobile-career-detail .mobile-career-row__main {
-    min-height: 42px;
     border: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
@@ -2511,7 +2246,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   }
 
   & .mobile-career-detail .mobile-career-row__posting-link {
-    min-height: 30px;
     border: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
@@ -2519,7 +2253,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   }
 
   & .mobile-career-detail .mobile-career-status {
-    padding: 2px 5px;
     border: 1px solid #808080 !important;
     border-radius: 0 !important;
     background: #c0c0c0 !important;
@@ -2599,7 +2332,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
 }
 
 /* The outer widget is the dialog/window surface; the real shared titlebar
-   remains owned by widget-frame-theme.css. */
+   remains owned by widget-header-surfaces.css. */
 :is(
   html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
   html.theme-pixel-desk, body.theme-pixel-desk,
@@ -2682,10 +2415,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
-  min-height: 32px !important;
-  height: 32px !important;
-  line-height: 32px !important;
-  padding: 0 4px !important;
 }
 
 :is(
@@ -2865,27 +2594,80 @@ html[data-theme="pixel-desk"] .app-shell-main {
   color: #111111 !important;
 }
 
-/* Pixel Desk keeps the cover-letter question field tall enough for editing. */
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk
-) .career-cover-question-input {
-  height: 128px !important;
-  min-height: 128px !important;
-  max-height: 128px !important;
-  overflow-y: auto !important;
-}
 
-/* Compact Pixel Desk metric rows to fit the raised panel frame. */
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-) .mood-row {
-  padding: 5px 7px;
+/* Pixel Desk small-web fallback
+   This applies only to the pre-MobileLayout web shell at 768-920px. The
+   dedicated mobile shell has its matching surface in mobile.css. / 768~920px
+   구간의 Pixel 탭도 투명한 바가 아니라 실제 윈도우 패널처럼 보이게 한다. */
+@media (max-width: 920px) {
+  :is(
+    html[data-theme="pixel-desk"],
+    body[data-theme="pixel-desk"],
+    html.theme-pixel-desk,
+    body.theme-pixel-desk,
+    html.pixel-desk,
+    body.pixel-desk,
+    html.theme-pixel,
+    body.theme-pixel
+  ) .app-mode-stage .topbar,
+  :is(
+    html[data-theme="pixel-desk"],
+    body[data-theme="pixel-desk"],
+    html.theme-pixel-desk,
+    body.theme-pixel-desk,
+    html.pixel-desk,
+    body.pixel-desk,
+    html.theme-pixel,
+    body.theme-pixel
+  ) .app-mode-stage .topbar-inner {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  :is(
+    html[data-theme="pixel-desk"],
+    body[data-theme="pixel-desk"],
+    html.theme-pixel-desk,
+    body.theme-pixel-desk,
+    html.pixel-desk,
+    body.pixel-desk,
+    html.theme-pixel,
+    body.theme-pixel
+  ) .app-mode-stage .topbar-mobile-workspaces {
+    margin-inline: 0 !important;
+    padding: 4px 8px 5px !important;
+    background: #c0c0c0 !important;
+    border-top: 2px solid #fff !important;
+    border-bottom: 2px solid #404040 !important;
+    box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080 !important;
+  }
+
+  :is(
+    html[data-theme="pixel-desk"],
+    body[data-theme="pixel-desk"],
+    html.theme-pixel-desk,
+    body.theme-pixel-desk,
+    html.pixel-desk,
+    body.pixel-desk,
+    html.theme-pixel,
+    body.theme-pixel
+  ) .app-mode-stage .topbar-mobile-workspaces .sidebar-tab-main {
+    height: 32px !important;
+    padding-inline: 6px !important;
+    font-size: 11px !important;
+  }
+
+  :is(
+    html[data-theme="pixel-desk"],
+    body[data-theme="pixel-desk"],
+    html.theme-pixel-desk,
+    body.theme-pixel-desk,
+    html.pixel-desk,
+    body.pixel-desk,
+    html.theme-pixel,
+    body.theme-pixel
+  ) .app-mode-stage .topbar-title h1 {
+    font-size: 15px !important;
+  }
+
 }

@@ -15,7 +15,7 @@
    * DOM mapping: `.career-widget` is the root <section> in CareerWidget.tsx.
    * Its direct children are `.career-widget-header` and `.career-widget__body`.
    * The root intentionally has no padding: outer card spacing is zero, while
-   * header/body insets come from the shared Widget Frame rules in base.css and
+   * header/body insets come from the shared Widget Frame rules in
    * widget-system.css. This token is only the vertical gap among Career's
    * summary, filter rail, and list/board inside `.career-widget__body`.
    */
@@ -1161,8 +1161,8 @@
    Frames: Header, Summary Grid, Filter Chips, List/Board, Application Card.
    Floating: .career-floating-layer/.career-floating-window 전용 portal 구조.
    --career-layout-gap은 Widget section Auto Layout gap의 우선 조절 token이다.
-   공통 Widget header geometry는 base.css의 widget-frame token을 사용한다.
-   Theme surface는 themes/*.css와 theme-surfaces.css에서 결정된다.
+   공통 Widget header geometry는 layout-tokens.css의 값을 widget-system.css가 연결한다.
+   Theme surface는 themes/*.css의 semantic token으로 결정된다.
    ============================================================ */
 /* =========================================================
    Job detail photo gallery
@@ -3322,4 +3322,85 @@ body.theme-retro .career-floating-window {
     overscroll-behavior-x: contain;
     scrollbar-width: thin;
   }
+}
+
+/* Dashboard frame geometry and section rhythm. These declarations belong to
+   CareerWidget's own DOM: root frame, summary/filter/list regions, and the
+   board/list scroll area. Shared outer widget spacing remains in widget-system.css. */
+.dashboard-grid-item > .career-widget {
+  height: 100% !important;
+  display: grid !important;
+  grid-template-rows: auto auto auto minmax(0, 1fr) !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
+.dashboard-grid-item > .career-widget > .career-list {
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+}
+
+.dashboard-grid-item > .career-widget > :is(
+    .career-summary-grid,
+    .career-filter-row,
+    .career-list,
+    .career-board
+  ) {
+  width: auto !important;
+  min-width: 0 !important;
+  margin-inline: var(--gd-widget-pad-x) !important;
+}
+
+.dashboard-grid-item > .career-widget > .career-summary-grid {
+  margin-top: var(--gd-widget-content-start-margin) !important;
+}
+
+.dashboard-grid-item > .career-widget > :is(
+    .career-filter-row,
+    .career-list,
+    .career-board
+  ) {
+  margin-top: var(--gd-widget-section-margin-y) !important;
+}
+
+.dashboard-grid-item > .career-widget > :is(.career-list, .career-board) {
+  margin-bottom: var(--gd-widget-pad-y) !important;
+}
+
+/* Lists use sibling margins for vertical rhythm. This avoids stacking a Grid
+   gap with child margins when cards are moved or filtered. */
+.career-list,
+.career-board-column-body,
+.alert-center-list {
+  gap: 0 !important;
+}
+
+.career-list > * + *,
+.career-board-column-body > * + *,
+.alert-center-list > * + * {
+  margin-top: var(--gd-widget-section-margin-y) !important;
+}
+
+.dashboard-grid-item .study10-planner--widget {
+  gap: 0 !important;
+}
+
+.dashboard-grid-item .study10-planner--widget > * {
+  margin-block: 0 !important;
+}
+
+.dashboard-grid-item .study10-planner--widget > * + * {
+  margin-top: var(--gd-widget-section-margin-y) !important;
+}
+
+/* The list and board own vertical rhythm inside Career; this keeps the same
+   tokenized interval when a card switches between list and kanban views. */
+.career-list,
+.career-board-column-body { gap: 0 !important; }
+.career-list > * + *,
+.career-board-column-body > * + * {
+  margin-top: var(--gd-widget-section-margin-y) !important;
 }

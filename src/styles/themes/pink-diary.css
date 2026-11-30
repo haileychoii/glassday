@@ -181,32 +181,6 @@
   box-shadow: var(--pd-shadow) !important;
 }
 
-/* Mobile width guard: contain accidental min-content overflow while preserving
- * intentional nested horizontal scrollers such as the career filter rail. */
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro):has(.mobile-layout) {
-  overflow-x: clip !important;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  .mobile-layout {
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  overflow-x: clip !important;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  .mobile-layout :is(.mobile-main, .mobile-dashboard, .mobile-widget-slot, .glass-card, .widget-instance-root) {
-  min-width: 0 !important;
-  max-width: 100% !important;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro):has(.mobile-layout)
-  :is(.mobile-calendar-detail, .calendar-floating-window) {
-  width: 100% !important;
-  max-width: 100% !important;
-}
-
 @media (prefers-reduced-motion: reduce) {
   :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
     :is(button, .glass-button, .sidebar-tab-main) {

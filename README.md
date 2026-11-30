@@ -35,8 +35,8 @@ surface color/material, border, shadow, and the intentional square corners in Pi
 | Widget / inner card / control radius | 20px / 12px / 8px | Shared shape ladder; Pixel Desk and Retro use square corners |
 | Theme surface | Per theme | Color, translucency/blur, border, and shadow |
 
-Figma token names map to CSS variables in `src/styles/spacing-tokens.css`, `src/styles/base.css`,
-and `src/styles/theme-surfaces.css`. The handoff guide includes the full variable table, frame
+Figma token names map to CSS variables in `src/styles/layout-tokens.css`,
+`src/styles/widget-system.css`, and `src/styles/themes/*.css`. The handoff guide includes the full variable table, frame
 construction, component variants, and review checklist.
 
 ![Glassday widget design system map](docs/assets/laptop-ui-system-map.svg)
@@ -77,12 +77,12 @@ npm run build
 
 | Change | Start here |
 |---|---|
-| Common widget spacing and typography | `src/styles/spacing-tokens.css` → `src/styles/base.css` → `src/styles/widget-system.css` |
+| Common widget spacing and typography | `src/styles/layout-tokens.css` → `src/styles/widget-system.css` |
 | Desktop grid and the gap between widgets | `src/components/grid/DashboardGrid.tsx` (`--gd-widget-outer-gap`) |
 | Shared widget frame markup | `src/components/glass/GlassCard.tsx` |
 | One widget's inner content | `src/components/widgets/` and `src/styles/widgets/` |
-| Theme colors, surfaces, borders, shadows | `src/styles/theme-surfaces.css`, `src/styles/themes/` |
-| Mobile frame and responsive behavior | `src/styles/mobile-common.css`, `src/styles/mobile-*.css` |
+| Theme colors, surfaces, borders, shadows | `src/styles/themes/[name].css` |
+| Mobile frame and responsive behavior | `src/styles/mobile-shared-layout.css`, `src/styles/mobile-*.css` |
 | CSS import order | `src/styles/index.css` |
 
 See [docs](docs/) for component maps, token mappings, and design handoff notes.

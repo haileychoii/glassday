@@ -123,6 +123,7 @@
   --gd-surface-border: var(--mac-widget-border);
   --gd-surface-shadow: var(--mac-widget-shadow);
   --gd-surface-filter: blur(26px) saturate(168%);
+  --gd-widget-frame-bg: var(--gd-surface-bg);
   --gd-inner-bg: var(--mac-inner-bg);
   --gd-inner-border: var(--mac-inner-border);
   --gd-widget-inner-filter: blur(14px) saturate(148%);
@@ -436,14 +437,11 @@
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)
   :where(.glass-card-title, .widget-card-title, .widget-frame__title, .widget-frame__header h3) {
   color: var(--mac-title-text) !important;
-  font-weight: 700 !important;
-  letter-spacing: 0 !important;
 }
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)
   :where(.glass-card-subtitle, .widget-card-subtitle, .widget-frame__subtitle, .widget-frame__header p) {
   color: var(--mac-secondary-text) !important;
-  font-weight: 500 !important;
 }
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)

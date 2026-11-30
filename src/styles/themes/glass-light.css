@@ -27,6 +27,28 @@ html[data-theme="glass-light"],
 body[data-theme="glass-light"],
 html.theme-glass-light,
 body.theme-glass-light {
+  /* Theme material roles consumed by the shared shell and widget frame rules. */
+  --gd-app-bg: rgb(255 255 255 / 0.15);
+  --gd-app-border: rgb(255 255 255 / 0.32);
+  --gd-app-shadow: 0 34px 110px -72px rgb(0 0 0 / 0.42), inset 0 1px 0 rgb(255 255 255 / 0.46);
+  --gd-app-filter: blur(40px) saturate(158%);
+  --gd-surface-bg: linear-gradient(145deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.08));
+  --gd-surface-border: rgb(255 255 255 / 0.34);
+  --gd-surface-shadow: 0 18px 48px rgb(20 24 40 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.48);
+  --gd-surface-filter: blur(64px) saturate(165%);
+  --gd-widget-inner-filter: var(--gd-surface-filter);
+  --gd-widget-frame-bg: var(--gd-surface-bg);
+  --gd-inner-bg: linear-gradient(145deg, rgb(255 255 255 / 0.12), rgb(235 243 255 / 0.08));
+  --gd-inner-border: rgb(255 255 255 / 0.26);
+  --gd-control-bg: rgb(255 255 255 / 0.2);
+  --gd-control-border: rgb(255 255 255 / 0.32);
+  --gd-control-active-bg: rgb(255 255 255 / 0.5);
+  --gd-widget-panel-bg: var(--gd-inner-bg);
+  --gd-widget-panel-border: var(--gd-inner-border);
+  --gd-widget-control-bg: var(--gd-control-bg);
+  --gd-widget-control-border: var(--gd-control-border);
+  --gd-widget-control-active-bg: var(--gd-control-active-bg);
+  --gd-theme-wallpaper: url("/glass-background/mobile-glass-light.jpg");
   --background: 220 30% 98%;
   --foreground: 238 26% 18%;
   --muted-foreground: 236 12% 48%;
@@ -65,8 +87,9 @@ body.theme-glass-light {
   color: hsl(var(--foreground) / 0.94);
 }
 
-/* Shared shell, sidebar, topbar, widget, control and inner-panel surfaces are
-   resolved by theme-surfaces.css from this theme's semantic tokens. */
+/* Shared shell and widget frame rules in base.css/widget-system.css consume the
+   semantic material tokens above. This file keeps Glass Light-specific artwork
+   and the intentionally denser settings-window treatment below. */
 
 /* settings preview */
 .settings-theme-preview-glass-light {
@@ -81,6 +104,19 @@ body.theme-glass-light {
 
 .settings-theme-preview-glass-light > span {
   background: rgba(255, 255, 255, 0.52) !important;
+}
+
+/* Desktop wallpaper and the soft reflection layer belong to this theme. */
+html[data-theme="glass-light"] body,
+body[data-theme="glass-light"] { background: #10131a !important; }
+html[data-theme="glass-light"] .bg-glass-gradient,
+body[data-theme="glass-light"] .bg-glass-gradient {
+  background: linear-gradient(135deg, rgb(10 12 18 / 0.1), rgb(10 12 18 / 0.42)), var(--gd-theme-wallpaper) center / cover no-repeat !important;
+}
+html[data-theme="glass-light"] .bg-glass-gradient::after,
+body[data-theme="glass-light"] .bg-glass-gradient::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 18% 8%, rgb(255 255 255 / 0.5), transparent 32%), linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.04));
 }
 
 /* 실제 투명 데스크탑 모드에서만 배경 제거 */
