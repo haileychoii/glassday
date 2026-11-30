@@ -82,7 +82,7 @@
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   :is(
     .dashboard-grid-item, .mobile-widget-slot, .mobile-calendar-card,
-    .mobile-career-card, .settings-modal-window, .settings-panel
+    .mobile-career-card, .settings-modal-window, .settings-panel, .calendar-full-view-layer
   )
   :is(
     [class*="-panel"], [class*="-card"], [class*="-section"],
@@ -101,7 +101,7 @@
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   :is(
     .dashboard-grid-item, .mobile-widget-slot, .mobile-calendar-card,
-    .mobile-career-card, .settings-modal-window, .settings-panel
+    .mobile-career-card, .settings-modal-window, .settings-panel, .calendar-full-view-layer
   )
   :is(button, input, textarea, select, [role="button"], .glass-button) {
   border-radius: var(--gd-radius-control);
@@ -112,7 +112,7 @@
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   :is(
     .dashboard-grid-item, .mobile-widget-slot, .mobile-calendar-card,
-    .mobile-career-card, .settings-modal-window, .settings-panel
+    .mobile-career-card, .settings-modal-window, .settings-panel, .calendar-full-view-layer
   )
   :is([class*="-badge"], [class*="-chip"], [class*="-pill"], progress) {
   border-radius: var(--gd-radius-pill);

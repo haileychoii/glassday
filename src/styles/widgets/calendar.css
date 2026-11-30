@@ -3586,11 +3586,88 @@ body.theme-glass-dark .calendar-floating-window .event-color-picker {
   place-items: center;
 }
 
+/* Full-view workspace: reserve the viewport for the calendar and keep the
+   underlying dashboard text out of the reading surface. */
+html body .calendar-full-view-layer > .calendar-widget-card {
+  background: hsl(var(--background) / 0.96) !important;
+  backdrop-filter: blur(56px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(56px) saturate(145%) !important;
+}
+
+.calendar-full-view-layer .calendar-widget-toolbar {
+  padding-bottom: 10px;
+  border-bottom: 1px solid hsl(var(--foreground) / 0.10);
+}
+
+.calendar-full-view-layer :is(button, input, .calendar-view-toggle, .calendar-month-day-cell) {
+  border-radius: var(--gd-radius-control) !important;
+}
+
+.calendar-full-view-layer .calendar-current-label {
+  font-size: 16px;
+  font-weight: 750;
+  padding-block: 6px;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  html body .calendar-full-view-layer > .calendar-widget-card {
+    backdrop-filter: blur(56px) saturate(145%) !important;
+  }
+}
+
 @media (max-width: 767px) {
   .calendar-full-view-layer {
     padding: max(6px, env(safe-area-inset-top))
       max(6px, env(safe-area-inset-right))
       max(6px, env(safe-area-inset-bottom))
       max(6px, env(safe-area-inset-left));
+  }
+
+  .calendar-full-view-layer .calendar-widget-toolbar {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .calendar-full-view-layer .calendar-widget-toolbar > div:first-child {
+    display: grid !important;
+    grid-template-columns: 36px minmax(0, 1fr) 36px auto;
+    gap: 6px;
+  }
+
+  .calendar-full-view-layer .calendar-date-input {
+    width: 100%;
+    font-size: 14px !important;
+    height: 38px;
+    padding-inline: 8px;
+    text-align: center;
+  }
+
+  .calendar-full-view-layer .calendar-view-tools { justify-content: space-between; }
+  .calendar-full-view-layer .calendar-view-toggle { flex: 1; }
+  .calendar-full-view-layer .calendar-view-button { flex: 1; min-height: 36px; }
+
+  .calendar-full-view-layer .calendar-view-body.is-month-view {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  .calendar-full-view-layer .calendar-view-body.is-month-view .calendar-month-board {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .calendar-full-view-layer :is(.calendar-month-weekdays, .calendar-month-week-row) {
+    column-gap: 3px !important;
+  }
+
+  .calendar-full-view-layer .calendar-month-week-row > .calendar-month-day-cell {
+    padding-inline: 3px !important;
+  }
+
+  .calendar-full-view-layer .calendar-sync-preview {
+    padding: 10px 0 !important;
+    border-top: 1px solid hsl(var(--foreground) / 0.10);
+    font-size: 11px;
   }
 }
