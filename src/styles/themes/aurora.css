@@ -32,7 +32,10 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
 
   --aurora-panel-bg:
-    linear-gradient(145deg, rgba(27, 34, 58, 0.34), rgba(12, 16, 30, 0.16));
+    /* Keep nested panels at the restrained opacity used by the latest mobile
+       Aurora treatment, so text stays readable while the shared wallpaper
+       remains visible through every widget at every viewport width. */
+    linear-gradient(145deg, rgba(46, 57, 88, 0.12), rgba(12, 17, 32, 0.08));
   --aurora-panel-border: rgba(170, 191, 240, 0.16);
   --aurora-panel-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
@@ -59,7 +62,9 @@
   --gd-surface-bg: var(--aurora-card-bg);
   --gd-surface-border: var(--aurora-card-border);
   --gd-surface-shadow: var(--aurora-card-shadow);
-  --gd-surface-filter: blur(22px) saturate(152%);
+  /* One shared frosted surface strength prevents widgets from changing
+     material when the responsive layout switches between desktop and mobile. */
+  --gd-surface-filter: blur(64px) saturate(165%);
   --gd-inner-bg: var(--aurora-panel-bg);
   --gd-inner-border: var(--aurora-panel-border);
   --gd-control-bg: var(--aurora-control-bg);
