@@ -5491,6 +5491,11 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot :is(
   --mobile-glass-nav-icon-border: var(--aurora-control-border);
   --mobile-glass-nav-icon-active-bg: var(--aurora-active-bg);
   --mobile-glass-nav-icon-active-border: var(--aurora-control-border);
+  /* Use AppShell's fixed .bg-glass-gradient wallpaper on every viewport.
+     A second cover-sized image here changes the crop at phone aspect ratios
+     and makes the Aurora background appear to switch when entering mobile. */
+  background: transparent !important;
+  background-image: none !important;
 }
 
 /* Give nested panels and controls a clear, smaller radius step than the widget.
