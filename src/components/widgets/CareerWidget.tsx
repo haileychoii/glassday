@@ -1187,24 +1187,27 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
            * 한국어: 카드 전체는 상세 창을 열고, 상태 select만 즉시 상태를
            * 바꾸도록 이벤트 전파를 막는다.
            */}
-          <select
-            value={item.status}
-            onClick={(event) => event.stopPropagation()}
-            onChange={(event) => {
-              event.stopPropagation();
-              updateCareerApplication(item.id, {
-                status: event.target.value as CareerStatus,
-              });
-            }}
-            className={`career-status-select status-${item.status.toLowerCase()}`}
-            aria-label={`${item.company || "Career"} status`}
-          >
-            {statusOptions.map((status) => (
-              <option key={status} value={status}>
-                {status}
-              </option>
-            ))}
-          </select>
+          <div className="career-status-control">
+            <select
+              value={item.status}
+              onClick={(event) => event.stopPropagation()}
+              onChange={(event) => {
+                event.stopPropagation();
+                updateCareerApplication(item.id, {
+                  status: event.target.value as CareerStatus,
+                });
+              }}
+              className={`career-status-select status-${item.status.toLowerCase()}`}
+              aria-label={`${item.company || "Career"} status`}
+            >
+              {statusOptions.map((status) => (
+                <option key={status} value={status}>
+                  {status}
+                </option>
+              ))}
+            </select>
+            <ChevronDown aria-hidden="true" />
+          </div>
 
           {item.postingUrl && (
             <button

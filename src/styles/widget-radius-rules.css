@@ -225,19 +225,59 @@
   border-radius: var(--gd-radius-card) !important;
 }
 
-/* Inline Career status uses the same compact type and symmetrical corners in
-   every layout. Pixel Desk resolves the shared radius token to zero. */
-:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-  :is(.dashboard-grid-item, .mobile-widget-slot, .career-widget)
-  select.career-status-select {
+/* The status is a compact custom select so Android cannot enlarge its native
+   control text. Adjacent metadata uses the same height and four-corner shape. */
+.career-widget .career-list-meta > .career-status-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 0 118px;
   box-sizing: border-box !important;
   height: 28px !important;
   min-height: 28px !important;
-  max-width: 122px !important;
-  padding: 2px 20px 2px 8px !important;
+  width: 118px !important;
+  min-width: 118px !important;
+  max-width: 118px !important;
+  overflow: hidden;
+  background: var(--gd-control-bg);
+  border: 1px solid var(--gd-control-border);
+  border-radius: var(--gd-radius-control) !important;
+}
+.career-widget .career-status-control > select.career-status-select {
+  box-sizing: border-box !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 25px 0 8px !important;
   font-family: inherit !important;
-  font-size: 11px !important;
+  font-size: 12px !important;
   font-weight: 600 !important;
+  line-height: 1.2 !important;
+  color: hsl(var(--foreground) / .86) !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: inherit !important;
+}
+.career-widget .career-status-control > svg {
+  position: absolute;
+  right: 8px;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  color: hsl(var(--foreground) / .72);
+}
+.career-widget .career-list-meta > :is(.career-posting-link, span) {
+  box-sizing: border-box;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 7px !important;
+  font-size: 10px !important;
   line-height: 1.2 !important;
   border-radius: var(--gd-radius-control) !important;
 }
