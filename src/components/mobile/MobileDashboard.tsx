@@ -8,7 +8,7 @@ import {
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import { GripHorizontal, RotateCcw } from "lucide-react";
+import { ArrowUpToLine, GripHorizontal, RotateCcw } from "lucide-react";
 import type { DashboardTab, WidgetId } from "../../types/workspace";
 
 import { widgetRegistry } from "../../constants/widgets";
@@ -20,11 +20,13 @@ export const MobileDashboard = ({
   editMode,
   onSetWidgetHeight,
   onAddWidget,
+  onMoveWidgetToTop,
 }: {
   activeTab: DashboardTab;
   editMode: boolean;
   onSetWidgetHeight: (widgetId: string, height: number | null) => void;
   onAddWidget: (widgetId: WidgetId) => void;
+  onMoveWidgetToTop: (widgetId: WidgetId) => void;
 }) => {
   // A mobile size edit is only the card height. The card keeps its phone width,
   // and the desktop Wide/Laptop layouts remain completely untouched.
@@ -157,6 +159,20 @@ export const MobileDashboard = ({
                 role="group"
                 aria-label={`${widgetLabel} size controls`}
               >
+                <button
+                  type="button"
+                  className="mobile-widget-move-top"
+                  aria-label={`${widgetLabel} 맨 위로 배치`}
+                  title="맨 위로 배치"
+                  onPointerDown={(event) => event.stopPropagation()}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    onMoveWidgetToTop(id);
+                  }}
+                >
+                  <ArrowUpToLine size={16} aria-hidden="true" />
+                </button>
                 <button
                   type="button"
                   className="mobile-widget-size-handle"

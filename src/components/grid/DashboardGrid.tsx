@@ -31,6 +31,7 @@
  * ============================================================
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ArrowUpToLine } from "lucide-react";
 import type {
   ComponentType,
   CSSProperties,
@@ -1039,6 +1040,35 @@ export const DashboardGrid = ({
 
                     <button
                       type="button"
+                      onPointerDown={(event) => event.stopPropagation()}
+                      onMouseDown={(event) => event.stopPropagation()}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        const layout = responsiveLayouts[currentBreakpoint] ?? responsiveLayouts.lg;
+                        const item = layout.find((entry) => entry.i === widgetId);
+                        if (!item) return;
+                        const nextItem = { ...item, x: 0, y: 0 };
+                        const nextLayout = stackLayoutWithPriority(
+                          replaceLayoutItem(layout, nextItem, GRID_COLS[currentBreakpoint]),
+                          widgetId
+                        );
+                        onLayoutsChange(layoutMode, {
+                          ...responsiveLayouts,
+                          [currentBreakpoint]: nextLayout,
+                        });
+                      }}
+                      className="widget-top-button"
+                      aria-label={`Move ${widget?.label ?? widgetId} to top`}
+                      title="맨 위로 배치"
+                    >
+                      <ArrowUpToLine size={15} aria-hidden="true" />
+                      <span>맨 위</span>
+                    </button>
+                    <button
+                      type="button"
+                      onPointerDown={(event) => event.stopPropagation()}
+                      onMouseDown={(event) => event.stopPropagation()}
                       onClick={(event) => {
                         event.stopPropagation();
                         onRemoveWidget(widgetId);

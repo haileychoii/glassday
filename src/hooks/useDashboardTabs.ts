@@ -460,6 +460,16 @@ export const useDashboardTabs = () => {
     });
   };
 
+  /** Move a mobile card to the first position in this tab's shared widget order. */
+  const moveActiveTabWidgetToTop = (widgetId: WidgetId) => {
+    if (!activeTab || !activeTab.widgetIds.includes(widgetId)) return;
+    if (activeTab.widgetIds[0] === widgetId) return;
+
+    updateTab(activeTab.id, {
+      widgetIds: [widgetId, ...activeTab.widgetIds.filter((id) => id !== widgetId)],
+    });
+  };
+
   const removeWidgetFromActiveTab = (widgetId: WidgetId) => {
     if (!activeTab) return;
 
@@ -675,6 +685,7 @@ export const useDashboardTabs = () => {
     setActiveTabId,
     updateActiveTabLayouts,
     addWidgetToActiveTab,
+    moveActiveTabWidgetToTop,
     removeWidgetFromActiveTab,
     addTab,
     setActiveTabMobileWidgetHeight,

@@ -121,6 +121,7 @@ function App() {
     setActiveTabId,
     updateActiveTabLayouts,
     addWidgetToActiveTab,
+    moveActiveTabWidgetToTop,
     removeWidgetFromActiveTab,
     addTab,
     setActiveTabMobileWidgetHeight,
@@ -348,6 +349,7 @@ function App() {
                 editMode={editMode}
                 onSetWidgetHeight={setActiveTabMobileWidgetHeight}
                 onAddWidget={addWidgetToActiveTab}
+                onMoveWidgetToTop={moveActiveTabWidgetToTop}
               />
             </MobileLayout>
           ) : (

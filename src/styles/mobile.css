@@ -220,6 +220,16 @@
   cursor: pointer;
 }
 
+.mobile-widget-size-controls .mobile-widget-move-top {
+  width: 32px;
+  cursor: pointer;
+  touch-action: manipulation;
+  background: hsl(var(--background) / 0.78);
+  border: 1px solid hsl(var(--border) / 0.8);
+  border-radius: 9px;
+  box-shadow: 0 2px 8px hsl(var(--foreground) / 0.12);
+}
+
 /* 모바일 하단 내비게이션 */
 .mobile-navigation-shell {
   position: relative;
