@@ -1351,12 +1351,14 @@ body:has(.mobile-layout) .tab-action-toast {
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
     column-gap: var(--gd-mobile-widget-gap, 8px) !important;
     row-gap: var(--gd-mobile-widget-gap, 8px) !important;
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-grid > .today-focus-section {
     min-width: 0;
+    width: 100%;
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] :is(.today-focus-mini-item, .today-focus-career-item, .today-focus-memo) {
