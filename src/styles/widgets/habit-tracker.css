@@ -233,7 +233,7 @@
   min-width: 0;
 }
 
-.mobile-layout .habit-tracker__mobile-summary {
+.habit-tracker__mobile-summary {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -289,12 +289,12 @@
   transition: width 180ms ease;
 }
 
-.mobile-layout .habit-tracker__mobile-form {
+.habit-tracker__mobile-form {
   margin: 0;
   gap: 6px;
 }
 
-.mobile-layout .habit-tracker__mobile-form input {
+.habit-tracker__mobile-form input {
   height: 36px;
   min-height: 36px;
   padding: 0 9px;
@@ -302,7 +302,7 @@
   line-height: 18px;
 }
 
-.mobile-layout .habit-tracker__mobile-form button {
+.habit-tracker__mobile-form button {
   flex: 0 0 auto;
   min-height: 36px;
   height: 36px;
@@ -692,6 +692,22 @@
 
   .habit-tracker__name {
     font-size: 12px;
+  }
+}
+
+/* Pick the weekly mobile composition from the widget's own width, not from
+   the browser's device breakpoint. A narrow Habit Tracker column in a wide
+   or Laptop landscape dashboard gets the same readable portrait cards as the
+   phone layout, while a wider column keeps the compact checklist. */
+@container habit-tracker (max-width: 500px) {
+  .habit-tracker__content {
+    display: none;
+  }
+
+  .habit-tracker__mobile {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
   }
 }
 

@@ -525,8 +525,11 @@ export const DashboardGrid = ({
 
     return configuredIds.filter((widgetId) => focusedIds.includes(widgetId));
   }, [activeTab.id, activeTab.widgetIds, editMode]);
-  const rowHeight = layoutMode === "laptop" ? 46 : 52;
-  const gridGap = layoutMode === "laptop" ? 10 : 14;
+  // Layout mode changes the dashboard canvas, not each widget's spacing scale.
+  // Keep row rhythm and inter-widget gutters identical in Wide and Laptop;
+  // each widget's own container query handles a narrow or portrait-shaped cell.
+  const rowHeight = 52;
+  const gridGap = 14;
 
   const responsiveLayouts = useMemo<Layouts>(() => {
     return ensureResponsiveLayouts(
