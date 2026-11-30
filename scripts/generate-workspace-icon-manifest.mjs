@@ -15,6 +15,7 @@ const collections = {
   "nature-food": "emoji-nature",
   "food-travel": "emoji-food-travel",
   "lifestyle-symbols": "emoji-objects",
+  glassday: "glassday-icons",
 };
 const imageExtensions = new Set([".avif", ".gif", ".jpeg", ".jpg", ".png", ".webp"]);
 
