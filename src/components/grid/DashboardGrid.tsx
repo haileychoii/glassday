@@ -2073,6 +2073,9 @@ const DashboardCanvas = ({
 
         {/* `margin` below is the outer gap between grid items, separate from
             each widget's shared header/body padding. */}
+        {/* Keep one vertical gutter at the grid's outer edges too. Without it,
+            y=0 puts the first widget flush against the canvas and clips its
+            frame/shadow visually. This does not change the between-widget gap. */}
         {width >= GRID_COLUMNS && (
           <GridLayout
 
@@ -2091,7 +2094,7 @@ const DashboardCanvas = ({
               gridGapY,
             ]}
 
-            containerPadding={[0, 0]}
+            containerPadding={[0, gridGapY]}
 
             autoSize={true}
 

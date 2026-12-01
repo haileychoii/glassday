@@ -81,7 +81,11 @@
     8.333333% 100%,
     100% calc(var(--gd-grid-row-height, 52px) + var(--gd-grid-gap-y, 12px));
 
-  background-position: 0 0;
+  /* Match React Grid Layout's vertical containerPadding so the first visible
+     row begins after its top safety gutter; horizontal columns stay anchored. */
+  background-position:
+    0 0,
+    0 var(--gd-grid-gap-y, 12px);
 }
 
 /* =========================================================
