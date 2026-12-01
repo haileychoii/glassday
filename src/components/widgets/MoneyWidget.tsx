@@ -1414,7 +1414,7 @@ export const MoneyWidget = () => {
                 setSection("spending");
                 setExpenseFormOpen(true);
               }}
-              className="glass-button money-action-button"
+              className="glass-button money-action-button widget-header-add-action"
               title="Add expense"
               aria-label="Add expense"
             >

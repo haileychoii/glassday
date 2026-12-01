@@ -165,7 +165,7 @@ export const HabitTrackerWidget = () => {
       actions={(
         <button
           type="button"
-          className="habit-tracker__add-toggle"
+          className="habit-tracker__add-toggle widget-header-add-action"
           aria-label={showForm ? "습관 추가 닫기" : "습관 추가"}
           aria-expanded={showForm}
           onClick={() => setShowForm((open) => !open)}

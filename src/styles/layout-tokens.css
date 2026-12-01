@@ -187,5 +187,6 @@
   --gd-sidebar-tab-icon-gap: 10px;
 
   /* 3. Shared control sizing */
+  --gd-control-height-sm: 32px;
   --gd-control-height-md: 32px;
 }

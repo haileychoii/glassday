@@ -1951,7 +1951,7 @@ const selectMemoFromList = (
             <button
               type="button"
               onClick={addNewMemo}
-              className="glass-button h-8 w-8 flex items-center justify-center"
+              className="glass-button widget-header-add-action h-8 w-8 flex items-center justify-center"
               title="New memo"
               aria-label="Create new memo"
             >

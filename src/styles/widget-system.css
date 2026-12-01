@@ -241,27 +241,54 @@
     height: clamp(14px, 0.75vw, 16px) !important;
   }
 
-  :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
-    > :is(.glass-card, .widget-frame, .career-widget)
-    > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
-    :is(.glass-card-actions, .widget-frame__actions)
-    > button:has(svg.lucide-plus) {
-    box-sizing: border-box !important;
-    width: var(--gd-control-height-sm) !important;
-    min-width: var(--gd-control-height-sm) !important;
-    height: var(--gd-control-height-sm) !important;
-    min-height: var(--gd-control-height-sm) !important;
-    padding: 0 !important;
-    flex: 0 0 var(--gd-control-height-sm) !important;
-  }
+/* Every dashboard header Add action uses one geometry, including buttons
+   nested in widget-specific action groups (Calendar and Money). The explicit
+   class keeps toggles the same size when plus changes to a check/close glyph.
+   A label may make the button wider, but never taller; icon-only actions stay square.
+   Theme files can still paint color/material, and the shared radius file owns
+   the one Pixel square-corner exception. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item,
+      .calendar-full-view-layer, .money-full-view-layer)
+  > :is(.glass-card, .widget-frame, .career-widget)
+  > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
+  :is(.glass-card-actions, .widget-frame__actions)
+  .widget-header-add-action {
+  box-sizing: border-box !important;
+  width: auto !important;
+  min-width: var(--gd-control-height-sm) !important;
+  height: var(--gd-control-height-sm) !important;
+  min-height: var(--gd-control-height-sm) !important;
+  padding: 0 var(--gd-space-sm) !important;
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: var(--gd-space-xs) !important;
+  font-size: var(--gd-control-font-size, 12px) !important;
+  line-height: 1 !important;
+}
 
-  :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
-    > :is(.glass-card, .widget-frame, .career-widget)
-    > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
-    :is(.glass-card-actions, .widget-frame__actions)
-    > button:has(svg.lucide-plus) svg {
-    width: clamp(14px, 0.75vw, 16px) !important;
-    height: clamp(14px, 0.75vw, 16px) !important;
-  }
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item,
+      .calendar-full-view-layer, .money-full-view-layer)
+  > :is(.glass-card, .widget-frame, .career-widget)
+  > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
+  :is(.glass-card-actions, .widget-frame__actions)
+  .widget-header-add-action:not(:has(span)) {
+  width: var(--gd-control-height-sm) !important;
+  min-width: var(--gd-control-height-sm) !important;
+  padding: 0 !important;
+  flex-basis: var(--gd-control-height-sm) !important;
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item,
+      .calendar-full-view-layer, .money-full-view-layer)
+  > :is(.glass-card, .widget-frame, .career-widget)
+  > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
+  :is(.glass-card-actions, .widget-frame__actions)
+  .widget-header-add-action svg {
+  width: 16px !important;
+  height: 16px !important;
+}

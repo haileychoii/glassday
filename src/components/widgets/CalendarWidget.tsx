@@ -357,7 +357,7 @@ export const CalendarWidget = () => {
             <button
               type="button"
               onClick={createManualEvent}
-              className="glass-button calendar-add-button"
+              className="glass-button calendar-add-button widget-header-add-action"
               title="Add event"
               aria-label="Add calendar event"
             >

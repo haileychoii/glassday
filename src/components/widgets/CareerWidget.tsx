@@ -1304,7 +1304,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
             <button
               type="button"
               onClick={addCareerItem}
-              className="career-icon-button"
+              className="career-icon-button widget-header-add-action"
               title="Add application"
               aria-label="Add career application"
             >
