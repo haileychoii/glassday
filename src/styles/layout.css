@@ -821,7 +821,6 @@ aside .sidebar-workspace-list {
   line-height: 1;
   font-weight: 720;
 
-  border-radius: 16px;
   border: 1px solid transparent;
 
   transition:
@@ -840,7 +839,6 @@ aside .sidebar-workspace-list {
 
   justify-content: center;
 
-  border-radius: 14px;
 }
 
 
