@@ -921,6 +921,16 @@ aside .sidebar-workspace-list {
   box-shadow: none;
 }
 
+/* User-selected tab artwork is a square image inside a fixed-size icon slot.
+   Preserve that canvas in narrow landscape navigation instead of letting a
+   flex row squeeze its width or stretch its height. */
+.workspace-theme-icon.workspace-custom-icon {
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  object-position: center;
+}
+
 .workspace-theme-icon-pastel,
 .workspace-theme-icon-glass-light {
   color: hsl(var(--foreground) / 0.82);

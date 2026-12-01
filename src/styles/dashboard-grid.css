@@ -742,3 +742,87 @@
   .react-resizable-handle {
   opacity: 1;
 }
+
+/* Selected-widget resize targets are touch-sized as well as easy to see.
+   The inner pills identify which edge changes width or height; the larger
+   invisible hit area makes dragging practical on a landscape touchscreen. */
+.dashboard-tab-space.is-editing .react-resizable-handle {
+  touch-action: none;
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-n,
+.dashboard-tab-space.is-editing .react-resizable-handle-s {
+  left: 16px !important;
+  right: 16px !important;
+  height: 32px !important;
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-n {
+  top: -16px !important;
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-s {
+  bottom: -16px !important;
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-n::after,
+.dashboard-tab-space.is-editing .react-resizable-handle-s::after {
+  top: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: 50% !important;
+  width: 42px !important;
+  height: 5px !important;
+  border-radius: 999px !important;
+  background: hsl(var(--primary) / 0.88) !important;
+  transform: translate(-50%, -50%);
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-w,
+.dashboard-tab-space.is-editing .react-resizable-handle-e {
+  top: 16px !important;
+  bottom: 16px !important;
+  width: 32px !important;
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-w {
+  left: -16px !important;
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-e {
+  right: -16px !important;
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-w::after,
+.dashboard-tab-space.is-editing .react-resizable-handle-e::after {
+  top: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: 50% !important;
+  width: 5px !important;
+  height: 42px !important;
+  border-radius: 999px !important;
+  background: hsl(var(--primary) / 0.88) !important;
+  transform: translate(-50%, -50%);
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-nw,
+.dashboard-tab-space.is-editing .react-resizable-handle-ne,
+.dashboard-tab-space.is-editing .react-resizable-handle-sw,
+.dashboard-tab-space.is-editing .react-resizable-handle-se {
+  width: 32px !important;
+  height: 32px !important;
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-nw::after,
+.dashboard-tab-space.is-editing .react-resizable-handle-ne::after,
+.dashboard-tab-space.is-editing .react-resizable-handle-sw::after,
+.dashboard-tab-space.is-editing .react-resizable-handle-se::after {
+  inset: 9px !important;
+  width: 14px;
+  height: 14px;
+  border: 2px solid hsl(var(--background) / 0.94) !important;
+  border-radius: 50% !important;
+  background: hsl(var(--primary) / 0.92) !important;
+  box-shadow: 0 1px 5px hsl(var(--foreground) / 0.22);
+}

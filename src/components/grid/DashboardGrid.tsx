@@ -2039,12 +2039,8 @@ const DashboardCanvas = ({
       {editMode && (
 
         <div className="edit-grid-help">
-
-          Drag a widget to move it.
-          Drag an edge or corner to resize.
-          Changes are saved when you release
-          the pointer.
-
+          위젯을 선택한 뒤 가장자리 핸들을 드래그하세요. 좌우는 너비, 위아래는 높이,
+          모서리는 두 크기를 함께 조절합니다. 놓으면 저장돼요.
         </div>
       )}
 
