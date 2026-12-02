@@ -2523,22 +2523,22 @@ export const DiaryWorkspace = () => {
                       <feMerge><feMergeNode in="tube-shadow" /><feMergeNode in="SourceGraphic" /></feMerge>
                     </filter>}
                     {p.style === "pencil" && <filter id={`diary-pencil-${p.id}`} x="-18%" y="-18%" width="136%" height="136%" colorInterpolationFilters="sRGB">
-                      <feTurbulence type="fractalNoise" baseFrequency="0.17 0.34" numOctaves="3" seed="12" result="graphite-grain" />
-                      <feDisplacementMap in="SourceGraphic" in2="graphite-grain" scale={Math.max(0.6, p.size * 0.2)} xChannelSelector="R" yChannelSelector="G" result="graphite-edge" />
-                      <feColorMatrix in="graphite-grain" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0 0 0 0.1" result="paper-tooth-mask" />
+                      <feTurbulence type="fractalNoise" baseFrequency="0.32 0.44" numOctaves="4" seed={textureSeed + 11} result="graphite-grain" />
+                      <feDisplacementMap in="SourceGraphic" in2="graphite-grain" scale={Math.max(0.3, p.size * 0.07)} xChannelSelector="R" yChannelSelector="G" result="graphite-edge" />
+                      <feColorMatrix in="graphite-grain" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.7 0 0 0 -0.72" result="paper-tooth-mask" />
                       <feComposite in="graphite-edge" in2="paper-tooth-mask" operator="in" />
                     </filter>}
                     {isWash && <filter id={`diary-watercolor-${p.id}`} x="-18%" y="-18%" width="136%" height="136%" colorInterpolationFilters="sRGB">
-                      <feTurbulence type="fractalNoise" baseFrequency="0.075 0.16" numOctaves="3" seed="8" result="pigment-grain" />
-                      <feDisplacementMap in="SourceGraphic" in2="pigment-grain" scale={Math.max(0.2, p.size * 0.035)} xChannelSelector="R" yChannelSelector="G" result="soft-edge" />
-                      <feGaussianBlur in="soft-edge" stdDeviation={Math.max(0.12, p.size * 0.006)} result="soft-wash" />
-                      <feColorMatrix in="pigment-grain" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.34 0 0 0 0.62" result="paper-grain-mask" />
+                      <feTurbulence type="fractalNoise" baseFrequency="0.24 0.34" numOctaves="4" seed={textureSeed + 23} result="pigment-grain" />
+                      <feDisplacementMap in="SourceGraphic" in2="pigment-grain" scale={Math.max(0.45, p.size * 0.11)} xChannelSelector="R" yChannelSelector="G" result="soft-edge" />
+                      <feGaussianBlur in="soft-edge" stdDeviation={Math.max(0.1, p.size * 0.004)} result="soft-wash" />
+                      <feColorMatrix in="pigment-grain" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.1 0 0 0 -0.12" result="paper-grain-mask" />
                       <feComposite in="soft-wash" in2="paper-grain-mask" operator="in" />
                     </filter>}
                     {p.style === "pastel" && <filter id={`diary-crayon-${p.id}`} x="-8%" y="-8%" width="116%" height="116%" colorInterpolationFilters="sRGB">
-                      <feTurbulence type="fractalNoise" baseFrequency="0.18 0.27" numOctaves="4" seed={textureSeed} result="paper-tooth" />
-                      <feDisplacementMap in="SourceGraphic" in2="paper-tooth" scale={Math.max(0.25, p.size * 0.06)} xChannelSelector="R" yChannelSelector="G" result="wax-edge" />
-                      <feColorMatrix in="paper-tooth" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.2 0 0 0 -0.35" result="tooth-mask" />
+                      <feTurbulence type="fractalNoise" baseFrequency="0.32 0.46" numOctaves="4" seed={textureSeed + 37} result="paper-tooth" />
+                      <feDisplacementMap in="SourceGraphic" in2="paper-tooth" scale={Math.max(0.35, p.size * 0.085)} xChannelSelector="R" yChannelSelector="G" result="wax-edge" />
+                      <feColorMatrix in="paper-tooth" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.7 0 0 0 -0.72" result="tooth-mask" />
                       <feComposite in="wax-edge" in2="tooth-mask" operator="in" />
                     </filter>}
                   </defs>}
@@ -2571,7 +2571,8 @@ export const DiaryWorkspace = () => {
                     />
                   ) : <>
                     {isWash && <path d={inkPath} fill={p.color} opacity={(p.opacity ?? 1) * 0.22} filter={`url(#diary-watercolor-${p.id})`} style={{ mixBlendMode: "multiply" }} />}
-                    {p.style === "pastel" && <path d={inkPath} fill={p.color} opacity="0.3" />}
+                    {p.style === "pastel" && <path d={inkPath} fill={p.color} opacity="0.4" />}
+                    {p.style === "pencil" && <path d={inkPath} fill={p.color} opacity="0.35" />}
                     <path
                       d={inkPath}
                       fill={p.color}
