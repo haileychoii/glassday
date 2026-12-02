@@ -339,6 +339,56 @@
   border-radius: var(--gd-radius-control) !important;
 }
 
+/* Every widget header uses the same add control, including buttons nested in
+   widget-specific action wrappers. Habit keeps this frame while showing Check. */
+:root {
+  --gd-widget-header-add-size: var(--gd-control-height-sm, 32px);
+  --gd-widget-header-add-shadow: none;
+}
+.mobile-layout {
+  --gd-widget-header-add-size: var(--mobile-widget-action-size, 44px);
+}
+@media (max-width: 767px) {
+  :root {
+    --gd-widget-header-add-size: var(--gd-mobile-widget-action-size, 44px);
+  }
+}
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk,
+    html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel) {
+  --gd-widget-header-add-shadow: var(--w95-shadow-raised, none);
+}
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .calendar-full-view-layer, .money-full-view-layer)
+  .widget-frame__header .widget-frame__actions
+  button:is(:has(> svg.lucide-plus), .habit-tracker__add-toggle) {
+  box-sizing: border-box !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  flex: 0 0 var(--gd-widget-header-add-size) !important;
+  width: var(--gd-widget-header-add-size) !important;
+  min-width: var(--gd-widget-header-add-size) !important;
+  max-width: var(--gd-widget-header-add-size) !important;
+  height: var(--gd-widget-header-add-size) !important;
+  min-height: var(--gd-widget-header-add-size) !important;
+  max-height: var(--gd-widget-header-add-size) !important;
+  padding: 0 !important;
+  border: 1px solid var(--gd-widget-control-border, var(--gd-control-border, hsl(var(--border)))) !important;
+  border-radius: var(--gd-radius-card) !important;
+  background: var(--gd-widget-control-bg, var(--gd-control-bg, hsl(var(--card)))) !important;
+  box-shadow: var(--gd-widget-header-add-shadow) !important;
+}
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .calendar-full-view-layer, .money-full-view-layer)
+  .widget-frame__header .widget-frame__actions
+  button:is(:has(> svg.lucide-plus), .habit-tracker__add-toggle) > svg {
+  width: 18px !important;
+  height: 18px !important;
+  stroke-width: 1.8px;
+}
+.widget-frame__header .money-widget-actions .money-action-button > span {
+  display: none !important;
+}
+
 /* Study subject colors are narrow bars, not oval dots. Keep their four
    corners lightly rounded; Pixel Desk's zero control radius stays square. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
