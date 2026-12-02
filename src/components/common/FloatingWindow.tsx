@@ -54,7 +54,7 @@ type FloatingWindowProps = {
   minWidth?: number;
   minHeight?: number;
   className?: string;
-  /** Keep the dashboard usable behind utility windows such as the timer. */
+  /** Set true only for a blocking modal; ordinary floating windows stay nonmodal. */
   backdrop?: boolean;
   titlebarClassName?: string;
   /** Title Bar 우측에 Close 앞쪽으로 삽입되는 widget 전용 action. */
@@ -114,7 +114,7 @@ export const FloatingWindow = ({
   minWidth = 620,
   minHeight = 420,
   className,
-  backdrop = true,
+  backdrop = false,
   titlebarClassName,
   actions,
   children,
