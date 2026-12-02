@@ -89,8 +89,19 @@ type Page = {
   widgetGap?: number;
   widgetRadius?: number;
 };
+type DiaryHabit = {
+  id: string;
+  name: string;
+  startDate: string;
+  dailyGoal: number;
+  progressRule: "goal" | "once";
+  color: string;
+  logs: Record<string, number>;
+};
 type Book = Record<string, Page>;
+type DiarySnapshot = { book: Book; habits: DiaryHabit[] };
 const EMPTY: Book = {};
+const EMPTY_HABITS: DiaryHabit[] = [];
 const PAPER_WIDTH = 900;
 const blank = (): Page => ({ pieces: [], paper: "grid", height: 900 });
 const uid = () => crypto.randomUUID();
@@ -342,8 +353,8 @@ export const DiaryWorkspace = () => {
   const [tray, setTray] = useState(false);
   const [color, setColor] = useState("#27292f");
   const [brush, setBrush] = useState(4);
-  const [history, setHistory] = useState<Book[]>([]);
-  const [future, setFuture] = useState<Book[]>([]);
+  const [history, setHistory] = useState<DiarySnapshot[]>([]);
+  const [future, setFuture] = useState<DiarySnapshot[]>([]);
   const [error, setError] = useState("");
   const [uploading, setUploading] = useState(false);
   const paperRef = useRef<HTMLDivElement>(null);
@@ -361,6 +372,8 @@ export const DiaryWorkspace = () => {
     "glassday.diary.stickers.v1",
     [],
   );
+  const { value: habitRecords, setValue: setHabitRecords } =
+    useLocalStorage<DiaryHabit[]>("glassday.diary.habits.v1", EMPTY_HABITS);
   const [stickerShelf, setStickerShelf] = useState(false);
   const [layersOpen, setLayersOpen] = useState(false);
   const [cropOpen, setCropOpen] = useState(false);
@@ -395,7 +408,86 @@ export const DiaryWorkspace = () => {
   } | null>(null);
   const [draftPage, setDraftPage] = useState<Page | null>(null);
   const page = draftPage ?? book[date] ?? blank();
+  const habitById = new Map(habitRecords.map((habit) => [habit.id, habit]));
+  const habitPiecesById = new Map<string, { piece: Piece; firstDate: string }>();
+  Object.entries({ ...book, [date]: page })
+    .sort(([a], [b]) => a.localeCompare(b))
+    .forEach(([day, entry]) => {
+      entry.pieces
+        .filter((piece) => piece.kind === "habit")
+        .forEach((piece) => {
+          if (!habitPiecesById.has(piece.id))
+            habitPiecesById.set(piece.id, { piece, firstDate: day });
+        });
+    });
+  const diaryHabits = [
+    ...habitRecords,
+    ...[...habitPiecesById.entries()]
+      .filter(([id]) => !habitById.has(id))
+      .map(([id, { piece, firstDate }]) => ({
+        id,
+        name: piece.text,
+        startDate: firstDate,
+        dailyGoal: 1,
+        progressRule: "goal" as const,
+        color: "#e8759b",
+        logs: Object.fromEntries(
+          piece.detail
+            .split(",")
+            .filter((day) => /^\d{4}-\d{2}-\d{2}$/.test(day))
+            .map((day) => [day, 1]),
+        ),
+      })),
+  ];
   const active = page.pieces.find((p) => p.id === selected);
+  const activeHabit =
+    active?.kind === "habit"
+      ? diaryHabits.find((habit) => habit.id === active.id)
+      : undefined;
+  const makeSnapshot = (
+    snapshotBook: Book = book,
+    snapshotPage: Page = page,
+    snapshotHabits: DiaryHabit[] = habitRecords,
+  ): DiarySnapshot => ({
+    book: { ...snapshotBook, [date]: snapshotPage },
+    habits: snapshotHabits,
+  });
+  const patchHabitRecord = (
+    id: string,
+    patch: Partial<DiaryHabit>,
+    remember = true,
+  ) => {
+    const base = diaryHabits.find((habit) => habit.id === id);
+    if (!base) return;
+    if (remember) {
+      setHistory((items) => [...items.slice(-29), makeSnapshot()]);
+      setFuture([]);
+    }
+    setHabitRecords((records) => {
+      const exists = records.some((habit) => habit.id === id);
+      return exists
+        ? records.map((habit) =>
+            habit.id === id ? { ...habit, ...patch } : habit,
+          )
+        : [...records, { ...base, ...patch }];
+    });
+  };
+  const toggleHabitDate = (id: string, day: string) => {
+    const habit = diaryHabits.find((item) => item.id === id);
+    if (!habit || day < habit.startDate) return;
+    const currentCount = habit.logs[day] ?? 0;
+    const nextCount =
+      habit.progressRule === "once"
+        ? currentCount > 0
+          ? 0
+          : 1
+        : currentCount >= habit.dailyGoal
+          ? 0
+          : currentCount + 1;
+    patchHabitRecord(id, {
+      logs: { ...habit.logs, [day]: nextCount },
+    });
+  };
   const commit = (next: Page, remember = true) => {
     // Pointer movement stays in memory; persist once when the gesture ends.
     if (!remember) {
@@ -404,13 +496,13 @@ export const DiaryWorkspace = () => {
     }
     setDraftPage(null);
     if (remember) {
-      setHistory((h) => [...h.slice(-29), { ...book, [date]: page }]);
+      setHistory((h) => [...h.slice(-29), makeSnapshot()]);
       setFuture([]);
     }
     setBook((current) => ({ ...current, [date]: next }));
   };
   const update = (patch: Partial<Piece>, remember = true) => {
-    if (active)
+    if (active) {
       commit(
         {
           ...page,
@@ -420,6 +512,9 @@ export const DiaryWorkspace = () => {
         },
         remember,
       );
+      if (active.kind === "habit" && patch.text !== undefined)
+        patchHabitRecord(active.id, { name: patch.text }, false);
+    }
   };
   const chooseDate = (next: string) => {
     if (!next) return;
@@ -449,6 +544,23 @@ export const DiaryWorkspace = () => {
       pieces: [...page.pieces, piece],
       height: Math.max(page.height, piece.y + piece.h + 8),
     });
+    if (kind === "habit")
+      setHabitRecords((records) =>
+        records.some((habit) => habit.id === piece.id)
+          ? records
+          : [
+              ...records,
+              {
+                id: piece.id,
+                name: piece.text,
+                startDate: date,
+                dailyGoal: 1,
+                progressRule: "goal",
+                color: "#e8759b",
+                logs: {},
+              },
+            ],
+      );
     setSelected(piece.id);
     setTool("select");
     setArrangeMode(false);
@@ -457,18 +569,20 @@ export const DiaryWorkspace = () => {
   };
   const undo = () => {
     if (!history.length) return;
-    setFuture((f) => [...f, book]);
+    setFuture((f) => [...f, makeSnapshot()]);
     const prev = history[history.length - 1];
     setHistory((h) => h.slice(0, -1));
-    setBook(prev);
+    setBook(prev.book);
+    setHabitRecords(prev.habits);
     setSelected(null);
   };
   const redo = () => {
     if (!future.length) return;
-    setHistory((h) => [...h, book]);
+    setHistory((h) => [...h, makeSnapshot()]);
     const next = future[future.length - 1];
     setFuture((f) => f.slice(0, -1));
-    setBook(next);
+    setBook(next.book);
+    setHabitRecords(next.habits);
     setSelected(null);
   };
   useEffect(() => {
@@ -794,7 +908,7 @@ export const DiaryWorkspace = () => {
     };
     setBook((current) => ({ ...current, [date]: result }));
     setDraftPage(null);
-    setHistory((h) => [...h.slice(-29), { ...book, [date]: before }]);
+    setHistory((h) => [...h.slice(-29), makeSnapshot(book, before)]);
     setFuture([]);
   };
   const selectedPieces = page.pieces.filter(
@@ -862,7 +976,7 @@ export const DiaryWorkspace = () => {
         ),
       },
     };
-    setHistory((items) => [...items.slice(-29), baseBook]);
+    setHistory((items) => [...items.slice(-29), makeSnapshot(book, page)]);
     setFuture([]);
     setBook(nextBook);
     setDate(moveToDate);
@@ -871,6 +985,21 @@ export const DiaryWorkspace = () => {
     setSelected(null);
     setMultiSelected([]);
     setArrangeMode(false);
+  };
+  const deleteHabit = (id: string) => {
+    const baseBook = { ...book, [date]: page };
+    const nextBook = Object.fromEntries(
+      Object.entries(baseBook).map(([day, entry]) => [
+        day,
+        { ...entry, pieces: entry.pieces.filter((piece) => piece.id !== id) },
+      ]),
+    );
+    setHistory((items) => [...items.slice(-29), makeSnapshot(book, page)]);
+    setFuture([]);
+    setBook(nextBook);
+    setHabitRecords((records) => records.filter((habit) => habit.id !== id));
+    setSelected(null);
+    setMultiSelected((ids) => ids.filter((item) => item !== id));
   };
   const pickImage = (target: string | null = null) => {
     imageTarget.current = target;
@@ -941,6 +1070,15 @@ export const DiaryWorkspace = () => {
     );
   };
   const dateObject = new Date(`${date}T12:00:00`);
+  const weekDates = Array.from({ length: 7 }, (_, index) =>
+    addDaysToDateString(date, index - ((dateObject.getDay() + 6) % 7)),
+  );
+  const weekStart = new Date(`${weekDates[0]}T12:00:00`);
+  const weekEnd = new Date(`${weekDates[6]}T12:00:00`);
+  const weekRangeLabel =
+    weekStart.getMonth() === weekEnd.getMonth()
+      ? `${weekStart.getMonth() + 1}월 ${weekStart.getDate()}–${weekEnd.getDate()}일`
+      : `${weekStart.getMonth() + 1}월 ${weekStart.getDate()}일–${weekEnd.getMonth() + 1}월 ${weekEnd.getDate()}일`;
   const renderPiece = (p: Piece) => {
     const patchPiece = (patch: Partial<Piece>) =>
       commit({
@@ -972,28 +1110,32 @@ export const DiaryWorkspace = () => {
           ))}
         </div>
       );
-    if (p.kind === "habit")
+    if (p.kind === "habit") {
+      const habit = diaryHabits.find((item) => item.id === p.id);
+      const count = habit?.logs[date] ?? 0;
+      const isComplete = habit
+        ? habit.progressRule === "once"
+          ? count > 0
+          : count >= habit.dailyGoal
+        : p.detail.split(",").includes(date);
       return (
         <>
           <strong>{p.text}</strong>
           <button
-            className="diary-habit-dot"
-            aria-pressed={p.detail.split(",").includes(date)}
+            className={`diary-habit-dot ${isComplete ? "is-complete" : ""}`}
+            style={{ "--habit-accent": habit?.color ?? "#e8759b" } as CSSProperties}
+            aria-pressed={isComplete}
+            aria-label={`${date} 습관 ${count}/${habit?.dailyGoal ?? 1}`}
+            disabled={!!habit && date < habit.startDate}
             onPointerDown={(e) => e.stopPropagation()}
-            onClick={() => {
-              const days = p.detail.split(",").filter(Boolean);
-              patchPiece({
-                detail: days.includes(date)
-                  ? days.filter((d) => d !== date).join(",")
-                  : [...days, date].join(","),
-              });
-            }}
+            onClick={() => toggleHabitDate(p.id, date)}
           >
-            {p.detail.split(",").includes(date) ? "✓" : ""}
+            {isComplete ? "✓" : habit && habit.dailyGoal > 1 ? count : ""}
           </button>
-          <small>오늘의 습관</small>
+          <small>{habit?.progressRule === "once" ? "1회 완료" : `${count}/${habit?.dailyGoal ?? 1}회`}</small>
         </>
       );
+    }
     if (p.kind === "schedule")
       return (
         <div className="diary-functional">
@@ -1310,14 +1452,20 @@ export const DiaryWorkspace = () => {
         <header className="diary-page-header">
           <div>
             <small>
-              {dateObject.toLocaleDateString("en-US", { weekday: "long" })}
+              {view === "week"
+                ? "주간 습관 기록"
+                : dateObject.toLocaleDateString("en-US", {
+                    weekday: "long",
+                  })}
             </small>
             <h2>
-              {dateObject.toLocaleDateString("ko-KR", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
+              {view === "week"
+                ? weekRangeLabel
+                : dateObject.toLocaleDateString("ko-KR", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  })}
             </h2>
           </div>
           <div className="diary-page-actions">
@@ -1386,15 +1534,63 @@ export const DiaryWorkspace = () => {
             {error || storageError}
           </p>
         )}
+        {view === "week" && diaryHabits.length > 0 && (
+          <section className="diary-week-habits" aria-label="이번 주 습관">
+            {diaryHabits.map((habit) => {
+              const eligibleDays = weekDates.filter(
+                (day) => day >= habit.startDate,
+              ).length;
+              const completedDays = weekDates.filter((day) => {
+                const count = habit.logs[day] ?? 0;
+                return habit.progressRule === "once"
+                  ? count > 0
+                  : count >= habit.dailyGoal;
+              }).length;
+              return (
+                <article className="diary-week-habit" key={habit.id}>
+                  <header>
+                    <strong>{habit.name}</strong>
+                    <span>{completedDays}/{eligibleDays}일 완료</span>
+                  </header>
+                  <div className="diary-week-habit-days">
+                    {weekDates.map((day) => {
+                      const count = habit.logs[day] ?? 0;
+                      const complete =
+                        habit.progressRule === "once"
+                          ? count > 0
+                          : count >= habit.dailyGoal;
+                      return (
+                        <button
+                          key={day}
+                          className={complete ? "is-complete" : ""}
+                          style={{ "--habit-accent": habit.color } as CSSProperties}
+                          aria-label={`${day} ${habit.name}: ${count}/${habit.dailyGoal}`}
+                          aria-pressed={complete}
+                          disabled={day < habit.startDate}
+                          onClick={() => toggleHabitDate(habit.id, day)}
+                        >
+                          <small>
+                            {new Date(`${day}T12:00:00`).toLocaleDateString(
+                              "ko-KR",
+                              { weekday: "short" },
+                            )}
+                          </small>
+                          <span>{complete ? "✓" : count || "·"}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </article>
+              );
+            })}
+          </section>
+        )}
         {view !== "day" && (
           <div className={`diary-overview overview-${view}`}>
             {Array.from({ length: view === "week" ? 7 : days }, (_, i) => {
               const day =
                 view === "week"
-                  ? addDaysToDateString(
-                      date,
-                      i - ((dateObject.getDay() + 6) % 7),
-                    )
+                  ? weekDates[i]
                   : `${month}-${String(i + 1).padStart(2, "0")}`;
               const entry = book[day];
               return (
@@ -1983,6 +2179,69 @@ export const DiaryWorkspace = () => {
           <button onClick={() => update({ locked: !active.locked })}>
             {active.locked ? "잠금 해제" : "위치 잠금"}
           </button>
+          {active.kind === "habit" && activeHabit && (
+            <div className="diary-habit-settings">
+              <label>
+                시작일
+                <input
+                  type="date"
+                  value={activeHabit.startDate}
+                  onChange={(event) =>
+                    patchHabitRecord(active.id, {
+                      startDate: event.target.value,
+                    })
+                  }
+                />
+              </label>
+              <label>
+                하루 목표 횟수
+                <input
+                  type="number"
+                  min="1"
+                  max="99"
+                  value={activeHabit.dailyGoal}
+                  onChange={(event) =>
+                    patchHabitRecord(active.id, {
+                      dailyGoal: Math.max(
+                        1,
+                        Math.min(99, Number(event.target.value) || 1),
+                      ),
+                    })
+                  }
+                />
+              </label>
+              <label>
+                진행 기준
+                <select
+                  value={activeHabit.progressRule}
+                  onChange={(event) =>
+                    patchHabitRecord(active.id, {
+                      progressRule: event.target.value as "goal" | "once",
+                    })
+                  }
+                >
+                  <option value="goal">하루 목표 달성</option>
+                  <option value="once">1회 이상 실천</option>
+                </select>
+              </label>
+              <label className="diary-habit-color">
+                표시 색상
+                <input
+                  type="color"
+                  value={activeHabit.color}
+                  onChange={(event) =>
+                    patchHabitRecord(active.id, { color: event.target.value })
+                  }
+                />
+              </label>
+              <button
+                className="diary-habit-delete"
+                onClick={() => deleteHabit(active.id)}
+              >
+                습관 삭제
+              </button>
+            </div>
+          )}
           <label>
             다른 날짜로 이동
             <input
@@ -1990,7 +2249,7 @@ export const DiaryWorkspace = () => {
               onChange={(e) => {
                 if (!e.target.value || e.target.value === date) return;
                 const target = e.target.value;
-                setHistory((h) => [...h.slice(-29), book]);
+                setHistory((h) => [...h.slice(-29), makeSnapshot()]);
                 setFuture([]);
                 setBook((current) => ({
                   ...current,
