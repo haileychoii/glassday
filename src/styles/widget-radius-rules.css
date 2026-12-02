@@ -99,7 +99,7 @@
     [class*="-day-column"], [class*="-event"], [class*="-block"],
     [class*="-task"], [class*="-note"], [class*="-list"], [class*="-group"]
   ) {
-  border-radius: var(--gd-radius-card);
+  border-radius: var(--gd-radius-card) !important;
 }
 
 /* Controls inside any widget share one radius, including Calendar's date
@@ -129,7 +129,7 @@
     .mobile-career-card, .settings-modal-window, .settings-panel, .calendar-full-view-layer
   )
   :is([class*="-badge"], [class*="-chip"], [class*="-pill"], progress) {
-  border-radius: var(--gd-radius-pill);
+  border-radius: var(--gd-radius-pill) !important;
 }
 
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
@@ -138,7 +138,7 @@
     .mobile-career-card, .settings-modal-window, .settings-panel
   )
   :is([class*="-avatar"], [class*="-dot"], [class*="-check"]:not(button)) {
-  border-radius: var(--gd-radius-circle);
+  border-radius: var(--gd-radius-circle) !important;
 }
 
 /* Mood scores are wide controls, not circular dots. Keep their corners in

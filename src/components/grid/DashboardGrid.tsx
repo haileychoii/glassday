@@ -1005,22 +1005,15 @@ const calculateInteractionLayout = (
     }
 
 
-    // NORTH — 위쪽 Resize
+    // NORTH — 위쪽에서 높이 조절. 상단 좌표를 고정하고 높이만 바꿔,
+    // 보이지 않는 아래쪽을 줄일 때 위젯 전체가 아래로 밀리지 않게 한다.
     if (handle.includes("n")) {
-
-      const topDelta = clamp(
-        deltaRows,
-
-        Math.max(
-          -start.y,
-          start.h - maxH
-        ),
-
-        start.h - minH
+      y = start.y;
+      h = clamp(
+        start.h - deltaRows,
+        minH,
+        maxH
       );
-
-      y = start.y + topDelta;
-      h = start.h - topDelta;
     }
 
     nextItem = {
