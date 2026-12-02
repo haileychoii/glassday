@@ -416,6 +416,8 @@ export const DiaryWorkspace = () => {
   const fileRef = useRef<HTMLInputElement>(null);
   const imageTarget = useRef<string | null>(null);
   const [zoom, setZoom] = useState(100);
+  const [zoomLocked, setZoomLocked] = useState(false);
+  const zoomIsLocked = zoomLocked || tool !== "select";
   const [view, setView] = useState<"day" | "week" | "month">("day");
   const [calendarOpen, setCalendarOpen] = useState(true);
   const [brushType, setBrushType] = useState("pen");
@@ -800,7 +802,7 @@ export const DiaryWorkspace = () => {
   const handlePinchStart = (event: ReactTouchEvent<HTMLDivElement>) => {
     // Pinch zoom is only active in select mode. Palm/finger contacts while a
     // stylus is drawing must never steal the stroke or change the canvas scale.
-    if (tool !== "select" || gesture.current || event.touches.length !== 2) return;
+    if (zoomIsLocked || gesture.current || event.touches.length !== 2) return;
     const [first, second] = [event.touches[0], event.touches[1]];
     const distance = Math.hypot(
       second.clientX - first.clientX,
@@ -811,7 +813,7 @@ export const DiaryWorkspace = () => {
     pinchStart.current = { distance: Math.max(distance, 1), zoom };
   };
   const handlePinchMove = (event: ReactTouchEvent<HTMLDivElement>) => {
-    if (tool !== "select" || !pinchStart.current || event.touches.length !== 2) return;
+    if (zoomIsLocked || !pinchStart.current || event.touches.length !== 2) return;
     event.preventDefault();
     const [first, second] = [event.touches[0], event.touches[1]];
     const distance = Math.hypot(
@@ -2060,7 +2062,7 @@ export const DiaryWorkspace = () => {
           onTouchEndCapture={handlePinchEnd}
           onTouchCancelCapture={handlePinchEnd}
           onWheel={(event) => {
-            if (tool !== "select" || !event.ctrlKey) return;
+            if (zoomIsLocked || !event.ctrlKey) return;
             event.preventDefault();
             setZoom((current) => Math.round(Math.min(300, Math.max(40, current * Math.exp(-event.deltaY * 0.002)))));
           }}
@@ -2566,9 +2568,15 @@ export const DiaryWorkspace = () => {
           <button aria-expanded={toolPopover === "page"} onClick={() => setToolPopover(toolPopover === "page" ? null : "page")} aria-label="종이와 위젯 설정" title="종이와 위젯 설정"><SlidersHorizontal /></button>
           <button onClick={() => setStickerShelf(!stickerShelf)} aria-label="저장한 스티커" title="저장한 스티커"><Star /></button>
           <button onClick={() => setLayersOpen(!layersOpen)} aria-label="레이어" title="레이어"><Layers /></button>
+          <button
+            aria-pressed={zoomLocked}
+            aria-label={zoomLocked ? "배율 잠금 해제" : "배율 고정"}
+            title={zoomLocked ? "배율 잠금 해제" : "배율 고정"}
+            onClick={() => setZoomLocked((locked) => !locked)}
+          >{zoomLocked ? <Lock /> : <Unlock />}</button>
           <label className="diary-zoom-control">
             <span>{zoom}%</span>
-            <input aria-label="캔버스 확대" type="range" min="40" max="300" step="1" value={zoom} onChange={(event) => setZoom(Number(event.target.value))} />
+            <input aria-label="캔버스 확대" type="range" min="40" max="300" step="1" value={zoom} disabled={zoomIsLocked} onChange={(event) => setZoom(Number(event.target.value))} />
           </label>
           </div>
         </div>

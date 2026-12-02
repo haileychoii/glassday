@@ -740,6 +740,10 @@
   min-width: 56px;
   accent-color: var(--diary-accent);
 }
+.diary-tools .diary-zoom-control input[type="range"]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
 .diary-quick-colors {
   display: flex;
   align-items: center;
