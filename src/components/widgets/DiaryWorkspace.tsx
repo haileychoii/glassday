@@ -11,21 +11,29 @@ import {
 import {
   ArrowDown,
   ArrowUp,
+  Brush,
   Check,
   ChevronLeft,
   ChevronRight,
   ChevronUp,
   ChevronDown,
+  Circle,
   Clock3,
   Copy,
   Eraser,
+  Droplets,
+  Highlighter,
   ImagePlus,
+  Layers,
   MousePointer2,
   Music2,
   Pencil,
+  PencilLine,
   Plus,
   Redo2,
   Smile,
+  SlidersHorizontal,
+  Square,
   Star,
   Sun,
   Trash2,
@@ -366,6 +374,7 @@ export const DiaryWorkspace = () => {
   const [selected, setSelected] = useState<string | null>(null);
   const [multiSelected, setMultiSelected] = useState<string[]>([]);
   const [tool, setTool] = useState<"select" | "pen" | "eraser">("select");
+  const [toolPopover, setToolPopover] = useState<"brush" | "eraser" | "page" | null>(null);
   const [handwritingTarget, setHandwritingTarget] = useState<string | null>(null);
   const [arrangeMode, setArrangeMode] = useState(false);
   const [tray, setTray] = useState(false);
@@ -2203,243 +2212,123 @@ export const DiaryWorkspace = () => {
             <small>위젯을 추가한 뒤 원하는 글꼴로 타이핑하거나, 손필기 도구로 위젯 안에 직접 써보세요.</small>
           </div>
         )}
-        <div className="diary-tools" role="toolbar" aria-label="다꾸 도구">
-          <button
-            aria-pressed={arrangeMode}
-            onClick={() => {
-              setArrangeMode(!arrangeMode);
-              if (arrangeMode) {
-                setMultiSelected([]);
-                setSelected(null);
-              }
-            }}
-            title={arrangeMode ? "배치 완료" : "위젯 배치 편집"}
-          >
-            {arrangeMode ? "완료" : "배치"}
-          </button>
-          {arrangeMode && <i />}
-          <button
-            onClick={undo}
-            disabled={!history.length}
-            aria-label="실행 취소"
-          >
-            <Undo2 />
-          </button>
-          <button
-            onClick={redo}
-            disabled={!future.length}
-            aria-label="다시 실행"
-          >
-            <Redo2 />
-          </button>
+        <div className="diary-tools-shell">
+          {toolPopover && (
+            <div className={`diary-tool-popover diary-${toolPopover}-popover`} role="group" aria-label={`${toolPopover} 설정`}>
+              <div className="diary-popover-head">
+                <strong aria-hidden="true">
+                  {toolPopover === "brush" ? <Pencil /> : toolPopover === "eraser" ? <Eraser /> : <SlidersHorizontal />}
+                </strong>
+                <button aria-label="설정 닫기" onClick={() => setToolPopover(null)}><X /></button>
+              </div>
+              {toolPopover === "brush" && (
+                <>
+                  <div className="diary-brush-types">
+                    {([
+                      ["pen", Pencil],
+                      ["pencil", PencilLine],
+                      ["pastel", Brush],
+                      ["watercolor", Droplets],
+                      ["highlighter", Highlighter],
+                      ["straight", SlidersHorizontal],
+                    ] as const).map(([type, Icon]) => (
+                      <button
+                        key={type}
+                        aria-label={type === "pen" ? "펜" : type === "pencil" ? "연필" : type === "pastel" ? "크레용" : type === "watercolor" ? "수채화" : type === "highlighter" ? "형광펜" : "직선 형광펜"}
+                        title={type === "pen" ? "펜" : type === "pencil" ? "연필" : type === "pastel" ? "크레용" : type === "watercolor" ? "수채화" : type === "highlighter" ? "형광펜" : "직선 형광펜"}
+                        aria-pressed={brushType === type}
+                        onClick={() => {
+                          setBrushType(type);
+                          setTool("pen");
+                          setToolPopover(null);
+                        }}
+                      ><Icon /></button>
+                    ))}
+                  </div>
+                  <div className="diary-brush-options">
+                    {[2, 4, 8].map((size) => (
+                      <button key={size} aria-label={`굵기 ${size}`} aria-pressed={brush === size} onClick={() => setBrush(size)}>
+                        <i style={{ width: size + 3, height: size + 3 }} />
+                      </button>
+                    ))}
+                    <input aria-label="펜 굵기" title="굵기" type="range" min="1" max="24" value={brush} onChange={(event) => setBrush(Number(event.target.value))} />
+                    <button aria-label="필압" title="필압" aria-pressed={pressure} onClick={() => setPressure(!pressure)}><PencilLine /></button>
+                    <button aria-label="둥근 끝" title="둥근 끝" aria-pressed={cap === "round"} onClick={() => setCap("round")}><Circle /></button>
+                    <button aria-label="네모 끝" title="네모 끝" aria-pressed={cap === "butt"} onClick={() => setCap("butt")}><Square /></button>
+                    <input aria-label="브러시 투명도" title="투명도" type="range" min="0.05" max="1" step="0.05" value={opacity} onChange={(event) => setOpacity(Number(event.target.value))} />
+                  </div>
+                </>
+              )}
+              {toolPopover === "eraser" && (
+                <div className="diary-brush-options">
+                  {([
+                    ["stroke", Eraser, "획 지우기"],
+                    ["area", Circle, "닿은 획 지우기"],
+                    ["highlight", Highlighter, "형광펜만 지우기"],
+                  ] as const).map(([mode, Icon, label]) => (
+                    <button key={mode} aria-label={label} title={label} aria-pressed={eraserMode === mode} onClick={() => setEraserMode(mode)}><Icon /></button>
+                  ))}
+                  <input aria-label="지우개 크기" title="크기" type="range" min="1" max="40" value={brush} onChange={(event) => setBrush(Number(event.target.value))} />
+                </div>
+              )}
+              {toolPopover === "page" && (
+                <div className="diary-page-options">
+                  <select aria-label="종이 종류" title="종이 종류" value={page.paper} onChange={(event) => commit({ ...page, paper: event.target.value })}>
+                    <option value="plain">무지</option>
+                    <option value="grid">모눈</option>
+                    <option value="lines">줄노트</option>
+                    <option value="pink">핑크</option>
+                    <option value="cream">크림</option>
+                  </select>
+                  <input aria-label="줄 간격" title="줄 간격" type="range" min="12" max="60" value={page.spacing ?? 30} onChange={(event) => commit({ ...page, spacing: Number(event.target.value) })} />
+                  <input aria-label="줄 농도" title="줄 농도" type="range" min="0" max="0.5" step="0.02" value={page.lineOpacity ?? 0.08} onChange={(event) => commit({ ...page, lineOpacity: Number(event.target.value) })} />
+                  <input aria-label="종이 바탕색" title="종이 바탕색" type="color" value={page.paperColor || (page.dark ? "#252627" : "#fffefb")} onChange={(event) => commit({ ...page, paperColor: event.target.value })} />
+                  <input aria-label="위젯 간격" title="위젯 간격" type="range" min="0" max="28" step="2" value={page.widgetGap ?? 8} onChange={(event) => commit({ ...page, widgetGap: Number(event.target.value) })} />
+                  <input aria-label="위젯 모서리" title="위젯 모서리" type="range" min="0" max="36" step="2" value={page.widgetRadius ?? 20} onChange={(event) => commit({ ...page, widgetRadius: Number(event.target.value) })} />
+                </div>
+              )}
+            </div>
+          )}
+          <div className="diary-tools" role="toolbar" aria-label="다꾸 도구">
+          <button aria-label={arrangeMode ? "배치 완료" : "위젯 배치 편집"} aria-pressed={arrangeMode} title={arrangeMode ? "배치 완료" : "위젯 배치 편집"} onClick={() => {
+            setArrangeMode(!arrangeMode);
+            if (arrangeMode) { setMultiSelected([]); setSelected(null); }
+          }}>{arrangeMode ? <Check /> : <Layers />}</button>
+          <button onClick={undo} disabled={!history.length} aria-label="실행 취소" title="실행 취소"><Undo2 /></button>
+          <button onClick={redo} disabled={!future.length} aria-label="다시 실행" title="다시 실행"><Redo2 /></button>
           <i />
-          <button
-            aria-pressed={tool === "select"}
-            onClick={() => {
-              setTool("select");
-              setHandwritingTarget(null);
-            }}
-            title="선택 / 이동"
-          >
-            <MousePointer2 />
-          </button>
-          <button onClick={() => add("text")} title="글 추가">
-            <Type />
-          </button>
-          <button
-            onClick={() => pickImage()}
-            title="사진 / 내 스티커 추가"
-            disabled={uploading}
-          >
-            <ImagePlus />
-          </button>
-          <button
-            aria-expanded={tray}
-            onClick={() => setTray(!tray)}
-            title="스티커"
-          >
-            <Smile />
-          </button>
+          <button aria-pressed={tool === "select"} onClick={() => { setTool("select"); setHandwritingTarget(null); }} aria-label="선택 / 이동" title="선택 / 이동"><MousePointer2 /></button>
+          <button onClick={() => add("text")} aria-label="글 추가" title="글 추가"><Type /></button>
+          <button onClick={() => pickImage()} aria-label="사진 추가" title="사진 추가" disabled={uploading}><ImagePlus /></button>
+          <button aria-expanded={tray} onClick={() => setTray(!tray)} aria-label="위젯 모음" title="위젯 모음"><Smile /></button>
           <i />
-          <button
-            aria-pressed={tool === "pen"}
-            onClick={() => {
-              setArrangeMode(false);
-              setHandwritingTarget(null);
-              setTool("pen");
-              setSelected(null);
-            }}
-            title="펜"
-          >
-            <Pencil />
+          <button aria-pressed={tool === "pen"} aria-expanded={toolPopover === "brush"} onClick={() => {
+            setArrangeMode(false);
+            setTool("pen");
+            setSelected(null);
+            setToolPopover(toolPopover === "brush" ? null : "brush");
+          }} aria-label="브러시" title="브러시">
+            {brushType === "pastel" ? <Brush /> : brushType === "watercolor" ? <Droplets /> : brushType === "highlighter" || brushType === "straight" ? <Highlighter /> : brushType === "pencil" ? <PencilLine /> : <Pencil />}
           </button>
-          <button
-            aria-pressed={tool === "eraser"}
-            onClick={() => {
-              setArrangeMode(false);
-              setTool("eraser");
-              setSelected(null);
-            }}
-            title="획 지우개"
-          >
-            <Eraser />
-          </button>
-          <select
-            aria-label="브러시 종류"
-            value={brushType}
-            onChange={(e) => {
-              setBrushType(e.target.value);
-              setTool("pen");
-            }}
-          >
-            <option value="pen">펜</option>
-            <option value="pencil">연필</option>
-            <option value="pastel">크레용</option>
-            <option value="watercolor">워터 브러시 · 반투명</option>
-            <option value="highlighter">형광펜</option>
-            <option value="straight">직선 형광펜</option>
-          </select>
-          <label className="diary-tool-option">
-            <input
-              type="checkbox"
-              checked={pressure}
-              onChange={(e) => setPressure(e.target.checked)}
-            />
-            필압
-          </label>
-          <label className="diary-tool-option">
-            투명도
-            <input
-              aria-label="브러시 투명도"
-              type="range"
-              min="0.05"
-              max="1"
-              step="0.05"
-              value={opacity}
-              onChange={(e) => setOpacity(Number(e.target.value))}
-            />
-          </label>
-          <select
-            aria-label="획 끝 모양"
-            value={cap}
-            onChange={(e) => setCap(e.target.value as "round" | "butt")}
-          >
-            <option value="round">둥근 끝</option>
-            <option value="butt">네모 끝</option>
-          </select>
-          <select
-            aria-label="지우개 모드"
-            value={eraserMode}
-            onChange={(e) => setEraserMode(e.target.value)}
-          >
-            <option value="stroke">획 지우기</option>
-            <option value="area">닿은 획 지우기</option>
-            <option value="highlight">형광펜만</option>
-          </select>
-          <input
-            type="range"
-            min="1"
-            max="24"
-            value={brush}
-            onChange={(e) => setBrush(Number(e.target.value))}
-            aria-label="펜 굵기"
-          />
-          <input
-            type="color"
-            value={color}
-            onChange={(e) => setColor(e.target.value)}
-            aria-label="펜 색상"
-          />
-          <select
-            aria-label="종이 종류"
-            value={page.paper}
-            onChange={(e) => commit({ ...page, paper: e.target.value })}
-          >
-            <option value="plain">무지</option>
-            <option value="grid">모눈</option>
-            <option value="lines">줄노트</option>
-            <option value="pink">핑크</option>
-            <option value="cream">크림</option>
-          </select>
-          <label className="diary-tool-option">
-            줄 간격
-            <input
-              aria-label="노트 줄 간격"
-              type="range"
-              min="12"
-              max="60"
-              value={page.spacing ?? 30}
-              onChange={(e) =>
-                commit({ ...page, spacing: Number(e.target.value) })
-              }
-            />
-          </label>
-          <label className="diary-tool-option">
-            줄 농도
-            <input
-              aria-label="노트 줄 농도"
-              type="range"
-              min="0"
-              max="0.5"
-              step="0.02"
-              value={page.lineOpacity ?? 0.08}
-              onChange={(e) =>
-                commit({ ...page, lineOpacity: Number(e.target.value) })
-              }
-            />
-          </label>
-          <label className="diary-tool-option">
-            위젯 간격
-            <input
-              aria-label="페이지별 위젯 간격"
-              type="range"
-              min="0"
-              max="28"
-              step="2"
-              value={page.widgetGap ?? 8}
-              onChange={(e) =>
-                commit({ ...page, widgetGap: Number(e.target.value) })
-              }
-            />
-          </label>
-          <label className="diary-tool-option">
-            모서리
-            <input
-              aria-label="페이지별 위젯 모서리 둥글기"
-              type="range"
-              min="0"
-              max="36"
-              step="2"
-              value={page.widgetRadius ?? 20}
-              onChange={(e) =>
-                commit({ ...page, widgetRadius: Number(e.target.value) })
-              }
-            />
-          </label>
-          <input
-            aria-label="종이 바탕색"
-            type="color"
-            value={page.paperColor || (page.dark ? "#252627" : "#fffefb")}
-            onChange={(e) => commit({ ...page, paperColor: e.target.value })}
-          />
-          <button
-            onClick={() => setStickerShelf(!stickerShelf)}
-            title="저장한 스티커"
-          >
-            ★
-          </button>
-          <button onClick={() => setLayersOpen(!layersOpen)} title="레이어">
-            레이어
-          </button>
-          <select
-            aria-label="캔버스 확대"
-            value={zoom}
-            onChange={(e) => setZoom(Number(e.target.value))}
-          >
+          <button aria-pressed={tool === "eraser"} aria-expanded={toolPopover === "eraser"} onClick={() => {
+            setArrangeMode(false);
+            setTool("eraser");
+            setSelected(null);
+            setToolPopover(toolPopover === "eraser" ? null : "eraser");
+          }} aria-label="지우개" title="지우개"><Eraser /></button>
+          <div className="diary-quick-colors" role="group" aria-label="빠른 색상">
+            {swatches.map((swatch) => <button key={swatch} aria-label={`색상 ${swatch}`} aria-pressed={color === swatch} style={{ backgroundColor: swatch }} onClick={() => setColor(swatch)} />)}
+          </div>
+          <input className="diary-quick-color-picker" type="color" value={color} onChange={(event) => setColor(event.target.value)} aria-label="직접 색 선택" title="직접 색 선택" />
+          <button aria-expanded={toolPopover === "page"} onClick={() => setToolPopover(toolPopover === "page" ? null : "page")} aria-label="종이와 위젯 설정" title="종이와 위젯 설정"><SlidersHorizontal /></button>
+          <button onClick={() => setStickerShelf(!stickerShelf)} aria-label="저장한 스티커" title="저장한 스티커"><Star /></button>
+          <button onClick={() => setLayersOpen(!layersOpen)} aria-label="레이어" title="레이어"><Layers /></button>
+          <select aria-label="캔버스 확대" value={zoom} onChange={(event) => setZoom(Number(event.target.value))}>
             <option value={100}>100%</option>
             <option value={150}>150%</option>
             <option value={200}>200%</option>
           </select>
+          </div>
         </div>
         <input
           ref={fileRef}
