@@ -136,6 +136,8 @@ type DiarySnapshot = { book: Book; habits: DiaryHabit[] };
 const EMPTY: Book = {};
 const EMPTY_HABITS: DiaryHabit[] = [];
 const PAPER_WIDTH = 900;
+const GRID_COLUMNS = 8;
+const GRID_CELL = PAPER_WIDTH / GRID_COLUMNS;
 const DEFAULT_LAYER_ID = "layer-1";
 const makeDefaultLayer = (): DiaryLayer => ({
   id: DEFAULT_LAYER_ID,
@@ -275,26 +277,19 @@ function findWidgetPosition(
   pageHeight: number,
   gap: number,
 ) {
-  const cell = PAPER_WIDTH / 8;
+  const cell = GRID_CELL;
+  const inset = gap / 2;
   const items = pieces.filter((piece) => piece.kind !== "ink");
-  const positions = (limit: number, size: number, edges: number[]) =>
-    [...new Set([
-      8,
-      ...Array.from({ length: Math.ceil(limit / cell) }, (_, i) => i * cell),
-      ...edges,
-      limit - size - 8,
-    ])]
-      .filter((value) => value >= 8 && value + size <= limit - 8)
-      .sort((a, b) => a - b);
+  const positions = (limit: number, size: number) =>
+    Array.from({ length: Math.ceil(limit / cell) }, (_, index) => index * cell + inset)
+      .filter((value) => value + size <= limit - inset);
   const ys = positions(
     pageHeight,
     height,
-    items.map((piece) => piece.y + piece.h + gap),
   );
   const xs = positions(
     PAPER_WIDTH,
     width,
-    items.map((piece) => piece.x + piece.w + gap),
   );
   for (const y of ys) {
     for (const x of xs) {
@@ -312,7 +307,7 @@ function findWidgetPosition(
     (max, piece) => Math.max(max, piece.y + piece.h),
     0,
   );
-  return { x: 8, y: Math.max(8, Math.ceil((bottom + gap) / cell) * cell) };
+  return { x: inset, y: Math.max(inset, Math.ceil((bottom + inset) / cell) * cell + inset) };
 }
 function createPiece(
   kind: Kind,
@@ -347,7 +342,12 @@ function createPiece(
         }
       : {}),
   };
-  if (layoutWidgetKinds.includes(kind))
+  if (layoutWidgetKinds.includes(kind)) {
+    const cell = GRID_CELL;
+    const spanSize = (size: number) =>
+      Math.max(cell - widgetGap, Math.round((size + widgetGap) / GRID_CELL) * GRID_CELL - widgetGap);
+    piece.w = Math.min(PAPER_WIDTH - widgetGap, spanSize(piece.w));
+    piece.h = Math.max(GRID_CELL - widgetGap, spanSize(piece.h));
     Object.assign(
       piece,
       findWidgetPosition(
@@ -358,6 +358,7 @@ function createPiece(
         widgetGap,
       ),
     );
+  }
   return piece;
 }
 function initialBook(): Book {
@@ -1136,17 +1137,28 @@ export const DiaryWorkspace = () => {
       pieces: page.pieces.map((item) =>
         finishedGesture.moving.some((origin) => origin.id === item.id) &&
         gridKinds.includes(item.kind)
-          ? {
-              ...item,
-              x: Math.max(
-                0,
-                Math.min(
-                  PAPER_WIDTH - item.w,
-                  Math.round(item.x / 112.5) * 112.5,
-                ),
-              ),
-              y: Math.max(0, Math.round(item.y / 112.5) * 112.5),
-            }
+          ? (() => {
+              const gap = page.widgetGap ?? 8;
+              const inset = gap / 2;
+              const x = Math.max(inset, Math.min(
+                PAPER_WIDTH - item.w - inset,
+                Math.round((item.x - inset) / GRID_CELL) * GRID_CELL + inset,
+              ));
+              const y = Math.max(inset, Math.min(
+                page.height - item.h - inset,
+                Math.round((item.y - inset) / GRID_CELL) * GRID_CELL + inset,
+              ));
+              if (finishedGesture.mode !== "resize") return { ...item, x, y };
+              const maxWidth = Math.max(GRID_CELL - gap, Math.floor((PAPER_WIDTH - x - inset) / GRID_CELL) * GRID_CELL - gap);
+              const maxHeight = Math.max(GRID_CELL - gap, Math.floor((page.height - y - inset) / GRID_CELL) * GRID_CELL - gap);
+              return {
+                ...item,
+                x,
+                y,
+                w: Math.min(maxWidth, Math.max(GRID_CELL - gap, Math.round((item.w + gap) / GRID_CELL) * GRID_CELL - gap)),
+                h: Math.min(maxHeight, Math.max(GRID_CELL - gap, Math.round((item.h + gap) / GRID_CELL) * GRID_CELL - gap)),
+              };
+            })()
           : item,
       ),
     };
@@ -2064,7 +2076,7 @@ export const DiaryWorkspace = () => {
           <div
             ref={paperRef}
             key={currentPageKey}
-            className={`diary-paper diary-paper--${page.paper} tool-${tool} page-flow-${dailyPageFlow}`}
+            className={`diary-paper diary-paper--${page.paper} tool-${tool} page-flow-${dailyPageFlow} ${arrangeMode ? "is-arranging" : ""}`}
             style={
               {
                 aspectRatio: "1 / 1",
