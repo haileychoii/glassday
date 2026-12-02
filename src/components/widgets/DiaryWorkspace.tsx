@@ -374,7 +374,7 @@ export const DiaryWorkspace = () => {
   const [selected, setSelected] = useState<string | null>(null);
   const [multiSelected, setMultiSelected] = useState<string[]>([]);
   const [tool, setTool] = useState<"select" | "pen" | "eraser">("select");
-  const [toolPopover, setToolPopover] = useState<"brush" | "eraser" | "page" | null>(null);
+  const [toolPopover, setToolPopover] = useState<"pen" | "highlighter" | "brush" | "eraser" | "page" | null>(null);
   const [handwritingTarget, setHandwritingTarget] = useState<string | null>(null);
   const [arrangeMode, setArrangeMode] = useState(false);
   const [tray, setTray] = useState(false);
@@ -847,12 +847,12 @@ export const DiaryWorkspace = () => {
       color,
       style: brushType,
       opacity:
-        brushType === "highlighter" || brushType === "straight"
+        brushType === "highlighter" || brushType === "straight" || brushType === "watercolor"
           ? opacity
-          : brushType === "watercolor"
-            ? 0.22
-            : brushType === "pencil"
-              ? 0.65
+          : brushType === "pencil"
+            ? 0.65
+            : brushType === "pastel"
+              ? 0.85
               : 1,
       cap,
       size:
@@ -2202,25 +2202,23 @@ export const DiaryWorkspace = () => {
             <div className={`diary-tool-popover diary-${toolPopover}-popover`} role="group" aria-label={`${toolPopover} 설정`}>
               <div className="diary-popover-head">
                 <strong aria-hidden="true">
-                  {toolPopover === "brush" ? <Pencil /> : toolPopover === "eraser" ? <Eraser /> : <SlidersHorizontal />}
+                  {toolPopover === "pen" ? <Pencil /> : toolPopover === "highlighter" ? <Highlighter /> : toolPopover === "brush" ? <Brush /> : toolPopover === "eraser" ? <Eraser /> : <SlidersHorizontal />}
                 </strong>
                 <button aria-label="설정 닫기" onClick={() => setToolPopover(null)}><X /></button>
               </div>
-              {toolPopover === "brush" && (
+              {(["pen", "highlighter", "brush"] as const).includes(toolPopover as "pen" | "highlighter" | "brush") && (
                 <>
                   <div className="diary-brush-types">
-                    {([
-                      ["pen", Pencil],
-                      ["pencil", PencilLine],
-                      ["pastel", Brush],
-                      ["watercolor", Droplets],
-                      ["highlighter", Highlighter],
-                      ["straight", SlidersHorizontal],
-                    ] as const).map(([type, Icon]) => (
+                    {(toolPopover === "pen"
+                      ? [["pen", Pencil, "펜"], ["pencil", PencilLine, "연필"]] as const
+                      : toolPopover === "highlighter"
+                        ? [["highlighter", Highlighter, "형광펜"], ["straight", SlidersHorizontal, "직선 형광펜"]] as const
+                        : [["pastel", Brush, "오일 파스텔"], ["watercolor", Droplets, "워터컬러 브러시"]] as const
+                    ).map(([type, Icon, label]) => (
                       <button
                         key={type}
-                        aria-label={type === "pen" ? "펜" : type === "pencil" ? "연필" : type === "pastel" ? "크레용" : type === "watercolor" ? "수채화" : type === "highlighter" ? "형광펜" : "직선 형광펜"}
-                        title={type === "pen" ? "펜" : type === "pencil" ? "연필" : type === "pastel" ? "크레용" : type === "watercolor" ? "수채화" : type === "highlighter" ? "형광펜" : "직선 형광펜"}
+                        aria-label={label}
+                        title={label}
                         aria-pressed={brushType === type}
                         onClick={() => {
                           setBrushType(type);
@@ -2237,10 +2235,16 @@ export const DiaryWorkspace = () => {
                       </button>
                     ))}
                     <input aria-label="펜 굵기" title="굵기" type="range" min="1" max="24" value={brush} onChange={(event) => setBrush(Number(event.target.value))} />
-                    <button aria-label="필압" title="필압" aria-pressed={pressure} onClick={() => setPressure(!pressure)}><PencilLine /></button>
-                    <button aria-label="둥근 끝" title="둥근 끝" aria-pressed={cap === "round"} onClick={() => setCap("round")}><Circle /></button>
-                    <button aria-label="네모 끝" title="네모 끝" aria-pressed={cap === "butt"} onClick={() => setCap("butt")}><Square /></button>
-                    <input aria-label="브러시 투명도" title="투명도" type="range" min="0.05" max="1" step="0.05" value={opacity} onChange={(event) => setOpacity(Number(event.target.value))} />
+                    {toolPopover !== "highlighter" && (
+                      <button aria-label="필압" title="필압" aria-pressed={pressure} onClick={() => setPressure(!pressure)}><PencilLine /></button>
+                    )}
+                    {toolPopover !== "brush" && <>
+                      <button aria-label="둥근 끝" title="둥근 끝" aria-pressed={cap === "round"} onClick={() => setCap("round")}><Circle /></button>
+                      <button aria-label="네모 끝" title="네모 끝" aria-pressed={cap === "butt"} onClick={() => setCap("butt")}><Square /></button>
+                    </>}
+                    {toolPopover !== "pen" && (
+                      <input aria-label={toolPopover === "brush" ? "브러시 투명도" : "형광펜 투명도"} title="투명도" type="range" min="0.05" max="1" step="0.05" value={opacity} onChange={(event) => setOpacity(Number(event.target.value))} />
+                    )}
                   </div>
                 </>
               )}
@@ -2301,13 +2305,32 @@ export const DiaryWorkspace = () => {
           <button onClick={() => pickImage()} aria-label="사진 추가" title="사진 추가" disabled={uploading}><ImagePlus /></button>
           <button aria-expanded={tray} onClick={() => setTray(!tray)} aria-label="위젯 모음" title="위젯 모음"><Smile /></button>
           <i />
-          <button aria-pressed={tool === "pen"} aria-expanded={toolPopover === "brush"} onClick={() => {
+          <button aria-pressed={tool === "pen" && ["pen", "pencil"].includes(brushType)} aria-expanded={toolPopover === "pen"} onClick={() => {
             setArrangeMode(false);
             setTool("pen");
             setSelected(null);
+            setBrushType((current) => ["pen", "pencil"].includes(current) ? current : "pen");
+            setToolPopover(toolPopover === "pen" ? null : "pen");
+          }} aria-label="펜 도구 옵션" title="펜">
+            <Pencil />
+          </button>
+          <button aria-pressed={tool === "pen" && ["highlighter", "straight"].includes(brushType)} aria-expanded={toolPopover === "highlighter"} onClick={() => {
+            setArrangeMode(false);
+            setTool("pen");
+            setSelected(null);
+            setBrushType((current) => ["highlighter", "straight"].includes(current) ? current : "highlighter");
+            setToolPopover(toolPopover === "highlighter" ? null : "highlighter");
+          }} aria-label="형광펜 옵션" title="형광펜">
+            <Highlighter />
+          </button>
+          <button aria-pressed={tool === "pen" && ["pastel", "watercolor"].includes(brushType)} aria-expanded={toolPopover === "brush"} onClick={() => {
+            setArrangeMode(false);
+            setTool("pen");
+            setSelected(null);
+            setBrushType((current) => ["pastel", "watercolor"].includes(current) ? current : "pastel");
             setToolPopover(toolPopover === "brush" ? null : "brush");
-          }} aria-label="브러시" title="브러시">
-            {brushType === "pastel" ? <Brush /> : brushType === "watercolor" ? <Droplets /> : brushType === "highlighter" || brushType === "straight" ? <Highlighter /> : brushType === "pencil" ? <PencilLine /> : <Pencil />}
+          }} aria-label="붓 옵션" title="붓">
+            <Brush />
           </button>
           <button aria-pressed={tool === "eraser"} aria-expanded={toolPopover === "eraser"} onClick={() => {
             setArrangeMode(false);
