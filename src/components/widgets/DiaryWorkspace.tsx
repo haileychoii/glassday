@@ -1165,7 +1165,9 @@ export const DiaryWorkspace = () => {
           ? Math.max(0.05, Math.min(1, sample.pressure || 0.5))
           : 0.5;
         const next = [sx, sy, samplePressure];
-        points = brushType === "straight" ? [points[0], next] : [...points, next];
+        // Keep every sampled point for brushes; only the explicit straight
+        // style may collapse a path to its endpoints.
+        points = g.original.style === "straight" ? [points[0], next] : [...points, next];
         paintLiveInkTo(g.original, x, y, samplePressure);
       }
       g.original = { ...g.original, points };
@@ -2272,8 +2274,10 @@ export const DiaryWorkspace = () => {
                 : getStroke(inkPoints, {
                     size: p.size,
                     thinning: p.pressureSensitive ? (p.style === "pencil" ? 0.72 : 0.62) : 0,
-                    smoothing: p.style === "pen" ? 0.9 : p.style === "watercolor" ? 0.72 : 0.82,
-                    streamline: p.style === "pen" ? 0.68 : 0.48,
+                    smoothing: 0.88,
+                    // Streamline trails the pointer; zero keeps the saved
+                    // stroke aligned with the live stroke.
+                    streamline: 0,
                     simulatePressure: false,
                     last: true,
                     start: { cap: true, taper: false },
@@ -2311,14 +2315,14 @@ export const DiaryWorkspace = () => {
                   {(p.style === "pastel" || p.style === "pencil" || isWash) && <defs>
                     {p.style === "pencil" && <filter id={`diary-pencil-${p.id}`} x="-12%" y="-12%" width="124%" height="124%" colorInterpolationFilters="sRGB">
                       <feTurbulence type="fractalNoise" baseFrequency="0.12 0.24" numOctaves="3" seed="12" result="graphite-grain" />
-                      <feDisplacementMap in="SourceGraphic" in2="graphite-grain" scale={Math.max(0.6, p.size * 0.1)} xChannelSelector="R" yChannelSelector="G" result="graphite-edge" />
+                      <feDisplacementMap in="SourceGraphic" in2="graphite-grain" scale={Math.max(0.2, p.size * 0.025)} xChannelSelector="R" yChannelSelector="G" result="graphite-edge" />
                       <feColorMatrix in="graphite-grain" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.46 0 0 0 0.48" result="paper-tooth-mask" />
                       <feComposite in="graphite-edge" in2="paper-tooth-mask" operator="in" />
                     </filter>}
                     {isWash && <filter id={`diary-watercolor-${p.id}`} x="-18%" y="-18%" width="136%" height="136%" colorInterpolationFilters="sRGB">
                       <feTurbulence type="fractalNoise" baseFrequency="0.075 0.16" numOctaves="3" seed="8" result="pigment-grain" />
-                      <feDisplacementMap in="SourceGraphic" in2="pigment-grain" scale={Math.max(0.8, p.size * 0.13)} xChannelSelector="R" yChannelSelector="G" result="soft-edge" />
-                      <feGaussianBlur in="soft-edge" stdDeviation={Math.max(0.22, p.size * 0.018)} result="soft-wash" />
+                      <feDisplacementMap in="SourceGraphic" in2="pigment-grain" scale={Math.max(0.2, p.size * 0.035)} xChannelSelector="R" yChannelSelector="G" result="soft-edge" />
+                      <feGaussianBlur in="soft-edge" stdDeviation={Math.max(0.12, p.size * 0.006)} result="soft-wash" />
                       <feColorMatrix in="pigment-grain" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.34 0 0 0 0.62" result="paper-grain-mask" />
                       <feComposite in="soft-wash" in2="paper-grain-mask" operator="in" />
                     </filter>}
@@ -2618,7 +2622,7 @@ export const DiaryWorkspace = () => {
                     {(toolPopover === "pen"
                       ? [["pen", PenTool, "펜"], ["pencil", Pencil, "연필"]] as const
                       : toolPopover === "highlighter"
-                        ? [["highlighter", Highlighter, "형광펜"], ["straight", SlidersHorizontal, "직선 형광펜"]] as const
+                      ? [["highlighter", Highlighter, "형광펜"]] as const
                         : [["pastel", Brush, "오일 파스텔"], ["watercolor", Droplets, "워터컬러 브러시"]] as const
                     ).map(([type, Icon, label]) => (
                       <button
