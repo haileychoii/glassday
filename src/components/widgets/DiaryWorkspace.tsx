@@ -498,7 +498,7 @@ export const DiaryWorkspace = () => {
   const toolDragPointer = useRef<number | null>(null);
   const [brushType, setBrushType] = useState("pen");
   const [pressure, setPressure] = useState(true);
-  const [opacity, setOpacity] = useState(0.72);
+  const [opacity, setOpacity] = useState(1);
   const [cap, setCap] = useState<"round" | "butt">("round");
   const [eraserMode, setEraserMode] = useState("stroke");
   const { value: stickers, setValue: setStickers } = useLocalStorage<Piece[]>(
@@ -2414,7 +2414,7 @@ export const DiaryWorkspace = () => {
                       points={inkCenterline}
                       stroke={p.color}
                       strokeWidth={p.size * 2.25}
-                      opacity={p.opacity ?? 0.45}
+                      opacity={p.opacity ?? 1}
                       fill="none"
                       strokeLinecap={p.cap ?? "round"}
                       strokeLinejoin="round"
@@ -2424,7 +2424,7 @@ export const DiaryWorkspace = () => {
                       d={smoothInkCenterline}
                       stroke={p.color}
                       strokeWidth={p.size * 2.25}
-                      opacity={p.opacity ?? 0.45}
+                      opacity={p.opacity ?? 1}
                       fill="none"
                       strokeLinecap={p.cap ?? "round"}
                       strokeLinejoin="round"
@@ -2432,11 +2432,11 @@ export const DiaryWorkspace = () => {
                       onPointerDown={(e) => eraseInkPointer(e, p)}
                     />
                   ) : <>
-                    {isWash && <path d={inkPath} fill={p.color} opacity={(p.opacity ?? 0.72) * 0.38} filter={`url(#diary-watercolor-${p.id})`} style={{ mixBlendMode: "multiply" }} />}
+                    {isWash && <path d={inkPath} fill={p.color} opacity={(p.opacity ?? 1) * 0.22} filter={`url(#diary-watercolor-${p.id})`} style={{ mixBlendMode: "multiply" }} />}
                     <path
                       d={inkPath}
                       fill={p.color}
-                      opacity={isWash ? (p.opacity ?? 0.72) * 0.78 : (p.opacity ?? 1)}
+                      opacity={p.opacity ?? 1}
                       filter={isWash ? `url(#diary-watercolor-${p.id})` : p.style === "pastel" ? `url(#diary-crayon-${p.id})` : p.style === "pencil" ? `url(#diary-pencil-${p.id})` : undefined}
                       style={{ ...(isWash ? { mixBlendMode: "multiply" as const } : {}), pointerEvents: tool === "eraser" ? "visiblePainted" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
                       onPointerDown={(e) => eraseInkPointer(e, p)}
