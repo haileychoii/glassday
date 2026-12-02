@@ -242,8 +242,15 @@ export const FloatingWindow = ({
       const entry = entries[0];
       if (!entry) return;
 
-      const nextWidth = Math.round(entry.contentRect.width);
-      const nextHeight = Math.round(entry.contentRect.height);
+      /* The inline width/height are border-box dimensions. Reading contentRect
+         (which excludes the border) and writing it back made the window shrink
+         by its border on every observer pass after a resize. */
+      const borderBox = Array.isArray(entry.borderBoxSize)
+        ? entry.borderBoxSize[0]
+        : entry.borderBoxSize;
+      const bounds = windowRef.current?.getBoundingClientRect();
+      const nextWidth = Math.round(borderBox?.inlineSize ?? bounds?.width ?? entry.contentRect.width);
+      const nextHeight = Math.round(borderBox?.blockSize ?? bounds?.height ?? entry.contentRect.height);
       const isViewportConstrained =
         window.innerWidth - 24 < minWidth || window.innerHeight - 24 < minHeight;
 
