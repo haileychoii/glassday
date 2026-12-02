@@ -192,7 +192,7 @@ const defaults: Partial<Record<Kind, Partial<Piece>>> = {
     size: 25,
     style: "handwriting",
   },
-  photo: { text: "a little moment", w: 320, h: 360, style: "polaroid" },
+  photo: { text: "a little moment", w: 320, h: 360, style: "rounded" },
   music: {
     text: "오늘의 노래",
     detail: "아티스트",
