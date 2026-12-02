@@ -3412,3 +3412,94 @@ body.theme-retro .career-floating-window {
   }
   body:has(.mobile-layout) .career-floating-window .career-document-download { font-size: 12px; }
 }
+
+/* Career toolbar and application deadline placement. The status is one native
+   combo box at the end of the List/Board rail; each application keeps only its
+   compact D-day badge beside the company title. */
+.career-filter-row {
+  align-items: center;
+}
+
+.career-status-filter-select {
+  box-sizing: border-box;
+  flex: 0 1 136px;
+  width: clamp(104px, 40cqw, 136px);
+  min-width: 96px;
+  max-width: 136px;
+  height: var(--career-control-height);
+  margin-left: auto;
+  padding: 0 8px;
+  color: hsl(var(--foreground) / 0.86);
+  background: var(--gd-control-bg);
+  border: 1px solid var(--gd-control-border);
+  border-radius: var(--gd-radius-control);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.career-status-filter-select:focus-visible {
+  outline: 2px solid hsl(var(--ring) / 0.72);
+  outline-offset: 2px;
+}
+
+.career-list-title-row {
+  display: flex !important;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.career-list-title {
+  flex: 1 1 auto;
+}
+
+.career-dday-pill {
+  flex: 0 0 auto;
+  max-width: 44%;
+  padding: 4px 7px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@container career-widget (max-width: 720px) {
+  .career-filter-row {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between;
+    overflow: hidden !important;
+  }
+
+  .career-view-toggle {
+    margin-right: 0 !important;
+    flex: 0 0 auto !important;
+  }
+
+  .career-status-filter-select {
+    flex: 0 1 128px !important;
+    width: clamp(96px, 40cqw, 128px) !important;
+    min-width: 96px !important;
+    max-width: 128px !important;
+    height: 27px !important;
+    font-size: 9px !important;
+  }
+
+  .career-list-title-row {
+    align-items: flex-start !important;
+    gap: 4px !important;
+  }
+
+  .career-dday-pill {
+    max-width: 40% !important;
+    min-height: 22px !important;
+    padding: 3px 6px !important;
+    font-size: 8.5px !important;
+  }
+
+  .career-board-card .career-list-top {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+  }
+}

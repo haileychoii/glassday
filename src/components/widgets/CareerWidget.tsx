@@ -1160,16 +1160,18 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                 <strong>{item.company}</strong>
                 <span>{item.role}</span>
               </div>
+              {nextSchedule && (
+                <span
+                  className={`career-dday-pill ${ddayTone}`}
+                  title={`${nextSchedule.label} · ${getDdayLabel(nextSchedule.date)}`}
+                >
+                  {getDdayLabel(nextSchedule.date)}
+                </span>
+              )}
             </div>
           </div>
 
           <div className="career-list-side">
-            <span className={`career-dday-pill ${ddayTone}`}>
-              {nextSchedule
-                ? `${nextSchedule.label} · ${getDdayLabel(nextSchedule.date)}`
-                : "No date"}
-            </span>
-
             <button
               type="button"
               onClick={(event) => {
@@ -1347,7 +1349,8 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
           </div>
         </div>
 
-        {/* Figma Component Sets: View Toggle + Status Filter Chip variants */}
+        {/* View selector stays left; the single compact status filter occupies
+            the right edge so long status labels never wrap into extra rows. */}
         <div className="career-filter-row">
           <div className="career-view-toggle">
             <button
@@ -1375,16 +1378,20 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
             </button>
           </div>
 
-          {(["All", ...statusOptions] as const).map((status) => (
-            <button
-              key={status}
-              type="button"
-              onClick={() => setStatusFilter(status)}
-              className={`career-filter-pill ${statusFilter === status ? "is-active" : ""}`}
-            >
-              {status}
-            </button>
-          ))}
+          <select
+            className="career-status-filter-select"
+            value={statusFilter}
+            onChange={(event) =>
+              setStatusFilter(event.target.value as CareerStatus | "All")
+            }
+            aria-label="지원 상태 필터"
+          >
+            {(["All", ...statusOptions] as const).map((status) => (
+              <option key={status} value={status}>
+                {status === "All" ? "All statuses" : status}
+              </option>
+            ))}
+          </select>
         </div>
 
         {/* Scroll Container: List View / Application Card instances */}
