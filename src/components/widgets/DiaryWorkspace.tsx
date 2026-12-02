@@ -46,6 +46,7 @@ import {
   Unlock,
   X,
 } from "lucide-react";
+import { getStroke } from "perfect-freehand";
 import { useDashboardData } from "../../context/DashboardDataContext";
 import { DiaryImageEditor } from "./DiaryImageEditor";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
@@ -90,6 +91,7 @@ type Piece = {
   points?: number[][];
   opacity?: number;
   cap?: "round" | "butt";
+  pressureSensitive?: boolean;
   locked?: boolean;
   favorite?: boolean;
   targetId?: string;
@@ -775,6 +777,15 @@ export const DiaryWorkspace = () => {
       y: ((event.clientY - bounds.top) * PAPER_WIDTH) / bounds.width,
     };
   };
+  const eraseInkPointer = (event: ReactPointerEvent<SVGElement>, piece: Piece) => {
+    if (
+      tool !== "eraser" ||
+      piece.locked ||
+      (eraserMode === "highlight" && !["highlighter", "straight"].includes(piece.style))
+    ) return;
+    event.stopPropagation();
+    commit({ ...page, pieces: page.pieces.filter((item) => item.id !== piece.id) });
+  };
   const handlePinchStart = (event: ReactTouchEvent<HTMLDivElement>) => {
     if (event.touches.length !== 2) return;
     const [first, second] = [event.touches[0], event.touches[1]];
@@ -946,6 +957,9 @@ export const DiaryWorkspace = () => {
     const p = target
       ? { x: absolute.x - target.x, y: absolute.y - target.y }
       : absolute;
+    const pointPressure = pressure && event.pointerType === "pen"
+      ? Math.max(0.05, Math.min(1, event.pressure || 0.5))
+      : 0.5;
     const piece: Piece = {
       ...createPiece("ink", 0),
       x: target?.x ?? 0,
@@ -965,14 +979,11 @@ export const DiaryWorkspace = () => {
               ? 0.85
               : 1,
       cap,
-      size:
-        brush *
-        (pressure && event.pointerType === "pen"
-          ? Math.max(0.2, event.pressure) * 2
-          : 1),
+      pressureSensitive: pressure && event.pointerType === "pen",
+      size: brush,
       points: [
-        [p.x, p.y],
-        [p.x, p.y],
+        [p.x, p.y, pointPressure],
+        [p.x, p.y, pointPressure],
       ],
     };
     gesture.current = {
@@ -1004,12 +1015,16 @@ export const DiaryWorkspace = () => {
       const local = target ? [p.x - target.x, p.y - target.y] : [p.x, p.y];
       const last = g.original.points!.at(-1)!;
       if (Math.hypot(last[0] - local[0], last[1] - local[1]) < 1) return;
+      const pointPressure = g.original.pressureSensitive
+        ? Math.max(0.05, Math.min(1, event.pressure || 0.5))
+        : 0.5;
+      const nextPoint = [local[0], local[1], pointPressure];
       g.original = {
         ...g.original,
         points:
           brushType === "straight"
-            ? [g.original.points![0], local]
-            : [...g.original.points!, local],
+            ? [g.original.points![0], nextPoint]
+            : [...g.original.points!, nextPoint],
       };
       commit(
         {
@@ -2063,6 +2078,25 @@ export const DiaryWorkspace = () => {
               const layer = pageLayers[layerIndex] ?? pageLayers[0];
               if (!layer.visible) return null;
               const layerZIndex = Math.max(0, layerIndex) * (page.pieces.length + 1) + page.pieces.indexOf(p) + 1;
+              const inkPoints = p.points ?? [];
+              const inkCenterline = inkPoints.map(([x, y]) => `${x},${y}`).join(" ");
+              const inkOutline = p.kind !== "ink" || p.style === "highlighter" || p.style === "straight"
+                ? []
+                : getStroke(inkPoints, {
+                    size: p.size,
+                    thinning: p.pressureSensitive ? (p.style === "pencil" ? 0.9 : 0.62) : 0,
+                    smoothing: p.style === "watercolor" ? 0.55 : 0.72,
+                    streamline: 0.35,
+                    simulatePressure: false,
+                    last: true,
+                    start: { cap: true, taper: false },
+                    end: { cap: true, taper: false },
+                  });
+              const inkPath = inkOutline.length
+                ? `M ${inkOutline.map(([x, y]) => `${x} ${y}`).join(" L ")} Z`
+                : "";
+              const isWash = p.style === "watercolor";
+              const isTextureBrush = p.style === "pastel" || p.style === "pencil";
               return p.kind === "ink" ? (
                 <svg
                   key={p.id}
@@ -2083,42 +2117,48 @@ export const DiaryWorkspace = () => {
                       : { zIndex: layerZIndex };
                   })()}
                 >
-                  <polyline
-                    points={p.points?.map((v) => v.join(",")).join(" ")}
-                    stroke={p.color}
-                    strokeWidth={p.size}
-                    opacity={p.opacity ?? 1}
-                    strokeDasharray={
-                      p.style === "pencil"
-                        ? "1 0.7"
-                        : p.style === "pastel"
-                          ? "2 0.5"
-                          : undefined
-                    }
-                    fill="none"
-                    strokeLinecap={p.cap ?? "round"}
-                    strokeLinejoin="round"
-                    style={{
-                      pointerEvents: tool === "eraser" ? "stroke" : "none",
-                      cursor: tool === "eraser" ? "crosshair" : "inherit",
-                    }}
-                    onPointerDown={(e) => {
-                      if (
-                        tool === "eraser" &&
-                        !p.locked &&
-                        (eraserMode !== "highlight" ||
-                          ["highlighter", "straight"].includes(p.style))
-                      ) {
-                        e.stopPropagation();
-                        commit({
-                          ...page,
-                          pieces: page.pieces.filter(
-                            (item) => item.id !== p.id,
-                          ),
-                        });
-                      }
-                    }}
-                  />
+                  {isWash && <defs>
+                    <filter id={`diary-wash-${p.id}`} x="-30%" y="-30%" width="160%" height="160%">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.04 0.09" numOctaves="2" seed="7" result="paper-grain" />
+                      <feDisplacementMap in="SourceGraphic" in2="paper-grain" scale={p.size * 0.3} xChannelSelector="R" yChannelSelector="G" result="bleed-edge" />
+                      <feGaussianBlur in="bleed-edge" stdDeviation={Math.max(0.8, p.size * 0.16)} />
+                    </filter>
+                  </defs>}
+                  {(p.style === "highlighter" || p.style === "straight") ? (
+                    <polyline
+                      points={inkCenterline}
+                      stroke={p.color}
+                      strokeWidth={p.size * 2.25}
+                      opacity={p.opacity ?? 0.45}
+                      fill="none"
+                      strokeLinecap={p.cap ?? "round"}
+                      strokeLinejoin="round"
+                      style={{ pointerEvents: tool === "eraser" ? "stroke" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
+                      onPointerDown={(e) => eraseInkPointer(e, p)}
+                    />
+                  ) : <>
+                    {isWash && <path d={inkPath} fill={p.color} opacity={(p.opacity ?? 0.45) * 0.42} filter={`url(#diary-wash-${p.id})`} />}
+                    <path
+                      d={inkPath}
+                      fill={p.color}
+                      opacity={(p.opacity ?? 1) * (isWash ? 0.72 : p.style === "pencil" ? 0.72 : 1)}
+                      style={{ pointerEvents: tool === "eraser" ? "visiblePainted" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
+                      onPointerDown={(e) => eraseInkPointer(e, p)}
+                    />
+                    {isTextureBrush && <polyline
+                      points={inkCenterline}
+                      stroke={p.color}
+                      strokeWidth={Math.max(0.6, p.size * (p.style === "pastel" ? 0.52 : 0.28))}
+                      opacity={p.style === "pastel" ? 0.34 : 0.42}
+                      strokeDasharray={p.style === "pastel" ? "0.6 1.8 0.9 1.3" : "0.45 1.2"}
+                      fill="none"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      style={{ pointerEvents: tool === "eraser" ? "stroke" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
+                      onPointerDown={(e) => eraseInkPointer(e, p)}
+                    />}
+                  </>}
+                  <title>{p.style}</title>
                 </svg>
               ) : (
                 <article
@@ -2464,33 +2504,38 @@ export const DiaryWorkspace = () => {
           <button onClick={() => pickImage()} aria-label="사진 추가" title="사진 추가" disabled={uploading}><ImagePlus /></button>
           <button aria-expanded={tray} onClick={() => setTray(!tray)} aria-label="위젯 모음" title="위젯 모음"><Smile /></button>
           <i />
+          <div className="diary-tool-modes" role="group" aria-label="필기 모드">
           <button aria-pressed={tool === "pen" && ["pen", "pencil"].includes(brushType)} aria-expanded={toolPopover === "pen"} onClick={() => {
+            const active = tool === "pen" && ["pen", "pencil"].includes(brushType);
             setArrangeMode(false);
             setTool("pen");
             setSelected(null);
             setBrushType((current) => ["pen", "pencil"].includes(current) ? current : "pen");
-            setToolPopover(toolPopover === "pen" ? null : "pen");
-          }} aria-label="펜 도구 옵션" title="펜">
+            setToolPopover(active ? (toolPopover === "pen" ? null : "pen") : null);
+          }} aria-label="펜" title="펜">
             <Pencil />
           </button>
           <button aria-pressed={tool === "pen" && ["highlighter", "straight"].includes(brushType)} aria-expanded={toolPopover === "highlighter"} onClick={() => {
+            const active = tool === "pen" && ["highlighter", "straight"].includes(brushType);
             setArrangeMode(false);
             setTool("pen");
             setSelected(null);
             setBrushType((current) => ["highlighter", "straight"].includes(current) ? current : "highlighter");
-            setToolPopover(toolPopover === "highlighter" ? null : "highlighter");
-          }} aria-label="형광펜 옵션" title="형광펜">
+            setToolPopover(active ? (toolPopover === "highlighter" ? null : "highlighter") : null);
+          }} aria-label="형광펜" title="형광펜">
             <Highlighter />
           </button>
           <button aria-pressed={tool === "pen" && ["pastel", "watercolor"].includes(brushType)} aria-expanded={toolPopover === "brush"} onClick={() => {
+            const active = tool === "pen" && ["pastel", "watercolor"].includes(brushType);
             setArrangeMode(false);
             setTool("pen");
             setSelected(null);
             setBrushType((current) => ["pastel", "watercolor"].includes(current) ? current : "pastel");
-            setToolPopover(toolPopover === "brush" ? null : "brush");
-          }} aria-label="붓 옵션" title="붓">
+            setToolPopover(active ? (toolPopover === "brush" ? null : "brush") : null);
+          }} aria-label="붓" title="붓">
             <Brush />
           </button>
+          </div>
           <button aria-pressed={tool === "eraser"} aria-expanded={toolPopover === "eraser"} onClick={() => {
             setArrangeMode(false);
             setTool("eraser");
