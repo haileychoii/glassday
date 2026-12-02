@@ -63,7 +63,7 @@
 
   pointer-events: none;
 
-  border-radius: 20px;
+  border-radius: var(--gd-radius-widget);
 
   background-image:
     linear-gradient(

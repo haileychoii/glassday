@@ -71,16 +71,8 @@ const buildModeLayouts = (widgetIds: WidgetId[]): DashboardModeLayouts => {
 
 const homeWidgetIds: WidgetId[] = [
   "today",
-  "alerts",
-  "journal",
   "calendar",
   "memo",
-  "career",
-  "study",
-  "timer",
-  "habitTracker",
-  "money",
-  "mood",
 ];
 
 const careerWidgetIds: WidgetId[] = [

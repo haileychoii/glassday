@@ -36,6 +36,7 @@ import {
   DASHBOARD_STORAGE_SCHEMA_VERSION,
 } from "../constants/dashboardStorage";
 import { defaultDashboardTabs } from "../constants/dashboardTabs";
+import { allWidgetIds } from "../constants/widgets";
 import type { ThemeId } from "../constants/themes";
 import type {
   DashboardLayoutMode,
@@ -328,10 +329,23 @@ const normalizeTab = (
       ? defaultTab.label
       : normalizedTab.label;
 
+  /* Home previously listed every registered widget, then DashboardGrid hid
+     all but its focused trio. That made the hidden widgets look already added
+     in the picker. On schema migration, move those built-ins back to the
+     available list while retaining custom IDs and the saved layout records. */
+  const existingWidgetIds =
+    normalizedTab.id === "home"
+      ? normalizedTab.widgetIds.filter(
+          (widgetId) =>
+            !allWidgetIds.includes(widgetId) ||
+            defaultTab.widgetIds.includes(widgetId)
+        )
+      : normalizedTab.widgetIds;
+
   const mergedWidgetIds = [
-    ...normalizedTab.widgetIds,
+    ...existingWidgetIds,
     ...defaultTab.widgetIds.filter(
-      (widgetId) => !normalizedTab.widgetIds.includes(widgetId)
+      (widgetId) => !existingWidgetIds.includes(widgetId)
     ),
   ];
 

@@ -1328,12 +1328,16 @@ const DashboardCanvas = ({
       )?.widgetIds ?? []
     );
 
-    return configuredIds.filter(
-      (widgetId) => (
-        focusedIds.includes(widgetId) ||
-        !defaultIds.has(widgetId)
-      )
-    );
+    /* Home's curated defaults are only its starting set. After a widget is
+       explicitly added, render it even when it is another built-in widget. */
+    if (focusedProfileId === "home") {
+      return configuredIds;
+    }
+
+    return configuredIds.filter((widgetId) => (
+      focusedIds.includes(widgetId) ||
+      !defaultIds.has(widgetId)
+    ));
 
   }, [
     activeTab.widgetIds,
