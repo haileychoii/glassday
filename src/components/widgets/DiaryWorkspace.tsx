@@ -2403,10 +2403,10 @@ export const DiaryWorkspace = () => {
                       <feComposite in="tube-shadow-color" in2="tube-shadow-offset" operator="in" result="tube-shadow" />
                       <feMerge><feMergeNode in="tube-shadow" /><feMergeNode in="SourceGraphic" /></feMerge>
                     </filter>}
-                    {p.style === "pencil" && <filter id={`diary-pencil-${p.id}`} x="-12%" y="-12%" width="124%" height="124%" colorInterpolationFilters="sRGB">
-                      <feTurbulence type="fractalNoise" baseFrequency="0.12 0.24" numOctaves="3" seed="12" result="graphite-grain" />
-                      <feDisplacementMap in="SourceGraphic" in2="graphite-grain" scale={Math.max(0.2, p.size * 0.025)} xChannelSelector="R" yChannelSelector="G" result="graphite-edge" />
-                      <feColorMatrix in="graphite-grain" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.46 0 0 0 0.48" result="paper-tooth-mask" />
+                    {p.style === "pencil" && <filter id={`diary-pencil-${p.id}`} x="-18%" y="-18%" width="136%" height="136%" colorInterpolationFilters="sRGB">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.17 0.34" numOctaves="3" seed="12" result="graphite-grain" />
+                      <feDisplacementMap in="SourceGraphic" in2="graphite-grain" scale={Math.max(0.6, p.size * 0.2)} xChannelSelector="R" yChannelSelector="G" result="graphite-edge" />
+                      <feColorMatrix in="graphite-grain" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0 0 0 0.1" result="paper-tooth-mask" />
                       <feComposite in="graphite-edge" in2="paper-tooth-mask" operator="in" />
                     </filter>}
                     {isWash && <filter id={`diary-watercolor-${p.id}`} x="-18%" y="-18%" width="136%" height="136%" colorInterpolationFilters="sRGB">
