@@ -86,6 +86,8 @@ export type CareerStage = {
   /** Calendar projection mode: one-day milestones or multi-day ranges. */
   dateMode?: CareerStageDateMode;
   date?: string;
+  /** Free-form timing estimate when the exact date is not known yet. */
+  dateText?: string;
   time?: string;
   endDate?: string;
   endTime?: string;

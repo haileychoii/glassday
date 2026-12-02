@@ -1550,6 +1550,23 @@ html body .mobile-layout .career-status-select {
   gap: 10px;
 }
 
+.career-stage-estimate-field {
+  min-width: 0;
+}
+
+.career-stage-estimate-field input {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid hsl(0 0% 100% / 0.5);
+  background: hsl(0 0% 100% / 0.36);
+  color: hsl(var(--foreground) / 0.78);
+  outline: none;
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+}
+
 .career-stage-note-field {
   min-width: 0;
 }

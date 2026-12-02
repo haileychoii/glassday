@@ -394,6 +394,7 @@ const normalizeCareer = (item: CareerItem): CareerItem => ({
         ? "range"
         : "single",
     date: stage.date ?? "",
+    dateText: stage.dateText ?? "",
     time: stage.time ?? "",
     endDate: stage.endDate ?? "",
     endTime: stage.endTime ?? "",
@@ -844,6 +845,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
           ? "range"
           : "single",
       date: stage.date ?? "",
+      dateText: stage.dateText ?? "",
       time: stage.time ?? "",
       endDate: stage.endDate ?? "",
       endTime: stage.endTime ?? "",
@@ -1778,8 +1780,8 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                         이후 전형 일정 · Calendar 자동 연동
                       </div>
                       <p className="career-section-subtitle">
-                        발표·검사·시험·면접 일정을 이 창에서 관리해. 날짜를 입력하면 Calendar에 자동으로 표시되고,
-                        일정이 정해지지 않았으면 날짜를 비워 두면 돼.
+                        발표·검사·시험·면접 일정을 이 창에서 관리해. 날짜가 확정되면 Calendar에 표시되고,
+                        미정이면 예정 시기를 문장으로 적어둘 수 있어.
                       </p>
                     </div>
 
@@ -1997,6 +1999,20 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                               </label>
                             </div>
 
+                            <label className="career-field career-stage-estimate-field">
+                              <span>예정 시기 · 날짜 미확정</span>
+                              <input
+                                type="text"
+                                value={stage.dateText ?? ""}
+                                onChange={(event) =>
+                                  updateCareerStage(stage.id, {
+                                    dateText: event.target.value,
+                                  })
+                                }
+                                placeholder="예: 6월 둘째 주 발표 예정"
+                              />
+                            </label>
+
                             <div className="career-stage-note-row">
                               <label className="career-field career-stage-note-field">
                                 <span>Notes / 기타</span>
@@ -2017,7 +2033,9 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                                   ? "생략된 일정은 캘린더에 표시되지 않아"
                                   : stage.date
                                     ? "Calendar에 연결됨"
-                                    : "날짜를 입력하면 Calendar에 표시돼"}
+                                    : stage.dateText
+                                      ? "예정 시기 저장됨 · 날짜 확정 후 Calendar에 표시돼"
+                                      : "날짜를 입력하면 Calendar에 표시돼"}
                               </span>
                             </div>
                           </div>

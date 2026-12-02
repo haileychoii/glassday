@@ -141,6 +141,7 @@ const normalizeStages = (value: unknown): CareerStage[] => {
         : "other",
     dateMode: normalizeCareerStageDateMode(item),
     date: typeof item?.date === "string" ? item.date : "",
+    dateText: typeof item?.dateText === "string" ? item.dateText : "",
     time: typeof item?.time === "string" ? item.time : "",
     endDate: typeof item?.endDate === "string" ? item.endDate : "",
     endTime: typeof item?.endTime === "string" ? item.endTime : "",
@@ -437,6 +438,7 @@ const createCareerStageCalendarEvent = (
     location: career.location,
     notes: [
       career.role,
+      stage.dateText ? `예정 시기: ${stage.dateText}` : "",
       stage.notes,
       career.postingUrl ? `Posting: ${career.postingUrl}` : "",
     ]
