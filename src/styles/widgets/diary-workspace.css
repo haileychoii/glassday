@@ -151,12 +151,16 @@
   padding: 24px 24px 110px;
 }
 .diary-page-header {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 12px;
   max-width: 1000px;
   margin: 0 auto 20px;
+}
+.diary-page-header > div:first-child {
+  grid-column: 2;
+  text-align: center;
 }
 .diary-page-header h2 {
   font-size: 18px;
@@ -170,6 +174,8 @@
   letter-spacing: 0.06em;
 }
 .diary-page-actions {
+  grid-column: 3;
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: 4px;

@@ -142,14 +142,14 @@ const defaults: Partial<Record<Kind, Partial<Piece>>> = {
   checklist: {
     text: "오늘 할 일\n물 마시기\n산책하기",
     detail: "",
-    w: 442,
+    w: 290,
     h: 260,
   },
   habit: { text: "오늘의 습관", detail: "", w: 220, h: 180 },
-  video: { text: "영상 링크를 입력하세요", w: 442, h: 260 },
-  schedule: { text: "오늘의 일정", w: 442, h: 260 },
+  video: { text: "영상 링크를 입력하세요", w: 290, h: 230 },
+  schedule: { text: "오늘의 일정", w: 290, h: 240 },
   dday: { text: "기다리는 날", detail: todayString(), w: 220, h: 180 },
-  study: { text: "10분 공부 기록", detail: "", w: 442, h: 260 },
+  study: { text: "10분 공부 기록", detail: "", w: 290, h: 240 },
   text: {
     text: "오늘의 작은 기록",
     detail: "",
@@ -202,8 +202,64 @@ const defaults: Partial<Record<Kind, Partial<Piece>>> = {
     size: 84,
   },
 };
-function createPiece(kind: Kind, count: number): Piece {
-  return {
+const layoutWidgetKinds: Kind[] = [
+  "music", "weather", "date", "clock", "rating", "mood", "place",
+  "checklist", "habit", "video", "schedule", "dday", "study",
+];
+function findWidgetPosition(
+  pieces: Piece[],
+  width: number,
+  height: number,
+  pageHeight: number,
+  gap: number,
+) {
+  const cell = PAPER_WIDTH / 8;
+  const items = pieces.filter((piece) => piece.kind !== "ink");
+  const positions = (limit: number, size: number, edges: number[]) =>
+    [...new Set([
+      8,
+      ...Array.from({ length: Math.ceil(limit / cell) }, (_, i) => i * cell),
+      ...edges,
+      limit - size - 8,
+    ])]
+      .filter((value) => value >= 8 && value + size <= limit - 8)
+      .sort((a, b) => a - b);
+  const ys = positions(
+    pageHeight,
+    height,
+    items.map((piece) => piece.y + piece.h + gap),
+  );
+  const xs = positions(
+    PAPER_WIDTH,
+    width,
+    items.map((piece) => piece.x + piece.w + gap),
+  );
+  for (const y of ys) {
+    for (const x of xs) {
+      const fits = items.every(
+        (piece) =>
+          x + width + gap <= piece.x ||
+          piece.x + piece.w + gap <= x ||
+          y + height + gap <= piece.y ||
+          piece.y + piece.h + gap <= y,
+      );
+      if (fits) return { x, y };
+    }
+  }
+  const bottom = items.reduce(
+    (max, piece) => Math.max(max, piece.y + piece.h),
+    0,
+  );
+  return { x: 8, y: Math.max(8, Math.ceil((bottom + gap) / cell) * cell) };
+}
+function createPiece(
+  kind: Kind,
+  count: number,
+  existing: Piece[] = [],
+  pageHeight = 900,
+  widgetGap = 8,
+): Piece {
+  const piece: Piece = {
     id: uid(),
     kind,
     x: 70 + (count % 4) * 30,
@@ -218,28 +274,6 @@ function createPiece(kind: Kind, count: number): Piece {
     size: 18,
     style: "light",
     ...defaults[kind],
-    ...([
-      "music",
-      "weather",
-      "date",
-      "clock",
-      "rating",
-      "mood",
-      "place",
-      "checklist",
-      "habit",
-      "video",
-      "schedule",
-      "dday",
-      "study",
-    ].includes(kind)
-      ? {
-          x: (count % 2) * 450 + 4,
-          y: Math.floor(count / 2) * 225 + 4,
-          w: 442,
-          h: 217,
-        }
-      : {}),
     ...(kind === "clock"
       ? {
           text: new Date().toLocaleTimeString("ko-KR", {
@@ -251,6 +285,18 @@ function createPiece(kind: Kind, count: number): Piece {
         }
       : {}),
   };
+  if (layoutWidgetKinds.includes(kind))
+    Object.assign(
+      piece,
+      findWidgetPosition(
+        existing,
+        piece.w,
+        piece.h,
+        pageHeight,
+        widgetGap,
+      ),
+    );
+  return piece;
 }
 function initialBook(): Book {
   // Import only the old quick notes; never overwrite the previous snapshot.
@@ -371,10 +417,20 @@ export const DiaryWorkspace = () => {
   };
   const add = (kind: Kind, src?: string) => {
     const piece = {
-      ...createPiece(kind, page.pieces.length),
+      ...createPiece(
+        kind,
+        page.pieces.length,
+        page.pieces,
+        page.height,
+        page.widgetGap ?? 8,
+      ),
       ...(src ? { src } : {}),
     };
-    commit({ ...page, pieces: [...page.pieces, piece] });
+    commit({
+      ...page,
+      pieces: [...page.pieces, piece],
+      height: Math.max(page.height, piece.y + piece.h + 8),
+    });
     setSelected(piece.id);
     setTool("select");
     setTray(false);
