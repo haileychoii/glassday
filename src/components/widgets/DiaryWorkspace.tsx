@@ -798,7 +798,9 @@ export const DiaryWorkspace = () => {
     commit({ ...page, pieces: page.pieces.filter((item) => item.id !== piece.id) });
   };
   const handlePinchStart = (event: ReactTouchEvent<HTMLDivElement>) => {
-    if (event.touches.length !== 2) return;
+    // Pinch zoom is only active in select mode. Palm/finger contacts while a
+    // stylus is drawing must never steal the stroke or change the canvas scale.
+    if (tool !== "select" || gesture.current || event.touches.length !== 2) return;
     const [first, second] = [event.touches[0], event.touches[1]];
     const distance = Math.hypot(
       second.clientX - first.clientX,
@@ -809,7 +811,7 @@ export const DiaryWorkspace = () => {
     pinchStart.current = { distance: Math.max(distance, 1), zoom };
   };
   const handlePinchMove = (event: ReactTouchEvent<HTMLDivElement>) => {
-    if (!pinchStart.current || event.touches.length !== 2) return;
+    if (tool !== "select" || !pinchStart.current || event.touches.length !== 2) return;
     event.preventDefault();
     const [first, second] = [event.touches[0], event.touches[1]];
     const distance = Math.hypot(
@@ -2058,7 +2060,7 @@ export const DiaryWorkspace = () => {
           onTouchEndCapture={handlePinchEnd}
           onTouchCancelCapture={handlePinchEnd}
           onWheel={(event) => {
-            if (!event.ctrlKey) return;
+            if (tool !== "select" || !event.ctrlKey) return;
             event.preventDefault();
             setZoom((current) => Math.round(Math.min(300, Math.max(40, current * Math.exp(-event.deltaY * 0.002)))));
           }}
