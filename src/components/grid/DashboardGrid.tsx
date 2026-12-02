@@ -540,14 +540,15 @@ const getCollidingWidgetIds = (
 /* ============================================================
    08. GRID REFLOW
 
-   위젯이 겹치는 경우 아래쪽으로 재배치한다.
+   저장 좌표의 세로 빈 행을 위로 당겨 압축하고,
+   위젯이 겹치는 경우 필요한 만큼만 아래로 재배치한다.
 
    우선순위 위젯:
    - 현재 사용자가 이동하거나 Resize하는 위젯
 
    다른 위젯:
-   - 기존 위치를 최대한 유지
-   - 충돌하는 경우에만 아래쪽으로 이동
+   - 기존 위젯 순서와 가로 위치를 유지하면서 가능한 가장 높은 행에 배치
+   - 충돌하는 경우에만 다음으로 비어 있는 행까지 아래로 이동
 
    중복된 Reflow 함수는 이 함수 하나로 통합한다.
 ============================================================ */
@@ -580,7 +581,19 @@ const stackLayout = (
 
     const item = { ...sourceItem };
 
-    // 충돌하는 동안 다른 위젯의 아래로 이동
+    // Move/Resize 중인 위젯은 사용자가 놓은 y 위치를 유지한다.
+    // 다른 카드만 빈 행을 위로 채우며, 사용자 조작 대상은 밀어내지 않는다.
+    if (item.i === priorityItemId) {
+      placed.push(item);
+      return;
+    }
+
+    // 저장된 y 좌표에 남은 세로 공백은 자동으로 접는다.
+    // x/w/h는 유지하므로 가로 배치와 위젯 크기는 바뀌지 않는다.
+    item.y = 0;
+
+    // 가장 높은 충돌 없는 행을 찾는다. 빈 행을 건너뛰지 않고 위쪽으로
+    // 당기므로 큰 y 값이 저장되어 있어도 화면 상단부터 위젯이 시작한다.
     let collisions = placed.filter(
       (existing) =>
         isOverlapping(item, existing)
@@ -1940,17 +1953,12 @@ const DashboardCanvas = ({
     >
 
       {/* ======================================================
-          O. WORKSPACE HEADER
+          O. ACTIVE WORKSPACE TITLE
       ====================================================== */}
 
       <div className="dashboard-tab-header">
 
         <div>
-
-          <div className="text-xs font-bold text-muted-foreground uppercase tracking-[0.18em]">
-            Workspace
-          </div>
-
           <h2 className="text-xl font-semibold tracking-tight">
             {activeTab.icon} {activeTab.label}
           </h2>
@@ -2030,17 +2038,6 @@ const DashboardCanvas = ({
 
           </div>
 
-        </div>
-      )}
-
-
-      {/* Edit 안내 */}
-
-      {editMode && (
-
-        <div className="edit-grid-help">
-          위젯을 선택한 뒤 가장자리 핸들을 드래그하세요. 좌우는 너비, 위아래는 높이,
-          모서리는 두 크기를 함께 조절합니다. 놓으면 저장돼요.
         </div>
       )}
 
