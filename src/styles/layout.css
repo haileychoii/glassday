@@ -1123,6 +1123,7 @@ aside .sidebar-workspace-list {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+  flex-wrap: nowrap;
 }
 
 .topbar-title {
@@ -1135,6 +1136,7 @@ aside .sidebar-workspace-list {
   align-items: center;
   gap: 8px;
   min-width: 0;
+  flex-wrap: nowrap;
 }
 
 .topbar-sparkle {

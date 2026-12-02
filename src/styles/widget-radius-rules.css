@@ -197,9 +197,17 @@
 }
 
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-  :is(.mobile-widget-slot, .calendar-full-view-layer)
-  :is(.today-focus-empty, .today-focus-alert, .today-focus-dday) {
-  border-radius: var(--gd-radius-card);
+  :is(.dashboard-grid-item, .mobile-widget-slot, .calendar-full-view-layer)
+  :is(.today-focus-empty, .today-focus-alert) {
+  border-radius: var(--gd-radius-card) !important;
+}
+
+/* D-day tags are compact controls. Include desktop dashboard widgets as well
+   as mobile and calendar views so every theme applies the shared radius token. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .calendar-full-view-layer)
+  :is(.today-focus-dday, .career-dday-pill, .calendar-career-badge) {
+  border-radius: var(--gd-radius-control) !important;
 }
 
 /* Named surfaces without a generic -card/-panel suffix still belong to the
