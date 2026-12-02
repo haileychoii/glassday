@@ -1108,10 +1108,9 @@ export const DiaryWorkspace = () => {
       cap,
       pressureSensitive: pressure && event.pointerType === "pen",
       size: brush,
-      points: [
-        [p.x, p.y, pointPressure],
-        [p.x, p.y, pointPressure],
-      ],
+      // Keep one anchor until the pointer actually moves. Duplicated anchors
+      // turn into a stamped circular dab in perfect-freehand.
+      points: [[p.x, p.y, pointPressure]],
     };
     gesture.current = {
       mode: "draw",
@@ -1131,12 +1130,6 @@ export const DiaryWorkspace = () => {
       const context = canvas.getContext("2d", { alpha: true });
       if (context) {
         context.setTransform(canvas.width / PAPER_WIDTH, 0, 0, canvas.height / page.height, 0, 0);
-        context.fillStyle = piece.color;
-        context.globalAlpha = piece.opacity ?? 1;
-        context.beginPath();
-        context.arc(absolute.x, absolute.y, piece.size / 2, 0, Math.PI * 2);
-        context.fill();
-        context.globalAlpha = 1;
       }
       liveInkPoint.current = [absolute.x, absolute.y];
       liveInkRawPoint.current = [absolute.x, absolute.y];
@@ -1229,6 +1222,18 @@ export const DiaryWorkspace = () => {
     const finishedId = finishedGesture.original.id;
     if (finishedGesture.mode === "draw") {
       gesture.current = null;
+      const finishedPiece = finishedGesture.original;
+      if ((finishedPiece.style === "pencil" || finishedPiece.style === "pastel" || finishedPiece.style === "watercolor") && (finishedPiece.points?.length ?? 0) < 2) {
+        liveInkRef.current?.getContext("2d")?.clearRect(
+          0,
+          0,
+          liveInkRef.current.width,
+          liveInkRef.current.height,
+        );
+        liveInkPoint.current = null;
+        liveInkRawPoint.current = null;
+        return;
+      }
       const liveContext = liveInkRef.current?.getContext("2d");
       const smoothEnd = liveInkPoint.current;
       const rawEnd = liveInkRawPoint.current;
@@ -2303,7 +2308,13 @@ export const DiaryWorkspace = () => {
                         };
                   })()}
                 >
-                  {(p.style === "pastel" || isWash) && <defs>
+                  {(p.style === "pastel" || p.style === "pencil" || isWash) && <defs>
+                    {p.style === "pencil" && <filter id={`diary-pencil-${p.id}`} x="-12%" y="-12%" width="124%" height="124%" colorInterpolationFilters="sRGB">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.12 0.24" numOctaves="3" seed="12" result="graphite-grain" />
+                      <feDisplacementMap in="SourceGraphic" in2="graphite-grain" scale={Math.max(0.6, p.size * 0.1)} xChannelSelector="R" yChannelSelector="G" result="graphite-edge" />
+                      <feColorMatrix in="graphite-grain" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.46 0 0 0 0.48" result="paper-tooth-mask" />
+                      <feComposite in="graphite-edge" in2="paper-tooth-mask" operator="in" />
+                    </filter>}
                     {isWash && <filter id={`diary-watercolor-${p.id}`} x="-18%" y="-18%" width="136%" height="136%" colorInterpolationFilters="sRGB">
                       <feTurbulence type="fractalNoise" baseFrequency="0.075 0.16" numOctaves="3" seed="8" result="pigment-grain" />
                       <feDisplacementMap in="SourceGraphic" in2="pigment-grain" scale={Math.max(0.8, p.size * 0.13)} xChannelSelector="R" yChannelSelector="G" result="soft-edge" />
@@ -2336,16 +2347,16 @@ export const DiaryWorkspace = () => {
                       d={inkPath}
                       fill={p.color}
                       opacity={isWash ? (p.opacity ?? 0.72) * 0.78 : (p.opacity ?? 1)}
-                      filter={isWash ? `url(#diary-watercolor-${p.id})` : p.style === "pastel" ? `url(#diary-crayon-${p.id})` : undefined}
+                      filter={isWash ? `url(#diary-watercolor-${p.id})` : p.style === "pastel" ? `url(#diary-crayon-${p.id})` : p.style === "pencil" ? `url(#diary-pencil-${p.id})` : undefined}
                       style={{ ...(isWash ? { mixBlendMode: "multiply" as const } : {}), pointerEvents: tool === "eraser" ? "visiblePainted" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
                       onPointerDown={(e) => eraseInkPointer(e, p)}
                     />
-                    {isTextureBrush && <polyline
+                    {p.style === "pastel" && isTextureBrush && <polyline
                       points={inkCenterline}
                       stroke={p.color}
                       strokeWidth={Math.max(0.6, p.size * (p.style === "pastel" ? 0.72 : 0.28))}
                       opacity={p.style === "pastel" ? 0.48 : 0.7}
-                      strokeDasharray={p.style === "pastel" ? "2.2 1.1 0.7 1.8 1.4 0.9" : "0.45 1.2"}
+                      strokeDasharray="2.2 1.1 0.7 1.8 1.4 0.9"
                       fill="none"
                       strokeLinecap="round"
                       strokeLinejoin="round"
