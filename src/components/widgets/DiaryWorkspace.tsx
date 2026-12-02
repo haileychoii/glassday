@@ -2371,7 +2371,7 @@ export const DiaryWorkspace = () => {
           </div>
         )}
         {tray && (
-          <div className="diary-sticker-tray">
+          <div className="diary-sticker-tray diary-widget-tray">
             <header>
               <strong>위젯 모음</strong>
               <button onClick={() => setTray(false)} aria-label="스티커 닫기">
@@ -2388,7 +2388,10 @@ export const DiaryWorkspace = () => {
                     if (kind === "photo") {
                       setTray(false);
                       pickImage();
-                    } else add(kind);
+                    } else {
+                      add(kind);
+                      setTray(false);
+                    }
                   }}
                 >
                   <span>
@@ -2525,7 +2528,7 @@ export const DiaryWorkspace = () => {
           <button aria-pressed={tool === "select"} onClick={() => { setTool("select"); setHandwritingTarget(null); }} aria-label="선택 / 이동" title="선택 / 이동"><MousePointer2 /></button>
           <button onClick={() => add("text")} aria-label="글 추가" title="글 추가"><Type /></button>
           <button onClick={() => pickImage()} aria-label="사진 추가" title="사진 추가" disabled={uploading}><ImagePlus /></button>
-          <button aria-expanded={tray} onClick={() => setTray(!tray)} aria-label="위젯 모음" title="위젯 모음"><Smile /></button>
+          <button className="diary-widget-add-button" aria-expanded={tray} onClick={() => setTray(!tray)} aria-label="위젯 추가" title="위젯 추가"><Plus /><span>위젯</span></button>
           <i />
           <div className="diary-tool-modes" role="group" aria-label="필기 모드">
           <button aria-pressed={tool === "pen" && ["pen", "pencil"].includes(brushType)} aria-expanded={toolPopover === "pen"} onClick={() => {
