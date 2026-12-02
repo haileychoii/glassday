@@ -786,7 +786,7 @@ export const DiaryWorkspace = () => {
     const bounds = paperRef.current!.getBoundingClientRect();
     return {
       x: ((event.clientX - bounds.left) * PAPER_WIDTH) / bounds.width,
-      y: ((event.clientY - bounds.top) * PAPER_WIDTH) / bounds.width,
+      y: ((event.clientY - bounds.top) * page.height) / bounds.height,
     };
   };
   const eraseInkPointer = (event: ReactPointerEvent<SVGElement>, piece: Piece) => {
@@ -2067,7 +2067,7 @@ export const DiaryWorkspace = () => {
             className={`diary-paper diary-paper--${page.paper} tool-${tool} page-flow-${dailyPageFlow}`}
             style={
               {
-                aspectRatio: `${PAPER_WIDTH}/${page.height}`,
+                aspectRatio: "1 / 1",
                 width: `${zoom}%`,
                 backgroundColor:
                   page.paperColor || (page.dark ? "#252627" : undefined),
@@ -2085,6 +2085,8 @@ export const DiaryWorkspace = () => {
             onPointerCancel={end}
           >
             {page.pieces.map((p) => {
+              const pageScale = Math.min(1, PAPER_WIDTH / page.height);
+              const pageOffsetX = (PAPER_WIDTH - PAPER_WIDTH * pageScale) / 2;
               const layerId = p.layerId ?? DEFAULT_LAYER_ID;
               const layerIndex = pageLayers.findIndex((layer) => layer.id === layerId);
               const layer = pageLayers[layerIndex] ?? pageLayers[0];
@@ -2118,13 +2120,19 @@ export const DiaryWorkspace = () => {
                       : undefined;
                     return target
                       ? {
-                          left: `${target.x / 9}%`,
-                          top: `${(target.y / page.height) * 100}%`,
-                          width: `${target.w / 9}%`,
-                          height: `${(target.h / page.height) * 100}%`,
+                          left: `${(target.x * pageScale + pageOffsetX) / 9}%`,
+                          top: `${(target.y * pageScale) / 9}%`,
+                          width: `${(target.w * pageScale) / 9}%`,
+                          height: `${(target.h * pageScale) / 9}%`,
                           zIndex: layerZIndex,
                         }
-                      : { zIndex: layerZIndex };
+                      : {
+                          left: `${pageOffsetX / 9}%`,
+                          top: 0,
+                          width: `${pageScale * 100}%`,
+                          height: "100%",
+                          zIndex: layerZIndex,
+                        };
                   })()}
                 >
                   {isWash && <defs>
@@ -2175,10 +2183,10 @@ export const DiaryWorkspace = () => {
                   key={p.id}
                   className={`diary-piece diary-piece--${p.kind} style-${p.style} ${selected === p.id || multiSelected.includes(p.id) ? "is-selected" : ""} ${multiSelected.includes(p.id) ? "is-multi-selected" : ""}`}
                   style={{
-                    left: `${p.x / 9}%`,
-                    top: `${(p.y / page.height) * 100}%`,
-                    width: `${p.w / 9}%`,
-                    height: `${(p.h / page.height) * 100}%`,
+                    left: `${(p.x * pageScale + pageOffsetX) / 9}%`,
+                    top: `${(p.y * pageScale) / 9}%`,
+                    width: `${(p.w * pageScale) / 9}%`,
+                    height: `${(p.h * pageScale) / 9}%`,
                     transform: `rotate(${p.rotation}deg)`,
                     color: p.color,
                     background: p.background,
@@ -2258,13 +2266,6 @@ export const DiaryWorkspace = () => {
               );
             })}
           </div>
-          <button
-            className="diary-extend"
-            onClick={() => commit({ ...page, height: page.height + 400 })}
-          >
-            <Plus />
-            종이 늘리기
-          </button>
         </div>
         {layersOpen && (
           <div className="diary-sticker-tray diary-layer-tray">
