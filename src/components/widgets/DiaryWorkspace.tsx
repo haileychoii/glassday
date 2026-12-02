@@ -885,21 +885,42 @@ export const DiaryWorkspace = () => {
     context.strokeStyle = piece.color;
     context.fillStyle = piece.color;
     context.globalAlpha = piece.opacity ?? 1;
-    context.lineCap = "round";
+    context.lineCap = piece.cap ?? "round";
     context.lineJoin = "round";
-    context.lineWidth = piece.size * (piece.style === "pastel" ? 1.08 : piece.style === "highlighter" ? 2.25 : 1);
+    const widthFactor = piece.style === "pastel" ? 1.08
+      : ["highlighter", "straight"].includes(piece.style) ? 2.25
+      : piece.style === "fluff" ? 2.6
+      : piece.style === "3dbrush" ? 2.15
+      : 1;
+    context.lineWidth = piece.size * widthFactor;
     if (piece.pressureSensitive && ["pen", "pencil"].includes(piece.style)) {
       context.lineWidth *= 0.35 + force * 0.65;
     }
     const control = liveInkRawPoint.current ?? previous;
     const midX = (control[0] + x) / 2;
     const midY = (control[1] + y) / 2;
+    if (piece.style === "straight") {
+      context.save();
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.restore();
+    }
     context.beginPath();
     context.moveTo(previous[0], previous[1]);
-    context.quadraticCurveTo(control[0], control[1], midX, midY);
+    if (piece.style === "straight") context.lineTo(x, y);
+    else context.quadraticCurveTo(control[0], control[1], midX, midY);
     context.stroke();
+    if (piece.style === "fluff") {
+      context.globalCompositeOperation = "destination-out";
+      context.lineWidth = piece.size * 1.2;
+      context.beginPath();
+      context.moveTo(previous[0], previous[1]);
+      context.quadraticCurveTo(control[0], control[1], midX, midY);
+      context.stroke();
+      context.globalCompositeOperation = "source-over";
+    }
     context.globalAlpha = 1;
-    liveInkPoint.current = [midX, midY];
+    if (piece.style !== "straight") liveInkPoint.current = [midX, midY];
     liveInkRawPoint.current = [x, y];
   };
   const updateToolSidePosition = () => {
@@ -1424,7 +1445,7 @@ export const DiaryWorkspace = () => {
       const liveContext = liveInkRef.current?.getContext("2d");
       const smoothEnd = liveInkPoint.current;
       const rawEnd = liveInkRawPoint.current;
-      if (liveContext && smoothEnd && rawEnd) {
+      if (liveContext && smoothEnd && rawEnd && finishedGesture.original.style !== "straight") {
         liveContext.beginPath();
         liveContext.moveTo(smoothEnd[0], smoothEnd[1]);
         liveContext.quadraticCurveTo(rawEnd[0], rawEnd[1], rawEnd[0], rawEnd[1]);
@@ -2456,7 +2477,8 @@ export const DiaryWorkspace = () => {
               const inkPoints = p.points ?? [];
               const inkCenterline = inkPoints.map(([x, y]) => `${x},${y}`).join(" ");
               const smoothInkCenterline = makeSmoothCenterlinePath(inkPoints);
-              const inkOutline = p.kind !== "ink" || ["highlighter", "straight", "fluff", "3dbrush"].includes(p.style)
+              const usesPressureOutline = p.pressureSensitive && ["pen", "pencil"].includes(p.style);
+              const inkOutline = p.kind !== "ink" || !usesPressureOutline
                 ? []
                 : getStroke(inkPoints, {
                     size: p.size,
@@ -2570,17 +2592,28 @@ export const DiaryWorkspace = () => {
                       onPointerDown={(e) => eraseInkPointer(e, p)}
                     />
                   ) : <>
-                    {isWash && <path d={inkPath} fill={p.color} opacity={(p.opacity ?? 1) * 0.22} filter={`url(#diary-watercolor-${p.id})`} style={{ mixBlendMode: "multiply" }} />}
-                    {p.style === "pastel" && <path d={inkPath} fill={p.color} opacity="0.4" />}
-                    {p.style === "pencil" && <path d={inkPath} fill={p.color} opacity="0.35" />}
-                    <path
+                    {isWash && <path d={smoothInkCenterline} fill="none" stroke={p.color} strokeWidth={p.size} strokeLinecap={p.cap ?? "round"} strokeLinejoin="round" opacity={(p.opacity ?? 1) * 0.22} filter={`url(#diary-watercolor-${p.id})`} style={{ mixBlendMode: "multiply" }} />}
+                    {p.style === "pastel" && <path d={smoothInkCenterline} fill="none" stroke={p.color} strokeWidth={p.size * 1.08} strokeLinecap={p.cap ?? "round"} strokeLinejoin="round" opacity="0.4" />}
+                    {p.style === "pencil" && <path d={smoothInkCenterline} fill="none" stroke={p.color} strokeWidth={p.size} strokeLinecap={p.cap ?? "round"} strokeLinejoin="round" opacity="0.35" />}
+                    {usesPressureOutline ? <path
                       d={inkPath}
                       fill={p.color}
                       opacity={p.opacity ?? 1}
-                      filter={isWash ? `url(#diary-watercolor-${p.id})` : p.style === "pastel" ? `url(#diary-crayon-${p.id})` : p.style === "pencil" ? `url(#diary-pencil-${p.id})` : undefined}
-                      style={{ ...(isWash ? { mixBlendMode: "multiply" as const } : {}), pointerEvents: tool === "eraser" && eraserMode !== "area" ? "visiblePainted" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
+                      filter={p.style === "pencil" ? `url(#diary-pencil-${p.id})` : undefined}
+                      style={{ pointerEvents: tool === "eraser" && eraserMode !== "area" ? "visiblePainted" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
                       onPointerDown={(e) => eraseInkPointer(e, p)}
-                    />
+                    /> : <path
+                      d={smoothInkCenterline}
+                      fill="none"
+                      stroke={p.color}
+                      strokeWidth={p.size * (p.style === "pastel" ? 1.08 : 1)}
+                      strokeLinecap={p.cap ?? "round"}
+                      strokeLinejoin="round"
+                      opacity={p.opacity ?? 1}
+                      filter={isWash ? `url(#diary-watercolor-${p.id})` : p.style === "pastel" ? `url(#diary-crayon-${p.id})` : p.style === "pencil" ? `url(#diary-pencil-${p.id})` : undefined}
+                      style={{ ...(isWash ? { mixBlendMode: "multiply" as const } : {}), pointerEvents: tool === "eraser" && eraserMode !== "area" ? "stroke" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
+                      onPointerDown={(e) => eraseInkPointer(e, p)}
+                    />}
                   </>}
                   </g>
                   <title>{p.style}</title>
