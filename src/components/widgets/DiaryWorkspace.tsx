@@ -1926,20 +1926,6 @@ export const DiaryWorkspace = () => {
             onPointerUp={end}
             onPointerCancel={end}
           >
-            {!page.pieces.length && (
-              <div className="diary-paper-empty">
-                <span>
-                  {String(dateObject.getMonth() + 1).padStart(2, "0")} /{" "}
-                  {String(dateObject.getDate()).padStart(2, "0")}
-                </span>
-                <button
-                  onPointerDown={(e) => e.stopPropagation()}
-                  onClick={() => pickImage()}
-                >
-                  <ImagePlus />첫 사진 붙이기
-                </button>
-              </div>
-            )}
             {page.pieces.map((p) =>
           p.kind === "ink" ? (
                 <svg

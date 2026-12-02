@@ -373,29 +373,6 @@
   touch-action: none;
   cursor: crosshair;
 }
-.diary-paper-empty {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 18%;
-  color: #a19c94;
-  pointer-events: none;
-}
-.diary-paper-empty > span {
-  font:
-    italic 7cqw Georgia,
-    serif;
-  color: #d1c5b9;
-}
-.diary-paper-empty > button {
-  pointer-events: auto;
-  font-size: 1.6cqw;
-  padding: 1.2cqw 2cqw;
-  margin-top: 2cqw;
-  border: 1px solid #ddd5cb;
-}
 .diary-piece {
   position: absolute;
   display: flex;
@@ -1060,9 +1037,6 @@
   .diary-tools button svg {
     width: 16px;
     height: 16px;
-  }
-  .diary-paper-empty > button {
-    font-size: 2.5cqw;
   }
 }
 .diary-clock-value {
