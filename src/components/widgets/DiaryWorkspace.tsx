@@ -2303,13 +2303,20 @@ export const DiaryWorkspace = () => {
                         };
                   })()}
                 >
-                  {p.style === "pastel" && <defs>
-                    <filter id={`diary-crayon-${p.id}`} x="-8%" y="-8%" width="116%" height="116%" colorInterpolationFilters="sRGB">
+                  {(p.style === "pastel" || isWash) && <defs>
+                    {isWash && <filter id={`diary-watercolor-${p.id}`} x="-18%" y="-18%" width="136%" height="136%" colorInterpolationFilters="sRGB">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.075 0.16" numOctaves="3" seed="8" result="pigment-grain" />
+                      <feDisplacementMap in="SourceGraphic" in2="pigment-grain" scale={Math.max(0.8, p.size * 0.13)} xChannelSelector="R" yChannelSelector="G" result="soft-edge" />
+                      <feGaussianBlur in="soft-edge" stdDeviation={Math.max(0.22, p.size * 0.018)} result="soft-wash" />
+                      <feColorMatrix in="pigment-grain" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.34 0 0 0 0.62" result="paper-grain-mask" />
+                      <feComposite in="soft-wash" in2="paper-grain-mask" operator="in" />
+                    </filter>}
+                    {p.style === "pastel" && <filter id={`diary-crayon-${p.id}`} x="-8%" y="-8%" width="116%" height="116%" colorInterpolationFilters="sRGB">
                       <feTurbulence type="fractalNoise" baseFrequency="0.09 0.42" numOctaves="2" seed="4" result="paper-tooth" />
                       <feDisplacementMap in="SourceGraphic" in2="paper-tooth" scale={p.size * 0.34} xChannelSelector="R" yChannelSelector="G" result="wax-edge" />
                       <feColorMatrix in="paper-tooth" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.32 0 0 0 0.62" result="tooth-mask" />
                       <feComposite in="wax-edge" in2="tooth-mask" operator="in" />
-                    </filter>
+                    </filter>}
                   </defs>}
                   {(p.style === "highlighter" || p.style === "straight") ? (
                     <polyline
@@ -2324,13 +2331,13 @@ export const DiaryWorkspace = () => {
                       onPointerDown={(e) => eraseInkPointer(e, p)}
                     />
                   ) : <>
-                    {isWash && <path d={inkPath} fill={p.color} opacity={(p.opacity ?? 0.72) * 0.28} />}
+                    {isWash && <path d={inkPath} fill={p.color} opacity={(p.opacity ?? 0.72) * 0.38} filter={`url(#diary-watercolor-${p.id})`} style={{ mixBlendMode: "multiply" }} />}
                     <path
                       d={inkPath}
                       fill={p.color}
-                      opacity={isWash ? (p.opacity ?? 0.72) * 0.82 : (p.opacity ?? 1)}
-                      filter={p.style === "pastel" ? `url(#diary-crayon-${p.id})` : undefined}
-                      style={{ pointerEvents: tool === "eraser" ? "visiblePainted" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
+                      opacity={isWash ? (p.opacity ?? 0.72) * 0.78 : (p.opacity ?? 1)}
+                      filter={isWash ? `url(#diary-watercolor-${p.id})` : p.style === "pastel" ? `url(#diary-crayon-${p.id})` : undefined}
+                      style={{ ...(isWash ? { mixBlendMode: "multiply" as const } : {}), pointerEvents: tool === "eraser" ? "visiblePainted" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
                       onPointerDown={(e) => eraseInkPointer(e, p)}
                     />
                     {isTextureBrush && <polyline
