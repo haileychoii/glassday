@@ -90,7 +90,7 @@ export const wideDefaultLayouts: Layouts = {
       x: 6,
       y: 60,
       w: 6,
-      h: 8,
+      h: 4,
     },
 
     {
@@ -180,7 +180,7 @@ export const wideDefaultLayouts: Layouts = {
       x: 6,
       y: 60,
       w: 6,
-      h: 8,
+      h: 4,
     },
 
     {
@@ -336,7 +336,7 @@ export const laptopDefaultLayouts: Layouts = {
     { i: "study", x: 0, y: 62, w: 12, h: 15 },
     { i: "career", x: 0, y: 77, w: 12, h: 11 },
     { i: "memo", x: 0, y: 88, w: 12, h: 15 },
-    { i: "timer", x: 0, y: 103, w: 12, h: 10 },
+    { i: "timer", x: 0, y: 103, w: 12, h: 6 },
     { i: "habitTracker", x: 0, y: 113, w: 12, h: 8 },
     { i: "money", x: 0, y: 121, w: 12, h: 8 },
     { i: "mood", x: 0, y: 129, w: 12, h: 8 },
