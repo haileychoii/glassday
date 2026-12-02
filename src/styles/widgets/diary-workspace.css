@@ -1,7 +1,7 @@
 /* Diary owns notebook/editor geometry. Theme materials inherit semantic tokens;
    paper and stickers keep user-selected colors, independent of app theme. */
 .diary-workspace {
-  --diary-accent: #d98d73;
+  --diary-accent: #d7839e;
   display: flex;
   align-items: flex-start;
   width: 100%;
@@ -321,7 +321,7 @@
   position: relative;
   width: 100%;
   container-type: inline-size;
-  background-color: #fffefb;
+  background-color: #fff;
   color: #303139;
   border-radius: 5px;
   box-shadow:
@@ -1211,7 +1211,8 @@
   --card: 0 0% 100%;
   --border: 230 8% 86%;
   --muted-foreground: 230 5% 45%;
-  background: #f8f8f6;
+  --diary-accent: #d7839e;
+  background: #f7f7f7;
   color: #303139;
 }
 .diary-workspace.diary-local-dark {
@@ -1220,6 +1221,7 @@
   --card: 225 5% 19%;
   --border: 225 4% 30%;
   --muted-foreground: 225 5% 70%;
+  --diary-accent: #c96e89;
   background: #242526;
   color: #ececec;
 }
@@ -1636,7 +1638,7 @@ html body .diary-workspace .diary-paper .diary-written {
 }
 .diary-functional{width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;gap:1cqw;font-size:1.8cqw}
 .diary-functional label{display:flex;align-items:center;gap:.8cqw}
-.diary-functional input[type=checkbox]{accent-color:#d98d73;width:2cqw;height:2cqw}
+.diary-functional input[type=checkbox]{accent-color:var(--diary-accent);width:2cqw;height:2cqw}
 .diary-habit-dot{width:6cqw;height:6cqw;border:2px solid var(--habit-accent)!important;border-radius:50%!important;font-size:3cqw!important}
 .diary-habit-dot.is-complete{background:var(--habit-accent)!important;color:white!important}
 .diary-study-cells{display:grid;grid-template-columns:repeat(8,1fr);gap:.4cqw}
