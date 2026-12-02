@@ -115,6 +115,22 @@ const makeSmoothStrokePath = (points: number[][]) => {
   }).join(" ")} Z`;
 };
 
+// Matches the low latency midpoint/quadratic rendering used while drawing.
+const makeSmoothCenterlinePath = (points: number[][]) => {
+  if (!points.length) return "";
+  if (points.length === 1) return `M ${points[0][0]} ${points[0][1]}`;
+  const midpoint = (a: number[], b: number[]) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const start = midpoint(points[0], points[1]);
+  const commands = [`M ${points[0][0]} ${points[0][1]}`, `Q ${points[0][0]} ${points[0][1]} ${start[0]} ${start[1]}`];
+  for (let index = 2; index < points.length; index += 1) {
+    const end = midpoint(points[index - 1], points[index]);
+    commands.push(`Q ${points[index - 1][0]} ${points[index - 1][1]} ${end[0]} ${end[1]}`);
+  }
+  const last = points[points.length - 1];
+  commands.push(`Q ${last[0]} ${last[1]} ${last[0]} ${last[1]}`);
+  return commands.join(" ");
+};
+
 type Page = {
   pieces: Piece[];
   layers?: DiaryLayer[];
@@ -806,8 +822,10 @@ export const DiaryWorkspace = () => {
   );
   const point = (event: ReactPointerEvent) => {
     const bounds = paperRef.current!.getBoundingClientRect();
+    const scale = Math.min(1, PAPER_WIDTH / page.height);
+    const offsetX = (PAPER_WIDTH - PAPER_WIDTH * scale) / 2;
     return {
-      x: ((event.clientX - bounds.left) * PAPER_WIDTH) / bounds.width,
+      x: (((event.clientX - bounds.left) * PAPER_WIDTH) / bounds.width - offsetX) / scale,
       y: ((event.clientY - bounds.top) * page.height) / bounds.height,
     };
   };
@@ -822,7 +840,7 @@ export const DiaryWorkspace = () => {
     context.globalAlpha = piece.opacity ?? 1;
     context.lineCap = "round";
     context.lineJoin = "round";
-    context.lineWidth = piece.size * (piece.style === "pastel" ? 1.08 : 1);
+    context.lineWidth = piece.size * (piece.style === "pastel" ? 1.08 : piece.style === "highlighter" ? 2.25 : 1);
     if (piece.pressureSensitive && ["pen", "pencil"].includes(piece.style)) {
       context.lineWidth *= 0.35 + force * 0.65;
     }
@@ -1129,7 +1147,9 @@ export const DiaryWorkspace = () => {
       canvas.height = Math.max(1, Math.round(bounds.height * pixelRatio));
       const context = canvas.getContext("2d", { alpha: true });
       if (context) {
-        context.setTransform(canvas.width / PAPER_WIDTH, 0, 0, canvas.height / page.height, 0, 0);
+        const scale = Math.min(1, PAPER_WIDTH / page.height);
+        const offsetX = (PAPER_WIDTH - PAPER_WIDTH * scale) / 2;
+        context.setTransform(canvas.width * scale / PAPER_WIDTH, 0, 0, canvas.height / page.height, canvas.width * offsetX / PAPER_WIDTH, 0);
       }
       liveInkPoint.current = [absolute.x, absolute.y];
       liveInkRawPoint.current = [absolute.x, absolute.y];
@@ -1150,12 +1170,10 @@ export const DiaryWorkspace = () => {
         p.x < target.x || p.x > target.x + target.w ||
         p.y < target.y || p.y > target.y + target.h
       )) return;
-      const bounds = paperRef.current!.getBoundingClientRect();
       const samples = event.nativeEvent.getCoalescedEvents?.() ?? [event.nativeEvent];
       let points = g.original.points!;
       for (const sample of samples) {
-        const x = ((sample.clientX - bounds.left) * PAPER_WIDTH) / bounds.width;
-        const y = ((sample.clientY - bounds.top) * page.height) / bounds.height;
+        const { x, y } = point(sample as unknown as ReactPointerEvent);
         if (target && (x < target.x || x > target.x + target.w || y < target.y || y > target.y + target.h)) continue;
         const sx = target ? x - target.x : x;
         const sy = target ? y - target.y : y;
@@ -1242,7 +1260,7 @@ export const DiaryWorkspace = () => {
       if (liveContext && smoothEnd && rawEnd) {
         liveContext.beginPath();
         liveContext.moveTo(smoothEnd[0], smoothEnd[1]);
-        liveContext.lineTo(rawEnd[0], rawEnd[1]);
+        liveContext.quadraticCurveTo(rawEnd[0], rawEnd[1], rawEnd[0], rawEnd[1]);
         liveContext.stroke();
       }
       liveInkRef.current?.getContext("2d")?.clearRect(
@@ -2269,6 +2287,7 @@ export const DiaryWorkspace = () => {
               const layerZIndex = Math.max(0, layerIndex) * (page.pieces.length + 1) + page.pieces.indexOf(p) + 1;
               const inkPoints = p.points ?? [];
               const inkCenterline = inkPoints.map(([x, y]) => `${x},${y}`).join(" ");
+              const smoothInkCenterline = makeSmoothCenterlinePath(inkPoints);
               const inkOutline = p.kind !== "ink" || p.style === "highlighter" || p.style === "straight"
                 ? []
                 : getStroke(inkPoints, {
@@ -2334,8 +2353,18 @@ export const DiaryWorkspace = () => {
                     </filter>}
                   </defs>}
                   {(p.style === "highlighter" || p.style === "straight") ? (
-                    <polyline
+                    p.style === "straight" ? <polyline
                       points={inkCenterline}
+                      stroke={p.color}
+                      strokeWidth={p.size * 2.25}
+                      opacity={p.opacity ?? 0.45}
+                      fill="none"
+                      strokeLinecap={p.cap ?? "round"}
+                      strokeLinejoin="round"
+                      style={{ pointerEvents: tool === "eraser" ? "stroke" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
+                      onPointerDown={(e) => eraseInkPointer(e, p)}
+                    /> : <path
+                      d={smoothInkCenterline}
                       stroke={p.color}
                       strokeWidth={p.size * 2.25}
                       opacity={p.opacity ?? 0.45}
