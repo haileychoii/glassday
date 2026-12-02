@@ -1585,10 +1585,12 @@ export const DiaryWorkspace = () => {
       <div className="diary-studio">
         <nav className="diary-view-nav" aria-label="다이어리 보기">
           <button
+            className="diary-calendar-toggle"
             onClick={() => setCalendarOpen(!calendarOpen)}
             aria-expanded={calendarOpen}
+            aria-label={calendarOpen ? "달력 접기" : "달력 펼치기"}
           >
-            달력 {calendarOpen ? "접기" : "펼치기"}
+            {calendarOpen ? "‹" : "›"}
           </button>
           <div>
             {(["day", "week", "month"] as const).map((v) => (
@@ -1607,9 +1609,6 @@ export const DiaryWorkspace = () => {
               </button>
             ))}
           </div>
-          <button onClick={() => commit({ ...page, dark: !page.dark })}>
-            {page.dark ? "밝은 종이" : "어두운 종이"}
-          </button>
         </nav>
         <header className="diary-page-header">
           <div>
@@ -2273,6 +2272,20 @@ export const DiaryWorkspace = () => {
               )}
               {toolPopover === "page" && (
                 <div className="diary-page-options">
+                  <div className="diary-paper-tones" role="group" aria-label="종이 밝기">
+                    <button
+                      aria-label="밝은 종이"
+                      aria-pressed={!page.dark}
+                      style={{ background: "#fffefb" }}
+                      onClick={() => commit({ ...page, dark: false, paperColor: undefined })}
+                    />
+                    <button
+                      aria-label="어두운 종이"
+                      aria-pressed={!!page.dark}
+                      style={{ background: "#252627" }}
+                      onClick={() => commit({ ...page, dark: true, paperColor: undefined })}
+                    />
+                  </div>
                   <select aria-label="종이 종류" title="종이 종류" value={page.paper} onChange={(event) => commit({ ...page, paper: event.target.value })}>
                     <option value="plain">무지</option>
                     <option value="grid">모눈</option>
