@@ -59,39 +59,3 @@
   border-bottom: var(--gd-widget-header-border) !important;
   box-shadow: var(--gd-widget-header-shadow) !important;
 }
-
-/* Mac Core carries its window chrome into every widget titlebar. Keep this
-   decoration here, at the shared header layer, so widget implementations do
-   not grow their own subtly different traffic lights. */
-:is(html[data-theme="mac-core"], body[data-theme="mac-core"], html.theme-mac-core, body.theme-mac-core)
-  :is(.widget-frame__header, .glass-card-header, .widget-card-header,
-      .mobile-calendar-card__header, .mobile-career-card__header) {
-  --gd-mac-traffic-light-size: 8px;
-  --gd-mac-traffic-light-gap: 5px;
-}
-
-:is(html[data-theme="mac-core"], body[data-theme="mac-core"], html.theme-mac-core, body.theme-mac-core)
-  :is(.widget-frame__header, .glass-card-header, .widget-card-header,
-      .mobile-calendar-card__header, .mobile-career-card__header)::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  left: var(--gd-widget-pad-x, 12px);
-  top: 50%;
-  width: var(--gd-mac-traffic-light-size);
-  height: var(--gd-mac-traffic-light-size);
-  border-radius: 50%;
-  background: #ff5f57;
-  box-shadow:
-    calc(var(--gd-mac-traffic-light-size) + var(--gd-mac-traffic-light-gap)) 0 0 #febc2e,
-    calc((var(--gd-mac-traffic-light-size) + var(--gd-mac-traffic-light-gap)) * 2) 0 0 #28c840;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-
-:is(html[data-theme="mac-core"], body[data-theme="mac-core"], html.theme-mac-core, body.theme-mac-core)
-  :is(.widget-frame__header, .glass-card-header, .widget-card-header,
-      .mobile-calendar-card__header, .mobile-career-card__header)
-  > :is(.widget-frame__title-group, .glass-card-title-group, .widget-card-title-group) {
-  margin-left: 44px !important;
-}

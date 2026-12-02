@@ -217,6 +217,7 @@
   left: 18px;
   width: 10px;
   height: 10px;
+  border-radius: 50%;
   z-index: 3;
   background: #ff5f57;
   box-shadow:
