@@ -86,6 +86,8 @@ type Page = {
   spacing?: number;
   lineOpacity?: number;
   paperColor?: string;
+  widgetGap?: number;
+  widgetRadius?: number;
 };
 type Book = Record<string, Page>;
 const EMPTY: Book = {};
@@ -1138,6 +1140,8 @@ export const DiaryWorkspace = () => {
                 "--diary-rule-color": page.dark
                   ? `rgba(255,255,255,${page.lineOpacity ?? 0.12})`
                   : `rgba(60,60,65,${page.lineOpacity ?? 0.08})`,
+                "--diary-widget-gap": `${(page.widgetGap ?? 8) / 9}cqw`,
+                "--diary-widget-radius": `${(page.widgetRadius ?? 20) / 9}cqw`,
               } as CSSProperties
             }
             onPointerDown={draw}
@@ -1218,10 +1222,11 @@ export const DiaryWorkspace = () => {
                     transform: `rotate(${p.rotation}deg)`,
                     color: p.color,
                     background: p.background,
+                    "--diary-piece-surface": p.background,
                     fontSize: `${p.size / 9}cqw`,
                     zIndex: page.pieces.indexOf(p) + 1,
                     pointerEvents: tool === "select" ? "auto" : "none",
-                  }}
+                  } as CSSProperties}
                   onPointerDown={(e) => begin(e, p, "move")}
                   tabIndex={0}
                   aria-label={`${labels[p.kind]} 선택`}
@@ -1562,6 +1567,34 @@ export const DiaryWorkspace = () => {
               value={page.lineOpacity ?? 0.08}
               onChange={(e) =>
                 commit({ ...page, lineOpacity: Number(e.target.value) })
+              }
+            />
+          </label>
+          <label className="diary-tool-option">
+            위젯 간격
+            <input
+              aria-label="페이지별 위젯 간격"
+              type="range"
+              min="0"
+              max="28"
+              step="2"
+              value={page.widgetGap ?? 8}
+              onChange={(e) =>
+                commit({ ...page, widgetGap: Number(e.target.value) })
+              }
+            />
+          </label>
+          <label className="diary-tool-option">
+            모서리
+            <input
+              aria-label="페이지별 위젯 모서리 둥글기"
+              type="range"
+              min="0"
+              max="36"
+              step="2"
+              value={page.widgetRadius ?? 20}
+              onChange={(e) =>
+                commit({ ...page, widgetRadius: Number(e.target.value) })
               }
             />
           </label>

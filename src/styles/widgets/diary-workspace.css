@@ -855,8 +855,51 @@
   object-fit: contain;
 }
 html body .diary-workspace .diary-paper .diary-piece {
-  border-radius: 3cqw !important;
+  border-radius: var(--diary-widget-radius, 2.22cqw) !important;
   color: inherit;
+}
+html body .diary-workspace .diary-paper .diary-piece:is(
+    .diary-piece--checklist,
+    .diary-piece--habit,
+    .diary-piece--video,
+    .diary-piece--schedule,
+    .diary-piece--dday,
+    .diary-piece--study,
+    .diary-piece--music,
+    .diary-piece--weather,
+    .diary-piece--date,
+    .diary-piece--clock,
+    .diary-piece--rating,
+    .diary-piece--mood,
+    .diary-piece--place
+  ) {
+  background: transparent !important;
+  box-shadow: none;
+  isolation: isolate;
+}
+html body .diary-workspace .diary-paper .diary-piece:is(
+    .diary-piece--checklist,
+    .diary-piece--habit,
+    .diary-piece--video,
+    .diary-piece--schedule,
+    .diary-piece--dday,
+    .diary-piece--study,
+    .diary-piece--music,
+    .diary-piece--weather,
+    .diary-piece--date,
+    .diary-piece--clock,
+    .diary-piece--rating,
+    .diary-piece--mood,
+    .diary-piece--place
+  )::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--diary-widget-gap, 0.89cqw) / 2);
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--diary-piece-surface, #fff);
+  box-shadow: 0 0.25cqw 1cqw #1818220c;
+  pointer-events: none;
 }
 html body .diary-workspace .diary-paper .diary-piece--photo.style-circle {
   border-radius: 50% !important;
