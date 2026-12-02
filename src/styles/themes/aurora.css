@@ -106,38 +106,6 @@ body:is([data-theme="aurora"], .theme-aurora) {
   content: none;
 }
 
-/* Memo detail surfaces use the same shared Aurora material as other widgets.
-   Keep the toolbar itself unpainted so it does not form a hard rectangular
-   strip; only its controls receive the shared control material. */
-:is(html, body):is([data-theme="aurora"], .theme-aurora)
-  :is(.memo-list-panel, .memo-workspace, .memo-widget-list-popover) {
-  color: hsl(var(--foreground) / 0.96);
-  background: var(--gd-widget-panel-bg) !important;
-  border-color: var(--gd-widget-panel-border);
-  box-shadow: var(--gd-widget-panel-shadow);
-  backdrop-filter: var(--gd-widget-inner-filter);
-  -webkit-backdrop-filter: var(--gd-widget-inner-filter);
-}
-
-:is(html, body):is([data-theme="aurora"], .theme-aurora)
-  :is(.memo-tool-button, .memo-mini-button, .memo-compact-toggle,
-      .memo-list-close, .memo-select) {
-  color: hsl(var(--foreground) / 0.96);
-  background: var(--gd-control-bg) !important;
-  border-color: var(--gd-control-border) !important;
-}
-
-:is(html, body):is([data-theme="aurora"], .theme-aurora)
-  :is(.memo-tool-button, .memo-mini-button, .memo-compact-toggle,
-      .memo-list-close, .memo-select):hover {
-  background: var(--gd-control-active-bg) !important;
-}
-
-:is(html, body):is([data-theme="aurora"], .theme-aurora)
-  :is(.memo-editor-label, .memo-color-label, .memo-list-header) {
-  color: hsl(var(--foreground) / 0.9);
-}
-
 /* Generic floating dialogs use their own shared role, separate from widgets. */
 :is(html, body):is([data-theme="aurora"], .theme-aurora) .floating-window {
   color: hsl(var(--foreground) / 0.94);

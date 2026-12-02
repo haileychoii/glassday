@@ -1,64 +1,48 @@
-/* Memo materials and colors. Layout lives in widgets/memo.css. */
+/* Memo materials and colors. Layout lives in widgets/memo.css.
+   Surfaces and controls consume the same semantic tokens as other widgets. */
 
 
 .memo-list-panel {
 
   border: 0;
-  border-right:
-    1px solid hsl(220 18% 82% / 0.5);
-
-  background:
-    hsl(220 35% 97% / 0.62);
-
-  box-shadow:
-    inset -1px 0 0
-      hsl(0 0% 100% / 0.72);
+  border-right: 1px solid var(--gd-widget-panel-border);
+  background: var(--gd-widget-panel-bg);
+  box-shadow: var(--gd-widget-panel-shadow);
 }
 
 .memo-widget-list-popover {
 
   border-right: 0;
-  background:
-    linear-gradient(
-      145deg,
-      hsl(222 34% 97% / 0.94),
-      hsl(252 22% 95% / 0.9)
-    );
-  border: 1px solid hsl(0 0% 100% / 0.62);
+  background: var(--gd-widget-panel-bg);
+  border: 1px solid var(--gd-widget-panel-border);
 
   box-shadow:
     0 22px 54px -26px hsl(220 32% 18% / 0.44),
     inset 0 1px 0 hsl(0 0% 100% / 0.88);
 
-  backdrop-filter: blur(34px) saturate(150%);
-  -webkit-backdrop-filter: blur(34px) saturate(150%);
+  backdrop-filter: var(--gd-widget-inner-filter);
+  -webkit-backdrop-filter: var(--gd-widget-inner-filter);
 }
 
 .memo-list-header {
 
   color:
-    hsl(var(--foreground) / 0.58);
+    hsl(var(--foreground) / 0.82);
 }
 
 .memo-mini-button,
 .memo-compact-toggle,
 .memo-list-close {
 
-  background:
-    hsl(0 0% 100% / 0.56);
-
-  border:
-    1px solid hsl(220 18% 82% / 0.48);
-
-  color:
-    hsl(var(--foreground) / 0.62);
+  background: var(--gd-control-bg);
+  border: 1px solid var(--gd-control-border);
+  color: hsl(var(--foreground) / 0.9);
 }
 
 .memo-mini-button:hover,
 .memo-compact-toggle:hover,
 .memo-list-close:hover {
-  background:
-    hsl(0 0% 100% / 0.82);
+  background: var(--gd-control-active-bg);
 }
 
 .memo-note-item {
@@ -100,7 +84,7 @@
   color:
     color-mix(
       in srgb,
-      var(--memo-note-text, hsl(var(--foreground) / 0.42)) 56%,
+      var(--memo-note-text, hsl(var(--foreground) / 0.56)) 68%,
       transparent
     );
 }
@@ -113,29 +97,19 @@
 
 .memo-note-delete {
 
-  background:
-    hsl(0 0% 100% / 0.48);
-
-  border:
-    1px solid hsl(220 18% 82% / 0.48);
-
-  color:
-    hsl(var(--foreground) / 0.46);
+  background: var(--gd-control-bg);
+  border: 1px solid var(--gd-control-border);
+  color: hsl(var(--foreground) / 0.9);
 }
 
 .memo-note-delete:hover {
-  background:
-    hsl(0 80% 96% / 0.72);
+  background: var(--gd-control-active-bg);
 
   color:
     hsl(0 70% 45%);
 }
 
-.memo-workspace {
-
-  background:
-    hsl(0 0% 100% / 0.36);
-}
+.memo-workspace { background: var(--gd-widget-panel-bg); }
 
 .memo-title-input,
 .memo-title-view {
@@ -156,46 +130,34 @@
 
 .memo-select {
 
-  background:
-    hsl(0 0% 100% / 0.68);
-
-  border:
-    1px solid hsl(220 18% 82% / 0.54);
+  color: hsl(var(--foreground));
+  background: var(--gd-control-bg);
+  border: 1px solid var(--gd-control-border);
 
   outline: none;
 }
 
 .memo-tool-button {
 
-  background:
-    hsl(0 0% 100% / 0.56);
-
-  border:
-    1px solid hsl(220 18% 82% / 0.5);
+  color: hsl(var(--foreground));
+  background: var(--gd-control-bg);
+  border: 1px solid var(--gd-control-border);
 }
 
 .memo-tool-button:hover {
-  background:
-    hsl(0 0% 100% / 0.82);
+  background: var(--gd-control-active-bg);
 }
 
 .memo-color-area {
 
-  background:
-    linear-gradient(
-      135deg,
-      hsl(0 0% 100% / 0.38),
-      hsl(0 0% 100% / 0.16)
-    );
-
-  border:
-    1px solid hsl(0 0% 100% / 0.46);
+  background: var(--gd-widget-panel-bg);
+  border: 1px solid var(--gd-widget-panel-border);
 }
 
 .memo-color-label {
 
   color:
-    hsl(var(--foreground) / 0.54);
+    hsl(var(--foreground) / 0.78);
 }
 
 .memo-color-chip {
@@ -236,7 +198,7 @@
 .memo-editor-label {
 
   color:
-    hsl(var(--foreground) / 0.52);
+    hsl(var(--foreground) / 0.78);
 }
 
 .memo-editor,

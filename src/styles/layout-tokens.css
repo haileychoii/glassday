@@ -49,8 +49,8 @@
   --gd-widget-desktop-header-top: clamp(8px, 0.55vw, 12px);
   --gd-widget-desktop-header-bottom: var(--gd-widget-desktop-header-top);
   --gd-widget-desktop-content-top: var(--gd-ratio-1);
-  --gd-widget-desktop-title-size: clamp(12px, 0.78vw, 14px);
-  --gd-widget-desktop-subtitle-size: clamp(10px, 0.58vw, 12px);
+  --gd-widget-desktop-title-size: clamp(14px, 0.88vw, 16px);
+  --gd-widget-desktop-subtitle-size: clamp(12px, 0.68vw, 13px);
   --gd-widget-desktop-icon-size: clamp(24px, 1.4vw, 28px);
   --gd-widget-desktop-panel-pad: var(--gd-ratio-2);
   --gd-widget-frame-pad-x: var(--gd-widget-desktop-pad-x);
@@ -86,13 +86,13 @@
    * 재질을 담당하며, 위젯 파일에서는 공통 frame 크기나 간격을 바꾸지 않는다.
    */
   --gd-widget-title-size: var(--gd-widget-desktop-title-size);
-  --gd-widget-title-weight: 800;
+  --gd-widget-title-weight: 700;
   --gd-widget-title-tracking: -0.015em;
   --gd-widget-subtitle-size: var(--gd-widget-desktop-subtitle-size);
-  --gd-widget-subtitle-weight: 650;
+  --gd-widget-subtitle-weight: 550;
   --gd-widget-subtitle-tracking: 0;
-  --gd-widget-title-line-height: 1.2;
-  --gd-widget-subtitle-line-height: 1.25;
+  --gd-widget-title-line-height: 1.25;
+  --gd-widget-subtitle-line-height: 1.35;
   --gd-widget-header-icon-size: var(--gd-widget-desktop-icon-size);
   --gd-widget-header-gap: var(--gd-ratio-2);
   --gd-widget-title-group-gap: var(--gd-ratio-1);
@@ -110,9 +110,9 @@
   --gd-widget-section-margin-y: var(--gd-space-sm);
   --gd-widget-content-start-margin: var(--gd-space-lg);
   --gd-widget-section-title-bottom: var(--gd-space-sm);
-  --gd-section-title-size: 12px;
-  --gd-section-title-weight: 800;
-  --gd-section-title-line-height: 1.2;
+  --gd-section-title-size: 13px;
+  --gd-section-title-weight: 700;
+  --gd-section-title-line-height: 1.3;
   --gd-section-title-tracking: -0.01em;
   --gd-widget-section-title-gap: var(--gd-space-xs);
   --gd-section-title-gap: var(--gd-widget-section-title-gap);
