@@ -3315,6 +3315,85 @@ body.theme-retro .career-floating-window {
 .career-document-download > small { flex: none; white-space: nowrap; }
 .career-document-remove { flex: 0 0 32px; height: 32px; display: grid; place-items: center; }
 
+/* Narrow Career cards keep the pipeline idea without forcing a five-column
+   horizontal pan. The actual widget width drives this layout: stages flow in
+   two readable columns, then one column on very small cards. The board itself
+   becomes the vertical scroll region and filters wrap to the available width. */
+@container career-widget (max-width: 720px) {
+  .career-filter-row {
+    flex-wrap: wrap !important;
+    overflow: visible !important;
+    white-space: normal !important;
+  }
+
+  .career-board {
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin-inline: var(--gd-widget-pad-x) !important;
+    padding: 0 0 var(--gd-widget-pad-y) !important;
+    display: grid !important;
+    grid-auto-flow: row !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-columns: auto !important;
+    grid-auto-rows: max-content !important;
+    align-content: start !important;
+    gap: var(--gd-widget-gap-tight) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scroll-snap-type: none !important;
+  }
+
+  .career-board-column {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    padding: clamp(6px, 2cqw, 10px) !important;
+    gap: var(--gd-widget-gap-tight) !important;
+  }
+
+  .career-board-column-body {
+    min-width: 0 !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .career-board-card {
+    min-width: 0 !important;
+    padding: clamp(6px, 1.8cqw, 9px) !important;
+    gap: 6px !important;
+  }
+
+  .career-board-card .career-list-top {
+    min-width: 0 !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .career-board-card .career-list-side {
+    min-width: 0 !important;
+    justify-content: space-between !important;
+  }
+
+  .career-board-card .career-list-title strong,
+  .career-board-card .career-list-title span {
+    overflow-wrap: anywhere;
+  }
+
+  .career-board-card .career-list-meta {
+    min-width: 0 !important;
+    flex-wrap: wrap !important;
+    overflow: visible !important;
+  }
+}
+
+@container career-widget (max-width: 380px) {
+  .career-board {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
 @media (max-width: 767px) {
   body:has(.mobile-layout) .career-floating-window .career-field :is(input:not([type="file"]), select, textarea) {
     box-sizing: border-box; width: 100%; min-width: 0;

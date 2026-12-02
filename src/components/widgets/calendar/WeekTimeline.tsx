@@ -530,7 +530,7 @@ export const WeekTimeline = ({
     ((currentMinutes - START_HOUR * 60) / 60) * HOUR_HEIGHT;
   const isCurrentTimeVisible =
     currentMinutes >= START_HOUR * 60 && currentMinutes < END_HOUR * 60;
-  const currentTimeLabel = new Intl.DateTimeFormat("en-US", {
+  const currentTimeLabel = new Intl.DateTimeFormat(undefined, {
     hour: "numeric",
     minute: "2-digit",
   }).format(currentTime);

@@ -698,32 +698,39 @@
    above the event surface, as in the weekly planner reference. */
 .calendar-week-current-time {
   position: absolute;
-  z-index: 4;
+  z-index: 8;
   left: 0;
   right: 0;
-  height: 2px;
+  height: 3px;
   background: #ff453a;
+  box-shadow: 0 0 0 1px hsl(0 0% 100% / 0.78), 0 1px 5px hsl(0 0% 0% / 0.3);
   pointer-events: none;
 }
 
 .calendar-week-current-time::before {
   content: "";
   position: absolute;
-  left: -3px;
+  left: -4px;
   top: -3px;
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   background: #ff453a;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px hsl(0 0% 0% / 0.34);
 }
 
 .calendar-week-current-time > span {
   position: absolute;
-  left: 4px;
-  top: -10px;
-  padding: 2px 7px;
+  left: 6px;
+  top: -13px;
+  padding: 3px 7px;
   color: #ffffff;
-  background: #242426;
-  font-size: 9px;
+  background: #c9342b;
+  border: 1px solid hsl(0 0% 100% / 0.82);
+  border-radius: var(--gd-radius-control);
+  box-shadow: 0 2px 6px hsl(0 0% 0% / 0.3);
+  font-size: 10px;
   font-weight: 700;
   line-height: 1.3;
   white-space: nowrap;
