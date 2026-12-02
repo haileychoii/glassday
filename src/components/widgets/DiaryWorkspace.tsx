@@ -531,6 +531,7 @@ export const DiaryWorkspace = () => {
     toggleOnClick: boolean;
   } | null>(null);
   const pinchStart = useRef<{ distance: number; zoom: number } | null>(null);
+  const multiTouchActive = useRef(false);
   const piecePress = useRef<{
     timer: number;
     pointerId: number;
@@ -976,8 +977,18 @@ export const DiaryWorkspace = () => {
     commit({ ...page, pieces: page.pieces.filter((item) => item.id !== piece.id) });
   };
   const handlePinchStart = (event: ReactTouchEvent<HTMLDivElement>) => {
-    // Pinch zoom is only active in select mode. Palm/finger contacts while a
-    // stylus is drawing must never steal the stroke or change the canvas scale.
+    if (event.touches.length >= 2) {
+      multiTouchActive.current = true;
+      if (gesture.current?.mode === "draw") {
+        gesture.current = null;
+        liveInkRef.current?.getContext("2d")?.clearRect(0, 0, liveInkRef.current.width, liveInkRef.current.height);
+        liveInkPoint.current = null;
+        liveInkRawPoint.current = null;
+        setDraftPage(null);
+      }
+    }
+    // Pinch zoom is only active in select mode. In drawing mode all multitouch
+    // contacts cancel the current stroke so a second finger cannot fan ink.
     if (zoomIsLocked || gesture.current || event.touches.length !== 2) return;
     const [first, second] = [event.touches[0], event.touches[1]];
     const distance = Math.hypot(
@@ -1003,7 +1014,10 @@ export const DiaryWorkspace = () => {
     );
   };
   const handlePinchEnd = (event: ReactTouchEvent<HTMLDivElement>) => {
-    if (event.touches.length < 2) pinchStart.current = null;
+    if (event.touches.length < 2) {
+      pinchStart.current = null;
+      multiTouchActive.current = false;
+    }
   };
   const begin = (
     event: ReactPointerEvent,
@@ -1098,7 +1112,7 @@ export const DiaryWorkspace = () => {
     };
   };
   const draw = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (pinchStart.current) return;
+    if (pinchStart.current || multiTouchActive.current) return;
     if (tool === "select") {
       setSelected(null);
       return;
@@ -1199,6 +1213,7 @@ export const DiaryWorkspace = () => {
     event.currentTarget.setPointerCapture(event.pointerId);
   };
   const move = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (multiTouchActive.current) return;
     const g = gesture.current;
     if (!g) return;
     const p = point(event);
