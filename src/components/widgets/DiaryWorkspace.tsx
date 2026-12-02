@@ -204,18 +204,18 @@ const stickerKinds: Kind[] = [
 ];
 const defaults: Partial<Record<Kind, Partial<Piece>>> = {
   checklist: {
-    text: "오늘 할 일\n물 마시기\n산책하기",
+    text: "",
     detail: "",
     w: 290,
     h: 260,
   },
-  habit: { text: "오늘의 습관", detail: "", w: 220, h: 180 },
-  video: { text: "영상 링크를 입력하세요", w: 290, h: 230 },
-  schedule: { text: "오늘의 일정", w: 290, h: 240 },
-  dday: { text: "기다리는 날", detail: todayString(), w: 220, h: 180 },
-  study: { text: "10분 공부 기록", detail: "", w: 290, h: 240 },
+  habit: { text: "", detail: "", w: 220, h: 180 },
+  video: { text: "", w: 290, h: 230 },
+  schedule: { text: "", w: 290, h: 240 },
+  dday: { text: "", detail: "", w: 220, h: 180 },
+  study: { text: "", detail: "", w: 290, h: 240 },
   text: {
-    text: "오늘의 작은 기록",
+    text: "",
     detail: "",
     w: 290,
     h: 160,
@@ -223,17 +223,17 @@ const defaults: Partial<Record<Kind, Partial<Piece>>> = {
     size: 25,
     style: "handwriting",
   },
-  photo: { text: "a little moment", w: 320, h: 360, style: "rounded" },
+  photo: { text: "", w: 320, h: 360, style: "rounded" },
   music: {
-    text: "오늘의 노래",
-    detail: "아티스트",
+    text: "",
+    detail: "",
     w: 310,
     h: 110,
     style: "light",
   },
   weather: {
-    text: "23°",
-    detail: "맑음 · 서울",
+    text: "",
+    detail: "",
     w: 165,
     h: 190,
     style: "light",
@@ -243,22 +243,22 @@ const defaults: Partial<Record<Kind, Partial<Piece>>> = {
       hour: "2-digit",
       minute: "2-digit",
     }),
-    detail: "기억하고 싶은 시간",
+    detail: "",
     w: 240,
     h: 135,
-    style: "dark",
+    style: "light",
   },
   date: { text: "", detail: "", w: 145, h: 165, style: "light" },
-  rating: { text: "오늘의 평점", rating: 4, w: 265, h: 110 },
-  mood: { text: "오늘의 기분", detail: "좋아", w: 170, h: 190 },
+  rating: { text: "", rating: 0, w: 265, h: 110 },
+  mood: { text: "", detail: "", w: 170, h: 190 },
   place: {
-    text: "기억하고 싶은 곳",
-    detail: "장소를 기록해요",
+    text: "",
+    detail: "",
     w: 230,
     h: 210,
   },
   deco: {
-    text: "✦",
+    text: "",
     w: 110,
     h: 110,
     background: "transparent",
@@ -337,8 +337,6 @@ function createPiece(
             hour: "2-digit",
             minute: "2-digit",
           }),
-          background: "#25262e",
-          color: "#ffffff",
         }
       : {}),
   };
@@ -1374,8 +1372,8 @@ export const DiaryWorkspace = () => {
     if (p.kind === "checklist")
       return (
         <div className="diary-functional">
-          <strong>To do</strong>
-          {p.text.split("\n").map((line, i) => (
+          <strong>할 일</strong>
+          {p.text.split("\n").filter((line) => line.trim()).map((line, i) => (
             <label key={i} onPointerDown={(e) => e.stopPropagation()}>
               <input
                 type="checkbox"
@@ -1516,9 +1514,7 @@ export const DiaryWorkspace = () => {
           />
           {p.text}
         </a>
-      ) : (
-        <span>YouTube 링크를 편집창에 입력하세요</span>
-      );
+      ) : null;
     }
     if (p.kind === "study")
       if (view !== "day") return null;
@@ -1551,8 +1547,8 @@ export const DiaryWorkspace = () => {
     if (p.kind === "photo")
       return (
         <>
-          <img src={p.src} alt={p.text || "다이어리 사진"} draggable={false} />
-          <span className="diary-photo-caption">{p.text}</span>
+          {p.src && <img src={p.src} alt={p.text || "다이어리 사진"} draggable={false} />}
+          {p.text && <span className="diary-photo-caption">{p.text}</span>}
         </>
       );
     if (p.kind === "text" || p.kind === "deco")
@@ -1564,12 +1560,9 @@ export const DiaryWorkspace = () => {
             {p.src ? <img src={p.src} alt="앨범 이미지" /> : <Music2 />}
           </div>
           <div className="diary-song">
-            <strong>{p.text}</strong>
-            <small>{p.detail}</small>
-            <div className="diary-song-track" />
-            <small>
-              0:00 <span>나의 플레이리스트</span>
-            </small>
+            {p.text && <strong>{p.text}</strong>}
+            {p.detail && <small>{p.detail}</small>}
+            {p.url && /^https?:\/\//i.test(p.url) && <a href={p.url} target="_blank" rel="noreferrer" onPointerDown={(event) => event.stopPropagation()}>열기 ↗</a>}
           </div>
         </>
       );
@@ -1637,10 +1630,7 @@ export const DiaryWorkspace = () => {
     if (p.kind === "place")
       return (
         <>
-          <div className="diary-location-mark">
-            <Sun />
-            <span>{p.detail}</span>
-          </div>
+          {p.detail && <div className="diary-location-mark"><span>{p.detail}</span></div>}
           <strong>{p.text}</strong>
           {p.url && /^https?:\/\//i.test(p.url) && (
             <a
@@ -2419,7 +2409,6 @@ export const DiaryWorkspace = () => {
                 </button>
                 ))}
             </div>
-            <small>위젯을 추가한 뒤 원하는 글꼴로 타이핑하거나, 손필기 도구로 위젯 안에 직접 써보세요.</small>
           </div>
         )}
         <div className="diary-tools-shell">
