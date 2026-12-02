@@ -46,6 +46,11 @@
   -webkit-backdrop-filter: blur(26px) saturate(140%);
 }
 
+/* Utility windows remain floating over an interactive dashboard. */
+.floating-window-layer.is-backdropless::before {
+  display: none;
+}
+
 /* =========================================================
    1. Floating window base
 ========================================================= */

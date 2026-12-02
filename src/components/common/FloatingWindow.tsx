@@ -54,6 +54,8 @@ type FloatingWindowProps = {
   minWidth?: number;
   minHeight?: number;
   className?: string;
+  /** Keep the dashboard usable behind utility windows such as the timer. */
+  backdrop?: boolean;
   titlebarClassName?: string;
   /** Title Bar 우측에 Close 앞쪽으로 삽입되는 widget 전용 action. */
   actions?: ReactNode;
@@ -112,6 +114,7 @@ export const FloatingWindow = ({
   minWidth = 620,
   minHeight = 420,
   className,
+  backdrop = true,
   titlebarClassName,
   actions,
   children,
@@ -280,7 +283,7 @@ export const FloatingWindow = ({
 
   return createPortal(
     /* Figma Overlay Layer: modal backdrop가 아니므로 Dashboard를 blur/block하지 않는다. */
-    <div className="floating-window-layer">
+    <div className={cn("floating-window-layer", !backdrop && "is-backdropless")}>
       <section
         ref={windowRef}
         className={cn("floating-window", className)}

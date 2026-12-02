@@ -268,7 +268,7 @@ export const TimerWidget = () => {
         title="Floating Timer" subtitle="Pomodoro clock"
         storageKey="glassday.timer.floating.rect.v1"
         defaultRect={{ x: 180, y: 120, w: 360, h: 320 }}
-        minWidth={320} minHeight={260} className="timer-floating-window">
+        minWidth={220} minHeight={170} backdrop={false} className="timer-floating-window">
         <div className="timer-floating-body">
           <TimerSurface controller={controller} floating />
         </div>
