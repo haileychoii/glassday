@@ -1456,17 +1456,6 @@
     linear-gradient(90deg, var(--diary-rule-color) 1px, transparent 1px);
   background-size: var(--diary-rule-size) var(--diary-rule-size);
 }
-.diary-paper.is-arranging::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgb(211 106 139 / 0.16) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(211 106 139 / 0.16) 1px, transparent 1px);
-  background-size: 12.5% 12.5%;
-}
 .diary-paper--lines {
   background-image: repeating-linear-gradient(
     transparent 0 calc(var(--diary-rule-size) - 1px),
