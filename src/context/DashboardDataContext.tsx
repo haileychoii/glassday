@@ -75,25 +75,22 @@ const createDefaultStages = (): CareerStage[] => [
     label: "서류 제출",
     status: "todo",
     kind: "document-submit",
-    calendarSync: false,
   },
   {
     id: createId(),
     label: "서류 발표",
     status: "todo",
     kind: "document-result",
-    calendarSync: false,
   },
   {
     id: createId(),
     label: "필기 전형",
     status: "todo",
     kind: "written-exam",
-    calendarSync: false,
   },
-  { id: createId(), label: "1차 면접", status: "todo", kind: "interview-1", calendarSync: false },
-  { id: createId(), label: "2차 면접", status: "todo", kind: "interview-2", calendarSync: false },
-  { id: createId(), label: "최종 결과", status: "todo", kind: "final-result", calendarSync: false },
+  { id: createId(), label: "1차 면접", status: "todo", kind: "interview-1" },
+  { id: createId(), label: "2차 면접", status: "todo", kind: "interview-2" },
+  { id: createId(), label: "최종 결과", status: "todo", kind: "final-result" },
 ];
 
 const normalizeCareerStageDateMode = (
@@ -148,8 +145,6 @@ const normalizeStages = (value: unknown): CareerStage[] => {
     endDate: typeof item?.endDate === "string" ? item.endDate : "",
     endTime: typeof item?.endTime === "string" ? item.endTime : "",
     notes: typeof item?.notes === "string" ? item.notes : "",
-    calendarSync:
-      typeof item?.calendarSync === "boolean" ? item.calendarSync : false,
   }));
 };
 
@@ -425,7 +420,7 @@ const createCareerStageCalendarEvent = (
   career: CareerItem,
   stage: CareerStage
 ): CalendarEvent | null => {
-  if (!stage.date || stage.calendarSync === false) return null;
+  if (!stage.date || stage.status === "skipped") return null;
 
   const startTime = stage.time || "09:00";
   const isSingleDay = stage.dateMode !== "range";
@@ -442,7 +437,6 @@ const createCareerStageCalendarEvent = (
     location: career.location,
     notes: [
       career.role,
-      stage.status === "skipped" ? "Status: skipped" : "",
       stage.notes,
       career.postingUrl ? `Posting: ${career.postingUrl}` : "",
     ]
@@ -652,29 +646,6 @@ export const DashboardDataProvider = ({ children }: { children: ReactNode }) => 
   }, [rawCareerApplications, setCareerApplications]);
 
   useEffect(() => {
-    /* Earlier versions defaulted every selection stage to Calendar sync ON.
-       These were defaults, not explicit user choices. Start with the requested
-       application-window-only calendar and let users opt individual stages in. */
-    const migrationKey = "glassday.career-stage-calendar-opt-in.v1";
-    try {
-      if (window.localStorage.getItem(migrationKey)) return;
-
-      setCareerApplications((items) =>
-        items.map((item) => ({
-          ...item,
-          stages: (item.stages ?? []).map((stage) => ({
-            ...stage,
-            calendarSync: false,
-          })),
-        }))
-      );
-      window.localStorage.setItem(migrationKey, "done");
-    } catch {
-      /* If local storage is unavailable, defaults and per-stage toggles still work. */
-    }
-  }, [setCareerApplications]);
-
-  useEffect(() => {
     /* Career의 지원 기간을 Calendar event로 투영한다.
        Figma에서는 서로 다른 Component지만 데이터 record는 연결되어 있다. */
     setCalendarEvents((prev) =>
@@ -818,7 +789,11 @@ export const DashboardDataProvider = ({ children }: { children: ReactNode }) => 
                 stage.id === target.careerStageId
                   ? {
                       ...stage,
-                      calendarSync: false,
+                      date: "",
+                      time: "",
+                      endDate: "",
+                      endTime: "",
+                      dateMode: "single",
                     }
                   : stage
               ),

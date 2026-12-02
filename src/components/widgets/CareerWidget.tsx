@@ -398,7 +398,6 @@ const normalizeCareer = (item: CareerItem): CareerItem => ({
     endDate: stage.endDate ?? "",
     endTime: stage.endTime ?? "",
     notes: stage.notes ?? "",
-    calendarSync: stage.calendarSync ?? false,
   })),
   notes: item.notes ?? "",
 });
@@ -849,7 +848,6 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
       endDate: stage.endDate ?? "",
       endTime: stage.endTime ?? "",
       notes: stage.notes ?? "",
-      calendarSync: stage.calendarSync ?? false,
     }));
   };
 
@@ -877,7 +875,6 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
           endDate: "",
           endTime: "",
           notes: "",
-          calendarSync: false,
         },
       ],
     });
@@ -1778,11 +1775,11 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                   <div className="career-section-row">
                     <div>
                       <div className="career-section-title">
-                        이후 전형 일정
+                        이후 전형 일정 · Calendar 자동 연동
                       </div>
                       <p className="career-section-subtitle">
-                        발표·검사·시험·면접을 필요한 만큼 추가해. 날짜는 나중에 적어도 되고,
-                        Calendar에는 표시할 단계만 직접 켜.
+                        발표·검사·시험·면접 일정을 이 창에서 관리해. 날짜를 입력하면 Calendar에 자동으로 표시되고,
+                        일정이 정해지지 않았으면 날짜를 비워 두면 돼.
                       </p>
                     </div>
 
@@ -1883,10 +1880,6 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                                   updateCareerStage(stage.id, {
                                     status: event.target
                                       .value as CareerStageStatus,
-                                    calendarSync:
-                                      event.target.value === "skipped"
-                                        ? false
-                                        : stage.calendarSync,
                                   })
                                 }
                                 className="career-stage-status"
@@ -2019,19 +2012,13 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                                 />
                               </label>
 
-                              <label className="career-stage-sync-toggle">
-                                <input
-                                  type="checkbox"
-                                  checked={Boolean(stage.calendarSync)}
-                                  disabled={stage.status === "skipped"}
-                                  onChange={(event) =>
-                                    updateCareerStage(stage.id, {
-                                      calendarSync: event.target.checked,
-                                    })
-                                  }
-                                />
-                                캘린더에 표시
-                              </label>
+                              <span className="career-stage-sync-note">
+                                {stage.status === "skipped"
+                                  ? "생략된 일정은 캘린더에 표시되지 않아"
+                                  : stage.date
+                                    ? "Calendar에 연결됨"
+                                    : "날짜를 입력하면 Calendar에 표시돼"}
+                              </span>
                             </div>
                           </div>
                         </article>

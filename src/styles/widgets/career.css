@@ -1562,24 +1562,13 @@ html body .mobile-layout .career-status-select {
   line-height: 1.45;
 }
 
-.career-stage-sync-toggle {
-  min-height: 36px;
-  padding: 0 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  white-space: nowrap;
-  font-size: 11px;
-  font-weight: 850;
-  color: hsl(var(--foreground) / 0.66);
-  background: hsl(0 0% 100% / 0.28);
-  border: 1px solid hsl(0 0% 100% / 0.42);
-}
-
-.career-stage-sync-toggle input {
-  width: 14px;
-  height: 14px;
-  accent-color: hsl(var(--primary));
+.career-stage-sync-note {
+  align-self: center;
+  max-width: 220px;
+  color: hsl(var(--muted-foreground) / 0.82);
+  font-size: 10px;
+  font-weight: 700;
+  text-align: right;
 }
 
 .career-stage-marker.status-skipped {
@@ -1598,8 +1587,9 @@ html body .mobile-layout .career-status-select {
     grid-template-columns: 1fr;
   }
 
-  .career-stage-sync-toggle {
+  .career-stage-sync-note {
     justify-self: start;
+    text-align: left;
   }
 }
 

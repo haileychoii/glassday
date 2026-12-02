@@ -90,7 +90,6 @@ export type CareerStage = {
   endDate?: string;
   endTime?: string;
   notes?: string;
-  calendarSync?: boolean;
 };
 
 export type CoverLetterStatus = "todo" | "drafting" | "done";
