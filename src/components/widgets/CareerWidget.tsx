@@ -122,9 +122,15 @@ const careerStageOptions: {
 }[] = [
   { kind: "document-submit", label: "서류 제출", defaultTime: "23:59" },
   { kind: "document-result", label: "서류 발표", defaultTime: "10:00" },
-  { kind: "written-exam", label: "필기 전형", defaultTime: "09:00" },
+  { kind: "assessment", label: "인적성/온라인 검사", defaultTime: "09:00" },
+  { kind: "language-test", label: "영어 시험", defaultTime: "09:00" },
+  { kind: "written-exam", label: "필기 1차", defaultTime: "09:00" },
+  { kind: "written-exam-2", label: "필기 2차", defaultTime: "09:00" },
+  { kind: "written-result", label: "필기 발표", defaultTime: "10:00" },
   { kind: "interview-1", label: "1차 면접", defaultTime: "10:00" },
+  { kind: "interview-result-1", label: "1차 면접 발표", defaultTime: "10:00" },
   { kind: "interview-2", label: "2차 면접", defaultTime: "10:00" },
+  { kind: "interview-result-2", label: "2차 면접 발표", defaultTime: "10:00" },
   { kind: "interview-3", label: "3차 면접", defaultTime: "10:00" },
   { kind: "final-result", label: "최종 결과", defaultTime: "10:00" },
   { kind: "other", label: "기타 일정", defaultTime: "10:00" },
@@ -392,7 +398,7 @@ const normalizeCareer = (item: CareerItem): CareerItem => ({
     endDate: stage.endDate ?? "",
     endTime: stage.endTime ?? "",
     notes: stage.notes ?? "",
-    calendarSync: stage.calendarSync ?? true,
+    calendarSync: stage.calendarSync ?? false,
   })),
   notes: item.notes ?? "",
 });
@@ -843,7 +849,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
       endDate: stage.endDate ?? "",
       endTime: stage.endTime ?? "",
       notes: stage.notes ?? "",
-      calendarSync: stage.calendarSync ?? true,
+      calendarSync: stage.calendarSync ?? false,
     }));
   };
 
@@ -871,7 +877,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
           endDate: "",
           endTime: "",
           notes: "",
-          calendarSync: true,
+          calendarSync: false,
         },
       ],
     });
@@ -1568,20 +1574,6 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                       </select>
                     </label>
 
-                    <label className="career-field">
-                      <span>Deadline</span>
-                      <input
-                        type="date"
-                        value={selectedItem.deadline}
-                        onChange={(event) =>
-                          updateSelectedItem({
-                            deadline: event.target.value,
-                            applicationEndDate: event.target.value,
-                          })
-                        }
-                      />
-                    </label>
-
                     <label className="career-field career-field-wide">
                       <span>Posting URL</span>
                       <input
@@ -1677,20 +1669,20 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
 
                 <section className="career-detail-section">
                   <div className="career-section-title">
-                    Application Window · Calendar Sync
+                    지원서 접수 기간 · Calendar
                   </div>
 
                   <div className="career-sync-note">
-                    End Date 또는 Start Date를 입력하면 Calendar에{" "}
+                    이 기간만 기본으로 Calendar에 표시돼. 일정이 불확실하면 날짜를 비워 둬도 돼.{" "}
                     <strong>
-                      {selectedItem.company || "Company"} · Application Window
+                      {selectedItem.company || "Company"} · 서류 접수
                     </strong>
-                    로 자동 생성돼.
+                    일정으로 연결돼.
                   </div>
 
                   <div className="career-detail-grid">
                     <label className="career-field">
-                      <span>Start Date</span>
+                      <span>접수 시작일</span>
                       <input
                         type="date"
                         value={selectedItem.applicationStartDate}
@@ -1703,7 +1695,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                     </label>
 
                     <label className="career-field">
-                      <span>Start Time</span>
+                      <span>시작 시간</span>
                       <input
                         type="time"
                         value={selectedItem.applicationStartTime}
@@ -1716,7 +1708,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                     </label>
 
                     <label className="career-field">
-                      <span>End Date</span>
+                      <span>접수 마감일</span>
                       <input
                         type="date"
                         value={selectedItem.applicationEndDate}
@@ -1730,7 +1722,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                     </label>
 
                     <label className="career-field">
-                      <span>End Time</span>
+                      <span>마감 시간</span>
                       <input
                         type="time"
                         value={selectedItem.applicationEndTime}
@@ -1779,11 +1771,11 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                   <div className="career-section-row">
                     <div>
                       <div className="career-section-title">
-                        Selection Schedule · Calendar Sync
+                        이후 전형 일정
                       </div>
                       <p className="career-section-subtitle">
-                        서류 발표, 필기, 면접 날짜를 기록하면 Calendar에
-                        자동으로 같이 보여.
+                        발표·검사·시험·면접을 필요한 만큼 추가해. 날짜는 나중에 적어도 되고,
+                        Calendar에는 표시할 단계만 직접 켜.
                       </p>
                     </div>
 
@@ -2023,7 +2015,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                               <label className="career-stage-sync-toggle">
                                 <input
                                   type="checkbox"
-                                  checked={stage.calendarSync !== false}
+                                  checked={Boolean(stage.calendarSync)}
                                   disabled={stage.status === "skipped"}
                                   onChange={(event) =>
                                     updateCareerStage(stage.id, {
@@ -2031,7 +2023,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                                     })
                                   }
                                 />
-                                Calendar sync
+                                캘린더에 표시
                               </label>
                             </div>
                           </div>

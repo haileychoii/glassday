@@ -51,10 +51,19 @@
 /* App/window surfaces use one shared outer frame radius. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   :is(
-    .app-shell-surface, .glass-panel, .liquid-shell,
+    .app-shell-surface, .glass-panel, .liquid-shell, .floating-window,
+    .career-floating-window,
     .settings-window, .settings-modal-window
   ) {
   border-radius: var(--gd-radius-app);
+}
+
+/* Mac Core window traffic lights are painted with a titlebar pseudo-element.
+   Give that shared decorative shape the circle token here so it stays circular
+   across every floating-window implementation. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :is(.floating-window-titlebar, .career-floating-titlebar)::before {
+  border-radius: var(--gd-radius-circle) !important;
 }
 
 /* Every desktop and mobile widget frame gets the same outer radius. */
@@ -87,7 +96,7 @@
    families cover current and future widgets without per-widget radius rules. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   :is(
-    .dashboard-grid-item, .mobile-widget-slot, .floating-window, .mobile-calendar-card,
+    .dashboard-grid-item, .mobile-widget-slot, .floating-window, .career-floating-window, .mobile-calendar-card,
     .mobile-career-card, .settings-modal-window, .settings-panel, .calendar-full-view-layer
   )
   :is(
@@ -106,7 +115,7 @@
    navigation, segmented view selector, Edit, and event editor fields. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   :is(
-    .dashboard-grid-item, .mobile-widget-slot, .floating-window, .mobile-calendar-card,
+    .dashboard-grid-item, .mobile-widget-slot, .floating-window, .career-floating-window, .mobile-calendar-card,
     .mobile-career-card, .settings-modal-window, .settings-panel, .calendar-full-view-layer
   )
   :is(button, input, textarea, select, [role="button"], .glass-button) {
@@ -125,7 +134,7 @@
    common shape tokens rather than individual widget declarations. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   :is(
-    .dashboard-grid-item, .mobile-widget-slot, .floating-window, .mobile-calendar-card,
+    .dashboard-grid-item, .mobile-widget-slot, .floating-window, .career-floating-window, .mobile-calendar-card,
     .mobile-career-card, .settings-modal-window, .settings-panel, .calendar-full-view-layer
   )
   :is([class*="-badge"], [class*="-chip"], [class*="-pill"], progress) {
@@ -134,7 +143,7 @@
 
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   :is(
-    .dashboard-grid-item, .mobile-widget-slot, .floating-window, .mobile-calendar-card,
+    .dashboard-grid-item, .mobile-widget-slot, .floating-window, .career-floating-window, .mobile-calendar-card,
     .mobile-career-card, .settings-modal-window, .settings-panel
   )
   :is([class*="-avatar"], [class*="-dot"], [class*="-check"]:not(button)) {

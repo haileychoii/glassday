@@ -65,10 +65,16 @@ export type CareerStageDateMode = "single" | "range";
 export type CareerStageKind =
   | "document-submit"
   | "document-result"
+  | "assessment"
+  | "language-test"
   | "written-exam"
+  | "written-exam-2"
+  | "written-result"
   | "interview-1"
   | "interview-2"
   | "interview-3"
+  | "interview-result-1"
+  | "interview-result-2"
   | "final-result"
   | "other";
 

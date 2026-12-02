@@ -75,22 +75,25 @@ const createDefaultStages = (): CareerStage[] => [
     label: "서류 제출",
     status: "todo",
     kind: "document-submit",
+    calendarSync: false,
   },
   {
     id: createId(),
     label: "서류 발표",
     status: "todo",
     kind: "document-result",
+    calendarSync: false,
   },
   {
     id: createId(),
     label: "필기 전형",
     status: "todo",
     kind: "written-exam",
+    calendarSync: false,
   },
-  { id: createId(), label: "1차 면접", status: "todo", kind: "interview-1" },
-  { id: createId(), label: "2차 면접", status: "todo", kind: "interview-2" },
-  { id: createId(), label: "최종 결과", status: "todo", kind: "final-result" },
+  { id: createId(), label: "1차 면접", status: "todo", kind: "interview-1", calendarSync: false },
+  { id: createId(), label: "2차 면접", status: "todo", kind: "interview-2", calendarSync: false },
+  { id: createId(), label: "최종 결과", status: "todo", kind: "final-result", calendarSync: false },
 ];
 
 const normalizeCareerStageDateMode = (
@@ -111,9 +114,7 @@ const normalizeStringArray = (value: unknown): string[] => {
 };
 
 const normalizeStages = (value: unknown): CareerStage[] => {
-  if (!Array.isArray(value) || value.length === 0) {
-    return createDefaultStages();
-  }
+  if (!Array.isArray(value) || value.length === 0) return [];
 
   return value.map((item) => ({
     id: typeof item?.id === "string" ? item.id : createId(),
@@ -127,10 +128,16 @@ const normalizeStages = (value: unknown): CareerStage[] => {
     kind:
       item?.kind === "document-submit" ||
       item?.kind === "document-result" ||
+      item?.kind === "assessment" ||
+      item?.kind === "language-test" ||
       item?.kind === "written-exam" ||
+      item?.kind === "written-exam-2" ||
+      item?.kind === "written-result" ||
       item?.kind === "interview-1" ||
       item?.kind === "interview-2" ||
       item?.kind === "interview-3" ||
+      item?.kind === "interview-result-1" ||
+      item?.kind === "interview-result-2" ||
       item?.kind === "final-result" ||
       item?.kind === "other"
         ? item.kind
@@ -142,7 +149,7 @@ const normalizeStages = (value: unknown): CareerStage[] => {
     endTime: typeof item?.endTime === "string" ? item.endTime : "",
     notes: typeof item?.notes === "string" ? item.notes : "",
     calendarSync:
-      typeof item?.calendarSync === "boolean" ? item.calendarSync : true,
+      typeof item?.calendarSync === "boolean" ? item.calendarSync : false,
   }));
 };
 
@@ -460,7 +467,7 @@ const createCareerApplicationCalendarEvent = (
 
   return {
     id: `career-${career.id}`,
-    title: `${career.company || "Company"} · Application Window`,
+    title: `${career.company || "Company"} · 서류 접수`,
     startDate: startDate || endDate,
     startTime: career.applicationStartTime || "09:00",
     endDate: endDate || startDate,
@@ -643,6 +650,29 @@ export const DashboardDataProvider = ({ children }: { children: ReactNode }) => 
       setCareerApplications(deduped);
     }
   }, [rawCareerApplications, setCareerApplications]);
+
+  useEffect(() => {
+    /* Earlier versions defaulted every selection stage to Calendar sync ON.
+       These were defaults, not explicit user choices. Start with the requested
+       application-window-only calendar and let users opt individual stages in. */
+    const migrationKey = "glassday.career-stage-calendar-opt-in.v1";
+    try {
+      if (window.localStorage.getItem(migrationKey)) return;
+
+      setCareerApplications((items) =>
+        items.map((item) => ({
+          ...item,
+          stages: (item.stages ?? []).map((stage) => ({
+            ...stage,
+            calendarSync: false,
+          })),
+        }))
+      );
+      window.localStorage.setItem(migrationKey, "done");
+    } catch {
+      /* If local storage is unavailable, defaults and per-stage toggles still work. */
+    }
+  }, [setCareerApplications]);
 
   useEffect(() => {
     /* Career의 지원 기간을 Calendar event로 투영한다.
