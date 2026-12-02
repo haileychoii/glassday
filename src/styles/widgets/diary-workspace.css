@@ -366,6 +366,9 @@
 .diary-piece.style-handwriting {
   font-family: "EFDiary", "Apple SD Gothic Neo", sans-serif;
 }
+.diary-piece.style-roundfont {
+  font-family: "Arial Rounded MT Bold", "Apple SD Gothic Neo", "Pretendard", sans-serif;
+}
 .diary-piece.style-serif {
   font-family: Georgia, "Noto Serif KR", serif;
 }

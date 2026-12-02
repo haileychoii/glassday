@@ -77,6 +77,7 @@ type Piece = {
   cap?: "round" | "butt";
   locked?: boolean;
   favorite?: boolean;
+  targetId?: string;
 };
 type Page = {
   pieces: Piece[];
@@ -134,6 +135,8 @@ const swatches = [
   "#ffffff",
 ];
 const stickerKinds: Kind[] = [
+  "text",
+  "photo",
   "checklist",
   "habit",
   "video",
@@ -349,6 +352,7 @@ export const DiaryWorkspace = () => {
   const [selected, setSelected] = useState<string | null>(null);
   const [multiSelected, setMultiSelected] = useState<string[]>([]);
   const [tool, setTool] = useState<"select" | "pen" | "eraser">("select");
+  const [handwritingTarget, setHandwritingTarget] = useState<string | null>(null);
   const [arrangeMode, setArrangeMode] = useState(false);
   const [tray, setTray] = useState(false);
   const [color, setColor] = useState("#27292f");
@@ -516,6 +520,15 @@ export const DiaryWorkspace = () => {
         patchHabitRecord(active.id, { name: patch.text }, false);
     }
   };
+  const removePiece = (id: string) => {
+    commit({
+      ...page,
+      pieces: page.pieces.filter(
+        (piece) => piece.id !== id && piece.targetId !== id,
+      ),
+    });
+    if (handwritingTarget === id) setHandwritingTarget(null);
+  };
   const chooseDate = (next: string) => {
     if (!next) return;
     setDraftPage(null);
@@ -526,6 +539,7 @@ export const DiaryWorkspace = () => {
     setSelected(null);
     setMultiSelected([]);
     setTool("select");
+    setHandwritingTarget(null);
     setArrangeMode(false);
   };
   const add = (kind: Kind, src?: string) => {
@@ -725,11 +739,15 @@ export const DiaryWorkspace = () => {
           (eraserMode !== "highlight" ||
             ["highlighter", "straight"].includes(item.style)),
       );
-      const hit = candidates.filter((item) =>
-        item.points?.some(
-          ([x, y]) => Math.hypot(x - at.x, y - at.y) < brush * 2,
-        ),
-      );
+      const hit = candidates.filter((item) => {
+        const target = item.targetId
+          ? page.pieces.find((piece) => piece.id === item.targetId)
+          : undefined;
+        const local = target ? [at.x - target.x, at.y - target.y] : [at.x, at.y];
+        return item.points?.some(
+          ([x, y]) => Math.hypot(x - local[0], y - local[1]) < brush * 2,
+        );
+      });
       if (hit.length)
         commit({
           ...page,
@@ -738,13 +756,30 @@ export const DiaryWorkspace = () => {
       return;
     }
     event.preventDefault();
-    const p = point(event);
+    const absolute = point(event);
+    const target = handwritingTarget
+      ? page.pieces.find((item) => item.id === handwritingTarget)
+      : undefined;
+    if (handwritingTarget && (!target || target.kind !== "text")) {
+      setHandwritingTarget(null);
+      return;
+    }
+    if (
+      target &&
+      (absolute.x < target.x || absolute.x > target.x + target.w ||
+        absolute.y < target.y || absolute.y > target.y + target.h)
+    )
+      return;
+    const p = target
+      ? { x: absolute.x - target.x, y: absolute.y - target.y }
+      : absolute;
     const piece: Piece = {
       ...createPiece("ink", 0),
-      x: 0,
-      y: 0,
-      w: PAPER_WIDTH,
-      h: page.height,
+      x: target?.x ?? 0,
+      y: target?.y ?? 0,
+      w: target?.w ?? PAPER_WIDTH,
+      h: target?.h ?? page.height,
+      ...(target ? { targetId: target.id } : {}),
       color,
       style: brushType,
       opacity:
@@ -785,14 +820,22 @@ export const DiaryWorkspace = () => {
     const dx = p.x - g.startX;
     const dy = p.y - g.startY;
     if (g.mode === "draw") {
+      const target = g.original.targetId
+        ? page.pieces.find((item) => item.id === g.original.targetId)
+        : undefined;
+      if (target && (
+        p.x < target.x || p.x > target.x + target.w ||
+        p.y < target.y || p.y > target.y + target.h
+      )) return;
+      const local = target ? [p.x - target.x, p.y - target.y] : [p.x, p.y];
       const last = g.original.points!.at(-1)!;
-      if (Math.hypot(last[0] - p.x, last[1] - p.y) < 1) return;
+      if (Math.hypot(last[0] - local[0], last[1] - local[1]) < 1) return;
       g.original = {
         ...g.original,
         points:
           brushType === "straight"
-            ? [g.original.points![0], [p.x, p.y]]
-            : [...g.original.points!, [p.x, p.y]],
+            ? [g.original.points![0], local]
+            : [...g.original.points!, local],
       };
       commit(
         {
@@ -951,7 +994,9 @@ export const DiaryWorkspace = () => {
     const deleted = new Set(selectedPieces.map((piece) => piece.id));
     commit({
       ...page,
-      pieces: page.pieces.filter((piece) => !deleted.has(piece.id)),
+      pieces: page.pieces.filter(
+        (piece) => !deleted.has(piece.id) && !deleted.has(piece.targetId ?? ""),
+      ),
     });
     setMultiSelected([]);
     setSelected(null);
@@ -959,20 +1004,25 @@ export const DiaryWorkspace = () => {
   const moveSelectedPieces = () => {
     if (!selectedPieces.length || !moveToDate || moveToDate === date) return;
     const movedIds = new Set(selectedPieces.map((piece) => piece.id));
+    const movingPieces = page.pieces.filter(
+      (piece) => movedIds.has(piece.id) || movedIds.has(piece.targetId ?? ""),
+    );
     const baseBook = { ...book, [date]: page };
     const destination = baseBook[moveToDate] ?? blank();
     const nextBook = {
       ...baseBook,
       [date]: {
         ...page,
-        pieces: page.pieces.filter((piece) => !movedIds.has(piece.id)),
+        pieces: page.pieces.filter(
+          (piece) => !movedIds.has(piece.id) && !movedIds.has(piece.targetId ?? ""),
+        ),
       },
       [moveToDate]: {
         ...destination,
-        pieces: [...destination.pieces, ...selectedPieces],
+        pieces: [...destination.pieces, ...movingPieces],
         height: Math.max(
           destination.height,
-          ...selectedPieces.map((piece) => piece.y + piece.h + 8),
+          ...movingPieces.map((piece) => piece.y + piece.h + 8),
         ),
       },
     };
@@ -1661,12 +1711,25 @@ export const DiaryWorkspace = () => {
               </div>
             )}
             {page.pieces.map((p) =>
-              p.kind === "ink" ? (
+          p.kind === "ink" ? (
                 <svg
                   key={p.id}
                   className="diary-ink"
-                  viewBox={`0 0 ${PAPER_WIDTH} ${page.height}`}
-                  style={{ zIndex: page.pieces.indexOf(p) + 1 }}
+                  viewBox={`0 0 ${p.targetId ? p.w : PAPER_WIDTH} ${p.targetId ? p.h : page.height}`}
+                  style={(() => {
+                    const target = p.targetId
+                      ? page.pieces.find((item) => item.id === p.targetId)
+                      : undefined;
+                    return target
+                      ? {
+                          left: `${target.x / 9}%`,
+                          top: `${(target.y / page.height) * 100}%`,
+                          width: `${target.w / 9}%`,
+                          height: `${(target.h / page.height) * 100}%`,
+                          zIndex: page.pieces.indexOf(p) + 1,
+                        }
+                      : { zIndex: page.pieces.indexOf(p) + 1 };
+                  })()}
                 >
                   <polyline
                     points={p.points?.map((v) => v.join(",")).join(" ")}
@@ -1771,10 +1834,7 @@ export const DiaryWorkspace = () => {
                     }
                     if (e.key === "Delete" || e.key === "Backspace") {
                       e.preventDefault();
-                      commit({
-                        ...page,
-                        pieces: page.pieces.filter((item) => item.id !== p.id),
-                      });
+                      removePiece(p.id);
                       setSelected(null);
                     }
                   }}
@@ -1875,16 +1935,26 @@ export const DiaryWorkspace = () => {
         {tray && (
           <div className="diary-sticker-tray">
             <header>
-              <strong>오늘의 조각</strong>
+              <strong>위젯 모음</strong>
               <button onClick={() => setTray(false)} aria-label="스티커 닫기">
                 <X />
               </button>
             </header>
             <div>
               {stickerKinds.map((kind) => (
-                <button key={kind} onClick={() => add(kind)}>
+                <button
+                  key={kind}
+                  onClick={() => {
+                    if (kind === "photo") {
+                      setTray(false);
+                      pickImage();
+                    } else add(kind);
+                  }}
+                >
                   <span>
-                    {kind === "music" ? (
+                    {kind === "photo" ? (
+                      <ImagePlus />
+                    ) : kind === "music" ? (
                       <Music2 />
                     ) : kind === "weather" ? (
                       <Sun />
@@ -1906,7 +1976,7 @@ export const DiaryWorkspace = () => {
                 </button>
               ))}
             </div>
-            <small>추가한 조각을 누르면 글과 스타일을 바꿀 수 있어요.</small>
+            <small>위젯을 추가한 뒤 원하는 글꼴로 타이핑하거나, 손필기 도구로 위젯 안에 직접 써보세요.</small>
           </div>
         )}
         <div className="diary-tools" role="toolbar" aria-label="다꾸 도구">
@@ -1941,7 +2011,10 @@ export const DiaryWorkspace = () => {
           <i />
           <button
             aria-pressed={tool === "select"}
-            onClick={() => setTool("select")}
+            onClick={() => {
+              setTool("select");
+              setHandwritingTarget(null);
+            }}
             title="선택 / 이동"
           >
             <MousePointer2 />
@@ -1968,6 +2041,7 @@ export const DiaryWorkspace = () => {
             aria-pressed={tool === "pen"}
             onClick={() => {
               setArrangeMode(false);
+              setHandwritingTarget(null);
               setTool("pen");
               setSelected(null);
             }}
@@ -2249,17 +2323,22 @@ export const DiaryWorkspace = () => {
               onChange={(e) => {
                 if (!e.target.value || e.target.value === date) return;
                 const target = e.target.value;
+                const attachedInk = page.pieces.filter(
+                  (piece) => piece.targetId === active.id,
+                );
                 setHistory((h) => [...h.slice(-29), makeSnapshot()]);
                 setFuture([]);
                 setBook((current) => ({
                   ...current,
                   [date]: {
                     ...page,
-                    pieces: page.pieces.filter((p) => p.id !== active.id),
+                    pieces: page.pieces.filter(
+                      (p) => p.id !== active.id && p.targetId !== active.id,
+                    ),
                   },
                   [target]: {
                     ...(current[target] ?? blank()),
-                    pieces: [...(current[target]?.pieces ?? []), active],
+                    pieces: [...(current[target]?.pieces ?? []), active, ...attachedInk],
                   },
                 }));
                 setSelected(null);
@@ -2311,6 +2390,25 @@ export const DiaryWorkspace = () => {
                 </label>
               )}
             </>
+          )}
+          {active.kind === "text" && (
+            <button
+              onClick={() => {
+                if (handwritingTarget === active.id) {
+                  setHandwritingTarget(null);
+                  setTool("select");
+                } else {
+                  setHandwritingTarget(active.id);
+                  setTool("pen");
+                  setSelected(active.id);
+                }
+              }}
+            >
+              <Pencil />
+              {handwritingTarget === active.id
+                ? "손필기 완료"
+                : "이 위젯에 손필기"}
+            </button>
           )}
           {["music", "place", "video"].includes(active.kind) && (
             <label>
@@ -2364,7 +2462,7 @@ export const DiaryWorkspace = () => {
               {(active.kind === "photo"
                 ? ["polaroid", "rounded", "circle", "cutout"]
                 : active.kind === "text"
-                  ? ["handwriting", "sans", "serif"]
+                  ? ["handwriting", "roundfont", "sans", "serif"]
                   : ["light", "dark", "glass"]
               ).map((s) => (
                 <option key={s} value={s}>
@@ -2376,6 +2474,7 @@ export const DiaryWorkspace = () => {
                         circle: "원형",
                         cutout: "원본 / 투명 스티커",
                         handwriting: "손글씨",
+                        roundfont: "둥근 고딕",
                         sans: "고딕",
                         serif: "명조",
                         light: "밝게",
@@ -2505,10 +2604,7 @@ export const DiaryWorkspace = () => {
             </button>
             <button
               onClick={() => {
-                commit({
-                  ...page,
-                  pieces: page.pieces.filter((p) => p.id !== active.id),
-                });
+                removePiece(active.id);
                 setSelected(null);
               }}
             >
