@@ -69,7 +69,6 @@
 
 /* Shared card materials from mobile-web; these files own surface color only. */
 @import "./themes/career-surfaces.css";
-@import "./themes/diary-workspace-surfaces.css";
 @import "./themes/memo-surfaces.css";
 @import "./themes/money-surfaces.css";
 @import "./themes/mood-surfaces.css";

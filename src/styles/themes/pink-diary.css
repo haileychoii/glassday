@@ -147,7 +147,7 @@
 /* Inner surfaces use the smaller, consistent card step. */
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.journal-summary-card, .journal-section, .alert-center-item, .mobile-career-metrics > div,
-    .mobile-career-next, .mobile-calendar-card__summary, .diary-note-block,
+    .mobile-career-next, .mobile-calendar-card__summary,
     .money-summary-panel, .money-budget-panel, .money-detail-card) {
   color: var(--pd-ink) !important;
   background: var(--pd-panel) !important;
@@ -158,19 +158,6 @@
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   .diary-workspace {
   color: var(--pd-ink) !important;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  :is(.diary-workspace__eyebrow, .diary-workspace__heading h2) {
-  color: var(--pd-rose) !important;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  :is(.diary-workspace__canvas, .diary-workspace__canvas.is-editing) {
-  color: var(--pd-ink) !important;
-  background: #fffdfd !important;
-  border: 1px solid var(--pd-border) !important;
-  box-shadow: var(--pd-shadow) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -14,6 +14,7 @@ import type { DashboardTab, WidgetId } from "../../types/workspace";
 import { widgetRegistry } from "../../constants/widgets";
 
 import { WidgetSlot } from "../widgets/WidgetSlot";
+import { DiaryWorkspace } from "../widgets/DiaryWorkspace";
 
 export const MobileDashboard = ({
   activeTab,
@@ -90,6 +91,10 @@ export const MobileDashboard = ({
     resizeGesture.current = null;
     setPreviewHeight(null);
   };
+
+  if (activeTab.id === "diary" || activeTab.label.trim().toLowerCase() === "diary") {
+    return <DiaryWorkspace />;
+  }
 
   return (
     <div className="mobile-dashboard">

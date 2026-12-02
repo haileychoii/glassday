@@ -2350,12 +2350,7 @@ export const DashboardGrid = (
   } = props;
 
   const isDiaryWorkspace =
-
-    activeTab.id !== "memo" &&
-
-    activeTab.label
-      .trim()
-      .toLowerCase() === "diary";
+    activeTab.id === "diary" || activeTab.label.trim().toLowerCase() === "diary";
 
 
   useEffect(() => {
