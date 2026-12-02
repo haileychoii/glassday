@@ -14,6 +14,8 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
+  ChevronDown,
   Clock3,
   Copy,
   Eraser,
@@ -105,6 +107,15 @@ const EMPTY: Book = {};
 const EMPTY_HABITS: DiaryHabit[] = [];
 const PAPER_WIDTH = 900;
 const blank = (): Page => ({ pieces: [], paper: "grid", height: 900 });
+const dailyPageKey = (date: string, index: number) =>
+  index === 0 ? date : `${date}::${index + 1}`;
+const dailyPageDates = (book: Book, date: string) =>
+  Object.keys(book)
+    .filter((key) => key === date || key.startsWith(`${date}::`))
+    .sort((a, b) => {
+      const index = (key: string) => Number(key.split("::")[1] ?? 1);
+      return index(a) - index(b);
+    });
 const uid = () => crypto.randomUUID();
 const labels: Record<Kind, string> = {
   checklist: "할 일 / 체크리스트",
@@ -347,6 +358,9 @@ export const DiaryWorkspace = () => {
     fallback,
   );
   const [date, setDate] = useState(todayString);
+  const [dailyPageIndex, setDailyPageIndex] = useState(0);
+  const [dailyPageFlow, setDailyPageFlow] = useState<"horizontal" | "vertical">("horizontal");
+  const [overviewOpen, setOverviewOpen] = useState(false);
   const [moveToDate, setMoveToDate] = useState(todayString);
   const [month, setMonth] = useState(() => todayString().slice(0, 7));
   const [selected, setSelected] = useState<string | null>(null);
@@ -411,17 +425,34 @@ export const DiaryWorkspace = () => {
     before: Page;
   } | null>(null);
   const [draftPage, setDraftPage] = useState<Page | null>(null);
-  const page = draftPage ?? book[date] ?? blank();
+  const dateObject = new Date(`${date}T12:00:00`);
+  const weekDates = Array.from({ length: 7 }, (_, index) =>
+    addDaysToDateString(date, index - ((dateObject.getDay() + 6) % 7)),
+  );
+  const monthDate = new Date(`${month}-01T12:00:00`);
+  const days = new Date(
+    monthDate.getFullYear(),
+    monthDate.getMonth() + 1,
+    0,
+  ).getDate();
+  const currentPageKey =
+    view === "day"
+      ? dailyPageKey(date, dailyPageIndex)
+      : view === "week"
+        ? `week:${weekDates[0]}`
+        : `month:${month}`;
+  const page = draftPage ?? book[currentPageKey] ?? blank();
   const habitById = new Map(habitRecords.map((habit) => [habit.id, habit]));
   const habitPiecesById = new Map<string, { piece: Piece; firstDate: string }>();
-  Object.entries({ ...book, [date]: page })
+  Object.entries({ ...book, [currentPageKey]: page })
+    .filter(([key]) => /^\d{4}-\d{2}-\d{2}/.test(key))
     .sort(([a], [b]) => a.localeCompare(b))
     .forEach(([day, entry]) => {
       entry.pieces
         .filter((piece) => piece.kind === "habit")
         .forEach((piece) => {
           if (!habitPiecesById.has(piece.id))
-            habitPiecesById.set(piece.id, { piece, firstDate: day });
+            habitPiecesById.set(piece.id, { piece, firstDate: day.slice(0, 10) });
         });
     });
   const diaryHabits = [
@@ -453,7 +484,7 @@ export const DiaryWorkspace = () => {
     snapshotPage: Page = page,
     snapshotHabits: DiaryHabit[] = habitRecords,
   ): DiarySnapshot => ({
-    book: { ...snapshotBook, [date]: snapshotPage },
+    book: { ...snapshotBook, [currentPageKey]: snapshotPage },
     habits: snapshotHabits,
   });
   const patchHabitRecord = (
@@ -503,7 +534,7 @@ export const DiaryWorkspace = () => {
       setHistory((h) => [...h.slice(-29), makeSnapshot()]);
       setFuture([]);
     }
-    setBook((current) => ({ ...current, [date]: next }));
+    setBook((current) => ({ ...current, [currentPageKey]: next }));
   };
   const update = (patch: Partial<Piece>, remember = true) => {
     if (active) {
@@ -534,6 +565,7 @@ export const DiaryWorkspace = () => {
     setDraftPage(null);
     gesture.current = null;
     setDate(next);
+    setDailyPageIndex(0);
     setMoveToDate(next);
     setMonth(next.slice(0, 7));
     setSelected(null);
@@ -542,7 +574,30 @@ export const DiaryWorkspace = () => {
     setHandwritingTarget(null);
     setArrangeMode(false);
   };
+  const addDailyPage = () => {
+    if (view !== "day") return;
+    const nextIndex = Math.max(1, dailyPageDates(book, date).length);
+    const nextKey = dailyPageKey(date, nextIndex);
+    setHistory((items) => [...items.slice(-29), makeSnapshot()]);
+    setFuture([]);
+    setBook((current) => ({
+      ...current,
+      [dailyPageKey(date, 0)]: current[dailyPageKey(date, 0)] ?? page,
+      [nextKey]: {
+        ...blank(),
+        paper: page.paper,
+        dark: page.dark,
+        paperColor: page.paperColor,
+        widgetGap: page.widgetGap,
+        widgetRadius: page.widgetRadius,
+      },
+    }));
+    setDailyPageIndex(nextIndex);
+    setSelected(null);
+    setOverviewOpen(false);
+  };
   const add = (kind: Kind, src?: string) => {
+    if (kind === "study" && view !== "day") return;
     const piece = {
       ...createPiece(
         kind,
@@ -949,7 +1004,7 @@ export const DiaryWorkspace = () => {
           : item,
       ),
     };
-    setBook((current) => ({ ...current, [date]: result }));
+    setBook((current) => ({ ...current, [currentPageKey]: result }));
     setDraftPage(null);
     setHistory((h) => [...h.slice(-29), makeSnapshot(book, before)]);
     setFuture([]);
@@ -1007,17 +1062,18 @@ export const DiaryWorkspace = () => {
     const movingPieces = page.pieces.filter(
       (piece) => movedIds.has(piece.id) || movedIds.has(piece.targetId ?? ""),
     );
-    const baseBook = { ...book, [date]: page };
-    const destination = baseBook[moveToDate] ?? blank();
+    const targetPageKey = dailyPageKey(moveToDate, 0);
+    const baseBook = { ...book, [currentPageKey]: page };
+    const destination = baseBook[targetPageKey] ?? blank();
     const nextBook = {
       ...baseBook,
-      [date]: {
+      [currentPageKey]: {
         ...page,
         pieces: page.pieces.filter(
           (piece) => !movedIds.has(piece.id) && !movedIds.has(piece.targetId ?? ""),
         ),
       },
-      [moveToDate]: {
+      [targetPageKey]: {
         ...destination,
         pieces: [...destination.pieces, ...movingPieces],
         height: Math.max(
@@ -1030,6 +1086,8 @@ export const DiaryWorkspace = () => {
     setFuture([]);
     setBook(nextBook);
     setDate(moveToDate);
+    setDailyPageIndex(0);
+    setView("day");
     setMonth(moveToDate.slice(0, 7));
     setDraftPage(null);
     setSelected(null);
@@ -1037,7 +1095,7 @@ export const DiaryWorkspace = () => {
     setArrangeMode(false);
   };
   const deleteHabit = (id: string) => {
-    const baseBook = { ...book, [date]: page };
+    const baseBook = { ...book, [currentPageKey]: page };
     const nextBook = Object.fromEntries(
       Object.entries(baseBook).map(([day, entry]) => [
         day,
@@ -1102,12 +1160,6 @@ export const DiaryWorkspace = () => {
       if (fileRef.current) fileRef.current.value = "";
     }
   };
-  const monthDate = new Date(`${month}-01T12:00:00`);
-  const days = new Date(
-    monthDate.getFullYear(),
-    monthDate.getMonth() + 1,
-    0,
-  ).getDate();
   const monthOffset = (delta: number) => {
     const next = new Date(
       monthDate.getFullYear(),
@@ -1119,10 +1171,22 @@ export const DiaryWorkspace = () => {
       `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, "0")}`,
     );
   };
-  const dateObject = new Date(`${date}T12:00:00`);
-  const weekDates = Array.from({ length: 7 }, (_, index) =>
-    addDaysToDateString(date, index - ((dateObject.getDay() + 6) % 7)),
-  );
+  const shiftDate = (delta: number) => {
+    if (view !== "month") return addDaysToDateString(date, delta);
+    const nextMonth = new Date(
+      monthDate.getFullYear(),
+      monthDate.getMonth() + (delta < 0 ? -1 : 1),
+      1,
+      12,
+    );
+    const lastDay = new Date(
+      nextMonth.getFullYear(),
+      nextMonth.getMonth() + 1,
+      0,
+    ).getDate();
+    nextMonth.setDate(Math.min(dateObject.getDate(), lastDay));
+    return `${nextMonth.getFullYear()}-${String(nextMonth.getMonth() + 1).padStart(2, "0")}-${String(nextMonth.getDate()).padStart(2, "0")}`;
+  };
   const weekStart = new Date(`${weekDates[0]}T12:00:00`);
   const weekEnd = new Date(`${weekDates[6]}T12:00:00`);
   const weekRangeLabel =
@@ -1163,6 +1227,39 @@ export const DiaryWorkspace = () => {
     if (p.kind === "habit") {
       const habit = diaryHabits.find((item) => item.id === p.id);
       const count = habit?.logs[date] ?? 0;
+      if (view !== "day" && habit) {
+        const periodDays = view === "week"
+          ? weekDates
+          : Array.from({ length: days }, (_, index) => `${month}-${String(index + 1).padStart(2, "0")}`);
+        const completed = periodDays.filter((day) => {
+          const amount = habit.logs[day] ?? 0;
+          return habit.progressRule === "once" ? amount > 0 : amount >= habit.dailyGoal;
+        }).length;
+        return (
+          <div className={`diary-functional diary-period-habit is-${view}`}>
+            <strong>{p.text}</strong>
+            <small>{completed}/{periodDays.length}일 완료</small>
+            <div>
+              {periodDays.map((day) => {
+                const amount = habit.logs[day] ?? 0;
+                const complete = habit.progressRule === "once" ? amount > 0 : amount >= habit.dailyGoal;
+                return (
+                  <button
+                    key={day}
+                    className={complete ? "is-complete" : ""}
+                    style={{ "--habit-accent": habit.color } as CSSProperties}
+                    aria-label={`${day} ${habit.name}: ${amount}/${habit.dailyGoal}`}
+                    aria-pressed={complete}
+                    disabled={day < habit.startDate}
+                    onPointerDown={(event) => event.stopPropagation()}
+                    onClick={() => toggleHabitDate(habit.id, day)}
+                  >{view === "week" ? new Date(`${day}T12:00:00`).toLocaleDateString("ko-KR", { weekday: "short" }) : day.slice(-2)}</button>
+                );
+              })}
+            </div>
+          </div>
+        );
+      }
       const isComplete = habit
         ? habit.progressRule === "once"
           ? count > 0
@@ -1253,6 +1350,8 @@ export const DiaryWorkspace = () => {
         <span>YouTube 링크를 편집창에 입력하세요</span>
       );
     }
+    if (p.kind === "study")
+      if (view !== "day") return null;
     if (p.kind === "study")
       return (
         <div className="diary-functional">
@@ -1433,7 +1532,9 @@ export const DiaryWorkspace = () => {
               <button
                 key={day}
                 className={day === date ? "is-selected" : ""}
-                data-recorded={Boolean(book[day]?.pieces.length)}
+                data-recorded={dailyPageDates(book, day).some((key) => book[key]?.pieces.length)}
+                data-pages={dailyPageDates(book, day).length}
+                data-ink={dailyPageDates(book, day).some((key) => book[key]?.pieces.some((piece) => piece.kind === "ink"))}
                 onClick={() => chooseDate(day)}
                 aria-label={day}
                 aria-pressed={day === date}
@@ -1451,8 +1552,9 @@ export const DiaryWorkspace = () => {
         </button>
         <div className="diary-recent">
           <small>기록한 날</small>
-          {Object.keys(book)
-            .filter((d) => book[d].pieces.length)
+          {[...new Set(Object.keys(book)
+            .filter((d) => /^\d{4}-\d{2}-\d{2}/.test(d) && book[d].pieces.length)
+            .map((d) => d.slice(0, 10)))]
             .sort()
             .reverse()
             .slice(0, 8)
@@ -1486,6 +1588,7 @@ export const DiaryWorkspace = () => {
                 aria-pressed={view === v}
                 onClick={() => {
                   setView(v);
+                  setOverviewOpen(false);
                   setSelected(null);
                   setArrangeMode(false);
                   setMultiSelected([]);
@@ -1503,25 +1606,32 @@ export const DiaryWorkspace = () => {
           <div>
             <small>
               {view === "week"
-                ? "주간 습관 기록"
-                : dateObject.toLocaleDateString("en-US", {
+                ? "주간 다이어리"
+                : view === "month"
+                  ? "월간 다이어리"
+                  : dateObject.toLocaleDateString("en-US", {
                     weekday: "long",
                   })}
             </small>
             <h2>
               {view === "week"
                 ? weekRangeLabel
-                : dateObject.toLocaleDateString("ko-KR", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
+                : view === "month"
+                  ? monthDate.toLocaleDateString("ko-KR", {
+                      year: "numeric",
+                      month: "long",
+                    })
+                  : dateObject.toLocaleDateString("ko-KR", {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })}
             </h2>
           </div>
           <div className="diary-page-actions">
             <button
-              onClick={() => chooseDate(addDaysToDateString(date, -1))}
-              aria-label="이전 날"
+              onClick={() => chooseDate(shiftDate(view === "day" ? -1 : view === "week" ? -7 : -1))}
+              aria-label={view === "day" ? "이전 날" : "이전 기간"}
             >
               <ChevronLeft />
             </button>
@@ -1532,13 +1642,88 @@ export const DiaryWorkspace = () => {
               aria-label="다이어리 날짜"
             />
             <button
-              onClick={() => chooseDate(addDaysToDateString(date, 1))}
-              aria-label="다음 날"
+              onClick={() => chooseDate(shiftDate(view === "day" ? 1 : view === "week" ? 7 : 1))}
+              aria-label={view === "day" ? "다음 날" : "다음 기간"}
             >
               <ChevronRight />
             </button>
+            {view === "day" && (
+              <button
+                className="diary-page-add"
+                onClick={addDailyPage}
+                title="오늘 페이지 추가"
+              >
+                <Plus /> 페이지
+              </button>
+            )}
           </div>
         </header>
+        {view === "day" && (
+          <div className="diary-page-strip">
+            <button onClick={() => setOverviewOpen(!overviewOpen)}>
+              {overviewOpen ? "페이지로 돌아가기" : "일별 모아보기"}
+            </button>
+            <div>
+              <button
+                disabled={dailyPageIndex === 0}
+                aria-label="이전 페이지"
+                onClick={() => setDailyPageIndex((index) => Math.max(0, index - 1))}
+              >
+                {dailyPageFlow === "horizontal" ? <ChevronLeft /> : <ChevronUp />}
+              </button>
+              <strong>{dailyPageIndex + 1} / {Math.max(1, dailyPageDates(book, date).length)}</strong>
+              <button
+                disabled={dailyPageIndex >= dailyPageDates(book, date).length - 1}
+                aria-label="다음 페이지"
+                onClick={() => setDailyPageIndex((index) => Math.min(dailyPageDates(book, date).length - 1, index + 1))}
+              >
+                {dailyPageFlow === "horizontal" ? <ChevronRight /> : <ChevronDown />}
+              </button>
+            </div>
+            <label>
+              넘김 방향
+              <select
+                value={dailyPageFlow}
+                onChange={(event) => setDailyPageFlow(event.target.value as "horizontal" | "vertical")}
+              >
+                <option value="horizontal">가로</option>
+                <option value="vertical">세로</option>
+              </select>
+            </label>
+          </div>
+        )}
+        {overviewOpen && view === "day" && (
+          <div className="diary-day-overview">
+            {[...new Set(Object.keys(book)
+              .filter((key) => /^\d{4}-\d{2}-\d{2}/.test(key))
+              .map((key) => key.slice(0, 10)))]
+              .filter((day) => dailyPageDates(book, day).some((key) => book[key]?.pieces.length))
+              .sort()
+              .reverse()
+              .map((day) => {
+                const dayPages = dailyPageDates(book, day);
+                const pieces = dayPages.flatMap((key) => book[key]?.pieces ?? []);
+                return (
+                  <button
+                    key={day}
+                    onClick={() => {
+                      chooseDate(day);
+                      setOverviewOpen(false);
+                    }}
+                  >
+                    <strong>{new Date(`${day}T12:00:00`).toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "short" })}</strong>
+                    <span>{dayPages.length}페이지 · 필기 {pieces.filter((piece) => piece.kind === "ink").length}개</span>
+                    <div>
+                      {pieces.filter((piece) => piece.kind === "photo" && piece.src).slice(0, 4).map((piece) => (
+                        <img key={piece.id} src={piece.src} alt="기록 사진" />
+                      ))}
+                    </div>
+                    <small>{pieces.find((piece) => piece.kind === "text")?.text || `${pieces.length}개의 기록`}</small>
+                  </button>
+                );
+              })}
+          </div>
+        )}
         {arrangeMode && (
           <div className="diary-arrange-actions" aria-label="위젯 일괄 편집">
             <button onClick={selectAllPieces}>
@@ -1635,6 +1820,40 @@ export const DiaryWorkspace = () => {
             })}
           </section>
         )}
+        {view === "month" && diaryHabits.length > 0 && (
+          <section className="diary-month-habits" aria-label="이번 달 습관 기록">
+            {diaryHabits.map((habit) => (
+              <article key={habit.id}>
+                <header>
+                  <strong>{habit.name}</strong>
+                  <small>{Array.from({ length: days }, (_, i) => {
+                    const day = `${month}-${String(i + 1).padStart(2, "0")}`;
+                    const count = habit.logs[day] ?? 0;
+                    return habit.progressRule === "once" ? count > 0 : count >= habit.dailyGoal;
+                  }).filter(Boolean).length}/{days}일</small>
+                </header>
+                <div>
+                  {Array.from({ length: days }, (_, i) => {
+                    const day = `${month}-${String(i + 1).padStart(2, "0")}`;
+                    const count = habit.logs[day] ?? 0;
+                    const complete = habit.progressRule === "once" ? count > 0 : count >= habit.dailyGoal;
+                    return (
+                      <button
+                        key={day}
+                        className={complete ? "is-complete" : ""}
+                        style={{ "--habit-accent": habit.color } as CSSProperties}
+                        disabled={day < habit.startDate}
+                        aria-label={`${day} ${habit.name}: ${count}/${habit.dailyGoal}`}
+                        aria-pressed={complete}
+                        onClick={() => toggleHabitDate(habit.id, day)}
+                      >{i + 1}</button>
+                    );
+                  })}
+                </div>
+              </article>
+            ))}
+          </section>
+        )}
         {view !== "day" && (
           <div className={`diary-overview overview-${view}`}>
             {Array.from({ length: view === "week" ? 7 : days }, (_, i) => {
@@ -1642,7 +1861,9 @@ export const DiaryWorkspace = () => {
                 view === "week"
                   ? weekDates[i]
                   : `${month}-${String(i + 1).padStart(2, "0")}`;
-              const entry = book[day];
+              const entryPieces = dailyPageDates(book, day).flatMap(
+                (key) => book[key]?.pieces ?? [],
+              );
               return (
                 <button
                   key={day}
@@ -1653,7 +1874,7 @@ export const DiaryWorkspace = () => {
                 >
                   <strong>{day.slice(5)}</strong>
                   <div>
-                    {entry?.pieces
+                    {entryPieces
                       .filter((p) => p.kind === "photo")
                       .slice(0, 3)
                       .map((p) => (
@@ -1661,9 +1882,9 @@ export const DiaryWorkspace = () => {
                       ))}
                   </div>
                   <small>
-                    {entry?.pieces.find((p) => p.kind === "text")?.text ||
-                      (entry?.pieces.length
-                        ? `${entry.pieces.length}개의 기록`
+                    {entryPieces.find((p) => p.kind === "text")?.text ||
+                      (entryPieces.length
+                        ? `${dailyPageDates(book, day).length}페이지 · ${entryPieces.length}개의 기록`
                         : "기록하기")}
                   </small>
                 </button>
@@ -1672,11 +1893,12 @@ export const DiaryWorkspace = () => {
           </div>
         )}
         <div
-          className={`diary-paper-scroll ${view !== "day" ? "is-hidden" : ""}`}
+          className={`diary-paper-scroll ${overviewOpen && view === "day" ? "is-hidden" : ""}`}
         >
           <div
             ref={paperRef}
-            className={`diary-paper diary-paper--${page.paper} tool-${tool}`}
+            key={currentPageKey}
+            className={`diary-paper diary-paper--${page.paper} tool-${tool} page-flow-${dailyPageFlow}`}
             style={
               {
                 aspectRatio: `${PAPER_WIDTH}/${page.height}`,
@@ -1941,7 +2163,9 @@ export const DiaryWorkspace = () => {
               </button>
             </header>
             <div>
-              {stickerKinds.map((kind) => (
+              {stickerKinds
+                .filter((kind) => view === "day" || kind !== "study")
+                .map((kind) => (
                 <button
                   key={kind}
                   onClick={() => {
@@ -1974,7 +2198,7 @@ export const DiaryWorkspace = () => {
                   </span>
                   {labels[kind]}
                 </button>
-              ))}
+                ))}
             </div>
             <small>위젯을 추가한 뒤 원하는 글꼴로 타이핑하거나, 손필기 도구로 위젯 안에 직접 써보세요.</small>
           </div>
@@ -2330,15 +2554,19 @@ export const DiaryWorkspace = () => {
                 setFuture([]);
                 setBook((current) => ({
                   ...current,
-                  [date]: {
+                  [currentPageKey]: {
                     ...page,
                     pieces: page.pieces.filter(
                       (p) => p.id !== active.id && p.targetId !== active.id,
                     ),
                   },
-                  [target]: {
-                    ...(current[target] ?? blank()),
-                    pieces: [...(current[target]?.pieces ?? []), active, ...attachedInk],
+                  [dailyPageKey(target, 0)]: {
+                    ...(current[dailyPageKey(target, 0)] ?? blank()),
+                    pieces: [
+                      ...(current[dailyPageKey(target, 0)]?.pieces ?? []),
+                      active,
+                      ...attachedInk,
+                    ],
                   },
                 }));
                 setSelected(null);
