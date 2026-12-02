@@ -97,6 +97,7 @@ type Piece = {
   url?: string;
   rating?: number;
   points?: number[][];
+  erasures?: { id: string; points: number[][]; radius: number }[];
   opacity?: number;
   cap?: "round" | "butt";
   pressureSensitive?: boolean;
@@ -502,7 +503,7 @@ export const DiaryWorkspace = () => {
   const [pressure, setPressure] = useState(true);
   const [opacity, setOpacity] = useState(1);
   const [cap, setCap] = useState<"round" | "butt">("round");
-  const [eraserMode, setEraserMode] = useState("stroke");
+  const [eraserMode, setEraserMode] = useState("area");
   const { value: stickers, setValue: setStickers } = useLocalStorage<Piece[]>(
     "glassday.diary.stickers.v1",
     [],
@@ -534,6 +535,7 @@ export const DiaryWorkspace = () => {
   } | null>(null);
   const pinchStart = useRef<{ distance: number; zoom: number } | null>(null);
   const multiTouchActive = useRef(false);
+  const areaEraseSession = useRef<{ id: string; before: Page; current: Page; points: number[][]; last: number[]; didErase: boolean } | null>(null);
   const piecePress = useRef<{
     timer: number;
     pointerId: number;
@@ -972,15 +974,92 @@ export const DiaryWorkspace = () => {
   const eraseInkPointer = (event: ReactPointerEvent<SVGElement>, piece: Piece) => {
     if (
       tool !== "eraser" ||
+      eraserMode === "area" ||
       piece.locked ||
       (eraserMode === "highlight" && !["highlighter", "straight"].includes(piece.style))
     ) return;
     event.stopPropagation();
     commit({ ...page, pieces: page.pieces.filter((item) => item.id !== piece.id) });
   };
+  const updateAreaErase = (session: NonNullable<typeof areaEraseSession.current>) => {
+    const distanceToSegment = (point: number[], start: number[], end: number[]) => {
+      const vx = end[0] - start[0];
+      const vy = end[1] - start[1];
+      const length = vx * vx + vy * vy;
+      const t = length ? Math.max(0, Math.min(1, ((point[0] - start[0]) * vx + (point[1] - start[1]) * vy) / length)) : 0;
+      return Math.hypot(point[0] - start[0] - t * vx, point[1] - start[1] - t * vy);
+    };
+    const intersects = (a: number[], b: number[], c: number[], d: number[]) => {
+      const orientation = (p: number[], q: number[], r: number[]) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+      const o1 = orientation(a, b, c);
+      const o2 = orientation(a, b, d);
+      const o3 = orientation(c, d, a);
+      const o4 = orientation(c, d, b);
+      return (o1 * o2 < 0 && o3 * o4 < 0) ||
+        (Math.abs(o1) < 0.001 && distanceToSegment(c, a, b) < 0.001) ||
+        (Math.abs(o2) < 0.001 && distanceToSegment(d, a, b) < 0.001) ||
+        (Math.abs(o3) < 0.001 && distanceToSegment(a, c, d) < 0.001) ||
+        (Math.abs(o4) < 0.001 && distanceToSegment(b, c, d) < 0.001);
+    };
+    const nextPage: Page = {
+      ...session.current,
+      pieces: session.current.pieces.map((piece) => {
+        if (
+          piece.kind !== "ink" || piece.locked ||
+          pageLayers.find((layer) => layer.id === (piece.layerId ?? DEFAULT_LAYER_ID))?.locked ||
+          (eraserMode === "highlight" && !["highlighter", "straight"].includes(piece.style))
+        ) return piece;
+        const originX = piece.targetId ? piece.x : 0;
+        const originY = piece.targetId ? piece.y : 0;
+        const localPath = session.points.map(([x, y]) => [x - originX, y - originY]);
+        const radius = brush + piece.size * 0.5;
+        const strokePoints = piece.points ?? [];
+        const touchesStroke = strokePoints.some((strokePoint, index) => {
+          const nextStrokePoint = strokePoints[index + 1] ?? strokePoint;
+          return localPath.some((erasePoint, eraseIndex) => {
+            const nextErasePoint = localPath[eraseIndex + 1] ?? erasePoint;
+            return intersects(strokePoint, nextStrokePoint, erasePoint, nextErasePoint) || Math.min(
+              distanceToSegment(strokePoint, erasePoint, nextErasePoint),
+              distanceToSegment(nextStrokePoint, erasePoint, nextErasePoint),
+              distanceToSegment(erasePoint, strokePoint, nextStrokePoint),
+              distanceToSegment(nextErasePoint, strokePoint, nextStrokePoint),
+            ) <= radius;
+          });
+        });
+        if (!touchesStroke) return piece;
+        session.didErase = true;
+        const erasure = { id: session.id, points: localPath, radius };
+        return {
+          ...piece,
+          erasures: [...(piece.erasures ?? []).filter((item) => item.id !== session.id), erasure],
+        };
+      }),
+    };
+    session.current = nextPage;
+    setDraftPage(nextPage);
+  };
+  const startAreaErase = (event: ReactPointerEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    const at = point(event);
+    const session = {
+      id: uid(),
+      before: page,
+      current: page,
+      points: [[at.x, at.y]],
+      last: [at.x, at.y],
+      didErase: false,
+    };
+    areaEraseSession.current = session;
+    updateAreaErase(session);
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
   const handlePinchStart = (event: ReactTouchEvent<HTMLDivElement>) => {
     if (event.touches.length >= 2) {
       multiTouchActive.current = true;
+      if (areaEraseSession.current) {
+        areaEraseSession.current = null;
+        setDraftPage(null);
+      }
       if (gesture.current?.mode === "draw") {
         gesture.current = null;
         liveInkRef.current?.getContext("2d")?.clearRect(0, 0, liveInkRef.current.width, liveInkRef.current.height);
@@ -1120,6 +1199,10 @@ export const DiaryWorkspace = () => {
       return;
     }
     if (tool === "eraser") {
+      if (eraserMode === "area") {
+        startAreaErase(event);
+        return;
+      }
       const at = point(event);
       const candidates = page.pieces.filter(
         (item) =>
@@ -1216,6 +1299,18 @@ export const DiaryWorkspace = () => {
   };
   const move = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (multiTouchActive.current) return;
+    const eraserSession = areaEraseSession.current;
+    if (tool === "eraser" && eraserSession) {
+      const samples = event.nativeEvent.getCoalescedEvents?.() ?? [event.nativeEvent];
+      for (const sample of samples) {
+        const { x, y } = point(sample as unknown as ReactPointerEvent);
+        if (Math.hypot(x - eraserSession.last[0], y - eraserSession.last[1]) < 0.5) continue;
+        eraserSession.last = [x, y];
+        eraserSession.points.push([x, y]);
+        updateAreaErase(eraserSession);
+      }
+      return;
+    }
     const g = gesture.current;
     if (!g) return;
     const p = point(event);
@@ -1295,6 +1390,19 @@ export const DiaryWorkspace = () => {
     }
   };
   const end = () => {
+    const eraserSession = areaEraseSession.current;
+    if (eraserSession) {
+      areaEraseSession.current = null;
+      if (eraserSession.didErase) {
+        setDraftPage(null);
+        setBook((current) => ({ ...current, [currentPageKey]: eraserSession.current }));
+        setHistory((items) => [...items.slice(-29), makeSnapshot(book, eraserSession.before)]);
+        setFuture([]);
+      } else {
+        setDraftPage(null);
+      }
+      return;
+    }
     if (!gesture.current) return;
     const finishedGesture = gesture.current;
     const before = finishedGesture.before;
@@ -2389,7 +2497,13 @@ export const DiaryWorkspace = () => {
                         };
                   })()}
                 >
-                  {(p.style === "pastel" || p.style === "pencil" || isWash || p.style === "fluff" || p.style === "3dbrush") && <defs>
+                  {(p.erasures?.length || p.style === "pastel" || p.style === "pencil" || isWash || p.style === "fluff" || p.style === "3dbrush") && <defs>
+                    {!!p.erasures?.length && <mask id={`diary-erase-mask-${p.id}`} maskUnits="userSpaceOnUse" x="0" y="0" width={p.targetId ? p.w : PAPER_WIDTH} height={p.targetId ? p.h : page.height}>
+                      <rect x="0" y="0" width={p.targetId ? p.w : PAPER_WIDTH} height={p.targetId ? p.h : page.height} fill="white" />
+                      {p.erasures.map((erasure) => erasure.points.length === 1
+                        ? <circle key={erasure.id} cx={erasure.points[0][0]} cy={erasure.points[0][1]} r={erasure.radius} fill="black" />
+                        : <polyline key={erasure.id} points={erasure.points.map(([x, y]) => `${x},${y}`).join(" ")} fill="none" stroke="black" strokeWidth={erasure.radius * 2} strokeLinecap="round" strokeLinejoin="round" />)}
+                    </mask>}
                     {p.style === "fluff" && <filter id={`diary-fluff-${p.id}`} x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB">
                       <feTurbulence type="fractalNoise" baseFrequency="0.055 0.09" numOctaves="2" seed="5" result="cloud-tooth" />
                       <feDisplacementMap in="SourceGraphic" in2="cloud-tooth" scale={Math.max(0.8, p.size * 0.48)} xChannelSelector="R" yChannelSelector="G" result="puffy-edge" />
@@ -2422,10 +2536,11 @@ export const DiaryWorkspace = () => {
                       <feComposite in="wax-edge" in2="tooth-mask" operator="in" />
                     </filter>}
                   </defs>}
-                  {p.style === "fluff" ? <g style={{ pointerEvents: tool === "eraser" ? "stroke" : "none" }} onPointerDown={(e) => eraseInkPointer(e, p)}>
+                  <g mask={p.erasures?.length ? `url(#diary-erase-mask-${p.id})` : undefined}>
+                  {p.style === "fluff" ? <g style={{ pointerEvents: tool === "eraser" && eraserMode !== "area" ? "stroke" : "none" }} onPointerDown={(e) => eraseInkPointer(e, p)}>
                     <path d={smoothInkCenterline} fill="none" stroke={p.color} strokeWidth={p.size * 2.6} strokeLinecap="round" strokeLinejoin="round" opacity={p.opacity ?? 1} filter={`url(#diary-fluff-${p.id})`} />
                     <path d={smoothInkCenterline} fill="none" stroke={page.dark ? "#252627" : page.paperColor ?? "#ffffff"} strokeWidth={p.size * 1.15} strokeLinecap="round" strokeLinejoin="round" opacity="0.94" />
-                  </g> : p.style === "3dbrush" ? <g style={{ pointerEvents: tool === "eraser" ? "stroke" : "none" }} onPointerDown={(e) => eraseInkPointer(e, p)}>
+                  </g> : p.style === "3dbrush" ? <g style={{ pointerEvents: tool === "eraser" && eraserMode !== "area" ? "stroke" : "none" }} onPointerDown={(e) => eraseInkPointer(e, p)}>
                     <path d={smoothInkCenterline} fill="none" stroke={p.color} strokeWidth={p.size * 2.15} strokeLinecap="round" strokeLinejoin="round" opacity={p.opacity ?? 1} filter={`url(#diary-3d-${p.id})`} />
                     <path d={smoothInkCenterline} transform={`translate(${-p.size * 0.13} ${-p.size * 0.2})`} fill="none" stroke="#ffffff" strokeWidth={Math.max(0.8, p.size * 0.28)} strokeLinecap="round" strokeLinejoin="round" opacity="0.48" />
                   </g> : (p.style === "highlighter" || p.style === "straight") ? (
@@ -2437,7 +2552,7 @@ export const DiaryWorkspace = () => {
                       fill="none"
                       strokeLinecap={p.cap ?? "round"}
                       strokeLinejoin="round"
-                      style={{ pointerEvents: tool === "eraser" ? "stroke" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
+                      style={{ pointerEvents: tool === "eraser" && eraserMode !== "area" ? "stroke" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
                       onPointerDown={(e) => eraseInkPointer(e, p)}
                     /> : <path
                       d={smoothInkCenterline}
@@ -2447,7 +2562,7 @@ export const DiaryWorkspace = () => {
                       fill="none"
                       strokeLinecap={p.cap ?? "round"}
                       strokeLinejoin="round"
-                      style={{ pointerEvents: tool === "eraser" ? "stroke" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
+                      style={{ pointerEvents: tool === "eraser" && eraserMode !== "area" ? "stroke" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
                       onPointerDown={(e) => eraseInkPointer(e, p)}
                     />
                   ) : <>
@@ -2458,10 +2573,11 @@ export const DiaryWorkspace = () => {
                       fill={p.color}
                       opacity={p.opacity ?? 1}
                       filter={isWash ? `url(#diary-watercolor-${p.id})` : p.style === "pastel" ? `url(#diary-crayon-${p.id})` : p.style === "pencil" ? `url(#diary-pencil-${p.id})` : undefined}
-                      style={{ ...(isWash ? { mixBlendMode: "multiply" as const } : {}), pointerEvents: tool === "eraser" ? "visiblePainted" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
+                      style={{ ...(isWash ? { mixBlendMode: "multiply" as const } : {}), pointerEvents: tool === "eraser" && eraserMode !== "area" ? "visiblePainted" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
                       onPointerDown={(e) => eraseInkPointer(e, p)}
                     />
                   </>}
+                  </g>
                   <title>{p.style}</title>
                 </svg>
               ) : (
@@ -2756,8 +2872,8 @@ export const DiaryWorkspace = () => {
               {toolPopover === "eraser" && (
                 <div className="diary-brush-options">
                   {([
-                    ["stroke", Eraser, "획 지우기"],
-                    ["area", Circle, "닿은 획 지우기"],
+                    ["area", Circle, "면적 지우개"],
+                    ["stroke", Eraser, "획 전체 지우기"],
                     ["highlight", Highlighter, "형광펜만 지우기"],
                   ] as const).map(([mode, Icon, label]) => (
                     <button key={mode} aria-label={label} title={label} aria-pressed={eraserMode === mode} onClick={() => setEraserMode(mode)}><Icon /></button>
