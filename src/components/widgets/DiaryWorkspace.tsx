@@ -1089,7 +1089,6 @@ export const DiaryWorkspace = () => {
       <div role="complementary" className="diary-library">
         <div className="diary-library-title">
           <span>My diary</span>
-          <small>작은 순간을 모아서</small>
         </div>
         <div className="diary-month-nav">
           <button onClick={() => monthOffset(-1)} aria-label="이전 달">
@@ -1291,8 +1290,6 @@ export const DiaryWorkspace = () => {
                   {String(dateObject.getMonth() + 1).padStart(2, "0")} /{" "}
                   {String(dateObject.getDate()).padStart(2, "0")}
                 </span>
-                <p>기억하고 싶은 오늘</p>
-                <small>사진 한 장, 짧은 글, 그리고 작은 낙서.</small>
                 <button
                   onPointerDown={(e) => e.stopPropagation()}
                   onClick={() => pickImage()}

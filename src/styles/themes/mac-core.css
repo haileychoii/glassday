@@ -385,8 +385,7 @@
 }
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .topbar-title p {
-  color: var(--mac-secondary-text) !important;
-  font-size: 11px !important;
+  display: none !important;
 }
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)

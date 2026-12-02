@@ -243,19 +243,11 @@
     serif;
   color: #d1c5b9;
 }
-.diary-paper-empty > p {
-  font-size: 2.4cqw;
-  letter-spacing: 0.05em;
-  margin: 2cqw 0 1cqw;
-}
-.diary-paper-empty > small {
-  font-size: 1.6cqw;
-}
 .diary-paper-empty > button {
   pointer-events: auto;
   font-size: 1.6cqw;
   padding: 1.2cqw 2cqw;
-  margin-top: 3cqw;
+  margin-top: 2cqw;
   border: 1px solid #ddd5cb;
 }
 .diary-piece {
@@ -744,10 +736,6 @@
     width: 16px;
     height: 16px;
   }
-  .diary-paper-empty > p {
-    font-size: 3.4cqw;
-  }
-  .diary-paper-empty > small,
   .diary-paper-empty > button {
     font-size: 2.5cqw;
   }
