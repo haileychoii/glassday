@@ -83,6 +83,16 @@ html.desktop-transparent[data-theme="pixel-desk"]
   --gd-native-window-radius: 0px;
 }
 
+/* Aurora uses its theme wallpaper as the native window backing surface.
+   The page/root remain a solid fallback, while the actual window shows the
+   same artwork used by the web app and its translucent widget surfaces. */
+html.desktop-transparent[data-theme="aurora"] .tauri-app-window {
+  background:
+    linear-gradient(135deg, rgba(6, 10, 20, 0.18), rgba(6, 10, 20, 0.44)),
+    var(--gd-theme-wallpaper) center / cover no-repeat !important;
+  background-color: hsl(var(--background, 231 32% 8%)) !important;
+}
+
 
 /* 04. Actual Glassday Surface
 

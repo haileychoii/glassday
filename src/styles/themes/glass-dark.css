@@ -108,6 +108,15 @@ body[data-theme="glass-dark"] .bg-glass-gradient::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(circle at 16% 8%, rgb(120 170 255 / 0.2), transparent 34%), linear-gradient(180deg, rgb(6 8 14 / 0.22), rgb(6 8 14 / 0.58));
 }
+/* Web app window glass spans the complete app shell, with the theme wallpaper
+   behind it. Keep the dark translucent fill and backdrop blur on the shell;
+   child widget frames still consume the shared surface material tokens. */
+html[data-theme="glass-dark"] .app-shell-surface,
+body[data-theme="glass-dark"] .app-shell-surface {
+  background: var(--gd-app-bg) !important;
+  backdrop-filter: var(--gd-app-filter);
+  -webkit-backdrop-filter: var(--gd-app-filter);
+}
 html.desktop-transparent[data-theme="glass-dark"] body,
 body.desktop-transparent[data-theme="glass-dark"],
 html.desktop-transparent[data-theme="glass-dark"] .bg-glass-gradient,

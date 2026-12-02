@@ -1952,40 +1952,22 @@ const DashboardCanvas = ({
       ].filter(Boolean).join(" ")}
     >
 
-      {/* ======================================================
-          O. ACTIVE WORKSPACE TITLE
-      ====================================================== */}
-
-      <div className="dashboard-tab-header">
-
-        <div>
-          <h2 className="text-xl font-semibold tracking-tight">
-            {activeTab.icon} {activeTab.label}
-          </h2>
-
-        </div>
-
-
-        {editMode && (
-
+      {/* Workspace name is already available in navigation. Keep the grid
+          edge-to-edge; show only the temporary layout status while editing. */}
+      {editMode && (
+        <div className="dashboard-tab-header">
           <div
             className={[
               "edit-status-pill",
-
-              collidingWidgetIds.length > 0
-                ? "is-danger"
-                : "",
+              collidingWidgetIds.length > 0 ? "is-danger" : "",
             ].filter(Boolean).join(" ")}
           >
-
             {collidingWidgetIds.length > 0
               ? "Rearranging widgets"
               : "12-column grid - move & resize"}
-
           </div>
-        )}
-
-      </div>
+        </div>
+      )}
 
 
       {/* ======================================================

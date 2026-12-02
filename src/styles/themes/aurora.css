@@ -96,6 +96,13 @@ body:is([data-theme="aurora"], .theme-aurora) {
     linear-gradient(135deg, rgba(6, 10, 20, 0.18), rgba(6, 10, 20, 0.44)),
     var(--gd-theme-wallpaper) center / cover no-repeat !important;
 }
+/* The Aurora artwork is the app window's own backdrop as well as the page
+   wallpaper. This keeps the window filled in web preview and Tauri alike. */
+:is(html, body):is([data-theme="aurora"], .theme-aurora) .app-shell-surface {
+  background:
+    linear-gradient(135deg, rgba(6, 10, 20, 0.18), rgba(6, 10, 20, 0.44)),
+    var(--gd-theme-wallpaper) center / cover no-repeat !important;
+}
 :is(html, body):is([data-theme="aurora"], .theme-aurora) .bg-glass-gradient::after{
   content: none;
 }

@@ -123,6 +123,17 @@ body[data-theme="glass-light"] .bg-glass-gradient::after {
   background: radial-gradient(circle at 18% 8%, rgb(255 255 255 / 0.18), transparent 32%), linear-gradient(180deg, rgb(255 255 255 / 0.04), rgb(255 255 255 / 0.01));
 }
 
+/* Web app window material: keep the entire shell as one translucent pane.
+   The fixed .bg-glass-gradient layer behind AppShell supplies the wallpaper
+   that this backdrop filter blurs; widget materials remain independently
+   controlled by the shared surface tokens. */
+html[data-theme="glass-light"] .app-shell-surface,
+body[data-theme="glass-light"] .app-shell-surface {
+  background: var(--gd-app-bg) !important;
+  backdrop-filter: var(--gd-app-filter);
+  -webkit-backdrop-filter: var(--gd-app-filter);
+}
+
 /* 실제 투명 데스크탑 모드에서만 배경 제거 */
 html.desktop-transparent[data-theme="glass-light"] body,
 body.desktop-transparent[data-theme="glass-light"] {
