@@ -2543,7 +2543,6 @@ export const DiaryWorkspace = () => {
                     <path d={smoothInkCenterline} fill="none" stroke={page.dark ? "#252627" : page.paperColor ?? "#ffffff"} strokeWidth={p.size * 1.15} strokeLinecap="round" strokeLinejoin="round" opacity="0.94" />
                   </g> : p.style === "3dbrush" ? <g style={{ pointerEvents: tool === "eraser" && eraserMode !== "area" ? "stroke" : "none" }} onPointerDown={(e) => eraseInkPointer(e, p)}>
                     <path d={smoothInkCenterline} fill="none" stroke={p.color} strokeWidth={p.size * 2.15} strokeLinecap="round" strokeLinejoin="round" opacity={p.opacity ?? 1} filter={`url(#diary-3d-${p.id})`} />
-                    <path d={smoothInkCenterline} transform={`translate(${-p.size * 0.13} ${-p.size * 0.2})`} fill="none" stroke="#ffffff" strokeWidth={Math.max(0.8, p.size * 0.28)} strokeLinecap="round" strokeLinejoin="round" opacity="0.48" />
                   </g> : (p.style === "highlighter" || p.style === "straight") ? (
                     p.style === "straight" ? <polyline
                       points={inkCenterline}
