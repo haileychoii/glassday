@@ -466,6 +466,7 @@ export const DiaryWorkspace = () => {
     before: Page;
   } | null>(null);
   const [draftPage, setDraftPage] = useState<Page | null>(null);
+  const drawFrame = useRef<number | null>(null);
   const dateObject = new Date(`${date}T12:00:00`);
   const weekDates = Array.from({ length: 7 }, (_, index) =>
     addDaysToDateString(date, index - ((dateObject.getDay() + 6) % 7)),
@@ -1027,29 +1028,33 @@ export const DiaryWorkspace = () => {
         p.x < target.x || p.x > target.x + target.w ||
         p.y < target.y || p.y > target.y + target.h
       )) return;
-      const local = target ? [p.x - target.x, p.y - target.y] : [p.x, p.y];
-      const last = g.original.points!.at(-1)!;
-      if (Math.hypot(last[0] - local[0], last[1] - local[1]) < 1) return;
-      const pointPressure = g.original.pressureSensitive
-        ? Math.max(0.05, Math.min(1, event.pressure || 0.5))
-        : 0.5;
-      const nextPoint = [local[0], local[1], pointPressure];
-      g.original = {
-        ...g.original,
-        points:
-          brushType === "straight"
-            ? [g.original.points![0], nextPoint]
-            : [...g.original.points!, nextPoint],
-      };
-      commit(
-        {
-          ...page,
-          pieces: page.pieces.map((item) =>
-            item.id === g.original.id ? g.original : item,
-          ),
-        },
-        false,
-      );
+      const bounds = paperRef.current!.getBoundingClientRect();
+      const samples = event.nativeEvent.getCoalescedEvents?.() ?? [event.nativeEvent];
+      let points = g.original.points!;
+      for (const sample of samples) {
+        const x = ((sample.clientX - bounds.left) * PAPER_WIDTH) / bounds.width;
+        const y = ((sample.clientY - bounds.top) * page.height) / bounds.height;
+        if (target && (x < target.x || x > target.x + target.w || y < target.y || y > target.y + target.h)) continue;
+        const sx = target ? x - target.x : x;
+        const sy = target ? y - target.y : y;
+        const last = points[points.length - 1];
+        if (Math.hypot(last[0] - sx, last[1] - sy) < 0.35) continue;
+        const samplePressure = g.original.pressureSensitive
+          ? Math.max(0.05, Math.min(1, sample.pressure || 0.5))
+          : 0.5;
+        const next = [sx, sy, samplePressure];
+        points = brushType === "straight" ? [points[0], next] : [...points, next];
+      }
+      g.original = { ...g.original, points };
+      // getStroke recalculates the full outline, so render at display-frame rate.
+      if (drawFrame.current === null) {
+        drawFrame.current = requestAnimationFrame(() => {
+          drawFrame.current = null;
+          const active = gesture.current;
+          if (!active || active.mode !== "draw") return;
+          setDraftPage({ ...page, pieces: page.pieces.map((item) => item.id === active.original.id ? active.original : item) });
+        });
+      }
     } else if (g.mode === "move") {
       const moving = new Map(g.moving.map((item) => [item.id, item]));
       commit(
@@ -1101,6 +1106,10 @@ export const DiaryWorkspace = () => {
     const finishedGesture = gesture.current;
     const before = finishedGesture.before;
     const finishedId = finishedGesture.original.id;
+    if (drawFrame.current !== null) {
+      cancelAnimationFrame(drawFrame.current);
+      drawFrame.current = null;
+    }
     const moved = finishedGesture.moving.some((origin) => {
       const current = page.pieces.find((item) => item.id === origin.id);
       return (
@@ -1137,7 +1146,9 @@ export const DiaryWorkspace = () => {
     const result = {
       ...page,
       pieces: page.pieces.map((item) =>
-        finishedGesture.moving.some((origin) => origin.id === item.id) &&
+        finishedGesture.mode === "draw" && item.id === finishedId
+          ? finishedGesture.original
+          : finishedGesture.moving.some((origin) => origin.id === item.id) &&
         gridKinds.includes(item.kind)
           ? (() => {
               const gap = page.widgetGap ?? 8;
