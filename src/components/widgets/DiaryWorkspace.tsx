@@ -336,6 +336,7 @@ export const DiaryWorkspace = () => {
   const [month, setMonth] = useState(() => todayString().slice(0, 7));
   const [selected, setSelected] = useState<string | null>(null);
   const [tool, setTool] = useState<"select" | "pen" | "eraser">("select");
+  const [arrangeMode, setArrangeMode] = useState(false);
   const [tray, setTray] = useState(false);
   const [color, setColor] = useState("#27292f");
   const [brush, setBrush] = useState(4);
@@ -378,6 +379,16 @@ export const DiaryWorkspace = () => {
     original: Piece;
     before: Page;
   } | null>(null);
+  const piecePress = useRef<{
+    timer: number;
+    pointerId: number;
+    startX: number;
+    startY: number;
+    clientX: number;
+    clientY: number;
+    piece: Piece;
+    before: Page;
+  } | null>(null);
   const [draftPage, setDraftPage] = useState<Page | null>(null);
   const page = draftPage ?? book[date] ?? blank();
   const active = page.pieces.find((p) => p.id === selected);
@@ -414,6 +425,7 @@ export const DiaryWorkspace = () => {
     setMonth(next.slice(0, 7));
     setSelected(null);
     setTool("select");
+    setArrangeMode(false);
   };
   const add = (kind: Kind, src?: string) => {
     const piece = {
@@ -433,6 +445,7 @@ export const DiaryWorkspace = () => {
     });
     setSelected(piece.id);
     setTool("select");
+    setArrangeMode(false);
     setTray(false);
   };
   const undo = () => {
@@ -472,6 +485,12 @@ export const DiaryWorkspace = () => {
     window.addEventListener("keydown", keys);
     return () => window.removeEventListener("keydown", keys);
   });
+  useEffect(
+    () => () => {
+      if (piecePress.current) window.clearTimeout(piecePress.current.timer);
+    },
+    [],
+  );
   const point = (event: ReactPointerEvent) => {
     const bounds = paperRef.current!.getBoundingClientRect();
     return {
@@ -500,6 +519,67 @@ export const DiaryWorkspace = () => {
       before: page,
     };
     event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const cancelPiecePress = (event: ReactPointerEvent) => {
+    const pending = piecePress.current;
+    if (!pending || pending.pointerId !== event.pointerId) return;
+    window.clearTimeout(pending.timer);
+    piecePress.current = null;
+  };
+  const trackPiecePress = (event: ReactPointerEvent) => {
+    const pending = piecePress.current;
+    if (!pending || pending.pointerId !== event.pointerId) return;
+    if (
+      Math.hypot(
+        event.clientX - pending.clientX,
+        event.clientY - pending.clientY,
+      ) > 10
+    )
+      cancelPiecePress(event);
+  };
+  const startPiecePress = (event: ReactPointerEvent, piece: Piece) => {
+    if (tool !== "select" || piece.locked) {
+      setSelected(piece.id);
+      return;
+    }
+    if (arrangeMode) {
+      begin(event, piece, "move");
+      return;
+    }
+    if (
+      event.target instanceof Element &&
+      event.target.closest("button, input, a, select, textarea")
+    )
+      return;
+    event.stopPropagation();
+    event.preventDefault();
+    setSelected(piece.id);
+    const start = point(event);
+    event.currentTarget.setPointerCapture(event.pointerId);
+    const pointerId = event.pointerId;
+    const timer = window.setTimeout(() => {
+      const pending = piecePress.current;
+      if (!pending || pending.pointerId !== pointerId) return;
+      piecePress.current = null;
+      setArrangeMode(true);
+      gesture.current = {
+        mode: "move",
+        startX: pending.startX,
+        startY: pending.startY,
+        original: pending.piece,
+        before: pending.before,
+      };
+    }, 460);
+    piecePress.current = {
+      timer,
+      pointerId: event.pointerId,
+      startX: start.x,
+      startY: start.y,
+      clientX: event.clientX,
+      clientY: event.clientY,
+      piece,
+      before: page,
+    };
   };
   const draw = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (tool === "select") {
@@ -993,7 +1073,7 @@ export const DiaryWorkspace = () => {
   };
   return (
     <section
-      className={`diary-workspace diary-local-${page.dark ? "dark" : "light"} ${!calendarOpen ? "is-calendar-collapsed" : ""}`}
+      className={`diary-workspace diary-local-${page.dark ? "dark" : "light"} ${!calendarOpen ? "is-calendar-collapsed" : ""} ${arrangeMode ? "diary-is-arranging" : ""}`}
       aria-label="날짜별 다이어리"
     >
       {cropOpen && active?.src && (
@@ -1283,7 +1363,11 @@ export const DiaryWorkspace = () => {
                     zIndex: page.pieces.indexOf(p) + 1,
                     pointerEvents: tool === "select" ? "auto" : "none",
                   } as CSSProperties}
-                  onPointerDown={(e) => begin(e, p, "move")}
+                  onPointerDown={(e) => startPiecePress(e, p)}
+                  onPointerMove={trackPiecePress}
+                  onPointerUp={cancelPiecePress}
+                  onPointerCancel={cancelPiecePress}
+                  onContextMenu={(e) => e.preventDefault()}
                   tabIndex={0}
                   aria-label={`${labels[p.kind]} 선택`}
                   onFocus={(e) => {
@@ -1463,6 +1547,14 @@ export const DiaryWorkspace = () => {
         )}
         <div className="diary-tools" role="toolbar" aria-label="다꾸 도구">
           <button
+            aria-pressed={arrangeMode}
+            onClick={() => setArrangeMode(!arrangeMode)}
+            title={arrangeMode ? "배치 완료" : "위젯 배치 편집"}
+          >
+            {arrangeMode ? "완료" : "배치"}
+          </button>
+          {arrangeMode && <i />}
+          <button
             onClick={undo}
             disabled={!history.length}
             aria-label="실행 취소"
@@ -1505,6 +1597,7 @@ export const DiaryWorkspace = () => {
           <button
             aria-pressed={tool === "pen"}
             onClick={() => {
+              setArrangeMode(false);
               setTool("pen");
               setSelected(null);
             }}
@@ -1515,6 +1608,7 @@ export const DiaryWorkspace = () => {
           <button
             aria-pressed={tool === "eraser"}
             onClick={() => {
+              setArrangeMode(false);
               setTool("eraser");
               setSelected(null);
             }}

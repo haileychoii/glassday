@@ -278,6 +278,20 @@
   outline: 1.5px solid #b285be;
   outline-offset: 4px;
 }
+.diary-is-arranging .diary-piece {
+  outline: 1px dashed #b285be;
+  outline-offset: 2px;
+  cursor: grab;
+}
+.diary-is-arranging .diary-piece:active {
+  cursor: grabbing;
+}
+.diary-is-arranging .diary-piece > * {
+  pointer-events: none !important;
+}
+.diary-is-arranging .diary-piece > .diary-piece-resize {
+  pointer-events: auto !important;
+}
 .diary-piece-resize {
   position: absolute;
   right: -10px;
