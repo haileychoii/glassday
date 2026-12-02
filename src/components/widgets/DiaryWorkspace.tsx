@@ -2155,9 +2155,10 @@ export const DiaryWorkspace = () => {
                       <feGaussianBlur in="bleed-edge" stdDeviation={Math.max(0.8, p.size * 0.16)} />
                     </filter>}
                     {(p.style === "pencil" || p.style === "pastel") && <filter id={`diary-tooth-${p.id}`} x="-12%" y="-12%" width="124%" height="124%" colorInterpolationFilters="sRGB">
-                      <feTurbulence type="fractalNoise" baseFrequency={p.style === "pencil" ? "0.72" : "0.32"} numOctaves="2" result="tooth" />
+                      <feTurbulence type="fractalNoise" baseFrequency={p.style === "pencil" ? "0.72" : "0.11 0.42"} numOctaves={p.style === "pastel" ? 3 : 2} result="tooth" />
+                      {p.style === "pastel" && <feDisplacementMap in="SourceGraphic" in2="tooth" scale={p.size * 0.42} xChannelSelector="R" yChannelSelector="G" result="rough-pigment" />}
                       <feColorMatrix in="tooth" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.82 0 0 0 0.12" result="grain-mask" />
-                      <feComposite in="SourceGraphic" in2="grain-mask" operator="in" />
+                      <feComposite in={p.style === "pastel" ? "rough-pigment" : "SourceGraphic"} in2="grain-mask" operator="in" />
                     </filter>}
                   </defs>}
                   {(p.style === "highlighter" || p.style === "straight") ? (
@@ -2185,9 +2186,9 @@ export const DiaryWorkspace = () => {
                     {isTextureBrush && <polyline
                       points={inkCenterline}
                       stroke={p.color}
-                      strokeWidth={Math.max(0.6, p.size * (p.style === "pastel" ? 0.52 : 0.28))}
-                      opacity={p.style === "pastel" ? 0.62 : 0.7}
-                      strokeDasharray={p.style === "pastel" ? "0.6 1.8 0.9 1.3" : "0.45 1.2"}
+                      strokeWidth={Math.max(0.6, p.size * (p.style === "pastel" ? 0.72 : 0.28))}
+                      opacity={p.style === "pastel" ? 0.48 : 0.7}
+                      strokeDasharray={p.style === "pastel" ? "2.2 1.1 0.7 1.8 1.4 0.9" : "0.45 1.2"}
                       fill="none"
                       strokeLinecap="round"
                       strokeLinejoin="round"
