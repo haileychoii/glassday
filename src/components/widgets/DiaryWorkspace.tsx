@@ -419,6 +419,7 @@ export const DiaryWorkspace = () => {
   const paperRef = useRef<HTMLDivElement>(null);
   const liveInkRef = useRef<HTMLCanvasElement>(null);
   const liveInkPoint = useRef<[number, number] | null>(null);
+  const liveInkRawPoint = useRef<[number, number] | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const imageTarget = useRef<string | null>(null);
   const [zoom, setZoom] = useState(100);
@@ -824,17 +825,16 @@ export const DiaryWorkspace = () => {
     if (piece.pressureSensitive && ["pen", "pencil"].includes(piece.style)) {
       context.lineWidth *= 0.35 + force * 0.65;
     }
-    if (piece.style === "watercolor") {
-      context.shadowColor = piece.color;
-      context.shadowBlur = Math.max(1, piece.size * 0.35);
-    }
+    const control = liveInkRawPoint.current ?? previous;
+    const midX = (control[0] + x) / 2;
+    const midY = (control[1] + y) / 2;
     context.beginPath();
     context.moveTo(previous[0], previous[1]);
-    context.lineTo(x, y);
+    context.quadraticCurveTo(control[0], control[1], midX, midY);
     context.stroke();
-    context.shadowBlur = 0;
     context.globalAlpha = 1;
-    liveInkPoint.current = [x, y];
+    liveInkPoint.current = [midX, midY];
+    liveInkRawPoint.current = [x, y];
   };
   const updateToolSidePosition = () => {
     if (!studioRef.current || !paperRef.current) return;
@@ -904,7 +904,7 @@ export const DiaryWorkspace = () => {
     reposition();
     window.addEventListener("resize", reposition);
     return () => window.removeEventListener("resize", reposition);
-  }, [toolDock, zoom]);
+  }, [toolDock]);
   const eraseInkPointer = (event: ReactPointerEvent<SVGElement>, piece: Piece) => {
     if (
       tool !== "eraser" ||
@@ -1138,6 +1138,7 @@ export const DiaryWorkspace = () => {
         context.globalAlpha = 1;
       }
       liveInkPoint.current = [absolute.x, absolute.y];
+      liveInkRawPoint.current = [absolute.x, absolute.y];
     }
     event.currentTarget.setPointerCapture(event.pointerId);
   };
@@ -1227,6 +1228,15 @@ export const DiaryWorkspace = () => {
     const finishedId = finishedGesture.original.id;
     if (finishedGesture.mode === "draw") {
       gesture.current = null;
+      const liveContext = liveInkRef.current?.getContext("2d");
+      const smoothEnd = liveInkPoint.current;
+      const rawEnd = liveInkRawPoint.current;
+      if (liveContext && smoothEnd && rawEnd) {
+        liveContext.beginPath();
+        liveContext.moveTo(smoothEnd[0], smoothEnd[1]);
+        liveContext.lineTo(rawEnd[0], rawEnd[1]);
+        liveContext.stroke();
+      }
       liveInkRef.current?.getContext("2d")?.clearRect(
         0,
         0,
@@ -1234,6 +1244,7 @@ export const DiaryWorkspace = () => {
         liveInkRef.current.height,
       );
       liveInkPoint.current = null;
+      liveInkRawPoint.current = null;
       const result = { ...page, pieces: [...page.pieces, finishedGesture.original] };
       setBook((current) => ({ ...current, [currentPageKey]: result }));
       setDraftPage(null);
@@ -2291,13 +2302,6 @@ export const DiaryWorkspace = () => {
                         };
                   })()}
                 >
-                  {isWash && <defs>
-                    <filter id={`diary-wash-${p.id}`} x="-30%" y="-30%" width="160%" height="160%">
-                      <feTurbulence type="fractalNoise" baseFrequency="0.04 0.09" numOctaves="2" seed="7" result="paper-grain" />
-                      <feDisplacementMap in="SourceGraphic" in2="paper-grain" scale={p.size * 0.3} xChannelSelector="R" yChannelSelector="G" result="bleed-edge" />
-                      <feGaussianBlur in="bleed-edge" stdDeviation={Math.max(0.8, p.size * 0.16)} />
-                    </filter>
-                  </defs>}
                   {(p.style === "highlighter" || p.style === "straight") ? (
                     <polyline
                       points={inkCenterline}
@@ -2311,7 +2315,7 @@ export const DiaryWorkspace = () => {
                       onPointerDown={(e) => eraseInkPointer(e, p)}
                     />
                   ) : <>
-                    {isWash && <path d={inkPath} fill={p.color} opacity={(p.opacity ?? 0.72) * 0.52} filter={`url(#diary-wash-${p.id})`} />}
+                    {isWash && <path d={inkPath} fill={p.color} opacity={(p.opacity ?? 0.72) * 0.28} />}
                     <path
                       d={inkPath}
                       fill={p.color}
