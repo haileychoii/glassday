@@ -29,6 +29,7 @@ import {
   ImagePlus,
   Layers,
   Lock,
+  Menu,
   MousePointer2,
   Music2,
   Pencil,
@@ -1752,7 +1753,7 @@ export const DiaryWorkspace = () => {
             aria-expanded={calendarOpen}
             aria-label={calendarOpen ? "달력 접기" : "달력 펼치기"}
           >
-            {calendarOpen ? "‹" : "›"}
+            <Menu />
           </button>
           <div>
             {(["day", "week", "month"] as const).map((v) => (
@@ -1771,40 +1772,37 @@ export const DiaryWorkspace = () => {
               </button>
             ))}
           </div>
+          <button
+            className="diary-nav-add-widget"
+            aria-expanded={tray}
+            onClick={() => setTray(!tray)}
+            aria-label="위젯 추가"
+            title="위젯 추가"
+          ><Plus /></button>
         </nav>
         <header className="diary-page-header">
+          <button
+            className="diary-page-previous"
+            onClick={() => chooseDate(shiftDate(view === "day" ? -1 : view === "week" ? -7 : -1))}
+            aria-label={view === "day" ? "이전 날" : "이전 기간"}
+          ><ChevronLeft /></button>
           <div>
             <small>
               {view === "week"
-                ? "주간 다이어리"
+                ? "주간"
                 : view === "month"
-                  ? "월간 다이어리"
-                  : dateObject.toLocaleDateString("en-US", {
-                    weekday: "long",
-                  })}
+                  ? `${monthDate.getFullYear()}년`
+                  : `${dateObject.getMonth() + 1}월 ${dateObject.getDate()}일${date === todayString() ? " · 오늘" : ""}`}
             </small>
             <h2>
               {view === "week"
                 ? weekRangeLabel
                 : view === "month"
-                  ? monthDate.toLocaleDateString("ko-KR", {
-                      year: "numeric",
-                      month: "long",
-                    })
-                  : dateObject.toLocaleDateString("ko-KR", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
+                  ? monthDate.toLocaleDateString("ko-KR", { month: "long" })
+                  : dateObject.toLocaleDateString("ko-KR", { weekday: "long" })}
             </h2>
           </div>
           <div className="diary-page-actions">
-            <button
-              onClick={() => chooseDate(shiftDate(view === "day" ? -1 : view === "week" ? -7 : -1))}
-              aria-label={view === "day" ? "이전 날" : "이전 기간"}
-            >
-              <ChevronLeft />
-            </button>
             <input
               type="date"
               value={date}
@@ -1821,9 +1819,10 @@ export const DiaryWorkspace = () => {
               <button
                 className="diary-page-add"
                 onClick={addDailyPage}
+                aria-label="오늘 페이지 추가"
                 title="오늘 페이지 추가"
               >
-                <Plus /> 페이지
+                <Plus />
               </button>
             )}
           </div>
@@ -2535,7 +2534,6 @@ export const DiaryWorkspace = () => {
           <button aria-pressed={tool === "select"} onClick={() => { setTool("select"); setHandwritingTarget(null); }} aria-label="선택 / 이동" title="선택 / 이동"><MousePointer2 /></button>
           <button onClick={() => add("text")} aria-label="글 추가" title="글 추가"><Type /></button>
           <button onClick={() => pickImage()} aria-label="사진 추가" title="사진 추가" disabled={uploading}><ImagePlus /></button>
-          <button className="diary-widget-add-button" aria-expanded={tray} onClick={() => setTray(!tray)} aria-label="위젯 추가" title="위젯 추가"><Plus /><span>위젯</span></button>
           <i />
           <div className="diary-tool-modes" role="group" aria-label="필기 모드">
           <button aria-pressed={tool === "pen" && ["pen", "pencil"].includes(brushType)} aria-expanded={toolPopover === "pen"} onClick={() => {
