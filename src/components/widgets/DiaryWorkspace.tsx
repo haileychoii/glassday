@@ -414,6 +414,8 @@ export const DiaryWorkspace = () => {
   const [error, setError] = useState("");
   const [uploading, setUploading] = useState(false);
   const paperRef = useRef<HTMLDivElement>(null);
+  const liveInkRef = useRef<HTMLCanvasElement>(null);
+  const liveInkPoint = useRef<[number, number] | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const imageTarget = useRef<string | null>(null);
   const [zoom, setZoom] = useState(100);
@@ -467,7 +469,6 @@ export const DiaryWorkspace = () => {
     before: Page;
   } | null>(null);
   const [draftPage, setDraftPage] = useState<Page | null>(null);
-  const drawFrame = useRef<number | null>(null);
   const dateObject = new Date(`${date}T12:00:00`);
   const weekDates = Array.from({ length: 7 }, (_, index) =>
     addDaysToDateString(date, index - ((dateObject.getDay() + 6) % 7)),
@@ -792,6 +793,33 @@ export const DiaryWorkspace = () => {
       y: ((event.clientY - bounds.top) * page.height) / bounds.height,
     };
   };
+  const paintLiveInkTo = (piece: Piece, x: number, y: number, force: number) => {
+    const canvas = liveInkRef.current;
+    const previous = liveInkPoint.current;
+    if (!canvas || !previous) return;
+    const context = canvas.getContext("2d", { alpha: true });
+    if (!context) return;
+    context.strokeStyle = piece.color;
+    context.fillStyle = piece.color;
+    context.globalAlpha = piece.opacity ?? 1;
+    context.lineCap = "round";
+    context.lineJoin = "round";
+    context.lineWidth = piece.size * (piece.style === "pastel" ? 1.08 : 1);
+    if (piece.pressureSensitive && ["pen", "pencil"].includes(piece.style)) {
+      context.lineWidth *= 0.35 + force * 0.65;
+    }
+    if (piece.style === "watercolor") {
+      context.shadowColor = piece.color;
+      context.shadowBlur = Math.max(1, piece.size * 0.35);
+    }
+    context.beginPath();
+    context.moveTo(previous[0], previous[1]);
+    context.lineTo(x, y);
+    context.stroke();
+    context.shadowBlur = 0;
+    context.globalAlpha = 1;
+    liveInkPoint.current = [x, y];
+  };
   const eraseInkPointer = (event: ReactPointerEvent<SVGElement>, piece: Piece) => {
     if (
       tool !== "eraser" ||
@@ -1008,7 +1036,24 @@ export const DiaryWorkspace = () => {
       moving: [piece],
       toggleOnClick: false,
     };
-    commit({ ...page, pieces: [...page.pieces, piece] }, false);
+    const canvas = liveInkRef.current;
+    if (canvas) {
+      const bounds = canvas.getBoundingClientRect();
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(bounds.width * pixelRatio));
+      canvas.height = Math.max(1, Math.round(bounds.height * pixelRatio));
+      const context = canvas.getContext("2d", { alpha: true });
+      if (context) {
+        context.setTransform(canvas.width / PAPER_WIDTH, 0, 0, canvas.height / page.height, 0, 0);
+        context.fillStyle = piece.color;
+        context.globalAlpha = piece.opacity ?? 1;
+        context.beginPath();
+        context.arc(absolute.x, absolute.y, piece.size / 2, 0, Math.PI * 2);
+        context.fill();
+        context.globalAlpha = 1;
+      }
+      liveInkPoint.current = [absolute.x, absolute.y];
+    }
     event.currentTarget.setPointerCapture(event.pointerId);
   };
   const move = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -1041,17 +1086,9 @@ export const DiaryWorkspace = () => {
           : 0.5;
         const next = [sx, sy, samplePressure];
         points = brushType === "straight" ? [points[0], next] : [...points, next];
+        paintLiveInkTo(g.original, x, y, samplePressure);
       }
       g.original = { ...g.original, points };
-      // getStroke recalculates the full outline, so render at display-frame rate.
-      if (drawFrame.current === null) {
-        drawFrame.current = requestAnimationFrame(() => {
-          drawFrame.current = null;
-          const active = gesture.current;
-          if (!active || active.mode !== "draw") return;
-          setDraftPage({ ...page, pieces: page.pieces.map((item) => item.id === active.original.id ? active.original : item) });
-        });
-      }
     } else if (g.mode === "move") {
       const moving = new Map(g.moving.map((item) => [item.id, item]));
       commit(
@@ -1103,9 +1140,21 @@ export const DiaryWorkspace = () => {
     const finishedGesture = gesture.current;
     const before = finishedGesture.before;
     const finishedId = finishedGesture.original.id;
-    if (drawFrame.current !== null) {
-      cancelAnimationFrame(drawFrame.current);
-      drawFrame.current = null;
+    if (finishedGesture.mode === "draw") {
+      gesture.current = null;
+      liveInkRef.current?.getContext("2d")?.clearRect(
+        0,
+        0,
+        liveInkRef.current.width,
+        liveInkRef.current.height,
+      );
+      liveInkPoint.current = null;
+      const result = { ...page, pieces: [...page.pieces, finishedGesture.original] };
+      setBook((current) => ({ ...current, [currentPageKey]: result }));
+      setDraftPage(null);
+      setHistory((items) => [...items.slice(-29), makeSnapshot(book, before)]);
+      setFuture([]);
+      return;
     }
     const moved = finishedGesture.moving.some((origin) => {
       const current = page.pieces.find((item) => item.id === origin.id);
@@ -2096,6 +2145,7 @@ export const DiaryWorkspace = () => {
             onPointerUp={end}
             onPointerCancel={end}
           >
+            <canvas ref={liveInkRef} className="diary-live-ink" aria-hidden="true" />
             {page.pieces.map((p) => {
               const pageScale = Math.min(1, PAPER_WIDTH / page.height);
               const pageOffsetX = (PAPER_WIDTH - PAPER_WIDTH * pageScale) / 2;
@@ -2147,18 +2197,12 @@ export const DiaryWorkspace = () => {
                         };
                   })()}
                 >
-                  {(isWash || p.style === "pencil" || p.style === "pastel") && <defs>
-                    {isWash && <filter id={`diary-wash-${p.id}`} x="-30%" y="-30%" width="160%" height="160%">
+                  {isWash && <defs>
+                    <filter id={`diary-wash-${p.id}`} x="-30%" y="-30%" width="160%" height="160%">
                       <feTurbulence type="fractalNoise" baseFrequency="0.04 0.09" numOctaves="2" seed="7" result="paper-grain" />
                       <feDisplacementMap in="SourceGraphic" in2="paper-grain" scale={p.size * 0.3} xChannelSelector="R" yChannelSelector="G" result="bleed-edge" />
                       <feGaussianBlur in="bleed-edge" stdDeviation={Math.max(0.8, p.size * 0.16)} />
-                    </filter>}
-                    {(p.style === "pencil" || p.style === "pastel") && <filter id={`diary-tooth-${p.id}`} x="-12%" y="-12%" width="124%" height="124%" colorInterpolationFilters="sRGB">
-                      <feTurbulence type="fractalNoise" baseFrequency={p.style === "pencil" ? "0.72" : "0.11 0.42"} numOctaves={p.style === "pastel" ? 3 : 2} result="tooth" />
-                      {p.style === "pastel" && <feDisplacementMap in="SourceGraphic" in2="tooth" scale={p.size * 0.42} xChannelSelector="R" yChannelSelector="G" result="rough-pigment" />}
-                      <feColorMatrix in="tooth" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.82 0 0 0 0.12" result="grain-mask" />
-                      <feComposite in={p.style === "pastel" ? "rough-pigment" : "SourceGraphic"} in2="grain-mask" operator="in" />
-                    </filter>}
+                    </filter>
                   </defs>}
                   {(p.style === "highlighter" || p.style === "straight") ? (
                     <polyline
@@ -2178,7 +2222,6 @@ export const DiaryWorkspace = () => {
                       d={inkPath}
                       fill={p.color}
                       opacity={isWash ? (p.opacity ?? 0.72) * 0.82 : (p.opacity ?? 1)}
-                      filter={p.style === "pencil" || p.style === "pastel" ? `url(#diary-tooth-${p.id})` : undefined}
                       style={{ pointerEvents: tool === "eraser" ? "visiblePainted" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
                       onPointerDown={(e) => eraseInkPointer(e, p)}
                     />
