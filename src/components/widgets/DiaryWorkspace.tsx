@@ -98,6 +98,18 @@ type Piece = {
   layerId?: string;
 };
 type DiaryLayer = { id: string; name: string; visible: boolean; locked: boolean };
+
+const makeSmoothStrokePath = (points: number[][]) => {
+  if (points.length < 3) return points.length ? `M ${points.map(([x, y]) => `${x} ${y}`).join(" L ")} Z` : "";
+  const midpoint = (a: number[], b: number[]) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const start = midpoint(points[points.length - 1], points[0]);
+  return `M ${start[0]} ${start[1]} ${points.map((point, index) => {
+    const next = points[(index + 1) % points.length];
+    const end = midpoint(point, next);
+    return `Q ${point[0]} ${point[1]} ${end[0]} ${end[1]}`;
+  }).join(" ")} Z`;
+};
+
 type Page = {
   pieces: Piece[];
   layers?: DiaryLayer[];
@@ -2085,16 +2097,14 @@ export const DiaryWorkspace = () => {
                 : getStroke(inkPoints, {
                     size: p.size,
                     thinning: p.pressureSensitive ? (p.style === "pencil" ? 0.9 : 0.62) : 0,
-                    smoothing: p.style === "watercolor" ? 0.55 : 0.72,
-                    streamline: 0.35,
+                    smoothing: p.style === "pen" ? 0.9 : p.style === "watercolor" ? 0.72 : 0.82,
+                    streamline: p.style === "pen" ? 0.68 : 0.48,
                     simulatePressure: false,
                     last: true,
                     start: { cap: true, taper: false },
                     end: { cap: true, taper: false },
                   });
-              const inkPath = inkOutline.length
-                ? `M ${inkOutline.map(([x, y]) => `${x} ${y}`).join(" L ")} Z`
-                : "";
+              const inkPath = makeSmoothStrokePath(inkOutline);
               const isWash = p.style === "watercolor";
               const isTextureBrush = p.style === "pastel" || p.style === "pencil";
               return p.kind === "ink" ? (
