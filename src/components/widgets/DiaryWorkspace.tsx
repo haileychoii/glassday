@@ -2452,6 +2452,7 @@ export const DiaryWorkspace = () => {
               const layer = pageLayers[layerIndex] ?? pageLayers[0];
               if (!layer.visible) return null;
               const layerZIndex = Math.max(0, layerIndex) * (page.pieces.length + 1) + page.pieces.indexOf(p) + 1;
+              const textureSeed = Array.from(p.id).reduce((seed, character) => (seed * 31 + character.charCodeAt(0)) >>> 0, 7) % 10000;
               const inkPoints = p.points ?? [];
               const inkCenterline = inkPoints.map(([x, y]) => `${x},${y}`).join(" ");
               const smoothInkCenterline = makeSmoothCenterlinePath(inkPoints);
@@ -2530,9 +2531,9 @@ export const DiaryWorkspace = () => {
                       <feComposite in="soft-wash" in2="paper-grain-mask" operator="in" />
                     </filter>}
                     {p.style === "pastel" && <filter id={`diary-crayon-${p.id}`} x="-8%" y="-8%" width="116%" height="116%" colorInterpolationFilters="sRGB">
-                      <feTurbulence type="fractalNoise" baseFrequency="0.55 0.8" numOctaves="3" seed="4" result="paper-tooth" />
-                      <feDisplacementMap in="SourceGraphic" in2="paper-tooth" scale={Math.max(0.4, p.size * 0.14)} xChannelSelector="R" yChannelSelector="G" result="wax-edge" />
-                      <feColorMatrix in="paper-tooth" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0 0 0 0.02" result="tooth-mask" />
+                      <feTurbulence type="fractalNoise" baseFrequency="0.18 0.27" numOctaves="4" seed={textureSeed} result="paper-tooth" />
+                      <feDisplacementMap in="SourceGraphic" in2="paper-tooth" scale={Math.max(0.25, p.size * 0.06)} xChannelSelector="R" yChannelSelector="G" result="wax-edge" />
+                      <feColorMatrix in="paper-tooth" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.2 0 0 0 -0.35" result="tooth-mask" />
                       <feComposite in="wax-edge" in2="tooth-mask" operator="in" />
                     </filter>}
                   </defs>}
@@ -2567,7 +2568,7 @@ export const DiaryWorkspace = () => {
                     />
                   ) : <>
                     {isWash && <path d={inkPath} fill={p.color} opacity={(p.opacity ?? 1) * 0.22} filter={`url(#diary-watercolor-${p.id})`} style={{ mixBlendMode: "multiply" }} />}
-                    {p.style === "pastel" && <path d={inkPath} fill={p.color} opacity="0.18" />}
+                    {p.style === "pastel" && <path d={inkPath} fill={p.color} opacity="0.3" />}
                     <path
                       d={inkPath}
                       fill={p.color}
