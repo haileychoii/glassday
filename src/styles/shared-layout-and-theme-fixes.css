@@ -989,7 +989,7 @@
     .memo-size-select,
     .study10-estimate-input,
     .study10-note-panel textarea,
-    .study10-subject-control input,
+    .study10-subject-control input:not([type="color"]),
     .study10-subject-dialog-field input
   ) {
   color: #111111 !important;
@@ -1433,7 +1433,7 @@
     .study10-date-control input,
     .study10-estimate-input,
     .study10-note-panel textarea,
-    .study10-subject-control input,
+    .study10-subject-control input:not([type="color"]),
     .study10-subject-dialog-field input,
     .study10-subject-dialog-field textarea
   ) {

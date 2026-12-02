@@ -384,15 +384,10 @@ export const StudyWidget = () => {
           if (!(slotKey in nextBlocks)) return day;
           delete nextBlocks[slotKey];
         } else {
-          /* Toggle painting
-             Every visited cell flips its current filled state exactly once per
-             drag gesture. / 채워진 2칸과 빈 4칸을 함께 드래그하면 각각
-             빈칸 2개와 선택 과목 4칸으로 반전된다. */
-          if (slotKey in nextBlocks) {
-            delete nextBlocks[slotKey];
-          } else {
-            nextBlocks[slotKey] = tool;
-          }
+          /* Brush painting is deterministic: drag fills every visited cell in
+             the selected subject color. Use the eraser to clear a filled cell. */
+          if (nextBlocks[slotKey] === tool) return day;
+          nextBlocks[slotKey] = tool;
         }
 
         return { ...day, blocks: nextBlocks };
@@ -695,6 +690,41 @@ export const StudyWidget = () => {
                 className="study10-subject-control"
                 style={getSubjectStyle(subject.color)}
               >
+                <label
+                  className="study10-subject-color-picker"
+                  title={`${subject.label} 색상 선택`}
+                >
+                  <input
+                    type="color"
+                    value={subject.color}
+                    aria-label={`${subject.label} 색상 선택`}
+                    disabled={isTimelineLocked}
+                    onChange={(event) => {
+                      const color = event.target.value.toUpperCase();
+                      setStoredPlanner((current) => {
+                        const normalized = normalizeStudyPlannerStorage(current);
+                        return {
+                          ...normalized,
+                          subjectColors: {
+                            ...normalized.subjectColors,
+                            [subject.id]: color,
+                          },
+                          subjectSettings: {
+                            ...normalized.subjectSettings,
+                            [subject.id]: {
+                              ...normalized.subjectSettings[subject.id],
+                              color,
+                            },
+                          },
+                          customSubjects: normalized.customSubjects.map((item) =>
+                            item.id === subject.id ? { ...item, color } : item
+                          ),
+                        };
+                      });
+                    }}
+                  />
+                  <span className="study10-subject-dot" aria-hidden="true" />
+                </label>
                 <button
                   type="button"
                   className={cn(
@@ -717,7 +747,6 @@ export const StudyWidget = () => {
                         )}`
                   }
                 >
-                  <span className="study10-subject-dot" />
                   <span>{subject.shortLabel}</span>
                   <small>
                     {formatStudyMinutes(subjectTotals[subject.id] ?? 0)}
