@@ -7,13 +7,12 @@
 import { isTauri } from "@tauri-apps/api/core";
 import { WebviewWindow } from "@tauri-apps/api/webviewWindow";
 
-export type PopoutWidgetId = "money" | "journal";
+export type PopoutWidgetId = "money";
 
 const openingLabels = new Set<string>();
 
 const windowDetails: Record<PopoutWidgetId, { title: string; width: number; height: number }> = {
   money: { title: "Money", width: 860, height: 720 },
-  journal: { title: "Daily Journal", width: 1040, height: 820 },
 };
 
 /** Open or focus the widget's single detached window; repeated clicks do not spawn duplicates. */

@@ -4389,6 +4389,28 @@ body:has(.mobile-layout) .timer-floating-window {
   resize: none;
 }
 
+body:has(.mobile-layout) .daily-journal-floating-window .floating-window-resize-handle {
+  width: 36px;
+  height: 36px;
+}
+
+body:has(.mobile-layout) .daily-journal-floating-window .journal-date-nav {
+  gap: 4px;
+  flex-wrap: nowrap;
+  max-width: min(62vw, 250px);
+  overflow-x: auto;
+}
+
+body:has(.mobile-layout) .daily-journal-floating-window .journal-date-nav :is(button, input) {
+  min-height: 34px;
+  flex: 0 0 auto;
+}
+
+body:has(.mobile-layout) :is(.calendar-floating-window, .memo-floating-window, .timer-floating-window)
+  .floating-window-resize-handle {
+  display: none !important;
+}
+
 body:has(.mobile-layout)
 .timer-floating-window .floating-window-titlebar {
   padding-inline: 10px;

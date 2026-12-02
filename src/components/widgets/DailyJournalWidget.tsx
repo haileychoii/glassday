@@ -43,6 +43,7 @@ import {
   ClipboardList,
   Hash,
   Maximize2,
+  Minimize2,
   Plus,
   Sparkles,
   Trash2,
@@ -52,7 +53,7 @@ import {
 import { useEffect, useId, useMemo, useState } from "react";
 
 import { GlassCard } from "../glass/GlassCard";
-import { openWidgetPopup } from "../../lib/widgetPopup";
+import { FloatingWindow } from "../common/FloatingWindow";
 
 import type {
   JournalClip,
@@ -95,6 +96,7 @@ const cx = (
  * 화면 모양만 CSS가 구분한다.
  */
 export const DailyJournalWidget = () => {
+  const [floatingOpen, setFloatingOpen] = useState(false);
 
   // ============================================================
   // 01. JOURNAL DATA STATE
@@ -413,62 +415,43 @@ export const DailyJournalWidget = () => {
   // 05. JOURNAL WIDGET UI
   // ============================================================
 
-  return (
+  const journalDateNav = (
+    <div className="journal-date-nav">
+      <button
+        type="button"
+        aria-label="Previous journal date"
+        onClick={() => setSelectedDate((prev) => addDaysToDateString(prev, -1))}
+      >←</button>
+      <input
+        type="date"
+        value={selectedDate}
+        aria-label="Select journal date"
+        onChange={(event) => setSelectedDate(event.target.value)}
+      />
+      <button
+        type="button"
+        aria-label="Next journal date"
+        onClick={() => setSelectedDate((prev) => addDaysToDateString(prev, 1))}
+      >→</button>
+      <button
+        type="button"
+        className="journal-popout-button"
+        aria-label={floatingOpen ? "Return Daily Journal to dashboard" : "Float Daily Journal"}
+        title={floatingOpen ? "Return to dashboard" : "Move and resize Daily Journal"}
+        onClick={() => setFloatingOpen((open) => !open)}
+      >
+        {floatingOpen ? <Minimize2 aria-hidden="true" /> : <Maximize2 aria-hidden="true" />}
+      </button>
+    </div>
+  );
+
+  const journalCard = (
     <GlassCard
-      className="daily-journal-widget"
+      className={`daily-journal-widget${floatingOpen ? " daily-journal-widget--floating" : ""}`}
       title="Daily Journal"
       subtitle={`${entry.date} · ${progress}% filled`}
       icon={<BookOpen className="w-4 h-4" />}
-      actions={
-        /*
-         * 날짜 탐색은 기존 GlassCard의 actions를 재사용한다.
-         * 모바일 헤더의 크기/배치는 mobile.css에서 담당한다.
-         */
-        <div className="journal-date-nav">
-          <button
-            type="button"
-            aria-label="Previous journal date"
-            onClick={() =>
-              setSelectedDate((prev) =>
-                addDaysToDateString(prev, -1)
-              )
-            }
-          >
-            ←
-          </button>
-
-          <input
-            type="date"
-            value={selectedDate}
-            aria-label="Select journal date"
-            onChange={(event) =>
-              setSelectedDate(event.target.value)
-            }
-          />
-
-          <button
-            type="button"
-            aria-label="Next journal date"
-            onClick={() =>
-              setSelectedDate((prev) =>
-                addDaysToDateString(prev, 1)
-              )
-            }
-          >
-            →
-          </button>
-
-          <button
-            type="button"
-            className="journal-popout-button"
-            aria-label="Open Daily Journal in a separate window"
-            title="Open Daily Journal in a separate window"
-            onClick={() => void openWidgetPopup("journal")}
-          >
-            <Maximize2 aria-hidden="true" />
-          </button>
-        </div>
-      }
+      actions={floatingOpen ? undefined : journalDateNav}
     >
       <div className="journal-content">
 
@@ -993,5 +976,26 @@ export const DailyJournalWidget = () => {
         </div>
       </div>
     </GlassCard>
+  );
+
+  return (
+    <>
+      {!floatingOpen && journalCard}
+      <FloatingWindow
+        open={floatingOpen}
+        onClose={() => setFloatingOpen(false)}
+        title="Daily Journal"
+        subtitle={`${entry.date} · ${progress}% filled`}
+        storageKey="glassday.journal.floatingWindow.rect.v1"
+        defaultRect={{ x: 120, y: 72, w: 900, h: 680 }}
+        minWidth={360}
+        minHeight={320}
+        backdrop={false}
+        className="daily-journal-floating-window"
+        actions={floatingOpen ? journalDateNav : undefined}
+      >
+        {floatingOpen ? journalCard : null}
+      </FloatingWindow>
+    </>
   );
 };

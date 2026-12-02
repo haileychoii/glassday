@@ -292,3 +292,16 @@
   width: 16px !important;
   height: 16px !important;
 }
+
+/* The in-app Journal utility window owns its titlebar. Keep the widget's
+   date controls in the window action rail without repeating the title. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
+  > .daily-journal-widget--floating > .widget-frame__header {
+  display: none !important;
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .floating-window .daily-journal-widget--floating > .widget-frame__header {
+  display: none !important;
+}

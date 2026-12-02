@@ -12,10 +12,7 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import type { PopoutWidgetId } from "../../lib/widgetPopup";
 import { WidgetSlot } from "./WidgetSlot";
 
-const labels: Record<PopoutWidgetId, string> = {
-  money: "Money",
-  journal: "Daily Journal",
-};
+const labels: Record<PopoutWidgetId, string> = { money: "Money" };
 
 export const DetachedWidgetWindow = ({ widgetId }: { widgetId: PopoutWidgetId }) => {
   const [pinned, setPinned] = useState(false);

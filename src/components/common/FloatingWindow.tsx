@@ -28,7 +28,7 @@
  * ============================================================
  */
 import { useEffect, useRef, useState } from "react";
-import type { MouseEvent as ReactMouseEvent, ReactNode } from "react";
+import type { PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 
@@ -131,6 +131,13 @@ export const FloatingWindow = ({
     initialX: 0,
     initialY: 0,
   });
+  const resizeRef = useRef<{
+    resizing: boolean;
+    startX: number;
+    startY: number;
+    initialWidth: number;
+    initialHeight: number;
+  }>({ resizing: false, startX: 0, startY: 0, initialWidth: 0, initialHeight: 0 });
 
   const { value: rect, setValue: setRect } =
     useLocalStorage<FloatingWindowRect>(storageKey, defaultRect);
@@ -182,39 +189,51 @@ export const FloatingWindow = ({
   useEffect(() => {
     if (!open) return;
 
-    const handleMouseMove = (event: MouseEvent) => {
-      if (!dragRef.current.dragging) return;
+    const handlePointerMove = (event: PointerEvent) => {
+      if (resizeRef.current.resizing) {
+        setRect((prev) => getSafeRect({
+          ...prev,
+          w: resizeRef.current.initialWidth + event.clientX - resizeRef.current.startX,
+          h: resizeRef.current.initialHeight + event.clientY - resizeRef.current.startY,
+        }, minWidth, minHeight));
+        return;
+      }
 
-      const nextX =
-        dragRef.current.initialX + event.clientX - dragRef.current.startX;
-      const nextY =
-        dragRef.current.initialY + event.clientY - dragRef.current.startY;
-
-      setRect((prev) =>
-        getSafeRect(
-          {
-            ...prev,
-            x: nextX,
-            y: nextY,
-          },
-          minWidth,
-          minHeight
-        )
-      );
+      if (dragRef.current.dragging) {
+        setRect((prev) => getSafeRect({
+          ...prev,
+          x: dragRef.current.initialX + event.clientX - dragRef.current.startX,
+          y: dragRef.current.initialY + event.clientY - dragRef.current.startY,
+        }, minWidth, minHeight));
+      }
     };
-
-    const handleMouseUp = () => {
+    const finishPointerInteraction = () => {
+      resizeRef.current.resizing = false;
       dragRef.current.dragging = false;
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("mouseup", handleMouseUp);
-
+    window.addEventListener("pointermove", handlePointerMove);
+    window.addEventListener("pointerup", finishPointerInteraction);
+    window.addEventListener("pointercancel", finishPointerInteraction);
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseup", handleMouseUp);
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerup", finishPointerInteraction);
+      window.removeEventListener("pointercancel", finishPointerInteraction);
     };
   }, [open, setRect, minWidth, minHeight]);
+
+  const startResize = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    resizeRef.current = {
+      resizing: true,
+      startX: event.clientX,
+      startY: event.clientY,
+      initialWidth: safeRect.w,
+      initialHeight: safeRect.h,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
 
   useEffect(() => {
     if (!open || !windowRef.current) return;
@@ -253,7 +272,7 @@ export const FloatingWindow = ({
     };
   }, [open, setRect, minWidth, minHeight]);
 
-  const startDrag = (event: ReactMouseEvent<HTMLDivElement>) => {
+  const startDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
     const target = event.target as HTMLElement;
 
     if (
@@ -265,13 +284,15 @@ export const FloatingWindow = ({
       return;
     }
 
+    event.preventDefault();
     dragRef.current = {
       dragging: true,
       startX: event.clientX,
       startY: event.clientY,
-      initialX: rect.x,
-      initialY: rect.y,
+      initialX: safeRect.x,
+      initialY: safeRect.y,
     };
+    event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   if (!open) return null;
@@ -303,7 +324,7 @@ export const FloatingWindow = ({
         <div
           ref={titlebarRef}
           className={cn("floating-window-titlebar", titlebarClassName)}
-          onMouseDown={startDrag}
+          onPointerDown={startDrag}
         >
           <div className="floating-window-title-area">
             <div className="floating-window-title">{title}</div>
@@ -329,6 +350,14 @@ export const FloatingWindow = ({
 
         {/* Figma Frame: Floating Window Body / feature가 자체 Scroll Container를 정의 */}
         <div className="floating-window-body">{children}</div>
+
+        <button
+          type="button"
+          className="floating-window-resize-handle"
+          aria-label={`Resize ${title}`}
+          title="Drag to resize"
+          onPointerDown={startResize}
+        />
       </section>
     </div>,
     document.body

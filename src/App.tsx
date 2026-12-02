@@ -211,9 +211,7 @@ function App() {
       window.location.search
     ).get("floatingWidget");
 
-    return value === "money" || value === "journal"
-      ? value
-      : null;
+    return value === "money" ? value : null;
   })();
 
 
