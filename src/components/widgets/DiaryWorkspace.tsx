@@ -333,8 +333,10 @@ export const DiaryWorkspace = () => {
     fallback,
   );
   const [date, setDate] = useState(todayString);
+  const [moveToDate, setMoveToDate] = useState(todayString);
   const [month, setMonth] = useState(() => todayString().slice(0, 7));
   const [selected, setSelected] = useState<string | null>(null);
+  const [multiSelected, setMultiSelected] = useState<string[]>([]);
   const [tool, setTool] = useState<"select" | "pen" | "eraser">("select");
   const [arrangeMode, setArrangeMode] = useState(false);
   const [tray, setTray] = useState(false);
@@ -378,6 +380,8 @@ export const DiaryWorkspace = () => {
     startY: number;
     original: Piece;
     before: Page;
+    moving: Piece[];
+    toggleOnClick: boolean;
   } | null>(null);
   const piecePress = useRef<{
     timer: number;
@@ -422,8 +426,10 @@ export const DiaryWorkspace = () => {
     setDraftPage(null);
     gesture.current = null;
     setDate(next);
+    setMoveToDate(next);
     setMonth(next.slice(0, 7));
     setSelected(null);
+    setMultiSelected([]);
     setTool("select");
     setArrangeMode(false);
   };
@@ -446,6 +452,7 @@ export const DiaryWorkspace = () => {
     setSelected(piece.id);
     setTool("select");
     setArrangeMode(false);
+    setMultiSelected([]);
     setTray(false);
   };
   const undo = () => {
@@ -517,6 +524,11 @@ export const DiaryWorkspace = () => {
       startY: p.y,
       original: piece,
       before: page,
+      moving:
+        mode === "move" && arrangeMode && multiSelected.includes(piece.id)
+          ? page.pieces.filter((item) => multiSelected.includes(item.id))
+          : [piece],
+      toggleOnClick: mode === "move" && arrangeMode,
     };
     event.currentTarget.setPointerCapture(event.pointerId);
   };
@@ -562,12 +574,16 @@ export const DiaryWorkspace = () => {
       if (!pending || pending.pointerId !== pointerId) return;
       piecePress.current = null;
       setArrangeMode(true);
+      setMultiSelected([pending.piece.id]);
+      setSelected(pending.piece.id);
       gesture.current = {
         mode: "move",
         startX: pending.startX,
         startY: pending.startY,
         original: pending.piece,
         before: pending.before,
+        moving: [pending.piece],
+        toggleOnClick: false,
       };
     }, 460);
     piecePress.current = {
@@ -642,6 +658,8 @@ export const DiaryWorkspace = () => {
       startY: p.y,
       original: piece,
       before: page,
+      moving: [piece],
+      toggleOnClick: false,
     };
     commit({ ...page, pieces: [...page.pieces, piece] }, false);
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -671,29 +689,41 @@ export const DiaryWorkspace = () => {
         },
         false,
       );
+    } else if (g.mode === "move") {
+      const moving = new Map(g.moving.map((item) => [item.id, item]));
+      commit(
+        {
+          ...page,
+          pieces: page.pieces.map((item) => {
+            const origin = moving.get(item.id);
+            return origin
+              ? {
+                  ...item,
+                  x: Math.max(
+                    0,
+                    Math.min(PAPER_WIDTH - origin.w, origin.x + dx),
+                  ),
+                  y: Math.max(
+                    0,
+                    Math.min(page.height - origin.h, origin.y + dy),
+                  ),
+                }
+              : item;
+          }),
+        },
+        false,
+      );
     } else {
-      const patch =
-        g.mode === "move"
-          ? {
-              x: Math.max(
-                0,
-                Math.min(PAPER_WIDTH - g.original.w, g.original.x + dx),
-              ),
-              y: Math.max(
-                0,
-                Math.min(page.height - g.original.h, g.original.y + dy),
-              ),
-            }
-          : {
-              w: Math.max(
-                70,
-                Math.min(PAPER_WIDTH - g.original.x, g.original.w + dx),
-              ),
-              h: Math.max(
-                60,
-                Math.min(page.height - g.original.y, g.original.h + dy),
-              ),
-            };
+      const patch = {
+        w: Math.max(
+          70,
+          Math.min(PAPER_WIDTH - g.original.x, g.original.w + dx),
+        ),
+        h: Math.max(
+          60,
+          Math.min(page.height - g.original.y, g.original.h + dy),
+        ),
+      };
       commit(
         {
           ...page,
@@ -707,9 +737,27 @@ export const DiaryWorkspace = () => {
   };
   const end = () => {
     if (!gesture.current) return;
-    const before = gesture.current.before;
-    const finishedId = gesture.current.original.id;
+    const finishedGesture = gesture.current;
+    const before = finishedGesture.before;
+    const finishedId = finishedGesture.original.id;
+    const moved = finishedGesture.moving.some((origin) => {
+      const current = page.pieces.find((item) => item.id === origin.id);
+      return (
+        !!current &&
+        (Math.abs(current.x - origin.x) > 2 || Math.abs(current.y - origin.y) > 2)
+      );
+    });
     gesture.current = null;
+    if (finishedGesture.toggleOnClick && !moved) {
+      setDraftPage(null);
+      setSelected(finishedId);
+      setMultiSelected((ids) =>
+        ids.includes(finishedId)
+          ? ids.filter((id) => id !== finishedId)
+          : [...ids, finishedId],
+      );
+      return;
+    }
     const gridKinds = [
       "music",
       "weather",
@@ -728,7 +776,8 @@ export const DiaryWorkspace = () => {
     const result = {
       ...page,
       pieces: page.pieces.map((item) =>
-        item.id === finishedId && gridKinds.includes(item.kind)
+        finishedGesture.moving.some((origin) => origin.id === item.id) &&
+        gridKinds.includes(item.kind)
           ? {
               ...item,
               x: Math.max(
@@ -747,6 +796,81 @@ export const DiaryWorkspace = () => {
     setDraftPage(null);
     setHistory((h) => [...h.slice(-29), { ...book, [date]: before }]);
     setFuture([]);
+  };
+  const selectedPieces = page.pieces.filter(
+    (piece) =>
+      multiSelected.includes(piece.id) && !piece.locked && piece.kind !== "ink",
+  );
+  const selectAllPieces = () => {
+    const selectable = page.pieces.filter(
+      (piece) => !piece.locked && piece.kind !== "ink",
+    );
+    setMultiSelected(
+      selectable.length === multiSelected.length
+        ? []
+        : selectable.map((piece) => piece.id),
+    );
+  };
+  const duplicateSelectedPieces = () => {
+    if (!selectedPieces.length) return;
+    const offset = Math.max(18, page.widgetGap ?? 8);
+    const copies = selectedPieces.map((piece) => ({
+      ...piece,
+      id: uid(),
+      x: Math.min(PAPER_WIDTH - piece.w, piece.x + offset),
+      y: piece.y + offset,
+      locked: false,
+    }));
+    commit({
+      ...page,
+      pieces: [...page.pieces, ...copies],
+      height: Math.max(
+        page.height,
+        ...copies.map((piece) => piece.y + piece.h + 8),
+      ),
+    });
+    setMultiSelected(copies.map((piece) => piece.id));
+    setSelected(copies.at(-1)?.id ?? null);
+  };
+  const deleteSelectedPieces = () => {
+    if (!selectedPieces.length) return;
+    const deleted = new Set(selectedPieces.map((piece) => piece.id));
+    commit({
+      ...page,
+      pieces: page.pieces.filter((piece) => !deleted.has(piece.id)),
+    });
+    setMultiSelected([]);
+    setSelected(null);
+  };
+  const moveSelectedPieces = () => {
+    if (!selectedPieces.length || !moveToDate || moveToDate === date) return;
+    const movedIds = new Set(selectedPieces.map((piece) => piece.id));
+    const baseBook = { ...book, [date]: page };
+    const destination = baseBook[moveToDate] ?? blank();
+    const nextBook = {
+      ...baseBook,
+      [date]: {
+        ...page,
+        pieces: page.pieces.filter((piece) => !movedIds.has(piece.id)),
+      },
+      [moveToDate]: {
+        ...destination,
+        pieces: [...destination.pieces, ...selectedPieces],
+        height: Math.max(
+          destination.height,
+          ...selectedPieces.map((piece) => piece.y + piece.h + 8),
+        ),
+      },
+    };
+    setHistory((items) => [...items.slice(-29), baseBook]);
+    setFuture([]);
+    setBook(nextBook);
+    setDate(moveToDate);
+    setMonth(moveToDate.slice(0, 7));
+    setDraftPage(null);
+    setSelected(null);
+    setMultiSelected([]);
+    setArrangeMode(false);
   };
   const pickImage = (target: string | null = null) => {
     imageTarget.current = target;
@@ -1171,6 +1295,8 @@ export const DiaryWorkspace = () => {
                 onClick={() => {
                   setView(v);
                   setSelected(null);
+                  setArrangeMode(false);
+                  setMultiSelected([]);
                 }}
               >
                 {v === "day" ? "일간" : v === "week" ? "주간" : "월간"}
@@ -1215,6 +1341,46 @@ export const DiaryWorkspace = () => {
             </button>
           </div>
         </header>
+        {arrangeMode && (
+          <div className="diary-arrange-actions" aria-label="위젯 일괄 편집">
+            <button onClick={selectAllPieces}>
+              {multiSelected.length > 0 &&
+              multiSelected.length ===
+                page.pieces.filter(
+                  (piece) => !piece.locked && piece.kind !== "ink",
+                ).length
+                ? "전체 선택 해제"
+                : "전체 선택"}
+            </button>
+            <span>{selectedPieces.length}개 선택</span>
+            <button
+              disabled={!selectedPieces.length}
+              onClick={duplicateSelectedPieces}
+            >
+              <Copy /> 복제
+            </button>
+            <label>
+              <input
+                type="date"
+                value={moveToDate}
+                onChange={(event) => setMoveToDate(event.target.value)}
+                aria-label="옮길 날짜"
+              />
+            </label>
+            <button
+              disabled={!selectedPieces.length || moveToDate === date}
+              onClick={moveSelectedPieces}
+            >
+              날짜 이동
+            </button>
+            <button
+              disabled={!selectedPieces.length}
+              onClick={deleteSelectedPieces}
+            >
+              <Trash2 /> 삭제
+            </button>
+          </div>
+        )}
         {(error || storageError) && (
           <p className="diary-error" role="alert">
             {error || storageError}
@@ -1346,7 +1512,7 @@ export const DiaryWorkspace = () => {
               ) : (
                 <article
                   key={p.id}
-                  className={`diary-piece diary-piece--${p.kind} style-${p.style} ${selected === p.id ? "is-selected" : ""}`}
+                  className={`diary-piece diary-piece--${p.kind} style-${p.style} ${selected === p.id || multiSelected.includes(p.id) ? "is-selected" : ""} ${multiSelected.includes(p.id) ? "is-multi-selected" : ""}`}
                   style={{
                     left: `${p.x / 9}%`,
                     top: `${(p.y / page.height) * 100}%`,
@@ -1418,6 +1584,11 @@ export const DiaryWorkspace = () => {
                   }}
                 >
                   {renderPiece(p)}
+                  {arrangeMode && multiSelected.includes(p.id) && (
+                    <span className="diary-selection-mark" aria-hidden="true">
+                      <Check />
+                    </span>
+                  )}
                   {selected === p.id && !p.locked && (
                     <button
                       className="diary-piece-resize"
@@ -1545,7 +1716,13 @@ export const DiaryWorkspace = () => {
         <div className="diary-tools" role="toolbar" aria-label="다꾸 도구">
           <button
             aria-pressed={arrangeMode}
-            onClick={() => setArrangeMode(!arrangeMode)}
+            onClick={() => {
+              setArrangeMode(!arrangeMode);
+              if (arrangeMode) {
+                setMultiSelected([]);
+                setSelected(null);
+              }
+            }}
             title={arrangeMode ? "배치 완료" : "위젯 배치 편집"}
           >
             {arrangeMode ? "완료" : "배치"}
@@ -1791,7 +1968,7 @@ export const DiaryWorkspace = () => {
           )}
         </span>
       </div>
-      {active && (
+      {active && !arrangeMode && (
         <div
           role="complementary"
           className="diary-inspector"

@@ -187,6 +187,57 @@
   color: inherit;
   font-size: 11px;
 }
+.diary-arrange-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: min(100%, 1000px);
+  margin: 0 auto 12px;
+  padding: 8px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 14px;
+  background: hsl(var(--card));
+  box-shadow: 0 3px 12px #1818220d;
+  font-size: 11px;
+}
+.diary-arrange-actions > span {
+  padding-inline: 4px;
+  color: hsl(var(--muted-foreground));
+  white-space: nowrap;
+}
+.diary-arrange-actions > label {
+  display: flex;
+  align-items: center;
+}
+.diary-arrange-actions input[type="date"] {
+  width: 130px;
+  padding: 5px 7px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  background: hsl(var(--background));
+  color: inherit;
+  font-size: 11px;
+}
+.diary-selection-mark {
+  position: absolute;
+  z-index: 3;
+  top: 5px;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #2580ed;
+  color: #fff;
+}
+.diary-selection-mark svg {
+  width: 13px;
+  height: 13px;
+}
 .diary-paper-scroll {
   max-width: 1000px;
   margin: auto;
