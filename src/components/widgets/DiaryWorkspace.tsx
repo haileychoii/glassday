@@ -2,9 +2,11 @@
  * viewport size. Photos, editable stickers and ink share one ordered layer list.
  * Existing Journal/Memo records and the old canvas snapshot remain untouched. */
 import {
+  useEffect,
   useRef,
   useState,
   type PointerEvent as ReactPointerEvent,
+  type CSSProperties,
 } from "react";
 import {
   ArrowDown,
@@ -29,6 +31,8 @@ import {
   Undo2,
   X,
 } from "lucide-react";
+import { useDashboardData } from "../../context/DashboardDataContext";
+import { DiaryImageEditor } from "./DiaryImageEditor";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
 import { prepareLocalImageDataUrl } from "../../lib/localImage";
 import { addDaysToDateString, todayString } from "./journal/journalUtils";
@@ -44,6 +48,12 @@ type Kind =
   | "place"
   | "deco"
   | "clock"
+  | "checklist"
+  | "habit"
+  | "video"
+  | "schedule"
+  | "dday"
+  | "study"
   | "ink";
 type Piece = {
   id: string;
@@ -63,14 +73,32 @@ type Piece = {
   url?: string;
   rating?: number;
   points?: number[][];
+  opacity?: number;
+  cap?: "round" | "butt";
+  locked?: boolean;
+  favorite?: boolean;
 };
-type Page = { pieces: Piece[]; paper: string; height: number };
+type Page = {
+  pieces: Piece[];
+  paper: string;
+  height: number;
+  dark?: boolean;
+  spacing?: number;
+  lineOpacity?: number;
+  paperColor?: string;
+};
 type Book = Record<string, Page>;
 const EMPTY: Book = {};
 const PAPER_WIDTH = 900;
-const blank = (): Page => ({ pieces: [], paper: "grid", height: 1200 });
+const blank = (): Page => ({ pieces: [], paper: "grid", height: 900 });
 const uid = () => crypto.randomUUID();
 const labels: Record<Kind, string> = {
+  checklist: "할 일 / 체크리스트",
+  habit: "습관",
+  video: "YouTube",
+  schedule: "일정",
+  dday: "디데이",
+  study: "10분 공부",
   text: "글",
   photo: "사진",
   music: "음악",
@@ -93,6 +121,12 @@ const swatches = [
   "#ffffff",
 ];
 const stickerKinds: Kind[] = [
+  "checklist",
+  "habit",
+  "video",
+  "schedule",
+  "dday",
+  "study",
   "music",
   "weather",
   "date",
@@ -103,6 +137,17 @@ const stickerKinds: Kind[] = [
   "deco",
 ];
 const defaults: Partial<Record<Kind, Partial<Piece>>> = {
+  checklist: {
+    text: "오늘 할 일\n물 마시기\n산책하기",
+    detail: "",
+    w: 442,
+    h: 260,
+  },
+  habit: { text: "오늘의 습관", detail: "", w: 220, h: 180 },
+  video: { text: "영상 링크를 입력하세요", w: 442, h: 260 },
+  schedule: { text: "오늘의 일정", w: 442, h: 260 },
+  dday: { text: "기다리는 날", detail: todayString(), w: 220, h: 180 },
+  study: { text: "10분 공부 기록", detail: "", w: 442, h: 260 },
   text: {
     text: "오늘의 작은 기록",
     detail: "",
@@ -171,6 +216,28 @@ function createPiece(kind: Kind, count: number): Piece {
     size: 18,
     style: "light",
     ...defaults[kind],
+    ...([
+      "music",
+      "weather",
+      "date",
+      "clock",
+      "rating",
+      "mood",
+      "place",
+      "checklist",
+      "habit",
+      "video",
+      "schedule",
+      "dday",
+      "study",
+    ].includes(kind)
+      ? {
+          x: (count % 2) * 450 + 4,
+          y: Math.floor(count / 2) * 225 + 4,
+          w: 442,
+          h: 217,
+        }
+      : {}),
     ...(kind === "clock"
       ? {
           text: new Date().toLocaleTimeString("ko-KR", {
@@ -211,6 +278,7 @@ function initialBook(): Book {
 }
 
 export const DiaryWorkspace = () => {
+  const { calendarEvents } = useDashboardData();
   const [fallback] = useState(initialBook);
   const { value: book, setValue: setBook } = useLocalStorage<Book>(
     "glassday.diary.pages.v2",
@@ -223,14 +291,28 @@ export const DiaryWorkspace = () => {
   const [tray, setTray] = useState(false);
   const [color, setColor] = useState("#27292f");
   const [brush, setBrush] = useState(4);
-  const [history, setHistory] = useState<Page[]>([]);
-  const [future, setFuture] = useState<Page[]>([]);
+  const [history, setHistory] = useState<Book[]>([]);
+  const [future, setFuture] = useState<Book[]>([]);
   const [error, setError] = useState("");
   const [uploading, setUploading] = useState(false);
   const paperRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const imageTarget = useRef<string | null>(null);
   const [zoom, setZoom] = useState(100);
+  const [view, setView] = useState<"day" | "week" | "month">("day");
+  const [calendarOpen, setCalendarOpen] = useState(true);
+  const [brushType, setBrushType] = useState("pen");
+  const [pressure, setPressure] = useState(true);
+  const [opacity, setOpacity] = useState(0.45);
+  const [cap, setCap] = useState<"round" | "butt">("round");
+  const [eraserMode, setEraserMode] = useState("stroke");
+  const { value: stickers, setValue: setStickers } = useLocalStorage<Piece[]>(
+    "glassday.diary.stickers.v1",
+    [],
+  );
+  const [stickerShelf, setStickerShelf] = useState(false);
+  const [layersOpen, setLayersOpen] = useState(false);
+  const [cropOpen, setCropOpen] = useState(false);
   const storageError = (() => {
     try {
       return Object.keys(book).length &&
@@ -259,7 +341,7 @@ export const DiaryWorkspace = () => {
     }
     setDraftPage(null);
     if (remember) {
-      setHistory((h) => [...h.slice(-29), page]);
+      setHistory((h) => [...h.slice(-29), { ...book, [date]: page }]);
       setFuture([]);
     }
     setBook((current) => ({ ...current, [date]: next }));
@@ -283,8 +365,6 @@ export const DiaryWorkspace = () => {
     setDate(next);
     setMonth(next.slice(0, 7));
     setSelected(null);
-    setHistory([]);
-    setFuture([]);
     setTool("select");
   };
   const add = (kind: Kind, src?: string) => {
@@ -299,20 +379,41 @@ export const DiaryWorkspace = () => {
   };
   const undo = () => {
     if (!history.length) return;
-    setFuture((f) => [...f, page]);
+    setFuture((f) => [...f, book]);
     const prev = history[history.length - 1];
     setHistory((h) => h.slice(0, -1));
-    setBook((b) => ({ ...b, [date]: prev }));
+    setBook(prev);
     setSelected(null);
   };
   const redo = () => {
     if (!future.length) return;
-    setHistory((h) => [...h, page]);
+    setHistory((h) => [...h, book]);
     const next = future[future.length - 1];
     setFuture((f) => f.slice(0, -1));
-    setBook((b) => ({ ...b, [date]: next }));
+    setBook(next);
     setSelected(null);
   };
+  useEffect(() => {
+    const keys = (event: KeyboardEvent) => {
+      if (
+        !(event.ctrlKey || event.metaKey) ||
+        (event.target instanceof HTMLElement &&
+          event.target.closest("input,textarea,[contenteditable=true]"))
+      )
+        return;
+      if (event.key.toLowerCase() === "z") {
+        event.preventDefault();
+        if (event.shiftKey) redo();
+        else undo();
+      }
+      if (event.key.toLowerCase() === "y") {
+        event.preventDefault();
+        redo();
+      }
+    };
+    window.addEventListener("keydown", keys);
+    return () => window.removeEventListener("keydown", keys);
+  });
   const point = (event: ReactPointerEvent) => {
     const bounds = paperRef.current!.getBoundingClientRect();
     return {
@@ -325,7 +426,10 @@ export const DiaryWorkspace = () => {
     piece: Piece,
     mode: "move" | "resize",
   ) => {
-    if (tool !== "select") return;
+    if (tool !== "select" || piece.locked) {
+      setSelected(piece.id);
+      return;
+    }
     event.stopPropagation();
     event.preventDefault();
     setSelected(piece.id);
@@ -344,7 +448,27 @@ export const DiaryWorkspace = () => {
       setSelected(null);
       return;
     }
-    if (tool === "eraser") return;
+    if (tool === "eraser") {
+      const at = point(event);
+      const candidates = page.pieces.filter(
+        (item) =>
+          item.kind === "ink" &&
+          !item.locked &&
+          (eraserMode !== "highlight" ||
+            ["highlighter", "straight"].includes(item.style)),
+      );
+      const hit = candidates.filter((item) =>
+        item.points?.some(
+          ([x, y]) => Math.hypot(x - at.x, y - at.y) < brush * 2,
+        ),
+      );
+      if (hit.length)
+        commit({
+          ...page,
+          pieces: page.pieces.filter((item) => !hit.includes(item)),
+        });
+      return;
+    }
     event.preventDefault();
     const p = point(event);
     const piece: Piece = {
@@ -354,7 +478,21 @@ export const DiaryWorkspace = () => {
       w: PAPER_WIDTH,
       h: page.height,
       color,
-      size: brush,
+      style: brushType,
+      opacity:
+        brushType === "highlighter" || brushType === "straight"
+          ? opacity
+          : brushType === "watercolor"
+            ? 0.22
+            : brushType === "pencil"
+              ? 0.65
+              : 1,
+      cap,
+      size:
+        brush *
+        (pressure && event.pointerType === "pen"
+          ? Math.max(0.2, event.pressure) * 2
+          : 1),
       points: [
         [p.x, p.y],
         [p.x, p.y],
@@ -381,7 +519,10 @@ export const DiaryWorkspace = () => {
       if (Math.hypot(last[0] - p.x, last[1] - p.y) < 1) return;
       g.original = {
         ...g.original,
-        points: [...g.original.points!, [p.x, p.y]],
+        points:
+          brushType === "straight"
+            ? [g.original.points![0], [p.x, p.y]]
+            : [...g.original.points!, [p.x, p.y]],
       };
       commit(
         {
@@ -429,10 +570,44 @@ export const DiaryWorkspace = () => {
   const end = () => {
     if (!gesture.current) return;
     const before = gesture.current.before;
+    const finishedId = gesture.current.original.id;
     gesture.current = null;
-    setBook((current) => ({ ...current, [date]: page }));
+    const gridKinds = [
+      "music",
+      "weather",
+      "date",
+      "clock",
+      "rating",
+      "mood",
+      "place",
+      "checklist",
+      "habit",
+      "video",
+      "schedule",
+      "dday",
+      "study",
+    ];
+    const result = {
+      ...page,
+      pieces: page.pieces.map((item) =>
+        item.id === finishedId && gridKinds.includes(item.kind)
+          ? {
+              ...item,
+              x: Math.max(
+                0,
+                Math.min(
+                  PAPER_WIDTH - item.w,
+                  Math.round(item.x / 112.5) * 112.5,
+                ),
+              ),
+              y: Math.max(0, Math.round(item.y / 112.5) * 112.5),
+            }
+          : item,
+      ),
+    };
+    setBook((current) => ({ ...current, [date]: result }));
     setDraftPage(null);
-    setHistory((h) => [...h.slice(-29), before]);
+    setHistory((h) => [...h.slice(-29), { ...book, [date]: before }]);
     setFuture([]);
   };
   const pickImage = (target: string | null = null) => {
@@ -446,11 +621,19 @@ export const DiaryWorkspace = () => {
     const additions: Piece[] = [];
     try {
       for (const file of Array.from(files).slice(0, 8)) {
-        const src = await prepareLocalImageDataUrl(file, {
-          maxInputBytes: 20 * 1024 * 1024,
-          maxEdge: 1400,
-          quality: 0.82,
-        });
+        const src =
+          file.type === "image/gif"
+            ? await new Promise<string>((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(String(reader.result));
+                reader.onerror = () => reject(new Error("GIF를 읽지 못했어요"));
+                reader.readAsDataURL(file);
+              })
+            : await prepareLocalImageDataUrl(file, {
+                maxInputBytes: 20 * 1024 * 1024,
+                maxEdge: 1400,
+                quality: 0.82,
+              });
         additions.push({
           ...createPiece("photo", page.pieces.length + additions.length),
           src,
@@ -497,6 +680,151 @@ export const DiaryWorkspace = () => {
   };
   const dateObject = new Date(`${date}T12:00:00`);
   const renderPiece = (p: Piece) => {
+    const patchPiece = (patch: Partial<Piece>) =>
+      commit({
+        ...page,
+        pieces: page.pieces.map((item) =>
+          item.id === p.id ? { ...item, ...patch } : item,
+        ),
+      });
+    if (p.kind === "checklist")
+      return (
+        <div className="diary-functional">
+          <strong>To do</strong>
+          {p.text.split("\n").map((line, i) => (
+            <label key={i} onPointerDown={(e) => e.stopPropagation()}>
+              <input
+                type="checkbox"
+                checked={p.detail.split(",").includes(String(i))}
+                onChange={() => {
+                  const ids = p.detail.split(",").filter(Boolean);
+                  patchPiece({
+                    detail: ids.includes(String(i))
+                      ? ids.filter((n) => n !== String(i)).join(",")
+                      : [...ids, String(i)].join(","),
+                  });
+                }}
+              />
+              {line}
+            </label>
+          ))}
+        </div>
+      );
+    if (p.kind === "habit")
+      return (
+        <>
+          <strong>{p.text}</strong>
+          <button
+            className="diary-habit-dot"
+            aria-pressed={p.detail.split(",").includes(date)}
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={() => {
+              const days = p.detail.split(",").filter(Boolean);
+              patchPiece({
+                detail: days.includes(date)
+                  ? days.filter((d) => d !== date).join(",")
+                  : [...days, date].join(","),
+              });
+            }}
+          >
+            {p.detail.split(",").includes(date) ? "✓" : ""}
+          </button>
+          <small>오늘의 습관</small>
+        </>
+      );
+    if (p.kind === "schedule")
+      return (
+        <div className="diary-functional">
+          <strong>{p.text}</strong>
+          {calendarEvents
+            .filter((event) => event.startDate <= date && event.endDate >= date)
+            .map((event) => (
+              <div key={event.id}>
+                <small>{event.startTime}</small> {event.title}
+              </div>
+            ))}
+        </div>
+      );
+    if (p.kind === "dday") {
+      const delta = Math.ceil(
+        (new Date(p.detail + "T00:00:00").getTime() -
+          new Date(date + "T00:00:00").getTime()) /
+          86400000,
+      );
+      return (
+        <>
+          <span>{p.text}</span>
+          <strong className="diary-date-number">
+            {Number.isFinite(delta)
+              ? delta === 0
+                ? "D-Day"
+                : delta > 0
+                  ? `D-${delta}`
+                  : `D+${-delta}`
+              : "날짜 미정"}
+          </strong>
+        </>
+      );
+    }
+    if (p.kind === "video") {
+      let id = "";
+      try {
+        const u = new URL(p.url || "");
+        id =
+          u.hostname === "youtu.be"
+            ? u.pathname.slice(1)
+            : ["youtube.com", "www.youtube.com", "m.youtube.com"].includes(
+                  u.hostname,
+                )
+              ? u.searchParams.get("v") || u.pathname.split("/")[2] || ""
+              : "";
+      } catch {
+        /* User is still typing. */
+      }
+      return /^[a-zA-Z0-9_-]{11}$/.test(id) ? (
+        <a
+          href={`https://www.youtube.com/watch?v=${id}`}
+          target="_blank"
+          rel="noreferrer"
+          onPointerDown={(e) => e.stopPropagation()}
+        >
+          <img
+            style={{ width: "100%", borderRadius: "inherit" }}
+            src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+            alt="YouTube 미리보기"
+          />
+          {p.text}
+        </a>
+      ) : (
+        <span>YouTube 링크를 편집창에 입력하세요</span>
+      );
+    }
+    if (p.kind === "study")
+      return (
+        <div className="diary-functional">
+          <strong>{p.text}</strong>
+          <small>{p.detail.split(",").filter(Boolean).length * 10}분</small>
+          <div className="diary-study-cells">
+            {Array.from({ length: 48 }, (_, i) => (
+              <button
+                key={i}
+                aria-label={`${i + 1}번째 10분`}
+                aria-pressed={p.detail.split(",").includes(String(i))}
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={() => {
+                  const cells = p.detail.split(",").filter(Boolean);
+                  patchPiece({
+                    detail: cells.includes(String(i))
+                      ? cells.filter((n) => n !== String(i)).join(",")
+                      : [...cells, String(i)].join(","),
+                  });
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      );
+
     if (p.kind === "photo")
       return (
         <>
@@ -606,7 +934,20 @@ export const DiaryWorkspace = () => {
     return null;
   };
   return (
-    <section className="diary-workspace" aria-label="날짜별 다이어리">
+    <section
+      className={`diary-workspace diary-local-${page.dark ? "dark" : "light"} ${!calendarOpen ? "is-calendar-collapsed" : ""}`}
+      aria-label="날짜별 다이어리"
+    >
+      {cropOpen && active?.src && (
+        <DiaryImageEditor
+          src={active.src}
+          onClose={() => setCropOpen(false)}
+          onApply={(src) => {
+            update({ src, style: "cutout", background: "transparent" });
+            setCropOpen(false);
+          }}
+        />
+      )}
       <div role="complementary" className="diary-library">
         <div className="diary-library-title">
           <span>My diary</span>
@@ -678,6 +1019,31 @@ export const DiaryWorkspace = () => {
         </div>
       </div>
       <div className="diary-studio">
+        <nav className="diary-view-nav" aria-label="다이어리 보기">
+          <button
+            onClick={() => setCalendarOpen(!calendarOpen)}
+            aria-expanded={calendarOpen}
+          >
+            달력 {calendarOpen ? "접기" : "펼치기"}
+          </button>
+          <div>
+            {(["day", "week", "month"] as const).map((v) => (
+              <button
+                key={v}
+                aria-pressed={view === v}
+                onClick={() => {
+                  setView(v);
+                  setSelected(null);
+                }}
+              >
+                {v === "day" ? "일간" : v === "week" ? "주간" : "월간"}
+              </button>
+            ))}
+          </div>
+          <button onClick={() => commit({ ...page, dark: !page.dark })}>
+            {page.dark ? "밝은 종이" : "어두운 종이"}
+          </button>
+        </nav>
         <header className="diary-page-header">
           <div>
             <small>
@@ -717,14 +1083,63 @@ export const DiaryWorkspace = () => {
             {error || storageError}
           </p>
         )}
-        <div className="diary-paper-scroll">
+        {view !== "day" && (
+          <div className={`diary-overview overview-${view}`}>
+            {Array.from({ length: view === "week" ? 7 : days }, (_, i) => {
+              const day =
+                view === "week"
+                  ? addDaysToDateString(
+                      date,
+                      i - ((dateObject.getDay() + 6) % 7),
+                    )
+                  : `${month}-${String(i + 1).padStart(2, "0")}`;
+              const entry = book[day];
+              return (
+                <button
+                  key={day}
+                  onClick={() => {
+                    chooseDate(day);
+                    setView("day");
+                  }}
+                >
+                  <strong>{day.slice(5)}</strong>
+                  <div>
+                    {entry?.pieces
+                      .filter((p) => p.kind === "photo")
+                      .slice(0, 3)
+                      .map((p) => (
+                        <img key={p.id} src={p.src} alt="기록 사진" />
+                      ))}
+                  </div>
+                  <small>
+                    {entry?.pieces.find((p) => p.kind === "text")?.text ||
+                      (entry?.pieces.length
+                        ? `${entry.pieces.length}개의 기록`
+                        : "기록하기")}
+                  </small>
+                </button>
+              );
+            })}
+          </div>
+        )}
+        <div
+          className={`diary-paper-scroll ${view !== "day" ? "is-hidden" : ""}`}
+        >
           <div
             ref={paperRef}
             className={`diary-paper diary-paper--${page.paper} tool-${tool}`}
-            style={{
-              aspectRatio: `${PAPER_WIDTH}/${page.height}`,
-              width: `${zoom}%`,
-            }}
+            style={
+              {
+                aspectRatio: `${PAPER_WIDTH}/${page.height}`,
+                width: `${zoom}%`,
+                backgroundColor:
+                  page.paperColor || (page.dark ? "#252627" : undefined),
+                "--diary-rule-size": `${page.spacing ?? 30}px`,
+                "--diary-rule-color": page.dark
+                  ? `rgba(255,255,255,${page.lineOpacity ?? 0.12})`
+                  : `rgba(60,60,65,${page.lineOpacity ?? 0.08})`,
+              } as CSSProperties
+            }
             onPointerDown={draw}
             onPointerMove={move}
             onPointerUp={end}
@@ -758,15 +1173,28 @@ export const DiaryWorkspace = () => {
                     points={p.points?.map((v) => v.join(",")).join(" ")}
                     stroke={p.color}
                     strokeWidth={p.size}
+                    opacity={p.opacity ?? 1}
+                    strokeDasharray={
+                      p.style === "pencil"
+                        ? "1 0.7"
+                        : p.style === "pastel"
+                          ? "2 0.5"
+                          : undefined
+                    }
                     fill="none"
-                    strokeLinecap="round"
+                    strokeLinecap={p.cap ?? "round"}
                     strokeLinejoin="round"
                     style={{
                       pointerEvents: tool === "eraser" ? "stroke" : "none",
                       cursor: tool === "eraser" ? "crosshair" : "inherit",
                     }}
                     onPointerDown={(e) => {
-                      if (tool === "eraser") {
+                      if (
+                        tool === "eraser" &&
+                        !p.locked &&
+                        (eraserMode !== "highlight" ||
+                          ["highlighter", "straight"].includes(p.style))
+                      ) {
                         e.stopPropagation();
                         commit({
                           ...page,
@@ -801,7 +1229,7 @@ export const DiaryWorkspace = () => {
                     if (e.target === e.currentTarget) setSelected(p.id);
                   }}
                   onKeyDown={(e) => {
-                    if (e.target !== e.currentTarget) return;
+                    if (e.target !== e.currentTarget || p.locked) return;
                     const steps: Record<string, number[]> = {
                       ArrowLeft: [-1, 0],
                       ArrowRight: [1, 0],
@@ -848,7 +1276,7 @@ export const DiaryWorkspace = () => {
                   }}
                 >
                   {renderPiece(p)}
-                  {selected === p.id && (
+                  {selected === p.id && !p.locked && (
                     <button
                       className="diary-piece-resize"
                       aria-label="크기 조절"
@@ -867,6 +1295,74 @@ export const DiaryWorkspace = () => {
             종이 늘리기
           </button>
         </div>
+        {layersOpen && (
+          <div className="diary-sticker-tray">
+            <header>
+              <strong>레이어 · 위쪽이 앞</strong>
+              <button onClick={() => setLayersOpen(false)}>닫기</button>
+            </header>
+            {[...page.pieces].reverse().map((p) => (
+              <button
+                key={p.id}
+                onClick={() => {
+                  setSelected(p.id);
+                  setLayersOpen(false);
+                }}
+              >
+                {labels[p.kind]} {p.text.slice(0, 12)} {p.locked ? "🔒" : ""}
+              </button>
+            ))}
+          </div>
+        )}
+        {stickerShelf && (
+          <div className="diary-sticker-tray">
+            <header>
+              <strong>내 스티커</strong>
+              <button onClick={() => setStickerShelf(false)}>닫기</button>
+            </header>
+            <div>
+              {[...stickers]
+                .sort((a, b) => Number(!!b.favorite) - Number(!!a.favorite))
+                .map((p) => (
+                  <div key={p.id}>
+                    <button
+                      onClick={() => {
+                        const copy = { ...p, id: uid(), x: 80, y: 100 };
+                        commit({ ...page, pieces: [...page.pieces, copy] });
+                        setStickerShelf(false);
+                      }}
+                    >
+                      <img src={p.src} alt={p.text} />
+                    </button>
+                    <button
+                      aria-label="즐겨찾기"
+                      onClick={() =>
+                        setStickers((items) =>
+                          items.map((item) =>
+                            item.id === p.id
+                              ? { ...item, favorite: !item.favorite }
+                              : item,
+                          ),
+                        )
+                      }
+                    >
+                      {p.favorite ? "★" : "☆"}
+                    </button>
+                    <button
+                      aria-label="스티커 삭제"
+                      onClick={() =>
+                        setStickers((items) =>
+                          items.filter((item) => item.id !== p.id),
+                        )
+                      }
+                    >
+                      삭제
+                    </button>
+                  </div>
+                ))}
+            </div>
+          </div>
+        )}
         {tray && (
           <div className="diary-sticker-tray">
             <header>
@@ -965,6 +1461,58 @@ export const DiaryWorkspace = () => {
           >
             <Eraser />
           </button>
+          <select
+            aria-label="브러시 종류"
+            value={brushType}
+            onChange={(e) => {
+              setBrushType(e.target.value);
+              setTool("pen");
+            }}
+          >
+            <option value="pen">펜</option>
+            <option value="pencil">연필</option>
+            <option value="pastel">크레용</option>
+            <option value="watercolor">워터 브러시 · 반투명</option>
+            <option value="highlighter">형광펜</option>
+            <option value="straight">직선 형광펜</option>
+          </select>
+          <label className="diary-tool-option">
+            <input
+              type="checkbox"
+              checked={pressure}
+              onChange={(e) => setPressure(e.target.checked)}
+            />
+            필압
+          </label>
+          <label className="diary-tool-option">
+            투명도
+            <input
+              aria-label="브러시 투명도"
+              type="range"
+              min="0.05"
+              max="1"
+              step="0.05"
+              value={opacity}
+              onChange={(e) => setOpacity(Number(e.target.value))}
+            />
+          </label>
+          <select
+            aria-label="획 끝 모양"
+            value={cap}
+            onChange={(e) => setCap(e.target.value as "round" | "butt")}
+          >
+            <option value="round">둥근 끝</option>
+            <option value="butt">네모 끝</option>
+          </select>
+          <select
+            aria-label="지우개 모드"
+            value={eraserMode}
+            onChange={(e) => setEraserMode(e.target.value)}
+          >
+            <option value="stroke">획 지우기</option>
+            <option value="area">닿은 획 지우기</option>
+            <option value="highlight">형광펜만</option>
+          </select>
           <input
             type="range"
             min="1"
@@ -990,6 +1538,48 @@ export const DiaryWorkspace = () => {
             <option value="pink">핑크</option>
             <option value="cream">크림</option>
           </select>
+          <label className="diary-tool-option">
+            줄 간격
+            <input
+              aria-label="노트 줄 간격"
+              type="range"
+              min="12"
+              max="60"
+              value={page.spacing ?? 30}
+              onChange={(e) =>
+                commit({ ...page, spacing: Number(e.target.value) })
+              }
+            />
+          </label>
+          <label className="diary-tool-option">
+            줄 농도
+            <input
+              aria-label="노트 줄 농도"
+              type="range"
+              min="0"
+              max="0.5"
+              step="0.02"
+              value={page.lineOpacity ?? 0.08}
+              onChange={(e) =>
+                commit({ ...page, lineOpacity: Number(e.target.value) })
+              }
+            />
+          </label>
+          <input
+            aria-label="종이 바탕색"
+            type="color"
+            value={page.paperColor || (page.dark ? "#252627" : "#fffefb")}
+            onChange={(e) => commit({ ...page, paperColor: e.target.value })}
+          />
+          <button
+            onClick={() => setStickerShelf(!stickerShelf)}
+            title="저장한 스티커"
+          >
+            ★
+          </button>
+          <button onClick={() => setLayersOpen(!layersOpen)} title="레이어">
+            레이어
+          </button>
           <select
             aria-label="캔버스 확대"
             value={zoom}
@@ -1033,6 +1623,57 @@ export const DiaryWorkspace = () => {
               <X />
             </button>
           </header>
+          <button onClick={() => update({ locked: !active.locked })}>
+            {active.locked ? "잠금 해제" : "위치 잠금"}
+          </button>
+          <label>
+            다른 날짜로 이동
+            <input
+              type="date"
+              onChange={(e) => {
+                if (!e.target.value || e.target.value === date) return;
+                const target = e.target.value;
+                setHistory((h) => [...h.slice(-29), book]);
+                setFuture([]);
+                setBook((current) => ({
+                  ...current,
+                  [date]: {
+                    ...page,
+                    pieces: page.pieces.filter((p) => p.id !== active.id),
+                  },
+                  [target]: {
+                    ...(current[target] ?? blank()),
+                    pieces: [...(current[target]?.pieces ?? []), active],
+                  },
+                }));
+                setSelected(null);
+              }}
+            />
+          </label>
+          {active.src && (
+            <button onClick={() => setCropOpen(true)}>
+              사진 자르기 / 스티커 만들기
+            </button>
+          )}
+          {active.src && (
+            <button
+              onClick={() =>
+                setStickers((current) => [...current, { ...active, id: uid() }])
+              }
+            >
+              스티커 보관함에 저장
+            </button>
+          )}
+          {active.kind === "dday" && (
+            <label>
+              목표 날짜
+              <input
+                type="date"
+                value={active.detail}
+                onChange={(e) => update({ detail: e.target.value })}
+              />
+            </label>
+          )}
           {active.kind !== "date" && (
             <>
               <label>
@@ -1055,9 +1696,13 @@ export const DiaryWorkspace = () => {
               )}
             </>
           )}
-          {["music", "place"].includes(active.kind) && (
+          {["music", "place", "video"].includes(active.kind) && (
             <label>
-              {active.kind === "music" ? "노래 링크" : "지도 링크"}
+              {active.kind === "music"
+                ? "노래 링크"
+                : active.kind === "video"
+                  ? "YouTube 링크"
+                  : "지도 링크"}
               <input
                 type="url"
                 placeholder="https://"
