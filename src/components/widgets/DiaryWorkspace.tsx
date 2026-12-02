@@ -34,6 +34,7 @@ import {
   Minus,
   MousePointer2,
   Music2,
+  Palette,
   Pencil,
   PencilLine,
   PenTool,
@@ -197,7 +198,7 @@ const labels: Record<Kind, string> = {
   clock: "시간",
   ink: "손그림",
 };
-const swatches = [
+const defaultSwatches = [
   "#27292f",
   "#ec768f",
   "#e6ad49",
@@ -429,6 +430,17 @@ export const DiaryWorkspace = () => {
   const [arrangeMode, setArrangeMode] = useState(false);
   const [tray, setTray] = useState(false);
   const [color, setColor] = useState("#27292f");
+  const [swatches, setSwatches] = useState<string[]>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("glassday.diary.quick-colors.v1") || "null");
+      return Array.isArray(saved) && saved.length === defaultSwatches.length && saved.every((value) => /^#[\da-f]{6}$/i.test(value))
+        ? saved
+        : defaultSwatches;
+    } catch {
+      return defaultSwatches;
+    }
+  });
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [brush, setBrush] = useState(4);
   const [history, setHistory] = useState<DiarySnapshot[]>([]);
   const [future, setFuture] = useState<DiarySnapshot[]>([]);
@@ -821,6 +833,9 @@ export const DiaryWorkspace = () => {
     },
     [],
   );
+  useEffect(() => {
+    localStorage.setItem("glassday.diary.quick-colors.v1", JSON.stringify(swatches));
+  }, [swatches]);
   const point = (event: ReactPointerEvent) => {
     const bounds = paperRef.current!.getBoundingClientRect();
     const scale = Math.min(1, PAPER_WIDTH / page.height);
@@ -2782,6 +2797,7 @@ export const DiaryWorkspace = () => {
           <div className="diary-quick-colors" role="group" aria-label="빠른 색상">
             {swatches.map((swatch) => <button key={swatch} aria-label={`색상 ${swatch}`} aria-pressed={color === swatch} style={{ backgroundColor: swatch, "--diary-swatch-color": swatch } as CSSProperties} onClick={() => setColor(swatch)} />)}
           </div>
+          <button aria-label="빠른 색상 편집" title="빠른 색상 편집" aria-expanded={paletteOpen} onClick={() => setPaletteOpen((open) => !open)}><Palette /></button>
           <input className="diary-quick-color-picker" type="color" value={color} onChange={(event) => setColor(event.target.value)} aria-label="직접 색 선택" title="직접 색 선택" />
           <button aria-expanded={toolPopover === "page"} onClick={() => setToolPopover(toolPopover === "page" ? null : "page")} aria-label="종이와 위젯 설정" title="종이와 위젯 설정"><SlidersHorizontal /></button>
           <button onClick={() => setStickerShelf(!stickerShelf)} aria-label="저장한 스티커" title="저장한 스티커"><Star /></button>
@@ -2797,6 +2813,18 @@ export const DiaryWorkspace = () => {
             <input aria-label="캔버스 확대" type="range" min="40" max="300" step="1" value={zoom} disabled={zoomIsLocked} onChange={(event) => setZoom(Number(event.target.value))} />
           </label>
           </div>
+          {paletteOpen && <div className="diary-palette-editor" role="group" aria-label="빠른 색상 편집">
+            <div className="diary-palette-editor-head"><strong>빠른 색상</strong><button aria-label="기본 색상으로 복원" title="기본 색상으로 복원" onClick={() => setSwatches(defaultSwatches)}><Undo2 /></button></div>
+            <div className="diary-palette-editor-swatches">
+              {swatches.map((swatch, index) => <label key={index} title={`색상 ${index + 1} 변경`}>
+                <input type="color" value={swatch} aria-label={`빠른 색상 ${index + 1} 변경`} onChange={(event) => {
+                  const next = event.target.value;
+                  setSwatches((current) => current.map((value, slot) => slot === index ? next : value));
+                  if (color === swatch) setColor(next);
+                }} />
+              </label>)}
+            </div>
+          </div>}
         </div>, toolMounts[toolDock])}
         <input
           ref={fileRef}
