@@ -875,8 +875,9 @@
   border-radius: 10px;
 }
 .diary-tool-popover button[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--diary-accent) 18%, hsl(var(--card)));
+  background: color-mix(in srgb, var(--diary-accent) 30%, hsl(var(--card)));
   color: var(--diary-accent);
+  box-shadow: inset 0 0 0 1.5px var(--diary-accent);
 }
 .diary-brush-types svg,
 .diary-brush-options svg {

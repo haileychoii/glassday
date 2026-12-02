@@ -35,6 +35,7 @@ import {
   Music2,
   Pencil,
   PencilLine,
+  PenTool,
   Plus,
   Redo2,
   Smile,
@@ -2302,6 +2303,14 @@ export const DiaryWorkspace = () => {
                         };
                   })()}
                 >
+                  {p.style === "pastel" && <defs>
+                    <filter id={`diary-crayon-${p.id}`} x="-8%" y="-8%" width="116%" height="116%" colorInterpolationFilters="sRGB">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.09 0.42" numOctaves="2" seed="4" result="paper-tooth" />
+                      <feDisplacementMap in="SourceGraphic" in2="paper-tooth" scale={p.size * 0.34} xChannelSelector="R" yChannelSelector="G" result="wax-edge" />
+                      <feColorMatrix in="paper-tooth" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.32 0 0 0 0.62" result="tooth-mask" />
+                      <feComposite in="wax-edge" in2="tooth-mask" operator="in" />
+                    </filter>
+                  </defs>}
                   {(p.style === "highlighter" || p.style === "straight") ? (
                     <polyline
                       points={inkCenterline}
@@ -2320,6 +2329,7 @@ export const DiaryWorkspace = () => {
                       d={inkPath}
                       fill={p.color}
                       opacity={isWash ? (p.opacity ?? 0.72) * 0.82 : (p.opacity ?? 1)}
+                      filter={p.style === "pastel" ? `url(#diary-crayon-${p.id})` : undefined}
                       style={{ pointerEvents: tool === "eraser" ? "visiblePainted" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
                       onPointerDown={(e) => eraseInkPointer(e, p)}
                     />
@@ -2588,7 +2598,7 @@ export const DiaryWorkspace = () => {
                 <>
                   <div className="diary-brush-types">
                     {(toolPopover === "pen"
-                      ? [["pen", Pencil, "펜"], ["pencil", PencilLine, "연필"]] as const
+                      ? [["pen", PenTool, "펜"], ["pencil", Pencil, "연필"]] as const
                       : toolPopover === "highlighter"
                         ? [["highlighter", Highlighter, "형광펜"], ["straight", SlidersHorizontal, "직선 형광펜"]] as const
                         : [["pastel", Brush, "오일 파스텔"], ["watercolor", Droplets, "워터컬러 브러시"]] as const
