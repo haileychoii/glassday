@@ -32,10 +32,10 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
 
   --aurora-panel-bg:
-    /* One readable dark-glass recipe for every widget's nested/detail panel.
-       Shared widget CSS consumes this token; do not tune panels per widget. */
-    linear-gradient(145deg, rgba(31, 39, 64, 0.76), rgba(10, 14, 30, 0.66));
-  --aurora-panel-border: rgba(180, 199, 245, 0.26);
+    /* Shared translucent inner surface. Keep one value for every widget at
+       the same detail level so the wallpaper remains visibly present. */
+    linear-gradient(145deg, rgba(46, 57, 88, 0.12), rgba(12, 17, 32, 0.08));
+  --aurora-panel-border: rgba(170, 191, 240, 0.16);
   --aurora-panel-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 16px 40px -30px rgba(0, 0, 0, 0.38);
@@ -80,10 +80,6 @@
   --aurora-wallpaper-image: url("/glass-background/aurora1.jpg");
   --gd-theme-wallpaper: var(--aurora-wallpaper-image);
 
-  /* Aurora surfaces use a brighter foreground over the shared dark panels. */
-  --foreground: 222 38% 97%;
-  --muted-foreground: 224 24% 82%;
-
   color: hsl(var(--foreground) / 0.94);
 }
 html:is([data-theme="aurora"], .theme-aurora) body,
@@ -110,9 +106,9 @@ body:is([data-theme="aurora"], .theme-aurora) {
   content: none;
 }
 
-/* Memo tools are small, icon-dense controls. Their shared light-theme defaults
-   become low contrast on Aurora, so map the controls to the same theme roles
-   used by every other widget without changing their size or layout. */
+/* Memo detail surfaces use the same shared Aurora material as other widgets.
+   Keep the toolbar itself unpainted so it does not form a hard rectangular
+   strip; only its controls receive the shared control material. */
 :is(html, body):is([data-theme="aurora"], .theme-aurora)
   :is(.memo-list-panel, .memo-workspace, .memo-widget-list-popover) {
   color: hsl(var(--foreground) / 0.96);
@@ -121,13 +117,6 @@ body:is([data-theme="aurora"], .theme-aurora) {
   box-shadow: var(--gd-widget-panel-shadow);
   backdrop-filter: var(--gd-widget-inner-filter);
   -webkit-backdrop-filter: var(--gd-widget-inner-filter);
-}
-
-:is(html, body):is([data-theme="aurora"], .theme-aurora)
-  :is(.memo-toolbar, .memo-editor-toolbar, .memo-color-area) {
-  color: hsl(var(--foreground) / 0.96);
-  background: var(--gd-widget-panel-bg);
-  border-color: var(--gd-widget-panel-border);
 }
 
 :is(html, body):is([data-theme="aurora"], .theme-aurora)
