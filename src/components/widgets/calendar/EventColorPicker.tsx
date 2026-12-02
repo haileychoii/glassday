@@ -6,6 +6,7 @@
  * value는 CalendarEvent.color에 저장되어 theme과 독립적으로 유지된다.
  */
 import { Check, Plus } from "lucide-react";
+import type { CSSProperties } from "react";
 
 import { pastelEventColors } from "../../../constants/colors";
 import { cn } from "../../../lib/utils";
@@ -38,7 +39,7 @@ export const EventColorPicker = ({ value, onChange }: EventColorPickerProps) => 
             "event-color-chip",
             value === color.value && "is-active"
           )}
-          style={{ backgroundColor: color.value }}
+          style={{ backgroundColor: color.value, "--calendar-swatch-color": color.value } as CSSProperties}
           title={color.name}
         >
           {value === color.value && <Check className="w-3 h-3" />}

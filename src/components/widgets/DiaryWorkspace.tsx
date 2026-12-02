@@ -2316,7 +2316,7 @@ export const DiaryWorkspace = () => {
             setToolPopover(toolPopover === "eraser" ? null : "eraser");
           }} aria-label="지우개" title="지우개"><Eraser /></button>
           <div className="diary-quick-colors" role="group" aria-label="빠른 색상">
-            {swatches.map((swatch) => <button key={swatch} aria-label={`색상 ${swatch}`} aria-pressed={color === swatch} style={{ backgroundColor: swatch }} onClick={() => setColor(swatch)} />)}
+            {swatches.map((swatch) => <button key={swatch} aria-label={`색상 ${swatch}`} aria-pressed={color === swatch} style={{ backgroundColor: swatch, "--diary-swatch-color": swatch } as CSSProperties} onClick={() => setColor(swatch)} />)}
           </div>
           <input className="diary-quick-color-picker" type="color" value={color} onChange={(event) => setColor(event.target.value)} aria-label="직접 색 선택" title="직접 색 선택" />
           <button aria-expanded={toolPopover === "page"} onClick={() => setToolPopover(toolPopover === "page" ? null : "page")} aria-label="종이와 위젯 설정" title="종이와 위젯 설정"><SlidersHorizontal /></button>
