@@ -422,7 +422,7 @@ export const DiaryWorkspace = () => {
   const [calendarOpen, setCalendarOpen] = useState(true);
   const [brushType, setBrushType] = useState("pen");
   const [pressure, setPressure] = useState(true);
-  const [opacity, setOpacity] = useState(0.45);
+  const [opacity, setOpacity] = useState(0.72);
   const [cap, setCap] = useState<"round" | "butt">("round");
   const [eraserMode, setEraserMode] = useState("stroke");
   const { value: stickers, setValue: setStickers } = useLocalStorage<Piece[]>(
@@ -989,11 +989,7 @@ export const DiaryWorkspace = () => {
       opacity:
         brushType === "highlighter" || brushType === "straight" || brushType === "watercolor"
           ? opacity
-          : brushType === "pencil"
-            ? 0.65
-            : brushType === "pastel"
-              ? 0.85
-              : 1,
+          : 1,
       cap,
       pressureSensitive: pressure && event.pointerType === "pen",
       size: brush,
@@ -2115,7 +2111,7 @@ export const DiaryWorkspace = () => {
                 ? []
                 : getStroke(inkPoints, {
                     size: p.size,
-                    thinning: p.pressureSensitive ? (p.style === "pencil" ? 0.9 : 0.62) : 0,
+                    thinning: p.pressureSensitive ? (p.style === "pencil" ? 0.72 : 0.62) : 0,
                     smoothing: p.style === "pen" ? 0.9 : p.style === "watercolor" ? 0.72 : 0.82,
                     streamline: p.style === "pen" ? 0.68 : 0.48,
                     simulatePressure: false,
@@ -2152,12 +2148,17 @@ export const DiaryWorkspace = () => {
                         };
                   })()}
                 >
-                  {isWash && <defs>
-                    <filter id={`diary-wash-${p.id}`} x="-30%" y="-30%" width="160%" height="160%">
+                  {(isWash || p.style === "pencil" || p.style === "pastel") && <defs>
+                    {isWash && <filter id={`diary-wash-${p.id}`} x="-30%" y="-30%" width="160%" height="160%">
                       <feTurbulence type="fractalNoise" baseFrequency="0.04 0.09" numOctaves="2" seed="7" result="paper-grain" />
                       <feDisplacementMap in="SourceGraphic" in2="paper-grain" scale={p.size * 0.3} xChannelSelector="R" yChannelSelector="G" result="bleed-edge" />
                       <feGaussianBlur in="bleed-edge" stdDeviation={Math.max(0.8, p.size * 0.16)} />
-                    </filter>
+                    </filter>}
+                    {(p.style === "pencil" || p.style === "pastel") && <filter id={`diary-tooth-${p.id}`} x="-12%" y="-12%" width="124%" height="124%" colorInterpolationFilters="sRGB">
+                      <feTurbulence type="fractalNoise" baseFrequency={p.style === "pencil" ? "0.72" : "0.32"} numOctaves="2" result="tooth" />
+                      <feColorMatrix in="tooth" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.82 0 0 0 0.12" result="grain-mask" />
+                      <feComposite in="SourceGraphic" in2="grain-mask" operator="in" />
+                    </filter>}
                   </defs>}
                   {(p.style === "highlighter" || p.style === "straight") ? (
                     <polyline
@@ -2172,11 +2173,12 @@ export const DiaryWorkspace = () => {
                       onPointerDown={(e) => eraseInkPointer(e, p)}
                     />
                   ) : <>
-                    {isWash && <path d={inkPath} fill={p.color} opacity={(p.opacity ?? 0.45) * 0.42} filter={`url(#diary-wash-${p.id})`} />}
+                    {isWash && <path d={inkPath} fill={p.color} opacity={(p.opacity ?? 0.72) * 0.52} filter={`url(#diary-wash-${p.id})`} />}
                     <path
                       d={inkPath}
                       fill={p.color}
-                      opacity={(p.opacity ?? 1) * (isWash ? 0.72 : p.style === "pencil" ? 0.72 : 1)}
+                      opacity={isWash ? (p.opacity ?? 0.72) * 0.82 : (p.opacity ?? 1)}
+                      filter={p.style === "pencil" || p.style === "pastel" ? `url(#diary-tooth-${p.id})` : undefined}
                       style={{ pointerEvents: tool === "eraser" ? "visiblePainted" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
                       onPointerDown={(e) => eraseInkPointer(e, p)}
                     />
@@ -2184,7 +2186,7 @@ export const DiaryWorkspace = () => {
                       points={inkCenterline}
                       stroke={p.color}
                       strokeWidth={Math.max(0.6, p.size * (p.style === "pastel" ? 0.52 : 0.28))}
-                      opacity={p.style === "pastel" ? 0.34 : 0.42}
+                      opacity={p.style === "pastel" ? 0.62 : 0.7}
                       strokeDasharray={p.style === "pastel" ? "0.6 1.8 0.9 1.3" : "0.45 1.2"}
                       fill="none"
                       strokeLinecap="round"
