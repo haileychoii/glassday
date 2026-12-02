@@ -153,7 +153,6 @@ export const Topbar = ({
               <h1>Good Morning, Junhee</h1>
             </div>
 
-            <p>Focus. Create. Elevate.</p>
           </div>
 
           {/* =================================================

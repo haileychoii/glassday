@@ -230,14 +230,6 @@
   text-overflow: ellipsis !important;
 }
 
-.app-mode-stage.is-laptop-mode .topbar-title p {
-  font-size: 12px !important;
-  margin-top: 2px !important;
-  line-height: 1.15 !important;
-  white-space: nowrap !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-}
 
 .app-mode-stage.is-laptop-mode .topbar-mobile-workspaces {
   display: none !important;
