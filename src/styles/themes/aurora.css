@@ -14,7 +14,7 @@
 :is(html, body):is([data-theme="aurora"], .theme-aurora) {
   --background: 231 32% 8%;
   --foreground: 222 38% 95%;
-  --primary: 194 100% 72%;
+  --primary: 337 78% 67%;
   --muted-foreground: 224 22% 74%;
 
   --aurora-shell-bg:

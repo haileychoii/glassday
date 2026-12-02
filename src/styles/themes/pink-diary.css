@@ -18,9 +18,10 @@
   --card: 0 0% 100%;
   --foreground: 326 12% 21%;
   --muted-foreground: 320 7% 45%;
-  --primary: 337 43% 52%;
+  --primary: 337 68% 58%;
+  --primary-foreground: 330 35% 12%;
   --border: 326 21% 88%;
-  --ring: 337 43% 58%;
+  --ring: 337 68% 58%;
   --radius: 16px;
 }
 

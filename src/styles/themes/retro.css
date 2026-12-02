@@ -40,8 +40,8 @@ body.theme-retro {
   --popover: 350 55% 96%;
   --popover-foreground: 338 30% 24%;
 
-  --primary: 337 72% 57%;
-  --primary-foreground: 0 0% 100%;
+  --primary: 337 68% 58%;
+  --primary-foreground: 330 35% 12%;
 
   --secondary: 345 45% 88%;
   --secondary-foreground: 338 30% 24%;
@@ -49,15 +49,15 @@ body.theme-retro {
   --muted: 345 28% 87%;
   --muted-foreground: 338 18% 43%;
 
-  --accent: 337 75% 62%;
-  --accent-foreground: 0 0% 100%;
+  --accent: 337 72% 62%;
+  --accent-foreground: 330 35% 12%;
 
   --destructive: 0 72% 42%;
   --destructive-foreground: 0 0% 100%;
 
   --border: 340 28% 69%;
   --input: 0 0% 100%;
-  --ring: 337 72% 57%;
+  --ring: 337 68% 58%;
 
   --radius: 12px;
   --retro-radius: 18px;

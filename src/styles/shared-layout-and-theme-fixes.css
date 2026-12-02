@@ -1278,10 +1278,10 @@
 )
   :is(.money-category-row.is-selected, .money-wishlist-card.is-selected, .memo-note-item.is-active) {
   background:
-    linear-gradient(180deg, rgb(10 132 255 / 0.16), rgb(10 132 255 / 0.08)) !important;
-  border-color: rgb(10 132 255 / 0.28) !important;
+    linear-gradient(180deg, hsl(var(--primary) / 0.16), hsl(var(--primary) / 0.08)) !important;
+  border-color: hsl(var(--primary) / 0.28) !important;
   box-shadow:
-    0 0 0 3px rgb(10 132 255 / 0.08),
+    0 0 0 3px hsl(var(--primary) / 0.08),
     inset 0 1px 0 rgb(255 255 255 / 0.7) !important;
 }
 
@@ -1369,11 +1369,11 @@
   body.theme-mac-core
 )
   :is(.career-filter-pill.is-active, .money-section-tab.is-active, .money-pill.is-active) {
-  color: #ffffff !important;
-  background: linear-gradient(180deg, #2f9bff, #0a84ff) !important;
-  border-color: rgb(0 122 255 / 0.38) !important;
+  color: hsl(var(--primary-foreground)) !important;
+  background: linear-gradient(180deg, hsl(var(--primary) / 0.86), hsl(var(--primary))) !important;
+  border-color: hsl(var(--primary) / 0.38) !important;
   box-shadow:
-    0 8px 18px -14px rgb(10 132 255 / 0.5),
+    0 8px 18px -14px hsl(var(--primary) / 0.5),
     inset 0 1px 0 rgb(255 255 255 / 0.36) !important;
 }
 
@@ -1453,9 +1453,9 @@
 )
   :is(input, textarea, select, .memo-editor):focus {
   outline: none !important;
-  border-color: rgb(10 132 255 / 0.46) !important;
+  border-color: hsl(var(--primary) / 0.46) !important;
   box-shadow:
-    0 0 0 3px rgb(10 132 255 / 0.16),
+    0 0 0 3px hsl(var(--primary) / 0.16),
     inset 0 1px 2px rgb(22 24 32 / 0.05) !important;
 }
 
@@ -1525,8 +1525,8 @@
   body.theme-mac-core
 )
   :is(.money-budget-fill, .money-store-fill) {
-  background: linear-gradient(90deg, #64d2ff, #0a84ff) !important;
-  box-shadow: 0 4px 12px -8px rgb(10 132 255 / 0.72) !important;
+  background: linear-gradient(90deg, hsl(var(--primary) / 0.62), hsl(var(--primary))) !important;
+  box-shadow: 0 4px 12px -8px hsl(var(--primary) / 0.72) !important;
 }
 
 :where(
