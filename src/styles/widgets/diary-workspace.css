@@ -340,11 +340,9 @@
   isolation: isolate;
   overflow: hidden;
 }
-.diary-paper--grid {
-  background-image:
-    linear-gradient(#c8c2b526 1px, transparent 1px),
-    linear-gradient(90deg, #c8c2b526 1px, transparent 1px);
-  background-size: 3.333cqw 3.333cqw;
+.diary-paper--grid,
+.diary-paper--lines {
+  background-image: none !important;
 }
 @keyframes diary-page-in-horizontal {
   from { opacity: 0.75; transform: translateX(12px); }
@@ -365,18 +363,6 @@
   .diary-paper.page-flow-vertical {
     animation: none;
   }
-}
-.diary-paper--lines {
-  background-image: repeating-linear-gradient(
-    transparent 0 29px,
-    #b3b8c22e 29px 30px
-  );
-}
-.diary-paper--pink {
-  background-color: #fff4f6;
-}
-.diary-paper--cream {
-  background-color: #fcf1d9;
 }
 .diary-paper.tool-pen,
 .diary-paper.tool-eraser {
@@ -634,12 +620,12 @@
   font-size: 11px !important;
 }
 .diary-tools-shell {
-  position: sticky;
-  bottom: 16px;
+  position: relative;
+  bottom: auto;
   z-index: 40;
   width: fit-content;
   max-width: 100%;
-  margin: -40px auto 0;
+  margin: 12px auto 0;
 }
 .diary-tools {
   position: relative;
@@ -788,10 +774,11 @@
   height: 25px;
 }
 .diary-tool-popover {
-  position: absolute;
+  position: relative;
   z-index: 80;
-  left: 50%;
-  bottom: calc(100% + 8px);
+  left: auto;
+  bottom: auto;
+  margin: 0 auto 8px;
   width: max-content;
   max-width: min(94vw, 440px);
   padding: 10px;
@@ -800,7 +787,7 @@
   background: hsl(var(--card));
   color: hsl(var(--foreground));
   box-shadow: 0 10px 34px #17171c26;
-  transform: translateX(-50%);
+  transform: none;
 }
 .diary-popover-head {
   display: flex;
@@ -1182,9 +1169,6 @@
     width: 32px;
     font-size: 0;
   }
-  .diary-tools-shell {
-    bottom: 14px;
-  }
   .diary-tools {
     padding: 7px;
     gap: 2px;
@@ -1488,19 +1472,6 @@
 .diary-period-habit button:disabled,
 .diary-month-habits button:disabled {
   opacity: 0.35;
-}
-.diary-paper--grid {
-  background-image:
-    linear-gradient(var(--diary-rule-color) 1px, transparent 1px),
-    linear-gradient(90deg, var(--diary-rule-color) 1px, transparent 1px);
-  background-size: var(--diary-rule-size) var(--diary-rule-size);
-}
-.diary-paper--lines {
-  background-image: repeating-linear-gradient(
-    transparent 0 calc(var(--diary-rule-size) - 1px),
-    var(--diary-rule-color) calc(var(--diary-rule-size) - 1px)
-      var(--diary-rule-size)
-  );
 }
 .diary-tools {
   max-width: 100%;

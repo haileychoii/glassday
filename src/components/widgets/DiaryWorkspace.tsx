@@ -2130,8 +2130,7 @@ export const DiaryWorkspace = () => {
               {
                 aspectRatio: "1 / 1",
                 width: `${zoom}%`,
-                backgroundColor:
-                  page.paperColor || (page.dark ? "#252627" : undefined),
+                backgroundColor: page.dark ? "#252627" : "#fff",
                 "--diary-rule-size": `${page.spacing ?? 30}px`,
                 "--diary-rule-color": page.dark
                   ? `rgba(255,255,255,${page.lineOpacity ?? 0.12})`
@@ -2550,16 +2549,6 @@ export const DiaryWorkspace = () => {
                       onClick={() => commit({ ...page, dark: true, paperColor: undefined })}
                     />
                   </div>
-                  <select aria-label="종이 종류" title="종이 종류" value={page.paper} onChange={(event) => commit({ ...page, paper: event.target.value })}>
-                    <option value="plain">무지</option>
-                    <option value="grid">모눈</option>
-                    <option value="lines">줄노트</option>
-                    <option value="pink">핑크</option>
-                    <option value="cream">크림</option>
-                  </select>
-                  <input aria-label="줄 간격" title="줄 간격" type="range" min="12" max="60" value={page.spacing ?? 30} onChange={(event) => commit({ ...page, spacing: Number(event.target.value) })} />
-                  <input aria-label="줄 농도" title="줄 농도" type="range" min="0" max="0.5" step="0.02" value={page.lineOpacity ?? 0.08} onChange={(event) => commit({ ...page, lineOpacity: Number(event.target.value) })} />
-                  <input aria-label="종이 바탕색" title="종이 바탕색" type="color" value={page.paperColor || (page.dark ? "#252627" : "#fffefb")} onChange={(event) => commit({ ...page, paperColor: event.target.value })} />
                   <input aria-label="위젯 간격" title="위젯 간격" type="range" min="0" max="28" step="2" value={page.widgetGap ?? 8} onChange={(event) => commit({ ...page, widgetGap: Number(event.target.value) })} />
                   <input aria-label="위젯 모서리" title="위젯 모서리" type="range" min="0" max="36" step="2" value={page.widgetRadius ?? 20} onChange={(event) => commit({ ...page, widgetRadius: Number(event.target.value) })} />
                 </div>
