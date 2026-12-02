@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
   type PointerEvent as ReactPointerEvent,
+  type TouchEvent as ReactTouchEvent,
   type CSSProperties,
 } from "react";
 import {
@@ -22,9 +23,12 @@ import {
   Copy,
   Eraser,
   Droplets,
+  Eye,
+  EyeOff,
   Highlighter,
   ImagePlus,
   Layers,
+  Lock,
   MousePointer2,
   Music2,
   Pencil,
@@ -39,6 +43,7 @@ import {
   Trash2,
   Type,
   Undo2,
+  Unlock,
   X,
 } from "lucide-react";
 import { useDashboardData } from "../../context/DashboardDataContext";
@@ -88,9 +93,12 @@ type Piece = {
   locked?: boolean;
   favorite?: boolean;
   targetId?: string;
+  layerId?: string;
 };
+type DiaryLayer = { id: string; name: string; visible: boolean; locked: boolean };
 type Page = {
   pieces: Piece[];
+  layers?: DiaryLayer[];
   paper: string;
   height: number;
   dark?: boolean;
@@ -114,7 +122,14 @@ type DiarySnapshot = { book: Book; habits: DiaryHabit[] };
 const EMPTY: Book = {};
 const EMPTY_HABITS: DiaryHabit[] = [];
 const PAPER_WIDTH = 900;
-const blank = (): Page => ({ pieces: [], paper: "grid", height: 900 });
+const DEFAULT_LAYER_ID = "layer-1";
+const makeDefaultLayer = (): DiaryLayer => ({
+  id: DEFAULT_LAYER_ID,
+  name: "레이어 1",
+  visible: true,
+  locked: false,
+});
+const blank = (): Page => ({ pieces: [], layers: [makeDefaultLayer()], paper: "grid", height: 900 });
 const dailyPageKey = (date: string, index: number) =>
   index === 0 ? date : `${date}::${index + 1}`;
 const dailyPageDates = (book: Book, date: string) =>
@@ -403,6 +418,7 @@ export const DiaryWorkspace = () => {
     useLocalStorage<DiaryHabit[]>("glassday.diary.habits.v1", EMPTY_HABITS);
   const [stickerShelf, setStickerShelf] = useState(false);
   const [layersOpen, setLayersOpen] = useState(false);
+  const [activeLayerId, setActiveLayerId] = useState(DEFAULT_LAYER_ID);
   const [cropOpen, setCropOpen] = useState(false);
   const storageError = (() => {
     try {
@@ -423,6 +439,7 @@ export const DiaryWorkspace = () => {
     moving: Piece[];
     toggleOnClick: boolean;
   } | null>(null);
+  const pinchStart = useRef<{ distance: number; zoom: number } | null>(null);
   const piecePress = useRef<{
     timer: number;
     pointerId: number;
@@ -451,6 +468,8 @@ export const DiaryWorkspace = () => {
         ? `week:${weekDates[0]}`
         : `month:${month}`;
   const page = draftPage ?? book[currentPageKey] ?? blank();
+  const pageLayers = page.layers?.length ? page.layers : [makeDefaultLayer()];
+  const activeLayer = pageLayers.find((layer) => layer.id === activeLayerId) ?? pageLayers[pageLayers.length - 1];
   const habitById = new Map(habitRecords.map((habit) => [habit.id, habit]));
   const habitPiecesById = new Map<string, { piece: Piece; firstDate: string }>();
   Object.entries({ ...book, [currentPageKey]: page })
@@ -533,9 +552,26 @@ export const DiaryWorkspace = () => {
     });
   };
   const commit = (next: Page, remember = true) => {
+    const previousIds = new Set(page.pieces.map((piece) => piece.id));
+    const layers = next.layers?.length ? next.layers : pageLayers;
+    const layerIds = new Set(layers.map((layer) => layer.id));
+    const normalizedPage: Page = {
+      ...next,
+      layers,
+      pieces: next.pieces.map((piece) => ({
+        ...piece,
+        layerId:
+          (piece.layerId && layerIds.has(piece.layerId) ? piece.layerId : undefined) ??
+          (previousIds.has(piece.id)
+            ? layerIds.has(DEFAULT_LAYER_ID)
+              ? DEFAULT_LAYER_ID
+              : layers[0].id
+            : activeLayer.id),
+      })),
+    };
     // Pointer movement stays in memory; persist once when the gesture ends.
     if (!remember) {
-      setDraftPage(next);
+      setDraftPage(normalizedPage);
       return;
     }
     setDraftPage(null);
@@ -543,7 +579,48 @@ export const DiaryWorkspace = () => {
       setHistory((h) => [...h.slice(-29), makeSnapshot()]);
       setFuture([]);
     }
-    setBook((current) => ({ ...current, [currentPageKey]: next }));
+    setBook((current) => ({ ...current, [currentPageKey]: normalizedPage }));
+  };
+  const addDiaryLayer = () => {
+    const layer = {
+      id: uid(),
+      name: `레이어 ${pageLayers.length + 1}`,
+      visible: true,
+      locked: false,
+    };
+    commit({ ...page, layers: [...pageLayers, layer] });
+    setActiveLayerId(layer.id);
+  };
+  const updateDiaryLayer = (id: string, patch: Partial<DiaryLayer>) => {
+    commit({
+      ...page,
+      layers: pageLayers.map((layer) =>
+        layer.id === id ? { ...layer, ...patch } : layer,
+      ),
+    });
+  };
+  const moveDiaryLayer = (id: string, offset: -1 | 1) => {
+    const from = pageLayers.findIndex((layer) => layer.id === id);
+    const to = from + offset;
+    if (from < 0 || to < 0 || to >= pageLayers.length) return;
+    const reordered = [...pageLayers];
+    [reordered[from], reordered[to]] = [reordered[to], reordered[from]];
+    commit({ ...page, layers: reordered });
+  };
+  const deleteDiaryLayer = (id: string) => {
+    if (pageLayers.length <= 1) return;
+    const index = pageLayers.findIndex((layer) => layer.id === id);
+    const destination = pageLayers[index > 0 ? index - 1 : 1];
+    commit({
+      ...page,
+      layers: pageLayers.filter((layer) => layer.id !== id),
+      pieces: page.pieces.map((piece) =>
+        (piece.layerId ?? DEFAULT_LAYER_ID) === id
+          ? { ...piece, layerId: destination.id }
+          : piece,
+      ),
+    });
+    if (activeLayerId === id) setActiveLayerId(destination.id);
   };
   const update = (patch: Partial<Piece>, remember = true) => {
     if (active) {
@@ -616,6 +693,7 @@ export const DiaryWorkspace = () => {
         page.widgetGap ?? 8,
       ),
       ...(src ? { src } : {}),
+      layerId: activeLayer.id,
     };
     commit({
       ...page,
@@ -697,12 +775,40 @@ export const DiaryWorkspace = () => {
       y: ((event.clientY - bounds.top) * PAPER_WIDTH) / bounds.width,
     };
   };
+  const handlePinchStart = (event: ReactTouchEvent<HTMLDivElement>) => {
+    if (event.touches.length !== 2) return;
+    const [first, second] = [event.touches[0], event.touches[1]];
+    const distance = Math.hypot(
+      second.clientX - first.clientX,
+      second.clientY - first.clientY,
+    );
+    gesture.current = null;
+    setDraftPage(null);
+    pinchStart.current = { distance: Math.max(distance, 1), zoom };
+  };
+  const handlePinchMove = (event: ReactTouchEvent<HTMLDivElement>) => {
+    if (!pinchStart.current || event.touches.length !== 2) return;
+    event.preventDefault();
+    const [first, second] = [event.touches[0], event.touches[1]];
+    const distance = Math.hypot(
+      second.clientX - first.clientX,
+      second.clientY - first.clientY,
+    );
+    setZoom(
+      Math.round(
+        Math.min(300, Math.max(40, pinchStart.current.zoom * distance / pinchStart.current.distance)),
+      ),
+    );
+  };
+  const handlePinchEnd = (event: ReactTouchEvent<HTMLDivElement>) => {
+    if (event.touches.length < 2) pinchStart.current = null;
+  };
   const begin = (
     event: ReactPointerEvent,
     piece: Piece,
     mode: "move" | "resize",
   ) => {
-    if (tool !== "select" || piece.locked) {
+    if (tool !== "select" || piece.locked || pageLayers.find((layer) => layer.id === (piece.layerId ?? DEFAULT_LAYER_ID))?.locked) {
       setSelected(piece.id);
       return;
     }
@@ -742,7 +848,7 @@ export const DiaryWorkspace = () => {
       cancelPiecePress(event);
   };
   const startPiecePress = (event: ReactPointerEvent, piece: Piece) => {
-    if (tool !== "select" || piece.locked) {
+    if (tool !== "select" || piece.locked || pageLayers.find((layer) => layer.id === (piece.layerId ?? DEFAULT_LAYER_ID))?.locked) {
       setSelected(piece.id);
       return;
     }
@@ -790,6 +896,7 @@ export const DiaryWorkspace = () => {
     };
   };
   const draw = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (pinchStart.current) return;
     if (tool === "select") {
       setSelected(null);
       return;
@@ -800,6 +907,7 @@ export const DiaryWorkspace = () => {
         (item) =>
           item.kind === "ink" &&
           !item.locked &&
+          !pageLayers.find((layer) => layer.id === (item.layerId ?? DEFAULT_LAYER_ID))?.locked &&
           (eraserMode !== "highlight" ||
             ["highlighter", "straight"].includes(item.style)),
       );
@@ -819,6 +927,7 @@ export const DiaryWorkspace = () => {
         });
       return;
     }
+    if (activeLayer.locked || !activeLayer.visible) return;
     event.preventDefault();
     const absolute = point(event);
     const target = handwritingTarget
@@ -844,6 +953,7 @@ export const DiaryWorkspace = () => {
       w: target?.w ?? PAPER_WIDTH,
       h: target?.h ?? page.height,
       ...(target ? { targetId: target.id } : {}),
+      layerId: activeLayer.id,
       color,
       style: brushType,
       opacity:
@@ -1074,6 +1184,17 @@ export const DiaryWorkspace = () => {
     const targetPageKey = dailyPageKey(moveToDate, 0);
     const baseBook = { ...book, [currentPageKey]: page };
     const destination = baseBook[targetPageKey] ?? blank();
+    const destinationLayers = destination.layers?.length
+      ? destination.layers
+      : [makeDefaultLayer()];
+    const destinationLayerIds = new Set(destinationLayers.map((layer) => layer.id));
+    const destinationPieces = movingPieces.map((piece) => ({
+      ...piece,
+      layerId:
+        piece.layerId && destinationLayerIds.has(piece.layerId)
+          ? piece.layerId
+          : destinationLayers[destinationLayers.length - 1].id,
+    }));
     const nextBook = {
       ...baseBook,
       [currentPageKey]: {
@@ -1084,7 +1205,8 @@ export const DiaryWorkspace = () => {
       },
       [targetPageKey]: {
         ...destination,
-        pieces: [...destination.pieces, ...movingPieces],
+        layers: destinationLayers,
+        pieces: [...destination.pieces, ...destinationPieces],
         height: Math.max(
           destination.height,
           ...movingPieces.map((piece) => piece.y + piece.h + 8),
@@ -1902,6 +2024,15 @@ export const DiaryWorkspace = () => {
         )}
         <div
           className={`diary-paper-scroll ${overviewOpen && view === "day" ? "is-hidden" : ""}`}
+          onTouchStartCapture={handlePinchStart}
+          onTouchMoveCapture={handlePinchMove}
+          onTouchEndCapture={handlePinchEnd}
+          onTouchCancelCapture={handlePinchEnd}
+          onWheel={(event) => {
+            if (!event.ctrlKey) return;
+            event.preventDefault();
+            setZoom((current) => Math.round(Math.min(300, Math.max(40, current * Math.exp(-event.deltaY * 0.002)))));
+          }}
         >
           <div
             ref={paperRef}
@@ -1926,8 +2057,13 @@ export const DiaryWorkspace = () => {
             onPointerUp={end}
             onPointerCancel={end}
           >
-            {page.pieces.map((p) =>
-          p.kind === "ink" ? (
+            {page.pieces.map((p) => {
+              const layerId = p.layerId ?? DEFAULT_LAYER_ID;
+              const layerIndex = pageLayers.findIndex((layer) => layer.id === layerId);
+              const layer = pageLayers[layerIndex] ?? pageLayers[0];
+              if (!layer.visible) return null;
+              const layerZIndex = Math.max(0, layerIndex) * (page.pieces.length + 1) + page.pieces.indexOf(p) + 1;
+              return p.kind === "ink" ? (
                 <svg
                   key={p.id}
                   className="diary-ink"
@@ -1942,9 +2078,9 @@ export const DiaryWorkspace = () => {
                           top: `${(target.y / page.height) * 100}%`,
                           width: `${target.w / 9}%`,
                           height: `${(target.h / page.height) * 100}%`,
-                          zIndex: page.pieces.indexOf(p) + 1,
+                          zIndex: layerZIndex,
                         }
-                      : { zIndex: page.pieces.indexOf(p) + 1 };
+                      : { zIndex: layerZIndex };
                   })()}
                 >
                   <polyline
@@ -1998,7 +2134,7 @@ export const DiaryWorkspace = () => {
                     background: p.background,
                     "--diary-piece-surface": p.background,
                     fontSize: `${p.size / 9}cqw`,
-                    zIndex: page.pieces.indexOf(p) + 1,
+                    zIndex: layerZIndex,
                     pointerEvents: tool === "select" ? "auto" : "none",
                   } as CSSProperties}
                   onPointerDown={(e) => startPiecePress(e, p)}
@@ -2069,8 +2205,8 @@ export const DiaryWorkspace = () => {
                     />
                   )}
                 </article>
-              ),
-            )}
+              );
+            })}
           </div>
           <button
             className="diary-extend"
@@ -2081,22 +2217,45 @@ export const DiaryWorkspace = () => {
           </button>
         </div>
         {layersOpen && (
-          <div className="diary-sticker-tray">
+          <div className="diary-sticker-tray diary-layer-tray">
             <header>
               <strong>레이어 · 위쪽이 앞</strong>
+              <button onClick={addDiaryLayer} aria-label="레이어 추가" title="레이어 추가"><Plus /></button>
               <button onClick={() => setLayersOpen(false)}>닫기</button>
             </header>
-            {[...page.pieces].reverse().map((p) => (
-              <button
-                key={p.id}
-                onClick={() => {
-                  setSelected(p.id);
-                  setLayersOpen(false);
-                }}
-              >
-                {labels[p.kind]} {p.text.slice(0, 12)} {p.locked ? "🔒" : ""}
-              </button>
-            ))}
+            <div className="diary-layer-list">
+              {[...pageLayers].reverse().map((layer, reversedIndex) => {
+                const index = pageLayers.length - reversedIndex - 1;
+                const pieceCount = page.pieces.filter(
+                  (piece) => (piece.layerId ?? DEFAULT_LAYER_ID) === layer.id,
+                ).length;
+                return (
+                  <div key={layer.id} className={`diary-layer-row ${activeLayer.id === layer.id ? "is-active" : ""}`}>
+                    <button
+                      className="diary-layer-select"
+                      aria-pressed={activeLayer.id === layer.id}
+                      onClick={() => setActiveLayerId(layer.id)}
+                    >
+                      <span className="diary-layer-position">{index + 1}</span>
+                      <span>{layer.name}</span>
+                      <small>{pieceCount}</small>
+                    </button>
+                    <div className="diary-layer-actions">
+                      <button aria-label={layer.visible ? "레이어 숨기기" : "레이어 보이기"} title={layer.visible ? "숨기기" : "보이기"} onClick={() => updateDiaryLayer(layer.id, { visible: !layer.visible })}>
+                        {layer.visible ? <Eye /> : <EyeOff />}
+                      </button>
+                      <button aria-label={layer.locked ? "레이어 잠금 해제" : "레이어 잠금"} title={layer.locked ? "잠금 해제" : "잠금"} onClick={() => updateDiaryLayer(layer.id, { locked: !layer.locked })}>
+                        {layer.locked ? <Lock /> : <Unlock />}
+                      </button>
+                      <button aria-label="앞으로 이동" title="앞으로" disabled={index === pageLayers.length - 1} onClick={() => moveDiaryLayer(layer.id, 1)}><ArrowUp /></button>
+                      <button aria-label="뒤로 이동" title="뒤로" disabled={index === 0} onClick={() => moveDiaryLayer(layer.id, -1)}><ArrowDown /></button>
+                      <button aria-label="레이어 삭제" title="삭제" disabled={pageLayers.length <= 1} onClick={() => deleteDiaryLayer(layer.id)}><Trash2 /></button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <small>선택한 레이어에 새로 그리거나 위젯을 추가해요.</small>
           </div>
         )}
         {stickerShelf && (
@@ -2345,11 +2504,10 @@ export const DiaryWorkspace = () => {
           <button aria-expanded={toolPopover === "page"} onClick={() => setToolPopover(toolPopover === "page" ? null : "page")} aria-label="종이와 위젯 설정" title="종이와 위젯 설정"><SlidersHorizontal /></button>
           <button onClick={() => setStickerShelf(!stickerShelf)} aria-label="저장한 스티커" title="저장한 스티커"><Star /></button>
           <button onClick={() => setLayersOpen(!layersOpen)} aria-label="레이어" title="레이어"><Layers /></button>
-          <select aria-label="캔버스 확대" value={zoom} onChange={(event) => setZoom(Number(event.target.value))}>
-            <option value={100}>100%</option>
-            <option value={150}>150%</option>
-            <option value={200}>200%</option>
-          </select>
+          <label className="diary-zoom-control">
+            <span>{zoom}%</span>
+            <input aria-label="캔버스 확대" type="range" min="40" max="300" step="1" value={zoom} onChange={(event) => setZoom(Number(event.target.value))} />
+          </label>
           </div>
         </div>
         <input
