@@ -129,7 +129,7 @@ const makeDefaultLayer = (): DiaryLayer => ({
   visible: true,
   locked: false,
 });
-const blank = (): Page => ({ pieces: [], layers: [makeDefaultLayer()], paper: "grid", height: 900 });
+const blank = (): Page => ({ pieces: [], layers: [makeDefaultLayer()], paper: "plain", height: 900 });
 const dailyPageKey = (date: string, index: number) =>
   index === 0 ? date : `${date}::${index + 1}`;
 const dailyPageDates = (book: Book, date: string) =>
