@@ -14,6 +14,7 @@ import {
   ArrowUp,
   Brush,
   Check,
+  Cloud,
   ChevronLeft,
   ChevronRight,
   ChevronUp,
@@ -49,6 +50,7 @@ import {
   Type,
   Undo2,
   Unlock,
+  WandSparkles,
   X,
 } from "lucide-react";
 import { createPortal } from "react-dom";
@@ -449,7 +451,7 @@ export const DiaryWorkspace = () => {
   const [selected, setSelected] = useState<string | null>(null);
   const [multiSelected, setMultiSelected] = useState<string[]>([]);
   const [tool, setTool] = useState<"select" | "pen" | "eraser">("select");
-  const [toolPopover, setToolPopover] = useState<"pen" | "highlighter" | "brush" | "eraser" | "page" | null>(null);
+  const [toolPopover, setToolPopover] = useState<"pen" | "highlighter" | "brush" | "effects" | "eraser" | "page" | null>(null);
   const [handwritingTarget, setHandwritingTarget] = useState<string | null>(null);
   const [arrangeMode, setArrangeMode] = useState(false);
   const [tray, setTray] = useState(false);
@@ -1176,7 +1178,7 @@ export const DiaryWorkspace = () => {
       color,
       style: brushType,
       opacity:
-        brushType === "highlighter" || brushType === "straight" || brushType === "watercolor"
+        ["highlighter", "straight", "watercolor", "fluff", "3dbrush"].includes(brushType)
           ? opacity
           : 1,
       cap,
@@ -2345,7 +2347,7 @@ export const DiaryWorkspace = () => {
               const inkPoints = p.points ?? [];
               const inkCenterline = inkPoints.map(([x, y]) => `${x},${y}`).join(" ");
               const smoothInkCenterline = makeSmoothCenterlinePath(inkPoints);
-              const inkOutline = p.kind !== "ink" || p.style === "highlighter" || p.style === "straight"
+              const inkOutline = p.kind !== "ink" || ["highlighter", "straight", "fluff", "3dbrush"].includes(p.style)
                 ? []
                 : getStroke(inkPoints, {
                     size: p.size,
@@ -2388,7 +2390,19 @@ export const DiaryWorkspace = () => {
                         };
                   })()}
                 >
-                  {(p.style === "pastel" || p.style === "pencil" || isWash) && <defs>
+                  {(p.style === "pastel" || p.style === "pencil" || isWash || p.style === "fluff" || p.style === "3dbrush") && <defs>
+                    {p.style === "fluff" && <filter id={`diary-fluff-${p.id}`} x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.055 0.09" numOctaves="2" seed="5" result="cloud-tooth" />
+                      <feDisplacementMap in="SourceGraphic" in2="cloud-tooth" scale={Math.max(0.8, p.size * 0.48)} xChannelSelector="R" yChannelSelector="G" result="puffy-edge" />
+                      <feGaussianBlur in="puffy-edge" stdDeviation={Math.max(0.12, p.size * 0.035)} />
+                    </filter>}
+                    {p.style === "3dbrush" && <filter id={`diary-3d-${p.id}`} x="-30%" y="-30%" width="160%" height="160%" colorInterpolationFilters="sRGB">
+                      <feGaussianBlur in="SourceAlpha" stdDeviation={Math.max(0.5, p.size * 0.16)} result="tube-shadow-blur" />
+                      <feOffset in="tube-shadow-blur" dx="0" dy={Math.max(0.5, p.size * 0.18)} result="tube-shadow-offset" />
+                      <feFlood floodColor="#25202a" floodOpacity="0.32" result="tube-shadow-color" />
+                      <feComposite in="tube-shadow-color" in2="tube-shadow-offset" operator="in" result="tube-shadow" />
+                      <feMerge><feMergeNode in="tube-shadow" /><feMergeNode in="SourceGraphic" /></feMerge>
+                    </filter>}
                     {p.style === "pencil" && <filter id={`diary-pencil-${p.id}`} x="-12%" y="-12%" width="124%" height="124%" colorInterpolationFilters="sRGB">
                       <feTurbulence type="fractalNoise" baseFrequency="0.12 0.24" numOctaves="3" seed="12" result="graphite-grain" />
                       <feDisplacementMap in="SourceGraphic" in2="graphite-grain" scale={Math.max(0.2, p.size * 0.025)} xChannelSelector="R" yChannelSelector="G" result="graphite-edge" />
@@ -2409,7 +2423,13 @@ export const DiaryWorkspace = () => {
                       <feComposite in="wax-edge" in2="tooth-mask" operator="in" />
                     </filter>}
                   </defs>}
-                  {(p.style === "highlighter" || p.style === "straight") ? (
+                  {p.style === "fluff" ? <g style={{ pointerEvents: tool === "eraser" ? "stroke" : "none" }} onPointerDown={(e) => eraseInkPointer(e, p)}>
+                    <path d={smoothInkCenterline} fill="none" stroke={p.color} strokeWidth={p.size * 2.6} strokeLinecap="round" strokeLinejoin="round" opacity={p.opacity ?? 1} filter={`url(#diary-fluff-${p.id})`} />
+                    <path d={smoothInkCenterline} fill="none" stroke={page.dark ? "#252627" : page.paperColor ?? "#ffffff"} strokeWidth={p.size * 1.15} strokeLinecap="round" strokeLinejoin="round" opacity="0.94" />
+                  </g> : p.style === "3dbrush" ? <g style={{ pointerEvents: tool === "eraser" ? "stroke" : "none" }} onPointerDown={(e) => eraseInkPointer(e, p)}>
+                    <path d={smoothInkCenterline} fill="none" stroke={p.color} strokeWidth={p.size * 2.15} strokeLinecap="round" strokeLinejoin="round" opacity={p.opacity ?? 1} filter={`url(#diary-3d-${p.id})`} />
+                    <path d={smoothInkCenterline} transform={`translate(${-p.size * 0.13} ${-p.size * 0.2})`} fill="none" stroke="#ffffff" strokeWidth={Math.max(0.8, p.size * 0.28)} strokeLinecap="round" strokeLinejoin="round" opacity="0.48" />
+                  </g> : (p.style === "highlighter" || p.style === "straight") ? (
                     p.style === "straight" ? <polyline
                       points={inkCenterline}
                       stroke={p.color}
@@ -2698,18 +2718,20 @@ export const DiaryWorkspace = () => {
             <div className={`diary-tool-popover diary-${toolPopover}-popover`} role="group" aria-label={`${toolPopover} 설정`}>
               <div className="diary-popover-head">
                 <strong aria-hidden="true">
-                  {toolPopover === "pen" ? <Pencil /> : toolPopover === "highlighter" ? <Highlighter /> : toolPopover === "brush" ? <Brush /> : toolPopover === "eraser" ? <Eraser /> : <SlidersHorizontal />}
+                  {toolPopover === "pen" ? <Pencil /> : toolPopover === "highlighter" ? <Highlighter /> : toolPopover === "brush" ? <Brush /> : toolPopover === "effects" ? <WandSparkles /> : toolPopover === "eraser" ? <Eraser /> : <SlidersHorizontal />}
                 </strong>
                 <button aria-label="설정 닫기" onClick={() => setToolPopover(null)}><X /></button>
               </div>
-              {(["pen", "highlighter", "brush"] as const).includes(toolPopover as "pen" | "highlighter" | "brush") && (
+              {(["pen", "highlighter", "brush", "effects"] as const).includes(toolPopover as "pen" | "highlighter" | "brush" | "effects") && (
                 <>
                   <div className="diary-brush-types">
                     {(toolPopover === "pen"
                       ? [["pen", PenTool, "펜"], ["pencil", Pencil, "연필"]] as const
                       : toolPopover === "highlighter"
                       ? [["highlighter", Highlighter, "자유형 형광펜"], ["straight", Minus, "직선 형광펜"]] as const
-                        : [["pastel", Brush, "오일 파스텔"], ["watercolor", Droplets, "워터컬러 브러시"]] as const
+                        : toolPopover === "brush"
+                          ? [["pastel", Brush, "오일 파스텔"], ["watercolor", Droplets, "워터컬러 브러시"]] as const
+                          : [["fluff", Cloud, "솜털 효과"], ["3dbrush", WandSparkles, "입체 브러쉬"]] as const
                     ).map(([type, Icon, label]) => (
                       <button
                         key={type}
@@ -2733,12 +2755,12 @@ export const DiaryWorkspace = () => {
                     {toolPopover !== "highlighter" && (
                       <button aria-label="필압" title="필압" aria-pressed={pressure} onClick={() => setPressure(!pressure)}><PencilLine /></button>
                     )}
-                    {toolPopover !== "brush" && <>
+                    {toolPopover !== "brush" && toolPopover !== "effects" && <>
                       <button aria-label="둥근 끝" title="둥근 끝" aria-pressed={cap === "round"} onClick={() => setCap("round")}><Circle /></button>
                       <button aria-label="네모 끝" title="네모 끝" aria-pressed={cap === "butt"} onClick={() => setCap("butt")}><Square /></button>
                     </>}
                     {toolPopover !== "pen" && (
-                      <input aria-label={toolPopover === "brush" ? "브러시 투명도" : "형광펜 투명도"} title="투명도" type="range" min="0.05" max="1" step="0.05" value={opacity} onChange={(event) => setOpacity(Number(event.target.value))} />
+                      <input aria-label={toolPopover === "brush" ? "브러시 투명도" : toolPopover === "effects" ? "효과 투명도" : "형광펜 투명도"} title="투명도" type="range" min="0.05" max="1" step="0.05" value={opacity} onChange={(event) => setOpacity(Number(event.target.value))} />
                     )}
                   </div>
                 </>
@@ -2827,6 +2849,16 @@ export const DiaryWorkspace = () => {
             setToolPopover(active ? (toolPopover === "brush" ? null : "brush") : null);
           }} aria-label="붓" title="붓">
             <Brush />
+          </button>
+          <button aria-pressed={tool === "pen" && ["fluff", "3dbrush"].includes(brushType)} aria-expanded={toolPopover === "effects"} onClick={() => {
+            const active = tool === "pen" && ["fluff", "3dbrush"].includes(brushType);
+            setArrangeMode(false);
+            setTool("pen");
+            setSelected(null);
+            setBrushType((current) => ["fluff", "3dbrush"].includes(current) ? current : "fluff");
+            setToolPopover(active ? (toolPopover === "effects" ? null : "effects") : "effects");
+          }} aria-label="효과 브러쉬" title="효과 브러쉬">
+            <WandSparkles />
           </button>
           </div>
           <button aria-pressed={tool === "eraser"} aria-expanded={toolPopover === "eraser"} onClick={() => {
