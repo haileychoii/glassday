@@ -2363,7 +2363,6 @@ export const DiaryWorkspace = () => {
                   });
               const inkPath = makeSmoothStrokePath(inkOutline);
               const isWash = p.style === "watercolor";
-              const isTextureBrush = p.style === "pastel" || p.style === "pencil";
               return p.kind === "ink" ? (
                 <svg
                   key={p.id}
@@ -2417,9 +2416,9 @@ export const DiaryWorkspace = () => {
                       <feComposite in="soft-wash" in2="paper-grain-mask" operator="in" />
                     </filter>}
                     {p.style === "pastel" && <filter id={`diary-crayon-${p.id}`} x="-8%" y="-8%" width="116%" height="116%" colorInterpolationFilters="sRGB">
-                      <feTurbulence type="fractalNoise" baseFrequency="0.09 0.42" numOctaves="2" seed="4" result="paper-tooth" />
-                      <feDisplacementMap in="SourceGraphic" in2="paper-tooth" scale={p.size * 0.34} xChannelSelector="R" yChannelSelector="G" result="wax-edge" />
-                      <feColorMatrix in="paper-tooth" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.32 0 0 0 0.62" result="tooth-mask" />
+                      <feTurbulence type="fractalNoise" baseFrequency="0.55 0.8" numOctaves="3" seed="4" result="paper-tooth" />
+                      <feDisplacementMap in="SourceGraphic" in2="paper-tooth" scale={Math.max(0.4, p.size * 0.14)} xChannelSelector="R" yChannelSelector="G" result="wax-edge" />
+                      <feColorMatrix in="paper-tooth" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0 0 0 0.02" result="tooth-mask" />
                       <feComposite in="wax-edge" in2="tooth-mask" operator="in" />
                     </filter>}
                   </defs>}
@@ -2453,6 +2452,7 @@ export const DiaryWorkspace = () => {
                     />
                   ) : <>
                     {isWash && <path d={inkPath} fill={p.color} opacity={(p.opacity ?? 1) * 0.22} filter={`url(#diary-watercolor-${p.id})`} style={{ mixBlendMode: "multiply" }} />}
+                    {p.style === "pastel" && <path d={inkPath} fill={p.color} opacity="0.18" />}
                     <path
                       d={inkPath}
                       fill={p.color}
@@ -2461,18 +2461,6 @@ export const DiaryWorkspace = () => {
                       style={{ ...(isWash ? { mixBlendMode: "multiply" as const } : {}), pointerEvents: tool === "eraser" ? "visiblePainted" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
                       onPointerDown={(e) => eraseInkPointer(e, p)}
                     />
-                    {p.style === "pastel" && isTextureBrush && <polyline
-                      points={inkCenterline}
-                      stroke={p.color}
-                      strokeWidth={Math.max(0.6, p.size * (p.style === "pastel" ? 0.72 : 0.28))}
-                      opacity={p.style === "pastel" ? 0.48 : 0.7}
-                      strokeDasharray="2.2 1.1 0.7 1.8 1.4 0.9"
-                      fill="none"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      style={{ pointerEvents: tool === "eraser" ? "stroke" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
-                      onPointerDown={(e) => eraseInkPointer(e, p)}
-                    />}
                   </>}
                   <title>{p.style}</title>
                 </svg>
