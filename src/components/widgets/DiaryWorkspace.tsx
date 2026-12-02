@@ -25,6 +25,7 @@ import {
   Droplets,
   Eye,
   EyeOff,
+  Grip,
   Highlighter,
   ImagePlus,
   Layers,
@@ -47,6 +48,7 @@ import {
   Unlock,
   X,
 } from "lucide-react";
+import { createPortal } from "react-dom";
 import { getStroke } from "perfect-freehand";
 import { useDashboardData } from "../../context/DashboardDataContext";
 import { DiaryImageEditor } from "./DiaryImageEditor";
@@ -99,6 +101,7 @@ type Piece = {
   layerId?: string;
 };
 type DiaryLayer = { id: string; name: string; visible: boolean; locked: boolean };
+type ToolDock = "top" | "bottom" | "left" | "right";
 
 const makeSmoothStrokePath = (points: number[][]) => {
   if (points.length < 3) return points.length ? `M ${points.map(([x, y]) => `${x} ${y}`).join(" L ")} Z` : "";
@@ -423,6 +426,19 @@ export const DiaryWorkspace = () => {
   const zoomIsLocked = zoomLocked || tool !== "select";
   const [view, setView] = useState<"day" | "week" | "month">("day");
   const [calendarOpen, setCalendarOpen] = useState(true);
+  const { value: toolDock, setValue: setToolDock } = useLocalStorage<ToolDock>(
+    "glassday.diary.tool-dock.v1",
+    "top",
+  );
+  const [toolMounts, setToolMounts] = useState<Record<ToolDock, HTMLDivElement | null>>({
+    top: null,
+    bottom: null,
+    left: null,
+    right: null,
+  });
+  const [toolSidePosition, setToolSidePosition] = useState<{ left: number; top: number } | null>(null);
+  const studioRef = useRef<HTMLDivElement>(null);
+  const toolDragPointer = useRef<number | null>(null);
   const [brushType, setBrushType] = useState("pen");
   const [pressure, setPressure] = useState(true);
   const [opacity, setOpacity] = useState(0.72);
@@ -820,6 +836,75 @@ export const DiaryWorkspace = () => {
     context.globalAlpha = 1;
     liveInkPoint.current = [x, y];
   };
+  const updateToolSidePosition = () => {
+    if (!studioRef.current || !paperRef.current) return;
+    const studioBounds = studioRef.current.getBoundingClientRect();
+    const paperBounds = paperRef.current.getBoundingClientRect();
+    setToolSidePosition({
+      left: toolDock === "left"
+        ? Math.max(0, paperBounds.left - studioBounds.left - 100)
+        : paperBounds.right - studioBounds.left + 12,
+      top: Math.max(0, paperBounds.top - studioBounds.top + 8),
+    });
+  };
+  const startToolDockDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    toolDragPointer.current = event.pointerId;
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const finishToolDockDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (toolDragPointer.current !== event.pointerId || !studioRef.current || !paperRef.current) return;
+    toolDragPointer.current = null;
+    const studioBounds = studioRef.current.getBoundingClientRect();
+    const paperBounds = paperRef.current.getBoundingClientRect();
+    const distances: Array<{ dock: ToolDock; distance: number }> = [
+      { dock: "left", distance: Math.abs(event.clientX - studioBounds.left) },
+      { dock: "right", distance: Math.abs(studioBounds.right - event.clientX) },
+      { dock: "top", distance: Math.abs(event.clientY - studioBounds.top) },
+      { dock: "bottom", distance: Math.abs(studioBounds.bottom - event.clientY) },
+    ];
+    distances.sort((a, b) => a.distance - b.distance);
+    const nearest = distances[0].dock;
+    const leftSpace = paperBounds.left - studioBounds.left;
+    const rightSpace = studioBounds.right - paperBounds.right;
+    const nextDock = nearest === "left" && leftSpace >= 112
+      ? "left"
+      : nearest === "right" && rightSpace >= 112
+        ? "right"
+        : nearest === "bottom"
+          ? "bottom"
+          : "top";
+    setToolDock(nextDock);
+    if (nextDock === "left" || nextDock === "right") {
+      setToolSidePosition({
+        left: nextDock === "left"
+          ? Math.max(0, paperBounds.left - studioBounds.left - 100)
+          : paperBounds.right - studioBounds.left + 12,
+        top: Math.max(0, paperBounds.top - studioBounds.top + 8),
+      });
+    }
+  };
+  useEffect(() => {
+    if (toolDock !== "left" && toolDock !== "right") return;
+    const reposition = () => {
+      if (!studioRef.current || !paperRef.current) return;
+      const studioBounds = studioRef.current.getBoundingClientRect();
+      const paperBounds = paperRef.current.getBoundingClientRect();
+      const gap = toolDock === "left"
+        ? paperBounds.left - studioBounds.left
+        : studioBounds.right - paperBounds.right;
+      if (gap < 112) {
+        setToolDock("top");
+        setToolSidePosition(null);
+      } else {
+        updateToolSidePosition();
+      }
+    };
+    reposition();
+    window.addEventListener("resize", reposition);
+    return () => window.removeEventListener("resize", reposition);
+  }, [toolDock, zoom]);
   const eraseInkPointer = (event: ReactPointerEvent<SVGElement>, piece: Piece) => {
     if (
       tool !== "eraser" ||
@@ -1794,7 +1879,7 @@ export const DiaryWorkspace = () => {
             ))}
         </div>
       </div>
-      <div className="diary-studio">
+      <div className="diary-studio" ref={studioRef}>
         <nav className="diary-view-nav" aria-label="다이어리 보기">
           <button
             className="diary-calendar-toggle"
@@ -1829,6 +1914,16 @@ export const DiaryWorkspace = () => {
             title="위젯 추가"
           ><Plus /></button>
         </nav>
+        {(["top", "left", "right"] as const).map((dock) => (
+          <div
+            key={dock}
+            ref={(node) => {
+              if (node) setToolMounts((current) => current[dock] ? current : { ...current, [dock]: node });
+            }}
+            className={`diary-tool-mount diary-tool-mount--${dock}${toolDock === dock ? " is-active" : ""}`}
+            style={(dock === "left" || dock === "right") && toolSidePosition ? { left: `${toolSidePosition.left}px`, top: `${toolSidePosition.top}px` } : undefined}
+          />
+        ))}
         <header className="diary-page-header">
           <button
             className="diary-page-previous"
@@ -2470,7 +2565,13 @@ export const DiaryWorkspace = () => {
             </div>
           </div>
         )}
-        <div className="diary-tools-shell">
+        <div
+          ref={(node) => {
+            if (node) setToolMounts((current) => current.bottom ? current : { ...current, bottom: node });
+          }}
+          className={`diary-tool-mount diary-tool-mount--bottom${toolDock === "bottom" ? " is-active" : ""}`}
+        />
+        {toolMounts[toolDock] && createPortal(<div className="diary-tools-shell">
           {toolPopover && (
             <div className={`diary-tool-popover diary-${toolPopover}-popover`} role="group" aria-label={`${toolPopover} 설정`}>
               <div className="diary-popover-head">
@@ -2556,6 +2657,14 @@ export const DiaryWorkspace = () => {
             </div>
           )}
           <div className="diary-tools" role="toolbar" aria-label="다꾸 도구">
+          <button
+            className="diary-toolbar-grip"
+            aria-label="도구막대 이동"
+            title="드래그해서 도구막대 이동"
+            onPointerDown={startToolDockDrag}
+            onPointerUp={finishToolDockDrag}
+            onPointerCancel={finishToolDockDrag}
+          ><Grip /></button>
           <button aria-label={arrangeMode ? "배치 완료" : "위젯 배치 편집"} aria-pressed={arrangeMode} title={arrangeMode ? "배치 완료" : "위젯 배치 편집"} onClick={() => {
             setArrangeMode(!arrangeMode);
             if (arrangeMode) { setMultiSelected([]); setSelected(null); }
@@ -2623,7 +2732,7 @@ export const DiaryWorkspace = () => {
             <input aria-label="캔버스 확대" type="range" min="40" max="300" step="1" value={zoom} disabled={zoomIsLocked} onChange={(event) => setZoom(Number(event.target.value))} />
           </label>
           </div>
-        </div>
+        </div>, toolMounts[toolDock])}
         <input
           ref={fileRef}
           type="file"
