@@ -824,11 +824,12 @@
   height: 25px;
 }
 .diary-tool-popover {
-  position: relative;
+  position: absolute;
   z-index: 80;
-  left: auto;
+  left: 50%;
+  top: calc(100% + 8px);
   bottom: auto;
-  margin: 0 auto 8px;
+  margin: 0;
   width: max-content;
   max-width: min(94vw, 440px);
   padding: 10px;
@@ -837,7 +838,7 @@
   background: hsl(var(--card));
   color: hsl(var(--foreground));
   box-shadow: 0 10px 34px #17171c26;
-  transform: none;
+  transform: translateX(-50%);
 }
 .diary-popover-head {
   display: flex;

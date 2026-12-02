@@ -31,6 +31,7 @@ import {
   Layers,
   Lock,
   Menu,
+  Minus,
   MousePointer2,
   Music2,
   Pencil,
@@ -2651,7 +2652,7 @@ export const DiaryWorkspace = () => {
                     {(toolPopover === "pen"
                       ? [["pen", PenTool, "펜"], ["pencil", Pencil, "연필"]] as const
                       : toolPopover === "highlighter"
-                      ? [["highlighter", Highlighter, "형광펜"]] as const
+                      ? [["highlighter", Highlighter, "자유형 형광펜"], ["straight", Minus, "직선 형광펜"]] as const
                         : [["pastel", Brush, "오일 파스텔"], ["watercolor", Droplets, "워터컬러 브러시"]] as const
                     ).map(([type, Icon, label]) => (
                       <button
@@ -2662,7 +2663,6 @@ export const DiaryWorkspace = () => {
                         onClick={() => {
                           setBrushType(type);
                           setTool("pen");
-                          setToolPopover(null);
                         }}
                       ><Icon /></button>
                     ))}
