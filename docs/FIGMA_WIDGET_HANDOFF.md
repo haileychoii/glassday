@@ -68,17 +68,13 @@ styles/widgets/*.css → 각 위젯 내부 콘텐츠와 동작 상태
 
 ## 3. Figma 파일 구성
 
-무료 Starter 플랜 기준으로 **Figma Design 파일 하나, 페이지 세 개** 안에서 작업한다. 큰 분류는 페이지로 나누고, 페이지 안의 `Section`으로 Cover/Foundations/위젯/상태를 구획한다. Cover나 테마마다 페이지를 따로 만들지 않는다.
+새 템플릿이나 Figma 파일을 만들 필요 없다. 사용자가 이미 만든 Variables와 Components가 작업의 기준이다. 기존 Figma 파일과 현재 페이지를 유지하고, 아래 분류는 새 페이지를 늘리는 지시가 아니라 기존 페이지 안의 `Section` 이름 제안으로만 사용한다. 페이지 수 제한에 걸리면 페이지를 추가하지 말고 기존 페이지의 Section을 재배치한다.
 
-| 페이지 | 구성 |
+| 기존 페이지에서 사용할 Section 분류 제안 | 담을 내용 |
 |---|---|
-| `01 Foundations + Components` | `00 Cover & Scope`, `01 Tokens`, `02 Text/Effects`, `03 Base Components`, `04 Widget Frame` 섹션 |
-| `02 Desktop Widget + Themes` | `00 Wide Web`, `01 Desktop Widget 720x540`, `02 Widget Library`, `03 Theme Board` 섹션. Theme Board에는 같은 화면을 7개 테마로 나란히 배치 |
-| `03 Mobile + Diary + QA` | `00 Mobile`, `01 Diary Canvas`, `02 Responsive QA`, `03 Handoff` 섹션 |
-
-Figma 공식 도움말 기준 Starter 파일은 파일당 최대 3페이지이며, Starter 팀 폴더에는 Figma Design/Sites 파일을 합쳐 3개까지 둘 수 있다. Draft 파일은 무제한이지만, 컴포넌트와 변수를 한곳에서 재사용하기 쉽도록 Glassday는 우선 **한 파일 안에서 세 페이지**를 쓰는 구성을 권장한다. Starter에서는 라이브러리 publish가 안 되므로 Foundations/Components를 별도 파일로 떼면 여러 파일의 자산을 자동 동기화할 수 없다.
-
-이 제한은 플랜 업데이트에 따라 바뀔 수 있다. 확인일은 `2026-12-03`이며, 새 파일을 만들기 전에 [Starter 페이지 제한](https://help.figma.com/hc/en-us/articles/360038511293-Create-and-manage-pages)과 [Starter 플랜 개요](https://help.figma.com/hc/en-us/articles/13838684089751-Starter-plan-overview)를 다시 확인한다.
+| `Foundations + Components` | `Tokens`, `Text/Effects`, 이미 만든 Base Components, Widget Frame |
+| `Desktop Widget + Themes` | `Wide Web`, `Desktop Widget 720x540`, Widget Library, Theme Board. Theme Board에는 같은 화면을 테마별로 나란히 배치 |
+| `Mobile + Diary + QA` | Mobile, Diary Canvas, Responsive QA, Handoff |
 
 **기준 Frame**: `Web Dashboard / 1440 × 900`은 넓은 웹 비교용, `Desktop Widget / 720 × 540`은 Tauri와 WinUI의 기본 창 크기, `Mobile / 390 × 844`는 모바일 비교용이다. Desktop Widget의 720×540은 `layout-modes.css`, Tauri 창 설정, WinUI 시작 창의 공통 기준이다. 네이티브 창은 사용자가 이후 크기를 조절할 수 있으므로 `Desktop Widget / Compact`에 더 작은 창도 추가해 넘침과 스크롤을 검사한다.
 
@@ -86,15 +82,15 @@ Figma 공식 도움말 기준 Starter 파일은 파일당 최대 3페이지이�
 
 ## 4. Figma에서 먼저 만들 순서와 이름 규칙
 
-화면을 바로 그리기 전에 Figma 파일의 Foundations와 재사용 요소를 먼저 준비한다. 아래 순서는 **Figma 제작 절차 제안**이며, 실제 앱 코드를 Figma가 자동 생성한다는 의미는 아니다. 모든 자산은 위 세 페이지 안에 놓고, 페이지를 늘리는 대신 Sections로 묶는다.
+이미 Foundations, Variables, Components를 만들었다면 다시 만들지 않는다. 아래 순서는 **기존 자산을 코드와 대조하고 화면을 조립하는 절차**다. Figma 화면은 코드를 자동 생성하거나 양방향 동기화하지 않으므로, 각 디자인 자산의 Description에 코드 연결을 남긴다. 모든 작업은 현재 파일과 기존 페이지 안에서 한다.
 
-1. **Pages와 기준 Frame**: 페이지를 위 표처럼 만들고 `App / Desktop Widget / 720x540 / Glass Dark` 같은 검토용 screen frame을 만든다.
-2. **Color Variables**: Starter에서는 Variable modes를 쓸 수 없으므로 7개 테마를 각각 다른 의미 변수 그룹으로 만든다. 이름은 `theme/pastel/surface/widget`, `theme/glass-dark/surface/widget`, `theme/aurora/text/primary`처럼 테마 ID와 의미 역할을 함께 넣는다.
-3. **Spacing/Size Variables**: `Spacing`, `Size`, `Radius` collections를 만들고 CSS token을 Variable description에 연결한다. Viewport 전용 값은 Desktop/Mobile로 구분한다.
-4. **Text Styles와 Effect Styles**: 타이포그래피는 Text Styles, blur/shadow 등 효과는 Effect Styles로 만든다. 공통 텍스트/효과는 공통 스타일을 쓰고, 테마별로 달라지는 색/효과는 해당 `theme/{theme-id}/...` 자산에 둔다.
-5. **Base Components**: 버튼, 입력, icon slot, badge, empty state 등 반복 단위를 component로 만든다.
-6. **Widget Components**: 공통 `Widget / Frame`을 만든 다음 실제 위젯 body를 slot으로 연결한다. state와 responsive 차이는 variants로 분리한다.
-7. **Screens**: 준비한 components, variables, styles를 세 페이지의 Sections에 조립한다. Starter에서는 Theme mode 전환을 전제로 하지 말고, Theme Board의 각 비교 프레임에 해당 테마 변수를 적용한다.
+1. **기존 페이지와 기준 Frame**: 페이지를 추가하지 말고 현재 파일에서 필요한 Section만 사용한다. `App / Desktop Widget / 720x540 / Glass Dark` 같은 검토용 screen frame을 기존 위치에 둔다.
+2. **Color Variables**: 이미 만든 Color Variables를 재사용하고 코드 token 및 실제 사용 위치를 Description에 연결한다. 누락된 색만 추가한다. 이름은 `theme/{theme-id}/color/{role}` 규칙을 따른다.
+3. **Spacing/Size Variables**: 기존 collections부터 확인한다. 코드에서 쓰는 token 중 빠진 것만 추가하고, Viewport별 값이 실제로 다를 때만 Desktop/Mobile을 분리한다.
+4. **Text Styles와 Effect Styles**: 이미 만든 Text/Effect Styles를 코드값과 대조한다. 빠진 스타일만 추가하고, blur/shadow 값과 테마별 적용 위치를 Description에 기록한다.
+5. **Base Components**: 이미 만든 버튼, 입력, icon slot, badge, empty state를 먼저 재사용한다. 중복 component는 만들지 않는다.
+6. **Widget Components**: 기존 `Widget / Frame`을 기준으로 실제 위젯 body를 연결한다. 빠진 상태 variant만 추가한다.
+7. **Screens**: 현재 파일의 페이지와 Sections 안에 기존 components, variables, styles를 조립한다. Theme Board에서는 같은 프레임에 기존 테마 변수를 적용해 비교한다.
 
 ### 이름 규칙
 
@@ -102,7 +98,7 @@ Figma 이름은 slash(`/`)를 사용해 Assets 패널에서 계층화한다. Fig
 
 | Figma 자산 | 권장 이름 | Description에 기록 |
 |---|---|---|
-| Color variable | `theme/pastel/surface/widget`, `theme/glass-dark/text/primary`, `theme/aurora/border/default`, `theme/pixel-desk/accent/primary` | Theme CSS 파일 및 실제 사용 token/selector |
+| Color variable | `theme/pastel/color/surface-widget`, `theme/glass-dark/color/text-primary`, `theme/aurora/color/border-default`, `theme/pixel-desk/color/accent` | Theme CSS 파일, CSS token, 적용되는 컴포넌트/selector, HEX와 RGBA |
 | Spacing variable | `space/widget/outer-gap`, `space/widget/frame-inset`, `space/widget/header-gap` | `--gd-*` CSS variable, Desktop/Mobile 구분 |
 | Radius variable | `radius/app`, `radius/widget`, `radius/card`, `radius/control` | `--gd-radius-*`, Pixel Desk의 0px 예외 |
 | Text style | `type/widget/title`, `type/widget/subtitle`, `type/section/title`, `type/body/default` | 크기, 굵기, 행간 및 대응 CSS token |
@@ -110,9 +106,37 @@ Figma 이름은 slash(`/`)를 사용해 Assets 패널에서 계층화한다. Fig
 | Component | `Widget/Frame`, `Widget/Calendar`, `Widget/Money`, `Control/Icon Button`, `Navigation/Workspace Item` | TSX 경로와 CSS 경로 |
 | Screen frame | `App/Desktop Widget/720x540/Glass Dark`, `App/Mobile/390x844/Pink Diary` | 코드 구현/제안 구분, 상태, 테스트 조건 |
 
-색상은 사용자가 제안한 `theme/...` 경로로 의미별 그룹을 만들되, Starter에서는 modes가 없으므로 테마 ID를 경로에 포함한다. 예: `theme/pastel/surface/widget`, `theme/retro/surface/widget`. 같은 의미 변수들을 일곱 세트로 만들어 한 화면에서 비교하고, 임시 시안색은 `proposal/` 접두어를 붙여 코드에 이미 있는 값처럼 혼동하지 않게 한다. Starter에서는 변수와 컴포넌트를 현재 파일 안에서 재사용할 수 있지만, 다른 파일로 publish해 라이브러리처럼 동기화할 수는 없다.
+색상 이름은 `theme/{theme-id}/color/{semantic-role}`로 통일한다. 예: `theme/mac-core/color/accent`, `theme/glass-dark/color/text-primary`, `theme/pink-diary/color/surface-widget`. 기존 변수 이름이 있으면 먼저 현재 이름을 확인하고 그대로 연결한다. 임시 시안색은 `proposal/` 접두어를 붙여 현재 코드값과 혼동하지 않는다.
 
-CSS 색의 실제 소유 파일은 `src/styles/themes/[theme].css`, `src/styles/themes/*-surfaces.css` 및 연결된 테마 override다. `theme/{theme-id}/surface/widget`은 **Figma 변수 명명 규칙**이고 CSS에 같은 이름의 custom property가 이미 있다는 뜻은 아니다. Description에서 실제 `--gd-*` token 또는 selector를 찾아 연결한다.
+CSS 색의 실제 소유 파일은 `src/styles/themes/[theme].css`, `src/styles/themes/*-surfaces.css` 및 연결된 테마 override다. `theme/{theme-id}/color/{role}`은 **Figma 변수 이름**이고 CSS custom property와 동일한 이름이라는 뜻은 아니다. 아래 매핑표의 Description에 실제 CSS token/selector를 연결한다.
+
+### Color 값 표기와 코드 연결
+
+색상 variable 한 개마다 코드 연결과 표현값을 같이 기록한다. 불투명 색상은 **6자리 HEX `#RRGGBB`**, 투명도가 있으면 **8자리 HEX `#RRGGBBAA`**와 CSS **`rgba(R, G, B, A)`**를 함께 적는다. `AA`는 알파를 16진수 바이트로 표기한 값이고, `A`는 `0`(완전 투명)부터 `1`(불투명)까지의 소수다. 예: 흰색 15% 불투명은 `#FFFFFF` + Figma Opacity `15%`, `#FFFFFF26`, `rgba(255, 255, 255, 0.15)`. Figma variable은 HEX와 Opacity field로 입력하고 Description에는 CSS RGBA도 남긴다.
+
+그라데이션처럼 색 정지점이 여러 개면 각 정지점을 별도 행/변수로 기록한다. 색 변수에는 단색과 알파만 넣고, 그라데이션 각도·정지점 위치·blur는 Effect/Gradient style과 Description으로 구분한다. CSS가 HSL로 정의한 값은 원본 HSL도 함께 남긴다. 아래 HEX/RGBA는 해당 HSL을 sRGB로 환산한 표기이며, 구현값은 CSS 원본을 기준으로 한다.
+
+| Figma Variable 이름 | CSS 원본/사용 위치 | 역할 | CSS 원본값 | HEX (`#RRGGBB`) | HEX + alpha (`#RRGGBBAA`) | RGBA (`rgba(R, G, B, A)`) |
+|---|---|---|---|---|---|---|
+| `theme/pastel/color/accent` | `src/styles/base.css` `--primary`; 공통 활성 버튼/선택 상태 | 기본 파스텔 강조색 | `337 68% 58%` (HSL) | `#DD4B83` | `#DD4B83FF` | `rgba(221, 75, 131, 1)` |
+| `theme/glass-light/color/accent` | `src/styles/themes/glass-light.css` `--primary`; Glass Light의 공통 강조색 | 밝은 유리 테마 강조색 | `337 68% 58%` (HSL) | `#DD4B83` | `#DD4B83FF` | `rgba(221, 75, 131, 1)` |
+| `theme/glass-light/color/app-backdrop` | `src/styles/themes/glass-light.css` `--gd-app-bg`; `.app-shell-surface` 재질 토큰 | 앱 셸 유리의 흰색 tint | `rgb(255 255 255 / 0.15)` | `#FFFFFF` | `#FFFFFF26` | `rgba(255, 255, 255, 0.15)` |
+| `theme/glass-light/color/widget-surface` | 같은 파일 `--gd-surface-bg`; `widget-system.css`의 공통 위젯 프레임 | 위젯 표면의 유리 tint | 흰색 gradient stops `0.12`, `0.06` | `#FFFFFF` | `#FFFFFF1F` → `#FFFFFF0F` | `rgba(255, 255, 255, 0.12)` → `rgba(255, 255, 255, 0.06)` |
+| `theme/glass-dark/color/accent` | `src/styles/themes/glass-dark.css` `--primary`; 선택/활성 control | 어두운 유리의 분홍 강조색 | `337 78% 67%` (HSL) | `#EC699C` | `#EC699CFF` | `rgba(236, 105, 156, 1)` |
+| `theme/glass-dark/color/widget-surface-start` | 같은 파일 `--gd-surface-bg`; 공통 위젯 프레임 첫 gradient stop | 어두운 유리 표면 | `rgb(40 47 65 / 0.58)` | `#282F41` | `#282F4194` | `rgba(40, 47, 65, 0.58)` |
+| `theme/glass-dark/color/widget-surface-end` | 같은 파일 `--gd-surface-bg`; 공통 위젯 프레임 끝 gradient stop | 어두운 유리 표면 | `rgb(10 14 25 / 0.48)` | `#0A0E19` | `#0A0E197A` | `rgba(10, 14, 25, 0.48)` |
+| `theme/aurora/color/accent` | `src/styles/themes/aurora.css` `--primary`; 공통 선택/활성 상태 | 오로라 강조색 | `337 78% 67%` (HSL) | `#EC699C` | `#EC699CFF` | `rgba(236, 105, 156, 1)` |
+| `theme/aurora/color/widget-surface-start` | 같은 파일 `--aurora-card-bg` → `--gd-surface-bg`; 공통 위젯 프레임 | 오로라 유리 표면 | `rgba(22, 28, 49, 0.10)` | `#161C31` | `#161C311A` | `rgba(22, 28, 49, 0.10)` |
+| `theme/mac-core/color/accent` | `src/styles/themes/mac-core.css` `--mac-blue`; icon/active/focus selectors | Apple system blue | `#0a84ff` | `#0A84FF` | `#0A84FFFF` | `rgba(10, 132, 255, 1)` |
+| `theme/mac-core/color/accent-soft` | 같은 파일 `--mac-blue-soft`; icon and selected-control backing | 포인트 컬러의 연한 배경 | `rgb(10 132 255 / 0.16)` | `#0A84FF` | `#0A84FF29` | `rgba(10, 132, 255, 0.16)` |
+| `theme/pixel-desk/color/desktop` | `src/styles/themes/pixel.css` `--background`; 전체 데스크톱 바탕 | Windows 95 green | `174 100% 25%` (HSL) | `#008073` | `#008073FF` | `rgba(0, 128, 115, 1)` |
+| `theme/pixel-desk/color/panel` | 같은 파일 `--card`; app/widget/control panel base | Windows gray panel | `0 0% 78%` (HSL) | `#C7C7C7` | `#C7C7C7FF` | `rgba(199, 199, 199, 1)` |
+| `theme/pink-diary/color/accent` | `src/styles/themes/pink-diary.css` `--primary`; Pink Diary common selection state | Pink Diary 강조색 | `337 68% 58%` (HSL) | `#DD4B83` | `#DD4B83FF` | `rgba(221, 75, 131, 1)` |
+| `theme/pink-diary/color/diary-accent` | `src/styles/widgets/diary-workspace.css` `.diary-workspace --diary-accent`; Diary canvas tools only | Diary 전용 핑크 | `#d7839e` | `#D7839E` | `#D7839EFF` | `rgba(215, 131, 158, 1)` |
+
+위 표의 “사용 위치”는 CSS token이 공통 surface system으로 연결되는 지점까지 추적한다. 예를 들어 Glass Dark `--gd-surface-bg`는 `src/styles/widget-system.css`의 `.glass-card.widget-frame`에 적용되고, 그 frame은 `src/components/glass/GlassCard.tsx`에서 생성된다. 따라서 Figma Description은 “위젯 표면”만 쓰지 말고 `Theme CSS token → widget-system selector → GlassCard component` 순서로 기록한다. 테마별 예외는 해당 위젯 전용 CSS selector까지 기록한다.
+
+**색 외 스타일에도 같은 추적 형식을 사용한다.** Spacing은 Figma 이름 + CSS token + 사용하는 selector/component + px 또는 clamp 산출값, Typography는 Figma Text Style + CSS token + 적용 selector + font/weight/size/line-height, Radius/Effect도 변수명 + 소유 파일 + 적용 위치를 적는다. 코드에 없는 Figma 제안값은 `proposal/`로 분리한다.
 
 ## 5. 공통 Widget Frame
 
@@ -139,48 +163,48 @@ Figma에서는 Root를 세로 Auto Layout, Header를 좌우 정렬 가로 Auto L
 
 코드 custom property를 Variable Description에 그대로 적는다. 아래 값은 2026-12-03 현재 CSS에서 확인한 값이다. `clamp()` 값은 기준 Frame 폭에서 실제 계산값을 확인해 기록하고, min/max/range도 Description에 남긴다.
 
-| Collection | Figma Variable 예시 | 코드 원본 | 현재 의미/값 |
-|---|---|---|---|
-| `Spacing / Desktop` | `widget/outer-gap` | `--gd-widget-outer-gap` | grid 위젯 간격 `12px` |
-| `Spacing / Desktop` | `widget/frame-inset-x` | `--gd-widget-desktop-pad-x` | `clamp(12px, 0.85vw, 16px)` |
-| `Spacing / Desktop` | `widget/header-pad-y` | `--gd-widget-desktop-header-top`, `--gd-widget-desktop-header-bottom` | 각각 `clamp(8px, 0.55vw, 12px)` |
-| `Spacing / Desktop` | `widget/content-start` | `--gd-widget-desktop-content-top` | `--gd-ratio-1` (`4px`) |
-| `Spacing / Shared` | `widget/header-gap` | `--gd-widget-header-gap` | `--gd-ratio-2` (`8px`) |
-| `Spacing / Shared` | `widget/copy-gap` | `--gd-widget-copy-gap` | `--gd-ratio-1` (`4px`) |
-| `Typography / Desktop` | `widget/title` | `--gd-widget-title-size` | `clamp(14px, 0.88vw, 16px)`, weight `700`, line-height `1.25` |
-| `Typography / Desktop` | `widget/subtitle` | `--gd-widget-subtitle-size` | `clamp(12px, 0.68vw, 13px)`, weight `550`, line-height `1.35` |
-| `Typography / Body` | `widget/section-title` | `--gd-section-title-size` | `13px`, weight `700`, line-height `1.3` |
-| `Size / Desktop` | `widget/icon-slot` | `--gd-widget-header-icon-size` | `clamp(24px, 1.4vw, 28px)` |
-| `Spacing / Mobile` | `widget/gap` | `--gd-mobile-widget-gap` | `8px` |
-| `Spacing / Mobile` | `widget/inset` | `--gd-mobile-widget-inset` | `clamp(12px, 3vw, 16px)` |
-| `Spacing / Mobile` | `page/gutter` | `--gd-mobile-page-gutter` | `clamp(12px, 4.25vw, 16px)` |
-| `Typography / Mobile` | `widget/title` | `--gd-mobile-widget-title-size` | `clamp(14px, 3.7vw, 16px)` |
-| `Typography / Mobile` | `widget/subtitle` | `--gd-mobile-widget-subtitle-size` | `clamp(11px, 3vw, 12px)` |
-| `Size / Mobile` | `widget/icon-slot` | `--gd-mobile-widget-icon-size` | `clamp(22px, 6vw, 26px)` |
-| `Size / Mobile` | `widget/action-target` | `--gd-mobile-action-size` | `clamp(44px, 11vw, 48px)` |
-| `Radius / Shared` | `app`, `widget`, `card`, `control` | `--gd-radius-app`, `--gd-radius-widget`, `--gd-radius-card`, `--gd-radius-control` | default `20 / 16 / 10 / 8px` |
+| Collection | Figma 이름 | 코드 token / 원본 파일 | 실제 적용 위치 | 현재 의미/값 |
+|---|---|---|---|---|
+| `Spacing / Desktop` | `space/widget/outer-gap` | `--gd-widget-outer-gap` / `layout-tokens.css` | `DashboardGrid.tsx`의 grid gap과 대조 | 위젯 사이 `12px` |
+| `Spacing / Desktop` | `space/widget/frame-inset-x` | `--gd-widget-desktop-pad-x` / `layout-tokens.css` | `.widget-frame__body` desktop inset | `clamp(12px, 0.85vw, 16px)` |
+| `Spacing / Desktop` | `space/widget/header-pad-y` | `--gd-widget-desktop-header-top`, `--gd-widget-desktop-header-bottom` / `layout-tokens.css` | `.widget-frame__header` 위/아래 | 각각 `clamp(8px, 0.55vw, 12px)` |
+| `Spacing / Desktop` | `space/widget/content-start` | `--gd-widget-desktop-content-top` / `layout-tokens.css` | 헤더 다음 body 시작선 | `--gd-ratio-1` (`4px`) |
+| `Spacing / Shared` | `space/widget/header-gap` | `--gd-widget-header-gap` / `layout-tokens.css` | icon slot과 제목 copy 사이 | `--gd-ratio-2` (`8px`) |
+| `Spacing / Shared` | `space/widget/copy-gap` | `--gd-widget-copy-gap` / `layout-tokens.css` | 제목과 부제목 사이 | `--gd-ratio-1` (`4px`) |
+| `Typography / Desktop` | `type/widget/title` | `--gd-widget-title-size` / `layout-tokens.css` | `.widget-frame__title` | `clamp(14px, 0.88vw, 16px)`, weight `700`, line-height `1.25` |
+| `Typography / Desktop` | `type/widget/subtitle` | `--gd-widget-subtitle-size` / `layout-tokens.css` | `.widget-frame__subtitle` | `clamp(12px, 0.68vw, 13px)`, weight `550`, line-height `1.35` |
+| `Typography / Body` | `type/widget/section-title` | `--gd-section-title-size` / `layout-tokens.css` | 위젯 내부 section headings | `13px`, weight `700`, line-height `1.3` |
+| `Size / Desktop` | `size/widget/icon-slot` | `--gd-widget-header-icon-size` / `layout-tokens.css` | `.widget-frame__icon` | `clamp(24px, 1.4vw, 28px)` |
+| `Spacing / Mobile` | `space/mobile/widget/gap` | `--gd-mobile-widget-gap` / `layout-tokens.css` | `mobile-shared-layout.css`의 widget stack | `8px` |
+| `Spacing / Mobile` | `space/mobile/widget/inset` | `--gd-mobile-widget-inset` / `layout-tokens.css` | 모바일 위젯 안쪽 여백 | `clamp(12px, 3vw, 16px)` |
+| `Spacing / Mobile` | `space/mobile/page/gutter` | `--gd-mobile-page-gutter` / `layout-tokens.css` | 모바일 페이지 좌우 gutter | `clamp(12px, 4.25vw, 16px)` |
+| `Typography / Mobile` | `type/mobile/widget/title` | `--gd-mobile-widget-title-size` / `layout-tokens.css` | 모바일 공통 위젯 제목 | `clamp(14px, 3.7vw, 16px)` |
+| `Typography / Mobile` | `type/mobile/widget/subtitle` | `--gd-mobile-widget-subtitle-size` / `layout-tokens.css` | 모바일 공통 위젯 부제목 | `clamp(11px, 3vw, 12px)` |
+| `Size / Mobile` | `size/mobile/widget/icon-slot` | `--gd-mobile-widget-icon-size` / `layout-tokens.css` | 모바일 공통 위젯 아이콘 | `clamp(22px, 6vw, 26px)` |
+| `Size / Mobile` | `size/mobile/action-target` | `--gd-mobile-action-size` / `layout-tokens.css` | 모바일 버튼 터치 영역 | `clamp(44px, 11vw, 48px)` |
+| `Radius / Shared` | `radius/app`, `radius/widget`, `radius/card`, `radius/control` | `--gd-radius-*` / `layout-tokens.css` | 앱/창, 위젯, 내부 카드, 컨트롤 | 기본 `20 / 16 / 10 / 8px`; Pixel Desk `0px` 예외 |
 
 Spacing primitive는 `--gd-space-*` 및 `--gd-ratio-*`이고, 모바일은 별도 `--gd-mobile-space-*` 축을 쓴다. 공통 데스크톱 값은 `src/styles/layout-tokens.css`에서 시작해 `widget-system.css`가 일반 데스크톱 frame에 적용한다. 모바일 공통값은 같은 token 파일의 `--gd-mobile-*` 정의와 `mobile-shared-layout.css`에서 확인한다. 실제 grid gap은 `DashboardGrid.tsx`의 `GRID_SETTINGS.gap`도 함께 확인한다. CSS 토큰만 바꾸면 React Grid Layout의 숫자 간격이 자동으로 바뀐다고 가정하지 않는다.
 
-### Starter에서 변수와 테마 비교
+### 이미 만든 Variables와 테마 비교
 
-Figma Variables는 Starter에서도 파일 안에서 만들 수 있지만, **Variable modes는 Starter에서 사용할 수 없다**. 따라서 하나의 `Theme` collection에 7개 mode를 추가하라는 안내는 이 가이드에서 사용하지 않는다. 대신 변수 이름에 theme ID를 넣고 테마별 화면을 나란히 둔다. Spacing/Size/Radius는 theme ID를 붙이지 않은 공통 collection으로 한 벌만 만든다. Figma 변수는 현재 파일 로컬 자산으로 생각하고, 다른 파일과 자동 공유된다고 가정하지 않는다. [변수 기능 범위](https://help.figma.com/hc/en-us/articles/14506821864087-Overview-of-variables-collections-and-modes), [플랜별 기능 비교](https://help.figma.com/hc/en-us/articles/360040328273-Compare-Figma-plans-and-features)를 참고한다.
+이미 만든 Variables와 Components를 Glassday의 단일 기준으로 사용한다. 같은 역할의 변수가 있으면 새 사본을 만들지 말고 기존 변수의 Description에 CSS token·원본 파일·사용 selector를 연결한다. 테마별 색상은 기존 컬렉션 구조를 우선하며, 필요할 때 `theme/{theme-id}/color/{role}` 규칙으로 이름을 정리한다. Spacing/Size/Radius는 Desktop과 Mobile 값이 실제로 다를 때만 별도 변수로 둔다. 모드나 컬렉션의 추가/분리는 현재 파일에서 실제 지원되고 기존 작업과 충돌하지 않는지 확인한 뒤에만 한다.
 
 공통 spacing/typography를 테마마다 복사하지 않는다. 단, 실제 theme CSS가 특정 화면/위젯의 geometry를 override할 수 있으므로 “모든 테마는 색만 다르다”고 단정하지 않는다. 시안에서 공통값과 검증된 예외값을 분리해 기록하고, 예외가 발견되면 소유 CSS selector와 함께 handoff한다.
 
 ## 7. Theme color sets
 
-테마 ID와 Settings 표시는 `src/constants/themes.ts`, 실제 표면과 스타일은 `src/styles/themes/` 및 `*-surfaces.css`에 있다. Figma Starter에서는 mode 대신 아래의 테마별 비교 프레임과 변수 그룹을 쓴다.
+테마 ID와 Settings 표시는 `src/constants/themes.ts`, 실제 표면과 스타일은 `src/styles/themes/` 및 `*-surfaces.css`에 있다. 아래 변수 이름은 현재 Figma 파일에 있는 naming convention과 실제 코드 연결을 맞추기 위한 예시다.
 
-| Figma Theme Board / variable prefix | 코드 ID | Figma 표현과 확인점 |
-|---|---|---|
-| Pastel | `pastel` | 밝은 파스텔 표면과 충분한 본문 대비 |
-| Glass Light | `glass-light` | 밝은 유리 표면, 배경이 비치는지와 blur 확인 |
-| Glass Dark | `glass-dark` | 어두운 유리 표면, 글자/스크롤바 대비 확인 |
-| Aurora | `aurora` | 몽환적인 gradient 배경과 읽기 쉬운 유리 표면 |
-| Mac Core | `mac-core` | macOS 계열의 창 제어 표현과 둥근 표면 |
-| Pixel Desk | `pixel-desk` | 픽셀 팔레트와 각진 창; 공통 radius token은 `0px` |
-| Pink Diary | `retro` | 핑크 stationery/emoji 표현; radius는 `--retro-radius: 18px` 계열로 둥근 형태 |
+| Figma Theme Board / variable prefix | 코드 ID | 실제 테마 CSS | Figma 표현과 확인점 |
+|---|---|---|---|
+| Pastel | `pastel` | `src/styles/themes/pastel.css` + fallback `src/styles/base.css` | 밝은 파스텔 표면, `theme/pastel/color/...` |
+| Glass Light | `glass-light` | `src/styles/themes/glass-light.css` | 밝은 유리, wallpaper/blur, `theme/glass-light/color/...` |
+| Glass Dark | `glass-dark` | `src/styles/themes/glass-dark.css` | 어두운 유리와 스크롤바 대비, `theme/glass-dark/color/...` |
+| Aurora | `aurora` | `src/styles/themes/aurora.css` | 몽환적 gradient와 유리 표면, `theme/aurora/color/...` |
+| Mac Core | `mac-core` | `src/styles/themes/mac-core.css` | Apple system blue `--mac-blue`; Diary 핑크를 전역으로 적용하지 않음 |
+| Pixel Desk | `pixel-desk` | `src/styles/themes/pixel.css` | 픽셀 팔레트와 각진 창; 공통 radius token은 `0px` |
+| Pink Diary | `retro` | `src/styles/themes/pink-diary.css` + legacy `src/styles/themes/retro.css` | 핑크 stationery/emoji; Diary canvas 전용 accent는 `diary-workspace.css`에서만 관리 |
 
 Pixel Desk만 radius 0인 테마 예외다. Pink Diary는 레트로라는 ID를 쓰지만 각진 Pixel 모드가 아니므로 사각형으로 그리지 않는다. 일반 radius 기본 사다리는 app/widget/card/control `20/16/10/8px`이며, 실제 테마 override가 있는 요소는 CSS를 확인한다.
 
