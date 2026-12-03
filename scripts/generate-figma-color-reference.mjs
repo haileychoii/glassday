@@ -137,11 +137,11 @@ const cssFiles = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((
   return item.isDirectory() ? cssFiles(name) : name.endsWith(".css") ? [name] : [];
 }).sort();
 const directLines = [
-  "# Figma Direct Colors",
+  "# Direct CSS Color Audit",
   "",
-  "CSS 선택자에 **변수 없이 직접 지정한 색**의 전체 검색표다. 공통 Figma Variables는 [Color Reference](FIGMA_COLOR_REFERENCE.md)를 먼저 사용한다. 이 표는 위젯별 상태를 재현할 때 확인하는 예외 목록이며, 모든 행을 새 변수로 만들지 않는다.",
+  "이 문서는 CSS에 색이 직접 적힌 위치를 찾기 위한 **개발자용 감사표**다. Figma 팔레트나 디자인 token 목록이 아니며, 모든 행을 Figma에 만들거나 변수로 옮기지 않는다. 일반적인 디자인 작업은 [Figma Color Reference](FIGMA_COLOR_REFERENCE.md)의 semantic token만 사용한다.",
   "",
-  "각 행에 CSS 원본 색과 Figma 입력용 `#RRGGBB · #RRGGBBAA · rgba(...)`를 함께 적었다. 여러 색은 그라데이션/그림자의 색상 순서이며 각도·위치·그림자 거리 등은 원본값을 따른다. 같은 선택자의 뒤쪽 선언이나 다른 CSS 파일이 덮어쓸 수 있으므로 최종 computed color와는 구별한다.",
+  "특정 위젯 상태가 구현과 다를 때에만 CSS 속성/원본값/선택자를 찾아 cascade와 실제 적용 위치를 확인한다. 중복 선언, gradient, shadow 및 덮어쓰인 선언도 포함될 수 있으므로 이 값만 보고 Figma 최종색이라고 판단하지 않는다.",
   "",
 ];
 let directCount = 0;
@@ -156,10 +156,10 @@ for (const absolute of cssFiles(path.join(root, "src/styles"))) {
   });
   if (!rows.length) continue;
   directCount += rows.length;
-  directLines.push(`## ${file} (${rows.length})`, "", "| CSS 속성 | Figma 입력색 | CSS 원본값 | 적용 선택자·출처 |", "|---|---|---|---|");
+   directLines.push(`## ${file} (${rows.length})`, "", "| CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |", "|---|---|---|");
   for (const decl of rows) {
     const line = decl.source.start.line;
-    directLines.push(`| \`${escapeCell(decl.prop)}\` | ${escapeCell(convert(decl.value))} | \`${escapeCell(decl.value)}\` | \`${escapeCell(decl.parent?.selector ?? "@rule")}\` · [${line}](../${file}#L${line}) |`);
+    directLines.push(`| \`${escapeCell(decl.prop)}\` | \`${escapeCell(decl.value)}\` | \`${escapeCell(decl.parent?.selector ?? "@rule")}\` · [${line}](../${file}#L${line}) |`);
   }
   directLines.push("");
 }

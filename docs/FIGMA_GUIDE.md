@@ -38,7 +38,10 @@ Figma Starter에서도 **Variable Collection과 Variable을 만들 수 있다.**
 
 ```text
 01 Design System
-  Foundations / Theme Colors / Typography / Layout / Shape & Effects
+  Collections / Theme Colors
+  Collections / Layout
+  Collections / Typography
+  Styles / Text / Effects
 02 Widget Library
   Widget / Calendar
     Viewport = Compact Dashboard | Wide Dashboard | Mobile Dashboard
@@ -62,10 +65,13 @@ Figma Starter에서도 **Variable Collection과 Variable을 만들 수 있다.**
 
 1. 기존 파일에서 페이지와 Variables/Components가 있는 위치를 확인한다. 이미 있는 것은 다시 만들지 않는다.
 2. 위 페이지 구조에 맞춰 기존 Page 안의 Section을 정리한다. 새 페이지가 꼭 필요할 때만 Starter 제한을 확인한다.
-3. `Compact Dashboard / 720x540` Frame을 먼저 만들고, 앱에서 실제로 쓰는 위젯 구성과 공통 여백을 배치한다.
-4. 같은 화면을 복제해 Wide와 Mobile 크기로 바꾸되, 실제 코드에서 다른 셸을 쓰는 부분은 각각 따로 구성한다.
-5. Screens에서 테마별 비교 Frame을 만든다. Starter에서는 테마 전환을 Mode로 표현하지 말고 기존 색상 변수를 적용한 정적 Frame으로 비교한다. Compact/Wide/Mobile도 각각의 화면 크기 변수를 사용한다.
-6. Prototype 연결과 Description에 코드 파일 연결을 기록한다.
+3. 현재 Variables 화면에서는 `Theme Colors` 컬렉션과 그룹을 그대로 둔다. `Theme Colors` 왼쪽의 `aurora` → `color` 그룹을 선택해 값이 CSS와 같은지 먼저 확인한다. 현재 캡처의 두 값은 서로 바뀌어 있으므로 `accent`를 `#EC699C` / Opacity `100%`, `widget-surface-start`를 `#161C31` / Opacity `10%`로 고친다.
+4. 이미 있는 `Layout` 컬렉션은 새로 만들지 않는다. 왼쪽 목록에서 선택한 뒤 변수 표 우측 위 `+`를 눌러 Number 변수를 만든다. 먼저 `space/compact/widget/outer-gap = 8`, `space/compact/widget/frame-inset-x = 8`, `space/compact/widget/header-gap = 6`을 추가한다. 나중에 Wide/Mobile 화면을 그릴 때만 그 크기별 변수도 추가한다.
+5. 왼쪽 Collections 옆 `+`로 `Typography` 컬렉션을 하나 만든다. 이 안에 String `font/family/default = Pretendard`, Number `type/compact/widget/title/size = 13`, Number `type/compact/widget/title/weight = 700`을 만든다. 컬렉션 안 표 우측 위 `+`에서 변수 타입을 선택한다. Starter에서도 이 순서대로 진행할 수 있다.
+6. `Compact Dashboard / 720x540` Frame을 먼저 만들고, 앱에서 실제로 쓰는 위젯 구성과 공통 여백을 배치한다.
+7. 같은 화면을 복제해 Wide와 Mobile 크기로 바꾸되, 실제 코드에서 다른 셸을 쓰는 부분은 각각 따로 구성한다.
+8. Screens에서 테마별 비교 Frame을 만든다. Starter에서는 테마 전환을 Mode로 표현하지 말고 기존 색상 변수를 적용한 정적 Frame으로 비교한다. Compact/Wide/Mobile도 각각의 화면 크기 변수를 사용한다.
+9. Prototype 연결과 Description에 코드 파일 연결을 기록한다.
 
 ## 5. 이름 붙이는 규칙
 
@@ -147,7 +153,9 @@ styles/widgets/*.css → 각 위젯 내부 콘텐츠와 동작 상태
 
 ### Color 값 표기와 코드 연결
 
-**전체 색상 입력표:** 먼저 [Figma Color Reference](FIGMA_COLOR_REFERENCE.md)에서 공통 fallback·테마·위젯의 재사용 색상 토큰 438개 선언을 본다. 해당 화면의 선택자에 직접 지정된 색까지 확인할 때는 [Figma Direct Colors](FIGMA_DIRECT_COLORS.md)의 2,958개 직접 선언을 검색한다. 두 표 모두 HEX·8자리 HEX·RGBA, 그라데이션 정지점, 적용 선택자와 코드 줄 링크를 싣는다. **토큰 표는 Variables 후보, 직접 지정색 표는 화면별 예외 참고용**이다. 아래 표는 처음 시작할 때 볼 대표값만 추린 것이며 전체 목록이 아니다.
+**Figma에 넣을 색의 출처:** [Figma Color Reference](FIGMA_COLOR_REFERENCE.md)는 코드에 정의된 테마/공통 색상 token의 검색표다. 438개를 전부 변수로 만들라는 뜻이 아니다. 지금 만드는 화면에서 실제 쓰는 의미 역할(accent, text, surface, border 등)만 선택하고, 같은 역할의 기존 변수가 있으면 재사용한다.
+
+[Direct CSS Color Audit](FIGMA_DIRECT_COLORS.md)는 디자인용 팔레트가 아니라 CSS에 색이 직접 적힌 위치를 찾는 개발자용 조사표다. 그 안의 수천 줄은 변수 후보도, 전부 입력해야 하는 Figma 값도 아니다. 특정 위젯의 특정 상태가 코드와 다를 때만 해당 CSS 선택자와 적용 순서를 찾아보며, 일반적인 Figma 제작에서는 열지 않아도 된다.
 
 색상 variable 한 개마다 코드 연결과 표현값을 같이 기록한다. 불투명 색상은 **6자리 HEX `#RRGGBB`**, 투명도가 있으면 **8자리 HEX `#RRGGBBAA`**와 CSS **`rgba(R, G, B, A)`**를 함께 적는다. `AA`는 알파를 16진수 바이트로 표기한 값이고, `A`는 `0`(완전 투명)부터 `1`(불투명)까지의 소수다. 예: 흰색 15% 불투명은 `#FFFFFF` + Figma Opacity `15%`, `#FFFFFF26`, `rgba(255, 255, 255, 0.15)`. Figma variable은 HEX와 Opacity field로 입력하고 Description에는 CSS RGBA도 남긴다.
 
@@ -203,23 +211,21 @@ Figma에서는 Root를 세로 Auto Layout, Header를 좌우 정렬 가로 Auto L
 
 ## 9. Figma Variables와 현재 토큰
 
-코드 custom property를 Variable Description에 그대로 적는다. 아래 값은 2026-12-03 현재 CSS에서 확인한 값이다. `clamp()` 값은 기준 Frame 폭에서 실제 계산값을 확인해 기록하고, min/max/range도 Description에 남긴다. 다음 표의 첫 열은 Figma Collection 이름이 아니라 변수의 역할 그룹이다. 실제 Collection은 아래 네 가지(`Theme Colors`, `Typography`, `Layout`, `Shape & Effects`)로 나눈다.
+코드 custom property를 Variable Description에 그대로 적는다. 아래 값은 2026-12-03 현재 CSS에서 확인한 값이다. `clamp()` 값은 기준 Frame 폭에서 실제 계산값을 확인해 기록하고, min/max/range도 Description에 남긴다. 스크린샷의 현재 구조를 유지하며 Collection은 `Theme Colors`, `Layout`, `Typography` 세 개만 사용한다. Radius도 숫자형이므로 `Layout`에 둔다. Blur/Shadow처럼 여러 속성을 묶는 효과는 Variables가 아니라 Effect Style로 둔다.
 
 | Collection | 넣을 변수 | 모드 없이 테마/화면 구분하기 |
 |---|---|---|
 | `Theme Colors` | 테마별 배경, 표면, 글자, 테두리, 강조색 Color Variables | `theme/glass-light/color/accent`, `theme/glass-dark/color/accent`처럼 테마 ID를 이름에 포함 |
-| `Typography` | 폰트 이름 String Variables, 크기/굵기/행간 Number Variables | `type/compact/widget/title/size`, `type/mobile/widget/title/size`처럼 화면과 역할을 이름에 포함 |
-| `Layout` | 간격, inset, 크기, 터치 영역 Number Variables | `space/compact/...`, `space/wide/...`, `space/mobile/...`처럼 화면을 이름에 포함 |
-| `Shape & Effects` | 반경 Number Variables와 재사용 가능한 Effect Styles | `radius/widget`; 유리 blur/shadow 복합 효과는 `effect/glass/dark` 같은 Effect Style로 관리 |
+| `Typography` | 폰트 이름 String Variables, 크기/굵기 Number Variables | `type/compact/widget/title/size`, `type/mobile/widget/title/size`처럼 화면과 역할을 이름에 포함 |
+| `Layout` | 간격, inset, 크기, 터치 영역, 반경 Number Variables | `space/compact/...`, `space/wide/...`, `space/mobile/...`, `radius/widget`처럼 역할과 화면을 이름에 포함 |
 
 컬렉션에 기본 Mode 하나가 보이는 건 정상이다. 추가 Mode 열이 없다는 이유로 컬렉션이 잘못 만들어진 게 아니다. Starter에서는 Mode 대신 각 변수 이름으로 컨텍스트를 표시한다. 나중에 여러 Mode를 쓸 수 있게 되더라도 현재 변수와 Styles를 지우고 다시 만들 필요는 없다.
 
 ### Typography Variable과 Text Style 만들기
 
 1. Variables 패널에서 `Typography` 컬렉션을 열어 기존 변수를 먼저 찾고, 빠진 값만 추가한다.
-2. 폰트 이름에는 String, 크기와 숫자형 굵기에는 Number를 쓴다. 예: `font/family/default = Pretendard`, `type/compact/widget/title/size = 13`, `type/compact/widget/title/weight = 700`.
-3. 행간은 코드 CSS 배율값과 Figma 입력 단위를 확인한다. CSS의 `line-height: 1.2`를 Figma 숫자 변수에 그대로 넣으면 1.2px가 될 수 있으므로, Text Style의 퍼센트/픽셀 표현에 맞춰 입력하고 Description에 CSS 원본과 환산값을 함께 쓴다.
-4. `type/compact/widget/title` Text Style을 만들고 폰트, 크기, 굵기, 행간을 설정한다. 속성 메뉴의 `Apply variable`이 지원되면 연결한다. Figma는 String 변수를 폰트 family 및 폰트 style/weight에, Number 변수를 크기·숫자 weight·행간 같은 지원 속성에 적용할 수 있다.
+2. 폰트 이름에는 String, 크기와 숫자형 굵기에는 Number를 쓴다. 우선 Compact 제목 기준으로 `font/family/default = Pretendard`, `type/compact/widget/title/size = 13`, `type/compact/widget/title/weight = 700`을 만든다.
+3. `type/compact/widget/title` Text Style을 만들고 이 변수들을 폰트, 크기, 굵기 속성에 연결한다. 행간은 CSS `1.2`를 Number에 그대로 넣지 말고, Text Style에 `120%`로 직접 설정한다. Figma는 String 변수를 폰트 family/style/weight, Number 변수를 크기·숫자 weight·행간 같은 지원 속성에 적용할 수 있다.
 5. 다른 Text Layer에 이 Text Style을 적용해 같은 속성 조합을 재사용한다. Variable은 단일 값, Text Style은 여러 글자 속성을 묶어 적용하는 역할이다.
 6. 해당 속성에 `Apply variable`이 나타나지 않으면 그 값은 Text Style에 직접 저장한다. 지원되지 않는 속성을 억지로 변수화하거나 Mode를 가정하지 않는다.
 
