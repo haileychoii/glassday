@@ -2558,3 +2558,46 @@ html[data-theme="pixel-desk"] .app-shell-main {
   }
 
 }
+
+/* Sidebar.tsx and Topbar.tsx: one Win95 frame per control. The broad button
+   skin above also catches the outer sidebar slot and both segmented children;
+   KO: 바깥 슬롯/안쪽 버튼의 이중 테두리와 둥근 모서리를 제거한다. */
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .sidebar-tab-item {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .sidebar-tab-main {
+  border-radius: 0 !important;
+  background: #c0c0c0 !important;
+}
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .sidebar-tab-item.is-active .sidebar-tab-main {
+  background: #000080 !important;
+  color: #ffffff !important;
+}
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .layout-mode-toggle {
+  border-radius: 0 !important;
+  gap: 0 !important;
+}
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .layout-mode-button {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .layout-mode-button.is-active {
+  background: #000080 !important;
+  color: #ffffff !important;
+}

@@ -60,7 +60,9 @@
 
 .app-shell-surface.is-laptop .dashboard-grid-item
   :is(button, .glass-button, .icon-button) {
-  height: var(--gd-control-height-md) !important;
+  /* KO: 일정 카드처럼 여러 줄인 버튼은 높이를 고정하면 내용이 잘린다.
+     EN: Keep a compact minimum, but let content-bearing buttons grow. */
+  height: auto !important;
   min-height: var(--gd-control-height-sm) !important;
   padding-block: 3px !important;
 }
@@ -90,4 +92,50 @@
   :where(.widget-section-title, .section-heading) {
   font-size: var(--gd-section-title-size) !important;
   line-height: 1.2;
+}
+
+/* CalendarWidget.tsx day list: keep the company/action title readable in one
+   line, with its time below. The list owns overflow, not the event button. */
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-current-label {
+  font-size: 10px !important;
+  margin-top: 0 !important;
+}
+
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-list {
+  gap: 3px;
+}
+
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-item {
+  padding: 4px 6px !important;
+  min-height: 40px !important;
+  overflow: hidden;
+}
+
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-item > div,
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-item > div > div:first-child {
+  min-width: 0;
+}
+
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px !important;
+  line-height: 1.2;
+  font-weight: 700 !important;
+}
+
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-time,
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-location {
+  margin-top: 1px;
+  font-size: 9px !important;
+  line-height: 1.2;
+  font-weight: 500 !important;
+}
+
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-career-badge {
+  flex: 0 0 auto;
+  padding: 1px 4px;
+  font-size: 9px !important;
 }
