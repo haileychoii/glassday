@@ -86,7 +86,7 @@ Figma 이름에는 `/`를 사용해 Assets 패널에서 계층화한다. 화면 
 | Spacing variable | `space/compact/widget/outer-gap`, `space/wide/widget/outer-gap`, `space/mobile/widget/gap` | `--gd-*` CSS variable, 실제 적용 component |
 | Radius variable | `radius/app`, `radius/widget`, `radius/card`, `radius/control` | `--gd-radius-*`, Pixel Desk의 0px 예외 |
 | Text style | `compact/widget/title/bold`, `wide/widget/title/bold`, `mobile/widget/title/bold`, `body/default/regular` | 글꼴·크기·이름 있는 굵기·행간을 지정하고 CSS token/파일을 기록 |
-| Effect style | `effect/glass/light`, `effect/glass/dark`, `effect/shadow/widget` | blur/opacity/shadow와 theme CSS |
+| Effect style | `glass/light/widget-surface`, `glass/dark/widget-surface`, `glass/app-shell` | Background Blur, Drop/Inner Shadow와 원본 theme CSS |
 | Layout Grid style | `grid/dashboard/compact-12col`, `grid/dashboard/wide-12col`, `grid/dashboard/mobile` | Frame size, columns, gutter, margin, 실제 grid 설정 파일 |
 | Component        | `Widget/Frame`, `Widget/Calendar`, `Widget/Money`, `Control/Icon Button`, `Navigation/Workspace Item`                                          | TSX 경로와 CSS 경로                                 |
 | Screen frame     | `Theme/Glass Dark/Wide Dashboard/1440x1024`, `Theme/Pink Diary/Mobile Dashboard/402x874`                                                             | 구현/제안 구분, 상태, 테스트 조건                   |
@@ -100,7 +100,7 @@ Figma 이름에는 `/`를 사용해 Assets 패널에서 계층화한다. 화면 
 1. 기존 Color Variables를 재사용하고 CSS token과 실제 사용 위치를 Description에 연결한다.
 2. 기존 Spacing/Size Variables를 확인하고 코드 token 중 누락된 항목만 추가한다. Compact/Wide/Mobile 값이 실제로 다른 경우에만 분리한다.
 3. Text Style은 화면/역할/굵기별로 만든다. 이름은 `compact/widget/title/bold`처럼 Compact부터 시작하고, 폰트 메뉴에서 `Light`, `Regular`, `Medium`, `SemiBold`, `Bold` 등 실제 표시되는 weight 이름을 선택한다.
-4. Effect Style은 glass blur, shadow 등 반복해서 쓸 효과 조합을 저장하고 CSS의 opacity/blur/shadow 출처를 Description에 적는다.
+4. Effect Style은 glassmorphism의 핵심 재질 효과를 저장한다. `glass/light/widget-surface`와 `glass/dark/widget-surface`에 Background Blur와 Drop Shadow/Inner Shadow를 함께 등록하고, `glass/app-shell`은 앱 바깥 표면용으로 분리한다. 반투명 fill은 Color Style의 역할이므로 Effect에 섞지 않는다.
 5. Layout Grid Style은 프레임의 컬럼/행 grid 설정을 저장한다. 예: `grid/dashboard/compact-12col`, `grid/dashboard/wide-12col`. 이 스타일은 위젯 간격이나 내부 padding을 대신하지 않는다.
 6. Pixel Desk처럼 폰트가 다르면 해당 Text Style의 font family에 직접 지정한다. 폰트가 Figma에 설치되지 않았다면 대체 폰트가 적용될 수 있으므로 Description에 적는다.
 7. 기존 Text/Effect Styles를 코드값과 대조한다. blur/shadow 및 테마별 적용 위치에 더해, Theme CSS의 폰트와 적용 대상도 Description에 적는다.
@@ -227,7 +227,7 @@ Figma에서는 Root를 세로 Auto Layout, Header를 좌우 정렬 가로 Auto L
 
 1. `Text styles`: 우선 Compact 기준부터 `compact/widget/title/bold`, `compact/widget/subtitle/medium`, `compact/section/title/bold`, `compact/control/regular` 순으로 만든다. 아래 표의 family/size/이름 있는 weight/line-height를 지정해 실제 Text Layer에 적용하고 Compact 화면에서 먼저 확인한다.
 2. Compact 스타일을 확인한 다음 Wide Text Styles(`wide/...`), 마지막으로 Mobile Text Styles(`mobile/...`)를 만든다. 각 화면의 표 값을 사용하고 Compact와 값이 다른 항목만 별도 스타일로 둔다.
-3. `Effect styles`: 반복되는 `effect/glass/light`, `effect/glass/dark`, `effect/shadow/widget`을 만든다. blur, shadow, opacity 등 실제 효과값과 코드 CSS 출처를 Description에 적는다.
+3. `Effect styles`: Glassmorphism이 필요한 테마는 아래 Glass 재질 표대로 `glass/light/widget-surface`, `glass/dark/widget-surface`, `glass/app-shell`을 만든다. Background Blur와 그림자 값을 Figma Effect Style에 저장한다. CSS의 반투명 배경은 Color Style로 관리하며, blur/saturate와 그림자의 코드 출처는 Effect Style Description에 적는다.
 4. `Layout grid styles`: 먼저 `grid/dashboard/compact-12col`, 다음 `grid/dashboard/wide-12col`, 마지막 `grid/dashboard/mobile`을 만든다. 각 프레임에 맞는 grid type, columns/rows, gutter, margin을 설정한다. 이 스타일은 캔버스의 정렬 기준선이며 위젯 사이 여백을 설정하는 기능은 아니다.
 5. `Color styles`: 테마별 자주 재사용하는 semantic color를 `theme/{theme-id}/{role}` 이름으로 만든다. 이미 있는 `Theme Colors` Variable이 기준이면 색상값을 새로 임의 지정하지 말고 해당 값과 Theme CSS token을 맞춘다.
 6. 일반 간격, padding, radius는 Layout Grid Style에 넣지 않는다. `Layout` Collection의 Number Variable로 기록하고 실제 컴포넌트의 Auto Layout padding/gap에 적용한다.
@@ -286,6 +286,19 @@ Spacing primitive는 `--gd-space-*` 및 `--gd-ratio-*`이고, 모바일은 별�
 | `wide/section/title/bold` | Wide | 테마의 앱 폰트 | `13px` | `Bold` | `1.3` | `layout-tokens.css`의 `--gd-section-title-*` |
 | `mobile/widget/title/bold` | Mobile | 테마의 앱 폰트 | `14.87px` | `Bold` | 아이콘 높이 | `layout-tokens.css` → `mobile-shared-layout.css`; 402px 기준 |
 | `mobile/widget/subtitle/regular` | Mobile | 테마의 앱 폰트 | `12px` | `Regular` (기본 상속) | `1.3` | `layout-tokens.css` → `mobile-shared-layout.css`; 402px 기준 |
+
+### Glass Effect Style 값
+
+Glass 테마는 뒤 배경을 흐리게 하는 **Background Blur**가 중심이다. 아래 값은 테마 CSS의 위젯 surface 기본값이며, Figma Effect Style 하나에 Background Blur와 그림자 효과들을 함께 넣는다.
+
+| Figma Effect Style | Background Blur | Drop Shadow | Inner Shadow | CSS 출처 |
+|---|---:|---|---|---|
+| `glass/light/widget-surface` | `28px` | `0 18px 48px`, `rgb(20 24 40 / 14%)` | `0 1px 0`, `rgb(255 255 255 / 48%)` | `src/styles/themes/glass-light.css` `--gd-surface-filter`, `--gd-surface-shadow` |
+| `glass/dark/widget-surface` | `28px` | `0 24px 68px`, `rgb(0 0 0 / 36%)` | `0 1px 0`, `rgb(255 255 255 / 18%)` | `src/styles/themes/glass-dark.css` `--gd-surface-filter`, `--gd-surface-shadow` |
+| `glass/app-shell` | `40px` | 앱 외곽 shadow token 참고 | 테마별 상단 하이라이트 | 각 테마 CSS `--gd-app-filter`, `--gd-app-shadow` |
+| `glass/app-shell/tauri-dark` | `46px` | Tauri 전용 shadow token | 상단 하이라이트 | `src/styles/themes/glass-dark.css`의 `desktop-transparent` `--gd-app-filter`, `--gd-app-shadow` |
+
+위젯 표면 사각형에 **Background Blur**를 적용한다. `Layer Blur`를 쓰면 유리 뒤 배경이 아니라 위젯 자체와 글자가 흐려지므로 사용하지 않는다. 위젯의 반투명 표면 색과 gradient는 Effect가 아니라 Color Style/Fill에 둔다. 원본 CSS의 `saturate(165%)` 같은 backdrop saturation은 Figma Effect Style의 Background Blur와 동일한 속성이 아니므로, 시각적으로 비슷하게 맞추되 Description에 CSS 원본값을 남긴다. Tauri 투명창 selector에서 앱 셸 blur가 별도로 바뀌는 경우에는 기본 `glass/app-shell`을 덮어쓰지 말고 위의 `glass/app-shell/tauri-dark`처럼 별도 스타일로 기록한다.
 
 Weight는 숫자 대신 Figma Pretendard 폰트 메뉴에 표시되는 이름으로 선택한다. 코드 weight `700`은 `Bold`에 대응한다. 코드의 `550`은 정적 폰트에 정확한 명칭/굵기가 없을 수 있으므로 설치된 Pretendard에서 `Medium`을 우선 선택해 시각적으로 확인한다. 이때 Figma 스타일 이름과 선택값은 `Medium`으로 두고, 코드 출처는 Description의 CSS token으로 추적한다.
 
