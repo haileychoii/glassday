@@ -293,13 +293,13 @@ Spacing primitive는 `--gd-space-*` 및 `--gd-ratio-*`이고, 모바일은 별�
 
 | Effect Style 이름 | Effect 종류와 입력값 | CSS 출처 |
 |---|---|---|
-| `glass/light/widget-surface` | Background Blur `28`; Drop Shadow `X 0, Y 18, Blur 48, Spread 0, rgba(20,24,40,0.14)`; Inner Shadow `X 0, Y 1, Blur 0, Spread 0, rgba(255,255,255,0.48)` | `src/styles/themes/glass-light.css` `--gd-surface-filter`, `--gd-surface-shadow` |
-| `glass/dark/widget-surface` | Background Blur `28`; Drop Shadow `X 0, Y 24, Blur 68, Spread 0, rgba(0,0,0,0.36)`; Inner Shadow `X 0, Y 1, Blur 0, Spread 0, rgba(255,255,255,0.18)` | `src/styles/themes/glass-dark.css` `--gd-surface-filter`, `--gd-surface-shadow` |
-| `glass/light/app-shell` | Background Blur `40`; Drop Shadow `X 0, Y 34, Blur 110, Spread -72, rgba(0,0,0,0.42)`; Inner Shadow `X 0, Y 1, Blur 0, Spread 0, rgba(255,255,255,0.46)` | `glass-light.css` `--gd-app-filter`, `--gd-app-shadow` |
-| `glass/dark/app-shell` | Background Blur `40`; Drop Shadow `X 0, Y 44, Blur 130, Spread -72, rgba(0,0,0,0.72)`; Inner Shadow `X 0, Y 1, Blur 0, Spread 0, rgba(255,255,255,0.18)` | `glass-dark.css` `--gd-app-filter`, `--gd-app-shadow` |
-| `glass/dark/app-shell/tauri` | Background Blur `46`; Drop Shadow `X 0, Y 28, Blur 80, Spread 0, rgba(0,0,0,0.24)`; Inner Shadow `X 0, Y 1, Blur 0, Spread 0, rgba(255,255,255,0.16)` plus `X 0, Y 0, Blur 0, Spread 1, rgba(255,255,255,0.04)` | `glass-dark.css` `desktop-transparent` `--gd-app-filter`, `--gd-app-shadow` |
+| `glass/light/widget-surface` | Background Blur `28`; Drop Shadow `X 0, Y 18, Blur 48, Spread 0, Color #141828, Opacity 14%`; Inner Shadow `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 48%` | `src/styles/themes/glass-light.css` `--gd-surface-filter`, `--gd-surface-shadow` |
+| `glass/dark/widget-surface` | Background Blur `28`; Drop Shadow `X 0, Y 24, Blur 68, Spread 0, Color #000000, Opacity 36%`; Inner Shadow `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 18%` | `src/styles/themes/glass-dark.css` `--gd-surface-filter`, `--gd-surface-shadow` |
+| `glass/light/app-shell` | Background Blur `40`; Drop Shadow `X 0, Y 34, Blur 110, Spread -72, Color #000000, Opacity 42%`; Inner Shadow `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 46%` | `glass-light.css` `--gd-app-filter`, `--gd-app-shadow` |
+| `glass/dark/app-shell` | Background Blur `40`; Drop Shadow `X 0, Y 44, Blur 130, Spread -72, Color #000000, Opacity 72%`; Inner Shadow `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 18%` | `glass-dark.css` `--gd-app-filter`, `--gd-app-shadow` |
+| `glass/dark/app-shell/tauri` | Background Blur `46`; Drop Shadow `X 0, Y 28, Blur 80, Spread 0, Color #000000, Opacity 24%`; Inner Shadow `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 16%` plus `X 0, Y 0, Blur 0, Spread 1, Color #FFFFFF, Opacity 4%` | `glass-dark.css` `desktop-transparent` `--gd-app-filter`, `--gd-app-shadow` |
 
-만드는 방법: 유리 표면 도형을 선택하고 오른쪽 `Effects`의 `+`에서 Background Blur를 선택해 값을 넣는다. `+`를 두 번 더 눌러 Drop Shadow와 Inner Shadow를 추가하고 위 표의 값을 각각 입력한다. Effects 행의 스타일 아이콘에서 새 Effect Style을 만들고 표의 이름을 붙인다. 위젯 색·gradient·투명도와 stroke는 Effect Style에 포함되지 않으므로 별도 Color Style/Fill/Stroke로 관리한다. `Layer Blur`는 배경이 아니라 도형과 내부 콘텐츠를 흐리므로 사용하지 않는다. `saturate(165%)`처럼 CSS에만 있는 값은 Effect Style에 억지로 넣지 말고 Description에 원본 CSS token으로 적는다.
+만드는 방법: 유리 표면 도형을 선택하고 오른쪽 `Effects`의 `+`에서 Background Blur를 선택해 값을 넣는다. `+`를 두 번 더 눌러 Drop Shadow와 Inner Shadow를 추가하고 위 표의 값을 각각 입력한다. 그림자 색상은 Figma 색상 입력칸에 `#RRGGBB`를 입력하고, 옆 Opacity 칸에는 `%` 값을 별도로 입력한다. 표의 `Color #... / Opacity ...%`가 그 두 칸의 값이다. Effects 행의 스타일 아이콘에서 새 Effect Style을 만들고 표의 이름을 붙인다. 위젯 색·gradient·투명도와 stroke는 Effect Style에 포함되지 않으므로 별도 Color Style/Fill/Stroke로 관리한다. `Layer Blur`는 배경이 아니라 도형과 내부 콘텐츠를 흐리므로 사용하지 않는다. `saturate(165%)`처럼 CSS에만 있는 값은 Effect Style에 억지로 넣지 말고 Description에 원본 CSS token으로 적는다.
 
 ### Mac Core Effect Styles
 
@@ -307,8 +307,8 @@ Mac Core에는 코드의 창 그림자 스택과 사용자가 제공한 Apple UI
 
 | Effect Style 이름 | Effect 종류와 입력값 | 출처 / 적용 |
 |---|---|---|
-| `mac-core/window/surface` | Drop Shadow 1: `X 0, Y 34, Blur 88, Spread -58, rgba(22,24,32,0.36)`; Drop Shadow 2: `X 0, Y 12, Blur 30, Spread -24, rgba(22,24,32,0.18)`; Inner Shadow: `X 0, Y 1, Blur 0, Spread 0, rgba(255,255,255,0.94)` | `src/styles/themes/mac-core.css` `--mac-window-shadow`; Mac Core 창 표면 |
-| `mac-core/window/apple-drop-shadow` | Drop Shadow: `X 1.25, Y 0, Blur 0, Spread -0.75, #D0D0D0 100%` | 사용자가 제공한 Apple/Figma 캡처의 선택된 첫 번째 Drop Shadow; 필요할 때 Mac Core 창/팝업에 참고 적용 |
+| `mac-core/window/surface` | Drop Shadow 1: `X 0, Y 34, Blur 88, Spread -58, Color #161820, Opacity 36%`; Drop Shadow 2: `X 0, Y 12, Blur 30, Spread -24, Color #161820, Opacity 18%`; Inner Shadow: `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 94%` | `src/styles/themes/mac-core.css` `--mac-window-shadow`; Mac Core 창 표면 |
+| `mac-core/window/apple-drop-shadow` | Drop Shadow: `X 1.25, Y 0, Blur 0, Spread -0.75, Color #D0D0D0, Opacity 100%` | 사용자가 제공한 Apple/Figma 캡처의 선택된 첫 번째 Drop Shadow; 필요할 때 Mac Core 창/팝업에 참고 적용 |
 
 첨부 캡처에는 Drop Shadow 행이 총 네 개 보이지만, 설정값이 보이는 것은 선택된 첫 번째 행뿐이다. 따라서 `mac-core/window/apple-drop-shadow`에는 확인 가능한 한 효과만 저장한다. 나머지 세 효과값은 확인 전까지 추가하거나 추측하지 않는다. 이 캡처 효과는 기존 `mac-core/window/surface`의 세 효과를 대체하지 않는 별도 참고 스타일이다.
 
