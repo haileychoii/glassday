@@ -160,6 +160,11 @@ styles/widgets/*.css → 각 위젯 내부 콘텐츠와 동작 상태
 | `theme/pixel-desk/color/desktop` | `src/styles/themes/pixel.css` `--background`; 전체 데스크톱 바탕 | Windows 95 green | `174 100% 25%` (HSL) | `#008073` | `#008073FF` | `rgba(0, 128, 115, 1)` |
 | `theme/pixel-desk/color/panel` | 같은 파일 `--card`; app/widget/control panel base | Windows gray panel | `0 0% 78%` (HSL) | `#C7C7C7` | `#C7C7C7FF` | `rgba(199, 199, 199, 1)` |
 | `theme/pink-diary/color/accent` | `src/styles/themes/pink-diary.css` `--primary`; Pink Diary common selection state | Pink Diary 강조색 | `337 68% 58%` (HSL) | `#DD4B83` | `#DD4B83FF` | `rgba(221, 75, 131, 1)` |
+| `theme/pink-diary/color/text-primary` | `src/styles/themes/pink-diary.css` `--pd-ink`; Pink Diary 본문 | 기본 글자 | `#3d3038` | `#3D3038` | `#3D3038FF` | `rgba(61, 48, 56, 1)` |
+| `theme/pink-diary/color/text-muted` | 같은 파일 `--pd-muted`; 보조 글자 | 보조 글자 | `#756873` | `#756873` | `#756873FF` | `rgba(117, 104, 115, 1)` |
+| `theme/pink-diary/color/surface-widget` | 같은 파일 `--pd-surface`; Pink Diary 카드 표면 | 위젯 표면 | `#fffdfd` | `#FFFDFD` | `#FFFDFDFF` | `rgba(255, 253, 253, 1)` |
+| `theme/pink-diary/color/border-default` | 같은 파일 `--pd-border`; 위젯/컨트롤 테두리 | 기본 테두리 | `#e7d8df` | `#E7D8DF` | `#E7D8DFFF` | `rgba(231, 216, 223, 1)` |
+| `theme/mac-core/color/text-primary` | `src/styles/themes/mac-core.css` `--mac-text`; Mac Core 본문 | 기본 글자 | `#1d1d1f` | `#1D1D1F` | `#1D1D1FFF` | `rgba(29, 29, 31, 1)` |
 | `theme/pink-diary/color/diary-accent` | `src/styles/widgets/diary-workspace.css` `.diary-workspace --diary-accent`; Diary canvas tools only | Diary 전용 핑크 | `#d7839e` | `#D7839E` | `#D7839EFF` | `rgba(215, 131, 158, 1)` |
 
 위 표의 “사용 위치”는 CSS token이 공통 surface system으로 연결되는 지점까지 추적한다. 예를 들어 Glass Dark `--gd-surface-bg`는 `src/styles/widget-system.css`의 `.glass-card.widget-frame`에 적용되고, 그 frame은 `src/components/glass/GlassCard.tsx`에서 생성된다. 따라서 Figma Description은 “위젯 표면”만 쓰지 말고 `Theme CSS token → widget-system selector → GlassCard component` 순서로 기록한다. 테마별 예외는 해당 위젯 전용 CSS selector까지 기록한다.
@@ -193,16 +198,25 @@ Figma에서는 Root를 세로 Auto Layout, Header를 좌우 정렬 가로 Auto L
 
 | Collection | Figma 이름 | 코드 token / 원본 파일 | 실제 적용 위치 | 현재 의미/값 |
 |---|---|---|---|---|
-| `Spacing / Compact + Wide` | `space/widget/outer-gap` | `--gd-widget-outer-gap` / `layout-tokens.css` | `DashboardGrid.tsx`의 grid gap과 대조 | 위젯 사이 `12px` |
-| `Spacing / Compact + Wide` | `space/widget/frame-inset-x` | `--gd-widget-desktop-pad-x` / `layout-tokens.css` | `.widget-frame__body` desktop inset | `clamp(12px, 0.85vw, 16px)` |
-| `Spacing / Compact + Wide` | `space/widget/header-pad-y` | `--gd-widget-desktop-header-top`, `--gd-widget-desktop-header-bottom` / `layout-tokens.css` | `.widget-frame__header` 위/아래 | 각각 `clamp(8px, 0.55vw, 12px)` |
+| `Spacing / Compact` | `space/compact/widget/outer-gap` | `GRID_SETTINGS.laptop.widgetGap`, `columnGutter` / `DashboardGrid.tsx` | 720×540 위젯 그리드 | 행·열 모두 `8px`; grid rowHeight `40px` |
+| `Spacing / Compact` | `space/compact/widget/frame-inset-x` | `--gd-widget-shell-pad-x` / `compact-dashboard-density.css` | `.widget-frame__body` | `8px` |
+| `Spacing / Compact` | `space/compact/widget/header-pad-y` | `--gd-widget-header-pad-top`, `--gd-widget-header-pad-bottom` / `compact-dashboard-density.css` | `.widget-frame__header` 위/아래 | 각각 `4px` |
+| `Spacing / Wide` | `space/wide/widget/outer-gap` | `--gd-widget-outer-gap` / `layout-tokens.css`; `DashboardGrid.tsx` fallback | Wide 위젯 그리드 | 행 `12px`; 열 `clamp(12px, canvas width × 0.0167, 24px)` |
+| `Spacing / Wide` | `space/wide/widget/frame-inset-x` | `--gd-widget-desktop-pad-x` / `layout-tokens.css` | `.widget-frame__body` | `clamp(12px, 0.85vw, 16px)`; 1440px 기준 `12.24px` |
+| `Spacing / Wide` | `space/wide/widget/header-pad-y` | `--gd-widget-desktop-header-top`, `--gd-widget-desktop-header-bottom` / `layout-tokens.css` | `.widget-frame__header` 위/아래 | 각각 `clamp(8px, 0.55vw, 12px)`; 1440px 기준 `8px` |
 | `Spacing / Desktop` | `space/widget/content-start` | `--gd-widget-desktop-content-top` / `layout-tokens.css` | 헤더 다음 body 시작선 | `--gd-ratio-1` (`4px`) |
-| `Spacing / Shared` | `space/widget/header-gap` | `--gd-widget-header-gap` / `layout-tokens.css` | icon slot과 제목 copy 사이 | `--gd-ratio-2` (`8px`) |
-| `Spacing / Shared` | `space/widget/copy-gap` | `--gd-widget-copy-gap` / `layout-tokens.css` | 제목과 부제목 사이 | `--gd-ratio-1` (`4px`) |
-| `Typography / Compact + Wide` | `type/widget/title` | `--gd-widget-title-size` / `layout-tokens.css` | `.widget-frame__title` | `clamp(14px, 0.88vw, 16px)`, weight `700`, line-height `1.25` |
-| `Typography / Compact + Wide` | `type/widget/subtitle` | `--gd-widget-subtitle-size` / `layout-tokens.css` | `.widget-frame__subtitle` | `clamp(12px, 0.68vw, 13px)`, weight `550`, line-height `1.35` |
-| `Typography / Body` | `type/widget/section-title` | `--gd-section-title-size` / `layout-tokens.css` | 위젯 내부 section headings | `13px`, weight `700`, line-height `1.3` |
-| `Size / Compact + Wide` | `size/widget/icon-slot` | `--gd-widget-header-icon-size` / `layout-tokens.css` | `.widget-frame__icon` | `clamp(24px, 1.4vw, 28px)` |
+| `Spacing / Compact` | `space/compact/widget/header-gap` | `--gd-widget-header-gap` / `compact-dashboard-density.css` | icon slot과 제목 copy 사이 | `6px` |
+| `Spacing / Wide` | `space/wide/widget/header-gap` | `--gd-widget-header-gap` / `layout-tokens.css` | icon slot과 제목 copy 사이 | `8px` |
+| `Spacing / Compact` | `space/compact/widget/copy-gap` | `--gd-widget-copy-gap` / `compact-dashboard-density.css` | 제목과 부제목 사이 | `2px` |
+| `Spacing / Wide` | `space/wide/widget/copy-gap` | `--gd-widget-copy-gap` / `layout-tokens.css` | 제목과 부제목 사이 | `4px` |
+| `Typography / Compact` | `type/compact/widget/title` | `--gd-widget-title-size` / `compact-dashboard-density.css`; weight / `layout-tokens.css` | `.widget-frame__title` | `13px`, weight `700`, line-height `1.2` |
+| `Typography / Wide` | `type/wide/widget/title` | `--gd-widget-title-size` / `layout-tokens.css` | `.widget-frame__title` | `clamp(14px, 0.88vw, 16px)`; 1440px 기준 `14px`, weight `700`, line-height `1.25` |
+| `Typography / Compact` | `type/compact/widget/subtitle` | `--gd-widget-subtitle-size` / `compact-dashboard-density.css`; weight / `layout-tokens.css` | `.widget-frame__subtitle` | `10.5px`, weight `550`, line-height `1.25` |
+| `Typography / Wide` | `type/wide/widget/subtitle` | `--gd-widget-subtitle-size` / `layout-tokens.css` | `.widget-frame__subtitle` | `clamp(12px, 0.68vw, 13px)`; 1440px 기준 `12px`, weight `550`, line-height `1.35` |
+| `Typography / Compact` | `type/compact/widget/section-title` | `--gd-section-title-size` / `compact-dashboard-density.css` | 위젯 내부 section headings | `11px`, weight `700`, line-height `1.2` |
+| `Typography / Wide` | `type/wide/widget/section-title` | `--gd-section-title-size` / `layout-tokens.css` | 위젯 내부 section headings | `13px`, weight `700`, line-height `1.3` |
+| `Size / Compact` | `size/compact/widget/icon-slot` | `--gd-widget-header-icon-size` / `compact-dashboard-density.css` | `.widget-frame__icon` | `21px` |
+| `Size / Wide` | `size/wide/widget/icon-slot` | `--gd-widget-header-icon-size` / `layout-tokens.css` | `.widget-frame__icon` | `clamp(24px, 1.4vw, 28px)`; 1440px 기준 `24px` |
 | `Spacing / Mobile` | `space/mobile/widget/gap` | `--gd-mobile-widget-gap` / `layout-tokens.css` | `mobile-shared-layout.css`의 widget stack | `8px` |
 | `Spacing / Mobile` | `space/mobile/widget/inset` | `--gd-mobile-widget-inset` / `layout-tokens.css` | 모바일 위젯 안쪽 여백 | `clamp(12px, 3vw, 16px)` |
 | `Spacing / Mobile` | `space/mobile/page/gutter` | `--gd-mobile-page-gutter` / `layout-tokens.css` | 모바일 페이지 좌우 gutter | `clamp(12px, 4.25vw, 16px)` |
@@ -212,7 +226,7 @@ Figma에서는 Root를 세로 Auto Layout, Header를 좌우 정렬 가로 Auto L
 | `Size / Mobile` | `size/mobile/action-target` | `--gd-mobile-action-size` / `layout-tokens.css` | 모바일 버튼 터치 영역 | `clamp(44px, 11vw, 48px)` |
 | `Radius / Shared` | `radius/app`, `radius/widget`, `radius/card`, `radius/control` | `--gd-radius-*` / `layout-tokens.css` | 앱/창, 위젯, 내부 카드, 컨트롤 | 기본 `20 / 16 / 10 / 8px`; Pixel Desk `0px` 예외 |
 
-Spacing primitive는 `--gd-space-*` 및 `--gd-ratio-*`이고, 모바일은 별도 `--gd-mobile-space-*` 축을 쓴다. Compact/Wide 공통값은 `src/styles/layout-tokens.css`에서 시작해 `widget-system.css`가 desktop dashboard frame에 적용한다. 모바일 공통값은 같은 token 파일의 `--gd-mobile-*` 정의와 `mobile-shared-layout.css`에서 확인한다. 실제 grid gap은 `DashboardGrid.tsx`의 `GRID_SETTINGS.gap`도 함께 확인한다. CSS 토큰만 바꾸면 React Grid Layout의 숫자 간격이 자동으로 바뀐다고 가정하지 않는다.
+Spacing primitive는 `--gd-space-*` 및 `--gd-ratio-*`이고, 모바일은 별도 `--gd-mobile-space-*` 축을 쓴다. Wide 기본값은 `src/styles/layout-tokens.css`, Compact 재정의는 `src/styles/compact-dashboard-density.css`, 모바일 공통값은 `src/styles/mobile-shared-layout.css`가 소비한다. 실제 그리드 간격은 `src/components/grid/DashboardGrid.tsx`의 `GRID_SETTINGS`에서 Compact에 `8px`을 지정하고, Wide는 CSS 토큰을 읽는다. CSS 토큰만 바꾸면 React Grid Layout의 숫자 간격이 자동으로 바뀌지 않는다.
 
 ### 이미 만든 Variables와 테마 비교
 
@@ -274,23 +288,26 @@ Figma 위젯 Section에서 같은 Theme set, Viewport, 콘텐츠 샘플을 재�
 
 ## 14. 화면에서 코드로 넘기기
 
-아래 내용을 Figma 프레임 Description 또는 handoff 티켓에 복사해 작성한다.
+아래는 **현재 구현값으로 채운 예시**다. Figma 프레임 Description에는 이처럼 값과 출처를 같이 적는다. 개인 데이터/사용자 저장 배치 좌표는 고정 디자인 값이 아니므로 포함하지 않는다.
 
 ```text
-Feature / 위젯:
-Figma page + frame:
-Implementation status: 현재 구현 / 제안 / 변경 요청
-Git branch + commit:
-Theme set + dashboard size:
-Component state:
-Shared frame: Widget / Frame 또는 전용 shell 이름
-Content / interactions:
-Keyboard / touch behavior:
-Scroll owner: page / widget body / none
-Code: src/...tsx · src/styles/...css
-Tokens: --gd-... (해당할 때만)
-Exceptions and rationale:
-Open decisions:
+Feature / 위젯: Compact Dashboard의 Calendar 프레임
+Figma page + frame: 02 Widget Library / Widget/Calendar / Compact Dashboard / Default
+Implementation status: 현재 구현된 공통 프레임 치수. 사용자별 일정 내용은 예시 데이터로만 표현.
+Theme set + dashboard size: Glass Dark / 720 x 540
+Component state: Default (일정 있음); Empty는 별도 variant
+Shared frame: Widget/Frame = GlassCard의 .glass-card.widget-frame
+Widget title: 13px / 700 / line-height 1.2; subtitle: 10.5px / 550 / 1.25
+Header: icon 21px, icon-title gap 6px, top/bottom padding 4px
+Body inset: 좌우 8px; widget-to-widget gap: 행/열 8px
+Color: accent #EC699C; widget gradient #282F41 58% -> #0A0E19 48%
+Radius: widget 16px; Pixel Desk variant만 0px
+Scroll owner: 일정 목록이 넘칠 때 widget body
+Source / 출처: src/components/glass/GlassCard.tsx;
+  src/styles/compact-dashboard-density.css (--gd-widget-*);
+  src/components/grid/DashboardGrid.tsx (GRID_SETTINGS.laptop);
+  src/styles/themes/glass-dark.css (--primary, --gd-surface-bg);
+  src/styles/widget-radius-rules.css (--gd-radius-widget)
 ```
 
 구현 전에 다음 순서로 코드를 확인한다.
