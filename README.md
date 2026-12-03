@@ -35,8 +35,9 @@ widgets. Each widget shares one header and body frame; only the content inside t
 
 ## Figma design system
 
-The Figma handoff keeps common spacing, typography, and widget structure together. Theme modes change
-surface color/material, border, shadow, and the intentional square corners in Pixel/Retro themes.
+The Figma handoff keeps common spacing, typography, and widget structure together. Theme variables
+describe each palette and surface/material; the guide documents how to model themes without variable
+modes on Starter and how to organize typography variables and reusable text styles.
 
 - **Figma design system, token mapping, and component specification:** [Figma Guide](docs/FIGMA_GUIDE.md)
 - **UI, TSX and CSS map:** [UI Architecture](docs/UI_ARCHITECTURE.md)

@@ -16,7 +16,9 @@
 | `02 Widget Library`      | Calendar, Career, Memo 등 위젯 컴포넌트와 상태                    | 위젯 하나씩 조립 가능한 부품으로 정리 |
 | `03 Screens + Prototype` | 테마별 실제 대시보드 화면, 크기별 화면, 클릭 연결, QA             | 완성 화면을 비교하고 눌러보는 곳      |
 
-Figma Starter는 파일당 페이지 수가 제한되므로, 페이지를 더 만드는 대신 Page 안에 Section을 나눠 쓴다. Components와 Variables는 만들 수 있지만 Starter에서는 Variable Modes가 지원되지 않으므로, 테마 선택을 Modes 드롭다운으로 가정하지 않는다. [Figma 페이지 안내](https://help.figma.com/hc/en-us/articles/360038511293-Create-and-manage-pages), [Variables 안내](https://help.figma.com/hc/en-us/articles/14506821864087-Overview-of-variables-collections-and-modes), [플랜 기능 비교](https://help.figma.com/hc/en-us/articles/360040328273-Compare-Figma-plans-and-features)
+Figma Starter에서도 **Variable Collection과 Variable을 만들 수 있다.** 제한되는 것은 컬렉션 생성이 아니라, 한 변수에 여러 문맥 값을 두고 전환하는 **Variable Modes**다. 따라서 이미 만든 컬렉션은 그대로 사용하면 된다. Starter에서는 각 테마/화면 크기의 값을 별도 변수 이름으로 보관하고, 여러 값의 묶음은 Text Style 같은 Style로 만든다. 컬렉션에 자동으로 있는 기본 모드 하나만 보이는 것은 정상이며, 여러 모드가 없어도 컬렉션과 변수를 계속 만들고 적용할 수 있다. [Figma 페이지 안내](https://help.figma.com/hc/en-us/articles/360038511293-Create-and-manage-pages), [Variables 안내](https://help.figma.com/hc/en-us/articles/14506821864087-Overview-of-variables-collections-and-modes), [플랜 기능 비교](https://help.figma.com/hc/en-us/articles/360040328273-Compare-Figma-plans-and-features)
+
+**용어 구분**: Collection은 변수를 담는 서랍, Variable은 색/숫자/문자 같은 재사용 값, Mode는 한 컬렉션 안에서 같은 변수의 값을 바꿔 끼우는 열이다. Collection을 만들 수 있는데 Mode 열을 추가할 수 없는 상황은 모순이 아니다.
 
 ## 2. 화면 크기와 이름
 
@@ -36,7 +38,7 @@ Figma Starter는 파일당 페이지 수가 제한되므로, 페이지를 더 �
 
 ```text
 01 Design System
-  Foundations / Colors / Typography / Spacing / Effects
+  Foundations / Theme Colors / Typography / Layout / Shape & Effects
 02 Widget Library
   Widget / Calendar
     Viewport = Compact Dashboard | Wide Dashboard | Mobile Dashboard
@@ -62,20 +64,22 @@ Figma Starter는 파일당 페이지 수가 제한되므로, 페이지를 더 �
 2. 위 페이지 구조에 맞춰 기존 Page 안의 Section을 정리한다. 새 페이지가 꼭 필요할 때만 Starter 제한을 확인한다.
 3. `Compact Dashboard / 720x540` Frame을 먼저 만들고, 앱에서 실제로 쓰는 위젯 구성과 공통 여백을 배치한다.
 4. 같은 화면을 복제해 Wide와 Mobile 크기로 바꾸되, 실제 코드에서 다른 셸을 쓰는 부분은 각각 따로 구성한다.
-5. Screens에서 테마별 비교 Frame을 만든다. Starter에서는 테마 전환을 Variable Mode로 표현하지 말고 기존 색상 변수를 적용한 정적 Frame으로 비교한다.
+5. Screens에서 테마별 비교 Frame을 만든다. Starter에서는 테마 전환을 Mode로 표현하지 말고 기존 색상 변수를 적용한 정적 Frame으로 비교한다. Compact/Wide/Mobile도 각각의 화면 크기 변수를 사용한다.
 6. Prototype 연결과 Description에 코드 파일 연결을 기록한다.
 
 ## 5. 이름 붙이는 규칙
 
 Figma 이름에는 `/`를 사용해 Assets 패널에서 계층화한다. 화면 이름에는 대시보드 전체임을 나타내는 `Dashboard`를 붙이고, Description에는 실제 코드 연결을 적는다.
 
-| Figma 자산       | 권장 이름                                                                                                                                                | Description에 기록                                  |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| Color variable   | `theme/pastel/color/surface-widget`, `theme/glass-dark/color/text-primary`, `theme/aurora/color/border-default`, `theme/pixel-desk/color/accent` | Theme CSS 파일, CSS token, 적용 selector, HEX/RGBA  |
-| Spacing variable | `space/widget/outer-gap`, `space/widget/frame-inset`, `space/widget/header-gap`                                                                    | `--gd-*` CSS variable, Compact/Wide/Mobile별 사용 |
-| Radius variable  | `radius/app`, `radius/widget`, `radius/card`, `radius/control`                                                                                   | `--gd-radius-*`, Pixel Desk의 0px 예외            |
-| Text style       | `type/widget/title`, `type/widget/subtitle`, `type/section/title`, `type/body/default`                                                           | 크기, 굵기, 행간 및 CSS token                       |
-| Effect style     | `effect/glass/light`, `effect/glass/dark`, `effect/shadow/widget`                                                                                  | blur/opacity/shadow와 theme CSS                     |
+| Figma 자산 | 권장 이름 / 예시 | Description에 기록 |
+|---|---|---|
+| Color variable | `theme/pastel/color/surface-widget`, `theme/glass-dark/color/text-primary`, `theme/aurora/color/border-default`, `theme/pixel-desk/color/accent` | Theme CSS 파일, CSS token, 적용 selector, HEX/RGBA |
+| Font family variable (String) | `font/family/default`, `font/family/mac-core`, `font/family/pixel-desk` | 실제 Figma 폰트 이름, CSS font stack, 대체 폰트 여부 |
+| Font property variable (Number) | `type/compact/widget/title/size`, `type/compact/widget/title/weight`, `type/compact/widget/title/line-height` | 크기/굵기/행간, 화면 밀도, CSS token |
+| Spacing variable | `space/compact/widget/outer-gap`, `space/wide/widget/outer-gap`, `space/mobile/widget/gap` | `--gd-*` CSS variable, 실제 적용 component |
+| Radius variable | `radius/app`, `radius/widget`, `radius/card`, `radius/control` | `--gd-radius-*`, Pixel Desk의 0px 예외 |
+| Text style | `type/compact/widget/title`, `type/wide/widget/title`, `type/mobile/widget/title`, `type/body/default` | 변수로 연결한 폰트 속성 묶음과 코드 token |
+| Effect style | `effect/glass/light`, `effect/glass/dark`, `effect/shadow/widget` | blur/opacity/shadow와 theme CSS |
 | Component        | `Widget/Frame`, `Widget/Calendar`, `Widget/Money`, `Control/Icon Button`, `Navigation/Workspace Item`                                          | TSX 경로와 CSS 경로                                 |
 | Screen frame     | `Theme/Glass Dark/Wide Dashboard/1440x1024`, `Theme/Pink Diary/Mobile Dashboard/402x874`                                                             | 구현/제안 구분, 상태, 테스트 조건                   |
 
@@ -87,10 +91,13 @@ Figma 이름에는 `/`를 사용해 Assets 패널에서 계층화한다. 화면 
 
 1. 기존 Color Variables를 재사용하고 CSS token과 실제 사용 위치를 Description에 연결한다.
 2. 기존 Spacing/Size Variables를 확인하고 코드 token 중 누락된 항목만 추가한다. Compact/Wide/Mobile 값이 실제로 다른 경우에만 분리한다.
-3. 기존 Text/Effect Styles를 코드값과 대조한다. blur/shadow와 테마별 적용 위치를 Description에 적는다.
-4. 버튼, 입력, icon slot, badge, empty state 등 Base Components를 먼저 재사용한다.
-5. 기존 `Widget / Frame`에 위젯 본문을 연결하고 누락된 상태 variant만 추가한다.
-6. Screens에서 기존 component와 styles를 조립한다. 실제 테마 색상 값은 Theme CSS를 기준으로 한다.
+3. `Typography` 컬렉션에는 원자값을 둔다. String 변수는 폰트 family와 style/weight 이름에, Number 변수는 크기·숫자 weight·행간에 쓴다. 이름은 `type/{viewport}/{role}/{property}`로 짓는다.
+4. Text Style은 family, 크기, 굵기, 행간을 함께 적용하는 완성된 조합이다. 가능한 속성은 Variables에 연결하고, 나머지 고정 속성도 Text Style에 저장한다. Variable이 재료라면 Text Style은 한 번에 적용하는 레시피다.
+5. Compact/Wide/Mobile은 각각의 값 변수를 사용한다. Pixel Desk 같은 폰트 예외는 별도 family 변수와 Text Style로 둔다. 폰트가 Figma에 설치되지 않았다면 다른 폰트로 대체될 수 있으므로 Description에 적는다.
+6. 기존 Text/Effect Styles를 코드값과 대조한다. blur/shadow 및 테마별 적용 위치에 더해, Theme CSS의 폰트와 적용 대상도 Description에 적는다.
+7. 버튼, 입력, icon slot, badge, empty state 등 Base Components를 먼저 재사용한다.
+8. 기존 `Widget / Frame`에 위젯 본문을 연결하고 누락된 상태 variant만 추가한다.
+9. Screens에서 기존 component와 styles를 조립한다. 실제 테마 색상 값은 Theme CSS를 기준으로 한다.
 
 ## 7. 코드 연결 참고
 
@@ -196,9 +203,29 @@ Figma에서는 Root를 세로 Auto Layout, Header를 좌우 정렬 가로 Auto L
 
 ## 9. Figma Variables와 현재 토큰
 
-코드 custom property를 Variable Description에 그대로 적는다. 아래 값은 2026-12-03 현재 CSS에서 확인한 값이다. `clamp()` 값은 기준 Frame 폭에서 실제 계산값을 확인해 기록하고, min/max/range도 Description에 남긴다.
+코드 custom property를 Variable Description에 그대로 적는다. 아래 값은 2026-12-03 현재 CSS에서 확인한 값이다. `clamp()` 값은 기준 Frame 폭에서 실제 계산값을 확인해 기록하고, min/max/range도 Description에 남긴다. 다음 표의 첫 열은 Figma Collection 이름이 아니라 변수의 역할 그룹이다. 실제 Collection은 아래 네 가지(`Theme Colors`, `Typography`, `Layout`, `Shape & Effects`)로 나눈다.
 
-| Collection               | Figma 이름                                                             | 코드 token / 원본 파일                                                                                | 실제 적용 위치                              | 현재 의미/값                                                                              |
+| Collection | 넣을 변수 | 모드 없이 테마/화면 구분하기 |
+|---|---|---|
+| `Theme Colors` | 테마별 배경, 표면, 글자, 테두리, 강조색 Color Variables | `theme/glass-light/color/accent`, `theme/glass-dark/color/accent`처럼 테마 ID를 이름에 포함 |
+| `Typography` | 폰트 이름 String Variables, 크기/굵기/행간 Number Variables | `type/compact/widget/title/size`, `type/mobile/widget/title/size`처럼 화면과 역할을 이름에 포함 |
+| `Layout` | 간격, inset, 크기, 터치 영역 Number Variables | `space/compact/...`, `space/wide/...`, `space/mobile/...`처럼 화면을 이름에 포함 |
+| `Shape & Effects` | 반경 Number Variables와 재사용 가능한 Effect Styles | `radius/widget`; 유리 blur/shadow 복합 효과는 `effect/glass/dark` 같은 Effect Style로 관리 |
+
+컬렉션에 기본 Mode 하나가 보이는 건 정상이다. 추가 Mode 열이 없다는 이유로 컬렉션이 잘못 만들어진 게 아니다. Starter에서는 Mode 대신 각 변수 이름으로 컨텍스트를 표시한다. 나중에 여러 Mode를 쓸 수 있게 되더라도 현재 변수와 Styles를 지우고 다시 만들 필요는 없다.
+
+### Typography Variable과 Text Style 만들기
+
+1. Variables 패널에서 `Typography` 컬렉션을 열어 기존 변수를 먼저 찾고, 빠진 값만 추가한다.
+2. 폰트 이름에는 String, 크기와 숫자형 굵기에는 Number를 쓴다. 예: `font/family/default = Pretendard`, `type/compact/widget/title/size = 13`, `type/compact/widget/title/weight = 700`.
+3. 행간은 코드 CSS 배율값과 Figma 입력 단위를 확인한다. CSS의 `line-height: 1.2`를 Figma 숫자 변수에 그대로 넣으면 1.2px가 될 수 있으므로, Text Style의 퍼센트/픽셀 표현에 맞춰 입력하고 Description에 CSS 원본과 환산값을 함께 쓴다.
+4. `type/compact/widget/title` Text Style을 만들고 폰트, 크기, 굵기, 행간을 설정한다. 속성 메뉴의 `Apply variable`이 지원되면 연결한다. Figma는 String 변수를 폰트 family 및 폰트 style/weight에, Number 변수를 크기·숫자 weight·행간 같은 지원 속성에 적용할 수 있다.
+5. 다른 Text Layer에 이 Text Style을 적용해 같은 속성 조합을 재사용한다. Variable은 단일 값, Text Style은 여러 글자 속성을 묶어 적용하는 역할이다.
+6. 해당 속성에 `Apply variable`이 나타나지 않으면 그 값은 Text Style에 직접 저장한다. 지원되지 않는 속성을 억지로 변수화하거나 Mode를 가정하지 않는다.
+
+Figma 공식 안내: [Variables를 글꼴 속성에 적용](https://help.figma.com/hc/en-us/articles/15343107263511-Apply-variables-to-designs), [Variables와 Styles 차이](https://help.figma.com/hc/en-us/articles/15871097384471-The-difference-between-variables-and-styles), [플랜별 Modes](https://help.figma.com/hc/en-us/articles/360040328273-Compare-Figma-plans-and-features).
+
+| Figma 변수 그룹 | Figma 이름 | 코드 token / 원본 파일 | 실제 적용 위치 | 현재 의미/값 |
 | ------------------------ | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | `Spacing / Compact`    | `space/compact/widget/outer-gap`                                     | `GRID_SETTINGS.laptop.widgetGap`, `columnGutter` / `DashboardGrid.tsx`                          | 720×540 위젯 그리드                        | 행·열 모두 `8px`; grid rowHeight `40px`                                              |
 | `Spacing / Compact`    | `space/compact/widget/frame-inset-x`                                 | `--gd-widget-shell-pad-x` / `compact-dashboard-density.css`                                       | `.widget-frame__body`                     | `8px`                                                                                   |
