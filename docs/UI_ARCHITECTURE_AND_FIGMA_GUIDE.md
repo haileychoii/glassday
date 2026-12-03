@@ -28,7 +28,7 @@ src/main.tsx
    │     │  │  │  └─ Edit Action
    │     │  │  └─ DashboardGrid
    │     │  │     └─ React Grid Layout / Widget instances
-   │     │  └─ Laptop Mode: Movable 1080x720 Preview Frame
+   │     │  └─ Laptop Mode: 720x540 compact WinUI/Tauri target
    │     │     ├─ Laptop Chrome
    │     │     └─ 동일한 Sidebar + Topbar + DashboardGrid shellContent
    │     └─ SettingsModal Portal

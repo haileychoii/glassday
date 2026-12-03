@@ -4,7 +4,7 @@
    연결 컴포넌트: AppShell, Topbar, Sidebar, DashboardGrid
    Figma 구조:
    - Wide Frame: viewport-filling App Shell
-   - Laptop Frame: movable 1080x720 preview + app chrome
+   - Laptop Frame: compact 720x540 preview shared by WinUI/Tauri targets
 
    두 mode는 기능과 Widget data를 공유하고 layout 저장만 분리한다.
    .app-shell-surface.is-laptop 아래의 값은 브라우저 viewport가 아니라
@@ -13,8 +13,8 @@
    ============================================================ */
 
 :root {
-  --gd-laptop-frame-width: 1080px;
-  --gd-laptop-frame-height: 720px;
+  --gd-laptop-frame-width: 720px;
+  --gd-laptop-frame-height: 540px;
 }
 
 .layout-mode-toggle {

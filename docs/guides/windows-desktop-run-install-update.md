@@ -5,7 +5,7 @@
 ## 먼저 알아둘 점
 
 - **Tauri**: 개발 창으로 확인할 수 있고, Windows NSIS 설치 파일도 만들 수 있습니다. 현재 설치형 앱으로 계속 사용하고 업데이트하려면 이 경로를 권장합니다.
-- **WinUI**: 현재 프로젝트는 Vite 개발 서버를 WebView2로 보여주는 개발용 셸입니다. WinUI 자체 설치 파일이나 앱 내 업데이트 패키지는 아직 구성되지 않았습니다.
+- **WinUI**: 현재 프로젝트는 Vite 개발 서버를 WebView2로 보여주는 개발용 셸입니다. `720 × 540` 창으로 실행할 수 있지만 독립 설치 파일(MSIX/Setup)과 앱 내 업데이트는 아직 지원하지 않습니다. 설치형 앱이 필요하면 현재 구성에서는 Tauri NSIS를 사용하세요.
 - **웹 미리보기**: 이 문서에서는 로컬 브라우저 미리보기만 설명합니다. Vercel 배포 안내는 포함하지 않습니다.
 - 아래 명령은 저장소 폴더 `C:\Users\jenny\projects\glassday`에서 실행하는 예시입니다.
 
@@ -39,7 +39,7 @@ npm.cmd run dev -- --host localhost
 
 ## Tauri 개발 창에서 보기
 
-저장소 루트에서 아래 명령 하나를 실행합니다. Tauri가 설정된 Vite 서버도 함께 시작합니다.
+저장소 루트에서 아래 명령 하나를 실행합니다. Tauri가 설정된 Vite 서버도 함께 시작합니다. 기본 창은 `src-tauri/tauri.conf.json`의 `width: 720`, `height: 540`으로 열리고, 최소 크기보다 크게 조절할 수 있습니다.
 
 ```powershell
 Set-Location "$HOME\projects\glassday"
@@ -70,9 +70,19 @@ $env:DOTNET_SKIP_FIRST_TIME_EXPERIENCE = '1'
 dotnet run --project .\native-shell\Glassday.WinUI\Glassday.WinUI.csproj
 ```
 
-WinUI 앱은 기본적으로 `http://localhost:5173`을 엽니다. 종료할 때는 WinUI 창을 `Alt+F4`로 닫고, 두 PowerShell 창에서 각각 `Ctrl+C`를 누릅니다.
+WinUI 앱은 기본적으로 `http://localhost:5173`을 엽니다. 기본 창 크기는 `720 × 540`이며 창은 다시 조절할 수 있습니다. 종료할 때는 WinUI 창을 `Alt+F4`로 닫고, 두 PowerShell 창에서 각각 `Ctrl+C`를 누릅니다.
 
-> WinUI 앱을 빌드해서 다른 폴더에 복사하는 것만으로는 설치형 앱이 되지 않습니다. 현재 셸이 로컬 Vite 주소를 바라보고 있고, MSIX/설치 프로그램도 설정되지 않았기 때문입니다. WinUI 설치·업데이트를 원하면 앱에 정적 빌드 파일을 포함하고 패키징/업데이트 방식을 먼저 추가해야 합니다.
+### WinUI를 다른 PC에 설치할 수 있나요?
+
+현재는 **설치형 WinUI 앱을 만들 수 없습니다**. 이 프로젝트의 WinUI 셸은 로컬 Vite 개발 서버(`localhost:5173`)에 연결되고, 프로젝트 파일은 `WindowsPackageType=None`, MSIX tooling 비활성화 상태입니다. 따라서 `dotnet build`나 `dotnet publish`로 EXE가 생성되더라도 그것만 복사해서는 다른 PC에서 완제품처럼 실행할 수 없습니다.
+
+지금 WinUI 화면을 사용하는 절차는 위의 개발 실행 단계입니다: 저장소와 Node/.NET 빌드 환경을 준비하고 Vite 서버를 켠 뒤 `dotnet run`을 실행합니다. 이는 앱 설치가 아니라 개발용 실행입니다. 실제 WinUI 설치 파일을 만들려면 다음 작업이 먼저 필요합니다.
+
+1. React `dist` 파일을 WinUI publish 출력물에 포함하고 WebView2에서 로컬 앱 자산으로 열도록 연결합니다.
+2. MSIX 또는 설치 프로그램 설정, 앱 identity, 아이콘, 서명 인증서를 구성합니다.
+3. 배포용 패키지를 빌드하고 Windows에서 설치/업데이트를 검증합니다.
+
+이 패키징이 구현되기 전에는 설치용 명령을 실행하지 마세요. 지금 바로 설치 가능한 빌드는 이 문서의 **Tauri 설치 파일 만들기** 절차입니다.
 
 ## Tauri 설치 파일 만들기
 

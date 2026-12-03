@@ -2,10 +2,10 @@
 
 This Windows App SDK shell hosts the existing Glassday React/Vite dashboard in WebView2.
 
-The native window opens at **972 × 648 px**, which is 90% of the Laptop
-reference frame (**1080 × 720 px**) in `src/styles/layout-modes.css`. The window
-remains resizable after launch. Change `initialWindowScale` in
-`MainWindow.xaml.cs` to adjust the startup scale.
+The native window opens at **720 × 540 px**, matching the Tauri startup window
+and Laptop reference frame in `src/styles/layout-modes.css`. The window remains
+resizable after launch. Keep the two dimensions synchronized in
+`MainWindow.xaml.cs`, `src-tauri/tauri.conf.json`, and `layout-modes.css`.
 
 ## Run
 
