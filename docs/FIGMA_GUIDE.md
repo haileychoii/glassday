@@ -25,10 +25,10 @@ Figma Starter는 파일당 페이지 수가 제한되므로, 페이지를 더 �
 | Figma 표시 이름 | 기준 크기 | 용도 | 코드 연결 |
 |---|---:|---|---|
 | `Compact Dashboard` | `720 × 540` | 여러 위젯을 담는 원래 목표의 컴팩트 데스크톱 대시보드; 공통 위젯보다 글씨·컨트롤·간격을 한 단계 조밀하게 표시 | `AppShell` / `DashboardGrid`; layout key `laptop`; `compact-dashboard-density.css` |
-| `Wide Dashboard` | `1440 × 900` | 넓은 브라우저 화면에서 비교·편집 | `AppShell` / `DashboardGrid` |
-| `Mobile Dashboard` | `390 × 844` | 세로 휴대폰 화면과 터치 흐름 | `MobileLayout` / `MobileDashboard` |
+| `Wide Dashboard` | `1440 × 1024` | 넓은 브라우저 화면에서 비교·편집 | `AppShell` / `DashboardGrid` |
+| `Mobile Dashboard` | `402 × 874` | iPhone 18 Pro / iPhone 17 크기의 세로 모바일 기준 화면 | `MobileLayout` / `MobileDashboard` |
 
-Figma에서 각 화면으로 빠르게 이동할 수 있도록 Prototype에 `Compact`, `Wide`, `Mobile` 버튼을 연결한다. 이는 Figma 시안 안의 탐색용 연결이며, 앱에 새 UI 기능이 생긴다는 뜻은 아니다. 실제 Tauri 창은 좁아져도 모바일 셸로 자동 전환되지 않는다. 세로 모바일 웹만 `MobileLayout`을 사용한다.
+위 수치는 Figma와 QA용 **기준 프레임**이다. 데스크톱 웹이나 모바일 웹을 이 크기로 고정하지 않는다. iPhone 17/18 Pro의 화면 패널은 1206×2622 물리 픽셀이지만 웹 레이아웃 기준은 약 402×874 CSS px(3배율)이며, Safari 주소창과 safe area 때문에 실제 콘텐츠 높이는 달라질 수 있다. 출처: [Apple iPhone 17 사양](https://www.apple.com/iphone-17/specs/), [Apple iPhone 18 Pro 사양](https://support.apple.com/en-euro/148590), [CSS viewport 참고표](https://viewport.al/guides/iphone-viewport-sizes). Figma에서 각 화면으로 빠르게 이동할 수 있도록 Prototype에 `Compact`, `Wide`, `Mobile` 버튼을 연결한다. 이는 Figma 시안 안의 탐색용 연결이며, 앱에 새 UI 기능이 생긴다는 뜻은 아니다. 실제 Tauri 창은 좁아져도 모바일 셸로 자동 전환되지 않는다. 세로 모바일 웹만 `MobileLayout`을 사용한다.
 
 ## 3. 파일 정리 방식
 
@@ -46,8 +46,8 @@ Figma에서 각 화면으로 빠르게 이동할 수 있도록 Prototype에 `Com
 03 Screens + Prototype
   Theme / Pastel
     Compact Dashboard / 720x540
-    Wide Dashboard / 1440x900
-    Mobile Dashboard / 390x844
+    Wide Dashboard / 1440x1024
+    Mobile Dashboard / 402x874
   Theme / Glass Dark
     ...같은 세 화면 크기...
   Theme / Pink Diary
@@ -77,7 +77,7 @@ Figma 이름에는 `/`를 사용해 Assets 패널에서 계층화한다. 화면 
 | Text style | `type/widget/title`, `type/widget/subtitle`, `type/section/title`, `type/body/default` | 크기, 굵기, 행간 및 CSS token |
 | Effect style | `effect/glass/light`, `effect/glass/dark`, `effect/shadow/widget` | blur/opacity/shadow와 theme CSS |
 | Component | `Widget/Frame`, `Widget/Calendar`, `Widget/Money`, `Control/Icon Button`, `Navigation/Workspace Item` | TSX 경로와 CSS 경로 |
-| Screen frame | `Theme/Glass Dark/Compact Dashboard/720x540`, `Theme/Pink Diary/Mobile Dashboard/390x844` | 구현/제안 구분, 상태, 테스트 조건 |
+| Screen frame | `Theme/Glass Dark/Wide Dashboard/1440x1024`, `Theme/Pink Diary/Mobile Dashboard/402x874` | 구현/제안 구분, 상태, 테스트 조건 |
 
 색상 이름은 `theme/{theme-id}/color/{semantic-role}`로 통일한다. 예: `theme/mac-core/color/accent`, `theme/glass-dark/color/text-primary`, `theme/pink-diary/color/surface-widget`. 기존 변수 이름이 있으면 그대로 연결한다. 임시 시안색은 `proposal/` 접두어를 붙인다.
 
