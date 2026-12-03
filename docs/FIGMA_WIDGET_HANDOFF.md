@@ -68,19 +68,17 @@ styles/widgets/*.css → 각 위젯 내부 콘텐츠와 동작 상태
 
 ## 3. Figma 파일 구성
 
-다음 페이지를 만들면 Foundations부터 실제 제품 상태와 handoff까지 한 파일에서 검토할 수 있다.
+무료 Starter 플랜 기준으로 **Figma Design 파일 하나, 페이지 세 개** 안에서 작업한다. 큰 분류는 페이지로 나누고, 페이지 안의 `Section`으로 Cover/Foundations/위젯/상태를 구획한다. Cover나 테마마다 페이지를 따로 만들지 않는다.
 
 | 페이지 | 구성 |
 |---|---|
-| `00 Cover & Scope` | 날짜, 브랜치/커밋, 작성자, 구현/제안 구분, 검토 상태 |
-| `01 Foundations` | spacing, typography, radius, color, material/effects와 코드 변수 설명 |
-| `02 App Shells` | Wide Dashboard, Desktop Widget (Tauri/WinUI), Mobile portrait, Mobile landscape |
-| `03 Shared Components` | Widget Frame, controls, badges, empty/loading/error states |
-| `04 Widget Library` | 위젯별 기본/편집/빈 상태와 데스크톱·모바일 표현 |
-| `05 Themes` | 같은 Frame과 콘텐츠를 7개 테마로 나란히 비교 |
-| `06 Diary Canvas` | 캔버스, 노트/이미지 블록, 선택/이동/삭제/오버플로 상태 |
-| `07 Responsive & QA` | 좁은 창, 긴 제목, 내부 스크롤, hover/focus/touch 검증 |
-| `08 Handoff` | 확정된 화면, 코드 경로, 상호작용, 미결 사항 |
+| `01 Foundations + Components` | `00 Cover & Scope`, `01 Tokens`, `02 Text/Effects`, `03 Base Components`, `04 Widget Frame` 섹션 |
+| `02 Desktop Widget + Themes` | `00 Wide Web`, `01 Desktop Widget 720x540`, `02 Widget Library`, `03 Theme Board` 섹션. Theme Board에는 같은 화면을 7개 테마로 나란히 배치 |
+| `03 Mobile + Diary + QA` | `00 Mobile`, `01 Diary Canvas`, `02 Responsive QA`, `03 Handoff` 섹션 |
+
+Figma 공식 도움말 기준 Starter 파일은 파일당 최대 3페이지이며, Starter 팀 폴더에는 Figma Design/Sites 파일을 합쳐 3개까지 둘 수 있다. Draft 파일은 무제한이지만, 컴포넌트와 변수를 한곳에서 재사용하기 쉽도록 Glassday는 우선 **한 파일 안에서 세 페이지**를 쓰는 구성을 권장한다. Starter에서는 라이브러리 publish가 안 되므로 Foundations/Components를 별도 파일로 떼면 여러 파일의 자산을 자동 동기화할 수 없다.
+
+이 제한은 플랜 업데이트에 따라 바뀔 수 있다. 확인일은 `2026-12-03`이며, 새 파일을 만들기 전에 [Starter 페이지 제한](https://help.figma.com/hc/en-us/articles/360038511293-Create-and-manage-pages)과 [Starter 플랜 개요](https://help.figma.com/hc/en-us/articles/13838684089751-Starter-plan-overview)를 다시 확인한다.
 
 **기준 Frame**: `Web Dashboard / 1440 × 900`은 넓은 웹 비교용, `Desktop Widget / 720 × 540`은 Tauri와 WinUI의 기본 창 크기, `Mobile / 390 × 844`는 모바일 비교용이다. Desktop Widget의 720×540은 `layout-modes.css`, Tauri 창 설정, WinUI 시작 창의 공통 기준이다. 네이티브 창은 사용자가 이후 크기를 조절할 수 있으므로 `Desktop Widget / Compact`에 더 작은 창도 추가해 넘침과 스크롤을 검사한다.
 
@@ -88,15 +86,15 @@ styles/widgets/*.css → 각 위젯 내부 콘텐츠와 동작 상태
 
 ## 4. Figma에서 먼저 만들 순서와 이름 규칙
 
-화면을 바로 그리기 전에 Figma 파일의 Foundations와 재사용 요소를 먼저 준비한다. 아래 순서는 **Figma 제작 절차 제안**이며, 실제 앱 코드를 Figma가 자동 생성한다는 의미는 아니다.
+화면을 바로 그리기 전에 Figma 파일의 Foundations와 재사용 요소를 먼저 준비한다. 아래 순서는 **Figma 제작 절차 제안**이며, 실제 앱 코드를 Figma가 자동 생성한다는 의미는 아니다. 모든 자산은 위 세 페이지 안에 놓고, 페이지를 늘리는 대신 Sections로 묶는다.
 
 1. **Pages와 기준 Frame**: 페이지를 위 표처럼 만들고 `App / Desktop Widget / 720x540 / Glass Dark` 같은 검토용 screen frame을 만든다.
-2. **Color Variables**: `Theme` collection을 만들고 `Pastel`, `Glass Light`, `Glass Dark`, `Aurora`, `Mac Core`, `Pixel Desk`, `Pink Diary`를 modes로 추가한다. Variable 이름은 색 이름이 아니라 의미 역할로 고정한다.
+2. **Color Variables**: Starter에서는 Variable modes를 쓸 수 없으므로 7개 테마를 각각 다른 의미 변수 그룹으로 만든다. 이름은 `theme/pastel/surface/widget`, `theme/glass-dark/surface/widget`, `theme/aurora/text/primary`처럼 테마 ID와 의미 역할을 함께 넣는다.
 3. **Spacing/Size Variables**: `Spacing`, `Size`, `Radius` collections를 만들고 CSS token을 Variable description에 연결한다. Viewport 전용 값은 Desktop/Mobile로 구분한다.
-4. **Text Styles와 Effect Styles**: 타이포그래피는 Text Styles, blur/shadow 등 효과는 Effect Styles로 만든다. 테마별 surface 효과는 mode 또는 semantic effect variable로 정리한다.
+4. **Text Styles와 Effect Styles**: 타이포그래피는 Text Styles, blur/shadow 등 효과는 Effect Styles로 만든다. 공통 텍스트/효과는 공통 스타일을 쓰고, 테마별로 달라지는 색/효과는 해당 `theme/{theme-id}/...` 자산에 둔다.
 5. **Base Components**: 버튼, 입력, icon slot, badge, empty state 등 반복 단위를 component로 만든다.
 6. **Widget Components**: 공통 `Widget / Frame`을 만든 다음 실제 위젯 body를 slot으로 연결한다. state와 responsive 차이는 variants로 분리한다.
-7. **Screens**: 준비된 components, variables, styles를 사용해 테마와 화면 크기별 화면을 조립한다.
+7. **Screens**: 준비한 components, variables, styles를 세 페이지의 Sections에 조립한다. Starter에서는 Theme mode 전환을 전제로 하지 말고, Theme Board의 각 비교 프레임에 해당 테마 변수를 적용한다.
 
 ### 이름 규칙
 
@@ -104,7 +102,7 @@ Figma 이름은 slash(`/`)를 사용해 Assets 패널에서 계층화한다. Fig
 
 | Figma 자산 | 권장 이름 | Description에 기록 |
 |---|---|---|
-| Color variable | `theme/surface/widget`, `theme/text/primary`, `theme/border/default`, `theme/accent/primary`, `theme/effect/glass` | Theme CSS 파일 및 실제 사용 token/selector |
+| Color variable | `theme/pastel/surface/widget`, `theme/glass-dark/text/primary`, `theme/aurora/border/default`, `theme/pixel-desk/accent/primary` | Theme CSS 파일 및 실제 사용 token/selector |
 | Spacing variable | `space/widget/outer-gap`, `space/widget/frame-inset`, `space/widget/header-gap` | `--gd-*` CSS variable, Desktop/Mobile 구분 |
 | Radius variable | `radius/app`, `radius/widget`, `radius/card`, `radius/control` | `--gd-radius-*`, Pixel Desk의 0px 예외 |
 | Text style | `type/widget/title`, `type/widget/subtitle`, `type/section/title`, `type/body/default` | 크기, 굵기, 행간 및 대응 CSS token |
@@ -112,9 +110,9 @@ Figma 이름은 slash(`/`)를 사용해 Assets 패널에서 계층화한다. Fig
 | Component | `Widget/Frame`, `Widget/Calendar`, `Widget/Money`, `Control/Icon Button`, `Navigation/Workspace Item` | TSX 경로와 CSS 경로 |
 | Screen frame | `App/Desktop Widget/720x540/Glass Dark`, `App/Mobile/390x844/Pink Diary` | 코드 구현/제안 구분, 상태, 테스트 조건 |
 
-색상은 Figma에서 `theme/...` semantic variable로 조정하고 Theme Collection의 mode를 바꿔 비교하는 방식을 권장한다. 예를 들어 `theme/surface/widget`은 모든 테마 mode에서 같은 역할을 가지며 실제 색 값만 mode별로 다르게 둔다. 한 테마만의 실제 예외는 semantic variable의 해당 mode 값으로 둔다. 임시 시안색은 `proposal/` 접두어를 붙여 코드에 이미 있는 값처럼 혼동하지 않게 한다.
+색상은 사용자가 제안한 `theme/...` 경로로 의미별 그룹을 만들되, Starter에서는 modes가 없으므로 테마 ID를 경로에 포함한다. 예: `theme/pastel/surface/widget`, `theme/retro/surface/widget`. 같은 의미 변수들을 일곱 세트로 만들어 한 화면에서 비교하고, 임시 시안색은 `proposal/` 접두어를 붙여 코드에 이미 있는 값처럼 혼동하지 않게 한다. Starter에서는 변수와 컴포넌트를 현재 파일 안에서 재사용할 수 있지만, 다른 파일로 publish해 라이브러리처럼 동기화할 수는 없다.
 
-CSS 색의 실제 소유 파일은 `src/styles/themes/[theme].css`, `src/styles/themes/*-surfaces.css` 및 연결된 테마 override다. `theme/surface/widget`은 **Figma 변수 명명 규칙**이고 CSS에 같은 이름의 custom property가 이미 있다는 뜻은 아니다. Description에서 실제 `--gd-*` token 또는 selector를 찾아 연결한다.
+CSS 색의 실제 소유 파일은 `src/styles/themes/[theme].css`, `src/styles/themes/*-surfaces.css` 및 연결된 테마 override다. `theme/{theme-id}/surface/widget`은 **Figma 변수 명명 규칙**이고 CSS에 같은 이름의 custom property가 이미 있다는 뜻은 아니다. Description에서 실제 `--gd-*` token 또는 selector를 찾아 연결한다.
 
 ## 5. 공통 Widget Frame
 
@@ -164,17 +162,17 @@ Figma에서는 Root를 세로 Auto Layout, Header를 좌우 정렬 가로 Auto L
 
 Spacing primitive는 `--gd-space-*` 및 `--gd-ratio-*`이고, 모바일은 별도 `--gd-mobile-space-*` 축을 쓴다. 공통 데스크톱 값은 `src/styles/layout-tokens.css`에서 시작해 `widget-system.css`가 일반 데스크톱 frame에 적용한다. 모바일 공통값은 같은 token 파일의 `--gd-mobile-*` 정의와 `mobile-shared-layout.css`에서 확인한다. 실제 grid gap은 `DashboardGrid.tsx`의 `GRID_SETTINGS.gap`도 함께 확인한다. CSS 토큰만 바꾸면 React Grid Layout의 숫자 간격이 자동으로 바뀐다고 가정하지 않는다.
 
-### Variable modes 구성
+### Starter에서 변수와 테마 비교
 
-**Figma 제안**: Collection을 `Theme`, `Viewport`로 나눈다. Theme mode는 색·표면·재질·effect, 필요한 테마 radius만 변경하고 Viewport mode는 실제 코드의 모바일/데스크톱 규격을 반영한다. 현재 코드에 존재하지 않는 Figma 변수를 만들 경우 Description에 `Figma-only proposal`이라고 명시한다.
+Figma Variables는 Starter에서도 파일 안에서 만들 수 있지만, **Variable modes는 Starter에서 사용할 수 없다**. 따라서 하나의 `Theme` collection에 7개 mode를 추가하라는 안내는 이 가이드에서 사용하지 않는다. 대신 변수 이름에 theme ID를 넣고 테마별 화면을 나란히 둔다. Spacing/Size/Radius는 theme ID를 붙이지 않은 공통 collection으로 한 벌만 만든다. Figma 변수는 현재 파일 로컬 자산으로 생각하고, 다른 파일과 자동 공유된다고 가정하지 않는다. [변수 기능 범위](https://help.figma.com/hc/en-us/articles/14506821864087-Overview-of-variables-collections-and-modes), [플랜별 기능 비교](https://help.figma.com/hc/en-us/articles/360040328273-Compare-Figma-plans-and-features)를 참고한다.
 
 공통 spacing/typography를 테마마다 복사하지 않는다. 단, 실제 theme CSS가 특정 화면/위젯의 geometry를 override할 수 있으므로 “모든 테마는 색만 다르다”고 단정하지 않는다. 시안에서 공통값과 검증된 예외값을 분리해 기록하고, 예외가 발견되면 소유 CSS selector와 함께 handoff한다.
 
-## 7. Theme modes
+## 7. Theme color sets
 
-테마 ID와 Settings 표시는 `src/constants/themes.ts`, 실제 표면과 스타일은 `src/styles/themes/` 및 `*-surfaces.css`에 있다. Figma Theme mode 이름은 다음과 같이 코드 ID에 연결한다.
+테마 ID와 Settings 표시는 `src/constants/themes.ts`, 실제 표면과 스타일은 `src/styles/themes/` 및 `*-surfaces.css`에 있다. Figma Starter에서는 mode 대신 아래의 테마별 비교 프레임과 변수 그룹을 쓴다.
 
-| Figma mode | 코드 ID | Figma 표현과 확인점 |
+| Figma Theme Board / variable prefix | 코드 ID | Figma 표현과 확인점 |
 |---|---|---|
 | Pastel | `pastel` | 밝은 파스텔 표면과 충분한 본문 대비 |
 | Glass Light | `glass-light` | 밝은 유리 표면, 배경이 비치는지와 blur 확인 |
@@ -204,7 +202,7 @@ Glass/Aurora 시안은 불투명 단색 박스를 올리는 방식으로 표현�
 | Compact / Floating | 지원되는 위젯의 작은 배치, detached window, 고정 상태 |
 | Disabled / Loading / Error | 실제 데이터 연결/네트워크 상태가 지원되는 경우만 |
 
-Figma 각 위젯 페이지에서 같은 Theme, Viewport, 콘텐츠 샘플을 재사용해 비교한다. Calendar의 Day/Week/Month 및 빈 all-day 영역, Career 상태 selector/URL 액션, Memo 편집, Diary 날짜/이미지 블록처럼 기능상 중요한 상태는 별도 component variant로 정리한다. 색상 칩이나 사용자 선택 색은 theme color와 다른 semantic role로 표시한다.
+Figma 위젯 Section에서 같은 Theme set, Viewport, 콘텐츠 샘플을 재사용해 비교한다. Calendar의 Day/Week/Month 및 빈 all-day 영역, Career 상태 selector/URL 액션, Memo 편집, Diary 날짜/이미지 블록처럼 기능상 중요한 상태는 별도 component variant로 정리한다. 색상 칩이나 사용자 선택 색은 theme color와 다른 semantic role로 표시한다.
 
 ## 9. Diary canvas는 별도 설계
 
@@ -231,7 +229,7 @@ Feature / 위젯:
 Figma page + frame:
 Implementation status: 현재 구현 / 제안 / 변경 요청
 Git branch + commit:
-Theme mode + viewport:
+Theme set + viewport:
 Component state:
 Shared frame: Widget / Frame 또는 전용 shell 이름
 Content / interactions:
