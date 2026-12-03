@@ -624,7 +624,7 @@ export const AppShell = ({
                 </span>
 
                 <span className="laptop-preview-subtitle">
-                  1080 x 720 preview
+                  720 x 540 preview
                 </span>
 
               </div>

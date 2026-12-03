@@ -20,15 +20,15 @@
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) {
   color-scheme: light !important;
-  accent-color: #df5a91;
+  accent-color: #0a84ff;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
   --background: 215 24% 95%;
   --foreground: 240 8% 13%;
-  --primary: 337 68% 58%;
-  --primary-foreground: 330 35% 12%;
+  --primary: 211 100% 50%;
+  --primary-foreground: 0 0% 100%;
   --muted: 220 15% 92%;
   --muted-foreground: 240 4% 45%;
   --border: 220 13% 84%;
@@ -55,8 +55,8 @@
   --mac-tertiary-text: rgb(60 60 67 / 0.52);
   --mac-quaternary-text: rgb(60 60 67 / 0.34);
 
-  --mac-blue: #df5a91;
-  --mac-blue-soft: rgb(223 90 145 / 0.16);
+  --mac-blue: #0a84ff;
+  --mac-blue-soft: rgb(10 132 255 / 0.16);
 
   --mac-desktop-bg:
     radial-gradient(circle at 18% 0%, rgb(255 255 255 / 0.96), transparent 32%),
@@ -493,7 +493,7 @@
   :where(.glass-icon-box, .alert-icon, .timer-mode-icon) {
   color: var(--mac-blue) !important;
   background: var(--mac-blue-soft) !important;
-  border: 1px solid hsl(var(--primary) / 0.18) !important;
+  border: 1px solid rgb(10 132 255 / 0.18) !important;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.72) !important;
 }
 
@@ -538,11 +538,11 @@
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)
   :where(.glass-button.is-active, .topbar-action-button.is-active, .calendar-view-button.is-active, .theme-segment-button.is-active) {
-  color: hsl(var(--primary-foreground)) !important;
-  background: linear-gradient(180deg, hsl(var(--primary) / 0.86), hsl(var(--primary))) !important;
-  border-color: hsl(var(--primary) / 0.46) !important;
+  color: #ffffff !important;
+  background: linear-gradient(180deg, #2997ff, #007aff) !important;
+  border-color: rgb(0 122 255 / 0.46) !important;
   box-shadow:
-    0 10px 22px -16px hsl(var(--primary) / 0.5),
+    0 10px 22px -16px rgb(0 122 255 / 0.5),
     inset 0 1px 0 rgb(255 255 255 / 0.32) !important;
 }
 
@@ -578,9 +578,9 @@
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)
   :where(input, textarea, select):focus {
   outline: none !important;
-  border-color: hsl(var(--primary) / 0.46) !important;
+  border-color: rgb(10 132 255 / 0.46) !important;
   box-shadow:
-    0 0 0 3px hsl(var(--primary) / 0.16),
+    0 0 0 3px rgb(10 132 255 / 0.16),
     inset 0 1px 2px rgb(22 24 32 / 0.05) !important;
 }
 
@@ -628,9 +628,9 @@
 }
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .settings-theme-card.is-active {
-  border-color: hsl(var(--primary) / 0.42) !important;
+  border-color: rgb(10 132 255 / 0.42) !important;
   box-shadow:
-    0 0 0 3px hsl(var(--primary) / 0.14),
+    0 0 0 3px rgb(10 132 255 / 0.14),
     var(--mac-inner-shadow) !important;
 }
 
