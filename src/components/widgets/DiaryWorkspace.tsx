@@ -889,10 +889,14 @@ export const DiaryWorkspace = () => {
     context.lineJoin = "round";
     const widthFactor = piece.style === "pastel" ? 1.08
       : ["highlighter", "straight"].includes(piece.style) ? 2.25
-      : piece.style === "fluff" ? 2.6
+      : piece.style === "fluff" ? 1.8
       : piece.style === "3dbrush" ? 2.15
       : 1;
     context.lineWidth = piece.size * widthFactor;
+    if (piece.style === "fluff") {
+      context.shadowColor = piece.color;
+      context.shadowBlur = Math.max(1, piece.size * 0.22);
+    }
     if (piece.pressureSensitive && ["pen", "pencil"].includes(piece.style)) {
       context.lineWidth *= 0.35 + force * 0.65;
     }
@@ -910,15 +914,7 @@ export const DiaryWorkspace = () => {
     if (piece.style === "straight") context.lineTo(x, y);
     else context.quadraticCurveTo(control[0], control[1], midX, midY);
     context.stroke();
-    if (piece.style === "fluff") {
-      context.globalCompositeOperation = "destination-out";
-      context.lineWidth = piece.size * 1.2;
-      context.beginPath();
-      context.moveTo(previous[0], previous[1]);
-      context.quadraticCurveTo(control[0], control[1], midX, midY);
-      context.stroke();
-      context.globalCompositeOperation = "source-over";
-    }
+    context.shadowBlur = 0;
     context.globalAlpha = 1;
     if (piece.style !== "straight") liveInkPoint.current = [midX, midY];
     liveInkRawPoint.current = [x, y];
@@ -2527,16 +2523,11 @@ export const DiaryWorkspace = () => {
                         ? <circle key={erasure.id} cx={erasure.points[0][0]} cy={erasure.points[0][1]} r={erasure.radius} fill="black" />
                         : <polyline key={erasure.id} points={erasure.points.map(([x, y]) => `${x},${y}`).join(" ")} fill="none" stroke="black" strokeWidth={erasure.radius * 2} strokeLinecap="round" strokeLinejoin="round" />)}
                     </mask>}
-                    {p.style === "fluff" && <>
-                      <mask id={`diary-fluff-cutout-${p.id}`} maskUnits="userSpaceOnUse" x="0" y="0" width={p.targetId ? p.w : PAPER_WIDTH} height={p.targetId ? p.h : page.height}>
-                        <rect x="0" y="0" width={p.targetId ? p.w : PAPER_WIDTH} height={p.targetId ? p.h : page.height} fill="white" />
-                        <path d={smoothInkCenterline} fill="none" stroke="black" strokeWidth={p.size * 1.2} strokeLinecap="round" strokeLinejoin="round" />
-                      </mask>
-                      <filter id={`diary-fluff-${p.id}`} x="-24%" y="-24%" width="148%" height="148%" colorInterpolationFilters="sRGB">
-                        <feTurbulence type="turbulence" baseFrequency="0.14 0.19" numOctaves="2" seed={textureSeed} result="cloud-tooth" />
-                        <feDisplacementMap in="SourceGraphic" in2="cloud-tooth" scale={Math.max(1.2, p.size * 0.42)} xChannelSelector="R" yChannelSelector="G" />
-                      </filter>
-                    </>}
+                    {p.style === "fluff" && <filter id={`diary-fluff-${p.id}`} x="-18%" y="-18%" width="136%" height="136%" colorInterpolationFilters="sRGB">
+                      {/* 솜털 브러시는 가운데를 비우지 않고 가장자리만 부드럽게 흔든다. / Keep the stroke solid and soften only its edge; a cutout creates a hollow cloud outline. */}
+                      <feTurbulence type="fractalNoise" baseFrequency="0.08 0.12" numOctaves="1" seed={textureSeed} result="soft-fiber" />
+                      <feDisplacementMap in="SourceGraphic" in2="soft-fiber" scale={Math.max(0.35, p.size * 0.1)} xChannelSelector="R" yChannelSelector="G" />
+                    </filter>}
                     {p.style === "3dbrush" && <filter id={`diary-3d-${p.id}`} x="-30%" y="-30%" width="160%" height="160%" colorInterpolationFilters="sRGB">
                       <feGaussianBlur in="SourceAlpha" stdDeviation={Math.max(0.5, p.size * 0.16)} result="tube-shadow-blur" />
                       <feOffset in="tube-shadow-blur" dx="0" dy={Math.max(0.5, p.size * 0.18)} result="tube-shadow-offset" />
@@ -2565,8 +2556,8 @@ export const DiaryWorkspace = () => {
                     </filter>}
                   </defs>}
                   <g mask={p.erasures?.length ? `url(#diary-erase-mask-${p.id})` : undefined}>
-                  {p.style === "fluff" ? <g mask={`url(#diary-fluff-cutout-${p.id})`} style={{ pointerEvents: tool === "eraser" && eraserMode !== "area" ? "stroke" : "none" }} onPointerDown={(e) => eraseInkPointer(e, p)}>
-                    <path d={smoothInkCenterline} fill="none" stroke={p.color} strokeWidth={p.size * 2.6} strokeLinecap="round" strokeLinejoin="round" opacity={p.opacity ?? 1} filter={`url(#diary-fluff-${p.id})`} />
+                  {p.style === "fluff" ? <g style={{ pointerEvents: tool === "eraser" && eraserMode !== "area" ? "stroke" : "none" }} onPointerDown={(e) => eraseInkPointer(e, p)}>
+                    <path d={smoothInkCenterline} fill="none" stroke={p.color} strokeWidth={p.size * 1.8} strokeLinecap="round" strokeLinejoin="round" opacity={p.opacity ?? 1} filter={`url(#diary-fluff-${p.id})`} />
                   </g> : p.style === "3dbrush" ? <g style={{ pointerEvents: tool === "eraser" && eraserMode !== "area" ? "stroke" : "none" }} onPointerDown={(e) => eraseInkPointer(e, p)}>
                     <path d={smoothInkCenterline} fill="none" stroke={p.color} strokeWidth={p.size * 2.15} strokeLinecap="round" strokeLinejoin="round" opacity={p.opacity ?? 1} filter={`url(#diary-3d-${p.id})`} />
                   </g> : (p.style === "highlighter" || p.style === "straight") ? (
