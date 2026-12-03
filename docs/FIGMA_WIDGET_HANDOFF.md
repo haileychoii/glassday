@@ -2,6 +2,8 @@
 
 이 문서는 현재 `laptop-ui` 코드의 UI 구조를 기준으로 Figma에서 Glassday 화면과 위젯을 설계하고, 결과를 React/CSS 작업으로 넘기는 방법을 정리한다. Figma 시안은 코드의 실제 동작을 대체하지 않는다. 아래에서 **현재 구현**과 **Figma 제안**을 구분해 적는다.
 
+이름은 목적에 따라 나눈다. Git 브랜치 `laptop-ui`는 개발 이력을 위한 이름이므로 Figma 화면명에 넣지 않는다. 실제 제품 화면은 노트북 기기 자체보다 작은 데스크톱 위젯 대시보드이므로, Figma에서는 `Desktop Widget`으로 부른다. 코드 내부의 기존 layout key는 호환성을 위해 `laptop`으로 유지한다.
+
 > 코드 기준일: 2026-12-03. 변경 후에는 실제 CSS 변수와 컴포넌트를 다시 확인한다. 이 문서는 Figma 파일을 자동 생성하거나 코드와 양방향 동기화하지 않는다. WinUI/Tauri 실행 및 설치형 앱의 현재 지원 범위는 [Windows 데스크톱 실행·설치·업데이트 안내](guides/windows-desktop-run-install-update.md)를 본다.
 
 ## 1. 화면 구조부터 구분하기
@@ -11,12 +13,12 @@ Glassday는 같은 데이터를 서로 다른 레이아웃 셸에 표시한다. 
 | 화면 | 현재 코드 연결 | Figma에서 다룰 것 |
 |---|---|---|
 | Wide 웹 대시보드 | `App.tsx` → `AppShell.tsx` → `DashboardGrid.tsx` | 브라우저 공간을 채우는 사이드바, 상단바, 작업공간, 위젯 그리드 |
-| Laptop / Tauri / WinUI | `AppShell` / `DashboardGrid`; WinUI는 WebView2로 같은 React 앱 표시 | Figma 기준 및 네이티브 앱 시작 크기 `720 × 540`; 공통 laptop layout과 작은 화면 내부 스크롤 |
+| Desktop Widget / Tauri / WinUI | `AppShell` / `DashboardGrid`; WinUI는 WebView2로 같은 React 앱 표시 | Figma 기준 및 네이티브 앱 시작 크기 `720 × 540`; 컴팩트 데스크톱 배치와 내부 스크롤 |
 | 세로 모바일 웹 | `App.tsx` → `MobileLayout.tsx` → `MobileDashboard.tsx` | 모바일 내비게이션, 단일 열 위젯 흐름, 터치 상태 |
 | 가로 모바일 웹 | `App.tsx`의 화면 모드 판단 후 `AppShell` | Wide/Laptop 셸의 축소판으로 확인 |
 | Diary 작업공간 | `DashboardGrid.tsx`가 Diary일 때 `DiaryWorkspace.tsx` 반환 | 일반 위젯 그리드가 아닌 전용 자유 배치 캔버스와 편집 상태 |
 
-Tauri에서는 창 폭이 좁아져도 모바일 셸로 바꾸지 않는다. 세로 모바일 웹만 `MobileLayout`을 사용한다. 네이티브 Laptop 창의 기본 크기는 `720 × 540`이며 사용자가 다시 크기를 조절할 수 있다. 프로젝트 화면을 캡처해 비교할 때는 운영체제 배율과 창 크기를 함께 기록한다.
+Tauri에서는 창 폭이 좁아져도 모바일 셸로 바꾸지 않는다. 세로 모바일 웹만 `MobileLayout`을 사용한다. 네이티브 Desktop Widget 창의 기본 크기는 `720 × 540`이며 사용자가 다시 크기를 조절할 수 있다. 프로젝트 화면을 캡처해 비교할 때는 운영체제 배율과 창 크기를 함께 기록한다.
 
 ## 2. 코드 연결 지도
 
@@ -72,7 +74,7 @@ styles/widgets/*.css → 각 위젯 내부 콘텐츠와 동작 상태
 |---|---|
 | `00 Cover & Scope` | 날짜, 브랜치/커밋, 작성자, 구현/제안 구분, 검토 상태 |
 | `01 Foundations` | spacing, typography, radius, color, material/effects와 코드 변수 설명 |
-| `02 App Shells` | Wide, Laptop, Tauri chrome 검토, Mobile portrait, Mobile landscape |
+| `02 App Shells` | Wide Dashboard, Desktop Widget (Tauri/WinUI), Mobile portrait, Mobile landscape |
 | `03 Shared Components` | Widget Frame, controls, badges, empty/loading/error states |
 | `04 Widget Library` | 위젯별 기본/편집/빈 상태와 데스크톱·모바일 표현 |
 | `05 Themes` | 같은 Frame과 콘텐츠를 7개 테마로 나란히 비교 |
@@ -80,7 +82,7 @@ styles/widgets/*.css → 각 위젯 내부 콘텐츠와 동작 상태
 | `07 Responsive & QA` | 좁은 창, 긴 제목, 내부 스크롤, hover/focus/touch 검증 |
 | `08 Handoff` | 확정된 화면, 코드 경로, 상호작용, 미결 사항 |
 
-**기준 Frame**: `Desktop / 1440 × 900`은 넓은 웹 비교용, `Laptop / WinUI / Tauri / 720 × 540`은 노트북 위젯 앱의 기본 창 크기, `Mobile / 390 × 844`는 모바일 비교용이다. Laptop 720×540은 `layout-modes.css`, Tauri 창 설정, WinUI 시작 창의 공통 기준이다. 네이티브 창은 사용자가 이후 크기를 조절할 수 있으므로 `Laptop / Compact`에 더 작은 창도 추가해 넘침과 스크롤을 검사한다.
+**기준 Frame**: `Web Dashboard / 1440 × 900`은 넓은 웹 비교용, `Desktop Widget / 720 × 540`은 Tauri와 WinUI의 기본 창 크기, `Mobile / 390 × 844`는 모바일 비교용이다. Desktop Widget의 720×540은 `layout-modes.css`, Tauri 창 설정, WinUI 시작 창의 공통 기준이다. 네이티브 창은 사용자가 이후 크기를 조절할 수 있으므로 `Desktop Widget / Compact`에 더 작은 창도 추가해 넘침과 스크롤을 검사한다.
 
 레이어명은 읽기 쉬운 제품 용어를 사용한다. 컴포넌트 Description에 React 파일 및 CSS 파일 경로를 넣는다. 전체 CSS class 이름을 레이어 이름으로 복사하지 않는다.
 
@@ -88,7 +90,7 @@ styles/widgets/*.css → 각 위젯 내부 콘텐츠와 동작 상태
 
 화면을 바로 그리기 전에 Figma 파일의 Foundations와 재사용 요소를 먼저 준비한다. 아래 순서는 **Figma 제작 절차 제안**이며, 실제 앱 코드를 Figma가 자동 생성한다는 의미는 아니다.
 
-1. **Pages와 기준 Frame**: 페이지를 위 표처럼 만들고 `App / Laptop / 720x540 / Glass Dark` 같은 검토용 screen frame을 만든다.
+1. **Pages와 기준 Frame**: 페이지를 위 표처럼 만들고 `App / Desktop Widget / 720x540 / Glass Dark` 같은 검토용 screen frame을 만든다.
 2. **Color Variables**: `Theme` collection을 만들고 `Pastel`, `Glass Light`, `Glass Dark`, `Aurora`, `Mac Core`, `Pixel Desk`, `Pink Diary`를 modes로 추가한다. Variable 이름은 색 이름이 아니라 의미 역할로 고정한다.
 3. **Spacing/Size Variables**: `Spacing`, `Size`, `Radius` collections를 만들고 CSS token을 Variable description에 연결한다. Viewport 전용 값은 Desktop/Mobile로 구분한다.
 4. **Text Styles와 Effect Styles**: 타이포그래피는 Text Styles, blur/shadow 등 효과는 Effect Styles로 만든다. 테마별 surface 효과는 mode 또는 semantic effect variable로 정리한다.
@@ -108,7 +110,7 @@ Figma 이름은 slash(`/`)를 사용해 Assets 패널에서 계층화한다. Fig
 | Text style | `type/widget/title`, `type/widget/subtitle`, `type/section/title`, `type/body/default` | 크기, 굵기, 행간 및 대응 CSS token |
 | Effect style | `effect/glass/light`, `effect/glass/dark`, `effect/shadow/widget` | blur/opacity/shadow와 theme CSS source |
 | Component | `Widget/Frame`, `Widget/Calendar`, `Widget/Money`, `Control/Icon Button`, `Navigation/Workspace Item` | TSX 경로와 CSS 경로 |
-| Screen frame | `App/Laptop/720x540/Glass Dark`, `App/Mobile/390x844/Pink Diary` | 코드 구현/제안 구분, 상태, 테스트 조건 |
+| Screen frame | `App/Desktop Widget/720x540/Glass Dark`, `App/Mobile/390x844/Pink Diary` | 코드 구현/제안 구분, 상태, 테스트 조건 |
 
 색상은 Figma에서 `theme/...` semantic variable로 조정하고 Theme Collection의 mode를 바꿔 비교하는 방식을 권장한다. 예를 들어 `theme/surface/widget`은 모든 테마 mode에서 같은 역할을 가지며 실제 색 값만 mode별로 다르게 둔다. 한 테마만의 실제 예외는 semantic variable의 해당 mode 값으로 둔다. 임시 시안색은 `proposal/` 접두어를 붙여 코드에 이미 있는 값처럼 혼동하지 않게 한다.
 
@@ -255,7 +257,7 @@ CSS 적용 순서를 확인해야 할 때는 `src/styles/index.css`를 본다. �
 
 ## 12. 검수 체크리스트
 
-- [ ] Wide/Laptop, Tauri, 모바일 세로/가로를 각각 올바른 셸에 연결했다.
+- [ ] Web Dashboard, Desktop Widget (Tauri/WinUI), 모바일 세로/가로를 각각 올바른 셸에 연결했다.
 - [ ] Diary 캔버스를 일반 widget grid로 잘못 표현하지 않았다.
 - [ ] 공통 Widget Frame과 선택적 icon/subtitle/actions를 실제 `GlassCard` 구조와 맞췄다.
 - [ ] 공통 간격/제목/아이콘은 CSS token을 연결하고, 임의의 가짜 token을 만들지 않았다.

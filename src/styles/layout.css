@@ -1356,7 +1356,8 @@ aside .sidebar-workspace-list {
 }
 
 
-/* Native App은 720px의 고정 최소 높이를 사용하지 않는다. */
+/* KO: 네이티브 창 크기는 호스트가 정하므로 미리보기 높이를 강제하지 않는다.
+   EN: The native host owns window size; do not force the preview-frame height here. */
 
 .tauri-app-window > .app-shell-surface.is-laptop {
   min-height: 0 !important;
