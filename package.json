@@ -8,6 +8,7 @@
     "dev": "vite",
     "prebuild": "node scripts/generate-workspace-icon-manifest.mjs",
     "build": "tsc -b && vite build",
+    "figma:colors": "node scripts/generate-figma-color-reference.mjs",
     "tauri": "tauri",
     "lint": "eslint .",
     "preview": "vite preview"

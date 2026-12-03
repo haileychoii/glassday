@@ -22,7 +22,7 @@ switches to the horizontal AppShell used by Laptop/Wide. Desktop and Tauri alway
 | Login/sync database | `src/context/`, `src/lib/`, `supabase/schema.sql` and `supabase/migrations/` |
 | Icons, fonts, backgrounds | `public/`; editable/source icon sheets live in `public/workspace-icon-sources/` |
 | Run/install/update instructions | [Windows desktop guide](docs/guides/windows-desktop-run-install-update.md) |
-| UI files and design handoff | [UI architecture](docs/UI_ARCHITECTURE.md), [CSS structure](docs/CSS_STRUCTURE.md), [Figma guide](docs/FIGMA_GUIDE.md) |
+| UI files and design handoff | [UI architecture](docs/UI_ARCHITECTURE.md), [CSS structure](docs/CSS_STRUCTURE.md), [Figma guide](docs/FIGMA_GUIDE.md), [color tokens](docs/FIGMA_COLOR_REFERENCE.md), [direct CSS colors](docs/FIGMA_DIRECT_COLORS.md) |
 
 Mobile QA captures are grouped in `docs/assets/mobile-qa/`; design diagrams are in `docs/assets/`. Generated `dist/`, `node_modules/`, `src-tauri/target/`, local logs and `test-results/` are not source-code entry points.
 
