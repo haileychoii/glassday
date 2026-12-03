@@ -1,6 +1,6 @@
 # Glassday TSX와 CSS 연결 지도
 
-이 문서는 코드에서 화면 모양을 찾는 사람을 위한 짧은 길잡이입니다. 모바일 파일 전체 설명과 새 위젯 추가 절차는 [모바일 UI 파일 지도](mobile-ui-map.md), 앱/위젯/Figma 전체 구조는 [UI Architecture and Figma Guide](UI_ARCHITECTURE_AND_FIGMA_GUIDE.md)에 있습니다.
+이 문서는 코드에서 화면 모양을 찾는 사람을 위한 짧은 길잡이입니다. 모바일 파일 전체 설명과 새 위젯 추가 절차는 [모바일 UI 파일 지도](mobile-ui-map.md), 앱/위젯 UI 코드 구조는 [UI Architecture](UI_ARCHITECTURE.md)에 있습니다. Figma 제작 순서는 [Figma Guide](FIGMA_GUIDE.md)를 봅니다.
 
 ## 먼저 알아둘 연결
 

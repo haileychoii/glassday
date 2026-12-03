@@ -7,7 +7,8 @@
 > - 위젯 순서와 슬롯: `src/components/mobile/MobileDashboard.tsx`
 > - 공통 위젯 제목줄/간격/카드 크기: `src/styles/mobile-shared-layout.css`
 > - 색, 투명도, blur: `src/styles/themes/*.css`, `src/styles/glass-blur-surfaces.css`
-> - TSX와 CSS의 전체 관계 및 Figma 준비: [UI Architecture and Figma Guide](UI_ARCHITECTURE_AND_FIGMA_GUIDE.md)
+> - TSX와 CSS의 전체 관계: [UI Architecture](UI_ARCHITECTURE.md)
+> - Figma 파일 구성과 화면 이름: [Figma Guide](FIGMA_GUIDE.md)
 
 ## 1. 화면이 만들어지는 순서
 
@@ -179,7 +180,7 @@ Figma의 Frame과 Component를 아래 코드 구조에 대응시킵니다.
 6. `src/constants/dashboardTabs.ts`에서 새 위젯이 처음 어느 탭에 들어갈지 결정합니다. `useDashboardTabs.ts`가 기존 저장 데이터에 신규 기본 위젯을 어떻게 합치는지 확인합니다.
 7. `src/styles/widgets/[name].css`에서 위젯 내부의 넓은 화면 스타일을 만듭니다. 실제 TSX의 `className`과 CSS 선택자가 같은지 확인합니다.
 8. 모바일에서도 쓸 수 있으면 해당 위젯의 `mobile-[name].css` 또는 위젯 CSS의 모바일 구간을 추가하고 `src/styles/index.css`에서 한 번만 import합니다. 모바일 슬롯과 제목 규칙은 `mobile-shared-layout.css`에 맡깁니다.
-9. [UI Architecture and Figma Guide](UI_ARCHITECTURE_AND_FIGMA_GUIDE.md)와 이 표를 업데이트해 다음 사람이 찾을 수 있게 합니다.
+9. [UI Architecture](UI_ARCHITECTURE.md)와 이 표를 업데이트해 다음 사람이 찾을 수 있게 합니다. Figma 화면 안내는 [Figma Guide](FIGMA_GUIDE.md)에서 별도로 관리합니다.
 
 ```mermaid
 flowchart LR

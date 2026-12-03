@@ -1,26 +1,98 @@
-# Glassday Figma 제작 가이드
+# Glassday Figma Guide
 
-이 문서는 현재 `laptop-ui` 코드의 UI 구조를 기준으로 Figma에서 Glassday 화면과 위젯을 설계하고, 결과를 React/CSS 작업으로 넘기는 방법을 정리한다. Figma 시안은 코드의 실제 동작을 대체하지 않는다. 아래에서 **현재 구현**과 **Figma 제안**을 구분해 적는다.
+이 문서는 기존 Figma Variables와 Components를 재사용해 Glassday의 대시보드 화면을 구성하는 초보자용 안내다. 화면 설계와 코드 구현은 자동 동기화되지 않으므로, 디자인 결과를 코드에 반영할 때는 연결된 TSX/CSS를 확인한다. 코드 파일의 전체 연결 관계는 [UI Architecture](UI_ARCHITECTURE.md)에서 확인한다.
 
-이름은 목적에 따라 나눈다. Git 브랜치 `laptop-ui`는 개발 이력을 위한 이름이므로 Figma 화면명에 넣지 않는다. 실제 제품 화면은 노트북 기기 자체보다 작은 데스크톱 위젯 대시보드이므로, Figma에서는 `Desktop Widget`으로 부른다. 코드 내부의 기존 layout key는 호환성을 위해 `laptop`으로 유지한다.
+제품 화면 이름은 크기와 쓰임을 기준으로 구분한다. `Compact Dashboard`는 원래 목표인 데스크톱 위젯 대시보드로, 여러 위젯을 한 화면에 담는 `720 × 540` 화면이다. 큰 비교 화면은 `Wide Dashboard`, 휴대폰 화면은 `Mobile Dashboard`라고 부른다. 코드의 기존 layout key `laptop`은 호환성을 위해 유지한다.
 
-> 코드 기준일: 2026-12-03. 변경 후에는 실제 CSS 변수와 컴포넌트를 다시 확인한다. 이 문서는 Figma 파일을 자동 생성하거나 코드와 양방향 동기화하지 않는다. WinUI/Tauri 실행 및 설치형 앱의 현재 지원 범위는 [Windows 데스크톱 실행·설치·업데이트 안내](guides/windows-desktop-run-install-update.md)를 본다.
+> 코드 기준일: 2026-12-03. 이 문서는 Figma 파일을 자동 생성하거나 코드와 양방향 동기화하지 않는다. WinUI/Tauri 실행 및 설치 방식은 [Windows 데스크톱 실행·설치·업데이트 안내](guides/windows-desktop-run-install-update.md)를 본다.
 
-## 1. 화면 구조부터 구분하기
+## 1. Figma 파일에 넣을 것
 
-Glassday는 같은 데이터를 서로 다른 레이아웃 셸에 표시한다. Figma 페이지를 만들 때 아래 화면을 별도 Frame으로 둔다.
+이미 만든 Variables와 Components를 새로 만들지 말고 먼저 재사용한다. 무료 플랜에서 페이지를 늘리기 어렵다면 기존 파일의 세 페이지 안에 아래처럼 Section을 둔다.
 
-| 화면 | 현재 코드 연결 | Figma에서 다룰 것 |
+| Page | 여기 넣을 내용 | 쉬운 설명 |
 |---|---|---|
-| Wide 웹 대시보드 | `App.tsx` → `AppShell.tsx` → `DashboardGrid.tsx` | 브라우저 공간을 채우는 사이드바, 상단바, 작업공간, 위젯 그리드 |
-| Desktop Widget / Tauri / WinUI | `AppShell` / `DashboardGrid`; WinUI는 WebView2로 같은 React 앱 표시 | Figma 기준 및 네이티브 앱 시작 크기 `720 × 540`; 컴팩트 데스크톱 배치와 내부 스크롤 |
-| 세로 모바일 웹 | `App.tsx` → `MobileLayout.tsx` → `MobileDashboard.tsx` | 모바일 내비게이션, 단일 열 위젯 흐름, 터치 상태 |
-| 가로 모바일 웹 | `App.tsx`의 화면 모드 판단 후 `AppShell` | Wide/Laptop 셸의 축소판으로 확인 |
-| Diary 작업공간 | `DashboardGrid.tsx`가 Diary일 때 `DiaryWorkspace.tsx` 반환 | 일반 위젯 그리드가 아닌 전용 자유 배치 캔버스와 편집 상태 |
+| `01 Design System` | 기존 Variables, Text/Effect Styles, 공통 버튼·입력·Widget Frame | 색, 글씨, 간격과 반복 요소의 기준 |
+| `02 Widget Library` | Calendar, Career, Memo 등 위젯 컴포넌트와 상태 | 위젯 하나씩 조립 가능한 부품으로 정리 |
+| `03 Screens + Prototype` | 테마별 실제 대시보드 화면, 크기별 화면, 클릭 연결, QA | 완성 화면을 비교하고 눌러보는 곳 |
 
-Tauri에서는 창 폭이 좁아져도 모바일 셸로 바꾸지 않는다. 세로 모바일 웹만 `MobileLayout`을 사용한다. 네이티브 Desktop Widget 창의 기본 크기는 `720 × 540`이며 사용자가 다시 크기를 조절할 수 있다. 프로젝트 화면을 캡처해 비교할 때는 운영체제 배율과 창 크기를 함께 기록한다.
+Figma Starter는 파일당 페이지 수가 제한되므로, 페이지를 더 만드는 대신 Page 안에 Section을 나눠 쓴다. Components와 Variables는 만들 수 있지만 Starter에서는 Variable Modes가 지원되지 않으므로, 테마 선택을 Modes 드롭다운으로 가정하지 않는다. [Figma 페이지 안내](https://help.figma.com/hc/en-us/articles/360038511293-Create-and-manage-pages), [Variables 안내](https://help.figma.com/hc/en-us/articles/14506821864087-Overview-of-variables-collections-and-modes), [플랜 기능 비교](https://help.figma.com/hc/en-us/articles/360040328273-Compare-Figma-plans-and-features)
 
-## 2. 코드 연결 지도
+## 2. 화면 크기와 이름
+
+세 화면은 모두 **대시보드 전체**를 뜻한다. `Widget/Calendar`처럼 위젯 하나를 뜻하는 이름과 혼동하지 않도록 각 화면 이름에 `Dashboard`를 붙인다.
+
+| Figma 표시 이름 | 기준 크기 | 용도 | 코드 연결 |
+|---|---:|---|---|
+| `Compact Dashboard` | `720 × 540` | 여러 위젯을 담는 원래 목표의 컴팩트 데스크톱 대시보드; Tauri/WinUI 기본 창 기준 | `AppShell` / `DashboardGrid`; layout key `laptop` |
+| `Wide Dashboard` | `1440 × 900` | 넓은 브라우저 화면에서 비교·편집 | `AppShell` / `DashboardGrid` |
+| `Mobile Dashboard` | `390 × 844` | 세로 휴대폰 화면과 터치 흐름 | `MobileLayout` / `MobileDashboard` |
+
+Figma에서 각 화면으로 빠르게 이동할 수 있도록 Prototype에 `Compact`, `Wide`, `Mobile` 버튼을 연결한다. 이는 Figma 시안 안의 탐색용 연결이며, 앱에 새 UI 기능이 생긴다는 뜻은 아니다. 실제 Tauri 창은 좁아져도 모바일 셸로 자동 전환되지 않는다. 세로 모바일 웹만 `MobileLayout`을 사용한다.
+
+## 3. 파일 정리 방식
+
+컴포넌트 재사용이 쉬운 Widget Library는 **위젯별로** 모으고, 실제 제품 화면을 훑어보는 Screens는 **테마별로** 모은다. 같은 위젯을 테마마다 복제하지 않고, 화면을 구성할 때 현재 테마 스타일을 적용한다.
+
+```text
+01 Design System
+  Foundations / Colors / Typography / Spacing / Effects
+02 Widget Library
+  Widget / Calendar
+    Viewport = Compact Dashboard | Wide Dashboard | Mobile Dashboard
+    State = Default | Empty | Editing
+  Widget / Career
+  Widget / Memo
+03 Screens + Prototype
+  Theme / Pastel
+    Compact Dashboard / 720x540
+    Wide Dashboard / 1440x900
+    Mobile Dashboard / 390x844
+  Theme / Glass Dark
+    ...같은 세 화면 크기...
+  Theme / Pink Diary
+    ...같은 세 화면 크기...
+```
+
+여기서 `Widget / Calendar`는 캘린더 **위젯 부품**이고 `Compact Dashboard`는 여러 위젯을 배치한 **화면 전체**다. 따라서 화면 크기 변형을 위젯 자체 이름과 섞지 않는다. Diary는 일반 위젯 그리드가 아니라 `DiaryWorkspace.tsx` 전용 캔버스이므로 Screens 안에 별도 Section으로 둔다.
+
+## 4. 이미 만든 Figma 자산으로 시작하기
+
+1. 기존 파일에서 페이지와 Variables/Components가 있는 위치를 확인한다. 이미 있는 것은 다시 만들지 않는다.
+2. 위 페이지 구조에 맞춰 기존 Page 안의 Section을 정리한다. 새 페이지가 꼭 필요할 때만 Starter 제한을 확인한다.
+3. `Compact Dashboard / 720x540` Frame을 먼저 만들고, 앱에서 실제로 쓰는 위젯 구성과 공통 여백을 배치한다.
+4. 같은 화면을 복제해 Wide와 Mobile 크기로 바꾸되, 실제 코드에서 다른 셸을 쓰는 부분은 각각 따로 구성한다.
+5. Screens에서 테마별 비교 Frame을 만든다. Starter에서는 테마 전환을 Variable Mode로 표현하지 말고 기존 색상 변수를 적용한 정적 Frame으로 비교한다.
+6. Prototype 연결과 Description에 코드 파일 연결을 기록한다.
+
+## 5. 이름 붙이는 규칙
+
+Figma 이름에는 `/`를 사용해 Assets 패널에서 계층화한다. 화면 이름에는 대시보드 전체임을 나타내는 `Dashboard`를 붙이고, Description에는 실제 코드 연결을 적는다.
+
+| Figma 자산 | 권장 이름 | Description에 기록 |
+|---|---|---|
+| Color variable | `theme/pastel/color/surface-widget`, `theme/glass-dark/color/text-primary`, `theme/aurora/color/border-default`, `theme/pixel-desk/color/accent` | Theme CSS 파일, CSS token, 적용 selector, HEX/RGBA |
+| Spacing variable | `space/widget/outer-gap`, `space/widget/frame-inset`, `space/widget/header-gap` | `--gd-*` CSS variable, Compact/Wide/Mobile별 사용 |
+| Radius variable | `radius/app`, `radius/widget`, `radius/card`, `radius/control` | `--gd-radius-*`, Pixel Desk의 0px 예외 |
+| Text style | `type/widget/title`, `type/widget/subtitle`, `type/section/title`, `type/body/default` | 크기, 굵기, 행간 및 CSS token |
+| Effect style | `effect/glass/light`, `effect/glass/dark`, `effect/shadow/widget` | blur/opacity/shadow와 theme CSS |
+| Component | `Widget/Frame`, `Widget/Calendar`, `Widget/Money`, `Control/Icon Button`, `Navigation/Workspace Item` | TSX 경로와 CSS 경로 |
+| Screen frame | `Theme/Glass Dark/Compact Dashboard/720x540`, `Theme/Pink Diary/Mobile Dashboard/390x844` | 구현/제안 구분, 상태, 테스트 조건 |
+
+색상 이름은 `theme/{theme-id}/color/{semantic-role}`로 통일한다. 예: `theme/mac-core/color/accent`, `theme/glass-dark/color/text-primary`, `theme/pink-diary/color/surface-widget`. 기존 변수 이름이 있으면 그대로 연결한다. 임시 시안색은 `proposal/` 접두어를 붙인다.
+
+## 6. 코드에 연결하며 정리하는 순서
+
+이미 Foundations, Variables, Components를 만들었다면 다시 만들지 않는다. 아래는 기존 자산을 코드와 대조하고 화면을 조립하는 순서다.
+
+1. 기존 Color Variables를 재사용하고 CSS token과 실제 사용 위치를 Description에 연결한다.
+2. 기존 Spacing/Size Variables를 확인하고 코드 token 중 누락된 항목만 추가한다. Compact/Wide/Mobile 값이 실제로 다른 경우에만 분리한다.
+3. 기존 Text/Effect Styles를 코드값과 대조한다. blur/shadow와 테마별 적용 위치를 Description에 적는다.
+4. 버튼, 입력, icon slot, badge, empty state 등 Base Components를 먼저 재사용한다.
+5. 기존 `Widget / Frame`에 위젯 본문을 연결하고 누락된 상태 variant만 추가한다.
+6. Screens에서 기존 component와 styles를 조립한다. 실제 테마 색상 값은 Theme CSS를 기준으로 한다.
+
+## 7. 코드 연결 참고
 
 ```text
 src/main.tsx
@@ -43,13 +115,13 @@ themes/*.css + *-surfaces.css → 테마 표면/색/재질 및 일부 테마 예
 styles/widgets/*.css → 각 위젯 내부 콘텐츠와 동작 상태
 ```
 
-`WidgetRenderer`와 `WidgetSlot`은 데스크톱/모바일 전환 시 같은 React 위젯 DOM을 옮겨 편집 중 입력이나 열린 상태를 보존한다. Figma에서는 화면마다 다른 화면 모드를 만들되, 동일한 정보 구조와 상태를 연결한다. 표시 밀도와 배치는 화면에 맞게 달라도 된다.
+`WidgetRenderer`와 `WidgetSlot`은 Compact/Wide 화면과 모바일 전환 시 같은 React 위젯 DOM을 옮겨 편집 중 입력이나 열린 상태를 보존한다. Figma에서는 화면마다 다른 밀도와 배치를 허용하되 정보 구조와 상태 이름은 일관되게 유지한다.
 
 ### 위젯 이름과 코드 파일
 
-실제 registry는 `src/constants/widgets.ts`, 화면 컴포넌트 연결은 `src/components/widgets/WidgetRenderer.tsx`, 기본 grid 좌표는 `src/components/grid/gridDefaults.ts`가 담당한다. Figma component 이름은 사용자에게 보이는 이름으로 쓰고, Description에 구현 경로를 기록한다.
+실제 registry는 `src/constants/widgets.ts`, 화면 컴포넌트 연결은 `src/components/widgets/WidgetRenderer.tsx`, 기본 grid 좌표는 `src/components/grid/gridDefaults.ts`가 담당한다. Figma component 이름은 사용자에게 보이는 위젯 이름으로 쓰고, Description에 구현 경로를 기록한다.
 
-| Figma component / 화면 | 주요 React 파일 | 위젯 스타일 |
+| 위젯 | 주요 React 파일 | 위젯 스타일 |
 |---|---|---|
 | Today Focus | `components/widgets/TodayFocusWidget.tsx` | `styles/widgets/today-focus.css` |
 | Alert Center | `components/widgets/AlertCenterWidget.tsx` | `styles/widgets/alert-center.css` |
@@ -65,50 +137,6 @@ styles/widgets/*.css → 각 위젯 내부 콘텐츠와 동작 상태
 | Diary canvas | `components/widgets/DiaryWorkspace.tsx` | `styles/widgets/diary-workspace.css` |
 
 위 경로는 `src/` 아래 기준이다. 새 위젯을 설계할 때 registry, renderer, 기본 배치까지 함께 확인한다. Health 위젯은 현재 활성 목록에 없으므로 새 Figma 컴포넌트로 추가하지 않는다. 예전 저장 데이터 호환용 별칭 등 런타임 동작은 `widgets.ts`와 `WidgetRenderer.tsx`에서 따로 확인한다.
-
-## 3. Figma 파일 구성
-
-새 템플릿이나 Figma 파일을 만들 필요 없다. 사용자가 이미 만든 Variables와 Components가 작업의 기준이다. 기존 Figma 파일과 현재 페이지를 유지하고, 아래 분류는 새 페이지를 늘리는 지시가 아니라 기존 페이지 안의 `Section` 이름 제안으로만 사용한다. 페이지 수 제한에 걸리면 페이지를 추가하지 말고 기존 페이지의 Section을 재배치한다.
-
-| 기존 페이지에서 사용할 Section 분류 제안 | 담을 내용 |
-|---|---|
-| `Foundations + Components` | `Tokens`, `Text/Effects`, 이미 만든 Base Components, Widget Frame |
-| `Desktop Widget + Themes` | `Wide Web`, `Desktop Widget 720x540`, Widget Library, Theme Board. Theme Board에는 같은 화면을 테마별로 나란히 배치 |
-| `Mobile + Diary + QA` | Mobile, Diary Canvas, Responsive QA, Handoff |
-
-**기준 Frame**: `Web Dashboard / 1440 × 900`은 넓은 웹 비교용, `Desktop Widget / 720 × 540`은 Tauri와 WinUI의 기본 창 크기, `Mobile / 390 × 844`는 모바일 비교용이다. Desktop Widget의 720×540은 `layout-modes.css`, Tauri 창 설정, WinUI 시작 창의 공통 기준이다. 네이티브 창은 사용자가 이후 크기를 조절할 수 있으므로 `Desktop Widget / Compact`에 더 작은 창도 추가해 넘침과 스크롤을 검사한다.
-
-레이어명은 읽기 쉬운 제품 용어를 사용한다. 컴포넌트 Description에 React 파일 및 CSS 파일 경로를 넣는다. 전체 CSS class 이름을 레이어 이름으로 복사하지 않는다.
-
-## 4. Figma에서 먼저 만들 순서와 이름 규칙
-
-이미 Foundations, Variables, Components를 만들었다면 다시 만들지 않는다. 아래 순서는 **기존 자산을 코드와 대조하고 화면을 조립하는 절차**다. Figma 화면은 코드를 자동 생성하거나 양방향 동기화하지 않으므로, 각 디자인 자산의 Description에 코드 연결을 남긴다. 모든 작업은 현재 파일과 기존 페이지 안에서 한다.
-
-1. **기존 페이지와 기준 Frame**: 페이지를 추가하지 말고 현재 파일에서 필요한 Section만 사용한다. `App / Desktop Widget / 720x540 / Glass Dark` 같은 검토용 screen frame을 기존 위치에 둔다.
-2. **Color Variables**: 이미 만든 Color Variables를 재사용하고 코드 token 및 실제 사용 위치를 Description에 연결한다. 누락된 색만 추가한다. 이름은 `theme/{theme-id}/color/{role}` 규칙을 따른다.
-3. **Spacing/Size Variables**: 기존 collections부터 확인한다. 코드에서 쓰는 token 중 빠진 것만 추가하고, Viewport별 값이 실제로 다를 때만 Desktop/Mobile을 분리한다.
-4. **Text Styles와 Effect Styles**: 이미 만든 Text/Effect Styles를 코드값과 대조한다. 빠진 스타일만 추가하고, blur/shadow 값과 테마별 적용 위치를 Description에 기록한다.
-5. **Base Components**: 이미 만든 버튼, 입력, icon slot, badge, empty state를 먼저 재사용한다. 중복 component는 만들지 않는다.
-6. **Widget Components**: 기존 `Widget / Frame`을 기준으로 실제 위젯 body를 연결한다. 빠진 상태 variant만 추가한다.
-7. **Screens**: 현재 파일의 페이지와 Sections 안에 기존 components, variables, styles를 조립한다. Theme Board에서는 같은 프레임에 기존 테마 변수를 적용해 비교한다.
-
-### 이름 규칙
-
-Figma 이름은 slash(`/`)를 사용해 Assets 패널에서 계층화한다. Figma 이름은 간결한 역할명으로, Description은 실제 코드 연결 정보로 쓴다.
-
-| Figma 자산 | 권장 이름 | Description에 기록 |
-|---|---|---|
-| Color variable | `theme/pastel/color/surface-widget`, `theme/glass-dark/color/text-primary`, `theme/aurora/color/border-default`, `theme/pixel-desk/color/accent` | Theme CSS 파일, CSS token, 적용되는 컴포넌트/selector, HEX와 RGBA |
-| Spacing variable | `space/widget/outer-gap`, `space/widget/frame-inset`, `space/widget/header-gap` | `--gd-*` CSS variable, Desktop/Mobile 구분 |
-| Radius variable | `radius/app`, `radius/widget`, `radius/card`, `radius/control` | `--gd-radius-*`, Pixel Desk의 0px 예외 |
-| Text style | `type/widget/title`, `type/widget/subtitle`, `type/section/title`, `type/body/default` | 크기, 굵기, 행간 및 대응 CSS token |
-| Effect style | `effect/glass/light`, `effect/glass/dark`, `effect/shadow/widget` | blur/opacity/shadow와 theme CSS source |
-| Component | `Widget/Frame`, `Widget/Calendar`, `Widget/Money`, `Control/Icon Button`, `Navigation/Workspace Item` | TSX 경로와 CSS 경로 |
-| Screen frame | `App/Desktop Widget/720x540/Glass Dark`, `App/Mobile/390x844/Pink Diary` | 코드 구현/제안 구분, 상태, 테스트 조건 |
-
-색상 이름은 `theme/{theme-id}/color/{semantic-role}`로 통일한다. 예: `theme/mac-core/color/accent`, `theme/glass-dark/color/text-primary`, `theme/pink-diary/color/surface-widget`. 기존 변수 이름이 있으면 먼저 현재 이름을 확인하고 그대로 연결한다. 임시 시안색은 `proposal/` 접두어를 붙여 현재 코드값과 혼동하지 않는다.
-
-CSS 색의 실제 소유 파일은 `src/styles/themes/[theme].css`, `src/styles/themes/*-surfaces.css` 및 연결된 테마 override다. `theme/{theme-id}/color/{role}`은 **Figma 변수 이름**이고 CSS custom property와 동일한 이름이라는 뜻은 아니다. 아래 매핑표의 Description에 실제 CSS token/selector를 연결한다.
 
 ### Color 값 표기와 코드 연결
 
@@ -138,7 +166,7 @@ CSS 색의 실제 소유 파일은 `src/styles/themes/[theme].css`, `src/styles/
 
 **색 외 스타일에도 같은 추적 형식을 사용한다.** Spacing은 Figma 이름 + CSS token + 사용하는 selector/component + px 또는 clamp 산출값, Typography는 Figma Text Style + CSS token + 적용 selector + font/weight/size/line-height, Radius/Effect도 변수명 + 소유 파일 + 적용 위치를 적는다. 코드에 없는 Figma 제안값은 `proposal/`로 분리한다.
 
-## 5. 공통 Widget Frame
+## 8. 공통 Widget Frame
 
 일반 위젯은 `src/components/glass/GlassCard.tsx`가 Figma의 `Widget / Frame`에 해당한다. 현재 DOM 구조는 다음과 같다.
 
@@ -159,22 +187,22 @@ Figma에서는 Root를 세로 Auto Layout, Header를 좌우 정렬 가로 Auto L
 
 **공통으로 유지할 것**: 기본 위젯 제목·부제목 계층, 헤더 정렬, frame inset, body 시작선, 기본 위젯 간격. 위젯 콘텐츠의 행 간격이나 그래프 비율까지 같게 만들지는 않는다. 작은 전용 summary card, mobile compact card, floating/detached window, Diary 캔버스는 별도 variant/component로 문서화한다. 특히 Calendar/Career의 모바일 전용 카드가 일반 `GlassCard`와 완전히 같은 DOM이라고 가정하지 않는다.
 
-## 6. Figma Variables와 현재 토큰
+## 9. Figma Variables와 현재 토큰
 
 코드 custom property를 Variable Description에 그대로 적는다. 아래 값은 2026-12-03 현재 CSS에서 확인한 값이다. `clamp()` 값은 기준 Frame 폭에서 실제 계산값을 확인해 기록하고, min/max/range도 Description에 남긴다.
 
 | Collection | Figma 이름 | 코드 token / 원본 파일 | 실제 적용 위치 | 현재 의미/값 |
 |---|---|---|---|---|
-| `Spacing / Desktop` | `space/widget/outer-gap` | `--gd-widget-outer-gap` / `layout-tokens.css` | `DashboardGrid.tsx`의 grid gap과 대조 | 위젯 사이 `12px` |
-| `Spacing / Desktop` | `space/widget/frame-inset-x` | `--gd-widget-desktop-pad-x` / `layout-tokens.css` | `.widget-frame__body` desktop inset | `clamp(12px, 0.85vw, 16px)` |
-| `Spacing / Desktop` | `space/widget/header-pad-y` | `--gd-widget-desktop-header-top`, `--gd-widget-desktop-header-bottom` / `layout-tokens.css` | `.widget-frame__header` 위/아래 | 각각 `clamp(8px, 0.55vw, 12px)` |
+| `Spacing / Compact + Wide` | `space/widget/outer-gap` | `--gd-widget-outer-gap` / `layout-tokens.css` | `DashboardGrid.tsx`의 grid gap과 대조 | 위젯 사이 `12px` |
+| `Spacing / Compact + Wide` | `space/widget/frame-inset-x` | `--gd-widget-desktop-pad-x` / `layout-tokens.css` | `.widget-frame__body` desktop inset | `clamp(12px, 0.85vw, 16px)` |
+| `Spacing / Compact + Wide` | `space/widget/header-pad-y` | `--gd-widget-desktop-header-top`, `--gd-widget-desktop-header-bottom` / `layout-tokens.css` | `.widget-frame__header` 위/아래 | 각각 `clamp(8px, 0.55vw, 12px)` |
 | `Spacing / Desktop` | `space/widget/content-start` | `--gd-widget-desktop-content-top` / `layout-tokens.css` | 헤더 다음 body 시작선 | `--gd-ratio-1` (`4px`) |
 | `Spacing / Shared` | `space/widget/header-gap` | `--gd-widget-header-gap` / `layout-tokens.css` | icon slot과 제목 copy 사이 | `--gd-ratio-2` (`8px`) |
 | `Spacing / Shared` | `space/widget/copy-gap` | `--gd-widget-copy-gap` / `layout-tokens.css` | 제목과 부제목 사이 | `--gd-ratio-1` (`4px`) |
-| `Typography / Desktop` | `type/widget/title` | `--gd-widget-title-size` / `layout-tokens.css` | `.widget-frame__title` | `clamp(14px, 0.88vw, 16px)`, weight `700`, line-height `1.25` |
-| `Typography / Desktop` | `type/widget/subtitle` | `--gd-widget-subtitle-size` / `layout-tokens.css` | `.widget-frame__subtitle` | `clamp(12px, 0.68vw, 13px)`, weight `550`, line-height `1.35` |
+| `Typography / Compact + Wide` | `type/widget/title` | `--gd-widget-title-size` / `layout-tokens.css` | `.widget-frame__title` | `clamp(14px, 0.88vw, 16px)`, weight `700`, line-height `1.25` |
+| `Typography / Compact + Wide` | `type/widget/subtitle` | `--gd-widget-subtitle-size` / `layout-tokens.css` | `.widget-frame__subtitle` | `clamp(12px, 0.68vw, 13px)`, weight `550`, line-height `1.35` |
 | `Typography / Body` | `type/widget/section-title` | `--gd-section-title-size` / `layout-tokens.css` | 위젯 내부 section headings | `13px`, weight `700`, line-height `1.3` |
-| `Size / Desktop` | `size/widget/icon-slot` | `--gd-widget-header-icon-size` / `layout-tokens.css` | `.widget-frame__icon` | `clamp(24px, 1.4vw, 28px)` |
+| `Size / Compact + Wide` | `size/widget/icon-slot` | `--gd-widget-header-icon-size` / `layout-tokens.css` | `.widget-frame__icon` | `clamp(24px, 1.4vw, 28px)` |
 | `Spacing / Mobile` | `space/mobile/widget/gap` | `--gd-mobile-widget-gap` / `layout-tokens.css` | `mobile-shared-layout.css`의 widget stack | `8px` |
 | `Spacing / Mobile` | `space/mobile/widget/inset` | `--gd-mobile-widget-inset` / `layout-tokens.css` | 모바일 위젯 안쪽 여백 | `clamp(12px, 3vw, 16px)` |
 | `Spacing / Mobile` | `space/mobile/page/gutter` | `--gd-mobile-page-gutter` / `layout-tokens.css` | 모바일 페이지 좌우 gutter | `clamp(12px, 4.25vw, 16px)` |
@@ -184,15 +212,15 @@ Figma에서는 Root를 세로 Auto Layout, Header를 좌우 정렬 가로 Auto L
 | `Size / Mobile` | `size/mobile/action-target` | `--gd-mobile-action-size` / `layout-tokens.css` | 모바일 버튼 터치 영역 | `clamp(44px, 11vw, 48px)` |
 | `Radius / Shared` | `radius/app`, `radius/widget`, `radius/card`, `radius/control` | `--gd-radius-*` / `layout-tokens.css` | 앱/창, 위젯, 내부 카드, 컨트롤 | 기본 `20 / 16 / 10 / 8px`; Pixel Desk `0px` 예외 |
 
-Spacing primitive는 `--gd-space-*` 및 `--gd-ratio-*`이고, 모바일은 별도 `--gd-mobile-space-*` 축을 쓴다. 공통 데스크톱 값은 `src/styles/layout-tokens.css`에서 시작해 `widget-system.css`가 일반 데스크톱 frame에 적용한다. 모바일 공통값은 같은 token 파일의 `--gd-mobile-*` 정의와 `mobile-shared-layout.css`에서 확인한다. 실제 grid gap은 `DashboardGrid.tsx`의 `GRID_SETTINGS.gap`도 함께 확인한다. CSS 토큰만 바꾸면 React Grid Layout의 숫자 간격이 자동으로 바뀐다고 가정하지 않는다.
+Spacing primitive는 `--gd-space-*` 및 `--gd-ratio-*`이고, 모바일은 별도 `--gd-mobile-space-*` 축을 쓴다. Compact/Wide 공통값은 `src/styles/layout-tokens.css`에서 시작해 `widget-system.css`가 desktop dashboard frame에 적용한다. 모바일 공통값은 같은 token 파일의 `--gd-mobile-*` 정의와 `mobile-shared-layout.css`에서 확인한다. 실제 grid gap은 `DashboardGrid.tsx`의 `GRID_SETTINGS.gap`도 함께 확인한다. CSS 토큰만 바꾸면 React Grid Layout의 숫자 간격이 자동으로 바뀐다고 가정하지 않는다.
 
 ### 이미 만든 Variables와 테마 비교
 
-이미 만든 Variables와 Components를 Glassday의 단일 기준으로 사용한다. 같은 역할의 변수가 있으면 새 사본을 만들지 말고 기존 변수의 Description에 CSS token·원본 파일·사용 selector를 연결한다. 테마별 색상은 기존 컬렉션 구조를 우선하며, 필요할 때 `theme/{theme-id}/color/{role}` 규칙으로 이름을 정리한다. Spacing/Size/Radius는 Desktop과 Mobile 값이 실제로 다를 때만 별도 변수로 둔다. 모드나 컬렉션의 추가/분리는 현재 파일에서 실제 지원되고 기존 작업과 충돌하지 않는지 확인한 뒤에만 한다.
+이미 만든 Variables와 Components를 Glassday의 단일 기준으로 사용한다. 같은 역할의 변수가 있으면 새 사본을 만들지 말고 기존 변수의 Description에 CSS token·원본 파일·사용 selector를 연결한다. 테마별 색상은 기존 컬렉션 구조를 우선하며, 필요할 때 `theme/{theme-id}/color/{role}` 규칙으로 이름을 정리한다. Spacing/Size/Radius는 Compact/Wide와 Mobile 값이 실제로 다를 때만 별도 변수로 둔다. 모드나 컬렉션의 추가/분리는 현재 파일에서 실제 지원되고 기존 작업과 충돌하지 않는지 확인한 뒤에만 한다.
 
 공통 spacing/typography를 테마마다 복사하지 않는다. 단, 실제 theme CSS가 특정 화면/위젯의 geometry를 override할 수 있으므로 “모든 테마는 색만 다르다”고 단정하지 않는다. 시안에서 공통값과 검증된 예외값을 분리해 기록하고, 예외가 발견되면 소유 CSS selector와 함께 handoff한다.
 
-## 7. Theme color sets
+## 10. Theme color sets
 
 테마 ID와 Settings 표시는 `src/constants/themes.ts`, 실제 표면과 스타일은 `src/styles/themes/` 및 `*-surfaces.css`에 있다. 아래 변수 이름은 현재 Figma 파일에 있는 naming convention과 실제 코드 연결을 맞추기 위한 예시다.
 
@@ -212,7 +240,7 @@ Glass/Aurora 시안은 불투명 단색 박스를 올리는 방식으로 표현�
 
 테마 CSS 파일은 항상 색만 담당한다고 전제하지 않는다. 일부 파일에는 별도 표면/geometry 보정이 남아 있다. 공통 geometry는 토큰을 우선하고, 발견된 override는 현재 코드와 비교한 뒤 디자인 설명에 기재한다.
 
-## 8. Widget library와 상태
+## 11. Widget library와 상태
 
 각 위젯은 공통 frame 위에 콘텐츠를 얹는다. Figma variant는 적어도 실제 구현에 있는 기본 상태와 대표적인 상호작용을 구분한다. 모든 위젯이 아래 상태를 전부 가진다고 가정하지 말고 해당 TSX에서 지원 여부를 확인한다.
 
@@ -228,23 +256,23 @@ Glass/Aurora 시안은 불투명 단색 박스를 올리는 방식으로 표현�
 
 Figma 위젯 Section에서 같은 Theme set, Viewport, 콘텐츠 샘플을 재사용해 비교한다. Calendar의 Day/Week/Month 및 빈 all-day 영역, Career 상태 selector/URL 액션, Memo 편집, Diary 날짜/이미지 블록처럼 기능상 중요한 상태는 별도 component variant로 정리한다. 색상 칩이나 사용자 선택 색은 theme color와 다른 semantic role로 표시한다.
 
-## 9. Diary canvas는 별도 설계
+## 12. Diary canvas는 별도 설계
 
 현재 Diary workspace는 일반 DashboardGrid의 위젯 카드 목록이 아니라 `DiaryWorkspace.tsx`의 전용 캔버스다. 따라서 `Widget / Frame`에 억지로 끼워 넣지 말고 별도 Page 또는 section으로 만든다.
 
 **Figma 제안 구성**: `Diary Canvas` root → 상단 날짜/도구 영역 → 작업 캔버스 → 이동 가능한 콘텐츠 블록(텍스트, 이미지, 스티커 등 실제 구현 항목) → 선택/편집 도구. 자유 배치와 모바일 흐름을 각각 표현한다. 코드의 저장 형식과 실제 지원 블록은 `DiaryWorkspace.tsx`, `DiaryImageEditor.tsx`, `src/styles/widgets/diary-workspace.css`를 확인해 일치시킨다. 드래그 가능한 것처럼 보이게 그렸다면 실제 구현 여부도 handoff에서 명시한다.
 
-## 10. Auto Layout과 반응형 설계
+## 13. Auto Layout과 반응형 설계
 
-- Wide/Laptop은 `DashboardGrid.tsx`와 `gridDefaults.ts`의 12-column 기반 배치를 확인한다. 좌표/높이는 저장된 사용자 배치가 기본값보다 우선할 수 있다.
-- Desktop/Laptop에서는 위젯을 같은 크기로 강제하지 않는다. 공통 frame 규격은 통일하되, 그리드 셀의 폭·높이와 콘텐츠 배치는 사용자 목적과 위젯 성격에 따라 달라진다.
+- Compact/Wide는 `DashboardGrid.tsx`와 `gridDefaults.ts`의 12-column 기반 배치를 확인한다. 좌표/높이는 저장된 사용자 배치가 기본값보다 우선할 수 있다.
+- Compact/Wide에서는 위젯을 같은 크기로 강제하지 않는다. 공통 frame 규격은 통일하되, 그리드 셀의 폭·높이와 콘텐츠 배치는 사용자 목적과 위젯 성격에 따라 달라진다.
 - 모바일은 `MobileLayout` 안에서 세로 흐름을 우선한다. 데스크톱 spacing을 그대로 복사하지 않고 `--gd-mobile-*` 변수를 사용한다.
 - 최소폭에서 title/actions가 충돌할 때의 줄바꿈, 줄임표, action 우선순위를 Figma에서 검토한다. 코드는 `GlassCard.tsx` 및 각 위젯의 실제 DOM/CSS와 대조한다.
 - 넘치는 목록/달력/편집기만 해당 내부 영역에서 스크롤하도록 설계한다. 빈 콘텐츠 때문에 긴 빈 공간을 만들지 않는다.
 - 터치 화면은 action target의 실제 모바일 토큰을 사용한다. hover 전용 정보는 모바일에서 접근 가능한 대체 행동이 있는지 확인한다.
 - Figma Auto Layout은 유연한 제약을 보여주는 도구다. React Grid Layout의 저장 좌표와 CSS clamp를 자동 생성하지 않으므로, 최종 구현값은 handoff에 별도로 기록한다.
 
-## 11. 화면에서 코드로 넘기기
+## 14. 화면에서 코드로 넘기기
 
 아래 내용을 Figma 프레임 Description 또는 handoff 티켓에 복사해 작성한다.
 
@@ -253,7 +281,7 @@ Feature / 위젯:
 Figma page + frame:
 Implementation status: 현재 구현 / 제안 / 변경 요청
 Git branch + commit:
-Theme set + viewport:
+Theme set + dashboard size:
 Component state:
 Shared frame: Widget / Frame 또는 전용 shell 이름
 Content / interactions:
@@ -277,13 +305,13 @@ Open decisions:
 
 CSS 적용 순서를 확인해야 할 때는 `src/styles/index.css`를 본다. 새 스타일 파일을 추가하거나 import 순서를 바꾸는 것은 시안 반영과 별개의 구현 변경으로 handoff에 표시한다.
 
-## 12. 검수 체크리스트
+## 15. 검수 체크리스트
 
-- [ ] Web Dashboard, Desktop Widget (Tauri/WinUI), 모바일 세로/가로를 각각 올바른 셸에 연결했다.
+- [ ] Compact Dashboard (Tauri/WinUI), Wide Dashboard, Mobile Dashboard를 각각 올바른 셸에 연결했다.
 - [ ] Diary 캔버스를 일반 widget grid로 잘못 표현하지 않았다.
 - [ ] 공통 Widget Frame과 선택적 icon/subtitle/actions를 실제 `GlassCard` 구조와 맞췄다.
 - [ ] 공통 간격/제목/아이콘은 CSS token을 연결하고, 임의의 가짜 token을 만들지 않았다.
-- [ ] Desktop과 Mobile은 각각의 코드 토큰을 사용하며, 공통 역할과 화면별 크기를 혼동하지 않았다.
+- [ ] Compact/Wide와 Mobile의 코드 토큰을 구분하고, 공통 역할과 화면별 크기를 혼동하지 않았다.
 - [ ] Pixel Desk는 각지고, Pink Diary는 둥근 테마로 구분했다.
 - [ ] Glass 계열은 배경과 반투명 표면/blur를 함께 검토하고 텍스트 대비를 확인했다.
 - [ ] 테마 간 차이를 “색만 다름”으로 단정하지 않고 CSS의 실제 override를 확인했다.
@@ -293,6 +321,6 @@ CSS 적용 순서를 확인해야 할 때는 `src/styles/index.css`를 본다. �
 
 ## 관련 문서
 
-- [UI Architecture and Figma Guide](UI_ARCHITECTURE_AND_FIGMA_GUIDE.md): 파일 연결과 위젯별 구조
+- [UI Architecture](UI_ARCHITECTURE.md): 파일 연결과 위젯별 구조
 - [CSS Structure](CSS_STRUCTURE.md): 스타일 파일 책임과 적용 순서
 - [Mobile UI File Map](mobile-ui-map.md): 모바일 컴포넌트/스타일 경로
