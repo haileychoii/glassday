@@ -272,7 +272,7 @@ flowchart LR
 | `aurora` | `styles/themes/aurora.css` | `[data-theme="aurora"]`, `.theme-aurora` | Aurora |
 | `mac-core` | `styles/themes/mac-core.css` | `[data-theme="mac-core"]`, `.theme-mac-core` | Mac Core |
 | `pixel-desk` | `styles/themes/pixel.css` | `[data-theme="pixel-desk"]`, `.theme-pixel-desk` | Pixel Desk |
-| `retro` | `styles/themes/retro.css` | `[data-theme="retro"]`, `.theme-retro` | Retro 98 |
+| `retro` | `styles/themes/retro.css` | `[data-theme="retro"]`, `.theme-retro` | Pink Diary |
 
 저장된 과거 `glass` 테마 값은 `constants/themes.ts`에서 `glass-light`로 migration된다.
 
@@ -468,6 +468,9 @@ Wide/Laptop mode, active tab, Grid layout, theme은 cloud restore 대상에서 �
 - Page 2: Career, Study, Timer
 - Page 3: Memo, Daily Journal
 
+Diary는 일반 Widget Frame 그리드가 아니라 `DiaryWorkspace.tsx` 전용 캔버스다.
+Figma에서는 별도 `Diary Canvas` 페이지/섹션으로 설계하고 자유 배치와 편집 상태를 기록한다.
+
 ### File 3: Life, Finance, Theme QA
 
 - Page 1: Habit Tracker, Money, Mood
@@ -476,6 +479,8 @@ Wide/Laptop mode, active tab, Grid layout, theme은 cloud restore 대상에서 �
 
 Figma layer 이름은 코드 class 전체를 복사하기보다 이 문서의 `Figma 이름`과 TSX의
 `Figma Frame` 주석을 우선 사용한다. CSS class는 implementation link로 description에 적는다.
+페이지 구성, 실제 공통 토큰, 모바일/데스크톱 규격과 handoff 양식은
+[위젯 Figma 제작 가이드](FIGMA_WIDGET_HANDOFF.md)를 기준으로 한다.
 
 ## 11. 변경 전 체크리스트
 
