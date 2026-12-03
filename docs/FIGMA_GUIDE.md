@@ -85,7 +85,7 @@ Figma 이름에는 `/`를 사용해 Assets 패널에서 계층화한다. 화면 
 | Color style | `theme/glass-dark/surface/widget`, `theme/pink-diary/text/primary` | 대응 Color Variable/Theme CSS token과 사용 위치 |
 | Spacing variable | `space/compact/widget/outer-gap`, `space/wide/widget/outer-gap`, `space/mobile/widget/gap` | `--gd-*` CSS variable, 실제 적용 component |
 | Radius variable | `radius/app`, `radius/widget`, `radius/card`, `radius/control` | `--gd-radius-*`, Pixel Desk의 0px 예외 |
-| Text style | `type/compact/widget/title`, `type/wide/widget/title`, `type/mobile/widget/title`, `type/body/default` | 글꼴·크기·굵기·행간을 직접 지정하고 CSS token/파일을 기록 |
+| Text style | `compact/widget/title/bold`, `wide/widget/title/bold`, `mobile/widget/title/bold`, `body/default/regular` | 글꼴·크기·이름 있는 굵기·행간을 지정하고 CSS token/파일을 기록 |
 | Effect style | `effect/glass/light`, `effect/glass/dark`, `effect/shadow/widget` | blur/opacity/shadow와 theme CSS |
 | Layout Grid style | `grid/dashboard/compact-12col`, `grid/dashboard/wide-12col`, `grid/dashboard/mobile` | Frame size, columns, gutter, margin, 실제 grid 설정 파일 |
 | Component        | `Widget/Frame`, `Widget/Calendar`, `Widget/Money`, `Control/Icon Button`, `Navigation/Workspace Item`                                          | TSX 경로와 CSS 경로                                 |
@@ -99,11 +99,11 @@ Figma 이름에는 `/`를 사용해 Assets 패널에서 계층화한다. 화면 
 
 1. 기존 Color Variables를 재사용하고 CSS token과 실제 사용 위치를 Description에 연결한다.
 2. 기존 Spacing/Size Variables를 확인하고 코드 token 중 누락된 항목만 추가한다. Compact/Wide/Mobile 값이 실제로 다른 경우에만 분리한다.
-3. Text Style은 화면/역할별로 만든다. 이름은 `type/{viewport}/{role}` 형식으로 짓고, font family/size/weight/line-height를 실제 코드 값으로 지정한다.
+3. Text Style은 화면/역할/굵기별로 만든다. 이름은 `compact/widget/title/bold`처럼 Compact부터 시작하고, 폰트 메뉴에서 `Light`, `Regular`, `Medium`, `SemiBold`, `Bold` 등 실제 표시되는 weight 이름을 선택한다.
 4. Effect Style은 glass blur, shadow 등 반복해서 쓸 효과 조합을 저장하고 CSS의 opacity/blur/shadow 출처를 Description에 적는다.
 5. Layout Grid Style은 프레임의 컬럼/행 grid 설정을 저장한다. 예: `grid/dashboard/compact-12col`, `grid/dashboard/wide-12col`. 이 스타일은 위젯 간격이나 내부 padding을 대신하지 않는다.
 6. Pixel Desk처럼 폰트가 다르면 해당 Text Style의 font family에 직접 지정한다. 폰트가 Figma에 설치되지 않았다면 대체 폰트가 적용될 수 있으므로 Description에 적는다.
-6. 기존 Text/Effect Styles를 코드값과 대조한다. blur/shadow 및 테마별 적용 위치에 더해, Theme CSS의 폰트와 적용 대상도 Description에 적는다.
+7. 기존 Text/Effect Styles를 코드값과 대조한다. blur/shadow 및 테마별 적용 위치에 더해, Theme CSS의 폰트와 적용 대상도 Description에 적는다.
 7. 버튼, 입력, icon slot, badge, empty state 등 Base Components를 먼저 재사용한다.
 8. 기존 `Widget / Frame`에 위젯 본문을 연결하고 누락된 상태 variant만 추가한다.
 9. Screens에서 기존 component와 styles를 조립한다. 실제 테마 색상 값은 Theme CSS를 기준으로 한다.
@@ -225,8 +225,8 @@ Figma에서는 Root를 세로 Auto Layout, Header를 좌우 정렬 가로 Auto L
 
 ### Figma Styles 만들기
 
-1. `Text styles`: 우선 Compact 기준부터 `type/compact/widget/title`, `type/compact/widget/subtitle`, `type/compact/section/title`, `type/compact/control` 순으로 만든다. 아래 표의 family/size/weight/line-height를 지정해 실제 Text Layer에 적용하고 Compact 화면에서 먼저 확인한다.
-2. Compact 스타일을 확인한 다음 Wide Text Styles(`type/wide/...`), 마지막으로 Mobile Text Styles(`type/mobile/...`)를 만든다. 각 화면의 표 값을 사용하고 Compact와 값이 다른 항목만 별도 스타일로 둔다.
+1. `Text styles`: 우선 Compact 기준부터 `compact/widget/title/bold`, `compact/widget/subtitle/medium`, `compact/section/title/bold`, `compact/control/regular` 순으로 만든다. 아래 표의 family/size/이름 있는 weight/line-height를 지정해 실제 Text Layer에 적용하고 Compact 화면에서 먼저 확인한다.
+2. Compact 스타일을 확인한 다음 Wide Text Styles(`wide/...`), 마지막으로 Mobile Text Styles(`mobile/...`)를 만든다. 각 화면의 표 값을 사용하고 Compact와 값이 다른 항목만 별도 스타일로 둔다.
 3. `Effect styles`: 반복되는 `effect/glass/light`, `effect/glass/dark`, `effect/shadow/widget`을 만든다. blur, shadow, opacity 등 실제 효과값과 코드 CSS 출처를 Description에 적는다.
 4. `Layout grid styles`: 먼저 `grid/dashboard/compact-12col`, 다음 `grid/dashboard/wide-12col`, 마지막 `grid/dashboard/mobile`을 만든다. 각 프레임에 맞는 grid type, columns/rows, gutter, margin을 설정한다. 이 스타일은 캔버스의 정렬 기준선이며 위젯 사이 여백을 설정하는 기능은 아니다.
 5. `Color styles`: 테마별 자주 재사용하는 semantic color를 `theme/{theme-id}/{role}` 이름으로 만든다. 이미 있는 `Theme Colors` Variable이 기준이면 색상값을 새로 임의 지정하지 말고 해당 값과 Theme CSS token을 맞춘다.
@@ -275,17 +275,19 @@ Spacing primitive는 `--gd-space-*` 및 `--gd-ratio-*`이고, 모바일은 별�
 
 색상은 위의 [전체 색상 입력표](FIGMA_COLOR_REFERENCE.md)에서 각 테마의 `foreground`, `muted-foreground`, `primary`와 표면용 토큰을 사용한다. 아래는 **크기·굵기·행간**의 공통 기준이며, 위젯별 특수 제목이나 사용자가 Memo에서 직접 고른 폰트는 별도 상태다.
 
-| Figma Text Style | 적용 화면 | 기본 폰트 | Size | Weight | Line height | 코드 출처 |
+| Figma Text Style 이름 | 적용 화면 | 기본 폰트 | Size | Figma weight 이름 | Line height | 코드 출처 |
 |---|---|---|---:|---:|---:|---|
-| `type/compact/widget/title` | Compact | 테마의 앱 폰트 | `13px` | `700` | `1.2` | `compact-dashboard-density.css`의 title size/line-height; `layout-tokens.css`의 weight |
-| `type/compact/widget/subtitle` | Compact | 테마의 앱 폰트 | `10.5px` | `550` | `1.25` | 같은 파일의 subtitle size; `layout-tokens.css`의 weight |
-| `type/compact/section/title` | Compact | 테마의 앱 폰트 | `11px` | `700` | `1.2` | `compact-dashboard-density.css`의 section size; `layout-tokens.css`의 weight |
-| `type/compact/control` | Compact 위젯 | 테마의 앱 폰트 | `11px` | 상속 | `1.2` | `compact-dashboard-density.css`의 위젯 button/input/select 규칙 |
-| `type/wide/widget/title` | Wide | 테마의 앱 폰트 | `14px` | `700` | `1.25` | `layout-tokens.css` → `widget-system.css`; 1440px 기준 |
-| `type/wide/widget/subtitle` | Wide | 테마의 앱 폰트 | `12px` | `550` | `1.35` | `layout-tokens.css` → `widget-system.css`; 1440px 기준 |
-| `type/wide/section/title` | Wide | 테마의 앱 폰트 | `13px` | `700` | `1.3` | `layout-tokens.css`의 `--gd-section-title-*` |
-| `type/mobile/widget/title` | Mobile | 테마의 앱 폰트 | `14.87px` | `700` | 아이콘 높이 | `layout-tokens.css` → `mobile-shared-layout.css`; 402px 기준 |
-| `type/mobile/widget/subtitle` | Mobile | 테마의 앱 폰트 | `12px` | 상속 | `1.3` | `layout-tokens.css` → `mobile-shared-layout.css`; 402px 기준 |
+| `compact/widget/title/bold` | Compact | 테마의 앱 폰트 | `13px` | `Bold` | `1.2` | `compact-dashboard-density.css` size/line-height; `layout-tokens.css` weight |
+| `compact/widget/subtitle/medium` | Compact | 테마의 앱 폰트 | `10.5px` | `Medium` | `1.25` | 같은 파일의 subtitle size; `layout-tokens.css` weight |
+| `compact/section/title/bold` | Compact | 테마의 앱 폰트 | `11px` | `Bold` | `1.2` | `compact-dashboard-density.css` section size; `layout-tokens.css` weight |
+| `compact/control/regular` | Compact 위젯 | 테마의 앱 폰트 | `11px` | `Regular` (기본 상속) | `1.2` | `compact-dashboard-density.css`의 위젯 button/input/select 규칙 |
+| `wide/widget/title/bold` | Wide | 테마의 앱 폰트 | `14px` | `Bold` | `1.25` | `layout-tokens.css` → `widget-system.css`; 1440px 기준 |
+| `wide/widget/subtitle/medium` | Wide | 테마의 앱 폰트 | `12px` | `Medium` | `1.35` | `layout-tokens.css` → `widget-system.css`; 1440px 기준 |
+| `wide/section/title/bold` | Wide | 테마의 앱 폰트 | `13px` | `Bold` | `1.3` | `layout-tokens.css`의 `--gd-section-title-*` |
+| `mobile/widget/title/bold` | Mobile | 테마의 앱 폰트 | `14.87px` | `Bold` | 아이콘 높이 | `layout-tokens.css` → `mobile-shared-layout.css`; 402px 기준 |
+| `mobile/widget/subtitle/regular` | Mobile | 테마의 앱 폰트 | `12px` | `Regular` (기본 상속) | `1.3` | `layout-tokens.css` → `mobile-shared-layout.css`; 402px 기준 |
+
+Weight는 숫자 대신 Figma Pretendard 폰트 메뉴에 표시되는 이름으로 선택한다. 코드 weight `700`은 `Bold`에 대응한다. 코드의 `550`은 정적 폰트에 정확한 명칭/굵기가 없을 수 있으므로 설치된 Pretendard에서 `Medium`을 우선 선택해 시각적으로 확인한다. 이때 Figma 스타일 이름과 선택값은 `Medium`으로 두고, 코드 출처는 Description의 CSS token으로 추적한다.
 
 기본 앱 폰트는 `src/styles/base.css`의 `Pretendard → Apple SD Gothic Neo → Noto Sans KR → Malgun Gothic → sans-serif`다. Mac Core는 `src/styles/themes/mac-core.css`의 Apple SD Gothic Neo/SF 계열 스택, Pixel Desk는 `src/styles/themes/pixel.css`의 `Mona12 → MonaS12 → RoundedFixedsys → NeoDunggeunmo → ...` 스택을 기본으로 쓴다. 설정에서 사용자가 앱 폰트를 바꾸면 해당 선택값이 우선할 수 있다. Figma에 해당 폰트가 설치되지 않았다면 대체 폰트임을 Description에 적는다.
 
@@ -358,12 +360,10 @@ Implementation status: 현재 구현된 공통 프레임 치수. 사용자별 �
 Theme set + dashboard size: Glass Dark / 720 x 540
 Component state: Default (일정 있음); Empty는 별도 variant
 Shared frame: Widget/Frame = GlassCard의 .glass-card.widget-frame
-Widget title size: 13px
-Widget title weight: 700
-Widget title line-height: 1.2
-Widget subtitle size: 10.5px
-Widget subtitle weight: 550
-Widget subtitle line-height: 1.25
+Widget title Text Style: compact/widget/title/bold
+Widget title: 13px, Pretendard Bold, line-height 1.2
+Widget subtitle Text Style: compact/widget/subtitle/medium
+Widget subtitle: 10.5px, Pretendard Medium, line-height 1.25
 Header icon size: 21px
 Header icon-title gap: 6px
 Header top padding: 4px
