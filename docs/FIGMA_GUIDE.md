@@ -24,7 +24,7 @@ Figma Starter는 파일당 페이지 수가 제한되므로, 페이지를 더 �
 
 | Figma 표시 이름 | 기준 크기 | 용도 | 코드 연결 |
 |---|---:|---|---|
-| `Compact Dashboard` | `720 × 540` | 여러 위젯을 담는 원래 목표의 컴팩트 데스크톱 대시보드; Tauri/WinUI 기본 창 기준 | `AppShell` / `DashboardGrid`; layout key `laptop` |
+| `Compact Dashboard` | `720 × 540` | 여러 위젯을 담는 원래 목표의 컴팩트 데스크톱 대시보드; 공통 위젯보다 글씨·컨트롤·간격을 한 단계 조밀하게 표시 | `AppShell` / `DashboardGrid`; layout key `laptop`; `compact-dashboard-density.css` |
 | `Wide Dashboard` | `1440 × 900` | 넓은 브라우저 화면에서 비교·편집 | `AppShell` / `DashboardGrid` |
 | `Mobile Dashboard` | `390 × 844` | 세로 휴대폰 화면과 터치 흐름 | `MobileLayout` / `MobileDashboard` |
 

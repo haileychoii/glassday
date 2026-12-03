@@ -97,47 +97,21 @@
 }
 
 .app-shell-surface.is-laptop {
-  /* Laptop keeps its own shell and sidebar density, but widgets inherit the
-     same spacing system used by Wide and the shared mobile component styles.
-     This avoids shrinking widget corners/insets just because the preview is
-     landscape while preserving the selected theme's shared radius tokens. */
-  --gd-widget-gap-tight: var(--gd-space-sm);
-  --gd-widget-gap: var(--gd-space-md);
-  --gd-widget-shell-pad-x: var(--gd-widget-frame-pad-x);
-  --gd-widget-shell-pad-bottom: var(--gd-widget-frame-pad-bottom);
-  --gd-widget-header-anchor-y: var(--gd-widget-frame-header-y);
-  --gd-widget-content-gap-top: var(--gd-widget-frame-content-gap-top);
-  --gd-widget-header-row-min-height: 34px;
-  --gd-widget-pad-x: var(--gd-widget-shell-pad-x);
-  --gd-widget-pad-y: var(--gd-widget-shell-pad-bottom);
-  --gd-widget-header-pad-top: var(--gd-widget-header-anchor-y);
-  --gd-widget-header-pad-bottom: var(--gd-widget-desktop-header-bottom);
-  --gd-widget-header-gap: var(--gd-space-md);
-  --gd-widget-title-gap: var(--gd-space-xs);
-  --gd-widget-stack-gap: var(--gd-space-md);
-  --gd-widget-panel-pad: 10px;
-  --gd-widget-section-gap: var(--gd-space-sm);
-  --gd-widget-section-margin-y: var(--gd-space-sm);
-  --gd-widget-content-start-margin: var(--gd-space-lg);
-  --gd-widget-section-title-bottom: var(--gd-space-sm);
-  --gd-control-height-md: 32px;
-  /* Laptop/Tauri uses the available canvas for widgets. The old 18px side
-     padding was added on top of the main padding and made every widget look
-     inset from the window by an unnecessarily wide frame.
-     한국어: 위젯 내부 여백은 유지하고 바깥 쉘 여백만 줄인다. */
-  --gd-shell-pad-x: 8px;
-  --gd-shell-pad-top: 6px;
-  --gd-shell-pad-bottom: 10px;
-  --gd-main-pad-x: 4px;
-  --gd-main-pad-y: 4px;
-  --gd-topbar-min-height: 56px;
-  --gd-topbar-pad-x: 10px;
-  --gd-topbar-gap: 8px;
-  --gd-sidebar-width-expanded: 144px;
+  /* Reserve the fixed 720x540 frame for dashboard content, not UI chrome. */
+  --gd-shell-pad-x: 6px;
+  --gd-shell-pad-top: 4px;
+  --gd-shell-pad-bottom: 6px;
+  --gd-main-pad-x: 2px;
+  --gd-main-pad-y: 2px;
+  --gd-topbar-min-height: 46px;
+  --gd-topbar-pad-x: 8px;
+  --gd-topbar-gap: 6px;
+  --gd-sidebar-width-expanded: 122px;
   --gd-sidebar-width-collapsed: 42px;
-  --gd-sidebar-brand-height: 64px;
-  --gd-sidebar-body-pad: 6px;
-  --gd-sidebar-section-gap: 5px;
+  --gd-sidebar-brand-height: 54px;
+  --gd-sidebar-body-pad: 5px;
+  --gd-sidebar-section-gap: 4px;
+  --gd-sidebar-tab-icon-gap: 6px;
   width: 100%;
   height: 100%;
   min-height: var(--gd-laptop-frame-height);
@@ -168,7 +142,7 @@
 }
 
 .app-shell-surface.is-laptop .sidebar-brand-title {
-  font-size: 17px;
+  font-size: 15px;
 }
 
 .app-shell-surface.is-laptop .sidebar-brand-subtitle,
@@ -181,8 +155,8 @@
 }
 
 .app-shell-surface.is-laptop .sidebar-section-header {
-  margin-bottom: 8px;
-  padding: 0 4px;
+  margin-bottom: 5px;
+  padding: 0 3px;
 }
 
 .app-shell-surface.is-laptop .sidebar-workspace-list {
@@ -190,15 +164,15 @@
 }
 
 .app-shell-surface.is-laptop .sidebar-tab-item {
-  min-height: 36px;
+  min-height: 31px;
 }
 
 .app-shell-surface.is-laptop .sidebar-tab-main {
-  height: 36px;
-  padding: 0 8px;
+  height: 31px;
+  padding: 0 6px;
   gap: var(--gd-sidebar-tab-icon-gap);
-  font-size: 12px;
-  border-radius: 15px;
+  font-size: 11px;
+  border-radius: 12px;
 }
 
 .app-shell-surface.is-laptop .sidebar-tab-item.is-collapsed .sidebar-tab-main {
@@ -208,8 +182,8 @@
 }
 
 .app-shell-surface.is-laptop .sidebar-tab-icon svg {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
 }
 
 .app-shell-surface.is-laptop .topbar,
@@ -223,17 +197,17 @@
 }
 
 .app-shell-surface.is-laptop .topbar-heading {
-  gap: 10px;
+  gap: 7px;
 }
 
 .app-shell-surface.is-laptop .topbar-title h1 {
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 700;
 }
 
 .app-shell-surface.is-laptop .topbar-title p {
-  margin-top: 2px;
-  font-size: 10px;
+  margin-top: 1px;
+  font-size: 9px;
 }
 
 .app-shell-surface.is-laptop .topbar-sparkle {
@@ -242,7 +216,7 @@
 }
 
 .app-shell-surface.is-laptop .topbar-actions {
-  gap: 5px;
+  gap: 4px;
 }
 
 .app-shell-surface.is-laptop .topbar-action-button,
@@ -251,12 +225,12 @@
 }
 
 .app-shell-surface.is-laptop .topbar-action-button {
-  padding: 0 10px;
+  padding: 0 8px;
 }
 
 .app-shell-surface.is-laptop .layout-mode-button {
-  padding: 0 10px;
-  font-size: 11px;
+  padding: 0 8px;
+  font-size: 10px;
 }
 
 .app-shell-surface.is-laptop .app-shell-main {

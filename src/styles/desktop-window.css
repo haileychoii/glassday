@@ -154,10 +154,10 @@ html.desktop-transparent[data-theme]:not([data-theme="pixel-desk"])
    건드리지 않는다. */
 .tauri-app-window {
   --gd-tauri-type-root: 15px;
-  --gd-tauri-type-topbar-title: 15px;
-  --gd-tauri-type-control: 10.5px;
-  --gd-tauri-type-body: 11px;
-  --gd-tauri-type-meta: 9.5px;
+  --gd-tauri-type-topbar-title: 14px;
+  --gd-tauri-type-control: 10px;
+  --gd-tauri-type-body: 10.5px;
+  --gd-tauri-type-meta: 9px;
 
   font-size: var(--gd-tauri-type-root);
 }

@@ -1,0 +1,93 @@
+/* ============================================================
+   Compact Dashboard density / 컴팩트 대시보드 밀도
+
+   Scope: the shared `.app-shell-surface.is-laptop` used by the 720x540
+   browser preview and the Tauri/WinUI host. Wide and Mobile are untouched.
+   The shell geometry lives in layout-modes.css; numeric grid height/gap lives
+   in DashboardGrid.tsx; this file scales the common widget frame and controls.
+
+   KO: 공간이 작은 화면에서 글씨, 헤더, 내부 여백, 입력 요소를 함께 낮춰
+   위젯 본문을 더 많이 보이게 한다. 테마 색/재질/radius는 변경하지 않는다.
+   EN: Reduce shared frame density without changing theme materials or the
+   user's saved widget order and positions.
+   ============================================================ */
+
+.app-shell-surface.is-laptop {
+  --gd-widget-gap-tight: 4px;
+  --gd-widget-gap: 6px;
+  --gd-widget-shell-pad-x: 8px;
+  --gd-widget-shell-pad-bottom: 7px;
+  --gd-widget-header-anchor-y: 4px;
+  --gd-widget-content-gap-top: 2px;
+  --gd-widget-header-row-min-height: 28px;
+  --gd-widget-pad-x: 8px;
+  --gd-widget-pad-y: 7px;
+  --gd-widget-header-pad-top: 4px;
+  --gd-widget-header-pad-bottom: 4px;
+  --gd-widget-header-gap: 6px;
+  --gd-widget-title-group-gap: 4px;
+  --gd-widget-copy-gap: 2px;
+  --gd-widget-stack-gap: 6px;
+  --gd-widget-panel-pad: 7px;
+  --gd-widget-inline-gap: 4px;
+  --gd-widget-section-gap-tight: 4px;
+  --gd-widget-section-gap: 6px;
+  --gd-widget-section-margin-y: 6px;
+  --gd-widget-content-start-margin: 8px;
+  --gd-widget-section-title-bottom: 4px;
+
+  --gd-widget-title-size: 13px;
+  --gd-widget-subtitle-size: 10.5px;
+  --gd-widget-header-icon-size: 21px;
+  --gd-widget-header-min-height: 29px;
+  --gd-widget-title-line-height: 1.2;
+  --gd-widget-subtitle-line-height: 1.25;
+  --gd-section-title-size: 11px;
+
+  --gd-control-height-sm: 25px;
+  --gd-control-height-md: 28px;
+
+  font-size: 12px;
+}
+
+/* Buttons and fields are the densest repeated controls inside widget bodies.
+   Keep them readable while removing a few pixels from their standard size. */
+.app-shell-surface.is-laptop .dashboard-grid-item
+  :is(button, input, select, textarea, .glass-button, .icon-button) {
+  font-size: 11px !important;
+  line-height: 1.2;
+}
+
+.app-shell-surface.is-laptop .dashboard-grid-item
+  :is(button, .glass-button, .icon-button) {
+  height: var(--gd-control-height-md) !important;
+  min-height: var(--gd-control-height-sm) !important;
+  padding-block: 3px !important;
+}
+
+.app-shell-surface.is-laptop .dashboard-grid-item
+  .widget-header-add-action {
+  width: var(--gd-control-height-sm) !important;
+  height: var(--gd-control-height-sm) !important;
+  min-height: var(--gd-control-height-sm) !important;
+  padding: 0 !important;
+}
+
+.app-shell-surface.is-laptop .dashboard-grid-item
+  :is(input, select, textarea) {
+  min-height: var(--gd-control-height-sm) !important;
+  padding-block: 4px !important;
+}
+
+.app-shell-surface.is-laptop .dashboard-grid-item
+  :where(.widget-empty-state, .empty-state, .calendar-empty-state) {
+  min-height: 0;
+  padding: 8px !important;
+  font-size: 11px !important;
+}
+
+.app-shell-surface.is-laptop .dashboard-grid-item
+  :where(.widget-section-title, .section-heading) {
+  font-size: var(--gd-section-title-size) !important;
+  line-height: 1.2;
+}

@@ -164,3 +164,5 @@
 /* Radius must be last: every theme and widget consumes this single hierarchy.
    Pixel Desk's square token is the only theme exception and is set in this file. */
 @import "./widget-radius-rules.css";
+/* Compact Dashboard density is a separate, theme-neutral layer. */
+@import "./compact-dashboard-density.css";

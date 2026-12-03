@@ -158,10 +158,16 @@ const GRID_SETTINGS = {
    */
   wide: {
     rowHeight: 52,
+    widgetGap: null,
+    columnGutter: null,
   },
 
   laptop: {
-    rowHeight: 52,
+    // The 720x540 shell uses shorter grid units and tighter gutters so common
+    // widget content stays visible before its own body needs to scroll.
+    rowHeight: 40,
+    widgetGap: 8,
+    columnGutter: 8,
   },
 };
 
@@ -1152,8 +1158,9 @@ const DashboardCanvas = ({
     GRID_SETTINGS[layoutMode].rowHeight;
 
   const preferredGap =
-    readDashboardWidgetGap();
+    GRID_SETTINGS[layoutMode].widgetGap ?? readDashboardWidgetGap();
   const preferredColumnGutter =
+    GRID_SETTINGS[layoutMode].columnGutter ??
     readDashboardColumnGutter(width);
 
   // 극단적으로 좁은 화면에서도 Gap의 합이
