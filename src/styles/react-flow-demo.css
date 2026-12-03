@@ -1,0 +1,73 @@
+/* Styles are scoped to the project map so the regular Glassday dashboard is unchanged. */
+.react-flow-demo {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 100vh;
+  padding: clamp(18px, 4vw, 42px);
+  color: #172033;
+  background: #f5f7fb;
+  font-family: Inter, "Noto Sans KR", system-ui, sans-serif;
+}
+
+.react-flow-demo *,
+.react-flow-demo *::before,
+.react-flow-demo *::after { box-sizing: border-box; }
+
+.react-flow-demo__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.react-flow-demo__eyebrow {
+  margin: 0 0 8px;
+  color: #6878a0;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .12em;
+}
+
+.react-flow-demo__header h1 { margin: 0; font-size: clamp(23px, 4vw, 32px); }
+.react-flow-demo__header p:last-child { margin: 8px 0 0; color: #687386; }
+
+.react-flow-demo__legend { display: flex; flex-wrap: wrap; gap: 14px; color: #58647a; font-size: 13px; }
+
+.react-flow-demo__canvas {
+  width: min(100%, 1200px);
+  height: min(76vh, 760px);
+  min-height: 420px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #dce2ee;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 36px #34456b12;
+}
+
+.react-flow-demo .project-tree-node {
+  min-width: 130px;
+  border: 1px solid #d7def2;
+  border-radius: 9px;
+  padding: 9px 12px;
+  color: #253252;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 3px 10px #34456b12;
+}
+
+.react-flow-demo .project-tree-node--folder { border-color: #a9c4f2; background: #f0f6ff; }
+.react-flow-demo .project-tree-node--file { border-color: #d7def2; background: #fff; }
+.react-flow-demo .react-flow__edge-path { stroke: #8290c9; stroke-width: 1.5; }
+.react-flow-demo__hint { width: min(100%, 1200px); margin: 0 auto; color: #687386; font-size: 13px; }
+
+@media (max-width: 600px) {
+  .react-flow-demo__header { align-items: flex-start; flex-direction: column; }
+  .react-flow-demo__canvas { min-height: 65vh; }
+}

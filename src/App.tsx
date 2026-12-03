@@ -117,6 +117,7 @@ import {
 } from "./constants/widgetNavigation";
 
 import { GLASSDAY_STORAGE_EVENT } from "./lib/glassdayStorage";
+import { ReactFlowDemo } from "./components/dev/ReactFlowDemo";
 
 /* 11. TYPES */
 
@@ -176,7 +177,7 @@ const restoreDesktopLayoutMode = (): DashboardLayoutMode => {
    13. MAIN APPLICATION
 ============================================================ */
 
-function App() {
+function GlassdayApp() {
 
   /* ----------------------------------------------------------
      A. RUNTIME / RESPONSIVE SCREEN
@@ -866,6 +867,18 @@ function App() {
       </DashboardDataProvider>
     </CloudSyncProvider>
   );
+}
+
+/**
+ * 개발 중 React Flow를 확인할 수 있는 전용 주소를 제공한다.
+ * EN: Keep the demo isolated so it does not change the normal dashboard.
+ */
+function App() {
+  const isReactFlowDemo =
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).get("reactFlowDemo") === "1";
+
+  return isReactFlowDemo ? <ReactFlowDemo /> : <GlassdayApp />;
 }
 
 export default App;
