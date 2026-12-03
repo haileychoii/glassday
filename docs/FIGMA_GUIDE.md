@@ -312,6 +312,18 @@ Mac Core에는 코드의 창 그림자 스택과 사용자가 제공한 Apple UI
 
 첨부 캡처에는 Drop Shadow 행이 총 네 개 보이지만, 설정값이 보이는 것은 선택된 첫 번째 행뿐이다. 따라서 `mac-core/window/apple-drop-shadow`에는 확인 가능한 한 효과만 저장한다. 나머지 세 효과값은 확인 전까지 추가하거나 추측하지 않는다. 이 캡처 효과는 기존 `mac-core/window/surface`의 세 효과를 대체하지 않는 별도 참고 스타일이다.
 
+### Layout Grid Styles and Guides
+
+Effect Style은 그림자/블러 같은 시각 효과를 저장하고, Layout Grid Style은 Figma 프레임 위에 놓는 정렬 기준선을 저장한다. 위젯 간격과 안쪽 여백은 Grid Style로 설정하지 않는다. 그 값은 기존 `Layout` Number Variables에 둔다. Mac Core도 다른 테마와 같은 화면 구조·레이아웃 값을 쓰며, 테마별 차이는 표면 색·테두리·효과에 한정한다.
+
+| Layout Grid Style 이름 | Figma Layout Grid 설정 | 기준 화면 / 코드 연결 |
+|---|---|---|
+| `grid/dashboard/compact-12col` | Columns, `12`, `Stretch`, gutter `8px`; 행 측정 단위 `40px`는 Figma grid가 아닌 참고용 Number Variable | `Compact Dashboard 720×540`; `src/components/grid/DashboardGrid.tsx`의 `GRID_COLUMNS`, `GRID_SETTINGS.laptop` |
+| `grid/dashboard/wide-12col` | Columns, `12`, `Stretch`, gutter `24px`; 행 간격 `12px`는 Figma grid가 아닌 참고용 Number Variable | `Wide Dashboard 1440×1024`; `DashboardGrid.tsx`의 `GRID_COLUMNS`와 column-gutter 계산, `src/styles/layout-tokens.css`의 `--gd-dashboard-gutter-x-*`, `--gd-widget-outer-gap` |
+| `grid/dashboard/mobile` | 화면 프레임에서 필요한 정렬용 Columns grid를 직접 적용한다. 열 수·gutter는 현재 코드에서 공통 고정값으로 정의하지 않으므로 프로젝트의 실제 모바일 화면 배치에 맞춰 설정하고 Description에 기록한다. | `Mobile Dashboard 402×874`; `src/components/layout/MobileLayout.tsx`, `src/styles/mobile-shared-layout.css` |
+
+Figma에서 만드는 순서: 기준 Frame을 선택하고 오른쪽 `Layout grid`의 `+`를 누른다. grid 종류를 `Columns`로 바꾸고 위 표의 수와 `Stretch`를 입력한 다음, Layout grid 스타일 메뉴에서 `Create style`을 선택해 표의 이름으로 저장한다. 이름은 `grid/dashboard/...`로 통일한다. 행 단위나 카드 사이 간격을 표시하고 싶다면 별도의 `Rows` grid를 추가하되, 이를 실제 CSS spacing으로 오해하지 않도록 스타일 설명에 `visual guide only`라고 적는다. 실제 여백·padding은 `Layout` Collection의 Number Variable과 위젯 Auto Layout에 적용한다.
+
 Weight는 숫자 대신 Figma Pretendard 폰트 메뉴에 표시되는 이름으로 선택한다. 코드 weight `700`은 `Bold`에 대응한다. 코드의 `550`은 정적 폰트에 정확한 명칭/굵기가 없을 수 있으므로 설치된 Pretendard에서 `Medium`을 우선 선택해 시각적으로 확인한다. 이때 Figma 스타일 이름과 선택값은 `Medium`으로 두고, 코드 출처는 Description의 CSS token으로 추적한다.
 
 기본 앱 폰트는 `src/styles/base.css`의 `Pretendard → Apple SD Gothic Neo → Noto Sans KR → Malgun Gothic → sans-serif`다. Mac Core는 `src/styles/themes/mac-core.css`의 Apple SD Gothic Neo/SF 계열 스택, Pixel Desk는 `src/styles/themes/pixel.css`의 `Mona12 → MonaS12 → RoundedFixedsys → NeoDunggeunmo → ...` 스택을 기본으로 쓴다. 설정에서 사용자가 앱 폰트를 바꾸면 해당 선택값이 우선할 수 있다. Figma에 해당 폰트가 설치되지 않았다면 대체 폰트임을 Description에 적는다.
