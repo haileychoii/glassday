@@ -3450,6 +3450,18 @@ body.theme-retro .career-floating-window {
   outline-offset: 2px;
 }
 
+/* Keep the long status option compact on phones; global native-select
+   accessibility sizing was overriding the Career toolbar's local font size. */
+@media (max-width: 767px) {
+  body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="career"]
+    .career-status-filter-select {
+    font-size: 9px !important;
+    line-height: 1.1 !important;
+    padding-inline: 6px 20px !important;
+    -webkit-text-size-adjust: 100%;
+  }
+}
+
 .career-list-title-row {
   display: flex !important;
   align-items: flex-start;
