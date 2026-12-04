@@ -1544,3 +1544,20 @@ body.theme-retro .money-detail-card {
 }
 .money-full-view-layer .money-section-tabs { flex-shrink: 0; }
 .money-full-view-layer .money-detail { min-width: 0; }
+
+/* Aurora's wallpaper is dark, so muted Money metadata needs a brighter floor
+   in the full-view cards and recurring transaction rows. */
+:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
+  .money-full-view-layer :is(.money-detail-card, .money-transaction-row) {
+  color: #f5f6ff;
+}
+
+:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
+  .money-full-view-layer :is(.money-date-heading, .money-transaction-copy span) {
+  color: #e2e7fa !important;
+}
+
+:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
+  .money-full-view-layer .money-transaction-tags {
+  color: #ff9fbe !important;
+}

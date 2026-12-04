@@ -3713,3 +3713,29 @@ html body .calendar-full-view-layer > .calendar-widget-card {
     font-size: 11px;
   }
 }
+
+/* Aurora is a dark wallpaper theme. These day cards used fixed dark ink that
+   was intended for pale glass, so give Aurora's event details light ink on a
+   deeper, calmer card while preserving the event-color stripe and Career tag. */
+:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
+  :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-event-item {
+  color: #f6f7ff !important;
+  background: linear-gradient(145deg, rgb(28 34 59 / 0.94), rgb(19 24 44 / 0.92)) !important;
+  border-color: rgb(194 207 255 / 0.3) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 8px 20px rgb(0 0 0 / 0.18) !important;
+}
+
+:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
+  :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-event-title {
+  color: #ffffff !important;
+}
+
+:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
+  :is(.calendar-widget-card, .calendar-full-view-layer) :is(.calendar-event-time, .calendar-event-location) {
+  color: #e1e6fa !important;
+}
+
+:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
+  :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-current-label {
+  color: #f2f4ff !important;
+}
