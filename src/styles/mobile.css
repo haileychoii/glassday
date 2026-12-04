@@ -4902,8 +4902,8 @@ body:has(.mobile-layout)
 }
 /* Widget frame material and header rules live in mobile-shared-layout.css. This file
  * keeps theme-specific materials and controls, with no second frame override. */
-/* 2. MAC CORE / MOBILE — iOS System Colors + semantic design tokens.
- * 다른 테마에 영향을 주지 않으며 색상/여백을 여기서 한 번만 정한다. */
+/* 2. MAC CORE / MOBILE — iOS surfaces over the shared Mac Core wallpaper.
+ * Keep the desktop theme background across widths; only app surfaces use iOS colors. */
 :is(
   html[data-theme="mac-core"], body[data-theme="mac-core"],
   html.theme-mac-core, body.theme-mac-core
@@ -4929,9 +4929,13 @@ body:has(.mobile-layout)
   --gd-widget-control-border: var(--ios-separator);
   --gd-widget-control-active-bg: var(--ios-tint-soft);
   color: var(--ios-label);
-  background: var(--ios-background) !important;
+  background: transparent !important;
   background-image: none !important;
   font-family: var(--mac-font-stack, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif);
+  & > .mobile-background {
+    background: var(--mac-desktop-bg) !important;
+    background-image: var(--mac-desktop-bg) !important;
+  }
   /* iPhone의 네비게이션 바: 하단 구분선 / 옅은 블러 / 불필요한 외곽선 없음. */
   & .mobile-header {
     min-height: 52px;
