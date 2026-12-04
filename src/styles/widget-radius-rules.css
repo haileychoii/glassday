@@ -429,6 +429,23 @@
   height: 18px !important;
 }
 
+/* Money also renders as a standalone mobile/full-view card. Scope its inner
+   shape contract to the widget itself so tabs, period controls, fields, chart
+   legends, and detail cards never fall through the dashboard-slot selectors.
+   Pixel Desk keeps square corners because its shared radius tokens are zero. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .money-widget :is(
+    [class*="-panel"], [class*="-card"], [class*="-section"], [class*="-item"],
+    [class*="-row"], [class*="-list"], .money-section-tabs, .money-period-control
+  ) {
+  border-radius: var(--gd-radius-card) !important;
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .money-widget :is(button, input, textarea, select, [role="button"], .glass-button) {
+  border-radius: var(--gd-radius-control) !important;
+}
+
 /* Study subject colors are narrow bars, not oval dots. Keep their four
    corners lightly rounded; Pixel Desk's zero control radius stays square. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
