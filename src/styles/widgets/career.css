@@ -3455,8 +3455,9 @@ body.theme-retro .career-floating-window {
 @media (max-width: 767px) {
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="career"]
     .career-status-filter-select {
-    font-size: 9px !important;
-    line-height: 1.1 !important;
+    font-size: 8px !important;
+    font-weight: 650 !important;
+    line-height: 1 !important;
     padding-inline: 6px 20px !important;
     -webkit-text-size-adjust: 100%;
   }
@@ -3503,7 +3504,7 @@ body.theme-retro .career-floating-window {
     min-width: 96px !important;
     max-width: 128px !important;
     height: 27px !important;
-    font-size: 9px !important;
+    font-size: 8px !important;
   }
 
   .career-list-title-row {
