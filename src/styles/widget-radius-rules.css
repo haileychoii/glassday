@@ -14,13 +14,12 @@
  */
 
 :root {
-  /* One restrained radius ladder: shell 20 → widget 16 → inset 10 → control 8.
-     The 4–6px steps keep nested surfaces distinct without making every edge
-     read as a pill. Pixel Desk overrides this entire ladder to square corners. */
-  --gd-radius-app: 20px;
-  --gd-radius-widget: 16px;
-  --gd-radius-card: 10px;
-  --gd-radius-control: 8px;
+  /* Keep the shape visible on phone screens: shell 24 → widget 20 → inset 16
+     → control 12. Pixel Desk overrides this ladder to remain square. */
+  --gd-radius-app: 24px;
+  --gd-radius-widget: 20px;
+  --gd-radius-card: 16px;
+  --gd-radius-control: 12px;
   /* Compatibility aliases for existing non-widget controls and primitives. */
   --gd-radius-panel: var(--gd-radius-card);
   --gd-radius-inner: var(--gd-radius-card);
