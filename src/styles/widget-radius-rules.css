@@ -407,25 +407,34 @@
   display: none !important;
 }
 
-/* Memo's four title actions share the same touch target as its add button on
-   phones. The edit label is already hidden in the compact mobile header. */
-.mobile-layout .memo-widget .widget-frame__header .memo-widget-header-action {
-  box-sizing: border-box !important;
-  display: inline-grid !important;
-  place-items: center !important;
-  flex: 0 0 var(--gd-mobile-widget-action-size) !important;
-  width: var(--gd-mobile-widget-action-size) !important;
-  min-width: var(--gd-mobile-widget-action-size) !important;
-  max-width: var(--gd-mobile-widget-action-size) !important;
-  height: var(--gd-mobile-widget-action-size) !important;
-  min-height: var(--gd-mobile-widget-action-size) !important;
-  max-height: var(--gd-mobile-widget-action-size) !important;
-  padding: 0 !important;
-}
+/* Every widget's title actions use the same touch target as its Add button.
+   This covers icon actions and labeled controls (such as Mood's Edit) so no
+   widget header ends up with a different button size on phones. */
+@media (max-width: 767px) {
+  body:has(.mobile-layout) .mobile-widget-slot
+    .widget-frame__header .widget-frame__actions button {
+    box-sizing: border-box !important;
+    display: inline-grid !important;
+    place-items: center !important;
+    flex: 0 0 var(--gd-widget-header-add-size) !important;
+    width: var(--gd-widget-header-add-size) !important;
+    min-width: var(--gd-widget-header-add-size) !important;
+    max-width: var(--gd-widget-header-add-size) !important;
+    height: var(--gd-widget-header-add-size) !important;
+    min-height: var(--gd-widget-header-add-size) !important;
+    max-height: var(--gd-widget-header-add-size) !important;
+    padding: 0 !important;
+    overflow: hidden;
+    font-size: 0 !important;
+    line-height: 1 !important;
+  }
 
-.mobile-layout .memo-widget .widget-frame__header .memo-widget-header-action > svg {
-  width: 18px !important;
-  height: 18px !important;
+  body:has(.mobile-layout) .mobile-widget-slot
+    .widget-frame__header .widget-frame__actions button svg {
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px !important;
+  }
 }
 
 /* The top shell actions, the bottom Add action, and widget header actions use
