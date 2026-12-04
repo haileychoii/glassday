@@ -413,19 +413,38 @@
   box-sizing: border-box !important;
   display: inline-grid !important;
   place-items: center !important;
-  flex: 0 0 var(--gd-control-height-sm) !important;
-  width: var(--gd-control-height-sm) !important;
-  min-width: var(--gd-control-height-sm) !important;
-  max-width: var(--gd-control-height-sm) !important;
-  height: var(--gd-control-height-sm) !important;
-  min-height: var(--gd-control-height-sm) !important;
-  max-height: var(--gd-control-height-sm) !important;
+  flex: 0 0 var(--gd-mobile-widget-action-size) !important;
+  width: var(--gd-mobile-widget-action-size) !important;
+  min-width: var(--gd-mobile-widget-action-size) !important;
+  max-width: var(--gd-mobile-widget-action-size) !important;
+  height: var(--gd-mobile-widget-action-size) !important;
+  min-height: var(--gd-mobile-widget-action-size) !important;
+  max-height: var(--gd-mobile-widget-action-size) !important;
   padding: 0 !important;
 }
 
 .mobile-layout .memo-widget .widget-frame__header .memo-widget-header-action > svg {
   width: 18px !important;
   height: 18px !important;
+}
+
+/* The top shell actions, the bottom Add action, and widget header actions use
+   one mobile touch target. Keep them square and equal at every phone width. */
+@media (max-width: 767px) {
+  body:has(.mobile-layout) .mobile-layout :is(
+    .mobile-header-actions button,
+    .mobile-navigation-action
+  ) {
+    box-sizing: border-box !important;
+    flex: 0 0 var(--gd-mobile-widget-action-size) !important;
+    width: var(--gd-mobile-widget-action-size) !important;
+    min-width: var(--gd-mobile-widget-action-size) !important;
+    max-width: var(--gd-mobile-widget-action-size) !important;
+    height: var(--gd-mobile-widget-action-size) !important;
+    min-height: var(--gd-mobile-widget-action-size) !important;
+    max-height: var(--gd-mobile-widget-action-size) !important;
+    padding: 0 !important;
+  }
 }
 
 /* Money also renders as a standalone mobile/full-view card. Scope its inner
