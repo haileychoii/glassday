@@ -1,8 +1,8 @@
 # Figma Color Reference
 
-CSS에서 생성한 색상 토큰 목록이다. Figma에서 색을 만들 때 **테마 → 역할 → 값** 순서로 보고, 출처 열에서 실제 선택자를 확인한다. 기존 Variables가 있다면 같은 역할의 변수를 중복 생성하지 않는다.
+CSS에서 생성한 색상 토큰 목록이다. Figma에서 색을 만들 때 **테마 → 역할 → 값** 순서로 보고, 출처 열에서 실제 선택자를 확인한다. 기존 Variables가 있다면 같은 역할의 변수를 중복 생성하지 않는다. 이 파일은 코드 원본을 대조하기 위한 전체 인벤토리이며, 실제 Figma Color Variable 입력은 `#RRGGBB` 색상칸과 별도 `Opacity %` 칸을 사용한다.
 
-- 단색 표기: `#RRGGBB · #RRGGBBAA · rgba(R, G, B, A)`. 알파는 8자리 HEX의 마지막 두 자리와 Figma Opacity에 해당한다.
+- 단색 표기: `#RRGGBB · #RRGGBBAA · rgba(R, G, B, A)`. 표의 8자리 HEX와 `rgba()`는 CSS 투명도를 확인하기 위한 참고 변환값이다. Figma에 입력할 때는 예를 들어 `#FFFFFF26`을 그대로 붙여넣지 말고 Color `#FFFFFF`, Opacity `15%`로 분리한다. 8자리 HEX의 마지막 두 자리는 해당 Opacity를 계산하기 위한 원본 알파값이다.
 - 그라데이션은 각 정지점의 색을 화살표 순서로 적었다. 각도/위치/이미지/`var()` 참조는 CSS 원본 열에 남겼다. Figma에서는 정지점 색을 입력하고 Gradient/Effect Style에서 합친다.
 - 같은 변수명이 여러 줄에 있으면 **선택자와 CSS 적용 순서**에 따라 달라진다. 이 표는 선언 목록이지 브라우저의 최종 computed style을 보증하지 않는다.
 - 범위: `base.css`, `themes/*.css`, `widgets/*.css`의 **색상 관련 CSS custom property 선언 전체**. 선택자에 직접 적힌 `color:`/`background:` 리터럴이나 사용자 데이터별 동적 색은 Figma 공통 변수로 묶지 않았다. 런타임 최종색은 CSS cascade와 사용자 데이터에 따라 달라질 수 있다.
