@@ -5794,3 +5794,40 @@ body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .mo
   visibility: hidden !important;
   pointer-events: none !important;
 }
+
+/* Study Planner detail window: fit the phone viewport and keep the dock clear.
+   The shared planner remains the scrollable content; the window shell and
+   title bar stay visible while its long timeline/tasks are scrolled. */
+@media (max-width: 767px) {
+  body:has(.mobile-layout) .study10-floating-window {
+    position: fixed !important;
+    inset: max(8px, env(safe-area-inset-top)) 8px
+      calc(88px + env(safe-area-inset-bottom)) !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+    grid-template-rows: 48px minmax(0, 1fr) !important;
+    transform: none !important;
+    resize: none !important;
+  }
+
+  body:has(.mobile-layout) .study10-floating-window .floating-window-titlebar {
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 6px 10px !important;
+  }
+
+  body:has(.mobile-layout) .study10-floating-window .floating-window-body,
+  body:has(.mobile-layout) .study10-floating-window .study10-detail-body {
+    min-height: 0 !important;
+    overflow: auto !important;
+    overscroll-behavior: contain;
+  }
+
+  body:has(.mobile-layout) .study10-floating-window .floating-window-resize-handle {
+    display: none !important;
+  }
+}
