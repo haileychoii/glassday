@@ -336,7 +336,7 @@ Color는 Collection에 넣지 말고 `Local styles → Color styles`에서 만�
 
 | Style group | Figma Color Style 이름 예시 | 대응할 코드 역할 |
 |---|---|---|
-| Shared/base | `base/background`, `base/foreground`, `base/card`, `base/border` | `src/styles/base.css`의 공통 fallback color style |
+| Base | `base/background`, `base/foreground`, `base/muted`, `base/card`, `base/border` | `src/styles/base.css`의 공통 fallback Color Styles |
 | Theme text | `aurora/foreground`, `glass-dark/muted-foreground` | `--foreground`, `--card-foreground`, `--muted-foreground`, `--primary-foreground` 등 원본 token명을 그대로 사용 |
 | Accent/state | `aurora/primary`, `mac-core/blue`, `pixel-desk/status-accent/danger` | `--primary`, `--accent`, `--ring`, 상태별 CSS token; 변형 색은 selector/state를 이름에 붙임 |
 | Surface | `glass-light/gd-app-bg`, `aurora/card-bg`, `mac-core/widget-bg` | CSS 표면 token 전체. 단색이면 solid style, gradient면 해당 token을 포함한 단일 gradient style |
