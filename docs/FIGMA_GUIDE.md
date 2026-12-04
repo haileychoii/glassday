@@ -38,9 +38,8 @@ Figma Starter에서도 **Variable Collection과 Variable을 만들 수 있다.**
 
 ```text
 01 Design System
-  Collections / Theme Colors
   Collections / Layout
-  Styles / Color
+  Styles / Color (solid + gradient)
   Styles / Text
   Styles / Effect
   Styles / Layout Grid
@@ -67,12 +66,12 @@ Figma Starter에서도 **Variable Collection과 Variable을 만들 수 있다.**
 
 1. 기존 파일에서 페이지와 Variables/Components가 있는 위치를 확인한다. 이미 있는 것은 다시 만들지 않는다.
 2. 위 페이지 구조에 맞춰 기존 Page 안의 Section을 정리한다. 새 페이지가 꼭 필요할 때만 Starter 제한을 확인한다.
-3. 현재 Variables 화면에서는 `Theme Colors` 컬렉션과 그룹을 그대로 둔다. `Theme Colors` 왼쪽의 `aurora` → `color` 그룹을 선택해 값이 CSS와 같은지 먼저 확인한다. 현재 캡처의 두 값은 서로 바뀌어 있으므로 `accent`를 `#EC699C` / Opacity `100%`, `widget-surface-start`를 `#161C31` / Opacity `10%`로 고친다.
+3. 기존 `Theme Colors` Collection/Variables를 이미 만들었다면 일단 삭제하지 말고 그대로 둔다. 새 색상 정의는 오른쪽 패널 `Local styles` → `Color styles`에서 만든다. 단색과 gradient 모두 Color Style로 저장한다.
 4. 이미 있는 `Layout` 컬렉션은 새로 만들지 않는다. 왼쪽 목록에서 선택한 뒤 변수 표 우측 위 `+`를 눌러 Number 변수를 만든다. 먼저 `space/compact/widget/outer-gap = 8`, `space/compact/widget/frame-inset-x = 8`, `space/compact/widget/header-gap = 6`을 추가한다. 나중에 Wide/Mobile 화면을 그릴 때만 그 크기별 변수도 추가한다.
-5. `Theme Colors`와 `Layout` Variables를 먼저 확인하고, Text/Effect/Layout Grid Styles를 정리한다. 글꼴과 글자 속성은 Text Style, 그림자/blur는 Effect Style, 실제 프레임 grid는 Layout Grid Style로 저장한다. 일반 여백 숫자를 담는 별도 Figma Style은 없으므로 `Layout` Number Variables를 사용한다.
+5. Color Styles와 `Layout` Number Variables를 확인하고 Text/Effect/Layout Grid Styles를 정리한다. 단색과 gradient는 Color Style, 글꼴은 Text Style, 그림자/blur는 Effect Style, 실제 프레임 grid는 Layout Grid Style로 저장한다. 일반 여백 숫자를 담는 별도 Figma Style은 없으므로 `Layout` Number Variables를 사용한다.
 6. `Compact Dashboard / 720x540` Frame을 먼저 만들고, 앱에서 실제로 쓰는 위젯 구성과 공통 여백을 배치한다.
 7. 같은 화면을 복제해 Wide와 Mobile 크기로 바꾸되, 실제 코드에서 다른 셸을 쓰는 부분은 각각 따로 구성한다.
-8. Screens에서 테마별 비교 Frame을 만든다. Starter에서는 테마 전환을 Mode로 표현하지 말고 기존 색상 변수를 적용한 정적 Frame으로 비교한다. Compact/Wide/Mobile도 각각의 화면 크기 변수를 사용한다.
+8. Screens에서 테마별 비교 Frame을 만든다. Starter에서는 테마 전환을 Mode로 표현하지 말고 각 테마 Color Style을 적용한 정적 Frame으로 비교한다. Compact/Wide/Mobile도 각각의 화면 크기 변수를 사용한다.
 9. Prototype 연결과 Description에 코드 파일 연결을 기록한다.
 
 ## 5. 이름 붙이는 규칙
@@ -81,7 +80,7 @@ Figma 이름에는 `/`를 사용해 Assets 패널에서 계층화한다. 화면 
 
 | Figma 자산 | 권장 이름 / 예시 | Description에 기록 |
 |---|---|---|
-| Color variable | `theme/{theme-id}/color/{role}` 예: `theme/mac-core/color/accent`, `theme/aurora/color/surface-widget` | Color HEX + Opacity, CSS token, Theme CSS 파일과 적용 selector |
+| Color style | `{theme-id}/{code-role}` 예: `mac-core/primary`, `aurora/aurora-card-bg`, `base/foreground`, `calendar/week-major-line` | Solid/Gradient Fill 값 전체, CSS token, Theme CSS 파일과 적용 selector |
 | Spacing variable | `space/compact/widget/outer-gap`, `space/wide/widget/outer-gap`, `space/mobile/widget/gap` | `--gd-*` CSS variable, 실제 적용 component |
 | Radius variable | `radius/app`, `radius/widget`, `radius/card`, `radius/control` | `--gd-radius-*`, Pixel Desk의 0px 예외 |
 | Text style | `compact/widget/title/bold`, `wide/widget/title/bold`, `mobile/widget/title/bold`, `body/default/regular` | 글꼴·크기·이름 있는 굵기·행간을 지정하고 CSS token/파일을 기록 |
@@ -90,16 +89,16 @@ Figma 이름에는 `/`를 사용해 Assets 패널에서 계층화한다. 화면 
 | Component        | `Widget/Frame`, `Widget/Calendar`, `Widget/Money`, `Control/Icon Button`, `Navigation/Workspace Item`                                          | TSX 경로와 CSS 경로                                 |
 | Screen frame     | `Theme/Glass Dark/Wide Dashboard/1440x1024`, `Theme/Pink Diary/Mobile Dashboard/402x874`                                                             | 구현/제안 구분, 상태, 테스트 조건                   |
 
-색상 이름은 `theme/{theme-id}/color/{semantic-role}`로 통일한다. 예: `theme/mac-core/color/accent`, `theme/glass-dark/color/text-primary`, `theme/pink-diary/color/surface-widget`. 기존 변수 이름이 있으면 그대로 연결한다. 임시 시안색은 `proposal/` 접두어를 붙인다.
+Color Style 이름은 색상 종류를 뜻하는 `color`를 반복하지 않고 `{theme-id}/{code-role}`로 짓는다. 예: `aurora/aurora-shell-bg`, `glass-dark/primary`, `pink-diary/widget-bg`, `base/foreground`, `calendar/week-major-line`. CSS token은 Description에 기록한다. 같은 token의 alias는 새 스타일을 만들지 말고 기존 Color Style을 재사용한다. 임시 시안색만 `proposal/` 접두어를 붙인다.
 
 ## 6. 코드에 연결하며 정리하는 순서
 
 이미 Foundations, Variables, Components를 만들었다면 다시 만들지 않는다. 아래는 기존 자산을 코드와 대조하고 화면을 조립하는 순서다.
 
-1. 기존 Color Variables를 재사용하고 CSS token과 실제 사용 위치를 Description에 연결한다.
+1. 단색과 gradient를 Color Style로 만든다. CSS token과 실제 사용 위치는 Style Description에 연결하고 같은 값의 alias는 기존 Style을 재사용한다.
 2. 기존 Spacing/Size Variables를 확인하고 코드 token 중 누락된 항목만 추가한다. Compact/Wide/Mobile 값이 실제로 다른 경우에만 분리한다.
 3. Text Style은 화면/역할/굵기별로 만든다. 이름은 `compact/widget/title/bold`처럼 Compact부터 시작하고, 폰트 메뉴에서 `Light`, `Regular`, `Medium`, `SemiBold`, `Bold` 등 실제 표시되는 weight 이름을 선택한다.
-4. Effect Style은 테마의 그림자와 blur를 저장한다. 아래 Effect 표에서 코드가 제공하는 앱 셸/위젯/패널 스타일을 만들고, 그림자의 Color HEX와 Opacity는 Figma 입력 필드에 각각 입력한다. 반투명 Fill은 `Theme Colors`의 Color Variable에서 별도로 적용한다.
+4. Effect Style은 테마의 그림자와 blur를 저장한다. 아래 Effect 표에서 코드가 제공하는 앱 셸/위젯/패널 스타일을 만들고, 그림자의 Color HEX와 Opacity는 Figma 입력 필드에 각각 입력한다. 표면 Fill/gradient는 Color Style에 저장한다.
 5. Layout Grid Style은 프레임의 컬럼/행 grid 설정을 저장한다. 예: `grid/dashboard/compact-12col`, `grid/dashboard/wide-12col`. 이 스타일은 위젯 간격이나 내부 padding을 대신하지 않는다.
 6. Pixel Desk처럼 폰트가 다르면 해당 Text Style의 font family에 직접 지정한다. 폰트가 Figma에 설치되지 않았다면 대체 폰트가 적용될 수 있으므로 Description에 적는다.
 7. 기존 Text/Effect Styles를 코드값과 대조한다. blur/shadow 및 테마별 적용 위치에 더해, Theme CSS의 폰트와 적용 대상도 Description에 적는다.
@@ -155,38 +154,22 @@ styles/widgets/*.css → 각 위젯 내부 콘텐츠와 동작 상태
 
 ### Color 값 표기와 코드 연결
 
-**Figma 색은 Color Variable로 관리한다.** `Theme Colors` 컬렉션에 코드의 테마별 색 토큰을 모두 정리하고, Color Style은 새로 만들지 않는다. 코드에 정의된 438개 색상 custom property의 이름·값·선택자·파일 출처 전체는 [Figma Color Reference](FIGMA_COLOR_REFERENCE.md)에 정리되어 있다. 이 목록은 디자인에 들어가는 모든 색 토큰을 빠뜨리지 않기 위한 원본 인벤토리다. CSS 변수의 단순 alias는 이미 동일한 Figma Variable이 있으면 새 변수를 복제하지 말고 기존 변수에 연결한다.
+**Figma 색상은 Color Styles로 관리한다.** 단색 Fill도 gradient Fill도 `Local styles → Color styles`에 저장한다. CSS custom property의 이름·값·선택자·파일 출처는 [Figma Color Reference](FIGMA_COLOR_REFERENCE.md)에 정리되어 있다. 이 목록은 코드 값을 확인하는 원본 인벤토리이며 중복 alias마다 새 Style을 만들라는 뜻은 아니다. 같은 CSS token/value의 alias는 하나의 Color Style을 공유한다. Layout spacing/size/radius는 기존 `Layout` Collection의 Number Variables로 관리한다.
 
 [Direct CSS Color Audit](FIGMA_DIRECT_COLORS.md)는 디자인용 팔레트가 아니라 CSS에 색이 직접 적힌 위치를 찾는 개발자용 조사표다. 그 안의 수천 줄은 변수 후보도, 전부 입력해야 하는 Figma 값도 아니다. 특정 위젯의 특정 상태가 코드와 다를 때만 해당 CSS 선택자와 적용 순서를 찾아보며, 일반적인 Figma 제작에서는 열지 않아도 된다.
 
-Figma Color Variable 입력칸에는 **6자리 HEX `#RRGGBB`**, 옆 Opacity 칸에는 **`0–100%`**를 입력한다. 예: 흰색 15%는 Color `#FFFFFF`, Opacity `15%`. `#FFFFFF26`이나 `rgba(255, 255, 255, 0.15)`를 Figma 입력칸에 붙여넣지 않는다. CSS가 HSL/RGBA를 쓰면 원본값은 Description에만 기록하고, Figma 편집 필드에는 HEX와 Opacity를 분리 입력한다.
+단색 Color Style의 Fill에는 **6자리 HEX `#RRGGBB`**와 Opacity **`0–100%`**를 입력한다. 예: 흰색 15%는 Color `#FFFFFF`, Opacity `15%`. `#FFFFFF26`이나 `rgba(255, 255, 255, 0.15)`를 색상칸에 붙여넣지 않는다. CSS가 HSL/RGBA를 쓰면 표의 변환 HEX/Opacity를 쓰고 원본은 Description에 남긴다.
 
-그라데이션은 정지점마다 Color Variable을 만들고, 각도와 정지점 위치는 Figma Fill의 Gradient 설정으로 조립한다. Gradient는 Effect Style이 아니다. CSS token, 정지점 순서/위치, 각도, 원본 선언은 Description에 적는다. 아래 HEX/RGBA는 코드값의 출처 표기이고, Figma 입력은 Color HEX와 Opacity 필드를 사용한다.
+Gradient도 stop마다 별도 Variable이나 Style로 쪼개지 않는다. CSS custom property 하나당 **Color Style 하나**를 만들고 그 Style의 Fill에 Linear/Radial Gradient와 전체 stop을 설정한다. 각 stop은 `#RRGGBB`와 Opacity를 입력하고, 방향/각도, stop 위치(0–100%), 다중 gradient layer 순서를 그대로 지정한다. CSS `color-mix()`나 테마 변수에 의존하는 gradient는 의존성을 Description에 기록한다. Gradient는 Effect Style이 아니다. Figma 공식 안내: [Color Styles](https://help.figma.com/hc/en-us/articles/360039238753-Guide-to-styles-in-Figma), [Gradient fills](https://help.figma.com/hc/en-us/articles/34208860210199-Use-gradients-as-a-fill-or-stroke).
 
-| Figma Variable 이름                             | CSS 원본/사용 위치                                                                                      | 역할                      | CSS 원본값                             | HEX (`#RRGGBB`) | HEX + alpha (`#RRGGBBAA`)    | RGBA (`rgba(R, G, B, A)`)                                    |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------- | -------------------------------------- | ----------------- | ------------------------------ | -------------------------------------------------------------- |
-| `theme/pastel/color/accent`                   | `src/styles/base.css` `--primary`; 공통 활성 버튼/선택 상태                                         | 기본 파스텔 강조색        | `337 68% 58%` (HSL)                  | `#DD4B83`       | `#DD4B83FF`                  | `rgba(221, 75, 131, 1)`                                      |
-| `theme/glass-light/color/accent`              | `src/styles/themes/glass-light.css` `--primary`; Glass Light의 공통 강조색                          | 밝은 유리 테마 강조색     | `337 68% 58%` (HSL)                  | `#DD4B83`       | `#DD4B83FF`                  | `rgba(221, 75, 131, 1)`                                      |
-| `theme/glass-light/color/app-backdrop`        | `src/styles/themes/glass-light.css` `--gd-app-bg`; `.app-shell-surface` 재질 토큰                 | 앱 셸 유리의 흰색 tint    | `rgb(255 255 255 / 0.15)`            | `#FFFFFF`       | `#FFFFFF26`                  | `rgba(255, 255, 255, 0.15)`                                  |
-| `theme/glass-light/color/widget-surface`      | 같은 파일 `--gd-surface-bg`; `widget-system.css`의 공통 위젯 프레임                                 | 위젯 표면의 유리 tint     | 흰색 gradient stops `0.12`, `0.06` | `#FFFFFF`       | `#FFFFFF1F` → `#FFFFFF0F` | `rgba(255, 255, 255, 0.12)` → `rgba(255, 255, 255, 0.06)` |
-| `theme/glass-dark/color/accent`               | `src/styles/themes/glass-dark.css` `--primary`; 선택/활성 control                                   | 어두운 유리의 분홍 강조색 | `337 78% 67%` (HSL)                  | `#EC699C`       | `#EC699CFF`                  | `rgba(236, 105, 156, 1)`                                     |
-| `theme/glass-dark/color/widget-surface-start` | 같은 파일 `--gd-surface-bg`; 공통 위젯 프레임 첫 gradient stop                                        | 어두운 유리 표면          | `rgb(40 47 65 / 0.58)`               | `#282F41`       | `#282F4194`                  | `rgba(40, 47, 65, 0.58)`                                     |
-| `theme/glass-dark/color/widget-surface-end`   | 같은 파일 `--gd-surface-bg`; 공통 위젯 프레임 끝 gradient stop                                        | 어두운 유리 표면          | `rgb(10 14 25 / 0.48)`               | `#0A0E19`       | `#0A0E197A`                  | `rgba(10, 14, 25, 0.48)`                                     |
-| `theme/aurora/color/accent`                   | `src/styles/themes/aurora.css` `--primary`; 공통 선택/활성 상태                                     | 오로라 강조색             | `337 78% 67%` (HSL)                  | `#EC699C`       | `#EC699CFF`                  | `rgba(236, 105, 156, 1)`                                     |
-| `theme/aurora/color/widget-surface-start`     | 같은 파일 `--aurora-card-bg` → `--gd-surface-bg`; 공통 위젯 프레임                                 | 오로라 유리 표면          | `rgba(22, 28, 49, 0.10)`             | `#161C31`       | `#161C311A`                  | `rgba(22, 28, 49, 0.10)`                                     |
-| `theme/mac-core/color/accent`                 | `src/styles/themes/mac-core.css` `--mac-blue`; icon/active/focus selectors                          | Apple system blue         | `#0a84ff`                            | `#0A84FF`       | `#0A84FFFF`                  | `rgba(10, 132, 255, 1)`                                      |
-| `theme/mac-core/color/accent-soft`            | 같은 파일 `--mac-blue-soft`; icon and selected-control backing                                        | 포인트 컬러의 연한 배경   | `rgb(10 132 255 / 0.16)`             | `#0A84FF`       | `#0A84FF29`                  | `rgba(10, 132, 255, 0.16)`                                   |
-| `theme/pixel-desk/color/desktop`              | `src/styles/themes/pixel.css` `--background`; 전체 데스크톱 바탕                                    | Windows 95 green          | `174 100% 25%` (HSL)                 | `#008073`       | `#008073FF`                  | `rgba(0, 128, 115, 1)`                                       |
-| `theme/pixel-desk/color/panel`                | 같은 파일 `--card`; app/widget/control panel base                                                     | Windows gray panel        | `0 0% 78%` (HSL)                     | `#C7C7C7`       | `#C7C7C7FF`                  | `rgba(199, 199, 199, 1)`                                     |
-| `theme/pink-diary/color/accent`               | `src/styles/themes/pink-diary.css` `--primary`; Pink Diary common selection state                   | Pink Diary 강조색         | `337 68% 58%` (HSL)                  | `#DD4B83`       | `#DD4B83FF`                  | `rgba(221, 75, 131, 1)`                                      |
-| `theme/pink-diary/color/text-primary`         | `src/styles/themes/pink-diary.css` `--pd-ink`; Pink Diary 본문                                      | 기본 글자                 | `#3d3038`                            | `#3D3038`       | `#3D3038FF`                  | `rgba(61, 48, 56, 1)`                                        |
-| `theme/pink-diary/color/text-muted`           | 같은 파일 `--pd-muted`; 보조 글자                                                                     | 보조 글자                 | `#756873`                            | `#756873`       | `#756873FF`                  | `rgba(117, 104, 115, 1)`                                     |
-| `theme/pink-diary/color/surface-widget`       | 같은 파일 `--pd-surface`; Pink Diary 카드 표면                                                        | 위젯 표면                 | `#fffdfd`                            | `#FFFDFD`       | `#FFFDFDFF`                  | `rgba(255, 253, 253, 1)`                                     |
-| `theme/pink-diary/color/border-default`       | 같은 파일 `--pd-border`; 위젯/컨트롤 테두리                                                           | 기본 테두리               | `#e7d8df`                            | `#E7D8DF`       | `#E7D8DFFF`                  | `rgba(231, 216, 223, 1)`                                     |
-| `theme/mac-core/color/text-primary`           | `src/styles/themes/mac-core.css` `--mac-text`; Mac Core 본문                                        | 기본 글자                 | `#1d1d1f`                            | `#1D1D1F`       | `#1D1D1FFF`                  | `rgba(29, 29, 31, 1)`                                        |
-| `theme/pink-diary/color/diary-accent`         | `src/styles/widgets/diary-workspace.css` `.diary-workspace --diary-accent`; Diary canvas tools only | Diary 전용 핑크           | `#d7839e`                            | `#D7839E`       | `#D7839EFF`                  | `rgba(215, 131, 158, 1)`                                     |
+| Color Style 이름 | Figma Color Style에 저장할 값 | 코드 연결 |
+|---|---|---|
+| `base/foreground` | Solid Fill: `#24213B`, Opacity `100%` | `src/styles/base.css` `--foreground` |
+| `glass-light/gd-surface-bg` | Linear Gradient: CSS 방향 `145deg`; `0% #FFFFFF / 12%` → `100% #FFFFFF / 6%` | `src/styles/themes/glass-light.css` `--gd-surface-bg` |
+| `aurora/aurora-card-bg` | Linear Gradient: CSS 방향 `145deg`; `0% #161C31 / 10%` → `100% #0A0E1C / 5%` | `src/styles/themes/aurora.css` `--aurora-card-bg` |
+| `mac-core/mac-desktop-bg` | 하나의 Color Style 안에 CSS 원본의 radial layers와 linear layer를 순서대로 보존 | `mac-core.css` `--mac-desktop-bg`; 전체 stop/위치는 Color Reference |
 
-위 표의 “사용 위치”는 CSS token이 공통 surface system으로 연결되는 지점까지 추적한다. 예를 들어 Glass Dark `--gd-surface-bg`는 `src/styles/widget-system.css`의 `.glass-card.widget-frame`에 적용되고, 그 frame은 `src/components/glass/GlassCard.tsx`에서 생성된다. 따라서 Figma Description은 “위젯 표면”만 쓰지 말고 `Theme CSS token → widget-system selector → GlassCard component` 순서로 기록한다. 테마별 예외는 해당 위젯 전용 CSS selector까지 기록한다.
+Color Reference는 코드 선언을 추적하는 표라서 같은 HEX가 여러 번 나오는 것이 곧 여러 Figma Style을 뜻하지 않는다. 동일 token/value의 alias나 반복 선언은 canonical Style 하나로 연결한다. 같은 token이 서로 다른 실제 selector/state에서 다른 값으로 바뀔 때만 selector나 상태를 이름 뒤에 붙여 별도 Style로 둔다. Pink Diary의 과거/중간 override는 마지막 적용값과 구분해 기록하므로, 모든 행을 그대로 Style로 복제하지 않는다.
 
 **색 외 스타일에도 같은 추적 형식을 사용한다.** Spacing은 Figma 이름 + CSS token + 사용하는 selector/component + px 또는 clamp 산출값, Typography는 Figma Text Style + CSS token + 적용 selector + font/weight/size/line-height, Radius/Effect도 변수명 + 소유 파일 + 적용 위치를 적는다. 코드에 없는 Figma 제안값은 `proposal/`로 분리한다.
 
@@ -211,13 +194,12 @@ Figma에서는 Root를 세로 Auto Layout, Header를 좌우 정렬 가로 Auto L
 
 **공통으로 유지할 것**: 기본 위젯 제목·부제목 계층, 헤더 정렬, frame inset, body 시작선, 기본 위젯 간격. 위젯 콘텐츠의 행 간격이나 그래프 비율까지 같게 만들지는 않는다. 작은 전용 summary card, mobile compact card, floating/detached window, Diary 캔버스는 별도 variant/component로 문서화한다. 특히 Calendar/Career의 모바일 전용 카드가 일반 `GlassCard`와 완전히 같은 DOM이라고 가정하지 않는다.
 
-## 9. Figma Variables와 현재 토큰
+## 9. Figma Styles와 현재 토큰
 
-코드 custom property를 Variable Description에 그대로 적는다. 아래 값은 2026-12-04 현재 CSS에서 확인한 값이다. `clamp()` 값은 기준 Frame 폭에서 실제 계산값을 확인하고, 기준 프레임 폭과 계산 근거를 Description에 남긴다. Color는 `Theme Colors` Variables, 간격/크기/반경은 `Layout` Number Variables로 관리한다. Text, Effect, Layout Grid만 Figma Styles로 관리한다. Figma에는 범용 Spacing Style이 없으므로 실제 프레임 grid는 Layout Grid Style, 위젯 padding/gap은 `Layout` Number Variable로 둔다.
+코드 custom property는 Style Description에 그대로 적는다. 아래 값은 2026-12-04 현재 CSS에서 확인한 값이다. `clamp()` 값은 기준 Frame 폭에서 계산 근거를 Description에 남긴다. 단색과 gradient는 Color Styles, 간격/크기/반경은 `Layout` Number Variables로 관리한다. Text, Effect, Layout Grid도 각각 Figma Styles다. Figma에는 범용 Spacing Style이 없으므로 실제 프레임 grid는 Layout Grid Style, 위젯 padding/gap은 `Layout` Number Variable로 둔다.
 
 | Collection | 넣을 변수 | 모드 없이 테마/화면 구분하기 |
 |---|---|---|
-| `Theme Colors` | 테마별 배경, 표면, 글자, 테두리, 강조색 Color Variables | `theme/glass-light/color/accent`, `theme/glass-dark/color/accent`처럼 테마 ID를 이름에 포함 |
 | `Layout` | 간격, inset, 크기, 터치 영역, 반경 Number Variables | `space/compact/...`, `space/wide/...`, `space/mobile/...`, `radius/widget`처럼 역할과 화면을 이름에 포함 |
 
 컬렉션에 기본 Mode 하나가 보이는 건 정상이다. 추가 Mode 열이 없다는 이유로 컬렉션이 잘못 만들어진 게 아니다. Starter에서는 Mode 대신 각 변수 이름으로 컨텍스트를 표시한다. 나중에 여러 Mode를 쓸 수 있게 되더라도 현재 변수와 Styles를 지우고 다시 만들 필요는 없다.
@@ -228,7 +210,7 @@ Figma에서는 Root를 세로 Auto Layout, Header를 좌우 정렬 가로 Auto L
 2. Compact 스타일을 확인한 다음 Wide Text Styles(`wide/...`), 마지막으로 Mobile Text Styles(`mobile/...`)를 만든다. 각 화면의 표 값을 사용하고 Compact와 값이 다른 항목만 별도 스타일로 둔다.
 3. `Effect styles`: 아래 테마별 Effect 목록의 현재 코드 스타일을 저장한다. 하나의 Effect Style에 shadow가 여러 겹이면 Figma `Effects`에서 레이어를 각각 만들고, color와 opacity를 분리 입력한다. Background Blur도 동일한 Effect Style 안에 포함한다. 제안 스타일은 실제 코드 효과와 분리해 `proposal/` 이름을 사용한다.
 4. `Layout grid styles`: 먼저 `grid/dashboard/compact-12col`, 다음 `grid/dashboard/wide-12col`, 마지막 `grid/dashboard/mobile`을 만든다. 각 프레임에 맞는 grid type, columns/rows, gutter, margin을 설정한다. 이 스타일은 캔버스의 정렬 기준선이며 위젯 사이 여백을 설정하는 기능은 아니다.
-5. `Theme Colors` Variables: 테마별 semantic color와 표면/상태 token을 `theme/{theme-id}/color/{role}` 이름으로 만든다. Color Style은 만들지 않는다. 같은 CSS 값의 alias는 기존 Variable에 연결하고, CSS gradient stop은 각각 별도 Color Variable로 보관한다.
+5. `Color styles`: 단색은 하나의 Fill, gradient는 CSS token 하나당 한 Color Style로 저장한다. Style 이름은 `aurora/aurora-card-bg`, `glass-light/gd-inner-bg`, `base/foreground`처럼 테마/기능과 원본 코드명을 따른다. Gradient Style에는 전체 paint layer, 방향/각도, stop별 HEX/Opacity/위치를 한 번에 기록한다. `Figma Color Reference`의 Alias 행은 새 스타일이 아니라 기존 스타일 재사용을 뜻한다.
 6. 일반 간격, padding, radius는 Layout Grid Style에 넣지 않는다. `Layout` Collection의 Number Variable로 기록하고 실제 컴포넌트의 Auto Layout padding/gap에 적용한다.
 
 Figma 공식 안내: [Variables를 글꼴 속성에 적용](https://help.figma.com/hc/en-us/articles/15343107263511-Apply-variables-to-designs), [Variables와 Styles 차이](https://help.figma.com/hc/en-us/articles/15871097384471-The-difference-between-variables-and-styles), [플랜별 Modes](https://help.figma.com/hc/en-us/articles/360040328273-Compare-Figma-plans-and-features).
@@ -313,7 +295,7 @@ Spacing primitive는 `--gd-space-*` 및 `--gd-ratio-*`이고, 모바일은 별�
 | `pixel-desk/surface-pressed` | Inner 1 `X -2, Y -2, Blur 0, Spread 0, Color #FFFFFF, Opacity 100%`; Inner 2 `X 2, Y 2, Blur 0, Spread 0, Color #000000, Opacity 100%`; Inner 3 `X -4, Y -4, Blur 0, Spread 0, Color #DEDEDE, Opacity 100%`; Inner 4 `X 4, Y 4, Blur 0, Spread 0, Color #808080, Opacity 100%` | `pixel.css` `--w95-shadow-pressed`; pressed surface |
 | `pink-diary/legacy/raised-bevel` | Inner `X 1, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 100%`; Inner `X -1, Y -1, Blur 0, Spread 0, Color #D29AAA, Opacity 100%`; no blur | `themes/retro.css` `--retro-raised-border`; legacy Retro relief. Pink Diary의 현재 widget soft shadow와 별도 |
 
-**Effect 색 입력은 모두 Figma 필드 기준이다.** 각 effect row의 색상칸에는 `#RRGGBB`, 바로 옆 Opacity 칸에는 `%`를 따로 입력한다. `rgba()`와 8자리 HEX는 CSS 원본 확인용일 뿐 Figma 입력값으로 쓰지 않는다. Effect Style을 만들 때 표에 적힌 Drop/Inner/Background Blur를 한 스타일 안에 각각 추가한다. `Layer Blur`는 배경이 아니라 도형과 내부 콘텐츠를 흐리므로 backdrop 효과 대신 쓰지 않는다. `saturate()`/`brightness()`는 Figma Effect에 대응 필드가 없으므로 Description에 원본 token으로 기록한다. 반투명 표면 Fill과 gradient는 Color Variables와 Fill로 별도 구성한다.
+**Effect 색 입력은 모두 Figma 필드 기준이다.** 각 effect row의 색상칸에는 `#RRGGBB`, 바로 옆 Opacity 칸에는 `%`를 따로 입력한다. `rgba()`와 8자리 HEX는 CSS 원본 확인용일 뿐 Figma 입력값으로 쓰지 않는다. Effect Style을 만들 때 표에 적힌 Drop/Inner/Background Blur를 한 스타일 안에 각각 추가한다. `Layer Blur`는 배경이 아니라 도형과 내부 콘텐츠를 흐리므로 backdrop 효과 대신 쓰지 않는다. `saturate()`/`brightness()`는 Figma Effect에 대응 필드가 없으므로 Description에 원본 token으로 기록한다. 반투명 표면 Fill과 gradient는 Color Style에 저장한다.
 
 이 목록은 여러 화면에서 재사용되는 앱 셸·위젯·패널의 테마 표면 효과와 명시적으로 요청된 참고 효과를 정리한다. `career-surfaces.css`, `settings-surfaces.css` 등 컴포넌트 전용 CSS에만 있는 hover/focus/개별 배지 그림자는 각 컴포넌트의 상태 Variant에 연결한다. 매 선택자마다 Effect Style을 복제하지 말고, 서로 다른 실제 값과 재사용 목적이 있을 때만 별도 Style로 분리한다.
 
@@ -344,49 +326,49 @@ Weight는 숫자 대신 Figma Pretendard 폰트 메뉴에 표시되는 이름으
 
 ### 이미 만든 Variables와 테마 비교
 
-이미 만든 Variables와 Components를 Glassday의 단일 기준으로 사용한다. 같은 역할의 변수가 있으면 새 사본을 만들지 말고 기존 변수의 Description에 CSS token·원본 파일·사용 selector를 연결한다. 테마별 색상은 기존 컬렉션 구조를 우선하며, 필요할 때 `theme/{theme-id}/color/{role}` 규칙으로 이름을 정리한다. Spacing/Size/Radius는 Compact/Wide와 Mobile 값이 실제로 다를 때만 별도 변수로 둔다. 모드나 컬렉션의 추가/분리는 현재 파일에서 실제 지원되고 기존 작업과 충돌하지 않는지 확인한 뒤에만 한다.
+이미 만든 Layout Variables와 Components를 Glassday의 단일 기준으로 사용한다. 같은 역할의 변수가 있으면 새 사본을 만들지 말고 기존 변수의 Description에 CSS token·원본 파일·사용 selector를 연결한다. 기존 `Theme Colors` Color Variable collection은 실수로 삭제하지 않도록 그대로 둘 수 있지만, 앞으로 색과 gradient를 만들 때는 `Local styles → Color styles`를 사용한다. Variable과 Style은 서로 변환/연결하는 구조가 아니므로, 기존 색상 Variable은 참고용으로 남겨두고 화면 Fill에는 Color Style을 적용한다. Spacing/Size/Radius는 Compact/Wide와 Mobile 값이 실제로 다를 때만 별도 변수로 둔다.
 
 공통 spacing/typography를 테마마다 복사하지 않는다. 단, 실제 theme CSS가 특정 화면/위젯의 geometry를 override할 수 있으므로 “모든 테마는 색만 다르다”고 단정하지 않는다. 시안에서 공통값과 검증된 예외값을 분리해 기록하고, 예외가 발견되면 소유 CSS selector와 함께 handoff한다.
 
-### Theme Colors Variable 전체 구조
+### Color Style 전체 이름 구조
 
-기존 `Theme Colors` Collection 안에서 아래 semantic role을 각 테마별로 만든다. Figma에는 이름, Color HEX, Opacity를 입력하고 Description에는 CSS 원본 token, 소유 파일, 실제 적용 selector를 적는다. 실제 값과 중복 alias의 연결은 [전체 색상 인벤토리](FIGMA_COLOR_REFERENCE.md)에서 각 theme 파일을 확인한다.
+Color는 Collection에 넣지 말고 `Local styles → Color styles`에서 만든다. 아래 이름처럼 theme/function prefix 뒤에 원본 CSS role을 두고 `color` segment는 반복하지 않는다. 단색 Style은 HEX/Opacity, gradient Style은 전체 gradient fill 정보를 넣는다. Description에는 CSS custom property, 소유 파일, 적용 selector를 기록한다. 전체 연결은 [Figma Color Reference](FIGMA_COLOR_REFERENCE.md)에 있다.
 
-| Variable group | Figma 이름 예시 | 대응할 코드 역할 |
+| Style group | Figma Color Style 이름 예시 | 대응할 코드 역할 |
 |---|---|---|
-| Shared | `shared/base/color/background`, `shared/base/color/foreground`, `shared/base/color/card`, `shared/base/color/border` | `src/styles/base.css`의 공통 fallback semantic colors |
-| Text | `theme/{id}/color/text-primary`, `text-secondary`, `text-muted`, `text-on-accent` | `--foreground`, `--card-foreground`, `--muted-foreground`, `--primary-foreground` 및 테마 전용 text token |
-| Accent/state | `theme/{id}/color/accent`, `accent-hover`, `accent-active`, `focus-ring`, `danger`, `success`, `warning` | `--primary`, `--accent`, `--ring`, 상태별 CSS token. 코드에 없는 role은 임의로 구현값 취급하지 말고 proposal로 분리 |
-| Surface | `theme/{id}/color/surface-app`, `surface-widget`, `surface-panel`, `surface-control`, `surface-popover` | `--gd-app-bg`, `--gd-surface-bg`, `--gd-inner-bg`, `--gd-control-bg`, popover/dialog surface tokens |
-| Border | `theme/{id}/color/border-app`, `border-widget`, `border-panel`, `border-control` | `--gd-app-border`, `--gd-surface-border`, `--gd-inner-border`, `--gd-control-border` |
-| Scrollbar | `theme/{id}/color/scrollbar-track`, `scrollbar-thumb`, `scrollbar-thumb-hover` | `--gd-scrollbar-*`; 테마에서 선언되지 않은 역할은 투명/브라우저 기본값인지 CSS cascade로 확인 |
-| Gradient stops | `theme/{id}/color/{surface-role}-stop-1`, `...-stop-2` | CSS gradient의 각 색과 opacity. Gradient angle/position은 Figma Fill에 설정하고 변수에 문자열로 넣지 않음 |
+| Shared/base | `base/background`, `base/foreground`, `base/card`, `base/border` | `src/styles/base.css`의 공통 fallback color style |
+| Theme text | `aurora/foreground`, `glass-dark/muted-foreground` | `--foreground`, `--card-foreground`, `--muted-foreground`, `--primary-foreground` 등 원본 token명을 그대로 사용 |
+| Accent/state | `aurora/primary`, `mac-core/mac-blue`, `pixel-desk/w95-status-accent-error` | `--primary`, `--accent`, `--ring`, 상태별 CSS token; 변형 색은 selector/state를 이름에 붙임 |
+| Surface | `glass-light/gd-app-bg`, `aurora/aurora-card-bg`, `mac-core/mac-widget-bg` | CSS 표면 token 전체. 단색이면 solid style, gradient면 해당 token을 포함한 단일 gradient style |
+| Border | `glass-dark/gd-app-border`, `pink-diary/retro-menu-border` | border token의 solid Color Style. box-shadow만 선언한 `*-border`는 Color가 아니라 Effect Style |
+| Component | `calendar/calendar-week-major-line`, `diary-workspace/diary-accent` | 기능별 widget CSS token; selector variant가 실제로 다른 색일 때만 이름에 상태 추가 |
+| Gradient | `glass-light/gd-glass-light-holo-soft`, `mac-core/mac-desktop-bg` | 한 CSS gradient property당 Color Style 하나. 모든 Fill layer, 방향/각도, stop의 HEX/Opacity/위치를 함께 저장 |
 
-테마별 코드 연결은 다음과 같다. 위의 각 역할을 이 소유 파일에서 찾아 Theme Colors에 기록하고, 실제로 선언되지 않은 optional role은 만들지 않는다.
+테마별 Color Style prefix와 코드 연결은 다음과 같다. 이 prefix 아래에 원본 CSS role을 붙이고, 실제 선언되지 않은 optional role을 임의로 추가하지 않는다.
 
-| Theme group | Theme ID | Color Variable의 코드 출처 |
+| Theme group | Style prefix | Color Style의 코드 출처 |
 |---|---|---|
-| Pastel | `pastel` | `src/styles/themes/pastel.css`, 공통 fallback은 `base.css` |
-| Glass Light | `glass-light` | `src/styles/themes/glass-light.css` |
-| Glass Dark | `glass-dark` | `src/styles/themes/glass-dark.css`; `desktop-transparent` Tauri override도 별도 변수 path로 기록 |
-| Aurora | `aurora` | `src/styles/themes/aurora.css`; wallpaper URL은 색 변수가 아니라 별도 이미지/Fill asset |
-| Mac Core | `mac-core` | `src/styles/themes/mac-core.css`; `--mac-blue`는 Apple system blue로 유지 |
-| Pixel Desk | `pixel-desk` | `src/styles/themes/pixel.css`; 각진 surface와 Win95 bevel palette |
-| Pink Diary | `retro` | `src/styles/themes/pink-diary.css`와 legacy `retro.css`; Diary canvas의 accent는 `src/styles/widgets/diary-workspace.css`에 한정 |
+| Pastel | `pastel/` | `src/styles/themes/pastel.css`, common fallback은 `base/` |
+| Glass Light | `glass-light/` | `src/styles/themes/glass-light.css`; Tauri laptop override는 별도 suffix |
+| Glass Dark | `glass-dark/` | `src/styles/themes/glass-dark.css`; `desktop-transparent` Tauri override는 `glass-dark/tauri/` suffix |
+| Aurora | `aurora/` | `src/styles/themes/aurora.css`; wallpaper URL은 Color Style이 아니라 Image Fill asset |
+| Mac Core | `mac-core/` | `src/styles/themes/mac-core.css`; `--mac-blue`는 Apple system blue로 유지 |
+| Pixel Desk | `pixel-desk/` | `src/styles/themes/pixel.css`; bevel `box-shadow`는 Effect Style |
+| Pink Diary | `pink-diary/` | theme id는 `retro`; `src/styles/themes/pink-diary.css`/`retro.css`; Diary-local accent는 `diary-workspace/` |
 
 ## 10. Theme color sets
 
 테마 ID와 Settings 표시는 `src/constants/themes.ts`, 실제 표면과 스타일은 `src/styles/themes/` 및 `*-surfaces.css`에 있다. 아래 변수 이름은 현재 Figma 파일에 있는 naming convention과 실제 코드 연결을 맞추기 위한 예시다.
 
-| Figma Theme Board / variable prefix | 코드 ID         | 실제 테마 CSS                                                                 | Figma 표현과 확인점                                                                  |
+| Figma Theme Board / Color Style prefix | 코드 ID         | 실제 테마 CSS                                                                 | Figma 표현과 확인점                                                                  |
 | ----------------------------------- | --------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Pastel                              | `pastel`      | `src/styles/themes/pastel.css` + fallback `src/styles/base.css`           | 밝은 파스텔 표면, `theme/pastel/color/...`                                         |
-| Glass Light                         | `glass-light` | `src/styles/themes/glass-light.css`                                         | 밝은 유리, wallpaper/blur, `theme/glass-light/color/...`                           |
-| Glass Dark                          | `glass-dark`  | `src/styles/themes/glass-dark.css`                                          | 어두운 유리와 스크롤바 대비, `theme/glass-dark/color/...`                          |
-| Aurora                              | `aurora`      | `src/styles/themes/aurora.css`                                              | 몽환적 gradient와 유리 표면, `theme/aurora/color/...`                              |
-| Mac Core                            | `mac-core`    | `src/styles/themes/mac-core.css`                                            | Apple system blue `--mac-blue`; Diary 핑크를 전역으로 적용하지 않음                |
-| Pixel Desk                          | `pixel-desk`  | `src/styles/themes/pixel.css`                                               | 픽셀 팔레트와 각진 창; 공통 radius token은 `0px`                                   |
-| Pink Diary                          | `retro`       | `src/styles/themes/pink-diary.css` + legacy `src/styles/themes/retro.css` | 핑크 stationery/emoji; Diary canvas 전용 accent는 `diary-workspace.css`에서만 관리 |
+| Pastel                              | `pastel/`      | `src/styles/themes/pastel.css` + fallback `src/styles/base.css`           | 밝은 파스텔 표면, `pastel/background`, `pastel/gd-surface-bg` 등                   |
+| Glass Light                         | `glass-light/` | `src/styles/themes/glass-light.css`                                         | 밝은 유리, wallpaper/blur, `glass-light/gd-surface-bg` 등                          |
+| Glass Dark                          | `glass-dark/`  | `src/styles/themes/glass-dark.css`                                          | 어두운 유리와 스크롤바 대비, `glass-dark/gd-surface-bg` 등                         |
+| Aurora                              | `aurora/`      | `src/styles/themes/aurora.css`                                              | 몽환적 gradient와 유리 표면, `aurora/aurora-card-bg` 등                            |
+| Mac Core                            | `mac-core/`    | `src/styles/themes/mac-core.css`                                            | Apple system blue `--mac-blue`; Diary 핑크를 전역으로 적용하지 않음                |
+| Pixel Desk                          | `pixel-desk/`  | `src/styles/themes/pixel.css`                                               | 픽셀 팔레트와 각진 창; 공통 radius token은 `0px`                                   |
+| Pink Diary                          | `pink-diary/`  | `src/styles/themes/pink-diary.css` + legacy `src/styles/themes/retro.css` | 핑크 stationery/emoji; Diary canvas 전용 accent는 `diary-workspace.css`에서만 관리 |
 
 Pixel Desk만 radius 0인 테마 예외다. Pink Diary는 레트로라는 ID를 쓰지만 각진 Pixel 모드가 아니므로 사각형으로 그리지 않는다. 공통 radius는 앱 `20px`, 위젯 `16px`, 내부 카드 `10px`, 컨트롤 `8px`이며, 실제 테마 override가 있는 요소는 CSS를 확인한다.
 
