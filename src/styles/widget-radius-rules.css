@@ -406,6 +406,27 @@
   display: none !important;
 }
 
+/* Memo's four title actions share the same touch target as its add button on
+   phones. The edit label is already hidden in the compact mobile header. */
+.mobile-layout .memo-widget .widget-frame__header .memo-widget-header-action {
+  box-sizing: border-box !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  flex: 0 0 var(--gd-widget-header-add-size) !important;
+  width: var(--gd-widget-header-add-size) !important;
+  min-width: var(--gd-widget-header-add-size) !important;
+  max-width: var(--gd-widget-header-add-size) !important;
+  height: var(--gd-widget-header-add-size) !important;
+  min-height: var(--gd-widget-header-add-size) !important;
+  max-height: var(--gd-widget-header-add-size) !important;
+  padding: 0 !important;
+}
+
+.mobile-layout .memo-widget .widget-frame__header .memo-widget-header-action > svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
 /* Study subject colors are narrow bars, not oval dots. Keep their four
    corners lightly rounded; Pixel Desk's zero control radius stays square. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])

@@ -403,8 +403,21 @@ export const TodayFocusWidget = () => {
 
           <div className="today-focus-memo-list">
             {pinnedMemos.length === 0 ? (
-              <div className="today-focus-empty">
-                Pin a memo to show it here.
+              <div className="today-focus-empty-memo">
+                <StickyNote aria-hidden="true" />
+                <div>
+                  <strong>No pinned memo</strong>
+                  <span>Pin a note to keep it handy here.</span>
+                </div>
+                <button
+                  type="button"
+                  className="today-focus-empty-memo-action"
+                  onClick={() =>
+                    openWidget({ widgetId: "memo", preferredTabId: "memo" })
+                  }
+                >
+                  Open Memo
+                </button>
               </div>
             ) : (
               pinnedMemos.map((memo) => (

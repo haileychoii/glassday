@@ -1932,7 +1932,7 @@ const selectMemoFromList = (
                 setIsWidgetListOpen((prev) => !prev);
               }}
               className={cn(
-                "glass-button h-8 w-8 flex items-center justify-center memo-compact-toggle",
+                "glass-button h-8 w-8 flex items-center justify-center memo-compact-toggle memo-widget-header-action",
                 (isWidgetListOpen || isWidgetListInline) && "is-active",
                 isWidgetListInline && "is-inline-visible"
               )}
@@ -1951,7 +1951,7 @@ const selectMemoFromList = (
             <button
               type="button"
               onClick={addNewMemo}
-              className="glass-button widget-header-add-action h-8 w-8 flex items-center justify-center"
+              className="glass-button widget-header-add-action memo-widget-header-action h-8 w-8 flex items-center justify-center"
               title="New memo"
               aria-label="Create new memo"
             >
@@ -1961,7 +1961,7 @@ const selectMemoFromList = (
             <button
               type="button"
               onClick={() => setMemoWindowOpen(true)}
-              className="glass-button h-8 w-8 flex items-center justify-center"
+              className="glass-button memo-widget-header-action h-8 w-8 flex items-center justify-center"
               title="Open memo window"
               aria-label="Open memo in floating window"
             >
@@ -1972,7 +1972,7 @@ const selectMemoFromList = (
               type="button"
               onClick={() => setEditing((prev) => !prev)}
               className={cn(
-                "glass-button h-8 px-3 text-xs flex items-center gap-1.5",
+                "glass-button memo-widget-header-action h-8 px-3 text-xs flex items-center gap-1.5",
                 editing && "is-active"
               )}
               aria-label={editing ? "Finish editing memo" : "Edit memo"}
