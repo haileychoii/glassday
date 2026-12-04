@@ -411,8 +411,7 @@
    This covers icon actions and labeled controls (such as Mood's Edit) so no
    widget header ends up with a different button size on phones. */
 @media (max-width: 767px) {
-  body:has(.mobile-layout) .mobile-widget-slot
-    .widget-frame__header .widget-frame__actions button {
+  body:has(.mobile-layout) .widget-frame__header .widget-frame__actions button {
     box-sizing: border-box !important;
     display: inline-grid !important;
     place-items: center !important;
@@ -429,8 +428,7 @@
     line-height: 1 !important;
   }
 
-  body:has(.mobile-layout) .mobile-widget-slot
-    .widget-frame__header .widget-frame__actions button svg {
+  body:has(.mobile-layout) .widget-frame__header .widget-frame__actions button svg {
     width: 18px !important;
     height: 18px !important;
     flex: 0 0 18px !important;
