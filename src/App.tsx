@@ -755,6 +755,7 @@ function GlassdayApp() {
                 onSetWidgetHeight={mobileWidgetLayout.setHeight}
                 onAddWidget={mobileWidgetLayout.addWidget}
                 onMoveWidgetToTop={mobileWidgetLayout.moveWidgetToTop}
+                onRemoveWidget={mobileWidgetLayout.removeMobileWidget}
               />
 
             </MobileLayout>

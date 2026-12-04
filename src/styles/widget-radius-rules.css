@@ -377,7 +377,7 @@
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   :is(.dashboard-grid-item, .mobile-widget-slot, .calendar-full-view-layer, .money-full-view-layer)
   .widget-frame__header .widget-frame__actions
-  button:is(:has(> svg.lucide-plus), .habit-tracker__add-toggle) {
+  button:is(:has(> svg.lucide-plus), :has(> svg[class*="maximize"]), :has(> svg[class*="minimize"]), .habit-tracker__add-toggle) {
   box-sizing: border-box !important;
   display: inline-grid !important;
   place-items: center !important;
@@ -397,7 +397,7 @@
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   :is(.dashboard-grid-item, .mobile-widget-slot, .calendar-full-view-layer, .money-full-view-layer)
   .widget-frame__header .widget-frame__actions
-  button:is(:has(> svg.lucide-plus), .habit-tracker__add-toggle) > svg {
+  button:is(:has(> svg.lucide-plus), :has(> svg[class*="maximize"]), :has(> svg[class*="minimize"]), .habit-tracker__add-toggle) > svg {
   width: 18px !important;
   height: 18px !important;
   stroke-width: 1.8px;

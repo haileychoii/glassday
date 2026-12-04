@@ -8,7 +8,7 @@ import {
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import { ArrowUpToLine, GripHorizontal, RotateCcw } from "lucide-react";
+import { ArrowUpToLine, GripHorizontal, RotateCcw, Trash2 } from "lucide-react";
 import type { DashboardTab, WidgetId } from "../../types/workspace";
 
 import { widgetRegistry } from "../../constants/widgets";
@@ -22,12 +22,14 @@ export const MobileDashboard = ({
   onSetWidgetHeight,
   onAddWidget,
   onMoveWidgetToTop,
+  onRemoveWidget,
 }: {
   activeTab: DashboardTab;
   editMode: boolean;
   onSetWidgetHeight: (widgetId: string, height: number | null) => void;
   onAddWidget: (widgetId: WidgetId) => void;
   onMoveWidgetToTop: (widgetId: WidgetId) => void;
+  onRemoveWidget: (widgetId: WidgetId) => void;
 }) => {
   // A mobile size edit is only the card height. The card keeps its phone width,
   // and the desktop Wide/Laptop layouts remain completely untouched.
@@ -180,6 +182,20 @@ export const MobileDashboard = ({
                   }}
                 >
                   <ArrowUpToLine size={16} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  className="mobile-widget-remove"
+                  aria-label={`${widgetLabel} 위젯 삭제`}
+                  title="위젯 삭제"
+                  onPointerDown={(event) => event.stopPropagation()}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    onRemoveWidget(id);
+                  }}
+                >
+                  <Trash2 size={16} aria-hidden="true" />
                 </button>
                 <button
                   type="button"

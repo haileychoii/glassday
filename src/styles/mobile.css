@@ -237,6 +237,21 @@
   box-shadow: 0 2px 8px hsl(var(--foreground) / 0.12);
 }
 
+.mobile-widget-size-controls .mobile-widget-remove {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: hsl(var(--destructive, 0 72% 50%));
+  background: hsl(var(--background) / 0.82);
+  border: 1px solid hsl(var(--border) / 0.8);
+  border-radius: var(--gd-radius-control);
+  box-shadow: 0 2px 8px hsl(var(--foreground) / 0.12);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
 /* 모바일 하단 내비게이션 */
 .mobile-navigation-shell {
   position: relative;
@@ -1473,6 +1488,24 @@ body:has(.mobile-layout) .tab-action-toast {
   height: auto !important;
   min-height: 0 !important;
   overflow: visible;
+}
+
+/* The shared Calendar card is content driven on phones, so its day/week view
+   remains visible instead of being squeezed above the sync footer. */
+.mobile-layout .mobile-widget-slot[data-widget-id="calendar"] .calendar-widget,
+.mobile-layout .mobile-widget-slot[data-widget-id="calendar"] .calendar-widget-frame {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+.mobile-layout .mobile-widget-slot[data-widget-id="calendar"] .calendar-view-body {
+  flex: 0 0 auto !important;
+  min-height: 180px !important;
+  overflow: visible !important;
+}
+.mobile-layout .mobile-widget-slot[data-widget-id="calendar"] .calendar-sync-preview {
+  margin-top: 4px !important;
+  padding: 6px 8px !important;
 }
 
 .mobile-layout .mobile-calendar-card,
