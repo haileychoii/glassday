@@ -471,6 +471,16 @@
   border-radius: var(--gd-radius-control) !important;
 }
 
+/* The mobile Add Widget chooser uses the same outer/widget and inner/card
+   radii as the rest of the dashboard. Pixel Desk keeps its zero-radius shape. */
+body:has(.mobile-layout) .mobile-layout .mobile-widget-picker {
+  border-radius: var(--gd-radius-widget) !important;
+}
+
+body:has(.mobile-layout) .mobile-layout .mobile-widget-picker-option {
+  border-radius: var(--gd-radius-card) !important;
+}
+
 /* Study subject colors are narrow bars, not oval dots. Keep their four
    corners lightly rounded; Pixel Desk's zero control radius stays square. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
