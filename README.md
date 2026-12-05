@@ -85,17 +85,17 @@ npm run dev
 
 ### Laptop phone preview
 
-The always-available laptop preview is served by a separate Vercel project. Its isolated deployment
-branch keeps preview updates away from the existing production project:
+The always-available laptop preview is served by a separate Vercel project and follows the main
+`laptop-ui` branch:
 
 **https://glassday-mobile-preview.vercel.app/mobile-preview.html**
 
-Open that page on the laptop to see the latest `laptop-ui-preview` deployment inside an iPhone 17-sized
-frame. Push reviewed commits to the isolated branch with `git push origin HEAD:laptop-ui-preview` to
-update the preview; use **미리보기 새로고침** after a deployment finishes. The
-**Production** tab shows the current production URL. In branch mode, turn on **Hover CSS class** and
-point at an element to see its tag and classes. Browser security prevents the tool from inspecting
-elements inside the cross-origin Production page.
+Open that page on the laptop to see the latest `laptop-ui` deployment inside an iPhone 17-sized frame.
+The **Production** tab loads `https://glassday.vercel.app/` at the same 402 × 874 viewport, so it shows
+the actual mobile layout. The default address deliberately has no `layout=laptop` override. Every push
+to `laptop-ui` updates the branch view; use **미리보기 새로고침** after Vercel finishes deploying.
+Turn on **Hover CSS class** in Branch preview to see an element's tag and classes. Production's
+cross-origin frame cannot expose its DOM to the inspector.
 
 For live local changes before pushing, run:
 
