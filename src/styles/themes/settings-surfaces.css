@@ -445,6 +445,67 @@
   }
 }
 
+/* Selected settings controls use a paired light surface and dark text so the
+   active label stays readable even when a theme's primary color is very dark.
+   선택된 설정 버튼은 밝은 배경과 진한 글씨를 한 쌍으로 써서 어떤 테마에서도 읽히게 합니다. */
+html body .settings-modal-window :is(.settings-section-tab.is-active, .settings-toggle-button.is-active) {
+  color: #202735 !important;
+  background: #e5efff !important;
+  border-color: #8aaee2 !important;
+}
+html body .settings-modal-window :is(.settings-section-tab.is-active, .settings-toggle-button.is-active) svg {
+  color: currentColor !important;
+}
+html body .settings-modal-window :is(.settings-section-tab, .settings-toggle-button):focus-visible {
+  outline: 2px solid #4277c3 !important;
+  outline-offset: 2px !important;
+}
+
+/* Keep the phone settings sheet compact while retaining readable labels and
+   the existing 44px touch targets for primary controls.
+   휴대폰 설정창 글씨만 한 단계 줄이고, 주요 버튼의 44px 터치 영역은 유지합니다. */
+@media (max-width: 767px) {
+  html body:has(.mobile-layout) .settings-modal-window :is(
+    .settings-section-title,
+    .settings-field span,
+    .settings-toggle-row strong,
+    .settings-action-card strong,
+    .settings-sync-box strong,
+    .settings-reset-button,
+    .settings-status
+  ) {
+    font-size: 12px !important;
+  }
+  html body:has(.mobile-layout) .settings-modal-window :is(
+    .settings-theme-card .settings-theme-name,
+    .settings-section-tab,
+    .settings-toggle-button,
+    .settings-input
+  ) {
+    font-size: 11px !important;
+  }
+  html body:has(.mobile-layout) .settings-modal-window :is(
+    .settings-theme-card .settings-theme-description,
+    .settings-toggle-row span,
+    .settings-action-card span,
+    .settings-sync-box p,
+    .settings-font-helper
+  ) {
+    font-size: 10px !important;
+  }
+  html body:has(.mobile-layout) .settings-modal-window .settings-modal-title-text h2 {
+    font-size: 15px !important;
+  }
+  :is(
+    html[data-theme="mac-core"] body:has(.mobile-layout),
+    body[data-theme="mac-core"]:has(.mobile-layout),
+    html.theme-mac-core body:has(.mobile-layout),
+    body.theme-mac-core:has(.mobile-layout)
+  ) .settings-modal-window .settings-modal-title-text h2 {
+    font-size: 15px !important;
+  }
+}
+
 /* Preview artwork carries each theme's colors; card copy uses one readable
    palette so changing the current theme cannot invert only half of a card. */
 html body .settings-modal-window .settings-theme-card {
