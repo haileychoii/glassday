@@ -19,7 +19,8 @@
 export const SCROLLBAR_VISIBILITY_STORAGE_KEY =
   "glassday.ui.scrollbarsVisible.v1";
 
-/** Whether mobile workspace names are shown below their icons. Defaults to icons only. */
+/** Labels are visible by default to make navigation discoverable.
+ * 모바일 작업공간 이름은 기본 표시하고 기존 사용자가 직접 저장한 선택을 존중합니다. */
 export const MOBILE_TAB_LABELS_VISIBILITY_STORAGE_KEY =
   "glassday.ui.mobileTabLabelsVisible.v1";
 
@@ -53,11 +54,11 @@ export const saveScrollbarVisibility = (visible: boolean) => {
 };
 
 export const getSavedMobileTabLabelsVisibility = () => {
-  if (typeof window === "undefined") return false;
+  if (typeof window === "undefined") return true;
 
   return window.localStorage.getItem(
     MOBILE_TAB_LABELS_VISIBILITY_STORAGE_KEY
-  ) === "true";
+  ) !== "false";
 };
 
 export const applyMobileTabLabelsVisibility = (visible: boolean) => {

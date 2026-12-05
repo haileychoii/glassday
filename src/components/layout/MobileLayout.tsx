@@ -4,7 +4,7 @@
  * Styles: styles/mobile.css. / 모바일 웹 전용이며 Tauri에는 렌더링하지 않습니다.
  */
 import { Check, Inbox, Pencil, Search, Settings, Trash2 } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { DashboardTab, WorkspaceTabIconChange } from "../../types/workspace";
 import { MobileNavigation } from "./MobileNavigation";
 
@@ -38,6 +38,7 @@ export const MobileLayout = ({
   children: ReactNode;
 }) => {
   const scroller = useRef<HTMLDivElement>(null);
+  const workspaceScrollPositions = useRef(new Map<string, number>());
   const cancelLabelCommit = useRef(false);
   const activeTab = tabs.find((tab) => tab.id === activeTabId);
   const label = activeTab?.label ?? "Glassday";
@@ -47,14 +48,15 @@ export const MobileLayout = ({
     setDraftLabel(label);
   }, [activeTabId, label]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const active = document.activeElement;
-    // Keep the restored input visible after a breakpoint change; a workspace
-    // navigation without an active editor starts at the top. / 입력 위치 유지.
+    /* Keep the focused editor visible after a layout change. Otherwise return
+       to the last position in this workspace before drawing the next frame.
+       편집 중인 입력을 우선하고, 다시 연 작업공간은 보던 위치를 복원합니다. */
     if (active instanceof HTMLElement && scroller.current?.contains(active)) {
       active.scrollIntoView({ block: "nearest" });
     } else {
-      scroller.current?.scrollTo({ top: 0 });
+      scroller.current?.scrollTo({ top: workspaceScrollPositions.current.get(activeTabId) ?? 0 });
     }
   }, [activeTabId]);
 
@@ -123,7 +125,13 @@ export const MobileLayout = ({
           <button type="button" aria-label="Open settings" title="Settings" onClick={onOpenSettings}><Settings size={19} /></button>
         </div>
       </header>
-      <div ref={scroller} className="mobile-main" role="main" aria-label={`${label} workspace`}>
+      <div
+        ref={scroller}
+        className="mobile-main"
+        role="main"
+        aria-label={`${label} workspace`}
+        onScroll={(event) => workspaceScrollPositions.current.set(activeTabId, event.currentTarget.scrollTop)}
+      >
         {children}
       </div>
       <MobileNavigation

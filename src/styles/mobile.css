@@ -436,7 +436,7 @@ html body .mobile-layout .mobile-navigation-item.mobile-navigation-more[data-cur
  * does not identify a workspace. / 아이콘 전용 설정에서도 More는 글자를 보입니다. */
 .mobile-navigation-item .mobile-navigation-label {
   display: none !important;
-  font-size: 10px !important;
+  font-size: 11px !important;
   line-height: 1.2 !important;
 }
 
