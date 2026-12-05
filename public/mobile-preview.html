@@ -486,6 +486,10 @@
             const doc = frame.contentDocument;
             if (!doc || !doc.documentElement) throw new Error("Local app did not load");
             inspectionReady = true;
+            // Browsers may restore a previously unchecked form control on reload.
+            // Branch preview should still start with its requested hover inspector enabled.
+            // 새로고침 뒤 브라우저가 체크 해제를 복원해도 브랜치 화면에서는 다시 켭니다.
+            inspectToggle.checked = true;
             setSourceStatus("laptop-ui 최신 배포 · 요소에 올려 CSS 확인");
             // KO: 캡처 단계의 pointerover로 현재 마우스가 가리키는 React 요소를 놓치지 않는다.
             // EN: Capture pointerover so the inspector follows the element under the cursor.
