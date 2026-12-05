@@ -5846,6 +5846,26 @@ body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .mo
     line-height: 1.35 !important;
   }
 
+  /* Keep every workspace and the add button in view in the compact dock.
+     Labels were making the tab rail overflow on phone widths. */
+  html body.glassday-mobile-tab-labels-visible .mobile-layout
+    .mobile-navigation .mobile-navigation-item .mobile-navigation-label {
+    display: none !important;
+  }
+
+  .mobile-layout .mobile-navigation {
+    overflow-x: hidden !important;
+  }
+
+  /* Give event and application titles breathing room from their retro borders. */
+  body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="calendar"] .calendar-event-item {
+    padding: 10px 12px !important;
+  }
+
+  body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="career"] .career-list-item {
+    padding: 10px 12px !important;
+  }
+
   body:has(.mobile-layout) .study10-floating-window {
     position: fixed !important;
     inset: max(8px, env(safe-area-inset-top)) 8px
