@@ -442,6 +442,10 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
     useState<CareerItem | null>(null);
   const [viewMode, setViewMode] = useState<CareerViewMode>("list");
   const [statusFilter, setStatusFilter] = useState<CareerStatus | "All">("All");
+  // Keep the milestone heading available while letting phone users fold its
+  // guidance and quick-add buttons out of the way. / 모바일에서 안내와 추가
+  // 버튼을 접어도 전형 일정 제목은 계속 보이도록 상태를 분리합니다.
+  const [stageToolsExpanded, setStageToolsExpanded] = useState(true);
   const careerWidgetRef = useRef<HTMLElement | null>(null);
   const hasChosenViewRef = useRef(false);
   // Cover letter rows can get long, so each prompt keeps its own folded state.
@@ -1775,39 +1779,52 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
 
                 <section className="career-detail-section career-stage-section">
                   <div className="career-section-row">
-                    <div>
-                      <div className="career-section-title">
-                        이후 전형 일정 · Calendar 자동 연동
-                      </div>
-                      <p className="career-section-subtitle">
-                        발표·검사·시험·면접 일정을 이 창에서 관리해. 날짜가 확정되면 Calendar에 표시되고,
-                        미정이면 예정 시기를 문장으로 적어둘 수 있어.
-                      </p>
+                    <div className="career-stage-toolbar-copy">
+                      <button
+                        type="button"
+                        className="career-section-title career-stage-toolbar-toggle"
+                        aria-expanded={stageToolsExpanded}
+                        onClick={() => setStageToolsExpanded((expanded) => !expanded)}
+                      >
+                        <span>이후 전형 일정 · Calendar 자동 연동</span>
+                        <ChevronDown
+                          aria-hidden="true"
+                          className={stageToolsExpanded ? "is-expanded" : ""}
+                        />
+                      </button>
+                      {stageToolsExpanded && (
+                        <p className="career-section-subtitle">
+                          발표·검사·시험·면접 일정을 이 창에서 관리해. 날짜가 확정되면 Calendar에 표시되고,
+                          미정이면 예정 시기를 문장으로 적어둘 수 있어.
+                        </p>
+                      )}
                     </div>
 
-                    <div className="career-stage-add-row">
-                      {careerStageOptions
-                        .filter((option) =>
-                          [
-                            "document-result",
-                            "written-exam",
-                            "interview-1",
-                            "interview-2",
-                            "other",
-                          ].includes(option.kind)
-                        )
-                        .map((option) => (
-                          <button
-                            key={option.kind}
-                            type="button"
-                            onClick={() => addCareerStage(option.kind)}
-                            className="career-small-button"
-                          >
-                            <Plus className="w-3.5 h-3.5" />
-                            {option.label}
-                          </button>
-                        ))}
-                    </div>
+                    {stageToolsExpanded && (
+                      <div className="career-stage-add-row">
+                        {careerStageOptions
+                          .filter((option) =>
+                            [
+                              "document-result",
+                              "written-exam",
+                              "interview-1",
+                              "interview-2",
+                              "other",
+                            ].includes(option.kind)
+                          )
+                          .map((option) => (
+                            <button
+                              key={option.kind}
+                              type="button"
+                              onClick={() => addCareerStage(option.kind)}
+                              className="career-small-button"
+                            >
+                              <Plus className="w-3.5 h-3.5" />
+                              {option.label}
+                            </button>
+                          ))}
+                      </div>
+                    )}
                   </div>
 
                   <div className="career-stage-list">

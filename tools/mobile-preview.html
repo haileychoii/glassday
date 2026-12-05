@@ -378,6 +378,9 @@
             frame.hidden = false;
             shell.hidden = false;
             inspectToggle.disabled = false;
+            // Switching back from Production re-enables inspection by default.
+            // Production에서 돌아오면 hover 검사를 다시 켜서 바로 쓸 수 있게 한다.
+            inspectToggle.checked = true;
             return;
           }
 

@@ -1099,6 +1099,33 @@ html body .mobile-layout .career-status-select {
   margin-bottom: 0;
 }
 
+.career-stage-toolbar-copy {
+  min-width: 0;
+}
+
+.career-stage-toolbar-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.career-stage-toolbar-toggle svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+  transition: transform 160ms ease;
+}
+
+.career-stage-toolbar-toggle svg.is-expanded {
+  transform: rotate(180deg);
+}
+
 .career-detail-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2488,6 +2515,16 @@ body.theme-pixel-desk .career-cover-question-input {
     white-space: nowrap !important;
   }
 
+  .career-stage-toolbar-toggle {
+    font-size: 9px !important;
+    letter-spacing: 0.035em !important;
+  }
+
+  .career-stage-toolbar-toggle svg {
+    width: 11px !important;
+    height: 11px !important;
+  }
+
   /* =======================================================
      15. DETAIL FORM
   ======================================================= */
@@ -2513,11 +2550,24 @@ body.theme-pixel-desk .career-cover-question-input {
 
   .career-field input,
   .career-field select {
-    height: 35px !important;
+    height: 33px !important;
 
-    padding: 0 9px !important;
+    padding: 0 8px !important;
 
-    font-size: 10.5px !important;
+    font-size: 9.5px !important;
+  }
+
+  .career-stage-card {
+    gap: 8px !important;
+    padding: 9px !important;
+  }
+
+  .career-stage-kind,
+  .career-stage-title-input,
+  .career-stage-status {
+    height: 33px !important;
+    padding-inline: 8px !important;
+    font-size: 9.5px !important;
   }
 
   .career-field textarea,
