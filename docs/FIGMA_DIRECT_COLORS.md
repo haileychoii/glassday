@@ -250,7 +250,7 @@
 | `color` | `#fff` | `:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk):has(.mobile-layout) .settings-theme-card.is-active` · [968](../src/styles/mobile-shared-layout.css#L968) |
 | `background` | `#000080` | `:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk):has(.mobile-layout) .settings-theme-card.is-active` · [969](../src/styles/mobile-shared-layout.css#L969) |
 
-## src/styles/mobile.css (177)
+## src/styles/mobile.css (181)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -267,170 +267,174 @@
 | `background` | `hsl(var(--background) / 0.78)` | `.mobile-widget-size-controls .mobile-widget-move-top` · [235](../src/styles/mobile.css#L235) |
 | `border` | `1px solid hsl(var(--border) / 0.8)` | `.mobile-widget-size-controls .mobile-widget-move-top` · [236](../src/styles/mobile.css#L236) |
 | `box-shadow` | `0 2px 8px hsl(var(--foreground) / 0.12)` | `.mobile-widget-size-controls .mobile-widget-move-top` · [237](../src/styles/mobile.css#L237) |
-| `border-top` | `1px solid hsl(var(--foreground) / 0.14)` | `.mobile-navigation` · [258](../src/styles/mobile.css#L258) |
-| `background` | `hsl(var(--card) / 0.96)` | `.mobile-layout .mobile-navigation.is-icon-drag-active` · [266](../src/styles/mobile.css#L266) |
-| `box-shadow` | `0 -8px 24px hsl(0 0% 0% / 0.18)` | `.mobile-layout .mobile-navigation.is-icon-drag-active` · [267](../src/styles/mobile.css#L267) |
-| `background` | `hsl(var(--primary) / 0.18)` | `.mobile-navigation-item[aria-current="page"]` · [330](../src/styles/mobile.css#L330) |
-| `box-shadow` | `0 0 0 4px hsl(var(--primary) / 0.22)` | `.mobile-layout .mobile-navigation-item.is-icon-drop-target` · [339](../src/styles/mobile.css#L339) |
-| `background` | `hsl(var(--primary) / 0.16)` | `.mobile-navigation-item[aria-pressed="true"]` · [348](../src/styles/mobile.css#L348) |
-| `background` | `hsl(var(--primary))` | `.mobile-navigation-item[aria-pressed="true"]::after` · [359](../src/styles/mobile.css#L359) |
-| `color` | `hsl(var(--foreground))` | `.mobile-tab-icon-picker` · [390](../src/styles/mobile.css#L390) |
-| `background-color` | `hsl(var(--card))` | `.mobile-tab-icon-picker` · [394](../src/styles/mobile.css#L394) |
-| `border` | `1px solid hsl(var(--border))` | `.mobile-tab-icon-picker` · [396](../src/styles/mobile.css#L396) |
-| `box-shadow` | `var(--gd-surface-shadow, 0 8px 24px hsl(0 0% 0% / 0.12))` | `.mobile-tab-icon-picker` · [397](../src/styles/mobile.css#L397) |
-| `color` | `hsl(var(--foreground))` | `.workspace-icon-admin-open, .workspace-icon-admin-header > button, .workspace-icon-admin-tools > button, .workspace-icon-admin-tools > select` · [462](../src/styles/mobile.css#L462) |
-| `background` | `var(--gd-control-bg, hsl(var(--background) / 0.7))` | `.workspace-icon-admin-open, .workspace-icon-admin-header > button, .workspace-icon-admin-tools > button, .workspace-icon-admin-tools > select` · [463](../src/styles/mobile.css#L463) |
-| `border` | `1px solid var(--gd-control-border, hsl(var(--border)))` | `.workspace-icon-admin-open, .workspace-icon-admin-header > button, .workspace-icon-admin-tools > button, .workspace-icon-admin-tools > select` · [464](../src/styles/mobile.css#L464) |
-| `color` | `hsl(var(--muted-foreground))` | `.workspace-icon-admin-header span` · [492](../src/styles/mobile.css#L492) |
-| `color` | `hsl(var(--muted-foreground))` | `.workspace-icon-admin-tools > span` · [509](../src/styles/mobile.css#L509) |
-| `background` | `var(--gd-control-bg, hsl(var(--background) / 0.7))` | `.workspace-icon-admin-card` · [536](../src/styles/mobile.css#L536) |
-| `border` | `1px solid hsl(var(--border))` | `.workspace-icon-admin-card` · [537](../src/styles/mobile.css#L537) |
-| `border` | `2px dashed hsl(var(--primary) / 0.78)` | `.workspace-icon-admin-slot` · [549](../src/styles/mobile.css#L549) |
-| `background` | `hsl(var(--primary) / 0.1)` | `.workspace-icon-admin-slot` · [550](../src/styles/mobile.css#L550) |
-| `border` | `2px solid hsl(var(--primary))` | `.workspace-icon-admin-card.is-selected` · [560](../src/styles/mobile.css#L560) |
-| `background` | `hsl(var(--primary) / 0.12)` | `.workspace-icon-admin-card.is-selected` · [561](../src/styles/mobile.css#L561) |
-| `color` | `hsl(var(--foreground))` | `.workspace-icon-admin-drag-preview` · [591](../src/styles/mobile.css#L591) |
-| `background` | `hsl(var(--card) / 0.94)` | `.workspace-icon-admin-drag-preview` · [592](../src/styles/mobile.css#L592) |
-| `border` | `1px solid hsl(var(--border))` | `.workspace-icon-admin-drag-preview` · [593](../src/styles/mobile.css#L593) |
-| `box-shadow` | `0 8px 18px hsl(0 0% 0% / 0.3)` | `.workspace-icon-admin-drag-preview` · [594](../src/styles/mobile.css#L594) |
-| `color` | `hsl(var(--muted-foreground))` | `.workspace-icon-admin-drag, .workspace-icon-admin-delete` · [627](../src/styles/mobile.css#L627) |
-| `color` | `hsl(var(--muted-foreground))` | `.workspace-icon-admin-preview span` · [667](../src/styles/mobile.css#L667) |
-| `color` | `hsl(var(--destructive))` | `.workspace-icon-admin-error` · [678](../src/styles/mobile.css#L678) |
-| `color` | `hsl(var(--foreground))` | `.workspace-icon-picker-context strong` · [683](../src/styles/mobile.css#L683) |
-| `color` | `hsl(var(--muted-foreground))` | `.workspace-icon-picker-context span` · [689](../src/styles/mobile.css#L689) |
-| `color` | `hsl(var(--muted-foreground))` | `.mobile-tab-icon-collection` · [706](../src/styles/mobile.css#L706) |
-| `color` | `hsl(var(--primary))` | `.mobile-tab-icon-collection[aria-pressed="true"]` · [716](../src/styles/mobile.css#L716) |
-| `background` | `hsl(var(--primary) / 0.14)` | `.mobile-tab-icon-collection[aria-pressed="true"]` · [717](../src/styles/mobile.css#L717) |
-| `color` | `hsl(var(--primary-foreground, 0 0% 100%))` | `.mobile-tab-icon-choice-check` · [755](../src/styles/mobile.css#L755) |
-| `background` | `hsl(var(--primary))` | `.mobile-tab-icon-choice-check` · [756](../src/styles/mobile.css#L756) |
-| `border` | `1px solid hsl(var(--card))` | `.mobile-tab-icon-choice-check` · [757](../src/styles/mobile.css#L757) |
-| `box-shadow` | `0 1px 3px hsl(0 0% 0% / 0.24)` | `.mobile-tab-icon-choice-check` · [758](../src/styles/mobile.css#L758) |
-| `color` | `hsl(var(--muted-foreground))` | `.mobile-tab-icon-choice-none > span:not(.mobile-tab-icon-choice-check)` · [772](../src/styles/mobile.css#L772) |
-| `background` | `hsl(var(--primary) / 0.14)` | `.mobile-tab-icon-choice[aria-pressed="true"]` · [783](../src/styles/mobile.css#L783) |
-| `border-top` | `1px solid hsl(var(--foreground) / 0.12)` | `.workspace-icon-picker-actions` · [794](../src/styles/mobile.css#L794) |
-| `background` | `var(--gd-control-bg, hsl(var(--background) / 0.7))` | `.workspace-icon-picker-actions button` · [801](../src/styles/mobile.css#L801) |
-| `border` | `1px solid var(--gd-control-border, hsl(var(--border)))` | `.workspace-icon-picker-actions button` · [802](../src/styles/mobile.css#L802) |
-| `color` | `hsl(var(--muted-foreground))` | `.workspace-icon-scope-heading` · [827](../src/styles/mobile.css#L827) |
-| `color` | `hsl(var(--muted-foreground))` | `.workspace-icon-scope-control button` · [840](../src/styles/mobile.css#L840) |
-| `background` | `var(--gd-control-bg, hsl(var(--background) / 0.7))` | `.workspace-icon-scope-control button` · [841](../src/styles/mobile.css#L841) |
-| `border` | `1px solid var(--gd-control-border, hsl(var(--border)))` | `.workspace-icon-scope-control button` · [842](../src/styles/mobile.css#L842) |
-| `color` | `hsl(var(--primary))` | `.workspace-icon-scope-control button[aria-pressed="true"]` · [851](../src/styles/mobile.css#L851) |
-| `background` | `hsl(var(--primary) / 0.22)` | `.workspace-icon-scope-control button[aria-pressed="true"]` · [852](../src/styles/mobile.css#L852) |
-| `border` | `2px solid hsl(var(--primary))` | `.workspace-icon-scope-control button[aria-pressed="true"]` · [853](../src/styles/mobile.css#L853) |
-| `box-shadow` | `inset 0 0 0 1px hsl(var(--primary) / 0.16)` | `.workspace-icon-scope-control button[aria-pressed="true"]` · [854](../src/styles/mobile.css#L854) |
-| `color` | `hsl(var(--primary-foreground, 0 0% 100%))` | `.workspace-icon-picker-actions .workspace-icon-picker-save` · [863](../src/styles/mobile.css#L863) |
-| `background` | `hsl(var(--primary))` | `.workspace-icon-picker-actions .workspace-icon-picker-save` · [864](../src/styles/mobile.css#L864) |
-| `border-color` | `hsl(var(--primary))` | `.workspace-icon-picker-actions .workspace-icon-picker-save` · [865](../src/styles/mobile.css#L865) |
-| `color` | `hsl(var(--foreground) / 0.94)` | `body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-task-input` · [1354](../src/styles/mobile.css#L1354) |
-| `color` | `hsl(var(--destructive) / 0.92)` | `body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-delete` · [1360](../src/styles/mobile.css#L1360) |
-| `color` | `hsl(var(--foreground))` | `.mobile-layout .mobile-calendar-card, body:has(.mobile-layout) .mobile-calendar-detail` · [1484](../src/styles/mobile.css#L1484) |
-| `color` | `hsl(var(--foreground) / 0.74)` | `.mobile-layout .mobile-calendar-card__open, .mobile-layout .mobile-calendar-more` · [1529](../src/styles/mobile.css#L1529) |
-| `color` | `hsl(var(--muted-foreground))` | `.mobile-layout .mobile-calendar-card__summary span` · [1552](../src/styles/mobile.css#L1552) |
-| `background` | `hsl(var(--primary) / 0.14)` | `body:has(.mobile-layout) .mobile-calendar-detail__add` · [1561](../src/styles/mobile.css#L1561) |
-| `color` | `hsl(var(--foreground))` | `body:has(.mobile-layout) .mobile-calendar-detail__add` · [1562](../src/styles/mobile.css#L1562) |
-| `border` | `1px solid hsl(var(--primary) / 0.26)` | `body:has(.mobile-layout) .mobile-calendar-detail__add` · [1563](../src/styles/mobile.css#L1563) |
-| `color` | `hsl(var(--muted-foreground))` | `.mobile-layout .mobile-calendar-card__agenda-heading span` · [1569](../src/styles/mobile.css#L1569) |
-| `color` | `hsl(var(--foreground) / 0.78)` | `.mobile-layout .mobile-calendar-week-day, body:has(.mobile-layout) .mobile-calendar-week-day` · [1597](../src/styles/mobile.css#L1597) |
-| `background` | `hsl(var(--primary))` | `.mobile-layout .mobile-calendar-week-day i.has-event, body:has(.mobile-layout) .mobile-calendar-week-day i.has-event` · [1617](../src/styles/mobile.css#L1617) |
-| `background` | `hsl(var(--primary) / 0.16)` | `.mobile-layout .mobile-calendar-week-day.is-selected, body:has(.mobile-layout) .mobile-calendar-week-day.is-selected` · [1621](../src/styles/mobile.css#L1621) |
-| `border-color` | `hsl(var(--primary) / 0.34)` | `.mobile-layout .mobile-calendar-week-day.is-selected, body:has(.mobile-layout) .mobile-calendar-week-day.is-selected` · [1622](../src/styles/mobile.css#L1622) |
-| `color` | `hsl(var(--foreground))` | `.mobile-layout .mobile-calendar-week-day.is-selected, body:has(.mobile-layout) .mobile-calendar-week-day.is-selected` · [1623](../src/styles/mobile.css#L1623) |
-| `background` | `var(--mobile-calendar-event-color, hsl(var(--primary)))` | `.mobile-layout .mobile-calendar-event__accent, body:has(.mobile-layout) .mobile-calendar-event__accent` · [1665](../src/styles/mobile.css#L1665) |
-| `background` | `hsl(var(--primary) / 0.13)` | `.mobile-layout .mobile-calendar-event__career, body:has(.mobile-layout) .mobile-calendar-event__career` · [1688](../src/styles/mobile.css#L1688) |
-| `color` | `hsl(var(--muted-foreground))` | `.mobile-layout .mobile-calendar-event__meta, body:has(.mobile-layout) .mobile-calendar-event__meta` · [1696](../src/styles/mobile.css#L1696) |
-| `color` | `hsl(var(--muted-foreground))` | `.mobile-layout .mobile-calendar-event__chevron, body:has(.mobile-layout) .mobile-calendar-event__chevron` · [1702](../src/styles/mobile.css#L1702) |
-| `color` | `hsl(var(--muted-foreground))` | `.mobile-layout .mobile-calendar-empty, body:has(.mobile-layout) .mobile-calendar-empty` · [1711](../src/styles/mobile.css#L1711) |
-| `background` | `hsl(var(--background))` | `body:has(.mobile-layout) .mobile-calendar-detail` · [1730](../src/styles/mobile.css#L1730) |
-| `background` | `var(--gd-surface-bg, hsl(var(--card) / 0.84))` | `body:has(.mobile-layout) .mobile-calendar-detail__header` · [1740](../src/styles/mobile.css#L1740) |
-| `color` | `#f3f5fa` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker` · [1783](../src/styles/mobile.css#L1783) |
-| `background` | `#171a21` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker` · [1784](../src/styles/mobile.css#L1784) |
-| `border-color` | `#343945` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker` · [1786](../src/styles/mobile.css#L1786) |
-| `box-shadow` | `0 18px 54px rgb(0 0 0 / 0.58)` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker` · [1787](../src/styles/mobile.css#L1787) |
-| `color` | `#f3f5fa` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker :is( .workspace-icon-picker-context strong, .workspace-icon-admin-header strong )` · [1798](../src/styles/mobile.css#L1798) |
-| `color` | `#b9c0ce` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker :is( .workspace-icon-picker-context span, .workspace-icon-admin-header span, .workspace-icon-scope-heading, .workspace-icon-admin-tools > span, .workspace-icon-admin-preview span, .mobile-tab-icon-collection )` · [1811](../src/styles/mobile.css#L1811) |
-| `color` | `#edf1f8` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker :is( .workspace-icon-admin-open, .workspace-icon-admin-header > button, .workspace-icon-admin-tools > button, .workspace-icon-admin-tools > select, .workspace-icon-picker-actions button, .workspace-icon-scope-control button )` · [1824](../src/styles/mobile.css#L1824) |
-| `background-color` | `#252b36` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker :is( .workspace-icon-admin-open, .workspace-icon-admin-header > button, .workspace-icon-admin-tools > button, .workspace-icon-admin-tools > select, .workspace-icon-picker-actions button, .workspace-icon-scope-control button )` · [1825](../src/styles/mobile.css#L1825) |
-| `border-color` | `#414958` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker :is( .workspace-icon-admin-open, .workspace-icon-admin-header > button, .workspace-icon-admin-tools > button, .workspace-icon-admin-tools > select, .workspace-icon-picker-actions button, .workspace-icon-scope-control button )` · [1826](../src/styles/mobile.css#L1826) |
-| `color` | `#f3f5fa` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker :is( .mobile-tab-icon-collection[aria-pressed="true"], .mobile-tab-icon-choice[aria-pressed="true"], .workspace-icon-scope-control button[aria-pressed="true"] )` · [1836](../src/styles/mobile.css#L1836) |
-| `background-color` | `#263a55` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker :is( .mobile-tab-icon-collection[aria-pressed="true"], .mobile-tab-icon-choice[aria-pressed="true"], .workspace-icon-scope-control button[aria-pressed="true"] )` · [1837](../src/styles/mobile.css#L1837) |
-| `border-color` | `#79adf2` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker :is( .mobile-tab-icon-collection[aria-pressed="true"], .mobile-tab-icon-choice[aria-pressed="true"], .workspace-icon-scope-control button[aria-pressed="true"] )` · [1838](../src/styles/mobile.css#L1838) |
-| `color` | `#101722` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker .workspace-icon-picker-actions .workspace-icon-picker-save` · [1844](../src/styles/mobile.css#L1844) |
-| `background` | `#83c8f5` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker .workspace-icon-picker-actions .workspace-icon-picker-save` · [1845](../src/styles/mobile.css#L1845) |
-| `border-color` | `#83c8f5` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker .workspace-icon-picker-actions .workspace-icon-picker-save` · [1846](../src/styles/mobile.css#L1846) |
-| `color` | `hsl(var(--foreground) / 0.74)` | `body:has(.mobile-layout) .mobile-calendar-view-switch button` · [1892](../src/styles/mobile.css#L1892) |
-| `color` | `hsl(var(--foreground))` | `body:has(.mobile-layout) .mobile-calendar-view-switch button.is-selected` · [1897](../src/styles/mobile.css#L1897) |
-| `background` | `hsl(var(--primary) / 0.17)` | `body:has(.mobile-layout) .mobile-calendar-view-switch button.is-selected` · [1899](../src/styles/mobile.css#L1899) |
-| `color` | `hsl(var(--muted-foreground))` | `body:has(.mobile-layout) .mobile-calendar-period-nav > div span` · [1918](../src/styles/mobile.css#L1918) |
-| `color` | `hsl(var(--muted-foreground))` | `body:has(.mobile-layout) .mobile-calendar-detail__list-heading span, body:has(.mobile-layout) .mobile-calendar-date-group__heading small` · [1939](../src/styles/mobile.css#L1939) |
-| `color` | `hsl(var(--muted-foreground))` | `body:has(.mobile-layout) .mobile-calendar-month__weekdays > span` · [1977](../src/styles/mobile.css#L1977) |
-| `background` | `hsl(var(--primary) / .16)` | `body:has(.mobile-layout) .mobile-calendar-month__day.is-selected` · [1996](../src/styles/mobile.css#L1996) |
-| `border-color` | `hsl(var(--primary) / .38)` | `body:has(.mobile-layout) .mobile-calendar-month__day.is-selected` · [1997](../src/styles/mobile.css#L1997) |
-| `background` | `hsl(var(--primary))` | `body:has(.mobile-layout) .mobile-calendar-month__dots i` · [2013](../src/styles/mobile.css#L2013) |
-| `background` | `hsl(var(--background) / 0.98)` | `body:has(.mobile-layout) .floating-window.calendar-floating-window` · [2040](../src/styles/mobile.css#L2040) |
-| `color` | `hsl(var(--foreground))` | `.mobile-career-card, .mobile-career-detail` · [2300](../src/styles/mobile.css#L2300) |
-| `color` | `hsl(var(--foreground) / 0.75)` | `.mobile-career-card__open, .mobile-career-card__add` · [2370](../src/styles/mobile.css#L2370) |
-| `color` | `hsl(var(--muted-foreground))` | `.mobile-career-metrics span` · [2417](../src/styles/mobile.css#L2417) |
-| `color` | `hsl(var(--muted-foreground))` | `.mobile-career-next > span` · [2437](../src/styles/mobile.css#L2437) |
-| `color` | `hsl(var(--muted-foreground))` | `.mobile-career-card__empty` · [2470](../src/styles/mobile.css#L2470) |
-| `background` | `var(--mc-company-color, #c6def1)` | `.mobile-career-row__accent` · [2496](../src/styles/mobile.css#L2496) |
-| `color` | `hsl(var(--primary))` | `.mobile-career-row__posting-link` · [2527](../src/styles/mobile.css#L2527) |
-| `color` | `hsl(var(--muted-foreground))` | `.mobile-career-row__posting-link.is-missing` · [2537](../src/styles/mobile.css#L2537) |
-| `color` | `hsl(var(--muted-foreground))` | `.mobile-career-row__role` · [2575](../src/styles/mobile.css#L2575) |
-| `color` | `hsl(var(--foreground) / 0.73)` | `.mobile-career-row__schedule` · [2584](../src/styles/mobile.css#L2584) |
-| `color` | `#bc4c63` | `.mobile-career-row__schedule b.is-urgent` · [2592](../src/styles/mobile.css#L2592) |
-| `color` | `hsl(var(--muted-foreground))` | `.mobile-career-row__chevron` · [2593](../src/styles/mobile.css#L2593) |
-| `color` | `hsl(var(--foreground) / 0.8)` | `.mobile-career-status` · [2599](../src/styles/mobile.css#L2599) |
-| `background` | `hsl(var(--primary) / 0.1)` | `.mobile-career-status` · [2600](../src/styles/mobile.css#L2600) |
-| `background` | `#e7e0f7` | `.mobile-career-status--interview` · [2604](../src/styles/mobile.css#L2604) |
-| `color` | `#55447a` | `.mobile-career-status--interview` · [2604](../src/styles/mobile.css#L2604) |
-| `background` | `#e7e7e7` | `.mobile-career-status--rejected` · [2605](../src/styles/mobile.css#L2605) |
-| `color` | `#555` | `.mobile-career-status--rejected` · [2605](../src/styles/mobile.css#L2605) |
-| `background` | `#d5eee4` | `.mobile-career-status--offer` · [2606](../src/styles/mobile.css#L2606) |
-| `color` | `#286851` | `.mobile-career-status--offer` · [2606](../src/styles/mobile.css#L2606) |
-| `background` | `hsl(var(--background))` | `.mobile-career-detail` · [2621](../src/styles/mobile.css#L2621) |
-| `color` | `hsl(var(--muted-foreground))` | `.mobile-career-detail__header > div:first-child > span` · [2638](../src/styles/mobile.css#L2638) |
-| `color` | `hsl(var(--muted-foreground))` | `.mobile-career-detail__header h2 small` · [2652](../src/styles/mobile.css#L2652) |
-| `color` | `hsl(var(--muted-foreground))` | `.mobile-career-search button` · [2713](../src/styles/mobile.css#L2713) |
-| `color` | `hsl(var(--foreground) / 0.7)` | `.mobile-career-status-rail button` · [2738](../src/styles/mobile.css#L2738) |
-| `border-color` | `hsl(var(--primary) / 0.4)` | `.mobile-career-status-rail button.is-active` · [2745](../src/styles/mobile.css#L2745) |
-| `background` | `hsl(var(--primary) / 0.14)` | `.mobile-career-status-rail button.is-active` · [2746](../src/styles/mobile.css#L2746) |
-| `color` | `hsl(var(--foreground))` | `.mobile-career-status-rail button.is-active` · [2747](../src/styles/mobile.css#L2747) |
-| `accent-color` | `hsl(var(--primary))` | `.mobile-career-upcoming-toggle input` · [2766](../src/styles/mobile.css#L2766) |
-| `color` | `hsl(var(--muted-foreground))` | `.mobile-career-detail__empty` · [2771](../src/styles/mobile.css#L2771) |
-| `border-bottom` | `1px solid hsl(var(--border) / 0.28)` | `body:has(.mobile-layout) .career-floating-body > .career-detail-section` · [2835](../src/styles/mobile.css#L2835) |
-| `color` | `var(--memo-editor-color, hsl(var(--foreground) / 0.9))` | `body:has(.mobile-layout) .memo-floating-window .memo-editor` · [3513](../src/styles/mobile.css#L3513) |
-| `border` | `1px solid hsl(var(--border) / 0.4)` | `:is( .mobile-layout [data-widget-id="timer"], body:has(.mobile-layout) .timer-floating-window ) .timer-widget-break-option button` · [4312](../src/styles/mobile.css#L4312) |
-| `background` | `hsl(var(--card) / 0.5)` | `:is( .mobile-layout [data-widget-id="timer"], body:has(.mobile-layout) .timer-floating-window ) .timer-widget-break-option button` · [4314](../src/styles/mobile.css#L4314) |
-| `background` | `hsl(var(--card) / 0.98)` | `:is( .mobile-layout [data-widget-id="timer"], body:has(.mobile-layout) .timer-floating-window ) .timer-widget-layout:not(.is-settings-visible) .timer-widget-prompt` · [4348](../src/styles/mobile.css#L4348) |
-| `background` | `rgb(18 18 24 / 0.3)` | `body:has(.mobile-layout) .floating-window-layer:has(.timer-floating-window)::before` · [4437](../src/styles/mobile.css#L4437) |
-| `background` | `rgb(249 249 251 / 0.88)` | `& .mobile-header` · [4893](../src/styles/mobile.css#L4893) |
-| `border-color` | `rgb(0 122 255 / 0.18)` | `& :is(.money-pill.is-active, .money-section-tab.is-active, .timer-widget-mode-button.is-active, .mobile-calendar-week-day.is-selected)` · [5034](../src/styles/mobile.css#L5034) |
-| `background` | `rgb(249 249 251 / 0.88)` | `& .mobile-navigation` · [5045](../src/styles/mobile.css#L5045) |
-| `color` | `#ffffff` | `& .mobile-navigation-action` · [5077](../src/styles/mobile.css#L5077) |
-| `background` | `#f2f2f7` | `& .settings-modal-backdrop` · [5090](../src/styles/mobile.css#L5090) |
-| `background` | `#f2f2f7` | `& .settings-modal-window` · [5096](../src/styles/mobile.css#L5096) |
-| `background` | `#fbfbfd` | `& .settings-modal-header` · [5111](../src/styles/mobile.css#L5111) |
-| `border-bottom` | `0.5px solid rgb(60 60 67 / 0.13)` | `& .settings-modal-header` · [5113](../src/styles/mobile.css#L5113) |
-| `color` | `#007aff` | `& .settings-modal-icon` · [5139](../src/styles/mobile.css#L5139) |
-| `color` | `#1c1c1e` | `& .settings-modal-title-text h2` · [5151](../src/styles/mobile.css#L5151) |
-| `color` | `#007aff` | `& .settings-close-button` · [5165](../src/styles/mobile.css#L5165) |
-| `background` | `#e9e9ee` | `& .settings-close-button` · [5167](../src/styles/mobile.css#L5167) |
-| `background` | `#f2f2f7` | `& .settings-modal-body` · [5174](../src/styles/mobile.css#L5174) |
-| `background` | `#ffffff` | `& :is(.settings-section, .settings-card)` · [5178](../src/styles/mobile.css#L5178) |
-| `border` | `1px solid rgb(60 60 67 / 0.12)` | `& :is(.settings-theme-card, .settings-action-card, .settings-reset-button)` · [5182](../src/styles/mobile.css#L5182) |
-| `background` | `#f8f8fa` | `& :is(.settings-theme-card, .settings-action-card, .settings-reset-button)` · [5183](../src/styles/mobile.css#L5183) |
-| `background` | `rgb(0 122 255 / 0.07)` | `& .settings-theme-card.is-active` · [5187](../src/styles/mobile.css#L5187) |
-| `border-color` | `rgb(0 122 255 / 0.42)` | `& .settings-theme-card.is-active` · [5188](../src/styles/mobile.css#L5188) |
-| `color` | `hsl(var(--foreground) / 0.88)` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout [data-widget-id="timer"] :is( .timer-widget-mode-button:not(.is-active), .timer-widget-secondary )` · [5562](../src/styles/mobile.css#L5562) |
-| `box-shadow` | `inset 0 1px 0 rgb(255 255 255 / 0.34), 0 3px 10px rgb(31 40 75 / 0.07)` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout [data-widget-id="timer"] :is( .timer-widget-mode-button:not(.is-active), .timer-widget-secondary )` · [5565](../src/styles/mobile.css#L5565) |
-| `color` | `hsl(var(--primary))` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout .mobile-navigation-item[aria-current="page"]` · [5620](../src/styles/mobile.css#L5620) |
-| `color` | `hsl(var(--primary))` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout .mobile-navigation-item[aria-current="page"] > :is(svg, img, .workspace-theme-icon)` · [5629](../src/styles/mobile.css#L5629) |
-| `background` | `hsl(var(--primary) / 0.18)` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout .mobile-navigation-item[aria-pressed="true"]` · [5637](../src/styles/mobile.css#L5637) |
-| `box-shadow` | `inset 0 0 0 2px hsl(var(--primary) / 0.9)` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout .mobile-navigation-item[aria-pressed="true"]` · [5638](../src/styles/mobile.css#L5638) |
-| `color` | `hsl(var(--primary))` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout :is( .mobile-header-actions button, .mobile-navigation-action )` · [5649](../src/styles/mobile.css#L5649) |
-| `box-shadow` | `inset 0 1px 0 rgb(255 255 255 / 0.72), 0 6px 16px hsl(var(--primary) / 0.12)` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout :is( .mobile-header-actions button, .mobile-navigation-action )` · [5652](../src/styles/mobile.css#L5652) |
-| `color` | `hsl(var(--foreground) / 0.86)` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout .mobile-header-actions button` · [5669](../src/styles/mobile.css#L5669) |
-| `box-shadow` | `inset 0 1px 0 rgb(255 255 255 / 0.48)` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout .mobile-header-actions button` · [5672](../src/styles/mobile.css#L5672) |
+| `color` | `hsl(var(--destructive, 0 72% 50%))` | `.mobile-widget-size-controls .mobile-widget-remove` · [246](../src/styles/mobile.css#L246) |
+| `background` | `hsl(var(--background) / 0.82)` | `.mobile-widget-size-controls .mobile-widget-remove` · [247](../src/styles/mobile.css#L247) |
+| `border` | `1px solid hsl(var(--border) / 0.8)` | `.mobile-widget-size-controls .mobile-widget-remove` · [248](../src/styles/mobile.css#L248) |
+| `box-shadow` | `0 2px 8px hsl(var(--foreground) / 0.12)` | `.mobile-widget-size-controls .mobile-widget-remove` · [250](../src/styles/mobile.css#L250) |
+| `border-top` | `1px solid hsl(var(--foreground) / 0.14)` | `.mobile-navigation` · [273](../src/styles/mobile.css#L273) |
+| `background` | `hsl(var(--card) / 0.96)` | `.mobile-layout .mobile-navigation.is-icon-drag-active` · [281](../src/styles/mobile.css#L281) |
+| `box-shadow` | `0 -8px 24px hsl(0 0% 0% / 0.18)` | `.mobile-layout .mobile-navigation.is-icon-drag-active` · [282](../src/styles/mobile.css#L282) |
+| `background` | `hsl(var(--primary) / 0.18)` | `.mobile-navigation-item[aria-current="page"]` · [345](../src/styles/mobile.css#L345) |
+| `box-shadow` | `0 0 0 4px hsl(var(--primary) / 0.22)` | `.mobile-layout .mobile-navigation-item.is-icon-drop-target` · [354](../src/styles/mobile.css#L354) |
+| `background` | `hsl(var(--primary) / 0.16)` | `.mobile-navigation-item[aria-pressed="true"]` · [363](../src/styles/mobile.css#L363) |
+| `background` | `hsl(var(--primary))` | `.mobile-navigation-item[aria-pressed="true"]::after` · [374](../src/styles/mobile.css#L374) |
+| `color` | `hsl(var(--foreground))` | `.mobile-tab-icon-picker` · [405](../src/styles/mobile.css#L405) |
+| `background-color` | `hsl(var(--card))` | `.mobile-tab-icon-picker` · [409](../src/styles/mobile.css#L409) |
+| `border` | `1px solid hsl(var(--border))` | `.mobile-tab-icon-picker` · [411](../src/styles/mobile.css#L411) |
+| `box-shadow` | `var(--gd-surface-shadow, 0 8px 24px hsl(0 0% 0% / 0.12))` | `.mobile-tab-icon-picker` · [412](../src/styles/mobile.css#L412) |
+| `color` | `hsl(var(--foreground))` | `.workspace-icon-admin-open, .workspace-icon-admin-header > button, .workspace-icon-admin-tools > button, .workspace-icon-admin-tools > select` · [477](../src/styles/mobile.css#L477) |
+| `background` | `var(--gd-control-bg, hsl(var(--background) / 0.7))` | `.workspace-icon-admin-open, .workspace-icon-admin-header > button, .workspace-icon-admin-tools > button, .workspace-icon-admin-tools > select` · [478](../src/styles/mobile.css#L478) |
+| `border` | `1px solid var(--gd-control-border, hsl(var(--border)))` | `.workspace-icon-admin-open, .workspace-icon-admin-header > button, .workspace-icon-admin-tools > button, .workspace-icon-admin-tools > select` · [479](../src/styles/mobile.css#L479) |
+| `color` | `hsl(var(--muted-foreground))` | `.workspace-icon-admin-header span` · [507](../src/styles/mobile.css#L507) |
+| `color` | `hsl(var(--muted-foreground))` | `.workspace-icon-admin-tools > span` · [524](../src/styles/mobile.css#L524) |
+| `background` | `var(--gd-control-bg, hsl(var(--background) / 0.7))` | `.workspace-icon-admin-card` · [551](../src/styles/mobile.css#L551) |
+| `border` | `1px solid hsl(var(--border))` | `.workspace-icon-admin-card` · [552](../src/styles/mobile.css#L552) |
+| `border` | `2px dashed hsl(var(--primary) / 0.78)` | `.workspace-icon-admin-slot` · [564](../src/styles/mobile.css#L564) |
+| `background` | `hsl(var(--primary) / 0.1)` | `.workspace-icon-admin-slot` · [565](../src/styles/mobile.css#L565) |
+| `border` | `2px solid hsl(var(--primary))` | `.workspace-icon-admin-card.is-selected` · [575](../src/styles/mobile.css#L575) |
+| `background` | `hsl(var(--primary) / 0.12)` | `.workspace-icon-admin-card.is-selected` · [576](../src/styles/mobile.css#L576) |
+| `color` | `hsl(var(--foreground))` | `.workspace-icon-admin-drag-preview` · [606](../src/styles/mobile.css#L606) |
+| `background` | `hsl(var(--card) / 0.94)` | `.workspace-icon-admin-drag-preview` · [607](../src/styles/mobile.css#L607) |
+| `border` | `1px solid hsl(var(--border))` | `.workspace-icon-admin-drag-preview` · [608](../src/styles/mobile.css#L608) |
+| `box-shadow` | `0 8px 18px hsl(0 0% 0% / 0.3)` | `.workspace-icon-admin-drag-preview` · [609](../src/styles/mobile.css#L609) |
+| `color` | `hsl(var(--muted-foreground))` | `.workspace-icon-admin-drag, .workspace-icon-admin-delete` · [642](../src/styles/mobile.css#L642) |
+| `color` | `hsl(var(--muted-foreground))` | `.workspace-icon-admin-preview span` · [682](../src/styles/mobile.css#L682) |
+| `color` | `hsl(var(--destructive))` | `.workspace-icon-admin-error` · [693](../src/styles/mobile.css#L693) |
+| `color` | `hsl(var(--foreground))` | `.workspace-icon-picker-context strong` · [698](../src/styles/mobile.css#L698) |
+| `color` | `hsl(var(--muted-foreground))` | `.workspace-icon-picker-context span` · [704](../src/styles/mobile.css#L704) |
+| `color` | `hsl(var(--muted-foreground))` | `.mobile-tab-icon-collection` · [721](../src/styles/mobile.css#L721) |
+| `color` | `hsl(var(--primary))` | `.mobile-tab-icon-collection[aria-pressed="true"]` · [731](../src/styles/mobile.css#L731) |
+| `background` | `hsl(var(--primary) / 0.14)` | `.mobile-tab-icon-collection[aria-pressed="true"]` · [732](../src/styles/mobile.css#L732) |
+| `color` | `hsl(var(--primary-foreground, 0 0% 100%))` | `.mobile-tab-icon-choice-check` · [770](../src/styles/mobile.css#L770) |
+| `background` | `hsl(var(--primary))` | `.mobile-tab-icon-choice-check` · [771](../src/styles/mobile.css#L771) |
+| `border` | `1px solid hsl(var(--card))` | `.mobile-tab-icon-choice-check` · [772](../src/styles/mobile.css#L772) |
+| `box-shadow` | `0 1px 3px hsl(0 0% 0% / 0.24)` | `.mobile-tab-icon-choice-check` · [773](../src/styles/mobile.css#L773) |
+| `color` | `hsl(var(--muted-foreground))` | `.mobile-tab-icon-choice-none > span:not(.mobile-tab-icon-choice-check)` · [787](../src/styles/mobile.css#L787) |
+| `background` | `hsl(var(--primary) / 0.14)` | `.mobile-tab-icon-choice[aria-pressed="true"]` · [798](../src/styles/mobile.css#L798) |
+| `border-top` | `1px solid hsl(var(--foreground) / 0.12)` | `.workspace-icon-picker-actions` · [809](../src/styles/mobile.css#L809) |
+| `background` | `var(--gd-control-bg, hsl(var(--background) / 0.7))` | `.workspace-icon-picker-actions button` · [816](../src/styles/mobile.css#L816) |
+| `border` | `1px solid var(--gd-control-border, hsl(var(--border)))` | `.workspace-icon-picker-actions button` · [817](../src/styles/mobile.css#L817) |
+| `color` | `hsl(var(--muted-foreground))` | `.workspace-icon-scope-heading` · [842](../src/styles/mobile.css#L842) |
+| `color` | `hsl(var(--muted-foreground))` | `.workspace-icon-scope-control button` · [855](../src/styles/mobile.css#L855) |
+| `background` | `var(--gd-control-bg, hsl(var(--background) / 0.7))` | `.workspace-icon-scope-control button` · [856](../src/styles/mobile.css#L856) |
+| `border` | `1px solid var(--gd-control-border, hsl(var(--border)))` | `.workspace-icon-scope-control button` · [857](../src/styles/mobile.css#L857) |
+| `color` | `hsl(var(--primary))` | `.workspace-icon-scope-control button[aria-pressed="true"]` · [866](../src/styles/mobile.css#L866) |
+| `background` | `hsl(var(--primary) / 0.22)` | `.workspace-icon-scope-control button[aria-pressed="true"]` · [867](../src/styles/mobile.css#L867) |
+| `border` | `2px solid hsl(var(--primary))` | `.workspace-icon-scope-control button[aria-pressed="true"]` · [868](../src/styles/mobile.css#L868) |
+| `box-shadow` | `inset 0 0 0 1px hsl(var(--primary) / 0.16)` | `.workspace-icon-scope-control button[aria-pressed="true"]` · [869](../src/styles/mobile.css#L869) |
+| `color` | `hsl(var(--primary-foreground, 0 0% 100%))` | `.workspace-icon-picker-actions .workspace-icon-picker-save` · [878](../src/styles/mobile.css#L878) |
+| `background` | `hsl(var(--primary))` | `.workspace-icon-picker-actions .workspace-icon-picker-save` · [879](../src/styles/mobile.css#L879) |
+| `border-color` | `hsl(var(--primary))` | `.workspace-icon-picker-actions .workspace-icon-picker-save` · [880](../src/styles/mobile.css#L880) |
+| `color` | `hsl(var(--foreground) / 0.94)` | `body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-task-input` · [1369](../src/styles/mobile.css#L1369) |
+| `color` | `hsl(var(--destructive) / 0.92)` | `body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-delete` · [1375](../src/styles/mobile.css#L1375) |
+| `color` | `hsl(var(--foreground))` | `.mobile-layout .mobile-calendar-card, body:has(.mobile-layout) .mobile-calendar-detail` · [1531](../src/styles/mobile.css#L1531) |
+| `color` | `hsl(var(--foreground) / 0.74)` | `.mobile-layout .mobile-calendar-card__open, .mobile-layout .mobile-calendar-more` · [1576](../src/styles/mobile.css#L1576) |
+| `color` | `hsl(var(--muted-foreground))` | `.mobile-layout .mobile-calendar-card__summary span` · [1599](../src/styles/mobile.css#L1599) |
+| `background` | `hsl(var(--primary) / 0.14)` | `body:has(.mobile-layout) .mobile-calendar-detail__add` · [1608](../src/styles/mobile.css#L1608) |
+| `color` | `hsl(var(--foreground))` | `body:has(.mobile-layout) .mobile-calendar-detail__add` · [1609](../src/styles/mobile.css#L1609) |
+| `border` | `1px solid hsl(var(--primary) / 0.26)` | `body:has(.mobile-layout) .mobile-calendar-detail__add` · [1610](../src/styles/mobile.css#L1610) |
+| `color` | `hsl(var(--muted-foreground))` | `.mobile-layout .mobile-calendar-card__agenda-heading span` · [1616](../src/styles/mobile.css#L1616) |
+| `color` | `hsl(var(--foreground) / 0.78)` | `.mobile-layout .mobile-calendar-week-day, body:has(.mobile-layout) .mobile-calendar-week-day` · [1644](../src/styles/mobile.css#L1644) |
+| `background` | `hsl(var(--primary))` | `.mobile-layout .mobile-calendar-week-day i.has-event, body:has(.mobile-layout) .mobile-calendar-week-day i.has-event` · [1664](../src/styles/mobile.css#L1664) |
+| `background` | `hsl(var(--primary) / 0.16)` | `.mobile-layout .mobile-calendar-week-day.is-selected, body:has(.mobile-layout) .mobile-calendar-week-day.is-selected` · [1668](../src/styles/mobile.css#L1668) |
+| `border-color` | `hsl(var(--primary) / 0.34)` | `.mobile-layout .mobile-calendar-week-day.is-selected, body:has(.mobile-layout) .mobile-calendar-week-day.is-selected` · [1669](../src/styles/mobile.css#L1669) |
+| `color` | `hsl(var(--foreground))` | `.mobile-layout .mobile-calendar-week-day.is-selected, body:has(.mobile-layout) .mobile-calendar-week-day.is-selected` · [1670](../src/styles/mobile.css#L1670) |
+| `background` | `var(--mobile-calendar-event-color, hsl(var(--primary)))` | `.mobile-layout .mobile-calendar-event__accent, body:has(.mobile-layout) .mobile-calendar-event__accent` · [1712](../src/styles/mobile.css#L1712) |
+| `background` | `hsl(var(--primary) / 0.13)` | `.mobile-layout .mobile-calendar-event__career, body:has(.mobile-layout) .mobile-calendar-event__career` · [1735](../src/styles/mobile.css#L1735) |
+| `color` | `hsl(var(--muted-foreground))` | `.mobile-layout .mobile-calendar-event__meta, body:has(.mobile-layout) .mobile-calendar-event__meta` · [1743](../src/styles/mobile.css#L1743) |
+| `color` | `hsl(var(--muted-foreground))` | `.mobile-layout .mobile-calendar-event__chevron, body:has(.mobile-layout) .mobile-calendar-event__chevron` · [1749](../src/styles/mobile.css#L1749) |
+| `color` | `hsl(var(--muted-foreground))` | `.mobile-layout .mobile-calendar-empty, body:has(.mobile-layout) .mobile-calendar-empty` · [1758](../src/styles/mobile.css#L1758) |
+| `background` | `hsl(var(--background))` | `body:has(.mobile-layout) .mobile-calendar-detail` · [1777](../src/styles/mobile.css#L1777) |
+| `background` | `var(--gd-surface-bg, hsl(var(--card) / 0.84))` | `body:has(.mobile-layout) .mobile-calendar-detail__header` · [1787](../src/styles/mobile.css#L1787) |
+| `color` | `#f3f5fa` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker` · [1830](../src/styles/mobile.css#L1830) |
+| `background` | `#171a21` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker` · [1831](../src/styles/mobile.css#L1831) |
+| `border-color` | `#343945` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker` · [1833](../src/styles/mobile.css#L1833) |
+| `box-shadow` | `0 18px 54px rgb(0 0 0 / 0.58)` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker` · [1834](../src/styles/mobile.css#L1834) |
+| `color` | `#f3f5fa` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker :is( .workspace-icon-picker-context strong, .workspace-icon-admin-header strong )` · [1845](../src/styles/mobile.css#L1845) |
+| `color` | `#b9c0ce` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker :is( .workspace-icon-picker-context span, .workspace-icon-admin-header span, .workspace-icon-scope-heading, .workspace-icon-admin-tools > span, .workspace-icon-admin-preview span, .mobile-tab-icon-collection )` · [1858](../src/styles/mobile.css#L1858) |
+| `color` | `#edf1f8` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker :is( .workspace-icon-admin-open, .workspace-icon-admin-header > button, .workspace-icon-admin-tools > button, .workspace-icon-admin-tools > select, .workspace-icon-picker-actions button, .workspace-icon-scope-control button )` · [1871](../src/styles/mobile.css#L1871) |
+| `background-color` | `#252b36` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker :is( .workspace-icon-admin-open, .workspace-icon-admin-header > button, .workspace-icon-admin-tools > button, .workspace-icon-admin-tools > select, .workspace-icon-picker-actions button, .workspace-icon-scope-control button )` · [1872](../src/styles/mobile.css#L1872) |
+| `border-color` | `#414958` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker :is( .workspace-icon-admin-open, .workspace-icon-admin-header > button, .workspace-icon-admin-tools > button, .workspace-icon-admin-tools > select, .workspace-icon-picker-actions button, .workspace-icon-scope-control button )` · [1873](../src/styles/mobile.css#L1873) |
+| `color` | `#f3f5fa` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker :is( .mobile-tab-icon-collection[aria-pressed="true"], .mobile-tab-icon-choice[aria-pressed="true"], .workspace-icon-scope-control button[aria-pressed="true"] )` · [1883](../src/styles/mobile.css#L1883) |
+| `background-color` | `#263a55` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker :is( .mobile-tab-icon-collection[aria-pressed="true"], .mobile-tab-icon-choice[aria-pressed="true"], .workspace-icon-scope-control button[aria-pressed="true"] )` · [1884](../src/styles/mobile.css#L1884) |
+| `border-color` | `#79adf2` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker :is( .mobile-tab-icon-collection[aria-pressed="true"], .mobile-tab-icon-choice[aria-pressed="true"], .workspace-icon-scope-control button[aria-pressed="true"] )` · [1885](../src/styles/mobile.css#L1885) |
+| `color` | `#101722` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker .workspace-icon-picker-actions .workspace-icon-picker-save` · [1891](../src/styles/mobile.css#L1891) |
+| `background` | `#83c8f5` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker .workspace-icon-picker-actions .workspace-icon-picker-save` · [1892](../src/styles/mobile.css#L1892) |
+| `border-color` | `#83c8f5` | `:is(html[data-theme="glass-dark"], body[data-theme="glass-dark"], html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout) .mobile-tab-icon-picker .workspace-icon-picker-actions .workspace-icon-picker-save` · [1893](../src/styles/mobile.css#L1893) |
+| `color` | `hsl(var(--foreground) / 0.74)` | `body:has(.mobile-layout) .mobile-calendar-view-switch button` · [1939](../src/styles/mobile.css#L1939) |
+| `color` | `hsl(var(--foreground))` | `body:has(.mobile-layout) .mobile-calendar-view-switch button.is-selected` · [1944](../src/styles/mobile.css#L1944) |
+| `background` | `hsl(var(--primary) / 0.17)` | `body:has(.mobile-layout) .mobile-calendar-view-switch button.is-selected` · [1946](../src/styles/mobile.css#L1946) |
+| `color` | `hsl(var(--muted-foreground))` | `body:has(.mobile-layout) .mobile-calendar-period-nav > div span` · [1965](../src/styles/mobile.css#L1965) |
+| `color` | `hsl(var(--muted-foreground))` | `body:has(.mobile-layout) .mobile-calendar-detail__list-heading span, body:has(.mobile-layout) .mobile-calendar-date-group__heading small` · [1986](../src/styles/mobile.css#L1986) |
+| `color` | `hsl(var(--muted-foreground))` | `body:has(.mobile-layout) .mobile-calendar-month__weekdays > span` · [2024](../src/styles/mobile.css#L2024) |
+| `background` | `hsl(var(--primary) / .16)` | `body:has(.mobile-layout) .mobile-calendar-month__day.is-selected` · [2043](../src/styles/mobile.css#L2043) |
+| `border-color` | `hsl(var(--primary) / .38)` | `body:has(.mobile-layout) .mobile-calendar-month__day.is-selected` · [2044](../src/styles/mobile.css#L2044) |
+| `background` | `hsl(var(--primary))` | `body:has(.mobile-layout) .mobile-calendar-month__dots i` · [2060](../src/styles/mobile.css#L2060) |
+| `background` | `hsl(var(--background) / 0.98)` | `body:has(.mobile-layout) .floating-window.calendar-floating-window` · [2087](../src/styles/mobile.css#L2087) |
+| `color` | `hsl(var(--foreground))` | `.mobile-career-card, .mobile-career-detail` · [2347](../src/styles/mobile.css#L2347) |
+| `color` | `hsl(var(--foreground) / 0.75)` | `.mobile-career-card__open, .mobile-career-card__add` · [2417](../src/styles/mobile.css#L2417) |
+| `color` | `hsl(var(--muted-foreground))` | `.mobile-career-metrics span` · [2464](../src/styles/mobile.css#L2464) |
+| `color` | `hsl(var(--muted-foreground))` | `.mobile-career-next > span` · [2484](../src/styles/mobile.css#L2484) |
+| `color` | `hsl(var(--muted-foreground))` | `.mobile-career-card__empty` · [2517](../src/styles/mobile.css#L2517) |
+| `background` | `var(--mc-company-color, #c6def1)` | `.mobile-career-row__accent` · [2543](../src/styles/mobile.css#L2543) |
+| `color` | `hsl(var(--primary))` | `.mobile-career-row__posting-link` · [2574](../src/styles/mobile.css#L2574) |
+| `color` | `hsl(var(--muted-foreground))` | `.mobile-career-row__posting-link.is-missing` · [2584](../src/styles/mobile.css#L2584) |
+| `color` | `hsl(var(--muted-foreground))` | `.mobile-career-row__role` · [2622](../src/styles/mobile.css#L2622) |
+| `color` | `hsl(var(--foreground) / 0.73)` | `.mobile-career-row__schedule` · [2631](../src/styles/mobile.css#L2631) |
+| `color` | `#bc4c63` | `.mobile-career-row__schedule b.is-urgent` · [2639](../src/styles/mobile.css#L2639) |
+| `color` | `hsl(var(--muted-foreground))` | `.mobile-career-row__chevron` · [2640](../src/styles/mobile.css#L2640) |
+| `color` | `hsl(var(--foreground) / 0.8)` | `.mobile-career-status` · [2646](../src/styles/mobile.css#L2646) |
+| `background` | `hsl(var(--primary) / 0.1)` | `.mobile-career-status` · [2647](../src/styles/mobile.css#L2647) |
+| `background` | `#e7e0f7` | `.mobile-career-status--interview` · [2651](../src/styles/mobile.css#L2651) |
+| `color` | `#55447a` | `.mobile-career-status--interview` · [2651](../src/styles/mobile.css#L2651) |
+| `background` | `#e7e7e7` | `.mobile-career-status--rejected` · [2652](../src/styles/mobile.css#L2652) |
+| `color` | `#555` | `.mobile-career-status--rejected` · [2652](../src/styles/mobile.css#L2652) |
+| `background` | `#d5eee4` | `.mobile-career-status--offer` · [2653](../src/styles/mobile.css#L2653) |
+| `color` | `#286851` | `.mobile-career-status--offer` · [2653](../src/styles/mobile.css#L2653) |
+| `background` | `hsl(var(--background))` | `.mobile-career-detail` · [2668](../src/styles/mobile.css#L2668) |
+| `color` | `hsl(var(--muted-foreground))` | `.mobile-career-detail__header > div:first-child > span` · [2685](../src/styles/mobile.css#L2685) |
+| `color` | `hsl(var(--muted-foreground))` | `.mobile-career-detail__header h2 small` · [2699](../src/styles/mobile.css#L2699) |
+| `color` | `hsl(var(--muted-foreground))` | `.mobile-career-search button` · [2760](../src/styles/mobile.css#L2760) |
+| `color` | `hsl(var(--foreground) / 0.7)` | `.mobile-career-status-rail button` · [2785](../src/styles/mobile.css#L2785) |
+| `border-color` | `hsl(var(--primary) / 0.4)` | `.mobile-career-status-rail button.is-active` · [2792](../src/styles/mobile.css#L2792) |
+| `background` | `hsl(var(--primary) / 0.14)` | `.mobile-career-status-rail button.is-active` · [2793](../src/styles/mobile.css#L2793) |
+| `color` | `hsl(var(--foreground))` | `.mobile-career-status-rail button.is-active` · [2794](../src/styles/mobile.css#L2794) |
+| `accent-color` | `hsl(var(--primary))` | `.mobile-career-upcoming-toggle input` · [2813](../src/styles/mobile.css#L2813) |
+| `color` | `hsl(var(--muted-foreground))` | `.mobile-career-detail__empty` · [2818](../src/styles/mobile.css#L2818) |
+| `border-bottom` | `1px solid hsl(var(--border) / 0.28)` | `body:has(.mobile-layout) .career-floating-body > .career-detail-section` · [2882](../src/styles/mobile.css#L2882) |
+| `color` | `var(--memo-editor-color, hsl(var(--foreground) / 0.9))` | `body:has(.mobile-layout) .memo-floating-window .memo-editor` · [3560](../src/styles/mobile.css#L3560) |
+| `border` | `1px solid hsl(var(--border) / 0.4)` | `:is( .mobile-layout [data-widget-id="timer"], body:has(.mobile-layout) .timer-floating-window ) .timer-widget-break-option button` · [4359](../src/styles/mobile.css#L4359) |
+| `background` | `hsl(var(--card) / 0.5)` | `:is( .mobile-layout [data-widget-id="timer"], body:has(.mobile-layout) .timer-floating-window ) .timer-widget-break-option button` · [4361](../src/styles/mobile.css#L4361) |
+| `background` | `hsl(var(--card) / 0.98)` | `:is( .mobile-layout [data-widget-id="timer"], body:has(.mobile-layout) .timer-floating-window ) .timer-widget-layout:not(.is-settings-visible) .timer-widget-prompt` · [4395](../src/styles/mobile.css#L4395) |
+| `background` | `rgb(18 18 24 / 0.3)` | `body:has(.mobile-layout) .floating-window-layer:has(.timer-floating-window)::before` · [4484](../src/styles/mobile.css#L4484) |
+| `background` | `rgb(249 249 251 / 0.88)` | `& .mobile-header` · [4944](../src/styles/mobile.css#L4944) |
+| `border-color` | `rgb(0 122 255 / 0.18)` | `& :is(.money-pill.is-active, .money-section-tab.is-active, .timer-widget-mode-button.is-active, .mobile-calendar-week-day.is-selected)` · [5085](../src/styles/mobile.css#L5085) |
+| `background` | `rgb(249 249 251 / 0.88)` | `& .mobile-navigation` · [5096](../src/styles/mobile.css#L5096) |
+| `color` | `#ffffff` | `& .mobile-navigation-action` · [5128](../src/styles/mobile.css#L5128) |
+| `background` | `#f2f2f7` | `& .settings-modal-backdrop` · [5141](../src/styles/mobile.css#L5141) |
+| `background` | `#f2f2f7` | `& .settings-modal-window` · [5147](../src/styles/mobile.css#L5147) |
+| `background` | `#fbfbfd` | `& .settings-modal-header` · [5162](../src/styles/mobile.css#L5162) |
+| `border-bottom` | `0.5px solid rgb(60 60 67 / 0.13)` | `& .settings-modal-header` · [5164](../src/styles/mobile.css#L5164) |
+| `color` | `#007aff` | `& .settings-modal-icon` · [5190](../src/styles/mobile.css#L5190) |
+| `color` | `#1c1c1e` | `& .settings-modal-title-text h2` · [5202](../src/styles/mobile.css#L5202) |
+| `color` | `#007aff` | `& .settings-close-button` · [5216](../src/styles/mobile.css#L5216) |
+| `background` | `#e9e9ee` | `& .settings-close-button` · [5218](../src/styles/mobile.css#L5218) |
+| `background` | `#f2f2f7` | `& .settings-modal-body` · [5225](../src/styles/mobile.css#L5225) |
+| `background` | `#ffffff` | `& :is(.settings-section, .settings-card)` · [5229](../src/styles/mobile.css#L5229) |
+| `border` | `1px solid rgb(60 60 67 / 0.12)` | `& :is(.settings-theme-card, .settings-action-card, .settings-reset-button)` · [5233](../src/styles/mobile.css#L5233) |
+| `background` | `#f8f8fa` | `& :is(.settings-theme-card, .settings-action-card, .settings-reset-button)` · [5234](../src/styles/mobile.css#L5234) |
+| `background` | `rgb(0 122 255 / 0.07)` | `& .settings-theme-card.is-active` · [5238](../src/styles/mobile.css#L5238) |
+| `border-color` | `rgb(0 122 255 / 0.42)` | `& .settings-theme-card.is-active` · [5239](../src/styles/mobile.css#L5239) |
+| `color` | `hsl(var(--foreground) / 0.88)` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout [data-widget-id="timer"] :is( .timer-widget-mode-button:not(.is-active), .timer-widget-secondary )` · [5613](../src/styles/mobile.css#L5613) |
+| `box-shadow` | `inset 0 1px 0 rgb(255 255 255 / 0.34), 0 3px 10px rgb(31 40 75 / 0.07)` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout [data-widget-id="timer"] :is( .timer-widget-mode-button:not(.is-active), .timer-widget-secondary )` · [5616](../src/styles/mobile.css#L5616) |
+| `color` | `hsl(var(--primary))` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout .mobile-navigation-item[aria-current="page"]` · [5671](../src/styles/mobile.css#L5671) |
+| `color` | `hsl(var(--primary))` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout .mobile-navigation-item[aria-current="page"] > :is(svg, img, .workspace-theme-icon)` · [5680](../src/styles/mobile.css#L5680) |
+| `background` | `hsl(var(--primary) / 0.18)` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout .mobile-navigation-item[aria-pressed="true"]` · [5688](../src/styles/mobile.css#L5688) |
+| `box-shadow` | `inset 0 0 0 2px hsl(var(--primary) / 0.9)` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout .mobile-navigation-item[aria-pressed="true"]` · [5689](../src/styles/mobile.css#L5689) |
+| `color` | `hsl(var(--primary))` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout :is( .mobile-header-actions button, .mobile-navigation-action )` · [5700](../src/styles/mobile.css#L5700) |
+| `box-shadow` | `inset 0 1px 0 rgb(255 255 255 / 0.72), 0 6px 16px hsl(var(--primary) / 0.12)` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout :is( .mobile-header-actions button, .mobile-navigation-action )` · [5703](../src/styles/mobile.css#L5703) |
+| `color` | `hsl(var(--foreground) / 0.86)` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout .mobile-header-actions button` · [5720](../src/styles/mobile.css#L5720) |
+| `box-shadow` | `inset 0 1px 0 rgb(255 255 255 / 0.48)` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout .mobile-header-actions button` · [5723](../src/styles/mobile.css#L5723) |
 
 ## src/styles/motion-focus-and-accessibility.css (5)
 
@@ -1940,19 +1944,19 @@
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
-| `color` | `hsl(var(--foreground) / .86)` | `.career-widget .career-status-control > .career-status-label` · [284](../src/styles/widget-radius-rules.css#L284) |
-| `color` | `hsl(var(--foreground) / .86)` | `.career-widget .career-status-control > select.career-status-select` · [325](../src/styles/widget-radius-rules.css#L325) |
-| `color` | `hsl(var(--foreground) / .72)` | `.career-widget .career-status-control > svg` · [338](../src/styles/widget-radius-rules.css#L338) |
-| `border` | `1px solid var(--gd-widget-control-border, var(--gd-control-border, hsl(var(--border))))` | `:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"]) :is(.dashboard-grid-item, .mobile-widget-slot, .calendar-full-view-layer, .money-full-view-layer) .widget-frame__header .widget-frame__actions button:is(:has(> svg.lucide-plus), .habit-tracker__add-toggle)` · [392](../src/styles/widget-radius-rules.css#L392) |
-| `background` | `var(--gd-widget-control-bg, var(--gd-control-bg, hsl(var(--card))))` | `:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"]) :is(.dashboard-grid-item, .mobile-widget-slot, .calendar-full-view-layer, .money-full-view-layer) .widget-frame__header .widget-frame__actions button:is(:has(> svg.lucide-plus), .habit-tracker__add-toggle)` · [394](../src/styles/widget-radius-rules.css#L394) |
-| `border` | `1px solid color-mix(in srgb, var(--diary-swatch-color) 68%, #000 32%)` | `:is( html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer) .diary-tools .diary-quick-colors button` · [429](../src/styles/widget-radius-rules.css#L429) |
-| `box-shadow` | `inset 1px 1px 0 rgb(255 255 255 / 0.62), inset -1px -1px 0 rgb(0 0 0 / 0.28)` | `:is( html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer) .diary-tools .diary-quick-colors button` · [430](../src/styles/widget-radius-rules.css#L430) |
-| `border` | `2px solid #fff` | `:is( html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer) .event-color-chip` · [455](../src/styles/widget-radius-rules.css#L455) |
-| `box-shadow` | `inset 1px 1px 0 rgb(255 255 255 / 0.56), inset -1px -1px 0 rgb(0 0 0 / 0.22)` | `:is( html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer) .event-color-chip` · [456](../src/styles/widget-radius-rules.css#L456) |
-| `background` | `color-mix(in srgb, var(--event-color, #f5c56b) 82%, #fff 18%)` | `:is( html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer) :is(.calendar-event-item, .calendar-week-event, .calendar-week-range-bar, .calendar-range-chip, .calendar-month-single-chip)` · [467](../src/styles/widget-radius-rules.css#L467) |
-| `color` | `#111` | `:is( html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer) :is(.calendar-event-item, .calendar-week-event, .calendar-week-range-bar, .calendar-range-chip, .calendar-month-single-chip)` · [469](../src/styles/widget-radius-rules.css#L469) |
-| `border-left` | `6px solid var(--event-color, #f5c56b)` | `:is( html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer) .calendar-event-item` · [480](../src/styles/widget-radius-rules.css#L480) |
-| `border` | `1px solid color-mix(in srgb, var(--event-color, #f5c56b) 76%, #333 24%)` | `:is( html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer) :is(.calendar-week-event, .calendar-week-range-bar, .calendar-range-chip, .calendar-month-single-chip)` · [491](../src/styles/widget-radius-rules.css#L491) |
+| `color` | `hsl(var(--foreground) / .86)` | `.career-widget .career-status-control > .career-status-label` · [285](../src/styles/widget-radius-rules.css#L285) |
+| `color` | `hsl(var(--foreground) / .86)` | `.career-widget .career-status-control > select.career-status-select` · [326](../src/styles/widget-radius-rules.css#L326) |
+| `color` | `hsl(var(--foreground) / .72)` | `.career-widget .career-status-control > svg` · [339](../src/styles/widget-radius-rules.css#L339) |
+| `border` | `1px solid var(--gd-widget-control-border, var(--gd-control-border, hsl(var(--border))))` | `:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"]) :is(.dashboard-grid-item, .mobile-widget-slot, .calendar-full-view-layer, .money-full-view-layer) .widget-frame__header .widget-frame__actions button:is(:has(> svg.lucide-plus), :has(> svg[class*="maximize"]), :has(> svg[class*="minimize"]), .habit-tracker__add-toggle)` · [393](../src/styles/widget-radius-rules.css#L393) |
+| `background` | `var(--gd-widget-control-bg, var(--gd-control-bg, hsl(var(--card))))` | `:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"]) :is(.dashboard-grid-item, .mobile-widget-slot, .calendar-full-view-layer, .money-full-view-layer) .widget-frame__header .widget-frame__actions button:is(:has(> svg.lucide-plus), :has(> svg[class*="maximize"]), :has(> svg[class*="minimize"]), .habit-tracker__add-toggle)` · [395](../src/styles/widget-radius-rules.css#L395) |
+| `border` | `1px solid color-mix(in srgb, var(--diary-swatch-color) 68%, #000 32%)` | `:is( html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer) .diary-tools .diary-quick-colors button` · [504](../src/styles/widget-radius-rules.css#L504) |
+| `box-shadow` | `inset 1px 1px 0 rgb(255 255 255 / 0.62), inset -1px -1px 0 rgb(0 0 0 / 0.28)` | `:is( html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer) .diary-tools .diary-quick-colors button` · [505](../src/styles/widget-radius-rules.css#L505) |
+| `border` | `2px solid #fff` | `:is( html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer) .event-color-chip` · [530](../src/styles/widget-radius-rules.css#L530) |
+| `box-shadow` | `inset 1px 1px 0 rgb(255 255 255 / 0.56), inset -1px -1px 0 rgb(0 0 0 / 0.22)` | `:is( html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer) .event-color-chip` · [531](../src/styles/widget-radius-rules.css#L531) |
+| `background` | `color-mix(in srgb, var(--event-color, #f5c56b) 82%, #fff 18%)` | `:is( html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer) :is(.calendar-event-item, .calendar-week-event, .calendar-week-range-bar, .calendar-range-chip, .calendar-month-single-chip)` · [542](../src/styles/widget-radius-rules.css#L542) |
+| `color` | `#111` | `:is( html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer) :is(.calendar-event-item, .calendar-week-event, .calendar-week-range-bar, .calendar-range-chip, .calendar-month-single-chip)` · [544](../src/styles/widget-radius-rules.css#L544) |
+| `border-left` | `6px solid var(--event-color, #f5c56b)` | `:is( html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer) .calendar-event-item` · [555](../src/styles/widget-radius-rules.css#L555) |
+| `border` | `1px solid color-mix(in srgb, var(--event-color, #f5c56b) 76%, #333 24%)` | `:is( html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer) :is(.calendar-week-event, .calendar-week-range-bar, .calendar-range-chip, .calendar-month-single-chip)` · [566](../src/styles/widget-radius-rules.css#L566) |
 
 ## src/styles/widgets/alert-center.css (5)
 
@@ -1964,7 +1968,7 @@
 | `color` | `hsl(var(--muted-foreground))` | `.alert-center-content p` · [162](../src/styles/widgets/alert-center.css#L162) |
 | `color` | `hsl(var(--destructive, 0 72% 42%))` | `.alert-center-danger-icon` · [163](../src/styles/widgets/alert-center.css#L163) |
 
-## src/styles/widgets/calendar.css (331)
+## src/styles/widgets/calendar.css (338)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -2299,6 +2303,13 @@
 | `background` | `hsl(var(--background) / 0.96)` | `html body .calendar-full-view-layer > .calendar-widget-card` · [3634](../src/styles/widgets/calendar.css#L3634) |
 | `border-bottom` | `1px solid hsl(var(--foreground) / 0.10)` | `.calendar-full-view-layer .calendar-widget-toolbar` · [3641](../src/styles/widgets/calendar.css#L3641) |
 | `border-top` | `1px solid hsl(var(--foreground) / 0.10)` | `.calendar-full-view-layer .calendar-sync-preview` · [3712](../src/styles/widgets/calendar.css#L3712) |
+| `color` | `#f6f7ff` | `:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora) :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-event-item` · [3722](../src/styles/widgets/calendar.css#L3722) |
+| `background` | `linear-gradient(145deg, rgb(28 34 59 / 0.94), rgb(19 24 44 / 0.92))` | `:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora) :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-event-item` · [3723](../src/styles/widgets/calendar.css#L3723) |
+| `border-color` | `rgb(194 207 255 / 0.3)` | `:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora) :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-event-item` · [3724](../src/styles/widgets/calendar.css#L3724) |
+| `box-shadow` | `inset 0 1px 0 rgb(255 255 255 / 0.1), 0 8px 20px rgb(0 0 0 / 0.18)` | `:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora) :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-event-item` · [3725](../src/styles/widgets/calendar.css#L3725) |
+| `color` | `#ffffff` | `:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora) :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-event-title` · [3730](../src/styles/widgets/calendar.css#L3730) |
+| `color` | `#e1e6fa` | `:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora) :is(.calendar-widget-card, .calendar-full-view-layer) :is(.calendar-event-time, .calendar-event-location)` · [3735](../src/styles/widgets/calendar.css#L3735) |
+| `color` | `#f2f4ff` | `:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora) :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-current-label` · [3740](../src/styles/widgets/calendar.css#L3740) |
 
 ## src/styles/widgets/career.css (226)
 
@@ -2777,7 +2788,7 @@
 | `color` | `hsl(150 48% 38%)` | `.journal-task-delete-confirm button:first-child` · [361](../src/styles/widgets/journal.css#L361) |
 | `color` | `hsl(350 70% 45%)` | `.journal-task-delete-confirm button:last-child, .journal-clip-item button:hover` · [363](../src/styles/widgets/journal.css#L363) |
 
-## src/styles/widgets/money.css (89)
+## src/styles/widgets/money.css (92)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -2870,6 +2881,9 @@
 | `border-color` | `rgb(184 202 246 / 0.22)` | `html[data-theme="glass-dark"] .money-detail-card, body[data-theme="glass-dark"] .money-detail-card, html.theme-glass-dark .money-detail-card, body.theme-glass-dark .money-detail-card` · [1493](../src/styles/widgets/money.css#L1493) |
 | `background` | `linear-gradient(145deg, rgb(31 38 57 / 0.9), rgb(18 24 39 / 0.78))` | `html[data-theme="glass-dark"] .money-purchase-dialog, body[data-theme="glass-dark"] .money-purchase-dialog, html.theme-glass-dark .money-purchase-dialog, body.theme-glass-dark .money-purchase-dialog` · [1500](../src/styles/widgets/money.css#L1500) |
 | `border-color` | `rgb(184 202 246 / 0.24)` | `html[data-theme="glass-dark"] .money-purchase-dialog, body[data-theme="glass-dark"] .money-purchase-dialog, html.theme-glass-dark .money-purchase-dialog, body.theme-glass-dark .money-purchase-dialog` · [1502](../src/styles/widgets/money.css#L1502) |
+| `color` | `#f5f6ff` | `:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora) .money-full-view-layer :is(.money-detail-card, .money-transaction-row)` · [1552](../src/styles/widgets/money.css#L1552) |
+| `color` | `#e2e7fa` | `:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora) .money-full-view-layer :is(.money-date-heading, .money-transaction-copy span)` · [1557](../src/styles/widgets/money.css#L1557) |
+| `color` | `#ff9fbe` | `:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora) .money-full-view-layer .money-transaction-tags` · [1562](../src/styles/widgets/money.css#L1562) |
 
 ## src/styles/widgets/mood.css (38)
 
@@ -3049,7 +3063,7 @@
 | `background` | `hsl(0 0% 100% / 0.36)` | `.settings-status` · [842](../src/styles/widgets/settings.css#L842) |
 | `border` | `1px solid hsl(0 0% 100% / 0.48)` | `.settings-status` · [843](../src/styles/widgets/settings.css#L843) |
 
-## src/styles/widgets/today-focus.css (7)
+## src/styles/widgets/today-focus.css (11)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -3059,7 +3073,11 @@
 | `color` | `hsl(var(--muted-foreground))` | `.today-focus-kicker` · [76](../src/styles/widgets/today-focus.css#L76) |
 | `color` | `hsl(var(--muted-foreground))` | `.today-focus-mini-item span, .today-focus-career-item span, .today-focus-memo span` · [210](../src/styles/widgets/today-focus.css#L210) |
 | `color` | `hsl(var(--muted-foreground))` | `.today-focus-empty` · [234](../src/styles/widgets/today-focus.css#L234) |
-| `color` | `hsl(var(--foreground))` | `.today-focus-hero, .today-focus-section, .today-focus-block, .today-focus-task` · [276](../src/styles/widgets/today-focus.css#L276) |
+| `color` | `hsl(var(--foreground))` | `.today-focus-empty-memo` · [246](../src/styles/widgets/today-focus.css#L246) |
+| `color` | `hsl(var(--primary))` | `.today-focus-empty-memo > svg` · [256](../src/styles/widgets/today-focus.css#L256) |
+| `color` | `hsl(var(--muted-foreground))` | `.today-focus-empty-memo span` · [273](../src/styles/widgets/today-focus.css#L273) |
+| `color` | `hsl(var(--foreground))` | `.today-focus-empty-memo-action` · [284](../src/styles/widgets/today-focus.css#L284) |
+| `color` | `hsl(var(--foreground))` | `.today-focus-hero, .today-focus-section, .today-focus-block, .today-focus-task` · [326](../src/styles/widgets/today-focus.css#L326) |
 
 ## src/styles/widgets/today.css (92)
 

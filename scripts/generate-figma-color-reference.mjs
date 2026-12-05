@@ -64,6 +64,64 @@ const convert = (value) => {
     .filter((result) => !result.startsWith("복합값"));
   return stops.length ? stops.join(" → ") : "복합값: CSS 원본의 참조값 사용";
 };
+// KO: CSS 선언을 Figma Color Style 입력값으로 한 줄에 표현한다.
+// EN: Represent a CSS declaration as one complete Figma Color Style fill.
+const colorParts = (value) => {
+  const converted = convert(value);
+  const match = converted.match(/rgba\(\d+,\s*\d+,\s*\d+,\s*([\d.]+)\)$/i);
+  const hex = converted.match(/^(#[\da-f]{6})/i)?.[1]?.toUpperCase();
+  return hex && match ? { hex, opacity: Math.round(Number(match[1]) * 10000) / 100 } : null;
+};
+const splitCssArguments = (value) => {
+  const parts = [];
+  let depth = 0;
+  let start = 0;
+  for (let index = 0; index < value.length; index += 1) {
+    if (value[index] === "(") depth += 1;
+    if (value[index] === ")") depth -= 1;
+    if (value[index] === "," && depth === 0) {
+      parts.push(value.slice(start, index).trim());
+      start = index + 1;
+    }
+  }
+  parts.push(value.slice(start).trim());
+  return parts;
+};
+const figmaFill = (value) => {
+  const raw = value.trim();
+  const linear = raw.match(/^linear-gradient\((.*)\)$/i);
+  if (linear) {
+    const args = splitCssArguments(linear[1]);
+    let angle = 180;
+    if (/^-?[\d.]+deg$/i.test(args[0])) angle = Number.parseFloat(args.shift());
+    const stops = args.map((arg) => {
+      const stop = arg.match(/^(.*?)(?:\s+([\d.]+)%)?$/);
+      const color = stop && colorParts(stop[1]);
+      return color ? { ...color, position: stop[2] === undefined ? null : Number(stop[2]) } : null;
+    });
+    if (stops.length >= 2 && stops.every(Boolean)) {
+      // CSS evenly distributes omitted stops between surrounding explicit positions.
+      if (stops[0].position === null) stops[0].position = 0;
+      if (stops.at(-1).position === null) stops.at(-1).position = 100;
+      for (let i = 0; i < stops.length;) {
+        if (stops[i].position !== null) { i += 1; continue; }
+        const from = i - 1;
+        let to = i;
+        while (to < stops.length && stops[to].position === null) to += 1;
+        const step = (stops[to].position - stops[from].position) / (to - from);
+        for (let cursor = i; cursor < to; cursor += 1)
+          stops[cursor].position = stops[from].position + step * (cursor - from);
+        i = to + 1;
+      }
+      return `One Color Style Fill: Linear (${angle}deg): ${stops.map((stop) =>
+        `${stop.position}% ${stop.hex} / ${stop.opacity}%`).join(" → ")}`;
+    }
+  }
+  if (/^(?:radial|conic)-gradient\(/i.test(raw) || /\b(?:color-mix|var)\(/i.test(raw))
+    return `Complex Fill: ${raw}`;
+  const color = colorParts(raw);
+  return color ? `Solid Fill: Color ${color.hex} / Opacity ${color.opacity}%` : `Complex Fill: ${raw}`;
+};
 const escapeCell = (value) => String(value).replaceAll("|", "\\|").replaceAll("\n", " ").replace(/\s+/g, " ").trim();
 const groups = new Map();
 for (const file of files) {
@@ -91,11 +149,15 @@ for (const file of files) {
     if (!hasColor && !(colorName.test(name) && /^var\(--/.test(value))) return;
     if (/\b(?:shadow|filter|font|height|width|radius|gap|size|duration)\b/i.test(name)) return;
     const selector = decl.parent?.selector ?? ":root";
-    const category = file.includes("/widgets/") ? "widget" : file.endsWith("/base.css") ? "shared" : "theme";
+    const isBase = file.endsWith("/base.css");
+    const isWidget = file.includes("/widgets/");
+    const owner = isBase ? "base" : isWidget
+      ? path.basename(file, ".css")
+      : path.basename(file, ".css") === "retro" ? "pink-diary" : path.basename(file, ".css");
     const resolved = value.startsWith("var(--") ? resolveAlias(decl) : value;
     entries.push({ name, value, selector, line: decl.source.start.line,
-      figma: `${category}/${path.basename(file, ".css")}/color/${name}`,
-      representation: convert(resolved) });
+      figma: `${owner}/${name}`,
+      representation: figmaFill(resolved) });
   });
   if (entries.length) groups.set(file, entries);
 }
@@ -105,8 +167,8 @@ const lines = [
   "",
   "CSS에서 생성한 색상 토큰 목록이다. Figma에서 색을 만들 때 **테마 → 역할 → 값** 순서로 보고, 출처 열에서 실제 선택자를 확인한다. 기존 Variables가 있다면 같은 역할의 변수를 중복 생성하지 않는다.",
   "",
-  "- 단색 표기: `#RRGGBB · #RRGGBBAA · rgba(R, G, B, A)`. 알파는 8자리 HEX의 마지막 두 자리와 Figma Opacity에 해당한다.",
-  "- 그라데이션은 각 정지점의 색을 화살표 순서로 적었다. 각도/위치/이미지/`var()` 참조는 CSS 원본 열에 남겼다. Figma에서는 정지점 색을 입력하고 Gradient/Effect Style에서 합친다.",
+  "- 입력 형식은 Figma Color Style 기준이다: `Solid Fill: Color #RRGGBB / Opacity NN%` 또는 `One Color Style Fill: Linear (각도deg): 위치% #RRGGBB / 불투명도% → ...`.",
+  "- 선형 그라데이션은 각도와 모든 정지점 위치/HEX/불투명도를 한 줄에 적는다. 복합/방사형 그라데이션은 `Complex Fill`로 표시하며 importer가 임의 변환하지 않는다.",
   "- 같은 변수명이 여러 줄에 있으면 **선택자와 CSS 적용 순서**에 따라 달라진다. 이 표는 선언 목록이지 브라우저의 최종 computed style을 보증하지 않는다.",
   "- 범위: `base.css`, `themes/*.css`, `widgets/*.css`의 **색상 관련 CSS custom property 선언 전체**. 선택자에 직접 적힌 `color:`/`background:` 리터럴이나 사용자 데이터별 동적 색은 Figma 공통 변수로 묶지 않았다. 런타임 최종색은 CSS cascade와 사용자 데이터에 따라 달라질 수 있다.",
   "",

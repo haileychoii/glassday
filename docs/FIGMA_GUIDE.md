@@ -74,6 +74,28 @@ Figma Starter에서도 **Variable Collection과 Variable을 만들 수 있다.**
 8. Screens에서 테마별 비교 Frame을 만든다. Starter에서는 테마 전환을 Mode로 표현하지 말고 각 테마 Color Style을 적용한 정적 Frame으로 비교한다. Compact/Wide/Mobile도 각각의 화면 크기 변수를 사용한다.
 9. Prototype 연결과 Description에 코드 파일 연결을 기록한다.
 
+### Figma Styles 자동 추가
+
+프로젝트의 로컬 importer가 아래 네 종류를 현재 Figma 파일의 Local Styles로 생성한다. 마켓플레이스 플러그인을 설치하는 과정은 없고, 프로젝트 도구를 Figma 데스크톱에 개발용으로 한 번 등록해 실행한다.
+
+| Figma Styles | 정리 기준 | 이름 규칙 |
+|---|---|---|
+| Color | Color Reference 전체. HEX와 opacity, gradient stop/위치/각도가 모두 같을 때만 하나로 통합 | 테마 고유값은 `aurora/background`처럼 `theme/role`, 테마 간 공통값은 `base/role` |
+| Effect | 테마 효과 표의 shadow/blur 조합. 속성이 완전히 같은 조합은 하나로 통합 | 테마별 `glass-dark/app-shell`, 공통값은 `base/role` |
+| Text | 공통 타이포그래피 표. font/weight/size/line-height 조합이 같으면 하나만 유지 | 테마에 공통이면 `base/compact/widget/title/bold` 등 |
+| Layout Grid | 행/열/gutter 값이 명시된 dashboard grid만 생성 | 공통 grid는 `base/dashboard/compact-12col` |
+
+이름에 `color`, `effect-style`, `text-style`, `type` 같은 분류 단어를 되풀이하지 않는다. Figma의 스타일 종류 자체가 Color/Effect/Text/Layout으로 나뉘므로 이름에는 테마나 `base`와 기능 역할만 둔다. 같은 Fill을 합쳐도 모든 CSS 변수·파일·선택자 출처는 생성 스타일의 Description에 연결한다.
+
+간격/크기/반경 숫자는 Figma Style이 아니라 기존 `Layout` Number Variables에 둔다. 따라서 importer는 Color, Effect, Text, Layout Grid Styles만 만들고 Variables는 변경하지 않는다.
+
+1. PowerShell에서 프로젝트 루트에서 `npm.cmd run figma:colors`와 `npm.cmd run figma:styles:prepare`을 실행한다. 첫 명령은 CSS 기준표를 갱신하고, 두 번째는 `tools/figma-style-importer/styles.json`을 만든다.
+2. Figma 데스크톱 앱에서 대상 Design 파일을 연다. 캔버스를 우클릭하고 **Plugins → Development → Import plugin from manifest**를 선택한다.
+3. `tools/figma-style-importer/manifest.json`을 선택한 뒤 **Plugins → Development → Glassday Figma Styles Importer**를 실행한다.
+4. 도구 창에서 `tools/figma-style-importer/styles.json`을 고르고 **스타일 가져오기**를 누른다. 생성 수/기존 이름/오류를 확인한다.
+
+이미 있는 같은 이름은 덮어쓰지 않는다. 다중 레이어/Radial gradient와 고정 치수가 없는 Mobile Layout Grid는 임의로 단순화하지 않고 제외 목록에 남긴다. 세부 안내는 [로컬 importer 안내](../tools/figma-style-importer/README.md), 공식 개발 경로는 [Figma 개발용 플러그인 불러오기](https://help.figma.com/hc/en-us/articles/360042786733-Create-a-classic-plugin-for-development)를 참고한다.
+
 ## 5. 이름 붙이는 규칙
 
 Figma 이름에는 `/`를 사용해 Assets 패널에서 계층화한다. 화면 이름에는 대시보드 전체임을 나타내는 `Dashboard`를 붙이고, Description에는 실제 코드 연결을 적는다.
@@ -84,8 +106,8 @@ Figma 이름에는 `/`를 사용해 Assets 패널에서 계층화한다. 화면 
 | Spacing variable | `space/compact/widget/outer-gap`, `space/wide/widget/outer-gap`, `space/mobile/widget/gap` | `--gd-*` CSS variable, 실제 적용 component |
 | Radius variable | `radius/app`, `radius/widget`, `radius/card`, `radius/control` | `--gd-radius-*`, Pixel Desk의 0px 예외 |
 | Text style | `compact/widget/title/bold`, `wide/widget/title/bold`, `mobile/widget/title/bold`, `body/default/regular` | 글꼴·크기·이름 있는 굵기·행간을 지정하고 CSS token/파일을 기록 |
-| Effect style | `glass/light/widget-surface`, `glass/dark/widget-surface`, `glass/light/app-shell`, `glass/dark/app-shell`, `mac-core/window/surface`, `mac-core/window/apple-drop-shadow` | Background Blur/Drop/Inner Shadow와 Theme CSS 또는 캡처 출처 |
-| Layout Grid style | `grid/dashboard/compact-12col`, `grid/dashboard/wide-12col`, `grid/dashboard/mobile` | Frame size, columns, gutter, margin, 실제 grid 설정 파일 |
+| Effect style | `glass-light/widget-surface`, `glass-dark/widget-surface`, `glass-light/app-shell`, `glass-dark/app-shell`, `mac-core/window/surface`, `mac-core/window/apple-drop-shadow` | Background Blur/Drop/Inner Shadow와 Theme CSS 또는 캡처 출처 |
+| Layout Grid style | `base/dashboard/compact-12col`, `base/dashboard/wide-12col`, `base/dashboard/mobile` | Frame size, columns, gutter, margin, 실제 grid 설정 파일 |
 | Component        | `Widget/Frame`, `Widget/Calendar`, `Widget/Money`, `Control/Icon Button`, `Navigation/Workspace Item`                                          | TSX 경로와 CSS 경로                                 |
 | Screen frame     | `Theme/Glass Dark/Wide Dashboard/1440x1024`, `Theme/Pink Diary/Mobile Dashboard/402x874`                                                             | 구현/제안 구분, 상태, 테스트 조건                   |
 
@@ -99,7 +121,7 @@ Color Style 이름은 색상 종류를 뜻하는 `color`를 반복하지 않고 
 2. 기존 Spacing/Size Variables를 확인하고 코드 token 중 누락된 항목만 추가한다. Compact/Wide/Mobile 값이 실제로 다른 경우에만 분리한다.
 3. Text Style은 화면/역할/굵기별로 만든다. 이름은 `compact/widget/title/bold`처럼 Compact부터 시작하고, 폰트 메뉴에서 `Light`, `Regular`, `Medium`, `SemiBold`, `Bold` 등 실제 표시되는 weight 이름을 선택한다.
 4. Effect Style은 테마의 그림자와 blur를 저장한다. 아래 Effect 표에서 코드가 제공하는 앱 셸/위젯/패널 스타일을 만들고, 그림자의 Color HEX와 Opacity는 Figma 입력 필드에 각각 입력한다. 표면 Fill/gradient는 Color Style에 저장한다.
-5. Layout Grid Style은 프레임의 컬럼/행 grid 설정을 저장한다. 예: `grid/dashboard/compact-12col`, `grid/dashboard/wide-12col`. 이 스타일은 위젯 간격이나 내부 padding을 대신하지 않는다.
+5. Layout Grid Style은 프레임의 컬럼/행 grid 설정을 저장한다. 예: `base/dashboard/compact-12col`, `base/dashboard/wide-12col`. 이 스타일은 위젯 간격이나 내부 padding을 대신하지 않는다.
 6. Pixel Desk처럼 폰트가 다르면 해당 Text Style의 font family에 직접 지정한다. 폰트가 Figma에 설치되지 않았다면 대체 폰트가 적용될 수 있으므로 Description에 적는다.
 7. 기존 Text/Effect Styles를 코드값과 대조한다. blur/shadow 및 테마별 적용 위치에 더해, Theme CSS의 폰트와 적용 대상도 Description에 적는다.
 8. 버튼, 입력, icon slot, badge, empty state 등 Base Components를 먼저 재사용한다.
@@ -209,7 +231,7 @@ Figma에서는 Root를 세로 Auto Layout, Header를 좌우 정렬 가로 Auto L
 1. `Text styles`: 우선 Compact 기준부터 `compact/widget/title/bold`, `compact/widget/subtitle/medium`, `compact/section/title/bold`, `compact/control/regular` 순으로 만든다. 아래 표의 family/size/이름 있는 weight/line-height를 지정해 실제 Text Layer에 적용하고 Compact 화면에서 먼저 확인한다.
 2. Compact 스타일을 확인한 다음 Wide Text Styles(`wide/...`), 마지막으로 Mobile Text Styles(`mobile/...`)를 만든다. 각 화면의 표 값을 사용하고 Compact와 값이 다른 항목만 별도 스타일로 둔다.
 3. `Effect styles`: 아래 테마별 Effect 목록의 현재 코드 스타일을 저장한다. 하나의 Effect Style에 shadow가 여러 겹이면 Figma `Effects`에서 레이어를 각각 만들고, color와 opacity를 분리 입력한다. Background Blur도 동일한 Effect Style 안에 포함한다. 제안 스타일은 실제 코드 효과와 분리해 `proposal/` 이름을 사용한다.
-4. `Layout grid styles`: 먼저 `grid/dashboard/compact-12col`, 다음 `grid/dashboard/wide-12col`, 마지막 `grid/dashboard/mobile`을 만든다. 각 프레임에 맞는 grid type, columns/rows, gutter, margin을 설정한다. 이 스타일은 캔버스의 정렬 기준선이며 위젯 사이 여백을 설정하는 기능은 아니다.
+4. `Layout grid styles`: 먼저 `base/dashboard/compact-12col`, 다음 `base/dashboard/wide-12col`, 마지막 `base/dashboard/mobile`을 만든다. 각 프레임에 맞는 Columns/Rows, gutter, margin을 설정한다. 이 스타일은 캔버스의 정렬 기준선이며 위젯 사이 여백을 설정하는 기능은 아니다.
 5. `Color styles`: 단색은 하나의 Fill, gradient는 CSS token 하나당 한 Color Style로 저장한다. Style 이름은 `aurora/card-bg`, `glass-light/gd-inner-bg`, `base/foreground`처럼 테마/기능과 원본 코드명을 따른다. Gradient Style에는 전체 paint layer, 방향/각도, stop별 HEX/Opacity/위치를 한 번에 기록한다. `Figma Color Reference`의 Alias 행은 새 스타일이 아니라 기존 스타일 재사용을 뜻한다.
 6. 일반 간격, padding, radius는 Layout Grid Style에 넣지 않는다. `Layout` Collection의 Number Variable로 기록하고 실제 컴포넌트의 Auto Layout padding/gap에 적용한다.
 
@@ -277,12 +299,12 @@ Spacing primitive는 `--gd-space-*` 및 `--gd-ratio-*`이고, 모바일은 별�
 | `pastel/app-shell` | Background Blur `28`; Drop `X 0, Y 22, Blur 56, Spread -42, Color #3D3762, Opacity 28%`; Inner `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 78%` | `themes/pastel.css` `--gd-app-filter`, `--gd-app-shadow` |
 | `pastel/widget-surface` | Background Blur `16`; Drop `X 0, Y 14, Blur 36, Spread -30, Color #39335B, Opacity 30%`; Inner `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 78%` | `pastel.css` `--gd-surface-filter`, `--gd-surface-shadow` |
 | `pastel/inner-panel` | Inner `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 68%`; no drop shadow | `pastel.css` `--gd-widget-panel-shadow` |
-| `glass/light/app-shell` | Background Blur `40`; Drop `X 0, Y 34, Blur 110, Spread -72, Color #000000, Opacity 42%`; Inner `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 46%` | `themes/glass-light.css` `--gd-app-filter`, `--gd-app-shadow` |
-| `glass/light/widget-surface` | Background Blur `28`; Drop `X 0, Y 18, Blur 48, Spread 0, Color #141828, Opacity 14%`; Inner `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 48%` | `glass-light.css` `--gd-surface-filter`, `--gd-surface-shadow` |
-| `glass/light/app-shell/tauri` | Background Blur `30`; Drop `X 0, Y 18, Blur 46, Spread 0, Color #2C3656, Opacity 7%`; Inner `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 12%` | `glass-light.css` `html.desktop-transparent[data-theme="glass-light"] .app-shell-surface`; Tauri laptop shell override. `saturate(150%)`/`brightness(1.06)`은 Description에 기록 |
-| `glass/dark/app-shell` | Background Blur `40`; Drop `X 0, Y 44, Blur 130, Spread -72, Color #000000, Opacity 72%`; Inner `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 18%` | `themes/glass-dark.css` `--gd-app-filter`, `--gd-app-shadow` |
-| `glass/dark/widget-surface` | Background Blur `28`; Drop `X 0, Y 24, Blur 68, Spread 0, Color #000000, Opacity 36%`; Inner `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 18%` | `glass-dark.css` `--gd-surface-filter`, `--gd-surface-shadow` |
-| `glass/dark/app-shell/tauri` | Background Blur `46`; Drop `X 0, Y 28, Blur 80, Spread 0, Color #000000, Opacity 24%`; Inner 1 `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 16%`; Inner 2 `X 0, Y 0, Blur 0, Spread 1, Color #FFFFFF, Opacity 4%` | `glass-dark.css` `desktop-transparent` override; native transparent shell |
+| `glass-light/app-shell` | Background Blur `40`; Drop `X 0, Y 34, Blur 110, Spread -72, Color #000000, Opacity 42%`; Inner `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 46%` | `themes/glass-light.css` `--gd-app-filter`, `--gd-app-shadow` |
+| `glass-light/widget-surface` | Background Blur `28`; Drop `X 0, Y 18, Blur 48, Spread 0, Color #141828, Opacity 14%`; Inner `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 48%` | `glass-light.css` `--gd-surface-filter`, `--gd-surface-shadow` |
+| `glass-light/app-shell/tauri` | Background Blur `30`; Drop `X 0, Y 18, Blur 46, Spread 0, Color #2C3656, Opacity 7%`; Inner `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 12%` | `glass-light.css` `html.desktop-transparent[data-theme="glass-light"] .app-shell-surface`; Tauri laptop shell override. `saturate(150%)`/`brightness(1.06)`은 Description에 기록 |
+| `glass-dark/app-shell` | Background Blur `40`; Drop `X 0, Y 44, Blur 130, Spread -72, Color #000000, Opacity 72%`; Inner `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 18%` | `themes/glass-dark.css` `--gd-app-filter`, `--gd-app-shadow` |
+| `glass-dark/widget-surface` | Background Blur `28`; Drop `X 0, Y 24, Blur 68, Spread 0, Color #000000, Opacity 36%`; Inner `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 18%` | `glass-dark.css` `--gd-surface-filter`, `--gd-surface-shadow` |
+| `glass-dark/app-shell/tauri` | Background Blur `46`; Drop `X 0, Y 28, Blur 80, Spread 0, Color #000000, Opacity 24%`; Inner 1 `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 16%`; Inner 2 `X 0, Y 0, Blur 0, Spread 1, Color #FFFFFF, Opacity 4%` | `glass-dark.css` `desktop-transparent` override; native transparent shell |
 | `aurora/app-shell` | Background Blur `40`; Drop `X 0, Y 28, Blur 82, Spread 0, Color #02040C, Opacity 34%`; Inner `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 12%` | `themes/aurora.css` `--aurora-shell-shadow`, `--gd-app-filter` |
 | `aurora/widget-surface` | Background Blur `28`; Drop `X 0, Y 20, Blur 56, Spread 0, Color #02040C, Opacity 26%`; Inner `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 10%` | `aurora.css` `--aurora-card-shadow`, `--gd-surface-filter` |
 | `aurora/inner-panel` | Drop `X 0, Y 16, Blur 40, Spread -30, Color #000000, Opacity 38%`; Inner `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 8%` | `aurora.css` `--aurora-panel-shadow`; no separate panel backdrop blur token |
@@ -305,8 +327,8 @@ Spacing primitive는 `--gd-space-*` 및 `--gd-ratio-*`이고, 모바일은 별�
 
 | Effect Style 이름 | Figma 입력값 | 구분 / 적용 후보 |
 |---|---|---|
-| `proposal/effect/popover/elevation` | Drop `X 0, Y 8, Blur 24, Spread -8, Color #000000, Opacity 18%` | 제안값. 작은 메뉴·도구 설명 팝오버를 바탕 surface에서 구분할 때 |
-| `proposal/effect/focus/keyboard` | Drop `X 0, Y 0, Blur 0, Spread 2, Color #0A84FF, Opacity 55%` | 제안값. 키보드 focus 상태를 표시할 때. 실제 접근성 색상은 테마 대비 확인 후 구현 |
+| `proposal/popover/elevation` | Drop `X 0, Y 8, Blur 24, Spread -8, Color #000000, Opacity 18%` | 제안값. 작은 메뉴·도구 설명 팝오버를 바탕 surface에서 구분할 때 |
+| `proposal/focus/keyboard` | Drop `X 0, Y 0, Blur 0, Spread 2, Color #0A84FF, Opacity 55%` | 제안값. 키보드 focus 상태를 표시할 때. 실제 접근성 색상은 테마 대비 확인 후 구현 |
 
 ### Layout Grid Styles and Guides
 
@@ -314,11 +336,11 @@ Effect Style은 그림자/blur 같은 시각 효과를 저장하고, Layout Grid
 
 | Layout Grid Style 이름 | Figma Layout Grid 설정 | 기준 화면 / 코드 연결 |
 |---|---|---|
-| `grid/dashboard/compact-12col` | Columns, `12`, `Stretch`, gutter `8px`; 행 측정 단위 `40px`는 Figma grid가 아닌 참고용 Number Variable | `Compact Dashboard 720×540`; `src/components/grid/DashboardGrid.tsx`의 `GRID_COLUMNS`, `GRID_SETTINGS.laptop` |
-| `grid/dashboard/wide-12col` | Columns, `12`, `Stretch`, gutter `24px`; 행 간격 `12px`는 Figma grid가 아닌 참고용 Number Variable | `Wide Dashboard 1440×1024`; `DashboardGrid.tsx`의 `GRID_COLUMNS`와 column-gutter 계산, `src/styles/layout-tokens.css`의 `--gd-dashboard-gutter-x-*`, `--gd-widget-outer-gap` |
-| `grid/dashboard/mobile` | 화면 프레임에서 필요한 정렬용 Columns grid를 직접 적용한다. 열 수·gutter는 현재 코드에서 공통 고정값으로 정의하지 않으므로 프로젝트의 실제 모바일 화면 배치에 맞춰 설정하고 Description에 기록한다. | `Mobile Dashboard 402×874`; `src/components/layout/MobileLayout.tsx`, `src/styles/mobile-shared-layout.css` |
+| `base/dashboard/compact-12col` | Columns, `12`, `Stretch`, gutter `8px`; 행 측정 단위 `40px`는 Figma grid가 아닌 참고용 Number Variable | `Compact Dashboard 720×540`; `src/components/grid/DashboardGrid.tsx`의 `GRID_COLUMNS`, `GRID_SETTINGS.laptop` |
+| `base/dashboard/wide-12col` | Columns, `12`, `Stretch`, gutter `24px`; 행 간격 `12px`는 Figma grid가 아닌 참고용 Number Variable | `Wide Dashboard 1440×1024`; `DashboardGrid.tsx`의 `GRID_COLUMNS`와 column-gutter 계산, `src/styles/layout-tokens.css`의 `--gd-dashboard-gutter-x-*`, `--gd-widget-outer-gap` |
+| `base/dashboard/mobile` | 화면 프레임에서 필요한 정렬용 Columns grid를 직접 적용한다. 열 수·gutter는 현재 코드에서 공통 고정값으로 정의하지 않으므로 프로젝트의 실제 모바일 화면 배치에 맞춰 설정하고 Description에 기록한다. | `Mobile Dashboard 402×874`; `src/components/layout/MobileLayout.tsx`, `src/styles/mobile-shared-layout.css` |
 
-Figma에서 만드는 순서: 기준 Frame을 선택하고 오른쪽 `Layout grid`의 `+`를 누른다. grid 종류를 `Columns`로 바꾸고 위 표의 수와 `Stretch`를 입력한 다음, Layout grid 스타일 메뉴에서 `Create style`을 선택해 표의 이름으로 저장한다. 이름은 `grid/dashboard/...`로 통일한다. 행 단위나 카드 사이 간격을 표시하고 싶다면 별도의 `Rows` grid를 추가하되, 이를 실제 CSS spacing으로 오해하지 않도록 스타일 설명에 `visual guide only`라고 적는다. 실제 여백·padding은 `Layout` Collection의 Number Variable과 위젯 Auto Layout에 적용한다.
+Figma에서 만드는 순서: 기준 Frame을 선택하고 오른쪽 `Layout grid`의 `+`를 누른다. grid 종류를 `Columns`로 바꾸고 위 표의 수와 `Stretch`를 입력한 다음, Layout grid 스타일 메뉴에서 `Create style`을 선택해 표의 이름으로 저장한다. 이름은 `base/dashboard/...`로 통일한다. 행 단위나 카드 사이 간격을 표시하고 싶다면 별도의 `Rows` grid를 추가하되, 이를 실제 CSS spacing으로 오해하지 않도록 스타일 설명에 `visual guide only`라고 적는다. 실제 여백·padding은 `Layout` Collection의 Number Variable과 위젯 Auto Layout에 적용한다.
 
 Weight는 숫자 대신 Figma Pretendard 폰트 메뉴에 표시되는 이름으로 선택한다. 코드 weight `700`은 `Bold`에 대응한다. 코드의 `550`은 정적 폰트에 정확한 명칭/굵기가 없을 수 있으므로 설치된 Pretendard에서 `Medium`을 우선 선택해 시각적으로 확인한다. 이때 Figma 스타일 이름과 선택값은 `Medium`으로 두고, 코드 출처는 Description의 CSS token으로 추적한다.
 

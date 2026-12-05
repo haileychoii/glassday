@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { font: 13px Inter, sans-serif; margin: 18px; color: var(--figma-color-text); }
+      h1 { font-size: 16px; margin: 0 0 8px; }
+      p { line-height: 1.5; color: var(--figma-color-text-secondary); }
+      button, input { font: inherit; }
+      button { border: 0; border-radius: 6px; padding: 9px 12px; background: var(--figma-color-bg-brand); color: white; cursor: pointer; }
+      button:disabled { opacity: .5; cursor: wait; }
+      input[type="text"] { box-sizing: border-box; width: 100%; padding: 8px; border: 1px solid var(--figma-color-border); border-radius: 5px; }
+      #status { white-space: pre-wrap; padding: 10px; background: var(--figma-color-bg-secondary); border-radius: 6px; min-height: 52px; }
+      .note { font-size: 11px; }
+      label { display: block; margin: 12px 0 5px; }
+    </style>
+  </head>
+  <body>
+    <h1>Glassday Figma Styles</h1>
+    <p>색상, 효과, 텍스트, 레이아웃 그리드 스타일을 현재 파일에 추가합니다. 동일한 이름은 덮어쓰지 않습니다.</p>
+    <label for="font">Text Style 글꼴</label>
+    <input id="font" type="text" value="Pretendard" />
+    <label for="file">스타일 데이터</label>
+    <input id="file" type="file" accept="application/json,.json" />
+    <p><button id="import" disabled>스타일 가져오기</button></p>
+    <div id="status">먼저 styles.json을 선택해 주세요.</div>
+    <p class="note">단색/단일 선형 gradient, Effect, Text, 고정값이 정의된 Layout Grid를 지원합니다. 기존 이름의 스타일은 보존됩니다.</p>
+    <script>
+      const input = document.querySelector("#file");
+      const button = document.querySelector("#import");
+      const status = document.querySelector("#status");
+      const font = document.querySelector("#font");
+      let data;
+
+      input.addEventListener("change", async () => {
+        button.disabled = true;
+        try {
+          data = JSON.parse(await input.files[0].text());
+          const counts = ["colorStyles", "effectStyles", "textStyles", "layoutStyles"]
+            .map((key) => key.replace("Styles", "") + ": " + (data[key]?.length ?? 0)).join(" / ");
+          status.textContent = counts + "\n가져오기 제외 항목: " + (data.skipped?.length ?? 0);
+          button.disabled = false;
+        } catch (error) {
+          data = null;
+          status.textContent = "JSON을 읽지 못했습니다: " + error;
+        }
+      });
+
+      button.addEventListener("click", () => {
+        button.disabled = true;
+        status.textContent = "스타일을 생성하고 있습니다...";
+        parent.postMessage({ pluginMessage: { type: "import-styles", data, fontFamily: font.value } }, "*");
+      });
+
+      window.onmessage = (event) => {
+        const result = event.data.pluginMessage?.result;
+        if (!result) return;
+        const summary = ["Color", "Effect", "Text", "Layout"]
+          .map((key) => key + ": " + result.created[key] + " 생성, " + result.existing[key] + " 기존").join("\n");
+        const errors = result.errors.length ? "\n오류 " + result.errors.length + "개:\n" + result.errors.slice(0, 12).join("\n") : "";
+        status.textContent = "완료\n" + summary + "\n가이드상 제외: " + result.skipped.length + "개" + errors;
+        button.disabled = false;
+      };
+    </script>
+  </body>
+</html>
