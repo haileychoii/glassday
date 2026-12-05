@@ -867,6 +867,10 @@
 .money-transaction-mark {
   width: 7px;
   height: 30px;
+  /* Reuse the shared control radius so category color accents match the
+     rounded transaction rows; Pixel Desk keeps its square token at zero.
+     거래 행 안의 색상 표시는 공통 모서리 토큰을 사용하고, Pixel Desk의 각진 스타일은 유지합니다. */
+  border-radius: var(--gd-radius-control);
 }
 
 .money-transaction-copy {
