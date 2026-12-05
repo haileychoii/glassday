@@ -88,11 +88,11 @@ npm run dev
 The always-available laptop preview is served by a separate Vercel project. Its isolated deployment
 branch keeps preview updates away from the existing production project:
 
-**https://glassday-mobile-preview-git-laptop-ui-preview-junhee-choi-s-projects.vercel.app/mobile-preview.html**
+**https://glassday-mobile-preview.vercel.app/mobile-preview.html**
 
 Open that page on the laptop to see the latest `laptop-ui-preview` deployment inside an iPhone 17-sized
-frame. Push the reviewed `laptop-ui` commits to `laptop-ui-preview` to update the preview; use
-**미리보기 새로고침** after a deployment finishes. The
+frame. Push reviewed commits to the isolated branch with `git push origin HEAD:laptop-ui-preview` to
+update the preview; use **미리보기 새로고침** after a deployment finishes. The
 **Production** tab shows the current production URL. In branch mode, turn on **Hover CSS class** and
 point at an element to see its tag and classes. Browser security prevents the tool from inspecting
 elements inside the cross-origin Production page.
