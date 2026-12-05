@@ -27,10 +27,11 @@
 
       body {
         min-width: 320px;
-        min-height: 480px;
+        min-height: 100vh;
         display: grid;
-        grid-template-rows: auto minmax(0, 1fr);
-        overflow: hidden;
+        grid-template-rows: auto minmax(600px, 1fr);
+        overflow-x: hidden;
+        overflow-y: auto;
         color: var(--text);
         background:
           radial-gradient(ellipse at 50% 100%, #282d3b 0, transparent 50%),
