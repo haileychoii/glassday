@@ -108,7 +108,7 @@
 
       .url-input:focus { border-color: #778bd0; }
       .icon-button, .open-button { padding: 0 10px; border: 1px solid var(--stroke); background: var(--panel-raised); }
-      .icon-button { border-radius: 0 9px 9px 0; }
+      .icon-button { min-width: 48px; flex: none; padding: 0 8px; border-radius: 0 9px 9px 0; font-size: 10px; font-weight: 650; white-space: nowrap; }
       .open-button { flex: none; color: var(--text); font-size: 11px; }
       button:hover { color: var(--text); border-color: #66728a; }
 
@@ -168,8 +168,15 @@
         transform: translateX(-50%);
         border-radius: 20px;
         background: #090b10;
-        pointer-events: none;
+        border: 0;
+        padding: 0;
+        cursor: grab;
+        pointer-events: auto;
+        touch-action: none;
+        user-select: none;
       }
+
+      .viewport-mark:active { cursor: grabbing; }
 
       .home-indicator {
         position: absolute;
@@ -249,19 +256,19 @@
 
       <div class="toolbar-controls">
         <div class="mode-tabs" role="group" aria-label="미리보기 버전">
-          <button class="mode-button" type="button" data-mode="local" aria-pressed="true">Branch preview</button>
-          <button class="mode-button" type="button" data-mode="production" aria-pressed="false">Production</button>
+          <button class="mode-button" type="button" data-mode="local" aria-pressed="true" title="laptop-ui 브랜치의 최신 Vercel 배포 화면">Branch preview</button>
+          <button class="mode-button" type="button" data-mode="production" aria-pressed="false" title="현재 실제 사용자에게 제공 중인 서비스 화면">Production</button>
         </div>
         <label class="url-wrap" aria-label="Production URL">
           <input id="production-url" class="url-input" type="url" spellcheck="false" placeholder="Production URL" />
-          <button id="save-url" class="icon-button" type="button" title="Production URL 저장">Use URL</button>
+          <button id="save-url" class="icon-button" type="button" title="Production 주소 적용">적용</button>
         </label>
         <button id="refresh-preview" class="open-button" type="button">미리보기 새로고침</button>
         <button id="open-production" class="open-button" type="button">새 탭에서 열기 ↗</button>
       </div>
 
       <div class="tool-options">
-        <label class="inspect-toggle"><input id="inspect-toggle" type="checkbox" checked /> Hover CSS class</label>
+          <label class="inspect-toggle"><input id="inspect-toggle" type="checkbox" checked /> Hover CSS class</label>
         <span id="source-status" class="source-status" role="status">laptop-ui branch preview</span>
       </div>
     </header>
@@ -280,7 +287,7 @@
           height="874"
           allow="clipboard-read; clipboard-write"
         ></iframe>
-        <div class="viewport-mark" aria-hidden="true"></div>
+        <button id="phone-drag-handle" class="viewport-mark" type="button" aria-label="아이폰 미리보기 드래그" title="여기를 잡고 아이폰 화면을 이동하세요"></button>
         <div class="home-indicator" aria-hidden="true"></div>
         <div class="frame-overlay" aria-hidden="true">
           <div id="highlight" class="highlight"></div>
@@ -302,10 +309,13 @@
         const inspectToggle = document.getElementById("inspect-toggle");
         const highlight = document.getElementById("highlight");
         const inspectorLabel = document.getElementById("inspector-label");
+        const dragHandle = document.getElementById("phone-drag-handle");
         const modeButtons = [...document.querySelectorAll("[data-mode]")];
         let activeMode = "local";
         let scale = 1;
         let inspectionReady = false;
+        let phoneOffset = { x: 0, y: 0 };
+        let dragPointer = null;
 
         // Keep an editable Production address on this computer only.
         // Production 주소는 이 브라우저의 로컬 저장소에만 보관한다.
@@ -316,6 +326,20 @@
           const availableHeight = Math.max(240, stage.clientHeight - 32);
           scale = Math.min(1, availableWidth / 420, availableHeight / 900);
           shell.style.transform = `translate(-50%, -50%) scale(${scale})`;
+          setPhoneOffset(phoneOffset.x, phoneOffset.y);
+        }
+
+        // KO: 축소 비율을 반영해 아이폰 외곽이 프리뷰 영역 안에 머물도록 이동 범위를 제한한다.
+        // EN: Clamp the drag offset so the scaled phone frame stays inside the preview stage.
+        function setPhoneOffset(x, y) {
+          const maxX = Math.max(0, (stage.clientWidth - 420 * scale) / 2 - 8);
+          const maxY = Math.max(0, (stage.clientHeight - 900 * scale) / 2 - 8);
+          phoneOffset = {
+            x: Math.max(-maxX, Math.min(maxX, x)),
+            y: Math.max(-maxY, Math.min(maxY, y)),
+          };
+          shell.style.left = `calc(50% + ${phoneOffset.x}px)`;
+          shell.style.top = `calc(50% + ${phoneOffset.y}px)`;
         }
 
         function getProductionUrl() {
@@ -348,7 +372,7 @@
 
           if (mode === "local") {
             frame.src = "/";
-            setSourceStatus("laptop-ui branch preview · 새 배포는 새로고침으로 반영");
+            setSourceStatus("laptop-ui 최신 배포 · CSS 확인 가능");
             emptyState.hidden = true;
             frame.hidden = false;
             shell.hidden = false;
@@ -365,7 +389,7 @@
           }
 
           frame.src = url;
-          setSourceStatus("Production preview · CSS inspector는 로컬 모드 전용");
+          setSourceStatus("실제 서비스 모바일 화면 · CSS 검사는 Branch preview에서 가능");
           inspectToggle.checked = false;
           inspectToggle.disabled = true;
         }
@@ -429,8 +453,10 @@
             const doc = frame.contentDocument;
             if (!doc || !doc.documentElement) throw new Error("Local app did not load");
             inspectionReady = true;
-            setSourceStatus("laptop-ui branch preview · hover to inspect CSS classes");
-            doc.addEventListener("mouseover", (event) => {
+            setSourceStatus("laptop-ui 최신 배포 · 요소에 올려 CSS 확인");
+            // KO: 캡처 단계의 pointerover로 현재 마우스가 가리키는 React 요소를 놓치지 않는다.
+            // EN: Capture pointerover so the inspector follows the element under the cursor.
+            doc.addEventListener("pointerover", (event) => {
               // Elements come from the iframe's JavaScript realm, so inspect
               // nodeType instead of `instanceof Element` across the frame boundary.
               const target = event.target;
@@ -438,7 +464,7 @@
                 showElement(target);
               }
             }, true);
-            doc.addEventListener("mouseout", (event) => {
+            doc.addEventListener("pointerout", (event) => {
               const nextTarget = event.relatedTarget;
               if (!nextTarget || nextTarget === doc.body || nextTarget === doc.documentElement || nextTarget.nodeType !== 1) {
                 hideInspector();
@@ -450,6 +476,34 @@
         }
 
         modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+        // KO: 노치 손잡이에서 드래그를 시작해 화면 속 버튼·스크롤 조작은 그대로 둔다.
+        // EN: Start dragging from the notch handle, leaving the app controls free to work.
+        dragHandle.addEventListener("pointerdown", (event) => {
+          if (event.pointerType === "mouse" && event.button !== 0) return;
+          event.preventDefault();
+          dragPointer = {
+            id: event.pointerId,
+            startX: event.clientX,
+            startY: event.clientY,
+            offsetX: phoneOffset.x,
+            offsetY: phoneOffset.y,
+          };
+          dragHandle.setPointerCapture(event.pointerId);
+        });
+        dragHandle.addEventListener("pointermove", (event) => {
+          if (!dragPointer || dragPointer.id !== event.pointerId) return;
+          setPhoneOffset(
+            dragPointer.offsetX + event.clientX - dragPointer.startX,
+            dragPointer.offsetY + event.clientY - dragPointer.startY,
+          );
+        });
+        const stopPhoneDrag = (event) => {
+          if (!dragPointer || dragPointer.id !== event.pointerId) return;
+          dragPointer = null;
+          if (dragHandle.hasPointerCapture(event.pointerId)) dragHandle.releasePointerCapture(event.pointerId);
+        };
+        dragHandle.addEventListener("pointerup", stopPhoneDrag);
+        dragHandle.addEventListener("pointercancel", stopPhoneDrag);
         document.getElementById("save-url").addEventListener("click", storeProductionUrl);
         document.getElementById("refresh-preview").addEventListener("click", () => {
           if (activeMode === "local") {
