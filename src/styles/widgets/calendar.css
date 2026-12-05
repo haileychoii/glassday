@@ -162,14 +162,16 @@
 }
 
 .calendar-event-title {
-  font-size: 13px;
+  font-size: var(--gd-widget-item-font-size);
+  line-height: var(--gd-widget-item-line-height);
   font-weight: 700;
   color: hsl(var(--foreground) / 0.86);
 }
 
 .calendar-event-time {
-  margin-top: 4px;
-  font-size: 11px;
+  margin-top: var(--gd-widget-item-copy-gap);
+  font-size: var(--gd-widget-meta-font-size);
+  line-height: var(--gd-widget-meta-line-height);
   color: hsl(var(--foreground) / 0.5);
 }
 
@@ -1591,7 +1593,7 @@ body.theme-pastel .calendar-month-day-cell {
 
 /* hover */
 .calendar-view-button:hover {
-  color: hsl(246 28% 18% / 0.88) !important;
+  color: var(--gd-widget-item-ink) !important;
   background: hsl(0 0% 100% / 0.32) !important;
 }
 
@@ -1643,8 +1645,7 @@ body.theme-pastel .calendar-month-day-cell {
 
 /* 이벤트 시간 */
 .calendar-event-time {
-  color: hsl(246 18% 34% / 0.68) !important;
-  font-size: 12px !important;
+  color: var(--gd-widget-meta-ink) !important;
   font-weight: 700 !important;
 }
 

@@ -230,8 +230,12 @@
   background: hsl(var(--muted) / 0.54);
 }
 
+.money-transaction-copy strong {
+  color: var(--gd-widget-item-ink);
+}
+
 .money-transaction-copy span {
-  color: hsl(var(--muted-foreground) / 0.72);
+  color: var(--gd-widget-meta-ink);
 }
 
 .money-transaction-tags {

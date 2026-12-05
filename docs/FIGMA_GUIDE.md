@@ -489,6 +489,26 @@ CSS 적용 순서를 확인해야 할 때는 `src/styles/index.css`를 본다. �
 - [ ] 편집/빈 상태/hover/focus/overflow 등 Figma 상태가 실제 코드 지원 범위와 일치한다.
 - [ ] Figma 제안과 현재 구현이 구분되어 있고, 코드 경로/미결 사항이 handoff에 기록됐다.
 
+## 위젯을 직접 고칠 때 / Editing a widget
+
+| 바꿀 것 / Figma | 값을 정하는 곳 / Source | 연결 / Consumer |
+| --- | --- | --- |
+| Dashboard → 컬럼, 카드 간격, 양옆 바깥 여백 | `layout-tokens.css`의 대시보드 gutter 변수와 `--gd-widget-outer-gap`, 모바일의 `--gd-mobile-page-gutter`와 `--gd-mobile-widget-gap` | 데스크톱은 `DashboardGrid.tsx`가 숫자 grid 값을 읽는다. 모바일은 `mobile-shared-layout.css`의 `.mobile-dashboard`가 그리드에 적용한다. / The dashboard owns spacing outside the cards. |
+| Widget/Frame → 크기와 스크롤 | 데스크톱은 `DashboardGrid.tsx`의 rowHeight와 저장된 span, 모바일은 `layout-tokens.css`의 min body 및 long/timer height와 `mobile-shared-layout.css`의 슬롯 규칙 | `WidgetSlot.tsx` → `.widget-instance-root` → `GlassCard.tsx`. 일반 모바일 카드는 내용에 맞춰 늘어나며 Memo·Journal·Timer는 내부 스크롤이나 고정 영역 때문에 별도 높이 정책을 쓴다. / Slot height controls when the frame grows or scrolls. |
+| Widget/Frame → 모서리 | `widget-radius-rules.css`의 widget, card, control 토큰 | 외곽 Frame → 내부 Panel → Control 순서. Pixel Desk는 이 모서리 토큰들이 모두 0이다. / Keep Pixel Desk's radius at zero. |
+| Widget/Frame → 제목줄과 본문 시작 위치 | `layout-tokens.css`의 아이콘·제목·부제·패딩 토큰. 모바일 본문 시작값은 `--gd-mobile-widget-content-top` (8px) | `GlassCard.tsx`의 `widget-frame__*` 슬롯을 `widget-system.css`와 `mobile-shared-layout.css`가 배치한다. Compact 값은 `compact-dashboard-density.css`에서 조절한다. / Put the inset on the body wrapper once. |
+| Widget/Frame → Actions | `--gd-widget-action-size`, `--gd-widget-action-gap`, `--gd-widget-action-glyph` | Memo·Calendar·Money의 `.widget-frame__action-group`과 `GlassCard.tsx`의 액션 슬롯은 같은 규격을 쓴다. Figma에서 한 줄 Auto Layout으로 배치한다. 기본 32px, Compact 25px, 모바일 40–44px. / Change the button count in TSX and the dimensions in the shared tokens. |
+| Widget/Section, Widget/Item, Widget/Meta | `--gd-section-title-size`, `--gd-widget-item-font-size`, `--gd-widget-meta-font-size`와 대응 line-height | Calendar 일정, Career 회사/직무, Money 거래, Today Focus 요약이 Item/Meta를 쓴다. / Choose by the role of the text, such as item title or date. |
+| Theme → Frame, Panel, Control, text 및 효과 | `base.css`의 기본 의미 토큰과 `themes/*.css`의 테마 값. 헤더 재질은 `widget-header-surfaces.css` | Frame은 `--gd-widget-frame-bg`와 surface 효과, 내부 섹션은 `--gd-widget-panel-*`, 조작 요소는 `--gd-widget-control-*`. 텍스트는 item/meta ink. / Use theme roles for fill and effects. Category and status accents are data roles. |
+
+개별 위젯 CSS에서는 본문 안의 목록·차트·폼 배치와 스크롤을 조절한다. 항목 간격이나 글씨는 위 표의 역할 토큰을 재사용한다. 헤더에 아이콘 버튼을 추가할 때는 TSX에서 `aria-label`을 넣고, 클릭 상태가 지속되는 버튼에는 `aria-pressed` 또는 `aria-expanded`를 연결한다. / A widget owns its content layout and action labels. Shared CSS owns the action geometry.
+
+### 값이 안 먹을 때 / Debugging the cascade
+
+1. 모바일 미리보기의 Hover CSS로 클래스 이름을 확인한다. 개발자 도구에서는 실제 버튼이나 본문을 선택하고 **Computed**에서 `width`, `height`, `gap`, `padding-block-start` 또는 `border-radius`를 펼쳐 이기는 선언을 찾는다. / Inspect the actual element and expand the computed property to see its source.
+2. Memo의 네 버튼을 비교할 때 SVG의 크기와 버튼 바깥 상자의 크기를 각각 비교한다. 바깥 상자는 `--gd-widget-action-size`, SVG는 `--gd-widget-action-glyph`에서 온다. / Compare button boxes separately from icon boxes.
+3. 여백 문제는 경계로 구분한다. 카드 밖은 Dashboard, 제목 아래 카드 안은 Frame body, 본문 항목 사이는 해당 위젯의 content layout에서 바꾼다. / Fix spacing at the layer that owns it.
+
 ## 관련 문서
 
 - [UI Architecture](UI_ARCHITECTURE.md): 파일 연결과 위젯별 구조

@@ -188,7 +188,7 @@
 .today-focus-memo > div {
   min-width: 0;
   display: grid;
-  gap: 3px;
+  gap: var(--gd-widget-item-copy-gap);
 }
 
 .today-focus-mini-item strong,
@@ -196,8 +196,8 @@
 .today-focus-memo strong {
   min-width: 0;
   overflow: hidden;
-  font-size: 12px;
-  line-height: 1.25;
+  font-size: var(--gd-widget-item-font-size);
+  line-height: var(--gd-widget-item-line-height);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -207,9 +207,9 @@
 .today-focus-memo span {
   min-width: 0;
   overflow: hidden;
-  color: hsl(var(--muted-foreground));
-  font-size: 11px;
-  line-height: 1.3;
+  color: var(--gd-widget-meta-ink);
+  font-size: var(--gd-widget-meta-font-size);
+  line-height: var(--gd-widget-meta-line-height);
   text-overflow: ellipsis;
   white-space: nowrap;
 }

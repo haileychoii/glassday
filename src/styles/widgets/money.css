@@ -870,7 +870,7 @@
 .money-transaction-copy {
   min-width: 0;
   display: grid;
-  gap: 2px;
+  gap: var(--gd-widget-item-copy-gap);
 }
 
 .money-transaction-copy strong {
@@ -878,7 +878,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 12px;
+  font-size: var(--gd-widget-item-font-size);
+  line-height: var(--gd-widget-item-line-height);
   font-weight: 900;
 }
 
@@ -887,9 +888,9 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 10.5px;
+  font-size: var(--gd-widget-meta-font-size);
+  line-height: var(--gd-widget-meta-line-height);
   font-weight: 700;
-  color: hsl(var(--muted-foreground) / 0.72);
 }
 
 .money-transaction-tags {

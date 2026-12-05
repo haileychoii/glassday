@@ -60,6 +60,15 @@
   --gd-widget-control-bg: var(--gd-control-bg);
   --gd-widget-control-border: var(--gd-control-border);
   --gd-widget-control-active-bg: var(--gd-control-active-bg);
+  /* Theme roles / 테마의 위젯 색상 역할. See docs/FIGMA_GUIDE.md.
+     Frame is the outer widget, Panel is a content section or row inside it,
+     and Control is an interactive surface. Use the matching foreground role
+     for primary and secondary text. Semantic data colors can be supplied by
+     the item itself (e.g. Money category), never by its layout selector.
+     Frame은 위젯 외곽, Panel은 내부 섹션, Control은 조작 요소입니다.
+     항목명과 보조 글씨는 아래 색상 토큰을 쓰고 데이터 색은 항목에서 받습니다. */
+  --gd-widget-item-ink: hsl(var(--foreground));
+  --gd-widget-meta-ink: hsl(var(--muted-foreground));
 
   --glassday-app-font:
     Pretendard,
