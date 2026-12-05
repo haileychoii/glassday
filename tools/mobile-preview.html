@@ -232,7 +232,19 @@
         pointer-events: none;
       }
 
-      .frame-overlay { position: absolute; z-index: 5; inset: 8px; pointer-events: none; }
+      /* Put inspector graphics on the laptop-sized stage so class labels stay outside the phone.
+         검사 그래픽은 아이폰 바깥 프리뷰 영역에 그려 hover 이름표가 화면을 가리지 않게 합니다. */
+      .frame-overlay { position: absolute; z-index: 5; inset: 0; pointer-events: none; overflow: visible; }
+      .inspector-connector { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+      .inspector-connector path {
+        fill: none;
+        stroke: #ffcc66;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        filter: drop-shadow(0 0 4px rgb(255 204 102 / 0.7));
+      }
+      .inspector-connector circle { fill: #ffcc66; stroke: #17191f; stroke-width: 1.5; }
       .highlight {
         position: absolute;
         display: none;
@@ -245,15 +257,17 @@
       .inspector-label {
         position: absolute;
         display: none;
-        max-width: min(380px, calc(100vw - 24px));
-        padding: 7px 9px;
+        width: max-content;
+        max-width: min(260px, calc(100vw - 24px));
+        padding: 8px 10px;
         border: 1px solid #5d6573;
         border-radius: 7px;
         color: #f8f4e8;
         background: rgb(18 20 25 / 0.96);
         box-shadow: 0 8px 24px rgb(0 0 0 / 0.34);
         overflow-wrap: anywhere;
-        font: 11px/1.45 Consolas, "SFMono-Regular", monospace;
+        font: 12px/1.45 Consolas, "SFMono-Regular", monospace;
+        z-index: 2;
       }
 
       .inspector-label b { display: block; margin-bottom: 3px; color: #ffd889; font-weight: 700; }
@@ -343,10 +357,14 @@
         ></iframe>
         <button id="phone-drag-handle" class="viewport-mark" type="button" aria-label="아이폰 미리보기 드래그" title="여기를 잡고 아이폰 화면을 이동하세요"></button>
         <div class="home-indicator" aria-hidden="true"></div>
-        <div class="frame-overlay" aria-hidden="true">
-          <div id="highlight" class="highlight"></div>
-          <div id="inspector-label" class="inspector-label"></div>
-        </div>
+      </div>
+      <div class="frame-overlay" aria-hidden="true" data-codex-inspector>
+        <svg class="inspector-connector" aria-hidden="true">
+          <path id="inspector-connector-path"></path>
+          <circle id="inspector-connector-dot" r="3"></circle>
+        </svg>
+        <div id="highlight" class="highlight"></div>
+        <div id="inspector-label" class="inspector-label"></div>
       </div>
     </main>
 
@@ -363,6 +381,8 @@
         const inspectToggle = document.getElementById("inspect-toggle");
         const highlight = document.getElementById("highlight");
         const inspectorLabel = document.getElementById("inspector-label");
+        const inspectorConnectorPath = document.getElementById("inspector-connector-path");
+        const inspectorConnectorDot = document.getElementById("inspector-connector-dot");
         const dragHandle = document.getElementById("phone-drag-handle");
         const zoomLevel = document.getElementById("zoom-level");
         const toolbar = document.querySelector(".toolbar");
@@ -426,6 +446,8 @@
         function hideInspector() {
           highlight.style.display = "none";
           inspectorLabel.style.display = "none";
+          inspectorConnectorPath.setAttribute("d", "");
+          inspectorConnectorDot.style.display = "none";
         }
 
         function setMode(mode) {
@@ -487,6 +509,7 @@
           if (!inspectionReady || !inspectToggle.checked || activeMode !== "local") return;
           const frameRect = frame.getBoundingClientRect();
           const stageRect = stage.getBoundingClientRect();
+          const shellRect = shell.getBoundingClientRect();
           const elementRect = element.getBoundingClientRect();
           const left = frameRect.left - stageRect.left + elementRect.left * scale;
           const top = frameRect.top - stageRect.top + elementRect.top * scale;
@@ -505,10 +528,35 @@
 
           const labelWidth = inspectorLabel.offsetWidth;
           const labelHeight = inspectorLabel.offsetHeight;
-          const labelLeft = Math.max(0, Math.min(stage.clientWidth - labelWidth, left));
-          const labelTop = top - labelHeight - 6 >= 0 ? top - labelHeight - 6 : Math.min(stage.clientHeight - labelHeight, top + height + 6);
+          const shellLeft = shellRect.left - stageRect.left;
+          const shellRight = shellRect.right - stageRect.left;
+          const rightSpace = stage.clientWidth - shellRight;
+          const leftSpace = shellLeft;
+          const gutter = 14;
+          const calloutOnRight = rightSpace >= labelWidth + gutter || leftSpace < labelWidth + gutter;
+          const unclampedLabelLeft = calloutOnRight
+            ? shellRight + gutter
+            : shellLeft - labelWidth - gutter;
+          const labelLeft = Math.max(8, Math.min(stage.clientWidth - labelWidth - 8, unclampedLabelLeft));
+          const targetCenterY = top + height / 2;
+          const labelTop = Math.max(8, Math.min(stage.clientHeight - labelHeight - 8, targetCenterY - labelHeight / 2));
+          const labelCenterY = labelTop + labelHeight / 2;
           inspectorLabel.style.left = `${labelLeft}px`;
-          inspectorLabel.style.top = `${Math.max(0, labelTop)}px`;
+          inspectorLabel.style.top = `${labelTop}px`;
+
+          // Route an elbow leader from the exact target edge, around the phone bezel,
+          // to the outside callout instead of covering the mobile screen with its label.
+          // hover 대상에서 폰 테두리 바깥을 돌아 이름표까지 연결선을 이어 줍니다.
+          const targetX = calloutOnRight ? left + width : left;
+          const routeX = calloutOnRight ? shellRight + 7 : shellLeft - 7;
+          const labelEdgeX = calloutOnRight ? labelLeft : labelLeft + labelWidth;
+          inspectorConnectorPath.setAttribute(
+            "d",
+            `M ${targetX} ${targetCenterY} L ${routeX} ${targetCenterY} L ${routeX} ${labelCenterY} L ${labelEdgeX} ${labelCenterY}`
+          );
+          inspectorConnectorDot.setAttribute("cx", String(targetX));
+          inspectorConnectorDot.setAttribute("cy", String(targetCenterY));
+          inspectorConnectorDot.style.display = "block";
         }
 
         // The local iframe shares this origin, so its live DOM can be inspected.
