@@ -1367,7 +1367,9 @@ body:has(.mobile-layout) .tab-action-toast {
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-task-input {
     min-width: 0;
     color: hsl(var(--foreground) / 0.94);
-    font-size: 10px !important;
+    /* Keep Focus task labels readable while reducing the oversized phone text.
+       모바일 Focus 할 일 글자는 읽기 쉽게 유지하면서 지나치게 큰 표시만 줄인다. */
+    font-size: 9px !important;
     line-height: 1.4;
   }
 
@@ -1402,6 +1404,47 @@ body:has(.mobile-layout) .tab-action-toast {
     gap: var(--gd-mobile-control-gap);
   }
 
+  /* Calendar titles may wrap on narrow phones instead of being cut off.
+     좁은 모바일 화면에서 Calendar 일정명이 잘리지 않도록 두 줄까지 허용한다. */
+  body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"]
+    .today-focus-grid > .today-focus-section:first-child .today-focus-mini-item {
+    min-height: 40px;
+    align-items: flex-start;
+    border-radius: 12px;
+  }
+
+  body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"]
+    .today-focus-grid > .today-focus-section:first-child .today-focus-mini-item strong {
+    display: -webkit-box;
+    overflow: hidden;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  /* Career company and team labels use two lines so long names stay visible.
+     긴 회사명과 부서명이 잘리지 않도록 두 줄까지 표시한다. */
+  body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-career-item {
+    min-height: 42px;
+    align-items: center;
+    border-radius: 12px;
+  }
+
+  body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-career-item > div {
+    overflow: visible;
+  }
+
+  body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-career-item strong,
+  body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-career-item span {
+    display: -webkit-box;
+    overflow: hidden;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] :is(.today-focus-mini-item strong, .today-focus-career-item strong, .today-focus-memo strong) {
     font-size: 10px;
     line-height: 1.2;
@@ -1421,6 +1464,9 @@ body:has(.mobile-layout) .tab-action-toast {
     min-height: 48px;
     padding: 7px 8px;
     gap: 7px;
+    /* The empty memo should match the rounded mobile rows around it.
+       빈 메모 카드도 주변 모바일 행처럼 둥근 모서리로 맞춘다. */
+    border-radius: 12px;
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-empty-memo-action {
