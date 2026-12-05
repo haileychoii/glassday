@@ -435,6 +435,23 @@
   }
 }
 
+/* Give every mobile widget-header action the same theme control surface.
+   The shared size rule above already fixes their hit area; this rule also
+   removes per-widget glass-button fills so Memo, Calendar, and other headers
+   use one consistent foreground, background, border, and radius.
+   모바일 위젯 헤더 버튼은 위 공통 크기를 쓰고, 위젯별 버튼 색을 걷어내
+   Memo·Calendar 등 모든 위젯에서 같은 테마 컨트롤 색과 모서리를 쓴다. */
+@media (max-width: 767px) {
+  body:has(.mobile-layout) .mobile-layout .widget-frame__header
+    .widget-frame__actions button {
+    color: hsl(var(--foreground) / 0.84) !important;
+    background: var(--gd-widget-control-bg, var(--gd-control-bg, hsl(var(--card)))) !important;
+    border: 1px solid var(--gd-widget-control-border, var(--gd-control-border, hsl(var(--border)))) !important;
+    border-radius: var(--gd-radius-control) !important;
+    box-shadow: var(--gd-widget-header-add-shadow, none) !important;
+  }
+}
+
 /* The top shell actions, the bottom Add action, and widget header actions use
    one mobile touch target. Keep them square and equal at every phone width. */
 @media (max-width: 767px) {
