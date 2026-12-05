@@ -2295,6 +2295,45 @@ body:has(.mobile-layout) .calendar-floating-window button:focus-visible {
   font-size: 10px !important;
 }
 
+/* Keep the full Calendar screen's text at a compact phone reading scale.
+   The wide Day/Week/Month controls remain easy to tap; only their labels and
+   the event typography shrink. / 모바일 전체 달력은 글자만 줄이고 버튼 터치
+   영역은 유지해 실제 휴대폰 화면에서 정보가 과하게 커 보이지 않게 한다. */
+@media (max-width: 767px) {
+  body:has(.mobile-layout) .calendar-full-view-layer .calendar-date-input {
+    font-size: 13px !important;
+  }
+
+  body:has(.mobile-layout) .calendar-full-view-layer .calendar-view-button {
+    font-size: 10px !important;
+  }
+
+  body:has(.mobile-layout) .calendar-full-view-layer .calendar-current-label {
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+  }
+
+  body:has(.mobile-layout) .calendar-full-view-layer .calendar-event-item {
+    padding: 9px 10px !important;
+  }
+
+  body:has(.mobile-layout) .calendar-full-view-layer .calendar-event-title {
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+  }
+
+  body:has(.mobile-layout) .calendar-full-view-layer .calendar-event-time {
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+  }
+
+  body:has(.mobile-layout) .calendar-full-view-layer .calendar-event-location,
+  body:has(.mobile-layout) .calendar-full-view-layer .calendar-career-badge,
+  body:has(.mobile-layout) .calendar-full-view-layer .calendar-pending-badge {
+    font-size: 9px !important;
+  }
+}
+
 /* The detail portal is a separate screen, but it uses the same compact rhythm.
  * 상세 화면도 홈 카드와 같은 간격을 사용해 불필요한 빈 공간을 줄입니다. */
 body:has(.mobile-layout) .mobile-calendar-detail__scroll {
