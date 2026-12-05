@@ -293,6 +293,31 @@
   height: 16px !important;
 }
 
+/* Keep every icon-only widget header action on one square control size.
+   All widgets share the GlassCard header, so this also overrides older
+   widget-specific dimensions such as Memo's 26px compact toggle.
+   아이콘만 있는 위젯 헤더 버튼은 모두 같은 정사각형 크기로 맞춥니다.
+   공통 GlassCard 헤더에 적용해 메모 등 개별 위젯의 오래된 크기도 덮어씁니다. */
+.widget-frame__header .widget-frame__actions button:not(:has(span)) {
+  box-sizing: border-box !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  flex: 0 0 var(--gd-control-height-sm) !important;
+  width: var(--gd-control-height-sm) !important;
+  min-width: var(--gd-control-height-sm) !important;
+  max-width: var(--gd-control-height-sm) !important;
+  height: var(--gd-control-height-sm) !important;
+  min-height: var(--gd-control-height-sm) !important;
+  max-height: var(--gd-control-height-sm) !important;
+  padding: 0 !important;
+}
+
+.widget-frame__header .widget-frame__actions button:not(:has(span)) > svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+
 /* The in-app Journal utility window owns its titlebar. Keep the widget's
    date controls in the window action rail without repeating the title. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
