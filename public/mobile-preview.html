@@ -134,7 +134,9 @@
       }
 
       .phone-shell {
-        position: relative;
+        position: absolute;
+        left: 50%;
+        top: 50%;
         width: 420px;
         height: 900px;
         flex: none;
@@ -313,7 +315,7 @@
           const availableWidth = Math.max(240, stage.clientWidth - 32);
           const availableHeight = Math.max(240, stage.clientHeight - 32);
           scale = Math.min(1, availableWidth / 420, availableHeight / 900);
-          shell.style.transform = `scale(${scale})`;
+          shell.style.transform = `translate(-50%, -50%) scale(${scale})`;
         }
 
         function getProductionUrl() {
