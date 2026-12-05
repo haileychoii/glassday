@@ -1925,7 +1925,7 @@ const selectMemoFromList = (
         }
         icon={<StickyNote className="w-4 h-4" />}
         actions={
-          <div className="flex items-center gap-1.5">
+          <div className="widget-frame__action-group">
             <button
               type="button"
               onClick={() => {
@@ -1951,7 +1951,7 @@ const selectMemoFromList = (
             <button
               type="button"
               onClick={addNewMemo}
-              className="glass-button widget-header-add-action memo-widget-header-action h-8 w-8 flex items-center justify-center"
+              className="glass-button memo-widget-header-action h-8 w-8 flex items-center justify-center"
               title="New memo"
               aria-label="Create new memo"
             >
@@ -1976,6 +1976,7 @@ const selectMemoFromList = (
                 editing && "is-active"
               )}
               aria-label={editing ? "Finish editing memo" : "Edit memo"}
+              aria-pressed={editing}
             >
               {editing ? (
                 <Lock className="w-3.5 h-3.5" />
@@ -1983,7 +1984,6 @@ const selectMemoFromList = (
                 <Pencil className="w-3.5 h-3.5" />
               )}
 
-              <span className="memo-edit-label">{editing ? "Done" : "Edit"}</span>
             </button>
           </div>
         }

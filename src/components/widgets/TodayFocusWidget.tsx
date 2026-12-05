@@ -235,7 +235,7 @@ export const TodayFocusWidget = () => {
         <button
           type="button"
           onClick={addTask}
-          className="glass-button widget-header-add-action h-8 w-8 flex items-center justify-center"
+          className="glass-button h-8 w-8 flex items-center justify-center"
           title="Add focus task"
         >
           <Plus className="w-3.5 h-3.5" />

@@ -1407,19 +1407,18 @@ export const MoneyWidget = () => {
         icon={<Wallet className="w-4 h-4" />}
         className={cn("money-widget", isFullView && "is-full-view")}
         actions={
-          <div className="money-widget-actions">
+          <div className="widget-frame__action-group">
             <button
               type="button"
               onClick={() => {
                 setSection("spending");
                 setExpenseFormOpen(true);
               }}
-              className="glass-button money-action-button widget-header-add-action"
+              className="glass-button money-action-button"
               title="Add expense"
               aria-label="Add expense"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>Expense</span>
             </button>
             <button
               type="button"

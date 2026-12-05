@@ -344,7 +344,7 @@ export const CalendarWidget = () => {
         subtitle={formatCalendarSubtitle(selectedDate)}
         icon={<CalendarDays className="w-4 h-4" />}
         actions={
-          <div className="calendar-widget-actions">
+          <div className="widget-frame__action-group">
             <button
               type="button"
               onClick={() => setIsFullView((current) => !current)}
@@ -357,7 +357,7 @@ export const CalendarWidget = () => {
             <button
               type="button"
               onClick={createManualEvent}
-              className="glass-button calendar-add-button widget-header-add-action"
+              className="glass-button calendar-add-button"
               title="Add event"
               aria-label="Add calendar event"
             >

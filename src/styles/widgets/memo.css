@@ -1689,9 +1689,6 @@
 }
 
 @container memo-widget (max-width: 430px) {
-  .memo-widget .memo-edit-label {
-    display: none;
-  }
 }
 
 @container memo-widget (max-width: 560px) {

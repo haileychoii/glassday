@@ -241,81 +241,43 @@
     height: clamp(14px, 0.75vw, 16px) !important;
   }
 
-/* Every dashboard header Add action uses one geometry, including buttons
-   nested in widget-specific action groups (Calendar and Money). The explicit
-   class keeps toggles the same size when plus changes to a check/close glyph.
-   A label may make the button wider, but never taller; icon-only actions stay square.
-   Theme files can still paint color/material, and the shared radius file owns
-   the one Pixel square-corner exception. */
-:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-  :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item,
-      .calendar-full-view-layer, .money-full-view-layer)
-  > :is(.glass-card, .widget-frame, .career-widget)
-  > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
-  :is(.glass-card-actions, .widget-frame__actions)
-  .widget-header-add-action {
-  box-sizing: border-box !important;
-  width: auto !important;
-  min-width: var(--gd-control-height-sm) !important;
-  height: var(--gd-control-height-sm) !important;
-  min-height: var(--gd-control-height-sm) !important;
-  padding: 0 var(--gd-space-sm) !important;
-  display: inline-flex !important;
-  flex: 0 0 auto !important;
+/* GlassCard.tsx renders the action rail. Memo, Calendar and Money use the
+   optional action-group wrapper. Journal's date field keeps its own width.
+   Figma: Widget/Frame → Actions, horizontal Auto Layout, fixed square buttons.
+   버튼 수는 위젯이 결정합니다. 공통 레일이 버튼 한 변과 사이 간격을
+   결정하므로 아이콘이 Plus에서 Check로 바뀌어도 크기는 바뀌지 않습니다. */
+html body .widget-frame > .widget-frame__header .widget-frame__actions,
+.widget-frame__action-group {
   align-items: center !important;
-  justify-content: center !important;
-  gap: var(--gd-space-xs) !important;
-  font-size: var(--gd-control-font-size, 12px) !important;
-  line-height: 1 !important;
+  flex-wrap: nowrap !important;
+  gap: var(--gd-widget-action-gap) !important;
 }
 
-:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-  :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item,
-      .calendar-full-view-layer, .money-full-view-layer)
-  > :is(.glass-card, .widget-frame, .career-widget)
-  > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
-  :is(.glass-card-actions, .widget-frame__actions)
-  .widget-header-add-action:not(:has(span)) {
-  width: var(--gd-control-height-sm) !important;
-  min-width: var(--gd-control-height-sm) !important;
-  padding: 0 !important;
-  flex-basis: var(--gd-control-height-sm) !important;
+.widget-frame__action-group {
+  display: flex;
 }
 
-:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-  :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item,
-      .calendar-full-view-layer, .money-full-view-layer)
-  > :is(.glass-card, .widget-frame, .career-widget)
-  > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
-  :is(.glass-card-actions, .widget-frame__actions)
-  .widget-header-add-action svg {
-  width: 16px !important;
-  height: 16px !important;
-}
-
-/* Keep every icon-only widget header action on one square control size.
-   All widgets share the GlassCard header, so this also overrides older
-   widget-specific dimensions such as Memo's 26px compact toggle.
-   아이콘만 있는 위젯 헤더 버튼은 모두 같은 정사각형 크기로 맞춥니다.
-   공통 GlassCard 헤더에 적용해 메모 등 개별 위젯의 오래된 크기도 덮어씁니다. */
-.widget-frame__header .widget-frame__actions button:not(:has(span)) {
+html body .glass-card.widget-frame > .widget-frame__header
+  .widget-frame__actions button {
   box-sizing: border-box !important;
   display: inline-grid !important;
   place-items: center !important;
-  flex: 0 0 var(--gd-control-height-sm) !important;
-  width: var(--gd-control-height-sm) !important;
-  min-width: var(--gd-control-height-sm) !important;
-  max-width: var(--gd-control-height-sm) !important;
-  height: var(--gd-control-height-sm) !important;
-  min-height: var(--gd-control-height-sm) !important;
-  max-height: var(--gd-control-height-sm) !important;
+  flex: 0 0 var(--gd-widget-action-size) !important;
+  width: var(--gd-widget-action-size) !important;
+  min-width: var(--gd-widget-action-size) !important;
+  max-width: var(--gd-widget-action-size) !important;
+  height: var(--gd-widget-action-size) !important;
+  min-height: var(--gd-widget-action-size) !important;
+  max-height: var(--gd-widget-action-size) !important;
   padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1;
 }
 
-.widget-frame__header .widget-frame__actions button:not(:has(span)) > svg {
-  width: 16px;
-  height: 16px;
-  flex: 0 0 16px;
+html body .glass-card.widget-frame > .widget-frame__header
+  .widget-frame__actions button > svg {
+  width: var(--gd-widget-action-glyph) !important;
+  height: var(--gd-widget-action-glyph) !important;
 }
 
 /* The in-app Journal utility window owns its titlebar. Keep the widget's

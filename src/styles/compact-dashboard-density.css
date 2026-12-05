@@ -46,19 +46,20 @@
 
   --gd-control-height-sm: 25px;
   --gd-control-height-md: 28px;
+  --gd-widget-action-size: var(--gd-control-height-sm);
 
   font-size: 12px;
 }
 
 /* Buttons and fields are the densest repeated controls inside widget bodies.
    Keep them readable while removing a few pixels from their standard size. */
-.app-shell-surface.is-laptop .dashboard-grid-item
+.app-shell-surface.is-laptop .dashboard-grid-item .widget-frame__body
   :is(button, input, select, textarea, .glass-button, .icon-button) {
   font-size: 11px !important;
   line-height: 1.2;
 }
 
-.app-shell-surface.is-laptop .dashboard-grid-item
+.app-shell-surface.is-laptop .dashboard-grid-item .widget-frame__body
   :is(button, .glass-button, .icon-button) {
   /* KO: 일정 카드처럼 여러 줄인 버튼은 높이를 고정하면 내용이 잘린다.
      EN: Keep a compact minimum, but let content-bearing buttons grow. */
@@ -67,15 +68,7 @@
   padding-block: 3px !important;
 }
 
-.app-shell-surface.is-laptop .dashboard-grid-item
-  .widget-header-add-action {
-  width: var(--gd-control-height-sm) !important;
-  height: var(--gd-control-height-sm) !important;
-  min-height: var(--gd-control-height-sm) !important;
-  padding: 0 !important;
-}
-
-.app-shell-surface.is-laptop .dashboard-grid-item
+.app-shell-surface.is-laptop .dashboard-grid-item .widget-frame__body
   :is(input, select, textarea) {
   min-height: var(--gd-control-height-sm) !important;
   padding-block: 4px !important;

@@ -11,6 +11,11 @@
   --gd-widget-header-color: inherit;
   --gd-widget-header-border: 0;
   --gd-widget-header-shadow: none;
+  --gd-widget-action-bg: var(--gd-widget-control-bg);
+  --gd-widget-action-active-bg: var(--gd-widget-control-active-bg);
+  --gd-widget-action-border: 1px solid var(--gd-widget-control-border);
+  --gd-widget-action-ink: hsl(var(--foreground) / 0.88);
+  --gd-widget-action-shadow: none;
 }
 
 :is(html[data-theme="pastel"], body[data-theme="pastel"], html.theme-pastel, body.theme-pastel) {
@@ -39,6 +44,11 @@
   --gd-widget-header-color: var(--w95-light, var(--pixel-desktop-light, #fff));
   --gd-widget-header-border: 0;
   --gd-widget-header-shadow: var(--w95-shadow-titlebar, none);
+  --gd-widget-action-bg: var(--w95-bg, #c3c3c3);
+  --gd-widget-action-active-bg: var(--w95-bg, #c3c3c3);
+  --gd-widget-action-border: 1px solid var(--w95-dark, #808080);
+  --gd-widget-action-ink: var(--w95-text, #000);
+  --gd-widget-action-shadow: var(--w95-shadow-raised, none);
 }
 
 /* Retro is also used by Pink Diary; this palette token controls only header
@@ -58,4 +68,21 @@
   border: 0 !important;
   border-bottom: var(--gd-widget-header-border) !important;
   box-shadow: var(--gd-widget-header-shadow) !important;
+}
+
+/* Figma: Control/Icon Button (Default, Selected, Pressed).
+   GlassCard header buttons share one themed surface, independent of glyph.
+   위젯별 버튼 클래스와 관계없이 제목줄은 같은 테마 재질을 사용합니다. */
+html body .glass-card.widget-frame > .widget-frame__header
+  .widget-frame__actions button {
+  color: var(--gd-widget-action-ink) !important;
+  background: var(--gd-widget-action-bg) !important;
+  border: var(--gd-widget-action-border) !important;
+  border-radius: var(--gd-radius-control) !important;
+  box-shadow: var(--gd-widget-action-shadow) !important;
+}
+
+html body .glass-card.widget-frame > .widget-frame__header
+  .widget-frame__actions button:is(:active, .is-active, [aria-pressed="true"], [aria-expanded="true"]) {
+  background: var(--gd-widget-action-active-bg) !important;
 }

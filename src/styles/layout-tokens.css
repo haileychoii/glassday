@@ -136,6 +136,7 @@
   --gd-mobile-space-4: 16px;
   --gd-mobile-widget-gap: var(--gd-mobile-space-2);
   --gd-mobile-widget-inset: clamp(12px, 3vw, 16px);
+  --gd-mobile-widget-content-top: var(--gd-mobile-space-2);
   /* These are the shared aliases consumed by mobile-shared-layout.css. Keep their
      source values here so the final mobile frame never points at an undefined
      custom property. */
@@ -189,4 +190,17 @@
   /* 3. Shared control sizing */
   --gd-control-height-sm: 32px;
   --gd-control-height-md: 32px;
+  /* Figma: Widget/Frame → Actions. The header consumes these independently
+     from fields and buttons inside a widget. / 제목줄 액션 전용 규격입니다. */
+  --gd-widget-action-size: var(--gd-control-height-sm);
+  --gd-widget-action-gap: var(--gd-space-xs);
+  --gd-widget-action-glyph: 16px;
+}
+
+/* The mobile shell can also be forced on a wide browser. Use the rendered
+   layout, including portaled full views, to select the mobile measurements.
+   화면 너비 대신 실제 모바일 레이아웃을 기준으로 전체 보기까지 맞춥니다. */
+body:has(.mobile-layout) {
+  --gd-widget-action-size: var(--gd-mobile-widget-action-size);
+  --gd-widget-action-glyph: 18px;
 }

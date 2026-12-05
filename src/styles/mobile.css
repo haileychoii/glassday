@@ -3200,12 +3200,6 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
 
 /* 편집 버튼의 긴 텍스트는 작은 카드에서 생략 */
 
-.mobile-layout
-.mobile-widget-slot[data-widget-id="memo"]
-.memo-edit-label {
-  display: none;
-}
-
 
 /* ============================================================================
  * 3. 모바일 메모 목록 팝오버

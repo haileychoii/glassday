@@ -93,13 +93,13 @@ export const MoodWidget = () => {
               : "bg-white/35 border-white/50 text-muted-foreground hover:text-foreground"
           )}
           aria-label={editing ? "Finish editing mood" : "Edit mood"}
+          aria-pressed={editing}
         >
           {editing ? (
             <Lock className="w-3.5 h-3.5" />
           ) : (
             <Pencil className="w-3.5 h-3.5" />
           )}
-          {editing ? "Done" : "Edit"}
         </button>
       }
     >

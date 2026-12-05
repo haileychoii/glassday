@@ -63,12 +63,6 @@
   overscroll-behavior: contain;
 }
 
-.money-widget-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--gd-widget-inline-gap);
-}
-
 .money-action-button,
 .money-icon-button,
 .money-text-button,
@@ -1127,9 +1121,6 @@
 ========================================================= */
 
 @container money-widget (max-width: 620px) {
-  .money-widget-actions .money-action-button span {
-    display: none;
-  }
 
   .money-summary-panel {
     grid-template-columns: minmax(0, 1fr) 58px;
