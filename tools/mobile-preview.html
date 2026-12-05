@@ -247,25 +247,26 @@
 
       <div class="toolbar-controls">
         <div class="mode-tabs" role="group" aria-label="미리보기 버전">
-          <button class="mode-button" type="button" data-mode="local" aria-pressed="true">Local changes</button>
+          <button class="mode-button" type="button" data-mode="local" aria-pressed="true">Branch preview</button>
           <button class="mode-button" type="button" data-mode="production" aria-pressed="false">Production</button>
         </div>
         <label class="url-wrap" aria-label="Production URL">
           <input id="production-url" class="url-input" type="url" spellcheck="false" placeholder="Production URL" />
           <button id="save-url" class="icon-button" type="button" title="Production URL 저장">Use URL</button>
         </label>
+        <button id="refresh-preview" class="open-button" type="button">미리보기 새로고침</button>
         <button id="open-production" class="open-button" type="button">새 탭에서 열기 ↗</button>
       </div>
 
       <div class="tool-options">
         <label class="inspect-toggle"><input id="inspect-toggle" type="checkbox" checked /> Hover CSS class</label>
-        <span id="source-status" class="source-status" role="status">Local Vite preview</span>
+        <span id="source-status" class="source-status" role="status">laptop-ui branch preview</span>
       </div>
     </header>
 
     <main id="stage" class="stage" aria-label="iPhone 17 미리보기">
       <div id="empty-state" class="empty-state" hidden>
-        로컬 미리보기를 불러오지 못했습니다. 프로젝트에서 <code>npm run dev:mobile-preview</code>를 실행한 뒤 이 주소를 새로고침하세요.
+        미리보기를 불러오지 못했습니다. 새로고침한 뒤 다시 확인하세요.
       </div>
       <div id="phone-shell" class="phone-shell">
         <iframe
@@ -345,7 +346,7 @@
 
           if (mode === "local") {
             frame.src = "/";
-            setSourceStatus("Local Vite preview · HMR on");
+            setSourceStatus("laptop-ui branch preview · 새 배포는 새로고침으로 반영");
             emptyState.hidden = true;
             frame.hidden = false;
             shell.hidden = false;
@@ -426,7 +427,7 @@
             const doc = frame.contentDocument;
             if (!doc || !doc.documentElement) throw new Error("Local app did not load");
             inspectionReady = true;
-            setSourceStatus("Local Vite preview · hover to inspect CSS classes");
+            setSourceStatus("laptop-ui branch preview · hover to inspect CSS classes");
             doc.addEventListener("mouseover", (event) => {
               // Elements come from the iframe's JavaScript realm, so inspect
               // nodeType instead of `instanceof Element` across the frame boundary.
@@ -442,12 +443,20 @@
               }
             }, true);
           } catch {
-            setSourceStatus("Local app에 연결할 수 없습니다 · Vite 서버를 실행하세요");
+            setSourceStatus("브랜치 미리보기에 연결할 수 없습니다 · 새로고침하세요");
           }
         }
 
         modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
         document.getElementById("save-url").addEventListener("click", storeProductionUrl);
+        document.getElementById("refresh-preview").addEventListener("click", () => {
+          if (activeMode === "local") {
+            frame.src = `/?_mobilePreviewRefresh=${Date.now()}`;
+            setSourceStatus("laptop-ui 배포를 다시 불러오는 중…");
+          } else {
+            setMode("production");
+          }
+        });
         document.getElementById("open-production").addEventListener("click", () => {
           const url = getProductionUrl();
           if (url) window.open(url, "_blank", "noopener,noreferrer");

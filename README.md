@@ -85,18 +85,26 @@ npm run dev
 
 ### Laptop phone preview
 
-For a fixed iPhone 17-sized canvas, run:
+The always-available laptop preview is served by a separate Vercel project. Its isolated deployment
+branch keeps preview updates away from the existing production project:
+
+**https://glassday-mobile-preview-git-laptop-ui-preview-junhee-choi-s-projects.vercel.app/mobile-preview.html**
+
+Open that page on the laptop to see the latest `laptop-ui-preview` deployment inside an iPhone 17-sized
+frame. Push the reviewed `laptop-ui` commits to `laptop-ui-preview` to update the preview; use
+**미리보기 새로고침** after a deployment finishes. The
+**Production** tab shows the current production URL. In branch mode, turn on **Hover CSS class** and
+point at an element to see its tag and classes. Browser security prevents the tool from inspecting
+elements inside the cross-origin Production page.
+
+For live local changes before pushing, run:
 
 ```bash
 npm run dev:mobile-preview
 ```
 
-Open `http://127.0.0.1:5180/tools/mobile-preview.html` on the laptop. **Local changes** uses the
-live Vite app at a 402 × 874 CSS-pixel viewport; **Production** loads the configured Glassday URL in
-the same frame. The address is editable and saved in this browser. In Local mode, turn on **Hover
-CSS class** and point at an element to see its tag and class names. Browser security prevents the
-tool from inspecting DOM classes inside the cross-origin Production page, so use the Local mode for
-CSS inspection.
+Open `http://127.0.0.1:5180/tools/mobile-preview.html` on the laptop. This local page uses the live
+Vite app at a 402 × 874 CSS-pixel viewport, so changes appear without a deploy.
 
 Useful project checks:
 
