@@ -6,6 +6,7 @@
   "scripts": {
     "predev": "node scripts/generate-workspace-icon-manifest.mjs",
     "dev": "vite",
+    "dev:mobile-preview": "npm run predev && vite --host 127.0.0.1 --port 5180 --strictPort",
     "prebuild": "node scripts/generate-workspace-icon-manifest.mjs",
     "build": "tsc -b && vite build",
     "figma:colors": "node scripts/generate-figma-color-reference.mjs",

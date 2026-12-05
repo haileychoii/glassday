@@ -83,6 +83,21 @@ npm install
 npm run dev
 ```
 
+### Laptop phone preview
+
+For a fixed iPhone 17-sized canvas, run:
+
+```bash
+npm run dev:mobile-preview
+```
+
+Open `http://127.0.0.1:5180/tools/mobile-preview.html` on the laptop. **Local changes** uses the
+live Vite app at a 402 × 874 CSS-pixel viewport; **Production** loads the configured Glassday URL in
+the same frame. The address is editable and saved in this browser. In Local mode, turn on **Hover
+CSS class** and point at an element to see its tag and class names. Browser security prevents the
+tool from inspecting DOM classes inside the cross-origin Production page, so use the Local mode for
+CSS inspection.
+
 Useful project checks:
 
 ```bash
