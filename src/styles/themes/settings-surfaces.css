@@ -448,13 +448,31 @@
 /* Selected settings controls use a paired light surface and dark text so the
    active label stays readable even when a theme's primary color is very dark.
    선택된 설정 버튼은 밝은 배경과 진한 글씨를 한 쌍으로 써서 어떤 테마에서도 읽히게 합니다. */
-html body .settings-modal-window :is(.settings-section-tab.is-active, .settings-toggle-button.is-active) {
+html body .settings-modal-window :is(
+  .settings-section-tab.is-active,
+  .settings-toggle-button.is-active,
+  button[aria-pressed="true"],
+  [role="tab"][aria-selected="true"]
+) {
   color: #202735 !important;
   background: #e5efff !important;
   border-color: #8aaee2 !important;
+  font-weight: 700 !important;
 }
-html body .settings-modal-window :is(.settings-section-tab.is-active, .settings-toggle-button.is-active) svg {
+html body .settings-modal-window :is(
+  .settings-section-tab.is-active,
+  .settings-toggle-button.is-active,
+  button[aria-pressed="true"],
+  [role="tab"][aria-selected="true"]
+) svg {
   color: currentColor !important;
+}
+/* Provide a clear pressed appearance during the tap itself, not only after a
+   component has finished updating its selected state.
+   선택 상태가 갱신되기 전 실제 누르는 순간에도 배경과 글씨 대비를 줍니다. */
+html body .settings-modal-window button:active {
+  color: #202735 !important;
+  background-color: #e5efff !important;
 }
 html body .settings-modal-window :is(.settings-section-tab, .settings-toggle-button):focus-visible {
   outline: 2px solid #4277c3 !important;

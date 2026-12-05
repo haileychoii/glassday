@@ -148,7 +148,20 @@
 
       .inspect-toggle { display: flex; align-items: center; gap: 7px; color: #dce3ef; font-size: 11px; white-space: nowrap; }
       .inspect-toggle input { accent-color: #a9baff; }
-      .source-status { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      /* Keep deployment feedback readable at high browser zoom by wrapping it
+         onto two lines instead of cutting off the element-inspector hint.
+         브라우저를 확대해도 배포 안내를 자르지 않고 두 줄까지 표시합니다. */
+      .source-status {
+        display: block;
+        width: min(190px, 22vw);
+        max-width: 190px;
+        min-width: 0;
+        overflow: visible;
+        line-height: 1.35;
+        text-overflow: clip;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
 
       /* Collapsed mode leaves the phone zoom and hover tools available in one short row.
          접힌 상태에서도 확대와 hover 검사는 바로 쓰도록 남기고 나머지 설정만 숨깁니다. */
@@ -160,7 +173,7 @@
       }
       .toolbar.is-collapsed .brand strong { font-size: 12px; }
       .toolbar.is-collapsed .brand-copy > span,
-      .toolbar.is-collapsed .toolbar-controls,
+      .toolbar.is-collapsed .toolbar-controls { display: none; }
       .toolbar.is-collapsed .source-status { display: none; }
       .toolbar.is-collapsed .tool-options { min-width: 0; gap: 8px; }
       .toolbar.is-collapsed .inspect-toggle { font-size: 10px; }
