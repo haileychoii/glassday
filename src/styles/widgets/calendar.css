@@ -3672,21 +3672,45 @@ html body .calendar-full-view-layer > .calendar-widget-card {
 
   .calendar-full-view-layer .calendar-widget-toolbar > div:first-child {
     display: grid !important;
-    grid-template-columns: 36px minmax(0, 1fr) 36px auto;
-    gap: 6px;
+    grid-template-columns: 32px minmax(0, 1fr) 32px auto;
+    gap: 5px;
   }
 
   .calendar-full-view-layer .calendar-date-input {
     width: 100%;
-    font-size: 14px !important;
-    height: 38px;
-    padding-inline: 8px;
+    font-size: 13px !important;
+    height: 34px;
+    padding-inline: 6px;
     text-align: center;
   }
 
-  .calendar-full-view-layer .calendar-view-tools { justify-content: space-between; }
-  .calendar-full-view-layer .calendar-view-toggle { flex: 1; }
-  .calendar-full-view-layer .calendar-view-button { flex: 1; min-height: 36px; }
+  /* Trim the full-screen phone toolbar while keeping controls easy to tap.
+     모바일 전체 달력의 툴바 높이를 줄이되 조작 영역은 충분히 남깁니다. */
+  .calendar-full-view-layer .calendar-nav-button,
+  .calendar-full-view-layer .calendar-today-button {
+    height: 32px;
+    font-size: 10px;
+  }
+
+  .calendar-full-view-layer .calendar-view-tools {
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .calendar-full-view-layer .calendar-view-toggle {
+    height: 30px;
+    flex: 1;
+    padding: 2px;
+  }
+  .calendar-full-view-layer .calendar-view-button {
+    height: 24px;
+    min-height: 24px;
+    padding-inline: 8px;
+    font-size: 10px;
+  }
+  .calendar-full-view-layer .calendar-week-edit-toggle {
+    min-height: 30px;
+    font-size: 10px;
+  }
 
   .calendar-full-view-layer .calendar-view-body.is-month-view {
     overflow-x: hidden !important;
