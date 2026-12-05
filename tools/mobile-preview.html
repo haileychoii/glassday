@@ -52,9 +52,21 @@
         box-shadow: 0 8px 26px rgb(0 0 0 / 0.16);
       }
 
-      .brand { display: grid; gap: 3px; min-width: 0; }
+      .brand { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+      .brand-copy { display: grid; gap: 3px; min-width: 0; }
       .brand strong { font-size: 14px; letter-spacing: 0.01em; }
       .brand span, .hint, .source-status { color: var(--muted); font-size: 11px; }
+      .toolbar-toggle {
+        flex: none;
+        min-height: 28px;
+        padding: 0 9px;
+        border: 1px solid var(--stroke);
+        border-radius: 8px;
+        color: var(--text);
+        background: var(--panel-raised);
+        font-size: 10px;
+        cursor: pointer;
+      }
 
       .toolbar-controls {
         display: flex;
@@ -137,6 +149,21 @@
       .inspect-toggle { display: flex; align-items: center; gap: 7px; color: #dce3ef; font-size: 11px; white-space: nowrap; }
       .inspect-toggle input { accent-color: #a9baff; }
       .source-status { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+      /* Collapsed mode leaves the phone zoom and hover tools available in one short row.
+         접힌 상태에서도 확대와 hover 검사는 바로 쓰도록 남기고 나머지 설정만 숨깁니다. */
+      .toolbar.is-collapsed {
+        grid-template-columns: minmax(0, 1fr) auto;
+        min-height: 48px;
+        gap: 10px;
+        padding: 6px 12px;
+      }
+      .toolbar.is-collapsed .brand strong { font-size: 12px; }
+      .toolbar.is-collapsed .brand-copy > span,
+      .toolbar.is-collapsed .toolbar-controls,
+      .toolbar.is-collapsed .source-status { display: none; }
+      .toolbar.is-collapsed .tool-options { min-width: 0; gap: 8px; }
+      .toolbar.is-collapsed .inspect-toggle { font-size: 10px; }
 
       .stage {
         position: relative;
@@ -245,11 +272,13 @@
 
       @media (max-width: 920px) {
         .toolbar { grid-template-columns: 1fr; gap: 8px; padding: 10px 12px; }
-        .brand { display: flex; align-items: baseline; gap: 8px; }
+        .brand { align-items: center; gap: 8px; }
+        .brand-copy { display: flex; align-items: baseline; gap: 8px; }
         .brand span, .hint { font-size: 10px; }
         .toolbar-controls { justify-content: flex-start; }
         .tool-options { justify-content: space-between; min-width: 0; }
         .stage { padding: 8px; }
+        .toolbar.is-collapsed { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 6px 10px; }
       }
 
       @media (max-width: 560px) {
@@ -262,10 +291,15 @@
     </style>
   </head>
   <body>
-    <header class="toolbar">
+    <header class="toolbar is-collapsed">
       <div class="brand">
-        <strong>Glassday Mobile Preview</strong>
-        <span>iPhone 17 · 402 × 874 CSS px</span>
+        <div class="brand-copy">
+          <strong>Glassday Mobile Preview</strong>
+          <span>iPhone 17 · 402 × 874 CSS px</span>
+        </div>
+        <button id="toolbar-toggle" class="toolbar-toggle" type="button" aria-expanded="false" aria-label="미리보기 도구 펼치기">
+          <span id="toolbar-toggle-label">도구 열기</span>
+        </button>
       </div>
 
       <div class="toolbar-controls">
@@ -332,6 +366,8 @@
         const dragHandle = document.getElementById("phone-drag-handle");
         const zoomLevel = document.getElementById("zoom-level");
         const toolbar = document.querySelector(".toolbar");
+        const toolbarToggle = document.getElementById("toolbar-toggle");
+        const toolbarToggleLabel = document.getElementById("toolbar-toggle-label");
         const modeButtons = [...document.querySelectorAll("[data-mode]")];
         let activeMode = "local";
         let scale = 1;
@@ -562,6 +598,13 @@
           }
         });
         inspectToggle.addEventListener("change", hideInspector);
+        toolbarToggle.addEventListener("click", () => {
+          const expanded = toolbar.classList.toggle("is-collapsed") === false;
+          toolbarToggle.setAttribute("aria-expanded", String(expanded));
+          toolbarToggle.setAttribute("aria-label", expanded ? "미리보기 도구 접기" : "미리보기 도구 펼치기");
+          toolbarToggleLabel.textContent = expanded ? "도구 접기" : "도구 열기";
+          requestAnimationFrame(fitPhoneToLaptopWindow);
+        });
         document.getElementById("zoom-in").addEventListener("click", () => {
           manualScale = Math.min(1.8, (manualScale ?? scale) + 0.1);
           fitPhoneToLaptopWindow();
