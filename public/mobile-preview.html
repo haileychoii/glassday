@@ -311,7 +311,7 @@
 
         function fitPhoneToLaptopWindow() {
           const availableWidth = Math.max(240, stage.clientWidth - 32);
-          const availableHeight = Math.max(320, stage.clientHeight - 32);
+          const availableHeight = Math.max(240, stage.clientHeight - 32);
           scale = Math.min(1, availableWidth / 420, availableHeight / 900);
           shell.style.transform = `scale(${scale})`;
         }
