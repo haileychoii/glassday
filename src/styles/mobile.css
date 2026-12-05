@@ -1241,8 +1241,10 @@ body:has(.mobile-layout) .tab-action-toast {
 
   body:has(.mobile-layout)
     .mobile-widget-slot[data-widget-id="career"] .career-list-item {
-    padding: 8px !important;
-    gap: 5px !important;
+    /* Trim extra card whitespace so several applications fit on a phone.
+       모바일에서 공고 카드를 더 많이 볼 수 있게 여백을 조금 줄인다. */
+    padding: 6px !important;
+    gap: 4px !important;
   }
 
   body:has(.mobile-layout)
@@ -1284,9 +1286,41 @@ body:has(.mobile-layout) .tab-action-toast {
     .mobile-widget-slot[data-widget-id="career"] .career-list-meta span,
   body:has(.mobile-layout)
     .mobile-widget-slot[data-widget-id="career"] .career-status-pill {
-    min-height: 18px !important;
-    padding-inline: 5px !important;
-    font-size: 7.5px !important;
+    min-height: 16px !important;
+    padding: 2px 5px !important;
+    font-size: 8px !important;
+    line-height: 1 !important;
+  }
+
+  /* Keep both Career selects compact; preserve a usable 28px tap height.
+     Career 상태 선택 글자를 줄이고, 모바일에서 누르기 쉬운 28px 높이를 쓴다. */
+  body:has(.mobile-layout)
+    .mobile-widget-slot[data-widget-id="career"] .career-status-filter-select {
+    width: clamp(96px, 34cqw, 112px) !important;
+    min-width: 96px !important;
+    max-width: 112px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 0 20px 0 8px !important;
+    font-size: 9px !important;
+    font-weight: 650 !important;
+    line-height: 1 !important;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body:has(.mobile-layout)
+    .mobile-widget-slot[data-widget-id="career"] .career-status-select {
+    height: 28px !important;
+    min-height: 28px !important;
+    min-width: 84px !important;
+    padding: 2px 20px 2px 8px !important;
+    font-size: 10px !important;
+    line-height: 1.15 !important;
+  }
+
+  body:has(.mobile-layout)
+    .mobile-widget-slot[data-widget-id="career"] .career-list-meta {
+    gap: 4px !important;
   }
 }
 
