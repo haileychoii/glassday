@@ -82,11 +82,20 @@ textarea {
 .icon-button:active,
 .control-button:active {
   transform: translateY(1px);
+  color: hsl(var(--foreground) / 0.96);
+  background: var(--gd-control-active-bg);
+  border-color: var(--gd-control-border);
 }
 
 .glass-button.is-active,
+.glass-button[aria-pressed="true"],
+.glass-button[aria-selected="true"],
 .topbar-action-button.is-active,
+.topbar-action-button[aria-pressed="true"],
+.topbar-action-button[aria-selected="true"],
 .icon-button.is-active,
+.icon-button[aria-pressed="true"],
+.icon-button[aria-selected="true"],
 .control-button.is-active {
   color: hsl(var(--foreground) / 0.94);
   background: var(--gd-control-active-bg);
@@ -177,6 +186,19 @@ textarea {
   color: hsl(var(--foreground) / 0.9);
   background: hsl(0 0% 100% / 0.78);
 
+  box-shadow:
+    0 10px 24px -18px hsl(260 32% 36% / 0.34),
+    inset 0 1px 0 hsl(0 0% 100% / 0.9);
+}
+
+/* Match accessible selected states to the visual active state even when a
+   component exposes aria-pressed/aria-selected instead of an `is-active` class.
+   컴포넌트가 활성 클래스를 쓰지 않고 ARIA 상태만 제공해도 선택 표시를 동일하게 적용합니다. */
+.theme-segment-button[aria-pressed="true"],
+.theme-segment-button[aria-selected="true"] {
+  color: hsl(var(--foreground) / 0.9);
+  background: var(--gd-control-active-bg);
+  border-color: var(--gd-control-border);
   box-shadow:
     0 10px 24px -18px hsl(260 32% 36% / 0.34),
     inset 0 1px 0 hsl(0 0% 100% / 0.9);
