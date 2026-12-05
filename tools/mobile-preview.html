@@ -121,6 +121,19 @@
         min-width: 180px;
       }
 
+      .zoom-controls { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+      .zoom-controls button {
+        width: 28px;
+        height: 28px;
+        border: 1px solid var(--stroke);
+        border-radius: 7px;
+        color: var(--text);
+        background: var(--panel-raised);
+        cursor: pointer;
+      }
+      .zoom-level { min-width: 42px; color: var(--muted); text-align: center; font-size: 10px; font-variant-numeric: tabular-nums; }
+      .zoom-fit { width: auto !important; padding: 0 7px; font-size: 10px; }
+
       .inspect-toggle { display: flex; align-items: center; gap: 7px; color: #dce3ef; font-size: 11px; white-space: nowrap; }
       .inspect-toggle input { accent-color: #a9baff; }
       .source-status { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -130,7 +143,7 @@
         min-height: 0;
         display: grid;
         place-items: center;
-        overflow: hidden;
+        overflow: visible;
         padding: 12px;
       }
 
@@ -269,6 +282,12 @@
       </div>
 
       <div class="tool-options">
+          <div class="zoom-controls" role="group" aria-label="아이폰 화면 확대">
+            <button id="zoom-out" type="button" aria-label="화면 축소" title="화면 축소">−</button>
+            <output id="zoom-level" class="zoom-level" aria-live="polite">맞춤</output>
+            <button id="zoom-in" type="button" aria-label="화면 확대" title="화면 확대">+</button>
+            <button id="zoom-fit" class="zoom-fit" type="button" title="아이폰 화면 전체 맞춤">맞춤</button>
+          </div>
           <label class="inspect-toggle"><input id="inspect-toggle" type="checkbox" checked /> Hover CSS class</label>
         <span id="source-status" class="source-status" role="status">laptop-ui branch preview</span>
       </div>
@@ -311,9 +330,12 @@
         const highlight = document.getElementById("highlight");
         const inspectorLabel = document.getElementById("inspector-label");
         const dragHandle = document.getElementById("phone-drag-handle");
+        const zoomLevel = document.getElementById("zoom-level");
+        const toolbar = document.querySelector(".toolbar");
         const modeButtons = [...document.querySelectorAll("[data-mode]")];
         let activeMode = "local";
         let scale = 1;
+        let manualScale = null;
         let inspectionReady = false;
         let phoneOffset = { x: 0, y: 0 };
         let dragPointer = null;
@@ -324,23 +346,30 @@
 
         function fitPhoneToLaptopWindow() {
           const availableWidth = Math.max(240, stage.clientWidth - 32);
-          const availableHeight = Math.max(240, stage.clientHeight - 32);
-          scale = Math.min(1, availableWidth / 420, availableHeight / 900);
-          shell.style.transform = `translate(-50%, -50%) scale(${scale})`;
+          // Measure the laptop viewport, not the stage's zoom-expanded height.
+          // 확대 상태에서도 처음 맞춤 크기 계산이 커지지 않게 브라우저 창 높이를 씁니다.
+          const availableHeight = Math.max(240, window.innerHeight - toolbar.offsetHeight - 32);
+          const fitScale = Math.min(1, availableWidth / 420, availableHeight / 900);
+          scale = manualScale ?? fitScale;
+          stage.style.minHeight = `${Math.max(600, 900 * scale + 32)}px`;
+          shell.style.transformOrigin = "top center";
+          shell.style.transform = `translateX(-50%) scale(${scale})`;
+          zoomLevel.textContent = manualScale === null ? "맞춤" : `${Math.round(scale * 100)}%`;
           setPhoneOffset(phoneOffset.x, phoneOffset.y);
         }
 
         // KO: 축소 비율을 반영해 아이폰 외곽이 프리뷰 영역 안에 머물도록 이동 범위를 제한한다.
         // EN: Clamp the drag offset so the scaled phone frame stays inside the preview stage.
         function setPhoneOffset(x, y) {
-          const maxX = Math.max(0, (stage.clientWidth - 420 * scale) / 2 - 8);
-          const maxY = Math.max(0, (stage.clientHeight - 900 * scale) / 2 - 8);
+          const maxX = Math.max(0, Math.abs(420 * scale - stage.clientWidth) / 2 - 8);
+          const maxY = Math.max(0, Math.abs(900 * scale - stage.clientHeight) / 2 - 8);
           phoneOffset = {
             x: Math.max(-maxX, Math.min(maxX, x)),
             y: Math.max(-maxY, Math.min(maxY, y)),
           };
           shell.style.left = `calc(50% + ${phoneOffset.x}px)`;
-          shell.style.top = `calc(50% + ${phoneOffset.y}px)`;
+          const centeredTop = Math.max(12, (stage.clientHeight - 900 * scale) / 2);
+          shell.style.top = `${centeredTop + phoneOffset.y}px`;
         }
 
         function getProductionUrl() {
@@ -529,6 +558,19 @@
           }
         });
         inspectToggle.addEventListener("change", hideInspector);
+        document.getElementById("zoom-in").addEventListener("click", () => {
+          manualScale = Math.min(1.8, (manualScale ?? scale) + 0.1);
+          fitPhoneToLaptopWindow();
+        });
+        document.getElementById("zoom-out").addEventListener("click", () => {
+          manualScale = Math.max(0.4, (manualScale ?? scale) - 0.1);
+          fitPhoneToLaptopWindow();
+        });
+        document.getElementById("zoom-fit").addEventListener("click", () => {
+          manualScale = null;
+          phoneOffset = { x: 0, y: 0 };
+          fitPhoneToLaptopWindow();
+        });
         frame.addEventListener("load", connectInspector);
         window.addEventListener("resize", fitPhoneToLaptopWindow, { passive: true });
         new ResizeObserver(fitPhoneToLaptopWindow).observe(stage);
