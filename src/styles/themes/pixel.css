@@ -2617,3 +2617,34 @@ html[data-theme="pixel-desk"] .app-shell-main {
   background: #000080 !important;
   color: #ffffff !important;
 }
+
+
+/* Calendar event form: keep the titlebar copy legible and preserve the
+   selected palette colors against Pixel's generic gray button skin. */
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .mobile-layout .calendar-floating-window .floating-window-title,
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .mobile-layout .calendar-floating-window .floating-window-subtitle {
+  color: #ffffff !important;
+  text-shadow: 1px 1px 0 #000000 !important;
+}
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .mobile-layout .calendar-floating-window .event-color-picker {
+  gap: 4px !important;
+  padding: 6px !important;
+}
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .mobile-layout .calendar-floating-window .event-color-chip {
+  background: var(--calendar-swatch-color) !important;
+  background-color: var(--calendar-swatch-color) !important;
+  border: 2px solid #404040 !important;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #808080 !important;
+}
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .mobile-layout .calendar-floating-window .event-color-chip.is-active {
+  outline: 2px solid #f04d93 !important;
+  outline-offset: 1px !important;
+}
