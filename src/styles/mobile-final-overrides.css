@@ -1,0 +1,32 @@
+/* Final phone-only layout corrections. This file is imported after theme and
+   shared surface layers so those layers cannot remove mobile spacing or tabs. */
+@media (max-width: 767px) {
+  body:has(.mobile-layout) .mobile-navigation {
+    display: grid !important;
+    grid-auto-flow: column !important;
+    grid-auto-columns: minmax(0, 1fr) !important;
+    overflow: hidden !important;
+  }
+
+  body:has(.mobile-layout) .mobile-navigation-item,
+  body:has(.mobile-layout) .mobile-navigation-action {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: initial !important;
+  }
+
+  body:has(.mobile-layout) .mobile-navigation-item .mobile-navigation-label {
+    display: none !important;
+  }
+
+  body:has(.mobile-layout) .calendar-event-item {
+    box-sizing: border-box !important;
+    padding: 10px 12px !important;
+  }
+
+  body:has(.mobile-layout) .career-list-item {
+    box-sizing: border-box !important;
+    padding: 10px 12px !important;
+  }
+}
