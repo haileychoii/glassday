@@ -1854,18 +1854,14 @@ html[data-theme="pixel-desk"] .app-shell-main {
    * Windows 95의 회색 Taskbar 스타일.
    * ========================================================= */
 
-  & :is(.mobile-header, .mobile-navigation) {
+  & .mobile-header {
     background: var(--w95-bg) !important;
 
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
 
-  & :is(
-    .mobile-header-actions button,
-    .mobile-navigation-item,
-    .mobile-navigation-action
-  ) {
+  & .mobile-header-actions button {
     border: var(--w95-bevel-width) solid !important;
 
     border-color:
@@ -1878,20 +1874,38 @@ html[data-theme="pixel-desk"] .app-shell-main {
     color: var(--w95-text) !important;
   }
 
-  & .mobile-navigation-item[aria-current="page"] {
-    border-color:
-      var(--w95-dark)
-      var(--w95-light)
-      var(--w95-light)
-      var(--w95-dark) !important;
-
-    background: var(--w95-title) !important;
-    color: #ffffff !important;
+  /* Restore the translucent wallpaper dock with bare workspace icons. */
+  & .mobile-navigation {
+    border: 0 !important;
+    border-top: 1px solid rgb(255 255 255 / 0.36) !important;
+    background: rgb(223 211 239 / 0.68) !important;
+    box-shadow: 0 -10px 24px rgb(43 25 76 / 0.12) !important;
+    backdrop-filter: blur(18px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
   }
 
-  /* Picker glyphs and the resize grip are controls, not Windows buttons;
-   * keep their icon itself visible without drawing a frame around it. */
-  & :is(.mobile-navigation-action, .mobile-tab-icon-choice, .mobile-widget-size-controls button) {
+  & :is(.mobile-navigation-item, .mobile-navigation-action) {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #4f4565 !important;
+  }
+
+  & .mobile-navigation-item[aria-current="page"] {
+    background: transparent !important;
+    color: #4f4565 !important;
+  }
+
+  & .mobile-navigation-action {
+    border: 1px solid rgb(255 255 255 / 0.84) !important;
+    background: rgb(255 255 255 / 0.58) !important;
+    color: #df4f92 !important;
+    box-shadow: 0 3px 12px rgb(87 58 115 / 0.16) !important;
+    border-radius: 50% !important;
+  }
+
+  /* Picker glyphs stay unframed controls. */
+  & :is(.mobile-tab-icon-choice, .mobile-widget-size-controls button) {
     border: 0 !important;
     background: transparent !important;
     color: var(--w95-text) !important;
@@ -1930,13 +1944,9 @@ html[data-theme="pixel-desk"] .app-shell-main {
 
   /* Pressed bevel marks the current icon target without covering the icon. */
   & .mobile-navigation-item[aria-pressed="true"] {
-    border-color:
-      var(--w95-dark)
-      var(--w95-light)
-      var(--w95-light)
-      var(--w95-dark) !important;
-    background: var(--w95-title) !important;
-    color: #ffffff !important;
+    border: 0 !important;
+    background: rgb(255 255 255 / 0.34) !important;
+    color: #4f4565 !important;
     outline: 2px solid #ffcf52 !important;
     outline-offset: -4px !important;
     box-shadow: var(--w95-shadow-pressed) !important;
