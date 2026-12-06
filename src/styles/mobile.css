@@ -2104,15 +2104,18 @@ body:has(.mobile-layout) .calendar-floating-window .floating-window-body {
 body:has(.mobile-layout) .calendar-floating-window .calendar-modal-body {
   height: 100% !important;
   max-height: none !important;
-  padding: 16px 14px calc(30px + env(safe-area-inset-bottom)) !important;
+  padding: 12px 12px calc(24px + env(safe-area-inset-bottom)) !important;
   overflow-y: auto !important;
   overscroll-behavior: contain;
-  gap: 14px !important;
+  gap: 8px !important;
 }
 body:has(.mobile-layout) .calendar-floating-window .calendar-detail-grid {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) !important;
-  gap: 10px !important;
+  gap: 6px !important;
+}
+body:has(.mobile-layout) .calendar-floating-window .calendar-field {
+  gap: 4px !important;
 }
 body:has(.mobile-layout) .calendar-floating-window :is(input, textarea, select) {
   min-height: 44px;
