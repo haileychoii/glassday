@@ -32,9 +32,96 @@
     display: none !important;
   }
 
+  body:has(.mobile-layout) .settings-section-tabs {
+    padding: 4px 8px !important;
+    gap: 3px !important;
+  }
+
+  body:has(.mobile-layout) .settings-section-tab {
+    min-height: 32px !important;
+    padding: 2px 4px !important;
+    gap: 4px !important;
+    font-size: 10px !important;
+    line-height: 1.15 !important;
+  }
+
+  body:has(.mobile-layout) .settings-section-tab svg {
+    width: 12px !important;
+    height: 12px !important;
+  }
+
+  body:has(.mobile-layout) :is(.settings-modal-body, .settings-body, .settings-content) {
+    padding: 8px max(8px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)) !important;
+    gap: 8px !important;
+  }
+
+  body:has(.mobile-layout) :is(.settings-section, .settings-card) {
+    padding: 10px !important;
+    gap: 10px !important;
+  }
+
+  body:has(.mobile-layout) :is(.settings-section-title, .settings-card-title) {
+    margin-bottom: 5px !important;
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+  }
+
+  body:has(.mobile-layout) .settings-field {
+    gap: 4px !important;
+  }
+
+  body:has(.mobile-layout) .settings-field span {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+  }
+
+  body:has(.mobile-layout) .settings-modal-body :is(input, select, textarea, .settings-input) {
+    min-height: 36px !important;
+    padding: 0 9px !important;
+    font-size: 13px !important;
+    line-height: 1.3 !important;
+  }
+
+  body:has(.mobile-layout) .settings-font-helper {
+    margin-top: 6px !important;
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+  }
+
+  :is(html, body)[data-theme="pixel-desk"]:has(.mobile-layout) .settings-section-tabs {
+    background: #c0c0c0 !important;
+    border-bottom: 2px solid #404040 !important;
+    box-shadow: inset 0 1px 0 #ffffff !important;
+  }
+
+  :is(html, body)[data-theme="pixel-desk"]:has(.mobile-layout) .settings-section-tab {
+    color: #000000 !important;
+    background: #c0c0c0 !important;
+    border: 2px outset #dfdfdf !important;
+    box-shadow: none !important;
+  }
+
+  :is(html, body)[data-theme="pixel-desk"]:has(.mobile-layout) .settings-section-tab.is-active {
+    color: #ffffff !important;
+    background: #000080 !important;
+    border-style: inset !important;
+  }
+
+  :is(html, body)[data-theme="pixel-desk"]:has(.mobile-layout) .settings-section-tab.is-active svg {
+    color: #ffffff !important;
+  }
+
   body:has(.mobile-layout) .calendar-event-item {
     box-sizing: border-box !important;
-    padding: 10px 12px !important;
+    padding: 8px 10px !important;
+  }
+
+  body:has(.mobile-layout) .calendar-event-list {
+    gap: 8px !important;
+  }
+
+  body:has(.mobile-layout) .calendar-event-time {
+    margin-top: 2px !important;
   }
 
   body:has(.mobile-layout) .career-list-item {

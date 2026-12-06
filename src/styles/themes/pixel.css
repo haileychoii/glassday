@@ -40,7 +40,10 @@
    실제 테마명이 pixel-desk여도, 예전 theme-pixel이어도 둘 다 대응
 ========================================================= */
 
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) {
+/* Keep Pixel tokens more specific than the global :root defaults. The old
+   :where() selector had zero specificity, so base.css silently won and
+   component colors (active tabs, rings, and controls) ignored the Pixel palette. */
+:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel) {
   /* Shared semantic surface roles resolve to native solid Pixel panels. */
   --gd-app-bg: hsl(var(--card));
   --gd-app-border: hsl(var(--border));
@@ -69,17 +72,17 @@
   --card-foreground: 0 0% 0%;
   --popover: 0 0% 78%;
   --popover-foreground: 0 0% 0%;
-  --primary: 337 68% 58%;
-  --primary-foreground: 330 35% 12%;
+  --primary: 240 100% 25%;
+  --primary-foreground: 0 0% 100%;
   --secondary: 0 0% 78%;
   --secondary-foreground: 0 0% 0%;
   --muted: 0 0% 70%;
   --muted-foreground: 0 0% 24%;
-  --accent: 337 68% 58%;
-  --accent-foreground: 330 35% 12%;
+  --accent: 240 100% 25%;
+  --accent-foreground: 0 0% 100%;
   --border: 0 0% 54%;
   --input: 0 0% 100%;
-  --ring: 337 68% 58%;
+  --ring: 240 100% 25%;
 
   /* Default Pixel Desk type
      Settings writes --glassday-app-font inline, so this is only the theme
