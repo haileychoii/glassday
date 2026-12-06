@@ -380,14 +380,19 @@ export const useMobileWidgetLayout = (
   );
 
   /**
-   * 모바일에서 추가했던 위젯만 완전히 제거.
-   * PC에 원래 있는 위젯은 여기서 지우지 않는다.
+   * 모바일 전용 위젯은 모바일 목록에서 제거하고,
+   * 기본 위젯은 현재 모바일 탭에서 숨긴다. PC 배치는 그대로 둔다.
    */
   const removeMobileWidget = useCallback(
     (id: string) => {
       updateTab((current) => {
         if (!current.added.includes(id)) {
-          return current;
+          if (!current.order.includes(id)) return current;
+
+          return {
+            ...current,
+            hidden: [...new Set([...current.hidden, id])],
+          };
         }
 
         const sizes = Object.fromEntries(
