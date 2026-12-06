@@ -72,44 +72,22 @@ const buildModeLayouts = (widgetIds: WidgetId[]): DashboardModeLayouts => {
 const homeWidgetIds: WidgetId[] = [
   "today",
   "calendar",
-  "memo",
 ];
 
 const careerWidgetIds: WidgetId[] = [
-  "today",
-  "alerts",
   "career",
-  "journal",
-  "calendar",
-  "memo",
 ];
 
 const studyWidgetIds: WidgetId[] = [
-  "today",
-  "alerts",
   "study",
-  "timer",
-  "journal",
-  "calendar",
-  "memo",
 ];
 
 const memoWidgetIds: WidgetId[] = [
   "memo",
-  "journal",
-  "alerts",
-  "calendar",
 ];
 
-const lifeWidgetIds: WidgetId[] = [
-  "alerts",
-  "journal",
-  "habitTracker",
-  "mood",
-  "money",
-  "calendar",
-  "memo",
-];
+/* Diary is its own workspace surface, not a stack of dashboard widgets. */
+const diaryWidgetIds: WidgetId[] = [];
 
 /** 초기화 또는 최초 실행 시 생성되는 잠금 Workspace 목록. */
 export const defaultDashboardTabs: DashboardTab[] = [
@@ -147,10 +125,10 @@ export const defaultDashboardTabs: DashboardTab[] = [
   },
   {
     id: "life",
-    label: "Life",
-    icon: "🌿",
-    widgetIds: lifeWidgetIds,
-    layouts: buildModeLayouts(lifeWidgetIds),
-    locked: true,
+    label: "Diary",
+    icon: "📔",
+    widgetIds: diaryWidgetIds,
+    layouts: buildModeLayouts(diaryWidgetIds),
+    locked: false,
   },
 ];

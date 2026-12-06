@@ -82,46 +82,34 @@ const fallbackTab: DashboardTab = {
   id: "home",
   label: "Home",
   icon: "✨",
-  widgetIds: ["today", "calendar", "memo", "study"],
+  widgetIds: ["today", "calendar"],
   layouts: {
     wide: {
       lg: [
         { i: "today", x: 0, y: 0, w: 4, h: 4 },
         { i: "calendar", x: 4, y: 0, w: 6, h: 5 },
-        { i: "memo", x: 10, y: 0, w: 6, h: 5 },
-        { i: "study", x: 0, y: 4, w: 6, h: 5 },
       ],
       md: [
         { i: "today", x: 0, y: 0, w: 8, h: 4 },
         { i: "calendar", x: 8, y: 0, w: 8, h: 5 },
-        { i: "memo", x: 0, y: 4, w: 8, h: 5 },
-        { i: "study", x: 8, y: 5, w: 8, h: 5 },
       ],
       sm: [
         { i: "today", x: 0, y: 0, w: 16, h: 4 },
         { i: "calendar", x: 0, y: 4, w: 16, h: 5 },
-        { i: "memo", x: 0, y: 9, w: 16, h: 5 },
-        { i: "study", x: 0, y: 14, w: 16, h: 5 },
       ],
     },
     laptop: {
       lg: [
         { i: "today", x: 0, y: 0, w: 4, h: 4 },
         { i: "calendar", x: 4, y: 0, w: 6, h: 5 },
-        { i: "memo", x: 10, y: 0, w: 6, h: 5 },
-        { i: "study", x: 0, y: 4, w: 6, h: 5 },
       ],
       md: [
         { i: "today", x: 0, y: 0, w: 8, h: 4 },
         { i: "calendar", x: 8, y: 0, w: 8, h: 5 },
-        { i: "memo", x: 0, y: 4, w: 8, h: 5 },
-        { i: "study", x: 8, y: 5, w: 8, h: 5 },
       ],
       sm: [
         { i: "today", x: 0, y: 0, w: 16, h: 4 },
         { i: "calendar", x: 0, y: 4, w: 16, h: 5 },
-        { i: "memo", x: 0, y: 9, w: 16, h: 5 },
-        { i: "study", x: 0, y: 14, w: 16, h: 5 },
       ],
     },
   },
@@ -294,9 +282,42 @@ const normalizeMobileWidgetHeights = (
   );
 };
 
+const previousDefaultWidgetIds: Record<string, WidgetId[]> = {
+  home: ["today", "calendar", "memo"],
+  career: ["today", "alerts", "career", "journal", "calendar", "memo"],
+  study: [
+    "today",
+    "alerts",
+    "study",
+    "timer",
+    "journal",
+    "calendar",
+    "memo",
+  ],
+  memo: ["memo", "journal", "alerts", "calendar"],
+  life: [
+    "alerts",
+    "journal",
+    "habitTracker",
+    "mood",
+    "money",
+    "calendar",
+    "memo",
+  ],
+};
+
+const hasPreviousDefaultWidgetSelection = (tab: DashboardTab) => {
+  const previousIds = previousDefaultWidgetIds[tab.id];
+  if (!previousIds || tab.widgetIds.length !== previousIds.length) return false;
+  return previousIds.every((id, index) => tab.widgetIds[index] === id);
+};
+
 const normalizeTab = (
   tab: DashboardTab,
-  options: { mergeCurrentDefaults?: boolean } = {}
+  options: {
+    mergeCurrentDefaults?: boolean;
+    replacePreviousDefaults?: boolean;
+  } = {}
 ): DashboardTab => {
   const normalizedTab = {
     ...tab,
@@ -311,21 +332,44 @@ const normalizeTab = (
     locked: Boolean(tab.locked),
   };
 
-  if (!options.mergeCurrentDefaults) {
-    return normalizedTab;
-  }
-
   const defaultTab = defaultDashboardTabs.find(
     (candidate) => candidate.id === normalizedTab.id
   );
+
+  /* Replace only untouched stock presets during the v6 → v7 migration.
+     Any widget add/remove makes the saved selection differ, so user edits stay. */
+  if (
+    options.replacePreviousDefaults &&
+    defaultTab &&
+    hasPreviousDefaultWidgetSelection(normalizedTab)
+  ) {
+    return {
+      ...normalizedTab,
+      icon: defaultTab.icon,
+      locked: defaultTab.locked,
+      label:
+        normalizedTab.id === "life" && normalizedTab.label === "Life"
+          ? defaultTab.label
+          : normalizedTab.label,
+      widgetIds: [...defaultTab.widgetIds],
+      layouts: mergeLayoutsWithDefaults(
+        normalizedTab.layouts,
+        defaultTab.layouts
+      ),
+    };
+  }
+
+  if (!options.mergeCurrentDefaults) {
+    return normalizedTab;
+  }
 
   if (!defaultTab) {
     return normalizedTab;
   }
 
-  /* Built-in Memo was renamed to Diary without changing its stable storage id. */
+  /* Keep the built-in Diary label while retaining its stable storage id. */
   const builtInLabel =
-    defaultTab.id === "memo" && normalizedTab.label === "Memo"
+    defaultTab.id === "life" && normalizedTab.label === "Life"
       ? defaultTab.label
       : normalizedTab.label;
 
@@ -363,7 +407,10 @@ const normalizeTab = (
 
 const normalizeTabs = (
   tabs: DashboardTab[],
-  options: { mergeCurrentDefaults?: boolean } = {}
+  options: {
+    mergeCurrentDefaults?: boolean;
+    replacePreviousDefaults?: boolean;
+  } = {}
 ): DashboardTab[] => {
   if (!Array.isArray(tabs) || tabs.length === 0) {
     return [fallbackTab];
@@ -406,12 +453,19 @@ export const useDashboardTabs = () => {
     typeof window !== "undefined" &&
     window.localStorage.getItem(DASHBOARD_STORAGE_SCHEMA_KEY) !==
       String(DASHBOARD_STORAGE_SCHEMA_VERSION);
+  const isPreviousDashboardSchema =
+    typeof window !== "undefined" &&
+    window.localStorage.getItem(DASHBOARD_STORAGE_SCHEMA_KEY) ===
+      String(DASHBOARD_STORAGE_SCHEMA_VERSION - 1);
 
   const tabs = useMemo(() => {
     return normalizeTabs(storedTabs, {
-      mergeCurrentDefaults: shouldUpgradeDashboardStorage,
+      mergeCurrentDefaults:
+        shouldUpgradeDashboardStorage && !isPreviousDashboardSchema,
+      replacePreviousDefaults:
+        shouldUpgradeDashboardStorage && isPreviousDashboardSchema,
     });
-  }, [shouldUpgradeDashboardStorage, storedTabs]);
+  }, [isPreviousDashboardSchema, shouldUpgradeDashboardStorage, storedTabs]);
 
   useEffect(() => {
     if (typeof window === "undefined" || !shouldUpgradeDashboardStorage) {
