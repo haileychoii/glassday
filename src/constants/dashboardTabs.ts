@@ -89,7 +89,7 @@ const memoWidgetIds: WidgetId[] = [
 /* Diary is its own workspace surface, not a stack of dashboard widgets. */
 const diaryWidgetIds: WidgetId[] = [];
 
-/** 초기화 또는 최초 실행 시 생성되는 잠금 Workspace 목록. */
+/** 처음 열었을 때 각 Workspace에 표시할 기본 구성. */
 export const defaultDashboardTabs: DashboardTab[] = [
   {
     id: "home",
@@ -118,7 +118,7 @@ export const defaultDashboardTabs: DashboardTab[] = [
   {
     id: "memo",
     label: "Memo",
-    icon: "📔",
+    icon: "🌿",
     widgetIds: memoWidgetIds,
     layouts: buildModeLayouts(memoWidgetIds),
     locked: true,
