@@ -2119,7 +2119,7 @@ body:has(.mobile-layout) .calendar-floating-window .calendar-field {
 }
 body:has(.mobile-layout) .calendar-floating-window :is(input, textarea, select) {
   min-height: 44px;
-  font-size: 16px !important; /* 모바일 Safari 입력 포커스 자동 확대 방지 */
+  font-size: 12px !important;
 }
 body:has(.mobile-layout) .calendar-floating-window .calendar-modal-actions {
   display: flex;
