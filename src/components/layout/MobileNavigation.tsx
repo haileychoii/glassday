@@ -2,11 +2,11 @@
  * [Figma Mapping] Mobile / Workspace Navigation
  * Uses the same persisted DashboardTab records as the desktop sidebar.
  * In edit mode, stage icon changes across tabs and persist them together with Apply.
- * The bottom bar shows up to four choices. Extra workspaces open in a sheet.
- * 모바일 하단에는 최대 네 선택지만 두고 나머지는 같은 화면의 목록에서 엽니다.
+ * Every workspace stays directly reachable in the bottom bar.
+ * 모든 워크스페이스와 추가 버튼을 하단 바에 바로 표시합니다.
  */
 import { useEffect, useRef, useState } from "react";
-import { Check, Ellipsis, Plus, X } from "lucide-react";
+import { Plus } from "lucide-react";
 
 import { getCurrentTheme, type ThemeId } from "../../constants/themes";
 import { cn } from "../../lib/utils";
@@ -15,7 +15,6 @@ import { WorkspaceTabIcon } from "./WorkspaceTabIcon";
 import { WorkspaceIconPicker } from "./WorkspaceIconPicker";
 
 type IconPickerTarget = { tabId: string } | null;
-const MAX_NAVIGATION_ITEMS = 4;
 
 export const MobileNavigation = ({
   tabs,
@@ -36,23 +35,10 @@ export const MobileNavigation = ({
   const [pickerTarget, setPickerTarget] = useState<IconPickerTarget>(null);
   const [draftIcons, setDraftIcons] = useState<Record<string, WorkspaceTabIconChange>>({});
   const navigationRef = useRef<HTMLElement>(null);
-  const workspaceSheet = useRef<HTMLDialogElement>(null);
-  const [sheetOpen, setSheetOpen] = useState(false);
   /* Keep Home within reach and retain the saved order of the remaining tabs.
      Home은 바로 닿는 위치에 두고 나머지는 저장된 순서를 사용합니다. */
   const homeTab = tabs.find((tab) => tab.id === "home");
   const navigationTabs = homeTab ? [homeTab, ...tabs.filter((tab) => tab !== homeTab)] : tabs;
-  const hasOverflow = !editMode && navigationTabs.length > MAX_NAVIGATION_ITEMS;
-  const visibleTabs = editMode
-    ? tabs
-    : navigationTabs.slice(0, hasOverflow ? MAX_NAVIGATION_ITEMS - 1 : MAX_NAVIGATION_ITEMS);
-  const moreTabs = hasOverflow ? navigationTabs.slice(MAX_NAVIGATION_ITEMS - 1) : [];
-  const activeMoreTab = moreTabs.find((tab) => tab.id === activeTabId);
-
-  useEffect(() => {
-    if (!hasOverflow) workspaceSheet.current?.close();
-  }, [hasOverflow]);
-
   const cancelPicker = () => {
     setDraftIcons({});
     setPickerTarget(null);
@@ -129,7 +115,7 @@ export const MobileNavigation = ({
   return (
     <div className="mobile-navigation-shell">
       <nav ref={navigationRef} className="mobile-navigation" aria-label="Workspaces">
-        {visibleTabs.map((tab) => {
+        {navigationTabs.map((tab) => {
           const isEditingIcon =
             pickerTarget?.tabId === tab.id;
           const pendingIcon = draftIcons[tab.id];
@@ -173,26 +159,7 @@ export const MobileNavigation = ({
           );
         })}
 
-        {hasOverflow && (
-          <button
-            type="button"
-            className="mobile-navigation-item mobile-navigation-more"
-            data-current={activeMoreTab ? "true" : undefined}
-            aria-current={activeMoreTab ? "location" : undefined}
-            aria-label={activeMoreTab ? `More workspaces, current: ${activeMoreTab.label}` : "More workspaces"}
-            aria-haspopup="dialog"
-            aria-controls="mobile-workspace-sheet"
-            aria-expanded={sheetOpen}
-            onClick={() => {
-              workspaceSheet.current?.showModal();
-              setSheetOpen(true);
-            }}
-          >
-            <Ellipsis aria-hidden="true" />
-            <span className="mobile-navigation-label">More</span>
-          </button>
-        )}
-        {editMode && <button
+        <button
           type="button"
           className="mobile-navigation-action"
           disabled={Boolean(pickerTarget)}
@@ -201,48 +168,8 @@ export const MobileNavigation = ({
           onClick={() => onAddTab("✨")}
         >
           <Plus size={22} strokeWidth={2} aria-hidden="true" />
-        </button>}
+        </button>
       </nav>
-
-      {/* Native dialog handles Escape, focus containment and returning focus.
-          별도 페이지 없이 목록을 열고 기존 워크스페이스를 선택합니다. */}
-      <dialog
-        id="mobile-workspace-sheet"
-        ref={workspaceSheet}
-        className="mobile-workspace-sheet"
-        aria-labelledby="mobile-workspace-sheet-title"
-        onClose={() => setSheetOpen(false)}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) event.currentTarget.close();
-        }}
-      >
-        <div className="mobile-workspace-sheet__content">
-          <header className="mobile-workspace-sheet__header">
-            <h2 id="mobile-workspace-sheet-title">Workspaces</h2>
-            <button type="button" aria-label="Close workspaces" onClick={() => workspaceSheet.current?.close()}>
-              <X size={18} aria-hidden="true" />
-            </button>
-          </header>
-          <ul className="mobile-workspace-sheet__list">
-            {moreTabs.map((tab) => (
-              <li key={tab.id}>
-                <button
-                  type="button"
-                  aria-current={tab.id === activeTabId ? "page" : undefined}
-                  onClick={() => {
-                    workspaceSheet.current?.close();
-                    onSelectTab(tab.id);
-                  }}
-                >
-                  <WorkspaceTabIcon tabId={tab.id} icon={tab.iconByTheme?.[theme] ?? tab.icon} theme={theme} mobile />
-                  <span className="mobile-workspace-sheet__label">{tab.label}</span>
-                  {tab.id === activeTabId && <Check size={16} aria-hidden="true" />}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </dialog>
 
       {pickerTarget && targetTab && (
         <WorkspaceIconPicker
