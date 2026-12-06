@@ -7,18 +7,18 @@
     min-width: 0 !important;
     gap: 2px !important;
     flex-wrap: nowrap !important;
-    justify-content: center !important;
+    justify-content: space-around !important;
     overflow-x: auto !important;
     overflow-y: hidden !important;
   }
 
   body:has(.mobile-layout) .mobile-navigation-item {
     display: flex !important;
-    flex: 1 0 52px !important;
-    width: 52px !important;
+    flex: 0 0 48px !important;
+    width: 48px !important;
     min-height: 48px !important;
-    min-width: 52px !important;
-    max-width: 72px !important;
+    min-width: 48px !important;
+    max-width: 48px !important;
     box-sizing: border-box !important;
     justify-content: center !important;
     align-items: center !important;
@@ -34,11 +34,11 @@
   }
 
   :is(html, body)[data-theme="pixel-desk"]:has(.mobile-layout) .mobile-navigation-item > :is(svg, img, .workspace-theme-icon, .pixel-tab-icon) {
-    flex: 0 0 28px !important;
-    width: 28px !important;
-    min-width: 28px !important;
-    height: 28px !important;
-    min-height: 28px !important;
+    flex: 0 0 24px !important;
+    width: 24px !important;
+    min-width: 24px !important;
+    height: 24px !important;
+    min-height: 24px !important;
   }
 
   body:has(.mobile-layout) .mobile-navigation-item .mobile-navigation-label {
