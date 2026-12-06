@@ -884,6 +884,21 @@
     grid-template-columns: 6px minmax(0, 1fr);
   }
 
+  /* Keep the subject name in the flexible track. The color picker is
+     absolutely positioned over the left edge, so this button must reserve
+     its own space for the label instead of assigning it a 6px grid column. */
+  .study10-subject-control .study10-subject-tool {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 5px 5px 5px 23px;
+  }
+
+  .study10-subject-control .study10-subject-tool > span:not(.study10-subject-dot) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .study10-subject-tool small {
     display: none;
   }
