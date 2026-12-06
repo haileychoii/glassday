@@ -72,13 +72,11 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation-item {
 /* Keep the dock compact whenever the mobile shell is active, including Android
    desktop-site mode where the CSS viewport can be wider than a phone breakpoint. */
 body:has(.mobile-layout) .mobile-layout .mobile-navigation {
-  /* Use equal shrinkable tracks so every workspace and the final add action
-     stay visible on one screen. Flex bases inherited from the old dock let
-     tabs occupy the entire row and pushed the plus off-screen. */
-  display: grid !important;
-  grid-auto-flow: column !important;
-  grid-auto-columns: minmax(0, 1fr) !important;
-  grid-template-columns: none !important;
+  /* Keep the icon row compact and centered instead of spreading each tab
+     across the full phone width. Fixed tracks still fit six tabs plus Add. */
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  justify-content: center !important;
   width: 100% !important;
   min-width: 0 !important;
   overflow-x: hidden !important;
@@ -88,10 +86,10 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation {
 
 body:has(.mobile-layout) .mobile-layout .mobile-navigation-item {
   display: flex !important;
-  flex: none !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: none !important;
+  flex: 0 0 52px !important;
+  width: 52px !important;
+  min-width: 52px !important;
+  max-width: 52px !important;
   min-height: 48px !important;
   box-sizing: border-box !important;
   align-items: center !important;
@@ -100,11 +98,22 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation-item {
 }
 
 body:has(.mobile-layout) .mobile-layout .mobile-navigation-action {
-  flex: none !important;
-  width: 100% !important;
-  min-width: 0 !important;
+  flex: 0 0 52px !important;
+  width: 52px !important;
+  min-width: 52px !important;
   min-height: 48px !important;
   align-self: center !important;
+}
+
+@media (max-width: 420px) {
+  body:has(.mobile-layout) .mobile-layout .mobile-navigation-item,
+  body:has(.mobile-layout) .mobile-layout .mobile-navigation-action {
+    flex-basis: 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+    min-height: 40px !important;
+  }
 }
 
 :is(html, body)[data-theme="pixel-desk"]:has(.mobile-layout)
