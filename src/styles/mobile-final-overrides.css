@@ -137,6 +137,17 @@
     margin-top: 2px !important;
   }
 
+  body:has(.mobile-layout) .calendar-widget-frame:has(.calendar-view-body.is-month-view) .calendar-current-label {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body:has(.mobile-layout) .calendar-widget-frame:has(.calendar-view-body.is-month-view) {
+    gap: 6px !important;
+  }
+
   body:has(.mobile-layout) .career-list-item {
     box-sizing: border-box !important;
     padding: 10px 12px !important;
