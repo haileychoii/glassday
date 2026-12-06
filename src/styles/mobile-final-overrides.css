@@ -7,25 +7,38 @@
     min-width: 0 !important;
     gap: 2px !important;
     flex-wrap: nowrap !important;
-    overflow: hidden !important;
+    justify-content: center !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
   }
 
-  body:has(.mobile-layout) .mobile-navigation-item,
-  body:has(.mobile-layout) .mobile-navigation-action {
+  body:has(.mobile-layout) .mobile-navigation-item {
     display: flex !important;
-    flex: 1 1 0 !important;
-    width: auto !important;
+    flex: 1 0 52px !important;
+    width: 52px !important;
     min-height: 48px !important;
-    min-width: 0 !important;
-    max-width: none !important;
+    min-width: 52px !important;
+    max-width: 72px !important;
     box-sizing: border-box !important;
     justify-content: center !important;
     align-items: center !important;
-    padding-inline: 0 !important;
+    padding: 4px !important;
   }
 
   body:has(.mobile-layout) .mobile-navigation-action {
-    flex-shrink: 0 !important;
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    align-self: center !important;
+  }
+
+  :is(html, body)[data-theme="pixel-desk"]:has(.mobile-layout) .mobile-navigation-item > :is(svg, img, .workspace-theme-icon, .pixel-tab-icon) {
+    flex: 0 0 28px !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    height: 28px !important;
+    min-height: 28px !important;
   }
 
   body:has(.mobile-layout) .mobile-navigation-item .mobile-navigation-label {
