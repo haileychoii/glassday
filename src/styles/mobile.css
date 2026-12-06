@@ -5935,3 +5935,11 @@ body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .mo
     display: none !important;
   }
 }
+
+
+/* Keep Day view event cards close together on mobile, including desktop-site
+   browser mode where the viewport may exceed the phone breakpoint. */
+body:has(.mobile-layout) .mobile-layout .calendar-event-list {
+  gap: 4px !important;
+  row-gap: 4px !important;
+}
