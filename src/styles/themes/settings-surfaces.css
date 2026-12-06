@@ -445,85 +445,6 @@
   }
 }
 
-/* Selected settings controls use a paired light surface and dark text so the
-   active label stays readable even when a theme's primary color is very dark.
-   선택된 설정 버튼은 밝은 배경과 진한 글씨를 한 쌍으로 써서 어떤 테마에서도 읽히게 합니다. */
-html body .settings-modal-window :is(
-  .settings-section-tab.is-active,
-  .settings-toggle-button.is-active,
-  button[aria-pressed="true"],
-  [role="tab"][aria-selected="true"]
-) {
-  color: #202735 !important;
-  background: #e5efff !important;
-  border-color: #8aaee2 !important;
-  font-weight: 700 !important;
-}
-html body .settings-modal-window :is(
-  .settings-section-tab.is-active,
-  .settings-toggle-button.is-active,
-  button[aria-pressed="true"],
-  [role="tab"][aria-selected="true"]
-) svg {
-  color: currentColor !important;
-}
-/* Provide a clear pressed appearance during the tap itself, not only after a
-   component has finished updating its selected state.
-   선택 상태가 갱신되기 전 실제 누르는 순간에도 배경과 글씨 대비를 줍니다. */
-html body .settings-modal-window button:active {
-  color: #202735 !important;
-  background-color: #e5efff !important;
-}
-html body .settings-modal-window :is(.settings-section-tab, .settings-toggle-button):focus-visible {
-  outline: 2px solid #4277c3 !important;
-  outline-offset: 2px !important;
-}
-
-/* Keep the phone settings sheet compact while retaining readable labels and
-   the existing 44px touch targets for primary controls.
-   휴대폰 설정창 글씨만 한 단계 줄이고, 주요 버튼의 44px 터치 영역은 유지합니다. */
-@media (max-width: 767px) {
-  html body:has(.mobile-layout) .settings-modal-window :is(
-    .settings-section-title,
-    .settings-field span,
-    .settings-toggle-row strong,
-    .settings-action-card strong,
-    .settings-sync-box strong,
-    .settings-reset-button,
-    .settings-status
-  ) {
-    font-size: 12px !important;
-  }
-  html body:has(.mobile-layout) .settings-modal-window :is(
-    .settings-theme-card .settings-theme-name,
-    .settings-section-tab,
-    .settings-toggle-button,
-    .settings-input
-  ) {
-    font-size: 11px !important;
-  }
-  html body:has(.mobile-layout) .settings-modal-window :is(
-    .settings-theme-card .settings-theme-description,
-    .settings-toggle-row span,
-    .settings-action-card span,
-    .settings-sync-box p,
-    .settings-font-helper
-  ) {
-    font-size: 10px !important;
-  }
-  html body:has(.mobile-layout) .settings-modal-window .settings-modal-title-text h2 {
-    font-size: 15px !important;
-  }
-  :is(
-    html[data-theme="mac-core"] body:has(.mobile-layout),
-    body[data-theme="mac-core"]:has(.mobile-layout),
-    html.theme-mac-core body:has(.mobile-layout),
-    body.theme-mac-core:has(.mobile-layout)
-  ) .settings-modal-window .settings-modal-title-text h2 {
-    font-size: 15px !important;
-  }
-}
-
 /* Preview artwork carries each theme's colors; card copy uses one readable
    palette so changing the current theme cannot invert only half of a card. */
 html body .settings-modal-window .settings-theme-card {
@@ -559,24 +480,72 @@ html body .settings-modal-window .settings-section-title {
     position: relative !important;
     top: auto !important;
     margin: 0 !important;
-    padding: 8px 12px !important;
-    gap: 4px !important;
+    padding: 4px 8px !important;
+    gap: 3px !important;
   }
   html body:has(.mobile-layout) .settings-section-tab {
-    min-height: 38px !important;
-    font-size: 12px !important;
+    min-height: 32px !important;
+    padding: 2px 4px !important;
+    gap: 4px !important;
+    font-size: 10px !important;
+    line-height: 1.15 !important;
+  }
+  html body:has(.mobile-layout) .settings-section-tab svg {
+    width: 12px !important;
+    height: 12px !important;
   }
   html body:has(.mobile-layout) .settings-modal-body {
     min-height: 0 !important;
     max-height: none !important;
     overflow-y: auto !important;
     margin: 0 !important;
-    padding-top: 16px !important;
+    padding: 8px max(8px, env(safe-area-inset-right))
+      calc(12px + env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left)) !important;
+    gap: 8px !important;
+  }
+  html body:has(.mobile-layout) .settings-modal-body :is(input, select, textarea, .settings-input) {
+    min-height: 36px !important;
+    padding: 0 9px !important;
+    font-size: 13px !important;
+    line-height: 1.3 !important;
+  }
+  html body:has(.mobile-layout) .settings-font-helper {
+    margin-top: 6px !important;
+    font-size: 10px !important;
+    line-height: 1.35 !important;
   }
   html body:has(.mobile-layout) .settings-theme-grid { gap: 10px !important; }
   html body:has(.mobile-layout) .settings-theme-card {
     padding: 10px !important;
     min-height: 124px !important;
     gap: 8px !important;
+  }
+
+  :is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"]):has(.mobile-layout)
+    .settings-section-tabs {
+    background: #c0c0c0 !important;
+    border-bottom: 2px solid #404040 !important;
+    box-shadow: inset 0 1px 0 #fff !important;
+  }
+
+  :is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"]):has(.mobile-layout)
+    .settings-section-tab {
+    color: #000 !important;
+    background: #c0c0c0 !important;
+    border: 2px outset #dfdfdf !important;
+    box-shadow: none !important;
+  }
+
+  :is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"]):has(.mobile-layout)
+    .settings-section-tab.is-active {
+    color: #fff !important;
+    background: #000080 !important;
+    border-style: inset !important;
+  }
+
+  :is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"]):has(.mobile-layout)
+    .settings-section-tab.is-active svg {
+    color: #fff !important;
   }
 }

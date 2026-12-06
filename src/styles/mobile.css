@@ -1359,16 +1359,16 @@ body:has(.mobile-layout) .tab-action-toast {
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-task {
-    min-height: 36px;
-    padding: 6px 7px;
-    gap: 6px;
+    min-height: 32px;
+    padding: 4px 6px;
+    gap: 5px;
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-task-input {
     min-width: 0;
     color: hsl(var(--foreground) / 0.94);
-    font-size: 10px !important;
-    line-height: 1.4;
+    font-size: 8px !important;
+    line-height: 1.3;
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-delete {
@@ -5831,19 +5831,39 @@ body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .mo
   /* Calendar day cards: keep event names prominent while reducing the
      oversized title and date text in the compact mobile agenda. */
   body:has(.mobile-layout) :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-event-item {
-    padding: 10px !important;
+    padding: 8px 12px !important;
+    border-left-width: 4px !important;
   }
 
   body:has(.mobile-layout) :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-event-title {
-    font-size: 12px !important;
+    font-size: 11px !important;
     line-height: 1.3 !important;
   }
 
   body:has(.mobile-layout) :is(.calendar-widget-card, .calendar-full-view-layer) :is(
     .calendar-event-time, .calendar-event-location
   ) {
-    font-size: 10px !important;
+    font-size: 9px !important;
     line-height: 1.35 !important;
+  }
+
+  body:has(.mobile-layout) .calendar-event-list {
+    gap: 8px !important;
+  }
+
+  body:has(.mobile-layout) .calendar-event-time {
+    margin-top: 2px !important;
+  }
+
+  body:has(.mobile-layout) .calendar-widget-frame:has(.calendar-view-body.is-month-view) .calendar-current-label {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body:has(.mobile-layout) .calendar-widget-frame:has(.calendar-view-body.is-month-view) {
+    gap: 6px !important;
   }
 
   /* Keep every workspace and the add button in view in the compact dock.
@@ -5859,7 +5879,8 @@ body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .mo
 
   /* Give event and application titles breathing room from their retro borders. */
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="calendar"] .calendar-event-item {
-    padding: 10px 12px !important;
+    padding: 8px 12px !important;
+    border-left-width: 4px !important;
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="career"] .career-list-item {
@@ -5885,6 +5906,26 @@ body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .mo
     height: 48px !important;
     min-height: 48px !important;
     padding: 6px 10px !important;
+  }
+
+  body:has(.mobile-layout) .study10-floating-window .floating-window-title {
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+  }
+
+  body:has(.mobile-layout) .study10-floating-window .study10-detail-body :is(
+    .study10-panel h2, .study10-panel h3, .study10-panel label,
+    .study10-panel p, .study10-panel strong, .study10-panel small,
+    .study10-panel button, .study10-panel input, .study10-panel select,
+    .study10-panel textarea
+  ) {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+
+  body:has(.mobile-layout) .study10-floating-window .study10-note-panel textarea {
+    min-height: 72px !important;
+    padding: 7px !important;
   }
 
   body:has(.mobile-layout) .study10-floating-window .floating-window-body,

@@ -1967,10 +1967,10 @@ html[data-theme="pixel-desk"] .app-shell-main {
 
   & .mobile-navigation-item > .pixel-tab-icon {
     display: block !important;
-    width: 32px !important;
-    min-width: 32px !important;
-    height: 32px !important;
-    min-height: 32px !important;
+    width: 24px !important;
+    min-width: 24px !important;
+    height: 24px !important;
+    min-height: 24px !important;
     object-fit: contain !important;
     object-position: center !important;
     image-rendering: pixelated !important;
@@ -2312,14 +2312,17 @@ html[data-theme="pixel-desk"] .app-shell-main {
   box-shadow: var(--w95-shadow-raised);
 }
 
-/* Inline task text is deliberately borderless inside its 95CSS row; treating
-   it like a full input field clips the compact Mona12 glyphs. */
+/* Inline task text stays borderless inside its Windows-style row; treating it
+   like a separate inset field makes Pixel Desk's compact Korean text cramped. */
 :is(
   html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
   html.theme-pixel-desk, body.theme-pixel-desk,
   html.pixel-desk, body.pixel-desk,
   html.theme-pixel, body.theme-pixel
-) .mobile-layout .mobile-widget-slot .daily-journal-widget .journal-task-item > input {
+) .mobile-layout .mobile-widget-slot :is(
+  .daily-journal-widget .journal-task-item > input,
+  .today-focus-task-input
+) {
   border: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
