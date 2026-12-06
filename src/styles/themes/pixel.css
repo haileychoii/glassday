@@ -1967,10 +1967,10 @@ html[data-theme="pixel-desk"] .app-shell-main {
 
   & .mobile-navigation-item > .pixel-tab-icon {
     display: block !important;
-    width: 24px !important;
-    min-width: 24px !important;
-    height: 24px !important;
-    min-height: 24px !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
     object-fit: contain !important;
     object-position: center !important;
     image-rendering: pixelated !important;
