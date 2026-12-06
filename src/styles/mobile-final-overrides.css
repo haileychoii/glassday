@@ -2,18 +2,30 @@
    shared surface layers so those layers cannot remove mobile spacing or tabs. */
 @media (max-width: 767px) {
   body:has(.mobile-layout) .mobile-navigation {
-    display: grid !important;
-    grid-auto-flow: column !important;
-    grid-auto-columns: minmax(0, 1fr) !important;
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 2px !important;
+    flex-wrap: nowrap !important;
     overflow: hidden !important;
   }
 
   body:has(.mobile-layout) .mobile-navigation-item,
   body:has(.mobile-layout) .mobile-navigation-action {
+    display: flex !important;
+    flex: 1 1 0 !important;
     width: auto !important;
+    min-height: 48px !important;
     min-width: 0 !important;
     max-width: none !important;
-    flex: initial !important;
+    box-sizing: border-box !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding-inline: 0 !important;
+  }
+
+  body:has(.mobile-layout) .mobile-navigation-action {
+    flex-shrink: 0 !important;
   }
 
   body:has(.mobile-layout) .mobile-navigation-item .mobile-navigation-label {
