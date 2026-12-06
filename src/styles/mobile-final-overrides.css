@@ -152,4 +152,26 @@
     box-sizing: border-box !important;
     padding: 10px 12px !important;
   }
+
+  /* The expanded Study Planner is portaled to body, so keep its phone text
+     sizing explicit instead of inheriting the oversized desktop controls. */
+  body:has(.mobile-layout) .study10-floating-window .floating-window-title {
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+  }
+
+  body:has(.mobile-layout) .study10-floating-window .study10-detail-body :is(
+    .study10-panel h2, .study10-panel h3, .study10-panel label,
+    .study10-panel p, .study10-panel strong, .study10-panel small,
+    .study10-panel button, .study10-panel input, .study10-panel select,
+    .study10-panel textarea
+  ) {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+
+  body:has(.mobile-layout) .study10-floating-window .study10-note-panel textarea {
+    min-height: 72px !important;
+    padding: 7px !important;
+  }
 }
