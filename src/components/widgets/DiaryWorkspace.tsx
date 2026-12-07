@@ -588,7 +588,8 @@ export const DiaryWorkspace = () => {
   const toolDragPointer = useRef<number | null>(null);
   const [brushType, setBrushType] = useState("pen");
   const [pressure, setPressure] = useState(true);
-  const [opacity, setOpacity] = useState(0.35);
+  const [opacity, setOpacity] = useState(1);
+  const [highlighterOpacity, setHighlighterOpacity] = useState(0.35);
   const [cap, setCap] = useState<"round" | "butt">("round");
   const [eraserMode, setEraserMode] = useState("area");
   const { value: stickers, setValue: setStickers } = useLocalStorage<Piece[]>(
@@ -1386,9 +1387,9 @@ export const DiaryWorkspace = () => {
       color,
       style: brushType,
       opacity:
-        ["highlighter", "straight", "watercolor", "fluff", "outline", "3dbrush"].includes(brushType)
-          ? opacity
-          : 1,
+        ["highlighter", "straight"].includes(brushType)
+          ? highlighterOpacity
+          : ["watercolor", "fluff", "outline", "3dbrush"].includes(brushType) ? opacity : 1,
       cap,
       pressureSensitive: pressure && event.pointerType === "pen",
       size: brush,
@@ -3000,7 +3001,7 @@ export const DiaryWorkspace = () => {
                       <button aria-label="네모 끝" title="네모 끝" aria-pressed={cap === "butt"} onClick={() => setCap("butt")}><Square /></button>
                     </>}
                     {toolPopover !== "pen" && (
-                      <input aria-label={toolPopover === "brush" ? "브러시 투명도" : toolPopover === "effects" ? "효과 투명도" : "형광펜 투명도"} title="투명도" type="range" min="0.05" max="1" step="0.05" value={opacity} onChange={(event) => setOpacity(Number(event.target.value))} />
+                      <input aria-label={toolPopover === "brush" ? "브러시 투명도" : toolPopover === "effects" ? "효과 투명도" : "형광펜 투명도"} title="투명도" type="range" min="0.05" max="1" step="0.05" value={toolPopover === "highlighter" ? highlighterOpacity : opacity} onChange={(event) => (toolPopover === "highlighter" ? setHighlighterOpacity : setOpacity)(Number(event.target.value))} />
                     )}
                   </div>
                 </>
