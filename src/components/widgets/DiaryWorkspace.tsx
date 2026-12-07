@@ -1029,7 +1029,7 @@ export const DiaryWorkspace = () => {
         const originX = piece.targetId ? piece.x : 0;
         const originY = piece.targetId ? piece.y : 0;
         const localPath = session.points.map(([x, y]) => [x - originX, y - originY]);
-        const radius = brush + piece.size * 0.5;
+        const radius = brush / 2 + piece.size * 0.5;
         const strokePoints = piece.points ?? [];
         const touchesStroke = strokePoints.some((strokePoint, index) => {
           const nextStrokePoint = strokePoints[index + 1] ?? strokePoint;
@@ -1242,7 +1242,7 @@ export const DiaryWorkspace = () => {
           : undefined;
         const local = target ? [at.x - target.x, at.y - target.y] : [at.x, at.y];
         const points = item.points ?? [];
-        const hitRadius = brush + (item.size * (item.style === "highlighter" ? 2.25 : item.style === "fluff" ? 1.8 : 1)) / 2;
+        const hitRadius = brush / 2 + (item.size * (item.style === "highlighter" ? 2.25 : item.style === "fluff" ? 1.8 : 1)) / 2;
         return points.some((point, index) => distanceToSegment(local, point, points[index + 1] ?? point) <= hitRadius);
       });
       if (hit.length)
