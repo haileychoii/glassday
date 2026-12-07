@@ -3161,7 +3161,11 @@ export const DiaryWorkspace = () => {
             setToolPopover(toolPopover === "eraser" ? null : "eraser");
           }} aria-label="지우개" title="지우개"><Eraser /></button>
           <div className="diary-quick-colors" role="group" aria-label="빠른 색상">
-            {swatches.map((swatch) => <button key={swatch} aria-label={`색상 ${swatch}`} aria-pressed={color === swatch} style={{ backgroundColor: swatch, "--diary-swatch-color": swatch } as CSSProperties} onClick={() => setColor(swatch)} />)}
+            {swatches.map((swatch, index) => <button key={index} aria-label={`색상 ${swatch} 변경`} title="눌러서 색상 변경" aria-pressed={color === swatch} style={{ backgroundColor: swatch, "--diary-swatch-color": swatch } as CSSProperties} onClick={() => {
+              setPaletteOpen(false);
+              setColorDraft(swatch);
+              setPickerTarget(index);
+            }} />)}
           </div>
           <button aria-label="빠른 색상 편집" title="빠른 색상 편집" aria-expanded={paletteOpen} onClick={() => setPaletteOpen((open) => !open)}><Palette /></button>
           <button className="diary-current-color-picker" aria-label="색상 직접 선택" title="색상 직접 선택" onClick={() => {
@@ -3196,6 +3200,12 @@ export const DiaryWorkspace = () => {
             <div className="diary-palette-editor-head"><strong>{pickerTarget === "current" ? "색상 선택" : `빠른 색상 ${pickerTarget + 1} 편집`}</strong><button aria-label="닫기" onClick={() => setPickerTarget(null)}><X /></button></div>
             {(() => {
               const { h, s, v } = hexToHsv(/^#[\da-f]{6}$/i.test(colorDraft) ? colorDraft : "#ec768f");
+              const gridColors = Array.from({ length: 80 }, (_, index) => {
+                const row = Math.floor(index / 10);
+                const column = index % 10;
+                if (row === 0) return hsvToHex(0, 0, 1 - column / 9);
+                return hsvToHex(column * 36, Math.min(1, 0.28 + (row - 1) * 0.12), Math.max(0.18, 0.98 - (row - 1) * 0.105));
+              });
               const pickAt = (event: ReactPointerEvent<HTMLDivElement>) => {
                 const bounds = event.currentTarget.getBoundingClientRect();
                 const saturation = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
@@ -3207,6 +3217,9 @@ export const DiaryWorkspace = () => {
                   event.currentTarget.setPointerCapture(event.pointerId);
                   pickAt(event);
                 }} onPointerMove={(event) => { if (event.buttons !== 0) pickAt(event); }}><i style={{ left: `${s * 100}%`, top: `${(1 - v) * 100}%` }} /></div>
+                <div className="diary-color-grid" role="group" aria-label="색상 팔레트">
+                  {gridColors.map((gridColor, index) => <button key={index} aria-label={`색상 ${gridColor}`} aria-pressed={colorDraft.toLowerCase() === gridColor.toLowerCase()} style={{ backgroundColor: gridColor }} onClick={() => setColorDraft(gridColor)} />)}
+                </div>
                 <label className="diary-color-hue"><span>색상 계열</span><input aria-label="색상 계열" type="range" min="0" max="360" value={Math.round(h)} onChange={(event) => setColorDraft(hsvToHex(Number(event.target.value), s, v))} /></label>
               </>;
             })()}
@@ -3215,9 +3228,8 @@ export const DiaryWorkspace = () => {
               if (!/^#[\da-f]{6}$/i.test(colorDraft)) return;
               if (pickerTarget === "current") setColor(colorDraft);
               else {
-                const previous = swatches[pickerTarget];
                 setSwatches((current) => current.map((value, index) => index === pickerTarget ? colorDraft : value));
-                if (color === previous) setColor(colorDraft);
+                setColor(colorDraft);
               }
               setPickerTarget(null);
             }}>적용</button></div>
