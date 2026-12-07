@@ -743,6 +743,10 @@
   height: 23px;
   stroke-width: 2.1;
 }
+.diary-tools .diary-tool-modes button[aria-label="붓"] svg {
+  width: 18px;
+  height: 18px;
+}
 .diary-tools .diary-tool-modes button[aria-pressed="true"] {
   color: var(--diary-accent);
   background: color-mix(in srgb, var(--diary-accent) 20%, hsl(var(--card)));
@@ -1378,6 +1382,10 @@
   .diary-tools .diary-tool-modes button {
     width: 40px;
     height: 40px;
+  }
+  .diary-tools .diary-tool-modes button[aria-label="붓"] svg {
+    width: 15px;
+    height: 15px;
   }
   .diary-tools button svg {
     width: 16px;
