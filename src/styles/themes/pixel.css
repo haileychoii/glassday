@@ -1874,7 +1874,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
     color: var(--w95-text) !important;
   }
 
-  /* Restore the translucent wallpaper dock with bare workspace icons. */
+  /* Match the original mobile dock: free icons on one shared taskbar. */
   & .mobile-navigation {
     border: 0 !important;
     border-top: 1px solid rgb(255 255 255 / 0.36) !important;
@@ -1897,14 +1897,22 @@ html[data-theme="pixel-desk"] .app-shell-main {
   }
 
   & .mobile-navigation-action {
-    border: 1px solid rgb(255 255 255 / 0.84) !important;
-    background: rgb(255 255 255 / 0.58) !important;
+    border: 0 !important;
+    background: transparent !important;
     color: #df4f92 !important;
-    box-shadow: 0 3px 12px rgb(87 58 115 / 0.16) !important;
-    border-radius: 50% !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
 
-  /* Picker glyphs stay unframed controls. */
+  & .mobile-navigation-action svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  /* Picker glyphs and the resize grip are controls, not Windows buttons;
+   * keep their icon itself visible without drawing a frame around it. */
   & :is(.mobile-tab-icon-choice, .mobile-widget-size-controls button) {
     border: 0 !important;
     background: transparent !important;
@@ -2617,7 +2625,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   background: #000080 !important;
   color: #ffffff !important;
 }
-
 
 /* Calendar event form: keep the titlebar copy legible and preserve the
    selected palette colors against Pixel's generic gray button skin. */

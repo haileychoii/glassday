@@ -1425,7 +1425,13 @@
     box-shadow: 0 8px 36px #0002;
   }
   .diary-studio {
-    padding: 16px 10px 100px;
+    padding: 8px 10px 100px;
+  }
+  .diary-view-nav {
+    margin-bottom: 4px;
+  }
+  .diary-page-header {
+    margin-bottom: 4px;
   }
   .diary-page-header h2 {
     font-size: 15px;
@@ -1498,7 +1504,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 24px;
+  margin-bottom: 12px;
   font-size: 12px;
 }
 .diary-view-nav > div {
@@ -1833,8 +1839,9 @@ html body .diary-workspace .diary-paper .diary-written {
   }
   .diary-page-strip {
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 4px 8px;
     margin-top: 0;
+    margin-bottom: 6px;
   }
   .diary-day-overview {
     grid-template-columns: repeat(2, minmax(0, 1fr));
