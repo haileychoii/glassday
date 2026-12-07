@@ -102,6 +102,9 @@ type Piece = {
   opacity?: number;
   cap?: "round" | "butt";
   pressureSensitive?: boolean;
+  borderColor?: string;
+  fillColor?: string | null;
+  borderWidth?: number;
   locked?: boolean;
   favorite?: boolean;
   targetId?: string;
@@ -203,9 +206,9 @@ const makeBrushEngineStroke = (piece: Piece): BrushEngineStroke | null => {
     type,
     points: (piece.points ?? []).map(([x, y, p]) => ({ x, y, p: p ?? 0.5 })),
     size: piece.size,
-    borderWidth: Math.max(1, piece.size * 0.12),
-    borderColor: darkenBrushColor(piece.color),
-    fillColor: piece.color,
+    borderWidth: piece.borderWidth ?? Math.max(1, piece.size * 0.12),
+    borderColor: piece.borderColor ?? darkenBrushColor(piece.color),
+    fillColor: piece.fillColor === undefined ? piece.color : piece.fillColor,
     color: piece.color,
     usePressure: !!piece.pressureSensitive,
     innerShade: false,
@@ -235,7 +238,7 @@ const brushEngineImage = (piece: Piece) => {
   const points = piece.points ?? [];
   const type = customBrushType(piece.style);
   if (!type || !points.length) return null;
-  const key = [type, piece.color, piece.size, piece.opacity ?? 1, !!piece.pressureSensitive].join(":");
+  const key = [type, piece.color, piece.size, piece.opacity ?? 1, !!piece.pressureSensitive, piece.borderColor, piece.fillColor, piece.borderWidth].join(":");
   let byStyle = customBrushImageCache.get(points);
   const cached = byStyle?.get(key);
   if (cached) return cached;
@@ -297,6 +300,23 @@ const defaultSwatches = [
   "#9c88ba",
   "#ffffff",
 ];
+const initialBrushSizes: Record<string, number> = {
+  pen: 4,
+  pencil: 10,
+  highlighter: 20,
+  straight: 20,
+  crayon: 30,
+  watercolor: 20,
+  pastel: 20,
+  fluff: 40,
+  outline: 22,
+  "3dbrush": 22,
+};
+type CustomBrushConfig = { borderColor: string; fillColor: string; fillTransparent: boolean; borderWidth: number };
+const initialCustomBrushSettings: Record<"fluff" | "outline", CustomBrushConfig> = {
+  fluff: { borderColor: "#f5a9c9", fillColor: "#ffffff", fillTransparent: false, borderWidth: 5 },
+  outline: { borderColor: "#1b1b1f", fillColor: "#a987c4", fillTransparent: false, borderWidth: 4.5 },
+};
 const hexToHsv = (hex: string) => {
   const value = hex.replace("#", "");
   const r = parseInt(value.slice(0, 2), 16) / 255;
@@ -558,6 +578,8 @@ export const DiaryWorkspace = () => {
   const [pickerTarget, setPickerTarget] = useState<"current" | number | null>(null);
   const [colorDraft, setColorDraft] = useState(color);
   const [brush, setBrush] = useState(4);
+  const [brushSizes, setBrushSizes] = useState(initialBrushSizes);
+  const [brushSettings, setBrushSettings] = useState(initialCustomBrushSettings);
   const [history, setHistory] = useState<DiarySnapshot[]>([]);
   const [future, setFuture] = useState<DiarySnapshot[]>([]);
   const [error, setError] = useState("");
@@ -591,6 +613,19 @@ export const DiaryWorkspace = () => {
   const [opacity, setOpacity] = useState(1);
   const [highlighterOpacity, setHighlighterOpacity] = useState(0.35);
   const [cap, setCap] = useState<"round" | "butt">("round");
+  const chooseBrushType = (type: string) => {
+    setBrushType(type);
+    setBrush(brushSizes[type] ?? initialBrushSizes[type] ?? 4);
+  };
+  const changeBrushSize = (size: number) => {
+    setBrush(size);
+    setBrushSizes((current) => ({ ...current, [brushType]: size }));
+  };
+  const updateCustomBrushSettings = (style: "fluff" | "outline", patch: Partial<CustomBrushConfig>) => {
+    setBrushSettings((current) => ({ ...current, [style]: { ...current[style], ...patch } }));
+  };
+  const activeCustomBrushStyle = brushType === "outline" ? "outline" : "fluff";
+  const activeCustomBrushSettings = brushSettings[activeCustomBrushStyle];
   const [eraserMode, setEraserMode] = useState("area");
   const { value: stickers, setValue: setStickers } = useLocalStorage<Piece[]>(
     "glassday.diary.stickers.v1",
@@ -1386,6 +1421,13 @@ export const DiaryWorkspace = () => {
       layerId: activeLayer.id,
       color,
       style: brushType,
+      ...(["fluff", "outline"].includes(brushType) ? {
+        borderColor: brushSettings[brushType as "fluff" | "outline"].borderColor,
+        fillColor: brushSettings[brushType as "fluff" | "outline"].fillTransparent
+          ? null
+          : brushSettings[brushType as "fluff" | "outline"].fillColor,
+        borderWidth: brushSettings[brushType as "fluff" | "outline"].borderWidth,
+      } : {}),
       opacity:
         ["highlighter", "straight"].includes(brushType)
           ? highlighterOpacity
@@ -2980,19 +3022,29 @@ export const DiaryWorkspace = () => {
                         title={label}
                         aria-pressed={brushType === type}
                         onClick={() => {
-                          setBrushType(type);
+                          chooseBrushType(type);
                           setTool("pen");
                         }}
                       ><Icon /></button>
                     ))}
                   </div>
+                  {toolPopover === "effects" && (brushType === "fluff" || brushType === "outline") && (
+                    <div className="diary-brush-colors">
+                      <label><span>테두리색</span><input type="color" aria-label="테두리색" value={activeCustomBrushSettings.borderColor} onChange={(event) => updateCustomBrushSettings(activeCustomBrushStyle, { borderColor: event.target.value })} /></label>
+                      <label><span>안쪽색</span><input type="color" aria-label="안쪽색" value={activeCustomBrushSettings.fillColor} disabled={activeCustomBrushSettings.fillTransparent} onChange={(event) => updateCustomBrushSettings(activeCustomBrushStyle, { fillColor: event.target.value })} /></label>
+                      <label className="diary-brush-transparent"><input type="checkbox" checked={activeCustomBrushSettings.fillTransparent} onChange={(event) => updateCustomBrushSettings(activeCustomBrushStyle, { fillTransparent: event.target.checked })} /> 안쪽 투명</label>
+                      <label className="diary-brush-border-width"><span>테두리 굵기</span><input type="range" min="0" max="24" step="0.5" value={activeCustomBrushSettings.borderWidth} onChange={(event) => updateCustomBrushSettings(activeCustomBrushStyle, { borderWidth: Number(event.target.value) })} /></label>
+                      <output>{activeCustomBrushSettings.borderWidth}px</output>
+                    </div>
+                  )}
                   <div className="diary-brush-options">
-                    {[2, 4, 8].map((size) => (
-                      <button key={size} aria-label={`굵기 ${size}`} aria-pressed={brush === size} onClick={() => setBrush(size)}>
-                        <i style={{ width: size + 3, height: size + 3 }} />
+                    {([[4, 4], [16, 8], [48, 12]] as const).map(([size, dotSize]) => (
+                      <button key={size} aria-label={`굵기 ${size}`} aria-pressed={brush === size} onClick={() => changeBrushSize(size)}>
+                        <i style={{ width: dotSize, height: dotSize }} />
                       </button>
                     ))}
-                    <input aria-label="펜 굵기" title="굵기" type="range" min="1" max="24" value={brush} onChange={(event) => setBrush(Number(event.target.value))} />
+                    <input aria-label="펜 굵기" title="굵기" type="range" min="1" max="140" value={brush} onChange={(event) => changeBrushSize(Number(event.target.value))} />
+                    <output className="diary-brush-size-value">{brush}px</output>
                     {toolPopover !== "highlighter" && !(toolPopover === "brush" && brushType === "crayon") && (
                       <button aria-label="필압" title="필압" aria-pressed={pressure} onClick={() => setPressure(!pressure)}><PencilLine /></button>
                     )}
@@ -3015,7 +3067,7 @@ export const DiaryWorkspace = () => {
                   ] as const).map(([mode, Icon, label]) => (
                     <button key={mode} aria-label={label} title={label} aria-pressed={eraserMode === mode} onClick={() => setEraserMode(mode)}><Icon /></button>
                   ))}
-                  <input aria-label="지우개 크기" title="크기" type="range" min="1" max="40" value={brush} onChange={(event) => setBrush(Number(event.target.value))} />
+                  <input aria-label="지우개 크기" title="크기" type="range" min="1" max="140" value={brush} onChange={(event) => setBrush(Number(event.target.value))} />
                 </div>
               )}
               {toolPopover === "page" && (

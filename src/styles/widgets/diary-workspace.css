@@ -1034,6 +1034,50 @@
 .diary-brush-options {
   padding-top: 7px;
 }
+.diary-brush-colors {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 12px;
+  padding: 8px 2px;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.diary-brush-colors > label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: hsl(var(--muted-foreground));
+  font-size: 11px;
+  white-space: nowrap;
+}
+.diary-brush-colors input[type="color"] {
+  width: 30px;
+  height: 30px;
+  padding: 2px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 7px;
+  background: hsl(var(--card));
+}
+.diary-brush-colors input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--diary-accent);
+}
+.diary-brush-colors .diary-brush-border-width {
+  flex: 1 1 155px;
+}
+.diary-brush-colors .diary-brush-border-width input[type="range"] {
+  flex: 1;
+  width: 100%;
+  min-width: 90px;
+}
+.diary-brush-colors output,
+.diary-brush-size-value {
+  color: hsl(var(--muted-foreground));
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 .diary-brush-options button i {
   display: block;
   border-radius: 50%;
