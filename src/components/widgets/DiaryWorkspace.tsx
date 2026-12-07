@@ -574,7 +574,7 @@ export const DiaryWorkspace = () => {
       return defaultSwatches;
     }
   });
-  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [selectedSwatchIndex, setSelectedSwatchIndex] = useState(0);
   const [pickerTarget, setPickerTarget] = useState<"current" | number | null>(null);
   const [colorDraft, setColorDraft] = useState(color);
   const [brush, setBrush] = useState(4);
@@ -3161,15 +3161,16 @@ export const DiaryWorkspace = () => {
             setToolPopover(toolPopover === "eraser" ? null : "eraser");
           }} aria-label="지우개" title="지우개"><Eraser /></button>
           <div className="diary-quick-colors" role="group" aria-label="빠른 색상">
-            {swatches.map((swatch, index) => <button key={index} aria-label={`색상 ${swatch} 변경`} title="눌러서 색상 변경" aria-pressed={color === swatch} style={{ backgroundColor: swatch, "--diary-swatch-color": swatch } as CSSProperties} onClick={() => {
-              setPaletteOpen(false);
-              setColorDraft(swatch);
-              setPickerTarget(index);
+            {swatches.map((swatch, index) => <button key={index} aria-label={`색상 ${swatch}`} title="그리기 색상 선택" aria-pressed={selectedSwatchIndex === index} style={{ backgroundColor: swatch, "--diary-swatch-color": swatch } as CSSProperties} onClick={() => {
+              setSelectedSwatchIndex(index);
+              setColor(swatch);
             }} />)}
           </div>
-          <button aria-label="빠른 색상 편집" title="빠른 색상 편집" aria-expanded={paletteOpen} onClick={() => setPaletteOpen((open) => !open)}><Palette /></button>
+          <button aria-label="선택한 색상칩 편집" title="선택한 색상칩 편집" aria-expanded={pickerTarget === selectedSwatchIndex} onClick={() => {
+            setColorDraft(swatches[selectedSwatchIndex] ?? color);
+            setPickerTarget(selectedSwatchIndex);
+          }}><Palette /></button>
           <button className="diary-current-color-picker" aria-label="색상 직접 선택" title="색상 직접 선택" onClick={() => {
-            setPaletteOpen(false);
             setColorDraft(color);
             setPickerTarget("current");
           }}><Palette /><i style={{ backgroundColor: color }} /></button>
@@ -3187,17 +3188,12 @@ export const DiaryWorkspace = () => {
             <input aria-label="캔버스 확대" type="range" min="40" max="300" step="1" value={zoom} disabled={zoomIsLocked} onChange={(event) => setZoom(Number(event.target.value))} />
           </label>
           </div>
-          {paletteOpen && pickerTarget === null && <div className="diary-palette-editor" role="group" aria-label="빠른 색상 편집">
-            <div className="diary-palette-editor-head"><strong>빠른 색상</strong><button aria-label="기본 색상으로 복원" title="기본 색상으로 복원" onClick={() => setSwatches(defaultSwatches)}><Undo2 /></button></div>
-            <div className="diary-palette-editor-swatches">
-              {swatches.map((swatch, index) => <button key={index} title={`색상 ${index + 1} 변경`} aria-label={`색상 ${index + 1} 변경`} style={{ backgroundColor: swatch }} onClick={() => {
-                setColorDraft(swatch);
-                setPickerTarget(index);
-              }} />)}
-            </div>
-          </div>}
           {pickerTarget !== null && <div className="diary-palette-editor diary-custom-color-picker" role="group" aria-label="색상 선택">
-            <div className="diary-palette-editor-head"><strong>{pickerTarget === "current" ? "색상 선택" : `빠른 색상 ${pickerTarget + 1} 편집`}</strong><button aria-label="닫기" onClick={() => setPickerTarget(null)}><X /></button></div>
+            <div className="diary-palette-editor-head"><strong>{pickerTarget === "current" ? "색상 선택" : `색상칩 ${pickerTarget + 1} 편집`}</strong>{pickerTarget !== "current" && <button aria-label="기본 팔레트 복원" title="기본 팔레트 복원" onClick={() => {
+              setSwatches(defaultSwatches);
+              setColorDraft(defaultSwatches[pickerTarget]);
+              setColor(defaultSwatches[selectedSwatchIndex]);
+            }}><Undo2 /></button>}<button aria-label="닫기" onClick={() => setPickerTarget(null)}><X /></button></div>
             {(() => {
               const { h, s, v } = hexToHsv(/^#[\da-f]{6}$/i.test(colorDraft) ? colorDraft : "#ec768f");
               const gridColors = Array.from({ length: 80 }, (_, index) => {
@@ -3229,6 +3225,7 @@ export const DiaryWorkspace = () => {
               if (pickerTarget === "current") setColor(colorDraft);
               else {
                 setSwatches((current) => current.map((value, index) => index === pickerTarget ? colorDraft : value));
+                setSelectedSwatchIndex(pickerTarget);
                 setColor(colorDraft);
               }
               setPickerTarget(null);
