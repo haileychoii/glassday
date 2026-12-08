@@ -2104,22 +2104,17 @@ html body .diary-workspace .diary-paper .diary-written {
     height: clamp(96px, 15dvh, 132px);
   }
   .diary-custom-color-picker .diary-color-grid {
-    grid-template-columns: repeat(40, 36px);
-    grid-template-rows: repeat(2, 36px);
-    grid-auto-flow: column;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
     gap: 4px;
-    max-height: none;
+    max-height: min(25dvh, 230px);
     padding: 4px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
-    touch-action: pan-x;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
   }
   .diary-custom-color-picker .diary-color-grid button {
-    width: 36px;
-    min-height: 36px;
-    aspect-ratio: auto;
+    min-height: 34px;
+    aspect-ratio: 1;
     border-radius: 4px;
     touch-action: manipulation;
   }
@@ -2133,5 +2128,59 @@ html body .diary-workspace .diary-paper .diary-written {
   .diary-custom-color-picker .diary-color-hex input,
   .diary-custom-color-picker .diary-color-picker-actions button {
     min-height: 40px;
+  }
+}
+
+/* Keep the desktop toolbar as one movable row. On phones, the horizontal dock
+   becomes two independently scrollable rows; side docks remain vertical. */
+.diary-tool-row { display: contents; }
+@media (max-width: 800px) {
+  .diary-tool-mount--top.is-active .diary-tools,
+  .diary-tool-mount--bottom.is-active .diary-tools {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    gap: 3px;
+    overflow: visible;
+    padding: 6px;
+  }
+  .diary-tool-mount--top.is-active .diary-tool-row,
+  .diary-tool-mount--bottom.is-active .diary-tool-row {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    touch-action: pan-x;
+  }
+  .diary-tool-mount--top.is-active .diary-tool-row::-webkit-scrollbar,
+  .diary-tool-mount--bottom.is-active .diary-tool-row::-webkit-scrollbar {
+    display: none;
+  }
+  .diary-tool-mount--top.is-active .diary-tool-row > *,
+  .diary-tool-mount--bottom.is-active .diary-tool-row > * {
+    flex: 0 0 auto;
+  }
+  .diary-tool-mount--top.is-active .diary-quick-colors,
+  .diary-tool-mount--bottom.is-active .diary-quick-colors {
+    flex-direction: row;
+    flex-wrap: nowrap;
+  }
+  .diary-tool-mount--left.is-active .diary-tool-row,
+  .diary-tool-mount--right.is-active .diary-tool-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
   }
 }
