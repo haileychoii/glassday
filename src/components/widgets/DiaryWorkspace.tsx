@@ -589,6 +589,7 @@ export const DiaryWorkspace = () => {
   );
   const [pickerTarget, setPickerTarget] = useState<"current" | number | null>(null);
   const [colorDraft, setColorDraft] = useState(color);
+  const [colorBeforeEdit, setColorBeforeEdit] = useState(color);
   const { value: brush, setValue: setBrush } = useLocalStorage<number>(
     "glassday.diary.brush.size.v1",
     initialBrushSizes.pen,
@@ -628,7 +629,7 @@ export const DiaryWorkspace = () => {
   });
   const [toolSidePosition, setToolSidePosition] = useState<{ left: number; top: number } | null>(null);
   const studioRef = useRef<HTMLDivElement>(null);
-  const toolDragPointer = useRef<number | null>(null);
+  const toolDragPointer = useRef<{ pointerId: number; startX: number; startY: number; moved: boolean } | null>(null);
   const { value: brushType, setValue: setBrushType } = useLocalStorage("glassday.diary.brush.type.v1", "pen");
   const { value: pressure, setValue: setPressure } = useLocalStorage("glassday.diary.brush.pressure.v1", true);
   const { value: opacity, setValue: setOpacity } = useLocalStorage("glassday.diary.brush.opacity.v1", 1);
@@ -1093,14 +1094,28 @@ export const DiaryWorkspace = () => {
     });
   };
   const startToolDockDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (event.button !== 0) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
     event.preventDefault();
-    toolDragPointer.current = event.pointerId;
+    toolDragPointer.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      moved: false,
+    };
     event.currentTarget.setPointerCapture(event.pointerId);
   };
+  const moveToolDockDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    const drag = toolDragPointer.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) >= 8) {
+      drag.moved = true;
+    }
+  };
   const finishToolDockDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (toolDragPointer.current !== event.pointerId || !studioRef.current) return;
+    const drag = toolDragPointer.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
     toolDragPointer.current = null;
+    if (!drag.moved || !studioRef.current) return;
     const studioBounds = studioRef.current.getBoundingClientRect();
     const distances: Array<{ dock: ToolDock; distance: number }> = [
       { dock: "left", distance: Math.abs(event.clientX - studioBounds.left) },
@@ -3097,8 +3112,9 @@ export const DiaryWorkspace = () => {
             aria-label="도구막대 이동"
             title="드래그해서 도구막대 이동"
             onPointerDown={startToolDockDrag}
+            onPointerMove={moveToolDockDrag}
             onPointerUp={finishToolDockDrag}
-            onPointerCancel={finishToolDockDrag}
+            onPointerCancel={() => { toolDragPointer.current = null; }}
           ><Grip /></button>
           <button aria-label={arrangeMode ? "배치 완료" : "위젯 배치 편집"} aria-pressed={arrangeMode} title={arrangeMode ? "배치 완료" : "위젯 배치 편집"} onClick={() => {
             setArrangeMode(!arrangeMode);
@@ -3166,10 +3182,12 @@ export const DiaryWorkspace = () => {
             }} />)}
           </div>
           <button aria-label="선택한 색상칩 편집" title="선택한 색상칩 편집" aria-expanded={pickerTarget === selectedSwatchIndex} onClick={() => {
+            setColorBeforeEdit(swatches[selectedSwatchIndex] ?? color);
             setColorDraft(swatches[selectedSwatchIndex] ?? color);
             setPickerTarget(selectedSwatchIndex);
           }}><Palette /></button>
           <button className="diary-current-color-picker" aria-label="색상 직접 선택" title="색상 직접 선택" onClick={() => {
+            setColorBeforeEdit(color);
             setColorDraft(color);
             setPickerTarget("current");
           }}><Palette /><i style={{ backgroundColor: color }} /></button>
@@ -3193,6 +3211,18 @@ export const DiaryWorkspace = () => {
               setColorDraft(defaultSwatches[pickerTarget]);
               setColor(defaultSwatches[selectedSwatchIndex]);
             }}><Undo2 /></button>}<button aria-label="닫기" onClick={() => setPickerTarget(null)}><X /></button></div>
+            <div className="diary-color-compare" aria-label="이전 색과 선택 색 비교">
+              <div className="diary-color-compare-item">
+                <span>이전 색</span>
+                <i style={{ backgroundColor: colorBeforeEdit }} />
+                <code>{colorBeforeEdit.toUpperCase()}</code>
+              </div>
+              <div className="diary-color-compare-item">
+                <span>선택 색</span>
+                <i style={{ backgroundColor: /^#[\da-f]{6}$/i.test(colorDraft) ? colorDraft : "transparent" }} />
+                <code>{/^#[\da-f]{6}$/i.test(colorDraft) ? colorDraft.toUpperCase() : "HEX 확인"}</code>
+              </div>
+            </div>
             {(() => {
               const { h, s, v } = hexToHsv(/^#[\da-f]{6}$/i.test(colorDraft) ? colorDraft : "#ec768f");
               const gridColors = Array.from({ length: 80 }, (_, index) => {
