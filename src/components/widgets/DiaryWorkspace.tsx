@@ -3122,6 +3122,7 @@ export const DiaryWorkspace = () => {
             </div>
           )}
           <div className="diary-tools" role="toolbar" aria-label="다꾸 도구">
+          <div className="diary-tool-row diary-tool-row--actions">
           <button
             className="diary-toolbar-grip"
             aria-label="도구막대 이동"
@@ -3190,6 +3191,8 @@ export const DiaryWorkspace = () => {
             setSelected(null);
             setToolPopover(toolPopover === "eraser" ? null : "eraser");
           }} aria-label="지우개" title="지우개"><Eraser /></button>
+          </div>
+          <div className="diary-tool-row diary-tool-row--colors">
           <div className="diary-quick-colors" role="group" aria-label="빠른 색상">
             {swatches.map((swatch, index) => <button key={index} aria-label={`색상 ${swatch}`} title="그리기 색상 선택" aria-pressed={selectedSwatchIndex === index} style={{ backgroundColor: swatch, "--diary-swatch-color": swatch } as CSSProperties} onClick={() => {
               setSelectedSwatchIndex(index);
@@ -3219,6 +3222,7 @@ export const DiaryWorkspace = () => {
             <span>{zoom}%</span>
             <input aria-label="캔버스 확대" type="range" min="40" max="300" step="1" value={zoom} disabled={zoomIsLocked} onChange={(event) => setZoom(Number(event.target.value))} />
           </label>
+          </div>
           </div>
           {pickerTarget !== null && <div className="diary-palette-editor diary-custom-color-picker" role="group" aria-label="색상 선택">
             <div className="diary-palette-editor-head"><strong>{pickerTarget === "current" ? "색상 선택" : pickerTarget === "border" ? "테두리색 편집" : pickerTarget === "fill" ? "안쪽색 편집" : `색상칩 ${pickerTarget + 1} 편집`}</strong>{typeof pickerTarget === "number" && <button aria-label="기본 팔레트 복원" title="기본 팔레트 복원" onClick={() => {
