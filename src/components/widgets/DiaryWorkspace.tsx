@@ -1079,15 +1079,17 @@ export const DiaryWorkspace = () => {
       : piece;
     drawBrushEngineStroke(context, livePiece);
   };
-  const updateToolSidePosition = () => {
-    if (!studioRef.current || !paperRef.current) return;
-    const studioBounds = studioRef.current.getBoundingClientRect();
-    const paperBounds = paperRef.current.getBoundingClientRect();
+  const updateToolSidePosition = (dock: ToolDock = toolDock) => {
+    const studio = studioRef.current;
+    if (!studio || (dock !== "left" && dock !== "right")) return;
+    const studioBounds = studio.getBoundingClientRect();
+    const paperBounds = paperRef.current?.getBoundingClientRect();
+    const paperVisible = !!paperBounds && paperBounds.width > 0;
     setToolSidePosition({
-      left: toolDock === "left"
-        ? Math.max(0, paperBounds.left - studioBounds.left - 100)
-        : paperBounds.right - studioBounds.left + 12,
-      top: Math.max(0, paperBounds.top - studioBounds.top + 8),
+      left: dock === "left"
+        ? Math.max(8, paperVisible ? paperBounds!.left - studioBounds.left - 100 : 8)
+        : paperVisible ? paperBounds!.right - studioBounds.left + 8 : studioBounds.width - 104,
+      top: paperVisible ? Math.max(8, paperBounds!.top - studioBounds.top + 8) : 24,
     });
   };
   const startToolDockDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
@@ -1097,14 +1099,9 @@ export const DiaryWorkspace = () => {
     event.currentTarget.setPointerCapture(event.pointerId);
   };
   const finishToolDockDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (toolDragPointer.current !== event.pointerId || !studioRef.current || !paperRef.current) return;
+    if (toolDragPointer.current !== event.pointerId || !studioRef.current) return;
     toolDragPointer.current = null;
-    if (window.matchMedia("(min-width: 801px)").matches) {
-      setToolDock("bottom");
-      return;
-    }
     const studioBounds = studioRef.current.getBoundingClientRect();
-    const paperBounds = paperRef.current.getBoundingClientRect();
     const distances: Array<{ dock: ToolDock; distance: number }> = [
       { dock: "left", distance: Math.abs(event.clientX - studioBounds.left) },
       { dock: "right", distance: Math.abs(studioBounds.right - event.clientX) },
@@ -1112,61 +1109,21 @@ export const DiaryWorkspace = () => {
       { dock: "bottom", distance: Math.abs(studioBounds.bottom - event.clientY) },
     ];
     distances.sort((a, b) => a.distance - b.distance);
-    const nearest = distances[0].dock;
-    const leftSpace = paperBounds.left - studioBounds.left;
-    const rightSpace = studioBounds.right - paperBounds.right;
-    const nextDock = nearest === "left" && leftSpace >= 112
-      ? "left"
-      : nearest === "right" && rightSpace >= 112
-        ? "right"
-        : nearest === "bottom"
-          ? "bottom"
-          : "top";
+    const nextDock = distances[0].dock;
     setToolDock(nextDock);
     if (nextDock === "left" || nextDock === "right") {
-      setToolSidePosition({
-        left: nextDock === "left"
-          ? Math.max(0, paperBounds.left - studioBounds.left - 100)
-          : paperBounds.right - studioBounds.left + 12,
-        top: Math.max(0, paperBounds.top - studioBounds.top + 8),
-      });
+      updateToolSidePosition(nextDock);
+    } else {
+      setToolSidePosition(null);
     }
   };
   useEffect(() => {
-    const keepDesktopDockAtBottom = () => {
-      if (window.matchMedia("(min-width: 801px)").matches && toolDock !== "bottom") {
-        setToolDock("bottom");
-      }
-    };
-    keepDesktopDockAtBottom();
-    window.addEventListener("resize", keepDesktopDockAtBottom);
-    return () => window.removeEventListener("resize", keepDesktopDockAtBottom);
-  }, [toolDock, setToolDock]);
-  useEffect(() => {
     if (toolDock !== "left" && toolDock !== "right") return;
-    const reposition = () => {
-      if (window.matchMedia("(min-width: 801px)").matches) {
-        setToolDock("bottom");
-        setToolSidePosition(null);
-        return;
-      }
-      if (!studioRef.current || !paperRef.current) return;
-      const studioBounds = studioRef.current.getBoundingClientRect();
-      const paperBounds = paperRef.current.getBoundingClientRect();
-      const gap = toolDock === "left"
-        ? paperBounds.left - studioBounds.left
-        : studioBounds.right - paperBounds.right;
-      if (gap < 112) {
-        setToolDock("top");
-        setToolSidePosition(null);
-      } else {
-        updateToolSidePosition();
-      }
-    };
+    const reposition = () => updateToolSidePosition(toolDock);
     reposition();
     window.addEventListener("resize", reposition);
     return () => window.removeEventListener("resize", reposition);
-  }, [toolDock, setToolDock]);
+  }, [toolDock]);
   const eraseInkPointer = (event: ReactPointerEvent<SVGElement>, piece: Piece) => {
     if (
       tool !== "eraser" ||
@@ -2295,7 +2252,7 @@ export const DiaryWorkspace = () => {
             ))}
         </div>
       </div>
-      <div className="diary-studio" ref={studioRef}>
+      <div className={`diary-studio ${toolDock === "left" ? "diary-studio--tools-left" : toolDock === "right" ? "diary-studio--tools-right" : ""}`} ref={studioRef}>
         <nav className="diary-view-nav" aria-label="다이어리 보기">
           <button
             className="diary-calendar-toggle"

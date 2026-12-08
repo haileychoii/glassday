@@ -629,17 +629,13 @@
   width: min(100%, 1000px);
   margin-inline: auto;
 }
-.diary-tool-mount--top.is-active { margin-top: -14px; margin-bottom: 12px; }
-.diary-tool-mount--bottom.is-active { margin-top: 12px; }
-@media (min-width: 801px) {
-  .diary-tool-mount--bottom.is-active {
-    position: sticky;
-    bottom: 12px;
-    z-index: 80;
-    width: fit-content;
-    margin: 12px auto;
-  }
-  .diary-tool-mount--bottom.is-active .diary-toolbar-grip { display: none; }
+.diary-tool-mount--top.is-active { margin: 8px auto 12px; }
+.diary-tool-mount--bottom.is-active { margin: 12px auto 0; }
+.diary-tool-mount--top.is-active .diary-tools-shell,
+.diary-tool-mount--bottom.is-active .diary-tools-shell {
+  display: flex;
+  justify-content: center;
+  width: 100%;
 }
 .diary-tool-mount--left.is-active,
 .diary-tool-mount--right.is-active {
@@ -648,6 +644,8 @@
   width: 96px;
   z-index: 45;
 }
+.diary-studio--tools-left { padding-left: 112px; }
+.diary-studio--tools-right { padding-right: 112px; }
 .diary-tools-shell {
   position: relative;
   width: fit-content;
@@ -659,11 +657,11 @@
   bottom: auto;
   z-index: auto;
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 5px;
-  width: max-content;
+  width: fit-content;
   max-width: 100%;
   margin: 0;
   padding: 8px 12px;
@@ -671,13 +669,9 @@
   border: 1px solid hsl(var(--border) / 0.6);
   border-radius: 18px;
   box-shadow: 0 8px 30px #24252418;
-  overflow-x: auto;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
+  overflow: visible;
 }
-.diary-tools::-webkit-scrollbar {
-  display: none;
-}
+.diary-tools > * { max-width: 100%; }
 .diary-tools > button,
 .diary-tools > select,
 .diary-tools > input {
@@ -700,9 +694,10 @@
   align-items: center;
   width: 96px;
   max-width: 96px;
-  max-height: min(76dvh, 780px);
+  max-height: min(78dvh, calc(100dvh - 24px));
   overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 8px 6px;
 }
 .diary-tool-mount--left .diary-tools .diary-tool-modes,
@@ -810,9 +805,11 @@
 }
 .diary-quick-colors {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 5px;
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  max-width: 100%;
   padding-inline: 2px;
 }
 .diary-tools .diary-quick-colors button {
@@ -1438,6 +1435,8 @@
   .diary-studio {
     padding: 8px 10px 100px;
   }
+  .diary-studio--tools-left { padding-left: 112px; }
+  .diary-studio--tools-right { padding-right: 112px; }
   .diary-view-nav {
     margin-bottom: 4px;
   }
@@ -1939,3 +1938,8 @@ html body .diary-workspace .diary-paper .diary-written {
 .diary-local-dark {color-scheme:dark}
 .diary-tools select{min-width:64px;max-width:110px}
 .diary-tool-option {white-space:nowrap}
+
+
+/* Reserve a real gutter for vertical tool docks at every viewport size. */
+.diary-workspace .diary-studio--tools-left { padding-left: 112px; }
+.diary-workspace .diary-studio--tools-right { padding-right: 112px; }
