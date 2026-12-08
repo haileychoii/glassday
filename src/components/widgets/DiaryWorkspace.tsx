@@ -587,7 +587,8 @@ export const DiaryWorkspace = () => {
     "glassday.diary.brush.palette-index.v1",
     0,
   );
-  const [pickerTarget, setPickerTarget] = useState<"current" | number | null>(null);
+  const [pickerTarget, setPickerTarget] = useState<"current" | "border" | "fill" | number | null>(null);
+  const [pickerBrushStyle, setPickerBrushStyle] = useState<"fluff" | "outline">("fluff");
   const [colorDraft, setColorDraft] = useState(color);
   const [colorBeforeEdit, setColorBeforeEdit] = useState(color);
   const { value: brush, setValue: setBrush } = useLocalStorage<number>(
@@ -648,6 +649,14 @@ export const DiaryWorkspace = () => {
   };
   const activeCustomBrushStyle = brushType === "outline" ? "outline" : "fluff";
   const activeCustomBrushSettings = brushSettings[activeCustomBrushStyle];
+  const openBrushColorPicker = (target: "border" | "fill") => {
+    const settings = brushSettings[activeCustomBrushStyle];
+    const selectedColor = target === "border" ? settings.borderColor : settings.fillColor;
+    setPickerBrushStyle(activeCustomBrushStyle);
+    setColorBeforeEdit(selectedColor);
+    setColorDraft(selectedColor);
+    setPickerTarget(target);
+  };
   const { value: eraserMode, setValue: setEraserMode } = useLocalStorage("glassday.diary.brush.eraser-mode.v1", "area");
   const { value: stickers, setValue: setStickers } = useLocalStorage<Piece[]>(
     "glassday.diary.stickers.v1",
@@ -3044,8 +3053,14 @@ export const DiaryWorkspace = () => {
                   </div>
                   {toolPopover === "effects" && (brushType === "fluff" || brushType === "outline") && (
                     <div className="diary-brush-colors">
-                      <label><span>테두리색</span><input type="color" aria-label="테두리색" value={activeCustomBrushSettings.borderColor} onChange={(event) => updateCustomBrushSettings(activeCustomBrushStyle, { borderColor: event.target.value })} /></label>
-                      <label><span>안쪽색</span><input type="color" aria-label="안쪽색" value={activeCustomBrushSettings.fillColor} disabled={activeCustomBrushSettings.fillTransparent} onChange={(event) => updateCustomBrushSettings(activeCustomBrushStyle, { fillColor: event.target.value })} /></label>
+                      <div className="diary-brush-color-control">
+                        <span>테두리색</span>
+                        <button type="button" className="diary-brush-color-chip" aria-label="테두리색 팔레트 열기" title="테두리색 선택" onClick={() => openBrushColorPicker("border")}><i style={{ backgroundColor: activeCustomBrushSettings.borderColor }} /></button>
+                      </div>
+                      <div className="diary-brush-color-control">
+                        <span>안쪽색</span>
+                        <button type="button" className="diary-brush-color-chip" aria-label="안쪽색 팔레트 열기" title="안쪽색 선택" disabled={activeCustomBrushSettings.fillTransparent} onClick={() => openBrushColorPicker("fill")}><i style={{ backgroundColor: activeCustomBrushSettings.fillColor }} /></button>
+                      </div>
                       <label className="diary-brush-transparent"><input type="checkbox" checked={activeCustomBrushSettings.fillTransparent} onChange={(event) => updateCustomBrushSettings(activeCustomBrushStyle, { fillTransparent: event.target.checked })} /> 안쪽 투명</label>
                       <label className="diary-brush-border-width"><span>테두리 굵기</span><input type="range" min="0" max="24" step="0.5" value={activeCustomBrushSettings.borderWidth} onChange={(event) => updateCustomBrushSettings(activeCustomBrushStyle, { borderWidth: Number(event.target.value) })} /></label>
                       <output>{activeCustomBrushSettings.borderWidth}px</output>
@@ -3206,7 +3221,7 @@ export const DiaryWorkspace = () => {
           </label>
           </div>
           {pickerTarget !== null && <div className="diary-palette-editor diary-custom-color-picker" role="group" aria-label="색상 선택">
-            <div className="diary-palette-editor-head"><strong>{pickerTarget === "current" ? "색상 선택" : `색상칩 ${pickerTarget + 1} 편집`}</strong>{pickerTarget !== "current" && <button aria-label="기본 팔레트 복원" title="기본 팔레트 복원" onClick={() => {
+            <div className="diary-palette-editor-head"><strong>{pickerTarget === "current" ? "색상 선택" : pickerTarget === "border" ? "테두리색 편집" : pickerTarget === "fill" ? "안쪽색 편집" : `색상칩 ${pickerTarget + 1} 편집`}</strong>{typeof pickerTarget === "number" && <button aria-label="기본 팔레트 복원" title="기본 팔레트 복원" onClick={() => {
               setSwatches(defaultSwatches);
               setColorDraft(defaultSwatches[pickerTarget]);
               setColor(defaultSwatches[selectedSwatchIndex]);
@@ -3251,8 +3266,13 @@ export const DiaryWorkspace = () => {
             <label className="diary-color-hex"><span>HEX</span><input value={colorDraft} aria-label="HEX 색상 코드" maxLength={7} onChange={(event) => setColorDraft(event.target.value)} /></label>
             <div className="diary-color-picker-actions"><button onClick={() => setPickerTarget(null)}>취소</button><button disabled={!/^#[\da-f]{6}$/i.test(colorDraft)} onClick={() => {
               if (!/^#[\da-f]{6}$/i.test(colorDraft)) return;
-              if (pickerTarget === "current") setColor(colorDraft);
-              else {
+              if (pickerTarget === "current") {
+                setColor(colorDraft);
+              } else if (pickerTarget === "border") {
+                updateCustomBrushSettings(pickerBrushStyle, { borderColor: colorDraft });
+              } else if (pickerTarget === "fill") {
+                updateCustomBrushSettings(pickerBrushStyle, { fillColor: colorDraft });
+              } else {
                 setSwatches((current) => current.map((value, index) => index === pickerTarget ? colorDraft : value));
                 setSelectedSwatchIndex(pickerTarget);
                 setColor(colorDraft);
