@@ -131,12 +131,4 @@ export const defaultDashboardTabs: DashboardTab[] = [
     layouts: buildModeLayouts(diaryWidgetIds),
     locked: false,
   },
-  {
-    id: "blank",
-    label: "New Tab",
-    icon: "✨",
-    widgetIds: [],
-    layouts: buildModeLayouts([]),
-    locked: false,
-  },
 ];
