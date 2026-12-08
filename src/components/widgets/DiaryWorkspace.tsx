@@ -170,7 +170,7 @@ const GRID_COLUMNS = 8;
 const GRID_CELL = PAPER_WIDTH / GRID_COLUMNS;
 const DEFAULT_LAYER_ID = "layer-1";
 type BrushEngineStroke = {
-  type: "cloud" | "outline" | "pencil" | "crayon";
+  type: "cloud" | "fluffy" | "puffy" | "outline" | "pencil" | "crayon" | "watercolor" | "eraser";
   points: { x: number; y: number; p: number }[];
   size: number;
   borderWidth: number;
@@ -187,16 +187,10 @@ type BrushEngineWindow = Window & {
 };
 const customBrushImageCache = new WeakMap<number[][], Map<string, string>>();
 const customBrushType = (style: string): BrushEngineStroke["type"] | null => {
-  if (style === "fluff") return "cloud";
-  if (style === "outline" || style === "3dbrush") return "outline";
-  if (style === "pencil" || style === "crayon") return style;
+  if (style === "fluff" || style === "cloud") return "cloud";
+  if (style === "fluffy" || style === "puffy" || style === "outline" || style === "3dbrush") return style === "3dbrush" ? "outline" : style;
+  if (style === "pencil" || style === "crayon" || style === "watercolor") return style;
   return null;
-};
-const darkenBrushColor = (color: string) => {
-  const value = Number.parseInt(color.slice(1), 16);
-  if (!Number.isFinite(value)) return color;
-  const channel = (shift: number) => Math.round(((value >> shift) & 255) * 0.58);
-  return `#${[channel(16), channel(8), channel(0)].map((part) => part.toString(16).padStart(2, "0")).join("")}`;
 };
 const makeBrushEngineStroke = (piece: Piece): BrushEngineStroke | null => {
   const type = customBrushType(piece.style);
@@ -206,14 +200,24 @@ const makeBrushEngineStroke = (piece: Piece): BrushEngineStroke | null => {
     type,
     points: (piece.points ?? []).map(([x, y, p]) => ({ x, y, p: p ?? 0.5 })),
     size: piece.size,
-    borderWidth: piece.borderWidth ?? Math.max(1, piece.size * 0.12),
-    borderColor: piece.borderColor ?? darkenBrushColor(piece.color),
-    fillColor: piece.fillColor === undefined ? piece.color : piece.fillColor,
+    borderWidth: piece.borderWidth ?? (type === "cloud" ? 5 : type === "outline" ? 4.5 : 0),
+    borderColor: piece.borderColor ?? (
+      type === "cloud" ? "#f5a9c9"
+        : type === "fluffy" ? "#141414"
+          : type === "puffy" ? "#86d3f5"
+            : type === "outline" ? "#1b1b1f"
+              : piece.color
+    ),
+    fillColor: piece.fillColor === undefined ? (
+      type === "outline" ? "#a987c4"
+        : type === "cloud" || type === "fluffy" || type === "puffy" ? "#ffffff"
+          : null
+    ) : piece.fillColor,
     color: piece.color,
     usePressure: !!piece.pressureSensitive,
     innerShade: false,
     seed,
-    density: 0.9,
+    density: type === "pencil" || type === "crayon" ? 0.95 : type === "watercolor" ? 0.6 : 0.8,
   };
 };
 const applyBrushOpacity = (context: CanvasRenderingContext2D, opacity: number) => {
@@ -292,13 +296,8 @@ const labels: Record<Kind, string> = {
   ink: "손그림",
 };
 const defaultSwatches = [
-  "#27292f",
-  "#ec768f",
-  "#e6ad49",
-  "#72a591",
-  "#729fc9",
-  "#9c88ba",
-  "#ffffff",
+  "#262626", "#ffffff", "#f5a9c9", "#ef7aa3", "#e8463a", "#f6a15b", "#f3d36b", "#e8dcc8",
+  "#a0613f", "#6fb095", "#7bb6e8", "#5b9be0", "#4a3fc4", "#a987c4", "#a79db0",
 ];
 const initialBrushSizes: Record<string, number> = {
   pen: 4,
@@ -306,15 +305,20 @@ const initialBrushSizes: Record<string, number> = {
   highlighter: 20,
   straight: 20,
   crayon: 30,
-  watercolor: 20,
+  watercolor: 36,
   pastel: 20,
   fluff: 40,
+  fluffy: 40,
+  puffy: 24,
   outline: 22,
   "3dbrush": 22,
 };
 type CustomBrushConfig = { borderColor: string; fillColor: string; fillTransparent: boolean; borderWidth: number };
-const initialCustomBrushSettings: Record<"fluff" | "outline", CustomBrushConfig> = {
+type CustomBrushStyle = "fluff" | "fluffy" | "puffy" | "outline";
+const initialCustomBrushSettings: Record<CustomBrushStyle, CustomBrushConfig> = {
   fluff: { borderColor: "#f5a9c9", fillColor: "#ffffff", fillTransparent: false, borderWidth: 5 },
+  fluffy: { borderColor: "#141414", fillColor: "#ffffff", fillTransparent: false, borderWidth: 0 },
+  puffy: { borderColor: "#86d3f5", fillColor: "#ffffff", fillTransparent: false, borderWidth: 0 },
   outline: { borderColor: "#1b1b1f", fillColor: "#a987c4", fillTransparent: false, borderWidth: 4.5 },
 };
 const hexToHsv = (hex: string) => {
@@ -644,10 +648,10 @@ export const DiaryWorkspace = () => {
     setBrush(size);
     setBrushSizes((current) => ({ ...current, [brushType]: size }));
   };
-  const updateCustomBrushSettings = (style: "fluff" | "outline", patch: Partial<CustomBrushConfig>) => {
+  const updateCustomBrushSettings = (style: CustomBrushStyle, patch: Partial<CustomBrushConfig>) => {
     setBrushSettings((current) => ({ ...current, [style]: { ...current[style], ...patch } }));
   };
-  const activeCustomBrushStyle = brushType === "outline" ? "outline" : "fluff";
+  const activeCustomBrushStyle: CustomBrushStyle = brushType === "outline" || brushType === "fluffy" || brushType === "puffy" ? brushType : "fluff";
   const activeCustomBrushSettings = brushSettings[activeCustomBrushStyle];
   const openBrushColorPicker = (target: "border" | "fill") => {
     const settings = brushSettings[activeCustomBrushStyle];
@@ -1444,17 +1448,17 @@ export const DiaryWorkspace = () => {
       layerId: activeLayer.id,
       color,
       style: brushType,
-      ...(["fluff", "outline"].includes(brushType) ? {
-        borderColor: brushSettings[brushType as "fluff" | "outline"].borderColor,
-        fillColor: brushSettings[brushType as "fluff" | "outline"].fillTransparent
+      ...(["fluff", "fluffy", "puffy", "outline"].includes(brushType) ? {
+        borderColor: brushType === "puffy" ? color : brushSettings[brushType as CustomBrushStyle].borderColor,
+        fillColor: brushSettings[brushType as CustomBrushStyle].fillTransparent
           ? null
-          : brushSettings[brushType as "fluff" | "outline"].fillColor,
-        borderWidth: brushSettings[brushType as "fluff" | "outline"].borderWidth,
+          : brushSettings[brushType as CustomBrushStyle].fillColor,
+        borderWidth: brushSettings[brushType as CustomBrushStyle].borderWidth,
       } : {}),
       opacity:
         ["highlighter", "straight"].includes(brushType)
           ? highlighterOpacity
-          : ["watercolor", "fluff", "outline", "3dbrush"].includes(brushType) ? opacity : 1,
+          : ["watercolor", "fluff", "fluffy", "puffy", "outline", "3dbrush"].includes(brushType) ? opacity : 1,
       cap,
       pressureSensitive: pressure && event.pointerType === "pen",
       size: brush,
@@ -2693,7 +2697,7 @@ export const DiaryWorkspace = () => {
                         };
                   })()}
                 >
-                  {(p.erasures?.length || p.style === "pastel" || isWash) && <defs>
+                  {(p.erasures?.length || p.style === "pastel" || (isWash && !customBrush)) && <defs>
                     {!!p.erasures?.length && <mask id={`diary-erase-mask-${p.id}`} maskUnits="userSpaceOnUse" x="0" y="0" width={p.targetId ? p.w : PAPER_WIDTH} height={p.targetId ? p.h : page.height}>
                       <rect x="0" y="0" width={p.targetId ? p.w : PAPER_WIDTH} height={p.targetId ? p.h : page.height} fill="white" />
                       {p.erasures.map((erasure) => erasure.points.length === 1
@@ -2733,7 +2737,7 @@ export const DiaryWorkspace = () => {
                     </filter>}
                   </defs>}
                   <g mask={p.erasures?.length ? `url(#diary-erase-mask-${p.id})` : undefined}>
-                  {customBrush ? <image href={customBrush} x="0" y="0" width={p.targetId ? p.w : PAPER_WIDTH} height={p.targetId ? p.h : page.height} preserveAspectRatio="none" /> : (p.style === "highlighter" || p.style === "straight") ? (
+                  {customBrush ? <image href={customBrush} x="0" y="0" width={p.targetId ? p.w : PAPER_WIDTH} height={p.targetId ? p.h : page.height} preserveAspectRatio="none" style={{ pointerEvents: tool === "eraser" && eraserMode !== "area" ? "visiblePainted" : "none" }} onPointerDown={(event) => eraseInkPointer(event, p)} /> : (p.style === "highlighter" || p.style === "straight") ? (
                     p.style === "straight" ? <polyline
                       points={inkCenterline}
                       stroke={p.color}
@@ -2756,7 +2760,7 @@ export const DiaryWorkspace = () => {
                       onPointerDown={(e) => eraseInkPointer(e, p)}
                     />
                   ) : <>
-                    {isWash && <path d={smoothInkCenterline} fill="none" stroke={p.color} strokeWidth={p.size} strokeLinecap={p.cap ?? "round"} strokeLinejoin="round" opacity={(p.opacity ?? 1) * 0.22} filter={`url(#diary-watercolor-${p.id})`} style={{ mixBlendMode: "multiply" }} />}
+                    {isWash && !customBrush && <path d={smoothInkCenterline} fill="none" stroke={p.color} strokeWidth={p.size} strokeLinecap={p.cap ?? "round"} strokeLinejoin="round" opacity={(p.opacity ?? 1) * 0.22} filter={`url(#diary-watercolor-${p.id})`} style={{ mixBlendMode: "multiply" }} />}
                     {p.style === "pastel" && <path d={smoothInkCenterline} fill="none" stroke={p.color} strokeWidth={p.size * 1.08} strokeLinecap={p.cap ?? "round"} strokeLinejoin="round" opacity="0.4" />}
                     {p.style === "pencil" && <path d={smoothInkCenterline} fill="none" stroke={p.color} strokeWidth={p.size} strokeLinecap={p.cap ?? "round"} strokeLinejoin="round" opacity="0.35" />}
                     {usesPressureOutline ? <path
@@ -2774,8 +2778,8 @@ export const DiaryWorkspace = () => {
                       strokeLinecap={p.cap ?? "round"}
                       strokeLinejoin="round"
                       opacity={p.opacity ?? 1}
-                      filter={isWash ? `url(#diary-watercolor-${p.id})` : p.style === "pastel" ? `url(#diary-crayon-${p.id})` : p.style === "pencil" ? `url(#diary-pencil-${p.id})` : undefined}
-                      style={{ ...(isWash ? { mixBlendMode: "multiply" as const } : {}), pointerEvents: tool === "eraser" && eraserMode !== "area" ? "stroke" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
+                      filter={isWash && !customBrush ? `url(#diary-watercolor-${p.id})` : p.style === "pastel" ? `url(#diary-crayon-${p.id})` : p.style === "pencil" ? `url(#diary-pencil-${p.id})` : undefined}
+                      style={{ ...(isWash && !customBrush ? { mixBlendMode: "multiply" as const } : {}), pointerEvents: tool === "eraser" && eraserMode !== "area" ? "stroke" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
                       onPointerDown={(e) => eraseInkPointer(e, p)}
                     />}
                   </>}
@@ -3037,7 +3041,7 @@ export const DiaryWorkspace = () => {
                       ? [["highlighter", Highlighter, "자유형 형광펜"], ["straight", Minus, "직선 형광펜"]] as const
                         : toolPopover === "brush"
                           ? [["crayon", Brush, "크레용"], ["watercolor", Droplets, "워터컬러 브러시"]] as const
-                          : [["fluff", Cloud, "구름 브러시"], ["outline", PencilLine, "외곽선 마커"]] as const
+                          : [["fluff", Cloud, "구름 브러시"], ["fluffy", Brush, "fluffy"], ["puffy", Cloud, "몽글 그림자"], ["outline", PencilLine, "외곽선 마커"]] as const
                     ).map(([type, Icon, label]) => (
                       <button
                         key={type}
@@ -3051,7 +3055,7 @@ export const DiaryWorkspace = () => {
                       ><Icon /></button>
                     ))}
                   </div>
-                  {toolPopover === "effects" && (brushType === "fluff" || brushType === "outline") && (
+                  {toolPopover === "effects" && (brushType === "fluff" || brushType === "fluffy" || brushType === "outline") && (
                     <div className="diary-brush-colors">
                       <div className="diary-brush-color-control">
                         <span>테두리색</span>
@@ -3174,12 +3178,12 @@ export const DiaryWorkspace = () => {
           }} aria-label="붓" title="붓">
             <Brush />
           </button>
-          <button aria-pressed={tool === "pen" && ["fluff", "outline", "3dbrush"].includes(brushType)} aria-expanded={toolPopover === "effects"} onClick={() => {
-            const active = tool === "pen" && ["fluff", "outline", "3dbrush"].includes(brushType);
+          <button aria-pressed={tool === "pen" && ["fluff", "fluffy", "puffy", "outline", "3dbrush"].includes(brushType)} aria-expanded={toolPopover === "effects"} onClick={() => {
+            const active = tool === "pen" && ["fluff", "fluffy", "puffy", "outline", "3dbrush"].includes(brushType);
             setArrangeMode(false);
             setTool("pen");
             setSelected(null);
-            setBrushType((current) => ["fluff", "outline", "3dbrush"].includes(current) ? current : "fluff");
+            setBrushType((current) => ["fluff", "fluffy", "puffy", "outline", "3dbrush"].includes(current) ? current : "fluff");
             setToolPopover(active ? (toolPopover === "effects" ? null : "effects") : "effects");
           }} aria-label="효과 브러쉬" title="효과 브러쉬">
             <WandSparkles />
@@ -3197,6 +3201,9 @@ export const DiaryWorkspace = () => {
             {swatches.map((swatch, index) => <button key={index} aria-label={`색상 ${swatch}`} title="그리기 색상 선택" aria-pressed={selectedSwatchIndex === index} style={{ backgroundColor: swatch, "--diary-swatch-color": swatch } as CSSProperties} onClick={() => {
               setSelectedSwatchIndex(index);
               setColor(swatch);
+              if (["fluff", "fluffy", "outline"].includes(brushType)) {
+                updateCustomBrushSettings(brushType as CustomBrushStyle, { borderColor: swatch });
+              }
             }} />)}
           </div>
           <button aria-label="선택한 색상칩 편집" title="선택한 색상칩 편집" aria-expanded={pickerTarget === selectedSwatchIndex} onClick={() => {
