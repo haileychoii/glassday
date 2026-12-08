@@ -2104,17 +2104,22 @@ html body .diary-workspace .diary-paper .diary-written {
     height: clamp(96px, 15dvh, 132px);
   }
   .diary-custom-color-picker .diary-color-grid {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(40, 36px);
+    grid-template-rows: repeat(2, 36px);
+    grid-auto-flow: column;
     gap: 4px;
-    max-height: min(25dvh, 230px);
+    max-height: none;
     padding: 4px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    touch-action: pan-y;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    touch-action: pan-x;
   }
   .diary-custom-color-picker .diary-color-grid button {
-    min-height: 34px;
-    aspect-ratio: 1;
+    width: 36px;
+    min-height: 36px;
+    aspect-ratio: auto;
     border-radius: 4px;
     touch-action: manipulation;
   }
