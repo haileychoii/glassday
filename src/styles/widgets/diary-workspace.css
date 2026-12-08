@@ -875,6 +875,17 @@
   box-shadow: 0 10px 34px #17171c26;
   transform: translateX(-50%);
 }
+.diary-tool-mount--left.is-active .diary-palette-editor {
+  top: 0;
+  left: calc(100% + 8px);
+  transform: none;
+}
+.diary-tool-mount--right.is-active .diary-palette-editor {
+  top: 0;
+  right: calc(100% + 8px);
+  left: auto;
+  transform: none;
+}
 .diary-palette-editor-head {
   display: flex;
   align-items: center;
