@@ -3258,7 +3258,7 @@ export const DiaryWorkspace = () => {
                   pickAt(event);
                 }} onPointerMove={(event) => { if (event.buttons !== 0) pickAt(event); }}><i style={{ left: `${s * 100}%`, top: `${(1 - v) * 100}%` }} /></div>
                 <div className="diary-color-grid" role="group" aria-label="색상 팔레트">
-                  {gridColors.map((gridColor, index) => <button key={index} aria-label={`색상 ${gridColor}`} aria-pressed={colorDraft.toLowerCase() === gridColor.toLowerCase()} style={{ backgroundColor: gridColor }} onClick={() => setColorDraft(gridColor)} />)}
+                  {gridColors.map((gridColor, index) => <button key={index} aria-label={`색상 ${gridColor}`} aria-pressed={colorDraft.toLowerCase() === gridColor.toLowerCase()} style={{ "--diary-picker-color": gridColor } as CSSProperties} onClick={() => setColorDraft(gridColor)} />)}
                 </div>
                 <label className="diary-color-hue"><span>색상 계열</span><input aria-label="색상 계열" type="range" min="0" max="360" value={Math.round(h)} onChange={(event) => setColorDraft(hsvToHex(Number(event.target.value), s, v))} /></label>
               </>;
