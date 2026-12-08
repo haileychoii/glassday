@@ -340,11 +340,13 @@
     var density = stroke.density == null ? 0.8 : stroke.density;
     var s = resample(stroke.points, Math.max(0.5, R * 0.22));
     var buckets = {};
+    var body = [];
     var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     for (var i = 0; i < s.length; i++) {
       var p = stroke.usePressure ? Math.max(0, Math.min(1, s[i].p)) : 1;
       var lvl = density * (cfg.pressMin + (1 - cfg.pressMin) * p);
       var r = R * (stroke.usePressure ? cfg.widthMin + (1 - cfg.widthMin) * p : 1);
+      body.push({ x: s[i].x, y: s[i].y, r: r });
       for (var k = 0; k < cfg.rings.length; k++) {
         var b = Math.round(lvl * cfg.rings[k][1] * GRAIN_LEVELS) - 1;
         if (b < 0) continue;
@@ -358,17 +360,20 @@
       if (s[i].y + r > maxY) maxY = s[i].y + r;
     }
     if (minX === Infinity) return;
-    // 1) 결 마스크(검정 알파)
+    // 먼저 획의 몸통을 끊김 없이 채우고, 미세한 결만 약하게 얹는다.
+    // 이전 방식은 결 마스크를 획 전체 알파로 써서 얇은 크레용/연필이 점처럼 끊겨 보였다.
     ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = kind === 'pencil' ? 0.86 : 0.92;
+    ctx.fillStyle = stroke.color || stroke.borderColor || '#000';
+    drawUnion(ctx, body, 0);
+    ctx.globalAlpha = kind === 'pencil' ? 0.12 : 0.1;
+    ctx.globalCompositeOperation = 'source-atop';
     for (var key in buckets) {
       var pat = ctx.createPattern(getTile(kind, +key), 'repeat');
       ctx.fillStyle = pat;
       drawUnion(ctx, buckets[key], 0);
     }
-    // 2) 색 입히기 (이 레이어엔 이 획만 있으므로 source-in 으로 칠하면 됨)
-    ctx.globalCompositeOperation = 'source-in';
-    ctx.fillStyle = stroke.color || stroke.borderColor || '#000';
-    ctx.fillRect(minX - 2, minY - 2, maxX - minX + 4, maxY - minY + 4);
+    ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
   }
 
