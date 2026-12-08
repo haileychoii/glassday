@@ -592,7 +592,7 @@ export const DiaryWorkspace = () => {
     0,
   );
   const [pickerTarget, setPickerTarget] = useState<"current" | "border" | "fill" | number | null>(null);
-  const [pickerBrushStyle, setPickerBrushStyle] = useState<"fluff" | "outline">("fluff");
+  const [pickerBrushStyle, setPickerBrushStyle] = useState<CustomBrushStyle>("fluff");
   const [colorDraft, setColorDraft] = useState(color);
   const [colorBeforeEdit, setColorBeforeEdit] = useState(color);
   const { value: brush, setValue: setBrush } = useLocalStorage<number>(
