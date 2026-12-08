@@ -563,10 +563,15 @@ export const DiaryWorkspace = () => {
   const [handwritingTarget, setHandwritingTarget] = useState<string | null>(null);
   const [arrangeMode, setArrangeMode] = useState(false);
   const [tray, setTray] = useState(false);
-  const [color, setColor] = useState("#27292f");
-  const [swatches, setSwatches] = useState<string[]>(() => {
+  const { value: color, setValue: setColor } = useLocalStorage("glassday.diary.brush.color.v1", "#27292f");
+  const [paletteFallback] = useState<string[]>(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem("glassday.diary.quick-colors.v1") || "null");
+      if (typeof window === "undefined") return defaultSwatches;
+      const saved = JSON.parse(
+        localStorage.getItem("glassday.diary.brush.palette.v1") ||
+        localStorage.getItem("glassday.diary.quick-colors.v1") ||
+        "null",
+      );
       return Array.isArray(saved) && saved.length === defaultSwatches.length && saved.every((value) => /^#[\da-f]{6}$/i.test(value))
         ? saved
         : defaultSwatches;
@@ -574,12 +579,28 @@ export const DiaryWorkspace = () => {
       return defaultSwatches;
     }
   });
-  const [selectedSwatchIndex, setSelectedSwatchIndex] = useState(0);
+  const { value: swatches, setValue: setSwatches } = useLocalStorage<string[]>(
+    "glassday.diary.brush.palette.v1",
+    paletteFallback,
+  );
+  const { value: selectedSwatchIndex, setValue: setSelectedSwatchIndex } = useLocalStorage(
+    "glassday.diary.brush.palette-index.v1",
+    0,
+  );
   const [pickerTarget, setPickerTarget] = useState<"current" | number | null>(null);
   const [colorDraft, setColorDraft] = useState(color);
-  const [brush, setBrush] = useState(4);
-  const [brushSizes, setBrushSizes] = useState(initialBrushSizes);
-  const [brushSettings, setBrushSettings] = useState(initialCustomBrushSettings);
+  const { value: brush, setValue: setBrush } = useLocalStorage<number>(
+    "glassday.diary.brush.size.v1",
+    initialBrushSizes.pen,
+  );
+  const { value: brushSizes, setValue: setBrushSizes } = useLocalStorage<Record<string, number>>(
+    "glassday.diary.brush.sizes.v1",
+    initialBrushSizes,
+  );
+  const { value: brushSettings, setValue: setBrushSettings } = useLocalStorage(
+    "glassday.diary.brush.custom.v1",
+    initialCustomBrushSettings,
+  );
   const [history, setHistory] = useState<DiarySnapshot[]>([]);
   const [future, setFuture] = useState<DiarySnapshot[]>([]);
   const [error, setError] = useState("");
@@ -597,7 +618,7 @@ export const DiaryWorkspace = () => {
   const [calendarOpen, setCalendarOpen] = useState(true);
   const { value: toolDock, setValue: setToolDock } = useLocalStorage<ToolDock>(
     "glassday.diary.tool-dock.v1",
-    "top",
+    "bottom",
   );
   const [toolMounts, setToolMounts] = useState<Record<ToolDock, HTMLDivElement | null>>({
     top: null,
@@ -608,11 +629,11 @@ export const DiaryWorkspace = () => {
   const [toolSidePosition, setToolSidePosition] = useState<{ left: number; top: number } | null>(null);
   const studioRef = useRef<HTMLDivElement>(null);
   const toolDragPointer = useRef<number | null>(null);
-  const [brushType, setBrushType] = useState("pen");
-  const [pressure, setPressure] = useState(true);
-  const [opacity, setOpacity] = useState(1);
-  const [highlighterOpacity, setHighlighterOpacity] = useState(0.35);
-  const [cap, setCap] = useState<"round" | "butt">("round");
+  const { value: brushType, setValue: setBrushType } = useLocalStorage("glassday.diary.brush.type.v1", "pen");
+  const { value: pressure, setValue: setPressure } = useLocalStorage("glassday.diary.brush.pressure.v1", true);
+  const { value: opacity, setValue: setOpacity } = useLocalStorage("glassday.diary.brush.opacity.v1", 1);
+  const { value: highlighterOpacity, setValue: setHighlighterOpacity } = useLocalStorage("glassday.diary.brush.highlighter-opacity.v1", 0.35);
+  const { value: cap, setValue: setCap } = useLocalStorage<"round" | "butt">("glassday.diary.brush.cap.v1", "round");
   const chooseBrushType = (type: string) => {
     setBrushType(type);
     setBrush(brushSizes[type] ?? initialBrushSizes[type] ?? 4);
@@ -626,7 +647,7 @@ export const DiaryWorkspace = () => {
   };
   const activeCustomBrushStyle = brushType === "outline" ? "outline" : "fluff";
   const activeCustomBrushSettings = brushSettings[activeCustomBrushStyle];
-  const [eraserMode, setEraserMode] = useState("area");
+  const { value: eraserMode, setValue: setEraserMode } = useLocalStorage("glassday.diary.brush.eraser-mode.v1", "area");
   const { value: stickers, setValue: setStickers } = useLocalStorage<Piece[]>(
     "glassday.diary.stickers.v1",
     [],
@@ -988,8 +1009,10 @@ export const DiaryWorkspace = () => {
     [],
   );
   useEffect(() => {
-    localStorage.setItem("glassday.diary.quick-colors.v1", JSON.stringify(swatches));
-  }, [swatches]);
+    const currentPalette = localStorage.getItem("glassday.diary.brush.palette.v1");
+    const legacyPalette = localStorage.getItem("glassday.diary.quick-colors.v1");
+    if (currentPalette === null && legacyPalette !== null) setSwatches(paletteFallback);
+  }, [paletteFallback, setSwatches]);
   const point = (event: ReactPointerEvent) => {
     const bounds = paperRef.current!.getBoundingClientRect();
     const scale = Math.min(1, PAPER_WIDTH / page.height);
@@ -1076,6 +1099,10 @@ export const DiaryWorkspace = () => {
   const finishToolDockDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
     if (toolDragPointer.current !== event.pointerId || !studioRef.current || !paperRef.current) return;
     toolDragPointer.current = null;
+    if (window.matchMedia("(min-width: 801px)").matches) {
+      setToolDock("bottom");
+      return;
+    }
     const studioBounds = studioRef.current.getBoundingClientRect();
     const paperBounds = paperRef.current.getBoundingClientRect();
     const distances: Array<{ dock: ToolDock; distance: number }> = [
@@ -1106,8 +1133,23 @@ export const DiaryWorkspace = () => {
     }
   };
   useEffect(() => {
+    const keepDesktopDockAtBottom = () => {
+      if (window.matchMedia("(min-width: 801px)").matches && toolDock !== "bottom") {
+        setToolDock("bottom");
+      }
+    };
+    keepDesktopDockAtBottom();
+    window.addEventListener("resize", keepDesktopDockAtBottom);
+    return () => window.removeEventListener("resize", keepDesktopDockAtBottom);
+  }, [toolDock, setToolDock]);
+  useEffect(() => {
     if (toolDock !== "left" && toolDock !== "right") return;
     const reposition = () => {
+      if (window.matchMedia("(min-width: 801px)").matches) {
+        setToolDock("bottom");
+        setToolSidePosition(null);
+        return;
+      }
       if (!studioRef.current || !paperRef.current) return;
       const studioBounds = studioRef.current.getBoundingClientRect();
       const paperBounds = paperRef.current.getBoundingClientRect();
@@ -1124,7 +1166,7 @@ export const DiaryWorkspace = () => {
     reposition();
     window.addEventListener("resize", reposition);
     return () => window.removeEventListener("resize", reposition);
-  }, [toolDock]);
+  }, [toolDock, setToolDock]);
   const eraseInkPointer = (event: ReactPointerEvent<SVGElement>, piece: Piece) => {
     if (
       tool !== "eraser" ||
