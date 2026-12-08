@@ -3238,6 +3238,9 @@ export const DiaryWorkspace = () => {
                 <code>{/^#[\da-f]{6}$/i.test(colorDraft) ? colorDraft.toUpperCase() : "HEX 확인"}</code>
               </div>
             </div>
+            <div className="diary-mobile-palette-swatches" role="group" aria-label="빠른 색상">
+              {swatches.map((swatch, index) => <button type="button" key={index} aria-label={`빠른 색상 ${swatch}`} title={swatch} onClick={() => setColorDraft(swatch)}><i style={{ backgroundColor: swatch }} /></button>)}
+            </div>
             {(() => {
               const { h, s, v } = hexToHsv(/^#[\da-f]{6}$/i.test(colorDraft) ? colorDraft : "#ec768f");
               const gridColors = Array.from({ length: 80 }, (_, index) => {
