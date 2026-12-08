@@ -2044,3 +2044,83 @@ html body .diary-workspace .diary-paper .diary-written {
 /* Reserve a real gutter for vertical tool docks at every viewport size. */
 .diary-workspace .diary-studio--tools-left { padding-left: 112px; }
 .diary-workspace .diary-studio--tools-right { padding-right: 112px; }
+
+.diary-mobile-palette-swatches { display: none; }
+@media (max-width: 800px) {
+  .diary-workspace .diary-palette-editor.diary-custom-color-picker {
+    position: fixed;
+    z-index: 1100;
+    top: auto;
+    right: 10px;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    left: 10px;
+    width: auto;
+    max-width: none;
+    max-height: min(74dvh, 660px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px;
+    border-radius: 18px;
+    transform: none;
+  }
+  .diary-custom-color-picker .diary-mobile-palette-swatches {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 7px 0 2px;
+    padding: 3px 1px 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    touch-action: pan-x;
+  }
+  .diary-mobile-palette-swatches::-webkit-scrollbar { display: none; }
+  .diary-custom-color-picker .diary-mobile-palette-swatches button {
+    display: grid;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    padding: 4px;
+    border: 1px solid hsl(var(--border));
+    border-radius: 8px;
+    background: hsl(var(--card));
+  }
+  .diary-mobile-palette-swatches button > i {
+    display: block;
+    width: 26px;
+    height: 26px;
+    border: 1px solid #0003;
+    border-radius: 5px;
+  }
+  .diary-custom-color-picker .diary-color-field {
+    height: clamp(96px, 15dvh, 132px);
+  }
+  .diary-custom-color-picker .diary-color-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px;
+    max-height: min(25dvh, 230px);
+    padding: 4px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+  }
+  .diary-custom-color-picker .diary-color-grid button {
+    min-height: 34px;
+    aspect-ratio: 1;
+    border-radius: 4px;
+    touch-action: manipulation;
+  }
+  .diary-custom-color-picker .diary-color-compare-item > i {
+    width: 42px;
+    height: 28px;
+  }
+  .diary-custom-color-picker .diary-color-compare-item > code {
+    font-size: 11px;
+  }
+  .diary-custom-color-picker .diary-color-hex input,
+  .diary-custom-color-picker .diary-color-picker-actions button {
+    min-height: 40px;
+  }
+}
