@@ -962,11 +962,17 @@
   border: 1px solid hsl(var(--border));
   border-radius: 9px;
 }
-.diary-color-grid button {
+.diary-color-grid button,
+.diary-color-grid button:hover,
+.diary-color-grid button:active,
+.diary-color-grid button[aria-pressed="true"] {
   aspect-ratio: 1.15;
   min-width: 0;
   padding: 0;
   border: 0;
+  background: var(--diary-picker-color, #c0c0c0) !important;
+  background-color: var(--diary-picker-color, #c0c0c0) !important;
+  background-image: none !important;
   box-shadow: inset 0 0 0 1px #0000000b;
   cursor: pointer;
 }
