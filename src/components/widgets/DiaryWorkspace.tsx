@@ -105,6 +105,7 @@ type Piece = {
   borderColor?: string;
   fillColor?: string | null;
   borderWidth?: number;
+  seed?: number;
   locked?: boolean;
   favorite?: boolean;
   targetId?: string;
@@ -195,7 +196,7 @@ const customBrushType = (style: string): BrushEngineStroke["type"] | null => {
 const makeBrushEngineStroke = (piece: Piece): BrushEngineStroke | null => {
   const type = customBrushType(piece.style);
   if (!type) return null;
-  const seed = Array.from(piece.id).reduce((value, character) => (value * 31 + character.charCodeAt(0)) >>> 0, 7);
+  const seed = piece.seed ?? Array.from(piece.id).reduce((value, character) => (value * 31 + character.charCodeAt(0)) >>> 0, 7);
   return {
     type,
     points: (piece.points ?? []).map(([x, y, p]) => ({ x, y, p: p ?? 0.5 })),
@@ -238,19 +239,26 @@ const drawBrushEngineStroke = (context: CanvasRenderingContext2D, piece: Piece) 
   applyBrushOpacity(context, piece.opacity ?? 1);
   return true;
 };
-const brushEngineImage = (piece: Piece) => {
+const brushEngineImage = (piece: Piece, renderScale: number) => {
   const points = piece.points ?? [];
   const type = customBrushType(piece.style);
-  if (!type || !points.length) return null;
-  const key = [type, piece.color, piece.size, piece.opacity ?? 1, !!piece.pressureSensitive, piece.borderColor, piece.fillColor, piece.borderWidth].join(":");
+  if (!type || !points.length || renderScale <= 0) return null;
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, 3);
+  const key = [type, piece.color, piece.size, piece.opacity ?? 1, !!piece.pressureSensitive, piece.borderColor, piece.fillColor, piece.borderWidth, piece.seed, renderScale, pixelRatio].join(":");
   let byStyle = customBrushImageCache.get(points);
   const cached = byStyle?.get(key);
   if (cached) return cached;
   const canvas = document.createElement("canvas");
-  canvas.width = Math.max(1, Math.ceil(piece.w));
-  canvas.height = Math.max(1, Math.ceil(piece.h));
+  canvas.width = Math.max(1, Math.ceil(piece.w * renderScale * pixelRatio));
+  canvas.height = Math.max(1, Math.ceil(piece.h * renderScale * pixelRatio));
   const context = canvas.getContext("2d");
-  if (!context || !drawBrushEngineStroke(context, piece)) return null;
+  if (!context) return null;
+  context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  const screenPiece = {
+    ...piece,
+    points: points.map(([x, y, pressure]) => [x * renderScale, y * renderScale, pressure]),
+  };
+  if (!drawBrushEngineStroke(context, screenPiece)) return null;
   const image = canvas.toDataURL("image/png");
   if (!byStyle) {
     byStyle = new Map();
@@ -312,6 +320,20 @@ const initialBrushSizes: Record<string, number> = {
   puffy: 24,
   outline: 22,
   "3dbrush": 22,
+};
+const initialBrushColors: Record<string, string> = {
+  pen: "#27292f",
+  pencil: "#262626",
+  highlighter: "#27292f",
+  straight: "#27292f",
+  crayon: "#ef7aa3",
+  watercolor: "#e8463a",
+  pastel: "#ef7aa3",
+  fluff: "#f5a9c9",
+  fluffy: "#141414",
+  puffy: "#86d3f5",
+  outline: "#1b1b1f",
+  "3dbrush": "#1b1b1f",
 };
 type CustomBrushConfig = { borderColor: string; fillColor: string; fillTransparent: boolean; borderWidth: number };
 type CustomBrushStyle = "fluff" | "fluffy" | "puffy" | "outline";
@@ -568,6 +590,10 @@ export const DiaryWorkspace = () => {
   const [arrangeMode, setArrangeMode] = useState(false);
   const [tray, setTray] = useState(false);
   const { value: color, setValue: setColor } = useLocalStorage("glassday.diary.brush.color.v1", "#27292f");
+  const { value: brushColors, setValue: setBrushColors } = useLocalStorage<Record<string, string>>(
+    "glassday.diary.brush.colors.v1",
+    initialBrushColors,
+  );
   const [paletteFallback] = useState<string[]>(() => {
     try {
       if (typeof window === "undefined") return defaultSwatches;
@@ -643,6 +669,7 @@ export const DiaryWorkspace = () => {
   const chooseBrushType = (type: string) => {
     setBrushType(type);
     setBrush(brushSizes[type] ?? initialBrushSizes[type] ?? 4);
+    setColor(brushColors[type] ?? color);
   };
   const changeBrushSize = (size: number) => {
     setBrush(size);
@@ -650,6 +677,13 @@ export const DiaryWorkspace = () => {
   };
   const updateCustomBrushSettings = (style: CustomBrushStyle, patch: Partial<CustomBrushConfig>) => {
     setBrushSettings((current) => ({ ...current, [style]: { ...current[style], ...patch } }));
+  };
+  const setActiveBrushColor = (nextColor: string) => {
+    setColor(nextColor);
+    setBrushColors((current) => ({ ...current, [brushType]: nextColor }));
+    if (["fluff", "fluffy", "outline"].includes(brushType)) {
+      updateCustomBrushSettings(brushType as CustomBrushStyle, { borderColor: nextColor });
+    }
   };
   const activeCustomBrushStyle: CustomBrushStyle = brushType === "outline" || brushType === "fluffy" || brushType === "puffy" ? brushType : "fluff";
   const activeCustomBrushSettings = brushSettings[activeCustomBrushStyle];
@@ -1088,9 +1122,18 @@ export const DiaryWorkspace = () => {
     context.setTransform(1, 0, 0, 1, 0, 0);
     context.clearRect(0, 0, canvas.width, canvas.height);
     context.restore();
-    const livePiece = piece.targetId
-      ? { ...piece, points: (piece.points ?? []).map(([x, y, p]) => [x + piece.x, y + piece.y, p]) }
-      : piece;
+    const paperBounds = paperRef.current?.getBoundingClientRect();
+    const renderScale = (paperBounds?.width ?? PAPER_WIDTH) / PAPER_WIDTH * Math.min(1, PAPER_WIDTH / page.height);
+    const canvasBounds = canvas.getBoundingClientRect();
+    const pixelRatio = canvasBounds.width > 0 ? canvas.width / canvasBounds.width : 1;
+    const sourcePoints = piece.targetId
+      ? (piece.points ?? []).map(([x, y, p]) => [x + piece.x, y + piece.y, p])
+      : piece.points ?? [];
+    const livePiece = {
+      ...piece,
+      points: sourcePoints.map(([x, y, p]) => [x * renderScale, y * renderScale, p]),
+    };
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     drawBrushEngineStroke(context, livePiece);
   };
   const updateToolSidePosition = (dock: ToolDock = toolDock) => {
@@ -1465,6 +1508,7 @@ export const DiaryWorkspace = () => {
       // Keep one anchor until the pointer actually moves. Duplicated anchors
       // turn into a stamped circular dab in perfect-freehand.
       points: [[p.x, p.y, pointPressure]],
+      seed: (Math.random() * 1e9) | 0,
     };
     gesture.current = {
       mode: "draw",
@@ -2670,7 +2714,8 @@ export const DiaryWorkspace = () => {
                   });
               const inkPath = makeSmoothStrokePath(inkOutline);
               const isWash = p.style === "watercolor";
-              const customBrush = brushEngineImage(p);
+              const displayScale = (paperRef.current?.getBoundingClientRect().width ?? PAPER_WIDTH) / PAPER_WIDTH * pageScale;
+              const customBrush = brushEngineImage(p, displayScale);
               return p.kind === "ink" ? (
                 <svg
                   key={p.id}
@@ -3153,7 +3198,7 @@ export const DiaryWorkspace = () => {
             setArrangeMode(false);
             setTool("pen");
             setSelected(null);
-            setBrushType((current) => ["pen", "pencil"].includes(current) ? current : "pen");
+            chooseBrushType(["pen", "pencil"].includes(brushType) ? brushType : "pen");
             setToolPopover(active ? (toolPopover === "pen" ? null : "pen") : null);
           }} aria-label="펜" title="펜">
             <Pencil />
@@ -3163,7 +3208,7 @@ export const DiaryWorkspace = () => {
             setArrangeMode(false);
             setTool("pen");
             setSelected(null);
-            setBrushType((current) => ["highlighter", "straight"].includes(current) ? current : "highlighter");
+            chooseBrushType(["highlighter", "straight"].includes(brushType) ? brushType : "highlighter");
             setToolPopover(active ? (toolPopover === "highlighter" ? null : "highlighter") : null);
           }} aria-label="형광펜" title="형광펜">
             <Highlighter />
@@ -3173,7 +3218,7 @@ export const DiaryWorkspace = () => {
             setArrangeMode(false);
             setTool("pen");
             setSelected(null);
-            setBrushType((current) => ["crayon", "watercolor", "pastel"].includes(current) ? current : "crayon");
+            chooseBrushType(["crayon", "watercolor", "pastel"].includes(brushType) ? brushType : "crayon");
             setToolPopover(active ? (toolPopover === "brush" ? null : "brush") : null);
           }} aria-label="붓" title="붓">
             <Brush />
@@ -3183,7 +3228,7 @@ export const DiaryWorkspace = () => {
             setArrangeMode(false);
             setTool("pen");
             setSelected(null);
-            setBrushType((current) => ["fluff", "fluffy", "puffy", "outline", "3dbrush"].includes(current) ? current : "fluff");
+            chooseBrushType(["fluff", "fluffy", "puffy", "outline", "3dbrush"].includes(brushType) ? brushType : "fluff");
             setToolPopover(active ? (toolPopover === "effects" ? null : "effects") : "effects");
           }} aria-label="효과 브러쉬" title="효과 브러쉬">
             <WandSparkles />
@@ -3200,10 +3245,7 @@ export const DiaryWorkspace = () => {
           <div className="diary-quick-colors" role="group" aria-label="빠른 색상">
             {swatches.map((swatch, index) => <button key={index} aria-label={`색상 ${swatch}`} title="그리기 색상 선택" aria-pressed={selectedSwatchIndex === index} style={{ backgroundColor: swatch, "--diary-swatch-color": swatch } as CSSProperties} onClick={() => {
               setSelectedSwatchIndex(index);
-              setColor(swatch);
-              if (["fluff", "fluffy", "outline"].includes(brushType)) {
-                updateCustomBrushSettings(brushType as CustomBrushStyle, { borderColor: swatch });
-              }
+              setActiveBrushColor(swatch);
             }} />)}
           </div>
           <button aria-label="선택한 색상칩 편집" title="선택한 색상칩 편집" aria-expanded={pickerTarget === selectedSwatchIndex} onClick={() => {
@@ -3281,7 +3323,7 @@ export const DiaryWorkspace = () => {
             <div className="diary-color-picker-actions"><button onClick={() => setPickerTarget(null)}>취소</button><button disabled={!/^#[\da-f]{6}$/i.test(colorDraft)} onClick={() => {
               if (!/^#[\da-f]{6}$/i.test(colorDraft)) return;
               if (pickerTarget === "current") {
-                setColor(colorDraft);
+                setActiveBrushColor(colorDraft);
               } else if (pickerTarget === "border") {
                 updateCustomBrushSettings(pickerBrushStyle, { borderColor: colorDraft });
               } else if (pickerTarget === "fill") {
@@ -3289,7 +3331,7 @@ export const DiaryWorkspace = () => {
               } else {
                 setSwatches((current) => current.map((value, index) => index === pickerTarget ? colorDraft : value));
                 setSelectedSwatchIndex(pickerTarget);
-                setColor(colorDraft);
+                setActiveBrushColor(colorDraft);
               }
               setPickerTarget(null);
             }}>적용</button></div>
