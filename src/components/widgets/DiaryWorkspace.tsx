@@ -638,6 +638,7 @@ export const DiaryWorkspace = () => {
   const [error, setError] = useState("");
   const [uploading, setUploading] = useState(false);
   const paperRef = useRef<HTMLDivElement>(null);
+  const [paperWidth, setPaperWidth] = useState(0);
   const liveInkRef = useRef<HTMLCanvasElement>(null);
   const liveInkPoint = useRef<[number, number] | null>(null);
   const liveInkRawPoint = useRef<[number, number] | null>(null);
@@ -662,6 +663,10 @@ export const DiaryWorkspace = () => {
   const studioRef = useRef<HTMLDivElement>(null);
   const toolDragPointer = useRef<{ pointerId: number; startX: number; startY: number; moved: boolean } | null>(null);
   const { value: brushType, setValue: setBrushType } = useLocalStorage("glassday.diary.brush.type.v1", "pen");
+  useEffect(() => {
+    const storedColor = brushColors[brushType];
+    if (storedColor && storedColor !== color) setColor(storedColor);
+  }, [brushType, brushColors, color, setColor]);
   const { value: pressure, setValue: setPressure } = useLocalStorage("glassday.diary.brush.pressure.v1", true);
   const { value: opacity, setValue: setOpacity } = useLocalStorage("glassday.diary.brush.opacity.v1", 1);
   const { value: highlighterOpacity, setValue: setHighlighterOpacity } = useLocalStorage("glassday.diary.brush.highlighter-opacity.v1", 0.35);
@@ -756,6 +761,15 @@ export const DiaryWorkspace = () => {
         ? `week:${weekDates[0]}`
         : `month:${month}`;
   const page = draftPage ?? book[currentPageKey] ?? blank();
+  useEffect(() => {
+    const paper = paperRef.current;
+    if (!paper) return;
+    const measure = () => setPaperWidth(paper.getBoundingClientRect().width);
+    const observer = new ResizeObserver(measure);
+    observer.observe(paper);
+    measure();
+    return () => observer.disconnect();
+  }, [currentPageKey, zoom, page.height]);
   const pageLayers = page.layers?.length ? page.layers : [makeDefaultLayer()];
   const activeLayer = pageLayers.find((layer) => layer.id === activeLayerId) ?? pageLayers[pageLayers.length - 1];
   const habitById = new Map(habitRecords.map((habit) => [habit.id, habit]));
@@ -1123,7 +1137,7 @@ export const DiaryWorkspace = () => {
     context.clearRect(0, 0, canvas.width, canvas.height);
     context.restore();
     const paperBounds = paperRef.current?.getBoundingClientRect();
-    const renderScale = (paperBounds?.width ?? PAPER_WIDTH) / PAPER_WIDTH * Math.min(1, PAPER_WIDTH / page.height);
+    const renderScale = (paperWidth || paperBounds?.width || PAPER_WIDTH) / PAPER_WIDTH * Math.min(1, PAPER_WIDTH / page.height);
     const canvasBounds = canvas.getBoundingClientRect();
     const pixelRatio = canvasBounds.width > 0 ? canvas.width / canvasBounds.width : 1;
     const sourcePoints = piece.targetId
@@ -2714,7 +2728,7 @@ export const DiaryWorkspace = () => {
                   });
               const inkPath = makeSmoothStrokePath(inkOutline);
               const isWash = p.style === "watercolor";
-              const displayScale = (paperRef.current?.getBoundingClientRect().width ?? PAPER_WIDTH) / PAPER_WIDTH * pageScale;
+              const displayScale = (paperWidth || paperRef.current?.getBoundingClientRect().width || PAPER_WIDTH) / PAPER_WIDTH * pageScale;
               const customBrush = brushEngineImage(p, displayScale);
               return p.kind === "ink" ? (
                 <svg
