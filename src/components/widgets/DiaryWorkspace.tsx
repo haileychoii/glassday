@@ -1289,7 +1289,7 @@ export const DiaryWorkspace = () => {
     };
     areaEraseSession.current = session;
     updateAreaErase(session);
-    event.currentTarget.setPointerCapture(event.pointerId);
+    try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* Some mobile browsers do not expose pointer capture for this surface. */ }
   };
   const handlePinchStart = (event: ReactTouchEvent<HTMLDivElement>) => {
     if (event.touches.length >= 2) {
@@ -2696,7 +2696,14 @@ export const DiaryWorkspace = () => {
             onPointerDown={draw}
             onPointerMove={move}
             onPointerUp={end}
-            onPointerCancel={end}
+            onPointerCancel={() => {
+          areaEraseSession.current = null;
+          gesture.current = null;
+          setDraftPage(null);
+          liveInkRef.current?.getContext("2d")?.clearRect(0, 0, liveInkRef.current.width, liveInkRef.current.height);
+          liveInkPoint.current = null;
+          liveInkRawPoint.current = null;
+        }}
           >
             <canvas ref={liveInkRef} className="diary-live-ink" aria-hidden="true" />
             {page.pieces.map((p) => {
