@@ -155,6 +155,16 @@
   --gd-mobile-tight-gap: var(--gd-mobile-space-1);
   --gd-mobile-control-gap: 6px;
   --gd-mobile-page-gutter: clamp(12px, 4.25vw, 16px);
+  /* Mobile list-row padding.
+     mobile.css의 행 규칙 4곳이 이 두 값을 쓴다:
+       - Today Focus Calendar/Career/Memo 미니 행 (.today-focus-mini-item 등)
+       - Mobile Career 목록 행, Career detail 헤더 행, Career detail 스크롤 영역
+     예전에는 이 토큰이 어디에도 정의되지 않아서 "padding: var(undefined) …"
+     선언 전체가 무효(= padding 0)가 되었다. 그 결과 둥근 모서리 테마(Pastel,
+     Mac Core 등)에서 행의 첫 글자가 모서리에 잘려 "에프앤…"이 "세프앤…"처럼 보였다.
+     값은 데스크톱 .today-focus-* 행 padding(8px 10px, today-focus.css)과 맞췄다. */
+  --gd-mobile-row-pad-y: var(--gd-mobile-space-2);
+  --gd-mobile-row-pad-x: 10px;
   --gd-mobile-action-size: clamp(40px, 10vw, 44px);
   --gd-mobile-widget-title-size: clamp(14px, 3.7vw, 16px);
   --gd-mobile-widget-subtitle-size: clamp(11px, 3vw, 12px);
