@@ -1,71 +1,61 @@
 /* ============================================================
-   Today Focus — 색·재질 레이어
+   Today Focus 위젯 — 색 (themes/widgets/today-focus.css)
    ============================================================
-   이 파일은 Today Focus 위젯의 색, 배경, 테두리, 그림자, blur 만 담는다.
-   - 크기·간격·배치(내용 레이아웃): src/styles/widgets/today-focus.css
-   - 위젯 틀(바깥 여백, 헤더, 제목 크기): foundation/layout-tokens.css / widget-frame/widget-frame.css /
-     widget-frame/mobile-widget-frame.css 공통 파일
-   - 글자 크기 단계: foundation/layout-tokens.css 의 --gd-widget-text-*
-   불러오는 순서는 src/styles/index.css 에서 widgets/*.css 뒤
-   (memo-surfaces.css 바로 다음)라서, 위젯 파일보다 늦게 적용된다.
-   ============================================================ *//*  ============================================================
-   TODAY-FOCUS WIDGET COLOURS (moved from widget CSS)
+   무엇을 담나
+     Home 탭 맨 위 위젯. 오늘의 핵심 문장, 진행률 링, 집중 할 일 3개, 그리고
+     Calendar·Career·Memo 요약을 한 카드에 모아 보여준다.
+     이 파일은 그 위젯의 색·배경·테두리·그림자·blur 만 담는다.
 
-   위젯 CSS에 있던 색·배경·테두리·그림자·blur 선언을 같은 selector,
-   같은 @media/@container 조건 그대로 옮겨 왔다. 원래 적용 순서를 유지하므로
-   화면 결과는 같다. 위젯 CSS에는 크기·간격·배치(내용 레이아웃)만 남는다.
-   ============================================================  */
+   함께 보는 파일
+     - 배치(크기·간격·정렬): src/styles/widgets/today-focus.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/TodayFocusWidget.tsx
+     - 테마 팔레트(색 변수 값): src/styles/themes/<테마>.css
+     - 글자 크기 단계 / 위젯 틀: src/styles/foundation/layout-tokens.css
+
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다. 같은 섹션 안에서
+       "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
+     - index.css 에서 widgets/*.css 보다 뒤에 불러오므로, 같은 선택자라면
+       여기 색이 배치 파일보다 나중에 적용된다.
+
+   목차
+      1. 위젯 뼈대
+      2. Hero 문장과 진행률 링
+      3. 요약 칸 공통
+      4. 집중 할 일 목록
+      5. Calendar · Career 미니 행
+      6. Pinned Memo
+      7. 빈 상태
+   ============================================================ */
+
+/* ============================================================
+   2. Hero 문장과 진행률 링
+   ------------------------------------------------------------
+   맨 위 "TODAY / 3 things need attention" 문장과 오른쪽 0% 원형 진행률.
+   배치(크기·간격): src/styles/widgets/today-focus.css 의 같은 이름 섹션
+   ============================================================ */
+
 .today-focus-progress {
   color: hsl(var(--foreground));
 }
+
 .today-focus-progress svg {
   fill: none;
 }
+
 .today-focus-progress-track { stroke: hsl(var(--foreground) / 0.18); }
+
 .today-focus-progress-value { stroke: hsl(var(--primary)); }
+
 .today-focus-progress span {
   color: inherit;
 }
+
 .today-focus-kicker {
   color: hsl(var(--muted-foreground));
 }
-.today-focus-section-title {
-  color: hsl(var(--foreground) / var(--gd-label-secondary));
-}
-.today-focus-task-input {
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: inherit;
-}
-.today-focus-mini-item,
-.today-focus-career-item,
-.today-focus-memo {
-  color: inherit;
-}
-.today-focus-mini-item span,
-.today-focus-career-item span,
-.today-focus-memo span {
-  color: var(--gd-widget-meta-ink);
-}
-.today-focus-empty {
-  color: hsl(var(--muted-foreground));
-}
-.today-focus-empty-memo {
-  color: hsl(var(--foreground));
-  background: var(--gd-widget-panel-bg);
-  border: 1px solid var(--gd-widget-panel-border);
-  box-shadow: var(--gd-widget-panel-shadow);
-}
-.today-focus-empty-memo > svg {
-  color: hsl(var(--primary));
-}
-.today-focus-empty-memo span {
-  color: hsl(var(--muted-foreground));
-}
-.today-focus-empty-memo-action {
-  color: hsl(var(--foreground));
-}
+
 .today-focus-hero,
 .today-focus-section,
 .today-focus-task {
@@ -74,14 +64,6 @@
   border: 1px solid var(--gd-widget-panel-border);
   box-shadow: var(--gd-widget-panel-shadow);
 }
-.today-focus-task > .today-focus-task-input:not(#gd-today-focus-guard):not(:focus) {
-  background: transparent !important;
-  background-image: none !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
-  color: inherit !important;
-}
-
 
 /* ============================================================
    (아래부터) 예전 themes/widgets/today-focus.css 내용
@@ -90,13 +72,6 @@
    불러왔으므로 이어 붙여도 적용 순서는 같다.
    ============================================================ */
 
-/*  ============================================================
-   TODAY WIDGET COLOURS (moved from widget CSS)
-
-   위젯 CSS에 있던 색·배경·테두리·그림자·blur 선언을 같은 selector,
-   같은 @media/@container 조건 그대로 옮겨 왔다. 원래 적용 순서를 유지하므로
-   화면 결과는 같다. 위젯 CSS에는 크기·간격·배치(내용 레이아웃)만 남는다.
-   ============================================================  */
 .today-focus-hero {
   background:
     radial-gradient(circle at 18% 12%, hsl(var(--primary) / 0.18), transparent 42%),
@@ -110,12 +85,32 @@
     inset 0 1px 0 hsl(0 0% 100% / 0.68),
     0 18px 40px -32px hsl(var(--primary) / 0.36);
 }
+
 .today-focus-kicker {
   color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
+
 .today-focus-main {
   color: hsl(var(--foreground) / var(--gd-label-primary));
 }
+
+.today-focus-alert {
+  color: hsl(350 70% 44%);
+  background: hsl(350 100% 96% / 0.72);
+  border: 1px solid hsl(350 80% 78% / 0.42);
+}
+
+/* ============================================================
+   3. 요약 칸 공통
+   ------------------------------------------------------------
+   Focus tasks · Calendar · Career · Pinned Memo 각 칸의 틀과 칸 제목.
+   배치(크기·간격): src/styles/widgets/today-focus.css 의 같은 이름 섹션
+   ============================================================ */
+
+.today-focus-section-title {
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
+}
+
 .today-focus-section {
   background:
     linear-gradient(
@@ -126,16 +121,42 @@
   border: 1px solid hsl(0 0% 100% / 0.42);
   box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.52);
 }
+
 .today-focus-section-title {
   color: hsl(var(--foreground) / var(--gd-label-primary));
 }
+
+/* ============================================================
+   4. 집중 할 일 목록
+   ------------------------------------------------------------
+   Focus tasks 칸의 할 일 행, 완료 체크 동그라미, 입력칸, 삭제 버튼.
+   배치(크기·간격): src/styles/widgets/today-focus.css 의 같은 이름 섹션
+   ============================================================ */
+
+.today-focus-task-input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.today-focus-task > .today-focus-task-input:not(#gd-today-focus-guard):not(:focus) {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+}
+
 .today-focus-task {
   background: hsl(0 0% 100% / 0.32);
   border: 1px solid hsl(0 0% 100% / 0.42);
 }
+
 .today-focus-check {
   color: hsl(var(--primary));
 }
+
 .today-focus-task-input {
   background: transparent !important;
   border: 0 !important;
@@ -143,63 +164,120 @@
   box-shadow: none !important;
   color: hsl(var(--foreground) / var(--gd-label-primary));
 }
+
 .today-focus-delete {
   color: hsl(350 70% 46% / 0.74);
 }
+
+.today-focus .today-focus-task input {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.today-focus .today-focus-task {
+  background: hsl(0 0% 100% / 0.22) !important;
+  border: 1px solid hsl(0 0% 100% / 0.28) !important;
+}
+
+/* ============================================================
+   5. Calendar · Career 미니 행
+   ------------------------------------------------------------
+   다른 위젯에서 가져온 일정·지원 건 한 줄 요약. 왼쪽 색 막대, D-day 배지.
+   배치(크기·간격): src/styles/widgets/today-focus.css 의 같은 이름 섹션
+   ============================================================ */
+
 .today-focus-mini-item,
 .today-focus-career-item,
 .today-focus-memo {
+  color: inherit;
   background: hsl(0 0% 100% / 0.3);
   border: 1px solid hsl(0 0% 100% / 0.4);
 }
+
+.today-focus-mini-item span,
+.today-focus-career-item span,
+.today-focus-memo span {
+  color: var(--gd-widget-meta-ink);
+}
+
 .today-focus-mini-item.is-clickable:hover,
 .today-focus-career-item.is-clickable:hover,
 .today-focus-memo.is-clickable:hover {
   background: hsl(0 0% 100% / 0.38);
   border-color: hsl(var(--primary) / 0.2);
 }
+
 .today-focus-color {
   border: 1px solid hsl(0 0% 100% / 0.65);
 }
+
 .today-focus-mini-item strong,
 .today-focus-career-item strong,
 .today-focus-memo strong {
   color: hsl(var(--foreground) / var(--gd-label-primary));
 }
-.today-focus-mini-item span,
-.today-focus-career-item span,
-.today-focus-memo span {
-  color: hsl(var(--foreground) / var(--gd-label-secondary));
-}
+
 .today-focus-dday {
   color: hsl(var(--primary));
   background: hsl(var(--primary) / 0.12);
   border: 1px solid hsl(var(--primary) / 0.18);
 }
+
 .today-focus-dday.is-danger {
   color: hsl(350 75% 46%);
   background: hsl(350 100% 96% / 0.74);
   border-color: hsl(350 80% 78% / 0.48);
 }
+
+/* ============================================================
+   7. 빈 상태
+   ------------------------------------------------------------
+   보여줄 내용이 없을 때의 안내 문구.
+   배치(크기·간격): src/styles/widgets/today-focus.css 의 같은 이름 섹션
+   ============================================================ */
+
+.today-focus-empty {
+  color: hsl(var(--muted-foreground));
+}
+
+.today-focus-empty-memo {
+  color: hsl(var(--foreground));
+  background: var(--gd-widget-panel-bg);
+  border: 1px solid var(--gd-widget-panel-border);
+  box-shadow: var(--gd-widget-panel-shadow);
+}
+
+.today-focus-empty-memo > svg {
+  color: hsl(var(--primary));
+}
+
+.today-focus-empty-memo span {
+  color: hsl(var(--muted-foreground));
+}
+
+.today-focus-empty-memo-action {
+  color: hsl(var(--foreground));
+}
+
+/* ※ 이 규칙은 "5. Calendar · Career 미니 행" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
+.today-focus-mini-item span,
+.today-focus-career-item span,
+.today-focus-memo span {
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
+}
+
+/* ※ 이 규칙은 "6. Pinned Memo" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
 .today-focus-memo svg {
   color: hsl(var(--primary) / 0.72);
 }
+
 .today-focus-empty {
   color: hsl(var(--foreground) / var(--gd-label-secondary));
   background: hsl(0 0% 100% / 0.22);
   border: 1px dashed hsl(0 0% 100% / 0.38);
-}
-.today-focus-alert {
-  color: hsl(350 70% 44%);
-  background: hsl(350 100% 96% / 0.72);
-  border: 1px solid hsl(350 80% 78% / 0.42);
-}
-.today-focus .today-focus-task input {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-}
-.today-focus .today-focus-task {
-  background: hsl(0 0% 100% / 0.22) !important;
-  border: 1px solid hsl(0 0% 100% / 0.28) !important;
 }

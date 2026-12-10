@@ -1,6 +1,43 @@
-/* Study colors and surfaces. Layout lives in widgets/study.css. */
+/* ============================================================
+   Study Planner 위젯 — 색 (themes/widgets/study.css)
+   ============================================================
+   무엇을 담나
+     공부 기록 위젯. 오늘 요약(공부 시간·할 일·목표), 날짜 이동, 과목 버튼, 실시간 타이머, 10분 단위
+     시간표, 할 일 목록으로 이루어진다.
+     이 파일은 그 위젯의 색·배경·테두리·그림자·blur 만 담는다.
+
+   함께 보는 파일
+     - 배치(크기·간격·정렬): src/styles/widgets/study.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/StudyWidget.tsx (상세 창: study/StudyDetailWindow.tsx)
+     - 테마 팔레트(색 변수 값): src/styles/themes/<테마>.css
+     - 글자 크기 단계 / 위젯 틀: src/styles/foundation/layout-tokens.css
+
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다. 같은 섹션 안에서
+       "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
+     - index.css 에서 widgets/*.css 보다 뒤에 불러오므로, 같은 선택자라면
+       여기 색이 배치 파일보다 나중에 적용된다.
+
+   목차
+      1. 위젯 뼈대
+      2. 오늘 요약 카드
+      3. 날짜 이동
+      4. 과목 버튼
+      5. 실시간 기록 타이머
+      6. 10분 시간표
+      7. 할 일과 메모
+   ============================================================ */
+
+/* ============================================================
+   1. 위젯 뼈대
+   ------------------------------------------------------------
+   위젯 컨테이너, 플래너 전체 배치, 공통 크기 변수(--study10-*).
+   배치(크기·간격): src/styles/widgets/study.css 의 같은 이름 섹션
+   ============================================================ */
 
 /* Shared Study materials use the same panel/control tokens as other widgets. */
+
 .study-widget,
 .study10-detail-body {
   --study10-panel-bg: var(--gd-widget-panel-bg);
@@ -30,6 +67,37 @@
   color: inherit;
 }
 
+.study10-panel {
+  border: 1px solid var(--study10-panel-border);
+  background: var(--study10-panel-bg);
+  box-shadow: var(--study10-panel-shadow);
+}
+
+.study10-floating-window {
+  background: hsl(var(--card) / 0.88);
+  backdrop-filter: blur(34px) saturate(122%);
+}
+
+/* — Pixel Desk · Retro 테마 전용 — */
+
+:where(
+    html[data-theme="pixel-desk"],
+    body[data-theme="pixel-desk"],
+    html[data-theme="retro"],
+    body[data-theme="retro"]
+  )
+  .study10-floating-window {
+  background: hsl(var(--card));
+  backdrop-filter: none;
+}
+
+/* ============================================================
+   2. 오늘 요약 카드
+   ------------------------------------------------------------
+   "오늘 공부 · 할 일 · 목표" 세 칸, 목표 입력과 진행 막대.
+   배치(크기·간격): src/styles/widgets/study.css 의 같은 이름 섹션
+   ============================================================ */
+
 .study10-summary-card {
   border: 1px solid var(--study10-panel-border);
   background: var(--study10-panel-bg);
@@ -54,6 +122,13 @@
   background: var(--study10-accent-gradient);
 }
 
+/* ============================================================
+   3. 날짜 이동
+   ------------------------------------------------------------
+   ‹ 날짜 › 이동, "오늘" 버튼.
+   배치(크기·간격): src/styles/widgets/study.css 의 같은 이름 섹션
+   ============================================================ */
+
 .study10-icon-button,
 .study10-today-button {
   border: 1px solid var(--study10-control-border);
@@ -73,6 +148,13 @@
   border: 0;
   background: transparent;
 }
+
+/* ============================================================
+   4. 과목 버튼
+   ------------------------------------------------------------
+   경제학·NCS 같은 과목 버튼, "+ 과목", 지우개.
+   배치(크기·간격): src/styles/widgets/study.css 의 같은 이름 섹션
+   ============================================================ */
 
 .study10-subject-tool {
   border: 1px solid var(--study10-control-border);
@@ -121,6 +203,196 @@
   color: hsl(var(--foreground) / 0.72);
 }
 
+.study10-timer-button,
+.study10-add-button {
+  border: 1px solid hsl(var(--primary) / 0.4);
+  background: hsl(var(--primary) / 0.13);
+  color: hsl(var(--foreground) / 0.9);
+}
+
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
+.study10-panel-heading small {
+  color: hsl(var(--muted-foreground) / 0.82);
+}
+
+/* — Mac Core 테마 전용 — */
+
+/* Mac Core preserves the planner's per-subject accents on native surfaces. */
+
+:is(
+    html[data-theme="mac-core"],
+    body[data-theme="mac-core"],
+    html.theme-mac-core,
+    body.theme-mac-core
+  )
+  .study10-subject-tool.is-active {
+  border-color: color-mix(in srgb, var(--study-subject-color) 64%, #8e8e93 36%) !important;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--study-subject-color) 22%, white 78%),
+      color-mix(in srgb, var(--study-subject-color) 12%, white 88%)
+    ) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.88),
+    inset 0 0 0 1px color-mix(in srgb, var(--study-subject-color) 24%, transparent) !important;
+}
+
+:is(
+    html[data-theme="mac-core"],
+    body[data-theme="mac-core"],
+    html.theme-mac-core,
+    body.theme-mac-core
+  )
+  :is(.study10-subject-dot, .study10-task-color) {
+  background: var(--study-subject-color) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--study-subject-color) 40%, white 60%) !important;
+}
+
+:is(
+    html[data-theme="mac-core"],
+    body[data-theme="mac-core"],
+    html.theme-mac-core,
+    body.theme-mac-core
+  )
+  .study10-subject-color-field input[type="color"] {
+  background: var(--study-subject-color) !important;
+  border: 1px solid color-mix(in srgb, var(--study-subject-color) 56%, #8e8e93 44%) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.52),
+    0 1px 3px rgb(22 24 32 / 0.12) !important;
+}
+
+/* — 모든 테마 공통 — */
+
+.study10-subject-dialog-layer {
+  background: transparent;
+}
+
+.study10-subject-dialog {
+  --study10-accent-gradient:
+    linear-gradient(100deg, #d9f1f5, #ddd2f3 48%, #f6d8e5 76%, #d9eee8);
+  border: 1px solid hsl(var(--border) / 0.72);
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, hsl(var(--card)) 94%, white 6%),
+      color-mix(in srgb, hsl(var(--card)) 90%, var(--study-subject-color) 10%)
+    );
+  color: hsl(var(--foreground) / 0.94);
+  box-shadow:
+    0 24px 70px hsl(var(--foreground) / 0.22),
+    inset 0 1px 0 hsl(0 0% 100% / 0.42);
+  backdrop-filter: blur(28px) saturate(128%);
+  -webkit-backdrop-filter: blur(28px) saturate(128%);
+}
+
+.study10-subject-dialog-close {
+  border: 1px solid hsl(var(--border) / 0.68);
+  background: hsl(var(--card) / 0.72);
+}
+
+.study10-subject-total {
+  border: 1px solid color-mix(in srgb, var(--study-subject-color) 36%, hsl(var(--border)));
+  background: color-mix(in srgb, var(--study-subject-color) 16%, hsl(var(--card)));
+}
+
+.study10-subject-color-field > div {
+  border: 1px solid hsl(var(--border) / 0.66);
+  background: hsl(var(--card) / 0.72);
+}
+
+.study10-subject-color-field code {
+  color: hsl(var(--muted-foreground) / 0.9);
+}
+
+.study10-subject-dialog-apply {
+  border: 1px solid color-mix(in srgb, var(--study-subject-color) 46%, hsl(var(--border)));
+  background: var(--study10-accent-gradient);
+  color: hsl(var(--foreground) / 0.92);
+}
+
+/* — Pixel Desk 테마 전용 — */
+
+/* Muted subject tints keep selected slots and tools legible in Pixel Desk. */
+
+:where(
+    html[data-theme="pixel-desk"],
+    body[data-theme="pixel-desk"],
+    html.theme-pixel-desk,
+    body.theme-pixel-desk,
+    html.pixel-desk,
+    body.pixel-desk,
+    html.theme-pixel,
+    body.theme-pixel
+  )
+  .study10-subject-tool.is-active {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--study-subject-color) 26%, #f1eee0 74%),
+      color-mix(in srgb, var(--study-subject-color) 22%, #d8d8cc 78%)
+    ) !important;
+  border-color: color-mix(in srgb, var(--study-subject-color) 20%, #606060 80%) !important;
+  box-shadow:
+    inset 1px 1px 0 #f8f8ef,
+    inset -1px -1px 0 #8f8f86 !important;
+}
+
+:where(
+    html[data-theme="pixel-desk"],
+    body[data-theme="pixel-desk"],
+    html.theme-pixel-desk,
+    body.theme-pixel-desk,
+    html.pixel-desk,
+    body.pixel-desk,
+    html.theme-pixel,
+    body.theme-pixel
+  )
+  :is(.study10-subject-dot, .study10-task-color) {
+  background:
+    color-mix(in srgb, var(--study-subject-color) 72%, #d8d8cc 28%) !important;
+  box-shadow:
+    inset 1px 1px 0 color-mix(in srgb, var(--study-subject-color) 10%, #ffffff 90%),
+    inset -1px -1px 0 color-mix(in srgb, var(--study-subject-color) 22%, #707068 78%) !important;
+}
+
+:is(
+    html[data-theme="pixel-desk"],
+    body[data-theme="pixel-desk"],
+    html.theme-pixel-desk,
+    body.theme-pixel-desk,
+    html.pixel-desk,
+    body.pixel-desk,
+    html.theme-pixel,
+    body.theme-pixel
+  )
+  .study10-subject-tool.is-active {
+  background:
+    color-mix(in srgb, var(--study-subject-color) 54%, #d4d0c8 46%) !important;
+  background-image: none !important;
+  color: #000000 !important;
+  border-top-color: color-mix(in srgb, var(--study-subject-color) 18%, #ffffff 82%) !important;
+  border-left-color: color-mix(in srgb, var(--study-subject-color) 18%, #ffffff 82%) !important;
+  border-right-color: color-mix(in srgb, var(--study-subject-color) 48%, #404040 52%) !important;
+  border-bottom-color: color-mix(in srgb, var(--study-subject-color) 48%, #404040 52%) !important;
+}
+
+/* — 모든 테마 공통 — */
+
+.study10-eraser-tool.is-active {
+  --study-subject-color: hsl(var(--foreground) / 0.56);
+}
+
+/* ============================================================
+   5. 실시간 기록 타이머
+   ------------------------------------------------------------
+   "실시간 기록 00:00:00"과 시작 버튼.
+   배치(크기·간격): src/styles/widgets/study.css 의 같은 이름 섹션
+   ============================================================ */
+
 .study10-timer {
   border: 1px solid var(--study10-panel-border);
   background: var(--study10-panel-bg);
@@ -136,28 +408,18 @@
   color: hsl(var(--muted-foreground) / 0.84);
 }
 
-.study10-timer-button,
-.study10-add-button {
-  border: 1px solid hsl(var(--primary) / 0.4);
-  background: hsl(var(--primary) / 0.13);
-  color: hsl(var(--foreground) / 0.9);
-}
-
 .study10-timer-button {
   background: var(--study10-accent-gradient);
   border-color: color-mix(in srgb, #a3c4f3 58%, hsl(var(--border)));
   box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.44);
 }
 
-.study10-panel {
-  border: 1px solid var(--study10-panel-border);
-  background: var(--study10-panel-bg);
-  box-shadow: var(--study10-panel-shadow);
-}
-
-.study10-panel-heading small {
-  color: hsl(var(--muted-foreground) / 0.82);
-}
+/* ============================================================
+   6. 10분 시간표
+   ------------------------------------------------------------
+   시간 줄(06~24시)과 10분 칸, 칠한 칸, 잠금.
+   배치(크기·간격): src/styles/widgets/study.css 의 같은 이름 섹션
+   ============================================================ */
 
 .study10-lock-button.is-active {
   color: hsl(var(--foreground) / 0.94);
@@ -196,7 +458,10 @@
   box-shadow: inset 0 0 0 1px hsl(0 0% 100% / 0.12);
 }
 
+/* — Glass Dark · Glass Light 테마 전용 — */
+
 /* Glass themes add a restrained tint to filled timeline cells. */
+
 :is(
     html[data-theme="glass"],
     body[data-theme="glass"],
@@ -225,36 +490,7 @@
     0 2px 7px color-mix(in srgb, var(--study-subject-color) 24%, transparent);
 }
 
-/* Mac Core preserves the planner's per-subject accents on native surfaces. */
-:is(
-    html[data-theme="mac-core"],
-    body[data-theme="mac-core"],
-    html.theme-mac-core,
-    body.theme-mac-core
-  )
-  .study10-subject-tool.is-active {
-  border-color: color-mix(in srgb, var(--study-subject-color) 64%, #8e8e93 36%) !important;
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--study-subject-color) 22%, white 78%),
-      color-mix(in srgb, var(--study-subject-color) 12%, white 88%)
-    ) !important;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.88),
-    inset 0 0 0 1px color-mix(in srgb, var(--study-subject-color) 24%, transparent) !important;
-}
-
-:is(
-    html[data-theme="mac-core"],
-    body[data-theme="mac-core"],
-    html.theme-mac-core,
-    body.theme-mac-core
-  )
-  :is(.study10-subject-dot, .study10-task-color) {
-  background: var(--study-subject-color) !important;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--study-subject-color) 40%, white 60%) !important;
-}
+/* — Mac Core 테마 전용 — */
 
 :is(
     html[data-theme="mac-core"],
@@ -275,6 +511,89 @@
     0 2px 7px -4px color-mix(in srgb, var(--study-subject-color) 62%, transparent) !important;
 }
 
+/* — Pixel Desk 테마 전용 — */
+
+:where(
+    html[data-theme="pixel-desk"],
+    body[data-theme="pixel-desk"],
+    html.theme-pixel-desk,
+    body.theme-pixel-desk,
+    html.pixel-desk,
+    body.pixel-desk,
+    html.theme-pixel,
+    body.theme-pixel
+  )
+  .study10-slot.is-filled {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--study-subject-color) 34%, #f2efdf 66%),
+      color-mix(in srgb, var(--study-subject-color) 30%, #d8d8cc 70%)
+    ) !important;
+  border-color: color-mix(in srgb, var(--study-subject-color) 24%, #505050 76%) !important;
+  box-shadow:
+    inset 1px 1px 0 color-mix(in srgb, var(--study-subject-color) 10%, #ffffff 90%),
+    inset -1px -1px 0 color-mix(in srgb, var(--study-subject-color) 18%, #8a8a82 82%) !important;
+}
+
+/* Pixel Desk's final planner surfaces: solid recessed slots, colored data,
+   and the same raised bevel on active tools. This is theme material only;
+   Study Planner geometry remains in widgets/study.css. */
+
+:is(
+    html[data-theme="pixel-desk"],
+    body[data-theme="pixel-desk"],
+    html.theme-pixel-desk,
+    body.theme-pixel-desk,
+    html.pixel-desk,
+    body.pixel-desk,
+    html.theme-pixel,
+    body.theme-pixel
+  )
+  .study10-slot:not(.is-filled) {
+  background: #eeeede !important;
+  background-image: none !important;
+  border-top: 2px solid #ffffff !important;
+  border-left: 2px solid #ffffff !important;
+  border-right: 2px solid #808080 !important;
+  border-bottom: 2px solid #808080 !important;
+  box-shadow:
+    inset 1px 1px 0 #fafaf0,
+    inset -1px -1px 0 #aaa9a0 !important;
+}
+
+:is(
+    html[data-theme="pixel-desk"],
+    body[data-theme="pixel-desk"],
+    html.theme-pixel-desk,
+    body.theme-pixel-desk,
+    html.pixel-desk,
+    body.pixel-desk,
+    html.theme-pixel,
+    body.theme-pixel
+  )
+  .study10-slot.is-filled {
+  background:
+    color-mix(in srgb, var(--study-subject-color) 72%, #e8e4d0 28%) !important;
+  background-image: none !important;
+  border-top: 2px solid color-mix(in srgb, var(--study-subject-color) 30%, #ffffff 70%) !important;
+  border-left: 2px solid color-mix(in srgb, var(--study-subject-color) 30%, #ffffff 70%) !important;
+  border-right: 2px solid color-mix(in srgb, var(--study-subject-color) 62%, #303030 38%) !important;
+  border-bottom: 2px solid color-mix(in srgb, var(--study-subject-color) 62%, #303030 38%) !important;
+  box-shadow:
+    inset 1px 1px 0 color-mix(in srgb, var(--study-subject-color) 24%, #ffffff 76%),
+    inset -1px -1px 0 color-mix(in srgb, var(--study-subject-color) 66%, #686860 34%) !important;
+}
+
+/* ============================================================
+   7. 할 일과 메모
+   ------------------------------------------------------------
+   과목별 할 일, 예상 시간, 오늘 메모, 예전 형식 메모.
+   배치(크기·간격): src/styles/widgets/study.css 의 같은 이름 섹션
+   ============================================================ */
+
+/* — Mac Core 테마 전용 — */
+
 :is(
     html[data-theme="mac-core"],
     body[data-theme="mac-core"],
@@ -291,19 +610,7 @@
     ) !important;
 }
 
-:is(
-    html[data-theme="mac-core"],
-    body[data-theme="mac-core"],
-    html.theme-mac-core,
-    body.theme-mac-core
-  )
-  .study10-subject-color-field input[type="color"] {
-  background: var(--study-subject-color) !important;
-  border: 1px solid color-mix(in srgb, var(--study-subject-color) 56%, #8e8e93 44%) !important;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.52),
-    0 1px 3px rgb(22 24 32 / 0.12) !important;
-}
+/* — 모든 테마 공통 — */
 
 .study10-task-form select,
 .study10-task-form > input,
@@ -358,32 +665,8 @@
   background: var(--study10-panel-bg);
 }
 
-.study10-floating-window {
-  background: hsl(var(--card) / 0.88);
-  backdrop-filter: blur(34px) saturate(122%);
-}
-
-.study10-subject-dialog-layer {
-  background: transparent;
-}
-
-.study10-subject-dialog {
-  --study10-accent-gradient:
-    linear-gradient(100deg, #d9f1f5, #ddd2f3 48%, #f6d8e5 76%, #d9eee8);
-  border: 1px solid hsl(var(--border) / 0.72);
-  background:
-    linear-gradient(
-      145deg,
-      color-mix(in srgb, hsl(var(--card)) 94%, white 6%),
-      color-mix(in srgb, hsl(var(--card)) 90%, var(--study-subject-color) 10%)
-    );
-  color: hsl(var(--foreground) / 0.94);
-  box-shadow:
-    0 24px 70px hsl(var(--foreground) / 0.22),
-    inset 0 1px 0 hsl(0 0% 100% / 0.42);
-  backdrop-filter: blur(28px) saturate(128%);
-  -webkit-backdrop-filter: blur(28px) saturate(128%);
-}
+/* ※ 이 규칙은 "4. 과목 버튼" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
 
 .study10-subject-dialog-header span,
 .study10-subject-dialog-field > span,
@@ -391,15 +674,8 @@
   color: hsl(var(--muted-foreground) / 0.86);
 }
 
-.study10-subject-dialog-close {
-  border: 1px solid hsl(var(--border) / 0.68);
-  background: hsl(var(--card) / 0.72);
-}
-
-.study10-subject-total {
-  border: 1px solid color-mix(in srgb, var(--study-subject-color) 36%, hsl(var(--border)));
-  background: color-mix(in srgb, var(--study-subject-color) 16%, hsl(var(--card)));
-}
+/* ※ 이 규칙은 "4. 과목 버튼" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
 
 .study10-subject-dialog-field input:not([type="color"]),
 .study10-subject-dialog-field textarea {
@@ -409,33 +685,30 @@
   outline: none;
 }
 
+/* ※ 이 규칙은 "4. 과목 버튼" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
 .study10-subject-dialog-field input:focus,
 .study10-subject-dialog-field textarea:focus {
   border-color: color-mix(in srgb, var(--study-subject-color) 72%, hsl(var(--border)));
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--study-subject-color) 18%, transparent);
 }
 
-.study10-subject-color-field > div {
-  border: 1px solid hsl(var(--border) / 0.66);
-  background: hsl(var(--card) / 0.72);
-}
+/* ※ 이 규칙은 "4. 과목 버튼" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
 
 .study10-subject-color-field input[type="color"] {
   border: 0;
   background: transparent;
 }
 
-.study10-subject-color-field code {
-  color: hsl(var(--muted-foreground) / 0.9);
-}
+/* ※ 이 규칙은 "4. 과목 버튼" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
 
-.study10-subject-dialog-apply {
-  border: 1px solid color-mix(in srgb, var(--study-subject-color) 46%, hsl(var(--border)));
-  background: var(--study10-accent-gradient);
-  color: hsl(var(--foreground) / 0.92);
-}
+/* — Pixel Desk · Retro 테마 전용 — */
 
 /* Pixel Desk and Retro use flat OS-style panels and square corners. */
+
 :where(
     html[data-theme="pixel-desk"],
     body[data-theme="pixel-desk"],
@@ -463,81 +736,7 @@
   box-shadow: none;
 }
 
-:where(
-    html[data-theme="pixel-desk"],
-    body[data-theme="pixel-desk"],
-    html[data-theme="retro"],
-    body[data-theme="retro"]
-  )
-  .study10-floating-window {
-  background: hsl(var(--card));
-  backdrop-filter: none;
-}
-
-/* Muted subject tints keep selected slots and tools legible in Pixel Desk. */
-:where(
-    html[data-theme="pixel-desk"],
-    body[data-theme="pixel-desk"],
-    html.theme-pixel-desk,
-    body.theme-pixel-desk,
-    html.pixel-desk,
-    body.pixel-desk,
-    html.theme-pixel,
-    body.theme-pixel
-  )
-  .study10-subject-tool.is-active {
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--study-subject-color) 26%, #f1eee0 74%),
-      color-mix(in srgb, var(--study-subject-color) 22%, #d8d8cc 78%)
-    ) !important;
-  border-color: color-mix(in srgb, var(--study-subject-color) 20%, #606060 80%) !important;
-  box-shadow:
-    inset 1px 1px 0 #f8f8ef,
-    inset -1px -1px 0 #8f8f86 !important;
-}
-
-:where(
-    html[data-theme="pixel-desk"],
-    body[data-theme="pixel-desk"],
-    html.theme-pixel-desk,
-    body.theme-pixel-desk,
-    html.pixel-desk,
-    body.pixel-desk,
-    html.theme-pixel,
-    body.theme-pixel
-  )
-  .study10-slot.is-filled {
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--study-subject-color) 34%, #f2efdf 66%),
-      color-mix(in srgb, var(--study-subject-color) 30%, #d8d8cc 70%)
-    ) !important;
-  border-color: color-mix(in srgb, var(--study-subject-color) 24%, #505050 76%) !important;
-  box-shadow:
-    inset 1px 1px 0 color-mix(in srgb, var(--study-subject-color) 10%, #ffffff 90%),
-    inset -1px -1px 0 color-mix(in srgb, var(--study-subject-color) 18%, #8a8a82 82%) !important;
-}
-
-:where(
-    html[data-theme="pixel-desk"],
-    body[data-theme="pixel-desk"],
-    html.theme-pixel-desk,
-    body.theme-pixel-desk,
-    html.pixel-desk,
-    body.pixel-desk,
-    html.theme-pixel,
-    body.theme-pixel
-  )
-  :is(.study10-subject-dot, .study10-task-color) {
-  background:
-    color-mix(in srgb, var(--study-subject-color) 72%, #d8d8cc 28%) !important;
-  box-shadow:
-    inset 1px 1px 0 color-mix(in srgb, var(--study-subject-color) 10%, #ffffff 90%),
-    inset -1px -1px 0 color-mix(in srgb, var(--study-subject-color) 22%, #707068 78%) !important;
-}
+/* — Pixel Desk 테마 전용 — */
 
 :where(
     html[data-theme="pixel-desk"],
@@ -554,75 +753,6 @@
     color-mix(in srgb, var(--study-subject-color, #e8e8dc) 12%, #e8e8dc 88%) !important;
   border-color:
     color-mix(in srgb, var(--study-subject-color, #606060) 14%, #606060 86%) !important;
-}
-
-/* Pixel Desk's final planner surfaces: solid recessed slots, colored data,
-   and the same raised bevel on active tools. This is theme material only;
-   Study Planner geometry remains in widgets/study.css. */
-:is(
-    html[data-theme="pixel-desk"],
-    body[data-theme="pixel-desk"],
-    html.theme-pixel-desk,
-    body.theme-pixel-desk,
-    html.pixel-desk,
-    body.pixel-desk,
-    html.theme-pixel,
-    body.theme-pixel
-  )
-  .study10-slot:not(.is-filled) {
-  background: #eeeede !important;
-  background-image: none !important;
-  border-top: 2px solid #ffffff !important;
-  border-left: 2px solid #ffffff !important;
-  border-right: 2px solid #808080 !important;
-  border-bottom: 2px solid #808080 !important;
-  box-shadow:
-    inset 1px 1px 0 #fafaf0,
-    inset -1px -1px 0 #aaa9a0 !important;
-}
-
-:is(
-    html[data-theme="pixel-desk"],
-    body[data-theme="pixel-desk"],
-    html.theme-pixel-desk,
-    body.theme-pixel-desk,
-    html.pixel-desk,
-    body.pixel-desk,
-    html.theme-pixel,
-    body.theme-pixel
-  )
-  .study10-slot.is-filled {
-  background:
-    color-mix(in srgb, var(--study-subject-color) 72%, #e8e4d0 28%) !important;
-  background-image: none !important;
-  border-top: 2px solid color-mix(in srgb, var(--study-subject-color) 30%, #ffffff 70%) !important;
-  border-left: 2px solid color-mix(in srgb, var(--study-subject-color) 30%, #ffffff 70%) !important;
-  border-right: 2px solid color-mix(in srgb, var(--study-subject-color) 62%, #303030 38%) !important;
-  border-bottom: 2px solid color-mix(in srgb, var(--study-subject-color) 62%, #303030 38%) !important;
-  box-shadow:
-    inset 1px 1px 0 color-mix(in srgb, var(--study-subject-color) 24%, #ffffff 76%),
-    inset -1px -1px 0 color-mix(in srgb, var(--study-subject-color) 66%, #686860 34%) !important;
-}
-
-:is(
-    html[data-theme="pixel-desk"],
-    body[data-theme="pixel-desk"],
-    html.theme-pixel-desk,
-    body.theme-pixel-desk,
-    html.pixel-desk,
-    body.pixel-desk,
-    html.theme-pixel,
-    body.theme-pixel
-  )
-  .study10-subject-tool.is-active {
-  background:
-    color-mix(in srgb, var(--study-subject-color) 54%, #d4d0c8 46%) !important;
-  background-image: none !important;
-  color: #000000 !important;
-  border-top-color: color-mix(in srgb, var(--study-subject-color) 18%, #ffffff 82%) !important;
-  border-left-color: color-mix(in srgb, var(--study-subject-color) 18%, #ffffff 82%) !important;
-  border-right-color: color-mix(in srgb, var(--study-subject-color) 48%, #404040 52%) !important;
-  border-bottom-color: color-mix(in srgb, var(--study-subject-color) 48%, #404040 52%) !important;
 }
 
 :is(
@@ -645,6 +775,9 @@
   border-bottom-color: color-mix(in srgb, var(--study-subject-color, #505050) 36%, #505050 64%) !important;
 }
 
+/* ※ 이 규칙은 "4. 과목 버튼" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
 :is(
     html[data-theme="pixel-desk"],
     body[data-theme="pixel-desk"],
@@ -661,16 +794,4 @@
   box-shadow:
     inset 1px 1px 0 color-mix(in srgb, var(--study-subject-color) 16%, #ffffff 84%),
     inset -1px -1px 0 color-mix(in srgb, var(--study-subject-color) 64%, #505050 36%) !important;
-}
-
-/*  ============================================================
-   STUDY WIDGET COLOURS (moved from widget CSS)
-
-   위젯 CSS에 있던 색·배경·테두리·그림자·blur 선언을 같은 selector,
-   같은 @media/@container 조건 그대로 옮겨 왔다. 원래 적용 순서를 유지하므로
-   화면 결과는 같다. 위젯 CSS에는 크기·간격·배치(내용 레이아웃)만 남는다.
-   ============================================================  */
-
-.study10-eraser-tool.is-active {
-  --study-subject-color: hsl(var(--foreground) / 0.56);
 }

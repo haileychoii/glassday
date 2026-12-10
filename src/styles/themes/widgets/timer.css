@@ -1,6 +1,41 @@
+/* ============================================================
+   Timer 위젯 — 색 (themes/widgets/timer.css)
+   ============================================================
+   무엇을 담나
+     뽀모도로 타이머 위젯. Focus/Short Break/Long Break 전환, 가운데 원형 시계,
+     Start/Reset/Next 버튼으로 이루어진다.
+     이 파일은 그 위젯의 색·배경·테두리·그림자·blur 만 담는다.
+
+   함께 보는 파일
+     - 배치(크기·간격·정렬): src/styles/widgets/timer.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/TimerWidget.tsx (동작: timer/usePomodoroTimer.ts)
+     - 테마 팔레트(색 변수 값): src/styles/themes/<테마>.css
+     - 글자 크기 단계 / 위젯 틀: src/styles/foundation/layout-tokens.css
+
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다. 같은 섹션 안에서
+       "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
+     - index.css 에서 widgets/*.css 보다 뒤에 불러오므로, 같은 선택자라면
+       여기 색이 배치 파일보다 나중에 적용된다.
+
+   목차
+      1. 타이머 위젯
+      2. 타이머 떠 있는 창
+   ============================================================ */
+
+/* ============================================================
+   1. 타이머 위젯
+   ------------------------------------------------------------
+   모드 전환 버튼, 원형 진행 링과 시계 숫자, 아래 동작 버튼 줄. (클래스가 모두 .timer-widget-* 로
+   시작한다.)
+   배치(크기·간격): src/styles/widgets/timer.css 의 같은 이름 섹션
+   ============================================================ */
+
 /* Timer color and surface treatments. Layout lives in widgets/timer.css. */
 
 /* Main and settings panels use the same shared card material. */
+
 .timer-widget-main-card,
 .timer-widget-settings-card {
   border: 1px solid hsl(var(--border) / 0.34);
@@ -32,6 +67,7 @@
 }
 
 /* The time face itself stays transparent so the clock text sits over the ring. */
+
 .timer-widget-time-button {
 
   border: 0;
@@ -46,6 +82,7 @@
 }
 
 /* The ring track uses muted text color; progress and marker use the theme accent. */
+
 .timer-widget-progress-track,
 .timer-widget-progress-value {
   fill: none;
@@ -76,6 +113,7 @@
 }
 
 /* Mode buttons distinguish the selected mode with the active theme color. */
+
 .timer-widget-mode-button,
 .timer-widget-primary,
 .timer-widget-secondary {
@@ -119,6 +157,7 @@
 }
 
 /* Time editing popover and controls reuse the shared theme surface tokens. */
+
 .timer-widget-time-popover {
   border: 1px solid hsl(var(--border) / 0.52);
 
@@ -167,18 +206,13 @@
 }
 
 /* Completion prompt uses a light tint of the primary theme color. */
+
 .timer-widget-prompt {
   border: 1px solid hsl(var(--primary) / 0.16);
 
   background: hsl(var(--primary) / 0.08);
 }
-/*  ============================================================
-   TIMER WIDGET COLOURS (moved from widget CSS)
 
-   위젯 CSS에 있던 색·배경·테두리·그림자·blur 선언을 같은 selector,
-   같은 @media/@container 조건 그대로 옮겨 왔다. 원래 적용 순서를 유지하므로
-   화면 결과는 같다. 위젯 CSS에는 크기·간격·배치(내용 레이아웃)만 남는다.
-   ============================================================  */
 @container timer-widget (max-width: 560px) {
 
   .timer-widget-layout:not(.is-settings-visible) .timer-widget-focus-stage {

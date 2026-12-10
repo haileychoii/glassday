@@ -1,42 +1,50 @@
-/* Career surfaces and theme materials. Layout lives in widgets/career.css. */
+/* ============================================================
+   Career 위젯 — 색 (themes/widgets/career.css)
+   ============================================================
+   무엇을 담나
+     지원 관리 위젯. 상단 요약 숫자(Preparing/Applied/Interview), 목록·보드 보기, 지원
+     건 상세 창(전형 단계, 공고 사진, 자기소개서)으로 이루어진다.
+     이 파일은 그 위젯의 색·배경·테두리·그림자·blur 만 담는다.
 
-.career-modal-backdrop {
-  -webkit-backdrop-filter: blur(14px) saturate(125%);
-}
+   함께 보는 파일
+     - 배치(크기·간격·정렬): src/styles/widgets/career.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/CareerWidget.tsx
+     - 테마 팔레트(색 변수 값): src/styles/themes/<테마>.css
+     - 글자 크기 단계 / 위젯 틀: src/styles/foundation/layout-tokens.css
 
-.career-modal-window {
-  -webkit-backdrop-filter: blur(38px) saturate(190%);
-}
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다. 같은 섹션 안에서
+       "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
+     - index.css 에서 widgets/*.css 보다 뒤에 불러오므로, 같은 선택자라면
+       여기 색이 배치 파일보다 나중에 적용된다.
 
-.career-floating-window {
-  -webkit-backdrop-filter: blur(34px) saturate(165%);
-}
+   목차
+      1. 위젯 뼈대와 공통 버튼
+      2. 요약 숫자 카드
+      3. 보기 전환과 필터
+      4. 지원 목록 행 (List 보기)
+      5. 보드 보기 (Board 보기)
+      6. 상세 창 틀
+      7. 상세 창 입력 영역
+      8. 전형 단계
+      9. 공고 사진
+     10. 자기소개서
+   ============================================================ */
 
-.career-detail-section {
-  -webkit-backdrop-filter: blur(26px) saturate(140%);
-}
-
-.career-field input,
-.career-field select,
-.career-field textarea,
-.career-stage-row input,
-.career-stage-row select,
-.career-cl-item input,
-.career-cl-item select,
-.career-cl-item textarea,
-.career-link-row input,
-.career-review-header input,
-.career-review-item textarea {
-  -webkit-backdrop-filter: blur(22px) saturate(132%);
-}
+/* ============================================================
+   1. 위젯 뼈대와 공통 버튼
+   ------------------------------------------------------------
+   위젯 안쪽 기본 배치, 아이콘 버튼, 작은 버튼, 위험(삭제) 버튼.
+   배치(크기·간격): src/styles/widgets/career.css 의 같은 이름 섹션
+   ============================================================ */
 
 .career-sync-note,
 .career-window-preview {
-  -webkit-backdrop-filter: blur(24px) saturate(136%);
-}
-
-.career-cl-item,
-.career-review-item {
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
+  background: hsl(0 0% 100% / 0.34);
+  border: 1px solid hsl(0 0% 100% / 0.42);
+  backdrop-filter: blur(24px) saturate(136%);
   -webkit-backdrop-filter: blur(24px) saturate(136%);
 }
 
@@ -47,180 +55,10 @@
   -webkit-backdrop-filter: blur(20px) saturate(130%);
 }
 
-.career-stage-card {
-  -webkit-backdrop-filter: blur(22px) saturate(132%);
-}
-
-.career-stage-kind,
-.career-stage-title-input,
-.career-stage-status,
-.career-stage-memo,
-.career-stage-card .career-field input {
-  -webkit-backdrop-filter: blur(20px) saturate(130%);
-}
-
-.career-stage-sync-toggle {
-  color: hsl(var(--foreground) / var(--gd-label-secondary));
-  background: hsl(0 0% 100% / 0.28);
-  border: 1px solid hsl(0 0% 100% / 0.42);
-}
-
-@media (max-width: 768px) {
-
-  .career-floating-layer {
-    -webkit-backdrop-filter: blur(10px) !important;
-  }
-}
-
-.career-floating-window {
-  -webkit-backdrop-filter: blur(46px) saturate(170%) !important;
-}
-
-.career-detail-section {
-  -webkit-backdrop-filter: blur(34px) saturate(150%) !important;
-}
-
-.career-floating-window {
-  -webkit-backdrop-filter: blur(92px) saturate(182%) !important;
-}
-
-.career-detail-section {
-  -webkit-backdrop-filter: blur(58px) saturate(164%) !important;
-}
-
-html[data-theme="glass-dark"] .career-floating-window,
-body[data-theme="glass-dark"] .career-floating-window,
-html.theme-glass-dark .career-floating-window,
-body.theme-glass-dark .career-floating-window {
-  -webkit-backdrop-filter: blur(58px) saturate(154%) !important;
-}
-
-html[data-theme="glass-dark"] .career-floating-titlebar,
-body[data-theme="glass-dark"] .career-floating-titlebar,
-html.theme-glass-dark .career-floating-titlebar,
-body.theme-glass-dark .career-floating-titlebar {
-  -webkit-backdrop-filter: blur(48px) saturate(152%) !important;
-}
-
-html[data-theme="glass-dark"] .career-detail-section,
-body[data-theme="glass-dark"] .career-detail-section,
-html.theme-glass-dark .career-detail-section,
-body.theme-glass-dark .career-detail-section {
-  -webkit-backdrop-filter: blur(46px) saturate(150%) !important;
-}
-
-html[data-theme="pixel-desk"] .career-floating-window,
-body[data-theme="pixel-desk"] .career-floating-window,
-html.theme-pixel-desk .career-floating-window,
-body.theme-pixel-desk .career-floating-window,
-html[data-theme="retro"] .career-floating-window,
-body[data-theme="retro"] .career-floating-window,
-html.theme-retro .career-floating-window,
-body.theme-retro .career-floating-window {
-  /* Pixel and Retro use their shared solid card token; this surface must not
-     inherit the glass gradient used by the lighter material themes. */
-  background-image: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-/*  ============================================================
-   CAREER WIDGET COLOURS (moved from widget CSS)
-
-   위젯 CSS에 있던 색·배경·테두리·그림자·blur 선언을 같은 selector,
-   같은 @media/@container 조건 그대로 옮겨 왔다. 원래 적용 순서를 유지하므로
-   화면 결과는 같다. 위젯 CSS에는 크기·간격·배치(내용 레이아웃)만 남는다.
-   ============================================================  */
-
 .career-sync-hint {
   background: hsl(0 0% 100% / 0.24);
   border: 1px solid hsl(0 0% 100% / 0.34);
   color: hsl(var(--foreground) / var(--gd-label-secondary));
-}
-
-.career-section-subtitle {
-  color: hsl(var(--muted-foreground) / 0.72) !important;
-}
-
-.career-cover-wide-row.is-over-limit {
-  border-color: hsl(350 82% 72% / 0.68) !important;
-  box-shadow: 0 10px 26px hsl(350 65% 48% / 0.08) !important;
-}
-
-.career-cover-question-input:focus,
-.career-cover-answer-textarea:focus,
-.career-cover-strategy-textarea:focus,
-.career-cover-limit-field input:focus {
-  border-color: hsl(var(--primary) / 0.44) !important;
-  background: hsl(0 0% 100% / 0.54) !important;
-}
-
-.career-cover-status-select {
-
-  color: hsl(246 28% 18% / 0.92) !important;
-  background: hsl(0 0% 100% / 0.82) !important;
-  border: 1px solid hsl(0 0% 100% / 0.58) !important;
-}
-
-.career-cover-status-select option {
-  color: #241f35 !important;
-  background: #fff8fc !important;
-}
-
-.career-cover-status-select:focus {
-  outline: none !important;
-  color: hsl(246 28% 18% / 0.96) !important;
-  background: #ffffff !important;
-  border-color: hsl(var(--primary) / 0.42) !important;
-}
-
-.career-cover-limit-field span {
-  color: hsl(var(--muted-foreground) / 0.72) !important;
-}
-
-.career-cover-limit-field input {
-  color: hsl(var(--foreground) / var(--gd-label-primary)) !important;
-  background: hsl(0 0% 100% / 0.38) !important;
-  border: 1px solid hsl(0 0% 100% / 0.46) !important;
-}
-
-.career-cover-writing-header span {
-  color: hsl(var(--muted-foreground) / 0.78) !important;
-}
-
-.career-cover-writing-header strong {
-  color: hsl(var(--foreground) / var(--gd-label-secondary)) !important;
-}
-
-.career-cover-writing-header strong.is-over {
-  color: hsl(350 72% 46% / 0.95) !important;
-}
-
-.career-cover-answer-textarea,
-.career-cover-strategy-textarea {
-
-  color: hsl(var(--foreground) / var(--gd-label-primary)) !important;
-  background: hsl(0 0% 100% / 0.34) !important;
-  border: 1px solid hsl(0 0% 100% / 0.42) !important;
-}
-
-.career-cover-limit-warning {
-  color: hsl(350 72% 46% / 0.94) !important;
-}
-
-html[data-theme="pixel-desk"] .career-cover-status-select,
-body[data-theme="pixel-desk"] .career-cover-status-select,
-html.theme-pixel-desk .career-cover-status-select,
-body.theme-pixel-desk .career-cover-status-select {
-  color: #111111 !important;
-  background: #ffffff !important;
-}
-
-html[data-theme="pixel-desk"] .career-cover-status-select option,
-body[data-theme="pixel-desk"] .career-cover-status-select option,
-html.theme-pixel-desk .career-cover-status-select option,
-body.theme-pixel-desk .career-cover-status-select option {
-  color: #111111 !important;
-  background: #ffffff !important;
 }
 
 .career-icon-button {
@@ -228,6 +66,18 @@ body.theme-pixel-desk .career-cover-status-select option {
   border: 1px solid hsl(0 0% 100% / 0.48);
   color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
+
+.career-small-button {
+  background: hsl(0 0% 100% / 0.36);
+  border: 1px solid hsl(0 0% 100% / 0.48);
+}
+
+/* ============================================================
+   2. 요약 숫자 카드
+   ------------------------------------------------------------
+   맨 위 Preparing · Applied · Interview 숫자 세 칸.
+   배치(크기·간격): src/styles/widgets/career.css 의 같은 이름 섹션
+   ============================================================ */
 
 .career-summary-card {
   background: hsl(0 0% 100% / 0.24);
@@ -242,6 +92,13 @@ body.theme-pixel-desk .career-cover-status-select option {
   color: hsl(var(--foreground) / var(--gd-label-tertiary));
 }
 
+/* ============================================================
+   3. 보기 전환과 필터
+   ------------------------------------------------------------
+   List/Board 전환 버튼, "All statuses" 상태 필터.
+   배치(크기·간격): src/styles/widgets/career.css 의 같은 이름 섹션
+   ============================================================ */
+
 .career-filter-pill {
   background: hsl(0 0% 100% / 0.28);
   border: 1px solid hsl(0 0% 100% / 0.42);
@@ -254,28 +111,12 @@ body.theme-pixel-desk .career-cover-status-select option {
   border-color: hsl(var(--primary) / 0.24);
 }
 
-.career-board-column {
-  background: hsl(0 0% 100% / 0.2);
-  border: 1px solid hsl(0 0% 100% / 0.34);
-}
-
-.career-board-column-header strong {
-  color: hsl(var(--foreground) / var(--gd-label-secondary));
-}
-
-.career-board-column-header span {
-  background: hsl(0 0% 100% / 0.34);
-  border: 1px solid hsl(0 0% 100% / 0.42);
-}
-
-.career-board-card {
-  background: hsl(0 0% 100% / 0.24);
-  border: 1px solid hsl(0 0% 100% / 0.38);
-}
-
-.career-board-card:hover {
-  background: hsl(0 0% 100% / 0.38);
-}
+/* ============================================================
+   4. 지원 목록 행 (List 보기)
+   ------------------------------------------------------------
+   지원 건 한 줄: 회사·직무, D-day 배지, 상태 선택, 공고 링크, 자기소개서 개수, 삭제 버튼.
+   배치(크기·간격): src/styles/widgets/career.css 의 같은 이름 섹션
+   ============================================================ */
 
 .career-list-item {
   background: hsl(0 0% 100% / 0.24);
@@ -310,10 +151,6 @@ body.theme-pixel-desk .career-cover-status-select option {
   filter: grayscale(0.25);
 }
 
-.career-list-title strong {
-  color: var(--gd-widget-item-ink);
-}
-
 .career-list-title span {
   color: var(--gd-widget-meta-ink);
 }
@@ -328,12 +165,6 @@ body.theme-pixel-desk .career-cover-status-select option {
   color: hsl(42 90% 48%);
   background: hsl(42 100% 92% / 0.72);
   border-color: hsl(42 90% 76% / 0.58);
-}
-
-.career-list-meta span {
-  color: hsl(var(--foreground) / var(--gd-label-tertiary));
-  background: hsl(0 0% 100% / 0.24);
-  border: 1px solid hsl(0 0% 100% / 0.36);
 }
 
 .career-status-select,
@@ -409,6 +240,99 @@ body.theme-pixel-desk .career-cover-status-select option {
   color: hsl(0 70% 45%);
 }
 
+.career-empty-box {
+  color: hsl(var(--foreground) / var(--gd-label-tertiary));
+  background: hsl(0 0% 100% / 0.18);
+  border: 1px dashed hsl(0 0% 100% / 0.38);
+}
+
+/* ※ 이 규칙은 "1. 위젯 뼈대와 공통 버튼" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
+.career-small-button,
+.career-icon-button,
+.career-delete-button,
+.career-danger-button {
+  border: 1px solid hsl(0 0% 100% / 0.5);
+  background: hsl(0 0% 100% / 0.34);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+}
+
+/* ※ 이 규칙은 "1. 위젯 뼈대와 공통 버튼" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
+.career-danger-button {
+  color: hsl(350 70% 44%);
+  background: hsl(350 100% 96% / 0.58);
+  border-color: hsl(350 80% 82% / 0.62);
+}
+
+.career-status-filter-select {
+  color: hsl(var(--foreground) / var(--gd-label-primary));
+  background: var(--gd-control-bg);
+  border: 1px solid var(--gd-control-border);
+}
+
+.career-status-filter-select:focus-visible {
+  outline: 2px solid hsl(var(--ring) / 0.72);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   5. 보드 보기 (Board 보기)
+   ------------------------------------------------------------
+   상태별 세로 칸과 그 안의 카드.
+   배치(크기·간격): src/styles/widgets/career.css 의 같은 이름 섹션
+   ============================================================ */
+
+.career-board-column {
+  background: hsl(0 0% 100% / 0.2);
+  border: 1px solid hsl(0 0% 100% / 0.34);
+}
+
+.career-board-column-header strong {
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
+}
+
+.career-board-column-header span {
+  background: hsl(0 0% 100% / 0.34);
+  border: 1px solid hsl(0 0% 100% / 0.42);
+}
+
+.career-board-card {
+  background: hsl(0 0% 100% / 0.24);
+  border: 1px solid hsl(0 0% 100% / 0.38);
+}
+
+.career-board-card:hover {
+  background: hsl(0 0% 100% / 0.38);
+}
+
+/* ※ 이 규칙은 "4. 지원 목록 행 (List 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
+.career-list-title strong {
+  color: var(--gd-widget-item-ink);
+}
+
+/* ※ 이 규칙은 "4. 지원 목록 행 (List 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
+.career-list-meta span {
+  color: hsl(var(--foreground) / var(--gd-label-tertiary));
+  background: hsl(0 0% 100% / 0.24);
+  border: 1px solid hsl(0 0% 100% / 0.36);
+}
+
+/* ============================================================
+   6. 상세 창 틀
+   ------------------------------------------------------------
+   지원 건을 누르면 뜨는 상세 창: 제목줄, 닫기 버튼, 스크롤 영역.
+   배치(크기·간격): src/styles/widgets/career.css 의 같은 이름 섹션
+   ============================================================ */
+
 .career-modal-backdrop {
   background:
     radial-gradient(
@@ -419,6 +343,82 @@ body.theme-pixel-desk .career-cover-status-select option {
   backdrop-filter: blur(14px) saturate(125%);
   -webkit-backdrop-filter: blur(14px) saturate(125%);
 }
+
+.career-modal-window {
+  -webkit-backdrop-filter: blur(38px) saturate(190%);
+}
+
+.career-floating-window {
+  -webkit-backdrop-filter: blur(34px) saturate(165%);
+}
+
+.career-detail-section {
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+}
+
+@media (max-width: 768px) {
+
+  .career-floating-layer {
+    -webkit-backdrop-filter: blur(10px) !important;
+  }
+}
+
+.career-floating-window {
+  -webkit-backdrop-filter: blur(46px) saturate(170%) !important;
+}
+
+.career-detail-section {
+  -webkit-backdrop-filter: blur(34px) saturate(150%) !important;
+}
+
+.career-floating-window {
+  -webkit-backdrop-filter: blur(92px) saturate(182%) !important;
+}
+
+.career-detail-section {
+  -webkit-backdrop-filter: blur(58px) saturate(164%) !important;
+}
+
+/* — Glass Dark 테마 전용 — */
+
+html[data-theme="glass-dark"] .career-floating-window,
+body[data-theme="glass-dark"] .career-floating-window,
+html.theme-glass-dark .career-floating-window,
+body.theme-glass-dark .career-floating-window {
+  -webkit-backdrop-filter: blur(58px) saturate(154%) !important;
+}
+
+html[data-theme="glass-dark"] .career-floating-titlebar,
+body[data-theme="glass-dark"] .career-floating-titlebar,
+html.theme-glass-dark .career-floating-titlebar,
+body.theme-glass-dark .career-floating-titlebar {
+  -webkit-backdrop-filter: blur(48px) saturate(152%) !important;
+}
+
+html[data-theme="glass-dark"] .career-detail-section,
+body[data-theme="glass-dark"] .career-detail-section,
+html.theme-glass-dark .career-detail-section,
+body.theme-glass-dark .career-detail-section {
+  -webkit-backdrop-filter: blur(46px) saturate(150%) !important;
+}
+
+/* — Pixel Desk · Retro 테마 전용 — */
+
+html[data-theme="pixel-desk"] .career-floating-window,
+body[data-theme="pixel-desk"] .career-floating-window,
+html.theme-pixel-desk .career-floating-window,
+body.theme-pixel-desk .career-floating-window,
+html[data-theme="retro"] .career-floating-window,
+body[data-theme="retro"] .career-floating-window,
+html.theme-retro .career-floating-window,
+body.theme-retro .career-floating-window {
+  /* Pixel and Retro use their shared solid card token; this surface must not
+     inherit the glass gradient used by the lighter material themes. */
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* — 모든 테마 공통 — */
 
 .career-modal-window {
   background:
@@ -443,6 +443,112 @@ body.theme-pixel-desk .career-cover-status-select option {
   color: hsl(var(--foreground) / var(--gd-label-tertiary));
 }
 
+.career-floating-window {
+  border: 1px solid hsl(0 0% 100% / 0.68);
+  -webkit-backdrop-filter: blur(34px) saturate(165%);
+}
+
+.career-floating-titlebar {
+  border-bottom: 1px solid hsl(0 0% 100% / 0.42);
+  background:
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.92),
+      rgb(248 249 254 / 0.74)
+    ) !important;
+  border-bottom-color: rgb(210 216 232 / 0.72) !important;
+}
+
+.career-modal-kicker {
+  color: hsl(var(--muted-foreground) / 0.76);
+}
+
+.career-window-resize-handle {
+  background:
+    linear-gradient(
+      135deg,
+      transparent 0 35%,
+      hsl(var(--foreground) / 0.18) 35% 42%,
+      transparent 42% 55%,
+      hsl(var(--foreground) / 0.18) 55% 62%,
+      transparent 62%
+    );
+}
+
+.career-detail-section {
+  border: 1px solid hsl(0 0% 100% / 0.54);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+}
+
+@media (max-width: 768px) {
+
+  .career-floating-layer {
+
+    background: hsl(240 30% 10% / 0.2) !important;
+
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+  }
+}
+
+.career-floating-window {
+  -webkit-backdrop-filter: blur(46px) saturate(170%) !important;
+}
+
+.career-detail-section {
+  -webkit-backdrop-filter: blur(34px) saturate(150%) !important;
+}
+
+.career-floating-window {
+  background:
+    linear-gradient(
+      145deg,
+      rgb(250 251 255 / 0.97),
+      rgb(240 242 249 / 0.93)
+    ) !important;
+  border-color: rgb(255 255 255 / 0.8) !important;
+  box-shadow:
+    0 46px 140px rgb(20 16 45 / 0.42),
+    inset 0 1px 0 rgb(255 255 255 / 0.94) !important;
+  backdrop-filter: blur(92px) saturate(182%) !important;
+  -webkit-backdrop-filter: blur(92px) saturate(182%) !important;
+}
+
+.career-floating-body {
+  background:
+    linear-gradient(
+      145deg,
+      rgb(255 255 255 / 0.32),
+      rgb(236 239 247 / 0.24)
+    ) !important;
+}
+
+.career-detail-section {
+  background:
+    linear-gradient(
+      145deg,
+      rgb(255 255 255 / 0.88),
+      rgb(246 248 253 / 0.78)
+    ) !important;
+  border-color: rgb(210 216 232 / 0.66) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.88),
+    0 16px 42px rgb(22 18 45 / 0.12) !important;
+  backdrop-filter: blur(58px) saturate(164%) !important;
+  -webkit-backdrop-filter: blur(58px) saturate(164%) !important;
+}
+
+/* ============================================================
+   7. 상세 창 입력 영역
+   ------------------------------------------------------------
+   Company · Role · Status · Posting URL 같은 입력칸과 섹션 제목.
+   배치(크기·간격): src/styles/widgets/career.css 의 같은 이름 섹션
+   ============================================================ */
+
+.career-section-subtitle {
+  color: hsl(var(--muted-foreground) / 0.72) !important;
+}
+
 .career-field input,
 .career-field select,
 .career-field textarea,
@@ -455,9 +561,70 @@ body.theme-pixel-desk .career-cover-status-select option {
   color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
-.career-small-button {
-  background: hsl(0 0% 100% / 0.36);
-  border: 1px solid hsl(0 0% 100% / 0.48);
+.career-section-title {
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
+}
+
+.career-field span {
+  color: hsl(var(--muted-foreground) / 0.82);
+}
+
+.career-section-subtitle {
+  color: hsl(var(--muted-foreground) / 0.72);
+}
+
+.career-document-row { border: 1px solid var(--gd-inner-border); background: var(--gd-inner-bg);
+}
+
+.career-document-download {
+  color: inherit;
+}
+
+/* ============================================================
+   8. 전형 단계
+   ------------------------------------------------------------
+   서류 → 면접 같은 단계 카드, 단계 날짜·결과.
+   배치(크기·간격): src/styles/widgets/career.css 의 같은 이름 섹션
+   ============================================================ */
+
+.career-field input,
+.career-field select,
+.career-field textarea,
+.career-stage-row input,
+.career-stage-row select,
+.career-cl-item input,
+.career-cl-item select,
+.career-cl-item textarea,
+.career-link-row input,
+.career-review-header input,
+.career-review-item textarea {
+  -webkit-backdrop-filter: blur(22px) saturate(132%);
+}
+
+.career-cl-item,
+.career-review-item {
+  background: hsl(0 0% 100% / 0.28);
+  border: 1px solid hsl(0 0% 100% / 0.4);
+  backdrop-filter: blur(24px) saturate(136%);
+  -webkit-backdrop-filter: blur(24px) saturate(136%);
+}
+
+.career-stage-card {
+  -webkit-backdrop-filter: blur(22px) saturate(132%);
+}
+
+.career-stage-kind,
+.career-stage-title-input,
+.career-stage-status,
+.career-stage-memo,
+.career-stage-card .career-field input {
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+}
+
+.career-stage-sync-toggle {
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
+  background: hsl(0 0% 100% / 0.28);
+  border: 1px solid hsl(0 0% 100% / 0.42);
 }
 
 .career-stage-marker {
@@ -497,54 +664,10 @@ body.theme-pixel-desk .career-cover-status-select option {
   border: 1px solid hsl(350 80% 82% / 0.42);
 }
 
-.career-empty-box {
-  color: hsl(var(--foreground) / var(--gd-label-tertiary));
-  background: hsl(0 0% 100% / 0.18);
-  border: 1px dashed hsl(0 0% 100% / 0.38);
-}
-
-.career-floating-window {
-  border: 1px solid hsl(0 0% 100% / 0.68);
-  -webkit-backdrop-filter: blur(34px) saturate(165%);
-}
-
-.career-floating-titlebar {
-  border-bottom: 1px solid hsl(0 0% 100% / 0.42);
-}
-
-.career-modal-kicker {
-  color: hsl(var(--muted-foreground) / 0.76);
-}
-
-.career-window-resize-handle {
-  background:
-    linear-gradient(
-      135deg,
-      transparent 0 35%,
-      hsl(var(--foreground) / 0.18) 35% 42%,
-      transparent 42% 55%,
-      hsl(var(--foreground) / 0.18) 55% 62%,
-      transparent 62%
-    );
-}
-
-.career-detail-section {
-  border: 1px solid hsl(0 0% 100% / 0.54);
-  -webkit-backdrop-filter: blur(26px) saturate(140%);
-}
-
-.career-section-title {
-  color: hsl(var(--foreground) / var(--gd-label-secondary));
-}
-
 .career-stage-toolbar-toggle {
   border: 0;
   color: inherit;
   background: transparent;
-}
-
-.career-field span {
-  color: hsl(var(--muted-foreground) / 0.82);
 }
 
 .career-field input,
@@ -564,6 +687,106 @@ body.theme-pixel-desk .career-cover-status-select option {
   backdrop-filter: blur(22px) saturate(132%);
   -webkit-backdrop-filter: blur(22px) saturate(132%);
 }
+
+.career-stage-card {
+  background:
+    linear-gradient(145deg, hsl(0 0% 100% / 0.36), hsl(0 0% 100% / 0.18));
+  border: 1px solid hsl(0 0% 100% / 0.42);
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.48),
+    0 10px 26px hsl(240 30% 20% / 0.05);
+  backdrop-filter: blur(22px) saturate(132%);
+  -webkit-backdrop-filter: blur(22px) saturate(132%);
+}
+
+.career-stage-kind,
+.career-stage-title-input,
+.career-stage-status,
+.career-stage-memo,
+.career-stage-card .career-field input {
+  border: 1px solid hsl(0 0% 100% / 0.5);
+  background: hsl(0 0% 100% / 0.36);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
+  outline: none;
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+}
+
+.career-stage-estimate-field input {
+  border: 1px solid hsl(0 0% 100% / 0.5);
+  background: hsl(0 0% 100% / 0.36);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
+  outline: none;
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+}
+
+.career-stage-sync-note {
+  color: hsl(var(--muted-foreground) / 0.82);
+}
+
+.career-stage-marker.status-skipped {
+  color: hsl(var(--foreground) / var(--gd-label-tertiary));
+  background: hsl(0 0% 90% / 0.5);
+}
+
+/* — Glass Dark 테마 전용 — */
+
+html[data-theme="glass-dark"] .career-field input,
+html[data-theme="glass-dark"] .career-field select,
+html[data-theme="glass-dark"] .career-field textarea,
+html[data-theme="glass-dark"] .career-stage-row input,
+html[data-theme="glass-dark"] .career-stage-row select,
+html[data-theme="glass-dark"] .career-cl-item input,
+html[data-theme="glass-dark"] .career-cl-item select,
+html[data-theme="glass-dark"] .career-cl-item textarea,
+html[data-theme="glass-dark"] .career-link-row input,
+html[data-theme="glass-dark"] .career-review-header input,
+html[data-theme="glass-dark"] .career-review-item textarea,
+body[data-theme="glass-dark"] .career-field input,
+body[data-theme="glass-dark"] .career-field select,
+body[data-theme="glass-dark"] .career-field textarea,
+body[data-theme="glass-dark"] .career-stage-row input,
+body[data-theme="glass-dark"] .career-stage-row select,
+body[data-theme="glass-dark"] .career-cl-item input,
+body[data-theme="glass-dark"] .career-cl-item select,
+body[data-theme="glass-dark"] .career-cl-item textarea,
+body[data-theme="glass-dark"] .career-link-row input,
+body[data-theme="glass-dark"] .career-review-header input,
+body[data-theme="glass-dark"] .career-review-item textarea,
+html.theme-glass-dark .career-field input,
+html.theme-glass-dark .career-field select,
+html.theme-glass-dark .career-field textarea,
+html.theme-glass-dark .career-stage-row input,
+html.theme-glass-dark .career-stage-row select,
+html.theme-glass-dark .career-cl-item input,
+html.theme-glass-dark .career-cl-item select,
+html.theme-glass-dark .career-cl-item textarea,
+html.theme-glass-dark .career-link-row input,
+html.theme-glass-dark .career-review-header input,
+html.theme-glass-dark .career-review-item textarea,
+body.theme-glass-dark .career-field input,
+body.theme-glass-dark .career-field select,
+body.theme-glass-dark .career-field textarea,
+body.theme-glass-dark .career-stage-row input,
+body.theme-glass-dark .career-stage-row select,
+body.theme-glass-dark .career-cl-item input,
+body.theme-glass-dark .career-cl-item select,
+body.theme-glass-dark .career-cl-item textarea,
+body.theme-glass-dark .career-link-row input,
+body.theme-glass-dark .career-review-header input,
+body.theme-glass-dark .career-review-item textarea {
+  background: rgb(24 28 40 / 0.62) !important;
+  border-color: rgb(255 255 255 / 0.2) !important;
+  color: rgb(243 245 255 / 0.94) !important;
+}
+
+/* ============================================================
+   9. 공고 사진
+   ------------------------------------------------------------
+   Job Detail Photos: 공고 캡처 사진 목록과 크게 보기.
+   배치(크기·간격): src/styles/widgets/career.css 의 같은 이름 섹션
+   ============================================================ */
 
 .career-job-images-header strong {
   color: hsl(var(--foreground) / var(--gd-label-secondary));
@@ -617,85 +840,99 @@ body.theme-pixel-desk .career-cover-status-select option {
   box-shadow: 0 6px 16px hsl(230 30% 20% / 0.16);
 }
 
-.career-sync-note,
-.career-window-preview {
-  color: hsl(var(--foreground) / var(--gd-label-secondary));
-  background: hsl(0 0% 100% / 0.34);
-  border: 1px solid hsl(0 0% 100% / 0.42);
-  backdrop-filter: blur(24px) saturate(136%);
-  -webkit-backdrop-filter: blur(24px) saturate(136%);
+/* ============================================================
+   10. 자기소개서
+   ------------------------------------------------------------
+   문항별 자기소개서 작성 화면과 글자 수 제한 표시.
+   배치(크기·간격): src/styles/widgets/career.css 의 같은 이름 섹션
+   ============================================================ */
+
+.career-cover-wide-row.is-over-limit {
+  border-color: hsl(350 82% 72% / 0.68) !important;
+  box-shadow: 0 10px 26px hsl(350 65% 48% / 0.08) !important;
 }
 
-.career-cl-item,
-.career-review-item {
-  background: hsl(0 0% 100% / 0.28);
-  border: 1px solid hsl(0 0% 100% / 0.4);
-  backdrop-filter: blur(24px) saturate(136%);
-  -webkit-backdrop-filter: blur(24px) saturate(136%);
+.career-cover-question-input:focus,
+.career-cover-answer-textarea:focus,
+.career-cover-strategy-textarea:focus,
+.career-cover-limit-field input:focus {
+  border-color: hsl(var(--primary) / 0.44) !important;
+  background: hsl(0 0% 100% / 0.54) !important;
+  outline: none !important;
 }
 
-.career-small-button,
-.career-icon-button,
-.career-delete-button,
-.career-danger-button {
-  border: 1px solid hsl(0 0% 100% / 0.5);
-  background: hsl(0 0% 100% / 0.34);
-  color: hsl(var(--foreground) / var(--gd-label-primary));
-  backdrop-filter: blur(20px) saturate(130%);
-  -webkit-backdrop-filter: blur(20px) saturate(130%);
+.career-cover-status-select {
+
+  color: hsl(246 28% 18% / 0.92) !important;
+  background: hsl(0 0% 100% / 0.82) !important;
+  border: 1px solid hsl(0 0% 100% / 0.58) !important;
 }
 
-.career-danger-button {
-  color: hsl(350 70% 44%);
-  background: hsl(350 100% 96% / 0.58);
-  border-color: hsl(350 80% 82% / 0.62);
+.career-cover-status-select option {
+  color: #241f35 !important;
+  background: #fff8fc !important;
 }
 
-.career-stage-card {
-  background:
-    linear-gradient(145deg, hsl(0 0% 100% / 0.36), hsl(0 0% 100% / 0.18));
-  border: 1px solid hsl(0 0% 100% / 0.42);
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.48),
-    0 10px 26px hsl(240 30% 20% / 0.05);
-  backdrop-filter: blur(22px) saturate(132%);
-  -webkit-backdrop-filter: blur(22px) saturate(132%);
+.career-cover-status-select:focus {
+  outline: none !important;
+  color: hsl(246 28% 18% / 0.96) !important;
+  background: #ffffff !important;
+  border-color: hsl(var(--primary) / 0.42) !important;
 }
 
-.career-stage-kind,
-.career-stage-title-input,
-.career-stage-status,
-.career-stage-memo,
-.career-stage-card .career-field input {
-  border: 1px solid hsl(0 0% 100% / 0.5);
-  background: hsl(0 0% 100% / 0.36);
-  color: hsl(var(--foreground) / var(--gd-label-primary));
-  outline: none;
-  backdrop-filter: blur(20px) saturate(130%);
-  -webkit-backdrop-filter: blur(20px) saturate(130%);
+.career-cover-limit-field span {
+  color: hsl(var(--muted-foreground) / 0.72) !important;
 }
 
-.career-stage-estimate-field input {
-  border: 1px solid hsl(0 0% 100% / 0.5);
-  background: hsl(0 0% 100% / 0.36);
-  color: hsl(var(--foreground) / var(--gd-label-primary));
-  outline: none;
-  backdrop-filter: blur(20px) saturate(130%);
-  -webkit-backdrop-filter: blur(20px) saturate(130%);
+.career-cover-limit-field input {
+  color: hsl(var(--foreground) / var(--gd-label-primary)) !important;
+  background: hsl(0 0% 100% / 0.38) !important;
+  border: 1px solid hsl(0 0% 100% / 0.46) !important;
 }
 
-.career-stage-sync-note {
-  color: hsl(var(--muted-foreground) / 0.82);
+.career-cover-writing-header span {
+  color: hsl(var(--muted-foreground) / 0.78) !important;
 }
 
-.career-stage-marker.status-skipped {
-  color: hsl(var(--foreground) / var(--gd-label-tertiary));
-  background: hsl(0 0% 90% / 0.5);
+.career-cover-writing-header strong {
+  color: hsl(var(--foreground) / var(--gd-label-secondary)) !important;
 }
 
-.career-section-subtitle {
-  color: hsl(var(--muted-foreground) / 0.72);
+.career-cover-writing-header strong.is-over {
+  color: hsl(350 72% 46% / 0.95) !important;
 }
+
+.career-cover-answer-textarea,
+.career-cover-strategy-textarea {
+
+  color: hsl(var(--foreground) / var(--gd-label-primary)) !important;
+  background: hsl(0 0% 100% / 0.34) !important;
+  border: 1px solid hsl(0 0% 100% / 0.42) !important;
+}
+
+.career-cover-limit-warning {
+  color: hsl(350 72% 46% / 0.94) !important;
+}
+
+/* — Pixel Desk 테마 전용 — */
+
+html[data-theme="pixel-desk"] .career-cover-status-select,
+body[data-theme="pixel-desk"] .career-cover-status-select,
+html.theme-pixel-desk .career-cover-status-select,
+body.theme-pixel-desk .career-cover-status-select {
+  color: #111111 !important;
+  background: #ffffff !important;
+}
+
+html[data-theme="pixel-desk"] .career-cover-status-select option,
+body[data-theme="pixel-desk"] .career-cover-status-select option,
+html.theme-pixel-desk .career-cover-status-select option,
+body.theme-pixel-desk .career-cover-status-select option {
+  color: #111111 !important;
+  background: #ffffff !important;
+}
+
+/* — 모든 테마 공통 — */
 
 .career-cover-wide-row {
   background: hsl(0 0% 100% / 0.2) !important;
@@ -720,12 +957,7 @@ body.theme-pixel-desk .career-cover-status-select option {
   border: 1px solid hsl(0 0% 100% / 0.52) !important;
 }
 
-.career-cover-question-input:focus,
-.career-cover-answer-textarea:focus,
-.career-cover-strategy-textarea:focus,
-.career-cover-limit-field input:focus {
-  outline: none !important;
-}
+/* — Pixel Desk 테마 전용 — */
 
 html[data-theme="pixel-desk"] .career-cover-question-input,
 body[data-theme="pixel-desk"] .career-cover-question-input,
@@ -735,65 +967,10 @@ body.theme-pixel-desk .career-cover-question-input {
   background: #ffffff !important;
 }
 
-@media (max-width: 768px) {
+/* ※ 이 규칙은 "1. 위젯 뼈대와 공통 버튼" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
 
-  .career-floating-layer {
-
-    background: hsl(240 30% 10% / 0.2) !important;
-
-    backdrop-filter: blur(10px) !important;
-    -webkit-backdrop-filter: blur(10px) !important;
-  }
-}
-
-html[data-theme="glass-dark"] .career-field input,
-html[data-theme="glass-dark"] .career-field select,
-html[data-theme="glass-dark"] .career-field textarea,
-html[data-theme="glass-dark"] .career-stage-row input,
-html[data-theme="glass-dark"] .career-stage-row select,
-html[data-theme="glass-dark"] .career-cl-item input,
-html[data-theme="glass-dark"] .career-cl-item select,
-html[data-theme="glass-dark"] .career-cl-item textarea,
-html[data-theme="glass-dark"] .career-link-row input,
-html[data-theme="glass-dark"] .career-review-header input,
-html[data-theme="glass-dark"] .career-review-item textarea,
-body[data-theme="glass-dark"] .career-field input,
-body[data-theme="glass-dark"] .career-field select,
-body[data-theme="glass-dark"] .career-field textarea,
-body[data-theme="glass-dark"] .career-stage-row input,
-body[data-theme="glass-dark"] .career-stage-row select,
-body[data-theme="glass-dark"] .career-cl-item input,
-body[data-theme="glass-dark"] .career-cl-item select,
-body[data-theme="glass-dark"] .career-cl-item textarea,
-body[data-theme="glass-dark"] .career-link-row input,
-body[data-theme="glass-dark"] .career-review-header input,
-body[data-theme="glass-dark"] .career-review-item textarea,
-html.theme-glass-dark .career-field input,
-html.theme-glass-dark .career-field select,
-html.theme-glass-dark .career-field textarea,
-html.theme-glass-dark .career-stage-row input,
-html.theme-glass-dark .career-stage-row select,
-html.theme-glass-dark .career-cl-item input,
-html.theme-glass-dark .career-cl-item select,
-html.theme-glass-dark .career-cl-item textarea,
-html.theme-glass-dark .career-link-row input,
-html.theme-glass-dark .career-review-header input,
-html.theme-glass-dark .career-review-item textarea,
-body.theme-glass-dark .career-field input,
-body.theme-glass-dark .career-field select,
-body.theme-glass-dark .career-field textarea,
-body.theme-glass-dark .career-stage-row input,
-body.theme-glass-dark .career-stage-row select,
-body.theme-glass-dark .career-cl-item input,
-body.theme-glass-dark .career-cl-item select,
-body.theme-glass-dark .career-cl-item textarea,
-body.theme-glass-dark .career-link-row input,
-body.theme-glass-dark .career-review-header input,
-body.theme-glass-dark .career-review-item textarea {
-  background: rgb(24 28 40 / 0.62) !important;
-  border-color: rgb(255 255 255 / 0.2) !important;
-  color: rgb(243 245 255 / 0.94) !important;
-}
+/* — Glass Dark 테마 전용 — */
 
 html[data-theme="glass-dark"] .career-sync-note,
 html[data-theme="glass-dark"] .career-window-preview,
@@ -815,13 +992,7 @@ body.theme-glass-dark .career-review-item {
   border-color: rgb(255 255 255 / 0.18) !important;
 }
 
-.career-floating-window {
-  -webkit-backdrop-filter: blur(46px) saturate(170%) !important;
-}
-
-.career-detail-section {
-  -webkit-backdrop-filter: blur(34px) saturate(150%) !important;
-}
+/* — 모든 테마 공통 — */
 
 .career-textarea,
 .career-notes-textarea,
@@ -861,6 +1032,8 @@ body.theme-glass-dark .career-review-item {
   background: rgb(255 255 255 / 0.72) !important;
 }
 
+/* — Glass Dark · Aurora 테마 전용 — */
+
 html[data-theme="glass-dark"] :is(.career-textarea, .career-notes-textarea, .career-cover-question-input, .career-cover-answer-textarea, .career-cover-strategy-textarea),
 body[data-theme="glass-dark"] :is(.career-textarea, .career-notes-textarea, .career-cover-question-input, .career-cover-answer-textarea, .career-cover-strategy-textarea),
 html.theme-glass-dark :is(.career-textarea, .career-notes-textarea, .career-cover-question-input, .career-cover-answer-textarea, .career-cover-strategy-textarea),
@@ -887,54 +1060,10 @@ body.theme-aurora .career-cover-done-toggle {
   border-color: rgb(255 255 255 / 0.16) !important;
 }
 
-.career-floating-window {
-  background:
-    linear-gradient(
-      145deg,
-      rgb(250 251 255 / 0.97),
-      rgb(240 242 249 / 0.93)
-    ) !important;
-  border-color: rgb(255 255 255 / 0.8) !important;
-  box-shadow:
-    0 46px 140px rgb(20 16 45 / 0.42),
-    inset 0 1px 0 rgb(255 255 255 / 0.94) !important;
-  backdrop-filter: blur(92px) saturate(182%) !important;
-  -webkit-backdrop-filter: blur(92px) saturate(182%) !important;
-}
+/* ※ 이 규칙은 "6. 상세 창 틀" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
 
-.career-floating-titlebar {
-  background:
-    linear-gradient(
-      180deg,
-      rgb(255 255 255 / 0.92),
-      rgb(248 249 254 / 0.74)
-    ) !important;
-  border-bottom-color: rgb(210 216 232 / 0.72) !important;
-}
-
-.career-floating-body {
-  background:
-    linear-gradient(
-      145deg,
-      rgb(255 255 255 / 0.32),
-      rgb(236 239 247 / 0.24)
-    ) !important;
-}
-
-.career-detail-section {
-  background:
-    linear-gradient(
-      145deg,
-      rgb(255 255 255 / 0.88),
-      rgb(246 248 253 / 0.78)
-    ) !important;
-  border-color: rgb(210 216 232 / 0.66) !important;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.88),
-    0 16px 42px rgb(22 18 45 / 0.12) !important;
-  backdrop-filter: blur(58px) saturate(164%) !important;
-  -webkit-backdrop-filter: blur(58px) saturate(164%) !important;
-}
+/* — Glass Dark 테마 전용 — */
 
 html[data-theme="glass-dark"] .career-floating-window,
 body[data-theme="glass-dark"] .career-floating-window,
@@ -955,6 +1084,11 @@ body.theme-glass-dark .career-floating-window {
   -webkit-backdrop-filter: blur(58px) saturate(154%) !important;
 }
 
+/* ※ 이 규칙은 "6. 상세 창 틀" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
+/* — Aurora 테마 전용 — */
+
 html[data-theme="aurora"] .career-floating-window,
 body[data-theme="aurora"] .career-floating-window,
 html.theme-aurora .career-floating-window,
@@ -965,6 +1099,11 @@ body.theme-aurora .career-floating-window {
     0 46px 140px rgb(0 0 0 / 0.62),
     inset 0 1px 0 rgb(255 255 255 / 0.3) !important;
 }
+
+/* ※ 이 규칙은 "6. 상세 창 틀" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
+/* — Glass Dark 테마 전용 — */
 
 html[data-theme="glass-dark"] .career-floating-titlebar,
 body[data-theme="glass-dark"] .career-floating-titlebar,
@@ -981,6 +1120,11 @@ body.theme-glass-dark .career-floating-titlebar {
   -webkit-backdrop-filter: blur(48px) saturate(152%) !important;
 }
 
+/* ※ 이 규칙은 "6. 상세 창 틀" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
+/* — Aurora 테마 전용 — */
+
 html[data-theme="aurora"] .career-floating-titlebar,
 body[data-theme="aurora"] .career-floating-titlebar,
 html.theme-aurora .career-floating-titlebar,
@@ -988,6 +1132,11 @@ body.theme-aurora .career-floating-titlebar {
   background: var(--aurora-card-bg) !important;
   border-bottom-color: var(--aurora-card-border) !important;
 }
+
+/* ※ 이 규칙은 "6. 상세 창 틀" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
+/* — Glass Dark 테마 전용 — */
 
 html[data-theme="glass-dark"] .career-floating-body,
 body[data-theme="glass-dark"] .career-floating-body,
@@ -1000,6 +1149,9 @@ body.theme-glass-dark .career-floating-body {
       rgb(8 12 22 / 0.12)
     ) !important;
 }
+
+/* ※ 이 규칙은 "6. 상세 창 틀" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
 
 html[data-theme="glass-dark"] .career-detail-section,
 body[data-theme="glass-dark"] .career-detail-section,
@@ -1019,6 +1171,11 @@ body.theme-glass-dark .career-detail-section {
   -webkit-backdrop-filter: blur(46px) saturate(150%) !important;
 }
 
+/* ※ 이 규칙은 "6. 상세 창 틀" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
+/* — Aurora 테마 전용 — */
+
 html[data-theme="aurora"] .career-detail-section,
 body[data-theme="aurora"] .career-detail-section,
 html.theme-aurora .career-detail-section,
@@ -1029,6 +1186,11 @@ body.theme-aurora .career-detail-section {
     inset 0 1px 0 rgb(255 255 255 / 0.1),
     0 16px 42px rgb(0 0 0 / 0.24) !important;
 }
+
+/* ※ 이 규칙은 "6. 상세 창 틀" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
+/* — Pixel Desk · Retro 테마 전용 — */
 
 html[data-theme="pixel-desk"] .career-floating-window,
 body[data-theme="pixel-desk"] .career-floating-window,
@@ -1042,22 +1204,4 @@ body.theme-retro .career-floating-window {
   
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-}
-
-.career-document-row { border: 1px solid var(--gd-inner-border); background: var(--gd-inner-bg);
-}
-
-.career-document-download {
-  color: inherit;
-}
-
-.career-status-filter-select {
-  color: hsl(var(--foreground) / var(--gd-label-primary));
-  background: var(--gd-control-bg);
-  border: 1px solid var(--gd-control-border);
-}
-
-.career-status-filter-select:focus-visible {
-  outline: 2px solid hsl(var(--ring) / 0.72);
-  outline-offset: 2px;
 }

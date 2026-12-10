@@ -1,4 +1,36 @@
-/* Mood colors and surfaces. Layout lives in widgets/mood.css. */
+/* ============================================================
+   Mood 위젯 — 색 (themes/widgets/mood.css)
+   ============================================================
+   무엇을 담나
+     컨디션 기록 위젯. Energy · Focus · Sleepiness · Stress · Appetite 다섯
+     줄을 1~5 단계로 고른다.
+     이 파일은 그 위젯의 색·배경·테두리·그림자·blur 만 담는다.
+
+   함께 보는 파일
+     - 배치(크기·간격·정렬): src/styles/widgets/mood.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/MoodWidget.tsx
+     - 테마 팔레트(색 변수 값): src/styles/themes/<테마>.css
+     - 글자 크기 단계 / 위젯 틀: src/styles/foundation/layout-tokens.css
+
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다. 같은 섹션 안에서
+       "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
+     - index.css 에서 widgets/*.css 보다 뒤에 불러오므로, 같은 선택자라면
+       여기 색이 배치 파일보다 나중에 적용된다.
+
+   목차
+      1. 위젯 뼈대와 목록
+      2. 기록 한 줄
+      3. 1~5 단계 버튼
+   ============================================================ */
+
+/* ============================================================
+   2. 기록 한 줄
+   ------------------------------------------------------------
+   줄 틀, 항목 이름, 오른쪽 "3/5 Steady" 값, 항목별 강조색(--mood-accent).
+   배치(크기·간격): src/styles/widgets/mood.css 의 같은 이름 섹션
+   ============================================================ */
 
 .mood-row {
   --mood-accent: hsl(var(--primary));
@@ -8,43 +40,19 @@
 }
 
 .mood-row[data-metric="energy"] { --mood-accent: #b37cff; }
+
 .mood-row[data-metric="focus"] { --mood-accent: #7aaeff; }
+
 .mood-row[data-metric="sleepiness"] { --mood-accent: #f0bf74; }
+
 .mood-row[data-metric="stress"] { --mood-accent: #79d0a5; }
+
 .mood-row[data-metric="appetite"] { --mood-accent: #f295b3; }
 
 .mood-label,
 .mood-value {
   color: hsl(var(--foreground) / 0.78);
 }
-
-.mood-dot {
-  background: var(--gd-widget-control-bg);
-  border: 1px solid var(--gd-widget-control-border);
-}
-
-.mood-dot-active {
-  background: var(--mood-accent);
-  box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--mood-accent) 18%, transparent),
-    0 6px 16px -10px color-mix(in srgb, var(--mood-accent) 62%, transparent);
-}
-
-.mood-reset-button {
-  color: hsl(var(--muted-foreground) / 0.78);
-}
-
-.mood-reset-button:hover {
-  color: hsl(var(--foreground) / 0.9);
-}
-
-/*  ============================================================
-   MOOD WIDGET COLOURS (moved from widget CSS)
-
-   위젯 CSS에 있던 색·배경·테두리·그림자·blur 선언을 같은 selector,
-   같은 @media/@container 조건 그대로 옮겨 왔다. 원래 적용 순서를 유지하므로
-   화면 결과는 같다. 위젯 CSS에는 크기·간격·배치(내용 레이아웃)만 남는다.
-   ============================================================  */
 
 .mood-row {
   --mood-accent: hsl(var(--primary));
@@ -73,11 +81,6 @@
   --mood-accent: #f295b3;
 }
 
-.mood-label,
-.mood-value {
-  color: hsl(var(--foreground) / 0.78);
-}
-
 .mood-label svg {
   color: var(--mood-accent);
 }
@@ -90,37 +93,7 @@
   color: hsl(var(--muted-foreground) / 0.84);
 }
 
-.mood-dot {
-  color: hsl(var(--foreground) / 0.62);
-  background: hsl(0 0% 100% / 0.26);
-  border: 1px solid hsl(var(--foreground) / 0.1);
-}
-
-.mood-dot-active {
-  color: color-mix(in srgb, var(--mood-accent) 72%, #242336 28%);
-  background: color-mix(in srgb, var(--mood-accent) 28%, white 72%);
-  border-color: color-mix(in srgb, var(--mood-accent) 38%, transparent);
-}
-
-.mood-dot.is-selected {
-  color: white;
-  background: var(--mood-accent);
-  border-color: color-mix(in srgb, var(--mood-accent) 76%, black 24%);
-  box-shadow: 0 2px 8px -4px color-mix(in srgb, var(--mood-accent) 70%, transparent);
-}
-
-.mood-dot:focus-visible {
-  outline: 2px solid var(--mood-accent);
-  outline-offset: 2px;
-}
-
-.mood-reset-button {
-  color: hsl(var(--muted-foreground) / 0.78);
-}
-
-.mood-reset-button:hover {
-  color: hsl(var(--foreground) / 0.9);
-}
+/* — Glass Dark · Aurora 테마 전용 — */
 
 html[data-theme="glass-dark"] .mood-row,
 body[data-theme="glass-dark"] .mood-row,
@@ -153,6 +126,8 @@ body.theme-aurora .mood-value {
   color: rgba(236, 240, 255, 0.84);
 }
 
+/* — Pixel Desk 테마 전용 — */
+
 html[data-theme="pixel-desk"] .mood-row,
 body[data-theme="pixel-desk"] .mood-row,
 html.theme-pixel-desk .mood-row,
@@ -173,6 +148,81 @@ body.theme-pixel .mood-row {
     inset 1px 1px 0 #f7f7f7,
     inset -1px -1px 0 #808080 !important;
 }
+
+/* — Mac Core 테마 전용 — */
+
+html[data-theme="mac-core"] .mood-row,
+body[data-theme="mac-core"] .mood-row,
+html.theme-mac-core .mood-row,
+body.theme-mac-core .mood-row {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--mood-accent) 14%, white 86%),
+      color-mix(in srgb, var(--mood-accent) 7%, white 93%)
+    ) !important;
+  border-color: color-mix(in srgb, var(--mood-accent) 32%, white 68%) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.88),
+    0 10px 22px -20px color-mix(in srgb, var(--mood-accent) 34%, transparent) !important;
+}
+
+/* ============================================================
+   3. 1~5 단계 버튼
+   ------------------------------------------------------------
+   단계 버튼 줄과 선택된 단계, 초기화 버튼.
+   배치(크기·간격): src/styles/widgets/mood.css 의 같은 이름 섹션
+   ============================================================ */
+
+.mood-dot {
+  background: var(--gd-widget-control-bg);
+  border: 1px solid var(--gd-widget-control-border);
+}
+
+.mood-dot-active {
+  background: var(--mood-accent);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--mood-accent) 18%, transparent),
+    0 6px 16px -10px color-mix(in srgb, var(--mood-accent) 62%, transparent);
+}
+
+.mood-reset-button {
+  color: hsl(var(--muted-foreground) / 0.78);
+}
+
+.mood-reset-button:hover {
+  color: hsl(var(--foreground) / 0.9);
+}
+
+.mood-dot {
+  color: hsl(var(--foreground) / 0.62);
+  background: hsl(0 0% 100% / 0.26);
+  border: 1px solid hsl(var(--foreground) / 0.1);
+}
+
+.mood-dot-active {
+  color: color-mix(in srgb, var(--mood-accent) 72%, #242336 28%);
+  background: color-mix(in srgb, var(--mood-accent) 28%, white 72%);
+  border-color: color-mix(in srgb, var(--mood-accent) 38%, transparent);
+}
+
+.mood-dot.is-selected {
+  color: white;
+  background: var(--mood-accent);
+  border-color: color-mix(in srgb, var(--mood-accent) 76%, black 24%);
+  box-shadow: 0 2px 8px -4px color-mix(in srgb, var(--mood-accent) 70%, transparent);
+}
+
+.mood-dot:focus-visible {
+  outline: 2px solid var(--mood-accent);
+  outline-offset: 2px;
+}
+
+.mood-reset-button:hover {
+  color: hsl(var(--foreground) / 0.9);
+}
+
+/* — Pixel Desk 테마 전용 — */
 
 html[data-theme="pixel-desk"] .mood-dot,
 body[data-theme="pixel-desk"] .mood-dot,
@@ -203,21 +253,7 @@ body.theme-pixel .mood-dot-active {
     inset -1px -1px 0 color-mix(in srgb, var(--mood-accent) 72%, #404040 28%) !important;
 }
 
-html[data-theme="mac-core"] .mood-row,
-body[data-theme="mac-core"] .mood-row,
-html.theme-mac-core .mood-row,
-body.theme-mac-core .mood-row {
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--mood-accent) 14%, white 86%),
-      color-mix(in srgb, var(--mood-accent) 7%, white 93%)
-    ) !important;
-  border-color: color-mix(in srgb, var(--mood-accent) 32%, white 68%) !important;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.88),
-    0 10px 22px -20px color-mix(in srgb, var(--mood-accent) 34%, transparent) !important;
-}
+/* — Mac Core 테마 전용 — */
 
 html[data-theme="mac-core"] .mood-dot,
 body[data-theme="mac-core"] .mood-dot,

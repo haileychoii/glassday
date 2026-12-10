@@ -1,31 +1,50 @@
 /* ============================================================
-   Alert Center(알림함) — 색·재질 레이어
+   Alert Center 위젯 — 색 (themes/widgets/alert-center.css)
    ============================================================
-   이 파일은 Alert Center(알림함) 위젯의 색, 배경, 테두리, 그림자, blur 만 담는다.
-   - 크기·간격·배치(내용 레이아웃): src/styles/widgets/alert-center.css
-   - 위젯 틀(바깥 여백, 헤더, 제목 크기): foundation/layout-tokens.css / widget-frame/widget-frame.css /
-     widget-frame/mobile-widget-frame.css 공통 파일
-   - 글자 크기 단계: foundation/layout-tokens.css 의 --gd-widget-text-*
-   불러오는 순서는 src/styles/index.css 에서 widgets/*.css 뒤
-   (memo-surfaces.css 바로 다음)라서, 위젯 파일보다 늦게 적용된다.
-   ============================================================ *//*  ============================================================
-   ALERT-CENTER WIDGET COLOURS (moved from widget CSS)
+   무엇을 담나
+     마감·일정·기록 누락 알림을 한 목록으로 보여주는 위젯 (상단바 알림함 아이콘과 같은 내용).
+     이 파일은 그 위젯의 색·배경·테두리·그림자·blur 만 담는다.
 
-   위젯 CSS에 있던 색·배경·테두리·그림자·blur 선언을 같은 selector,
-   같은 @media/@container 조건 그대로 옮겨 왔다. 원래 적용 순서를 유지하므로
-   화면 결과는 같다. 위젯 CSS에는 크기·간격·배치(내용 레이아웃)만 남는다.
-   ============================================================  */
+   함께 보는 파일
+     - 배치(크기·간격·정렬): src/styles/widgets/alert-center.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/AlertCenterWidget.tsx
+     - 테마 팔레트(색 변수 값): src/styles/themes/<테마>.css
+     - 글자 크기 단계 / 위젯 틀: src/styles/foundation/layout-tokens.css
+
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다. 같은 섹션 안에서
+       "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
+     - index.css 에서 widgets/*.css 보다 뒤에 불러오므로, 같은 선택자라면
+       여기 색이 배치 파일보다 나중에 적용된다.
+
+   목차
+      1. 알림 목록
+      2. 알림 카드
+   ============================================================ */
+
+/* ============================================================
+   2. 알림 카드
+   ------------------------------------------------------------
+   카드 한 장: 왼쪽 아이콘 원, 제목, 설명, 오른쪽 출처 배지(Study/Today). 위험 알림 강조색 포함.
+   배치(크기·간격): src/styles/widgets/alert-center.css 의 같은 이름 섹션
+   ============================================================ */
+
 .alert-center-item {
   color: hsl(var(--foreground));
   background: var(--gd-widget-panel-bg);
   border: 1px solid var(--gd-widget-panel-border);
   box-shadow: var(--gd-widget-panel-shadow);
 }
+
 :is(.alert-center-icon, .alert-center-title-row span) {
   color: hsl(var(--foreground));
   background: var(--gd-widget-control-bg);
   border: 1px solid var(--gd-widget-control-border);
 }
+
 .alert-center-title-row strong { color: hsl(var(--foreground)); }
+
 .alert-center-content p { color: hsl(var(--muted-foreground)); }
+
 .alert-center-danger-icon { color: hsl(var(--destructive, 0 72% 42%)); }

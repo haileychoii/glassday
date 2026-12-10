@@ -1,13 +1,41 @@
-/* Memo materials and colors. Layout lives in widgets/memo.css.
-   Surfaces and controls consume the same semantic tokens as other widgets. */
+/* ============================================================
+   Memo 위젯 — 색 (themes/widgets/memo.css)
+   ============================================================
+   무엇을 담나
+     메모 라이브러리 위젯. 메모 목록, 메모 보기·편집기, 서식 도구줄, 표, 색 고르기, 메모 전용 떠 있는
+     창으로 이루어진다.
+     이 파일은 그 위젯의 색·배경·테두리·그림자·blur 만 담는다.
 
-.memo-list-panel {
+   함께 보는 파일
+     - 배치(크기·간격·정렬): src/styles/widgets/memo.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/MemoWidget.tsx
+     - 테마 팔레트(색 변수 값): src/styles/themes/<테마>.css
+     - 글자 크기 단계 / 위젯 틀: src/styles/foundation/layout-tokens.css
 
-  border: 0;
-  border-right: 1px solid var(--gd-widget-panel-border);
-  background: var(--gd-widget-panel-bg);
-  box-shadow: var(--gd-widget-panel-shadow);
-}
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다. 같은 섹션 안에서
+       "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
+     - index.css 에서 widgets/*.css 보다 뒤에 불러오므로, 같은 선택자라면
+       여기 색이 배치 파일보다 나중에 적용된다.
+
+   목차
+      1. 위젯 뼈대
+      2. 메모 목록
+      3. 메모 제목과 본문 보기
+      4. 편집기와 서식 도구줄
+      5. 표
+      6. 색 고르기
+      7. 저장 상태
+      8. 메모 떠 있는 창
+   ============================================================ */
+
+/* ============================================================
+   1. 위젯 뼈대
+   ------------------------------------------------------------
+   위젯 안쪽 앱 배치(목록 + 본문 두 칸), 좁은 화면용 압축 배치.
+   배치(크기·간격): src/styles/widgets/memo.css 의 같은 이름 섹션
+   ============================================================ */
 
 .memo-widget-list-popover {
 
@@ -21,6 +49,155 @@
 
   backdrop-filter: var(--gd-widget-inner-filter);
   -webkit-backdrop-filter: var(--gd-widget-inner-filter);
+}
+
+.memo-workspace { background: var(--gd-widget-panel-bg); }
+
+.memo-floating-window .memo-list-panel,
+.memo-floating-window .memo-workspace {
+
+  -webkit-backdrop-filter:
+    blur(26px)
+    saturate(138%);
+}
+
+.memo-floating-window .memo-workspace {
+  background:
+    rgb(255 255 255 / 0.16);
+}
+
+.memo-widget-resizer::before {
+  background: hsl(var(--foreground) / 0.12);
+}
+
+/* — Glass Light 테마 전용 — */
+
+html[data-theme="glass-light"]
+.memo-floating-window .memo-list-panel,
+
+html[data-theme="glass-light"]
+.memo-floating-window .memo-workspace,
+
+body[data-theme="glass-light"]
+.memo-floating-window .memo-list-panel,
+
+body[data-theme="glass-light"]
+.memo-floating-window .memo-workspace,
+
+html.theme-glass-light
+.memo-floating-window .memo-list-panel,
+
+html.theme-glass-light
+.memo-floating-window .memo-workspace,
+
+body.theme-glass-light
+.memo-floating-window .memo-list-panel,
+
+body.theme-glass-light
+.memo-floating-window .memo-workspace {
+  background:
+    rgb(255 255 255 / 0.18);
+}
+
+/* — Mac Core · Glass Dark · Glass Light · Aurora · Pastel 테마 전용 — */
+
+:is(
+  html[data-theme="pastel"],
+  body[data-theme="pastel"],
+  html.theme-pastel,
+  body.theme-pastel,
+  html[data-theme="glass-light"],
+  body[data-theme="glass-light"],
+  html.theme-glass-light,
+  body.theme-glass-light,
+  html[data-theme="glass-dark"],
+  body[data-theme="glass-dark"],
+  html.theme-glass-dark,
+  body.theme-glass-dark,
+  html[data-theme="aurora"],
+  body[data-theme="aurora"],
+  html.theme-aurora,
+  body.theme-aurora,
+  html[data-theme="mac-core"],
+  body[data-theme="mac-core"],
+  html.theme-mac-core,
+  body.theme-mac-core
+)
+  .memo-widget
+  .memo-workspace {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* — Glass Dark 테마 전용 — */
+
+html[data-theme="glass-dark"] .memo-floating-window .memo-list-panel,
+html[data-theme="glass-dark"] .memo-floating-window .memo-workspace,
+body[data-theme="glass-dark"] .memo-floating-window .memo-list-panel,
+body[data-theme="glass-dark"] .memo-floating-window .memo-workspace,
+html.theme-glass-dark .memo-floating-window .memo-list-panel,
+html.theme-glass-dark .memo-floating-window .memo-workspace,
+body.theme-glass-dark .memo-floating-window .memo-list-panel,
+body.theme-glass-dark .memo-floating-window .memo-workspace {
+  background: var(--gd-dark-panel-bg) !important;
+  border-color: var(--gd-dark-panel-border) !important;
+}
+
+/* — Aurora 테마 전용 — */
+
+html[data-theme="aurora"] .memo-floating-window .memo-list-panel,
+html[data-theme="aurora"] .memo-floating-window .memo-workspace,
+body[data-theme="aurora"] .memo-floating-window .memo-list-panel,
+body[data-theme="aurora"] .memo-floating-window .memo-workspace,
+html.theme-aurora .memo-floating-window .memo-list-panel,
+html.theme-aurora .memo-floating-window .memo-workspace,
+body.theme-aurora .memo-floating-window .memo-list-panel,
+body.theme-aurora .memo-floating-window .memo-workspace {
+  background: var(--aurora-panel-bg) !important;
+  border-color: var(--aurora-panel-border) !important;
+}
+
+/* — Pixel Desk 테마 전용 — */
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.memo-widget, .memo-floating-window, .memo-window) :is(
+  .memo-list-panel, .memo-workspace,
+  .memo-toolbar, .memo-editor-toolbar,
+  .memo-note-item,
+  .memo-tool-button, .memo-mini-button,
+  .memo-compact-toggle, .memo-list-close, .memo-note-delete
+) {
+  color: #000000 !important;
+  border: 2px solid !important;
+  border-color: #ffffff #404040 #404040 #ffffff !important;
+  background-color: #dfdfdf !important;
+  background-image: none !important;
+  box-shadow: inset 1px 1px 0 #f7f7f7, inset -1px -1px 0 #808080 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ============================================================
+   2. 메모 목록
+   ------------------------------------------------------------
+   왼쪽(또는 위) 메모 목록, 목록 머리줄, 작은 미리보기.
+   배치(크기·간격): src/styles/widgets/memo.css 의 같은 이름 섹션
+   ============================================================ */
+
+/* Memo materials and colors. Layout lives in widgets/memo.css.
+   Surfaces and controls consume the same semantic tokens as other widgets. */
+
+.memo-list-panel {
+
+  border: 0;
+  border-right: 1px solid var(--gd-widget-panel-border);
+  background: var(--gd-widget-panel-bg);
+  box-shadow: var(--gd-widget-panel-shadow);
 }
 
 .memo-list-header {
@@ -44,12 +221,108 @@
   background: var(--gd-control-active-bg);
 }
 
+.memo-floating-window .memo-list-panel {
+  background:
+    rgb(255 255 255 / 0.22);
+
+  border-color:
+    rgb(255 255 255 / 0.24);
+}
+
+@container memo-widget (max-width: 560px) {
+  .memo-list-panel {
+
+    border-right:
+      1px solid hsl(220 18% 82% / 0.45);
+
+    box-shadow:
+      16px 0 40px
+        hsl(220 28% 24% / 0.16),
+      inset -1px 0 0
+        hsl(0 0% 100% / 0.62);
+  }
+}
+
+.memo-widget .memo-app.is-compact-list-open > .memo-list-panel {
+  border-right: 0;
+  border-left: 1px solid hsl(220 18% 82% / 0.45);
+  box-shadow:
+    0 16px 38px -24px hsl(220 28% 16% / 0.34),
+    inset 1px 0 0 hsl(0 0% 100% / 0.72);
+}
+
+@container memo-widget (max-width: 560px) {
+
+  .memo-widget .memo-list-panel {
+    border-right: 1px solid hsl(220 18% 82% / 0.45);
+    border-bottom: 0;
+    background:
+      linear-gradient(
+        145deg,
+        hsl(222 34% 97% / 0.96),
+        hsl(252 22% 95% / 0.92)
+      );
+    box-shadow:
+      0 18px 48px hsl(220 30% 22% / 0.24),
+      inset -1px 0 0 hsl(0 0% 100% / 0.78);
+    backdrop-filter: blur(34px) saturate(150%);
+    -webkit-backdrop-filter: blur(34px) saturate(150%);
+  }
+}
+
+@media (max-width: 860px) {
+
+  .memo-floating-body .memo-list-panel {
+    border-right: 0 !important;
+    border-bottom: 1px solid hsl(220 18% 82% / 0.45) !important;
+  }
+}
+
+.memo-widget .memo-app.is-inline-list-open > .memo-list-panel {
+  border-right: 1px solid hsl(220 18% 82% / 0.42);
+}
+
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
+.memo-floating-window .memo-list-panel,
+.memo-floating-window .memo-workspace {
+  background:
+    linear-gradient(
+      145deg,
+      rgb(255 255 255 / 0.88),
+      rgb(242 244 250 / 0.8)
+    ) !important;
+  border-color: rgb(210 216 232 / 0.66) !important;
+  backdrop-filter: blur(52px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(52px) saturate(160%) !important;
+}
+
+/* ============================================================
+   3. 메모 제목과 본문 보기
+   ------------------------------------------------------------
+   선택한 메모의 제목, 본문 보기 화면, 태그, 이미지.
+   배치(크기·간격): src/styles/widgets/memo.css 의 같은 이름 섹션
+   ============================================================ */
+
 .memo-note-item {
 
   border:
     1px solid transparent;
 
   background: transparent;
+  --memo-note-surface-active:
+    color-mix(
+      in srgb,
+      var(--memo-note-surface, hsl(0 0% 100% / 0.72)) 72%,
+      white 28%
+    );
+  --memo-note-surface-hover:
+    color-mix(
+      in srgb,
+      var(--memo-note-surface, hsl(0 0% 100% / 0.42)) 52%,
+      white 48%
+    );
 }
 
 .memo-note-item:hover {
@@ -108,8 +381,6 @@
     hsl(0 70% 45%);
 }
 
-.memo-workspace { background: var(--gd-widget-panel-bg); }
-
 .memo-title-input,
 .memo-title-view {
 
@@ -126,6 +397,13 @@
       hsl(var(--foreground) / 0.9)
     );
 }
+
+/* ============================================================
+   4. 편집기와 서식 도구줄
+   ------------------------------------------------------------
+   본문 편집 영역, 굵게·목록 같은 서식 버튼, 글꼴·크기 선택.
+   배치(크기·간격): src/styles/widgets/memo.css 의 같은 이름 섹션
+   ============================================================ */
 
 .memo-select {
 
@@ -145,53 +423,6 @@
 
 .memo-tool-button:hover {
   background: var(--gd-control-active-bg);
-}
-
-.memo-color-area {
-
-  background: var(--gd-widget-panel-bg);
-  border: 1px solid var(--gd-widget-panel-border);
-}
-
-.memo-color-label {
-
-  color:
-    hsl(var(--foreground) / var(--gd-label-primary));
-}
-
-.memo-color-chip {
-
-  color:
-    hsl(220 24% 18% / 0.72);
-
-  border:
-    2px solid hsl(0 0% 100% / 0.82);
-
-  box-shadow:
-    0 4px 12px
-      hsl(220 20% 20% / 0.14),
-    inset 0 1px 0
-      hsl(0 0% 100% / 0.88);
-}
-
-.memo-color-chip.is-active {
-  outline:
-    2px solid hsl(var(--primary) / 0.52);
-
-  outline-offset: 2px;
-}
-
-.memo-color-swatch {
-
-  border:
-    1px solid hsl(var(--foreground) / 0.22);
-}
-
-.memo-color-swatch.is-active {
-  outline:
-    2px solid hsl(var(--primary) / 0.7);
-
-  outline-offset: 2px;
 }
 
 .memo-editor-label {
@@ -286,6 +517,129 @@
     1px solid hsl(var(--foreground) / 0.18);
 }
 
+/* — Glass Dark 테마 전용 — */
+
+html[data-theme="glass-dark"]
+.memo-workspace .memo-editor,
+
+html[data-theme="glass-dark"]
+.memo-floating-window .memo-editor,
+
+body[data-theme="glass-dark"]
+.memo-workspace .memo-editor,
+
+body[data-theme="glass-dark"]
+.memo-floating-window .memo-editor,
+
+html.theme-glass-dark
+.memo-workspace .memo-editor,
+
+html.theme-glass-dark
+.memo-floating-window .memo-editor,
+
+body.theme-glass-dark
+.memo-workspace .memo-editor,
+
+body.theme-glass-dark
+.memo-floating-window .memo-editor {
+  background:
+    var(--memo-dark-paper);
+
+  border-color:
+    var(--memo-dark-border);
+
+  color:
+    var(
+      --memo-dark-text,
+      rgba(241, 244, 255, 0.94)
+    );
+}
+
+/* — 모든 테마 공통 — */
+
+.memo-editor img[data-memo-image="true"],
+.memo-window-editor img[data-memo-image="true"] {
+  box-shadow: 0 8px 24px hsl(230 30% 18% / 0.12);
+}
+
+/* ※ 이 규칙은 "2. 메모 목록" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
+@container memo-widget (max-width: 560px) {
+
+  .memo-widget .memo-list-panel strong,
+  .memo-widget .memo-list-panel small,
+  .memo-widget .memo-title-view,
+  .memo-widget .memo-title-input,
+  .memo-widget .memo-editor {
+    color: hsl(var(--foreground) / var(--gd-label-primary));
+  }
+}
+
+/* — Pixel Desk 테마 전용 — */
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.memo-widget, .memo-floating-window, .memo-window) :is(
+  .memo-list-panel, .memo-toolbar, .memo-editor-toolbar
+) {
+  background: #c0c0c0 !important;
+}
+
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.memo-widget, .memo-floating-window, .memo-window) .memo-workspace {
+  background: #c0c0c0 !important;
+}
+
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.memo-widget, .memo-floating-window, .memo-window) .memo-editor {
+  color: var(--memo-editor-color, #000000) !important;
+  border: 2px solid !important;
+  border-color: #404040 #ffffff #ffffff #404040 !important;
+  background: var(--memo-paper-surface, #ffffff) !important;
+  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #f7f7f7 !important;
+}
+
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.memo-widget, .memo-floating-window, .memo-window) .memo-select {
+  color: #000000 !important;
+  border: 2px solid !important;
+  border-color: #404040 #ffffff #ffffff #404040 !important;
+  background: #ffffff !important;
+  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #f7f7f7 !important;
+}
+
+/* ============================================================
+   5. 표
+   ------------------------------------------------------------
+   메모 안에 넣은 표의 칸과 머리줄.
+   배치(크기·간격): src/styles/widgets/memo.css 의 같은 이름 섹션
+   ============================================================ */
+
 .memo-table-context-menu {
 
   background:
@@ -333,6 +687,67 @@
   background:
     hsl(220 18% 82% / 0.58);
 }
+
+/* ============================================================
+   6. 색 고르기
+   ------------------------------------------------------------
+   메모 색 칩과 색 견본.
+   배치(크기·간격): src/styles/widgets/memo.css 의 같은 이름 섹션
+   ============================================================ */
+
+.memo-color-area {
+
+  background: var(--gd-widget-panel-bg);
+  border: 1px solid var(--gd-widget-panel-border);
+}
+
+.memo-color-label {
+
+  color:
+    hsl(var(--foreground) / var(--gd-label-primary));
+}
+
+.memo-color-chip {
+
+  color:
+    hsl(220 24% 18% / 0.72);
+
+  border:
+    2px solid hsl(0 0% 100% / 0.82);
+
+  box-shadow:
+    0 4px 12px
+      hsl(220 20% 20% / 0.14),
+    inset 0 1px 0
+      hsl(0 0% 100% / 0.88);
+}
+
+.memo-color-chip.is-active {
+  outline:
+    2px solid hsl(var(--primary) / 0.52);
+
+  outline-offset: 2px;
+}
+
+.memo-color-swatch {
+
+  border:
+    1px solid hsl(var(--foreground) / 0.22);
+}
+
+.memo-color-swatch.is-active {
+  outline:
+    2px solid hsl(var(--primary) / 0.7);
+
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   7. 저장 상태
+   ------------------------------------------------------------
+   "저장됨" 같은 저장 상태 표시.
+   배치(크기·간격): src/styles/widgets/memo.css 의 같은 이름 섹션
+   ============================================================ */
 
 .memo-save-backdrop {
 
@@ -414,6 +829,13 @@
     hsl(0 0% 100% / 0.55);
 }
 
+/* ============================================================
+   8. 메모 떠 있는 창
+   ------------------------------------------------------------
+   메모를 크게 펼친 별도 창: 제목줄, 창 본문.
+   배치(크기·간격): src/styles/widgets/memo.css 의 같은 이름 섹션
+   ============================================================ */
+
 .memo-window-backdrop {
 
   background: transparent !important;
@@ -446,27 +868,13 @@
 
   border-bottom:
     1px solid rgb(255 255 255 / 0.28);
-}
-
-.memo-floating-window .memo-list-panel,
-.memo-floating-window .memo-workspace {
-
-  -webkit-backdrop-filter:
-    blur(26px)
-    saturate(138%);
-}
-
-.memo-floating-window .memo-list-panel {
   background:
-    rgb(255 255 255 / 0.22);
-
-  border-color:
-    rgb(255 255 255 / 0.24);
-}
-
-.memo-floating-window .memo-workspace {
-  background:
-    rgb(255 255 255 / 0.16);
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.9),
+      rgb(248 249 254 / 0.7)
+    ) !important;
+  border-bottom-color: rgb(210 216 232 / 0.72) !important;
 }
 
 .memo-window-resizer::before {
@@ -481,14 +889,15 @@
     hsl(var(--primary) / 0.48);
 }
 
-.memo-widget-resizer::before {
-  background: hsl(var(--foreground) / 0.12);
-}
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
 
 .memo-widget-resizer:hover::before,
 .memo-widget-resizer.is-dragging::before {
   background: hsl(var(--primary) / 0.48);
 }
+
+/* — Glass Light 테마 전용 — */
 
 html[data-theme="glass-light"]
 .memo-floating-window,
@@ -517,32 +926,7 @@ body.theme-glass-light
     saturate(160%);
 }
 
-html[data-theme="glass-light"]
-.memo-floating-window .memo-list-panel,
-
-html[data-theme="glass-light"]
-.memo-floating-window .memo-workspace,
-
-body[data-theme="glass-light"]
-.memo-floating-window .memo-list-panel,
-
-body[data-theme="glass-light"]
-.memo-floating-window .memo-workspace,
-
-html.theme-glass-light
-.memo-floating-window .memo-list-panel,
-
-html.theme-glass-light
-.memo-floating-window .memo-workspace,
-
-body.theme-glass-light
-.memo-floating-window .memo-list-panel,
-
-body.theme-glass-light
-.memo-floating-window .memo-workspace {
-  background:
-    rgb(255 255 255 / 0.18);
-}
+/* — Glass Dark 테마 전용 — */
 
 html[data-theme="glass-dark"]
 .memo-floating-window,
@@ -596,139 +980,7 @@ body.theme-glass-dark
     rgb(194 210 255 / 0.12);
 }
 
-html[data-theme="glass-dark"]
-.memo-workspace .memo-editor,
-
-html[data-theme="glass-dark"]
-.memo-floating-window .memo-editor,
-
-body[data-theme="glass-dark"]
-.memo-workspace .memo-editor,
-
-body[data-theme="glass-dark"]
-.memo-floating-window .memo-editor,
-
-html.theme-glass-dark
-.memo-workspace .memo-editor,
-
-html.theme-glass-dark
-.memo-floating-window .memo-editor,
-
-body.theme-glass-dark
-.memo-workspace .memo-editor,
-
-body.theme-glass-dark
-.memo-floating-window .memo-editor {
-  background:
-    var(--memo-dark-paper);
-
-  border-color:
-    var(--memo-dark-border);
-
-  color:
-    var(
-      --memo-dark-text,
-      rgba(241, 244, 255, 0.94)
-    );
-}
-
-@container memo-widget (max-width: 560px) {
-  .memo-list-panel {
-
-    border-right:
-      1px solid hsl(220 18% 82% / 0.45);
-
-    box-shadow:
-      16px 0 40px
-        hsl(220 28% 24% / 0.16),
-      inset -1px 0 0
-        hsl(0 0% 100% / 0.62);
-  }
-}
-
-.memo-editor img[data-memo-image="true"],
-.memo-window-editor img[data-memo-image="true"] {
-  box-shadow: 0 8px 24px hsl(230 30% 18% / 0.12);
-}
-
-.memo-widget .memo-app.is-compact-list-open > .memo-list-panel {
-  border-right: 0;
-  border-left: 1px solid hsl(220 18% 82% / 0.45);
-  box-shadow:
-    0 16px 38px -24px hsl(220 28% 16% / 0.34),
-    inset 1px 0 0 hsl(0 0% 100% / 0.72);
-}
-
-@container memo-widget (max-width: 560px) {
-
-  .memo-widget .memo-list-panel {
-    border-right: 1px solid hsl(220 18% 82% / 0.45);
-    border-bottom: 0;
-    background:
-      linear-gradient(
-        145deg,
-        hsl(222 34% 97% / 0.96),
-        hsl(252 22% 95% / 0.92)
-      );
-    box-shadow:
-      0 18px 48px hsl(220 30% 22% / 0.24),
-      inset -1px 0 0 hsl(0 0% 100% / 0.78);
-    backdrop-filter: blur(34px) saturate(150%);
-    -webkit-backdrop-filter: blur(34px) saturate(150%);
-  }
-}
-
-@container memo-widget (max-width: 560px) {
-
-  .memo-widget .memo-list-panel strong,
-  .memo-widget .memo-list-panel small,
-  .memo-widget .memo-title-view,
-  .memo-widget .memo-title-input,
-  .memo-widget .memo-editor {
-    color: hsl(var(--foreground) / var(--gd-label-primary));
-  }
-}
-
-@media (max-width: 860px) {
-
-  .memo-floating-body .memo-list-panel {
-    border-right: 0 !important;
-    border-bottom: 1px solid hsl(220 18% 82% / 0.45) !important;
-  }
-}
-
-.memo-widget .memo-app.is-inline-list-open > .memo-list-panel {
-  border-right: 1px solid hsl(220 18% 82% / 0.42);
-}
-
-:is(
-  html[data-theme="pastel"],
-  body[data-theme="pastel"],
-  html.theme-pastel,
-  body.theme-pastel,
-  html[data-theme="glass-light"],
-  body[data-theme="glass-light"],
-  html.theme-glass-light,
-  body.theme-glass-light,
-  html[data-theme="glass-dark"],
-  body[data-theme="glass-dark"],
-  html.theme-glass-dark,
-  body.theme-glass-dark,
-  html[data-theme="aurora"],
-  body[data-theme="aurora"],
-  html.theme-aurora,
-  body.theme-aurora,
-  html[data-theme="mac-core"],
-  body[data-theme="mac-core"],
-  html.theme-mac-core,
-  body.theme-mac-core
-)
-  .memo-widget
-  .memo-workspace {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
+/* — 모든 테마 공통 — */
 
 .memo-window,
 .memo-floating-window {
@@ -746,17 +998,6 @@ body.theme-glass-dark
   -webkit-backdrop-filter: blur(72px) saturate(175%) !important;
 }
 
-.memo-window-titlebar,
-.memo-floating-window-titlebar {
-  background:
-    linear-gradient(
-      180deg,
-      rgb(255 255 255 / 0.9),
-      rgb(248 249 254 / 0.7)
-    ) !important;
-  border-bottom-color: rgb(210 216 232 / 0.72) !important;
-}
-
 .memo-floating-window .floating-window-body,
 .memo-floating-window .memo-floating-body {
   background:
@@ -767,18 +1008,7 @@ body.theme-glass-dark
     ) !important;
 }
 
-.memo-floating-window .memo-list-panel,
-.memo-floating-window .memo-workspace {
-  background:
-    linear-gradient(
-      145deg,
-      rgb(255 255 255 / 0.88),
-      rgb(242 244 250 / 0.8)
-    ) !important;
-  border-color: rgb(210 216 232 / 0.66) !important;
-  backdrop-filter: blur(52px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(52px) saturate(160%) !important;
-}
+/* — Glass Dark 테마 전용 — */
 
 html[data-theme="glass-dark"] .memo-window,
 html[data-theme="glass-dark"] .memo-floating-window,
@@ -792,6 +1022,8 @@ body.theme-glass-dark .memo-floating-window {
   border-color: var(--gd-dark-floating-border) !important;
   box-shadow: var(--gd-dark-floating-shadow) !important;
 }
+
+/* — Aurora 테마 전용 — */
 
 html[data-theme="aurora"] .memo-window,
 html[data-theme="aurora"] .memo-floating-window,
@@ -808,29 +1040,7 @@ body.theme-aurora .memo-floating-window {
     inset 0 1px 0 rgb(255 255 255 / 0.12) !important;
 }
 
-html[data-theme="glass-dark"] .memo-floating-window .memo-list-panel,
-html[data-theme="glass-dark"] .memo-floating-window .memo-workspace,
-body[data-theme="glass-dark"] .memo-floating-window .memo-list-panel,
-body[data-theme="glass-dark"] .memo-floating-window .memo-workspace,
-html.theme-glass-dark .memo-floating-window .memo-list-panel,
-html.theme-glass-dark .memo-floating-window .memo-workspace,
-body.theme-glass-dark .memo-floating-window .memo-list-panel,
-body.theme-glass-dark .memo-floating-window .memo-workspace {
-  background: var(--gd-dark-panel-bg) !important;
-  border-color: var(--gd-dark-panel-border) !important;
-}
-
-html[data-theme="aurora"] .memo-floating-window .memo-list-panel,
-html[data-theme="aurora"] .memo-floating-window .memo-workspace,
-body[data-theme="aurora"] .memo-floating-window .memo-list-panel,
-body[data-theme="aurora"] .memo-floating-window .memo-workspace,
-html.theme-aurora .memo-floating-window .memo-list-panel,
-html.theme-aurora .memo-floating-window .memo-workspace,
-body.theme-aurora .memo-floating-window .memo-list-panel,
-body.theme-aurora .memo-floating-window .memo-workspace {
-  background: var(--aurora-panel-bg) !important;
-  border-color: var(--aurora-panel-border) !important;
-}
+/* — Pixel Desk · Retro 테마 전용 — */
 
 html[data-theme="pixel-desk"] .memo-window,
 html[data-theme="pixel-desk"] .memo-floating-window,
@@ -852,6 +1062,8 @@ body.theme-retro .memo-floating-window {
   -webkit-backdrop-filter: none !important;
 }
 
+/* — Pixel Desk 테마 전용 — */
+
 :is(
   html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
   html.theme-pixel-desk, body.theme-pixel-desk,
@@ -865,74 +1077,6 @@ body.theme-retro .memo-floating-window {
   box-shadow: 1px 1px 0 #dfdfdf inset, -1px -1px 0 #808080 inset !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-}
-
-:is(
-  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
-  html.theme-pixel-desk, body.theme-pixel-desk,
-  html.pixel-desk, body.pixel-desk,
-  html.theme-pixel, body.theme-pixel
-) :is(.memo-widget, .memo-floating-window, .memo-window) :is(
-  .memo-list-panel, .memo-workspace,
-  .memo-toolbar, .memo-editor-toolbar,
-  .memo-note-item,
-  .memo-tool-button, .memo-mini-button,
-  .memo-compact-toggle, .memo-list-close, .memo-note-delete
-) {
-  color: #000000 !important;
-  border: 2px solid !important;
-  border-color: #ffffff #404040 #404040 #ffffff !important;
-  background-color: #dfdfdf !important;
-  background-image: none !important;
-  box-shadow: inset 1px 1px 0 #f7f7f7, inset -1px -1px 0 #808080 !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-:is(
-  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
-  html.theme-pixel-desk, body.theme-pixel-desk,
-  html.pixel-desk, body.pixel-desk,
-  html.theme-pixel, body.theme-pixel
-) :is(.memo-widget, .memo-floating-window, .memo-window) :is(
-  .memo-list-panel, .memo-toolbar, .memo-editor-toolbar
-) {
-  background: #c0c0c0 !important;
-}
-
-:is(
-  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
-  html.theme-pixel-desk, body.theme-pixel-desk,
-  html.pixel-desk, body.pixel-desk,
-  html.theme-pixel, body.theme-pixel
-) :is(.memo-widget, .memo-floating-window, .memo-window) .memo-workspace {
-  background: #c0c0c0 !important;
-}
-
-:is(
-  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
-  html.theme-pixel-desk, body.theme-pixel-desk,
-  html.pixel-desk, body.pixel-desk,
-  html.theme-pixel, body.theme-pixel
-) :is(.memo-widget, .memo-floating-window, .memo-window) .memo-editor {
-  color: var(--memo-editor-color, #000000) !important;
-  border: 2px solid !important;
-  border-color: #404040 #ffffff #ffffff #404040 !important;
-  background: var(--memo-paper-surface, #ffffff) !important;
-  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #f7f7f7 !important;
-}
-
-:is(
-  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
-  html.theme-pixel-desk, body.theme-pixel-desk,
-  html.pixel-desk, body.pixel-desk,
-  html.theme-pixel, body.theme-pixel
-) :is(.memo-widget, .memo-floating-window, .memo-window) .memo-select {
-  color: #000000 !important;
-  border: 2px solid !important;
-  border-color: #404040 #ffffff #ffffff #404040 !important;
-  background: #ffffff !important;
-  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #f7f7f7 !important;
 }
 
 :is(
@@ -968,27 +1112,4 @@ body.theme-retro .memo-floating-window {
 ) :is(.memo-floating-window, .memo-window) :is(.floating-window-body, .memo-floating-body) {
   background: #c0c0c0 !important;
   color: #000000 !important;
-}
-
-/*  ============================================================
-   MEMO WIDGET COLOURS (moved from widget CSS)
-
-   위젯 CSS에 있던 색·배경·테두리·그림자·blur 선언을 같은 selector,
-   같은 @media/@container 조건 그대로 옮겨 왔다. 원래 적용 순서를 유지하므로
-   화면 결과는 같다. 위젯 CSS에는 크기·간격·배치(내용 레이아웃)만 남는다.
-   ============================================================  */
-
-.memo-note-item {
-  --memo-note-surface-active:
-    color-mix(
-      in srgb,
-      var(--memo-note-surface, hsl(0 0% 100% / 0.72)) 72%,
-      white 28%
-    );
-  --memo-note-surface-hover:
-    color-mix(
-      in srgb,
-      var(--memo-note-surface, hsl(0 0% 100% / 0.42)) 52%,
-      white 48%
-    );
 }

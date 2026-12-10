@@ -1,38 +1,44 @@
-/* Money colors and surfaces. Layout lives in widgets/money.css. */
+/* ============================================================
+   Money 위젯 — 색 (themes/widgets/money.css)
+   ============================================================
+   무엇을 담나
+     지출 관리 위젯. Overview · Spending · Wishlist · Recurring 네 화면을 위쪽
+     아이콘 탭으로 전환한다. Money 팝아웃 창(?floatingWidget=money)도 같은 규칙을 쓴다.
+     이 파일은 그 위젯의 색·배경·테두리·그림자·blur 만 담는다.
 
-.money-category-row.is-selected {
-  background:
-    linear-gradient(
-      145deg,
-      color-mix(in srgb, var(--money-color) 12%, hsl(var(--card) / 0.86)),
-      color-mix(in srgb, var(--money-color) 5%, hsl(var(--card) / 0.72))
-    );
-  border-color:
-    color-mix(in srgb, var(--money-color) 38%, hsl(var(--border) / 0.72));
-}
+   함께 보는 파일
+     - 배치(크기·간격·정렬): src/styles/widgets/money.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/MoneyWidget.tsx
+     - 테마 팔레트(색 변수 값): src/styles/themes/<테마>.css
+     - 글자 크기 단계 / 위젯 틀: src/styles/foundation/layout-tokens.css
 
-.money-color-dot {
-  box-shadow: none;
-}
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다. 같은 섹션 안에서
+       "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
+     - index.css 에서 widgets/*.css 보다 뒤에 불러오므로, 같은 선택자라면
+       여기 색이 배치 파일보다 나중에 적용된다.
 
-.money-section-tabs {
-  background: hsl(var(--background) / 0.96);
-  border-bottom: 1px solid hsl(var(--border) / 0.72);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
+   목차
+      1. 위젯 뼈대와 공통 요소
+      2. 화면 전환 탭과 기간 선택
+      3. Overview: 합계와 예산
+      4. Overview: 차트
+      5. Spending: 거래 목록
+      6. 지출 입력·편집 폼
+      7. Wishlist
+      8. Recurring
+   ============================================================ */
 
-.money-transaction-copy strong {
-  color: var(--gd-widget-item-ink);
-}
+/* ============================================================
+   1. 위젯 뼈대와 공통 요소
+   ------------------------------------------------------------
+   위젯 본문 스크롤 영역, 카드 틀(.money-detail-card), 작은 제목(eyebrow), 버튼, 빈 상태,
+   전체 보기 배치.
+   배치(크기·간격): src/styles/widgets/money.css 의 같은 이름 섹션
+   ============================================================ */
 
-.money-transaction-copy span {
-  color: var(--gd-widget-meta-ink);
-}
-
-.money-purchase-layer {
-  -webkit-backdrop-filter: blur(28px) saturate(135%);
-}
+/* — Pixel Desk · Retro 테마 전용 — */
 
 html[data-theme="pixel-desk"] .money-detail-card,
 body[data-theme="pixel-desk"] .money-detail-card,
@@ -42,16 +48,11 @@ html[data-theme="retro"] .money-detail-card,
 body[data-theme="retro"] .money-detail-card,
 html.theme-retro .money-detail-card,
 body.theme-retro .money-detail-card {
+  backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
 
-/*  ============================================================
-   MONEY WIDGET COLOURS (moved from widget CSS)
-
-   위젯 CSS에 있던 색·배경·테두리·그림자·blur 선언을 같은 selector,
-   같은 @media/@container 조건 그대로 옮겨 왔다. 원래 적용 순서를 유지하므로
-   화면 결과는 같다. 위젯 CSS에는 크기·간격·배치(내용 레이아웃)만 남는다.
-   ============================================================  */
+/* — 모든 테마 공통 — */
 
 .money-action-button,
 .money-icon-button,
@@ -77,14 +78,6 @@ body.theme-retro .money-detail-card {
   background: hsl(0 0% 100% / 0.4);
 }
 
-.money-submit-button,
-.money-pill.is-active,
-.money-section-tab.is-active {
-  color: hsl(var(--primary));
-  background: hsl(var(--primary) / 0.16);
-  border-color: hsl(var(--primary) / 0.28);
-}
-
 .money-danger-button {
   color: hsl(352 66% 42%);
   background: hsl(352 90% 96% / 0.72);
@@ -104,6 +97,134 @@ body.theme-retro .money-detail-card {
 .money-detail-card {
   border: 1px solid hsl(0 0% 100% / 0.42);
   box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.52);
+  background:
+    linear-gradient(145deg, hsl(0 0% 100% / 0.48), hsl(0 0% 100% / 0.24));
+  border-color: hsl(0 0% 100% / 0.5);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+/* — Glass Dark 테마 전용 — */
+
+html[data-theme="glass-dark"] .money-detail-card,
+body[data-theme="glass-dark"] .money-detail-card,
+html.theme-glass-dark .money-detail-card,
+body.theme-glass-dark .money-detail-card {
+  background:
+    linear-gradient(145deg, rgb(35 42 62 / 0.76), rgb(17 23 38 / 0.64));
+  border-color: rgb(184 202 246 / 0.22);
+}
+
+/* — Aurora 테마 전용 — */
+
+:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
+  .money-full-view-layer :is(.money-detail-card, .money-transaction-row) {
+  color: #f5f6ff;
+}
+
+/* ============================================================
+   2. 화면 전환 탭과 기간 선택
+   ------------------------------------------------------------
+   위쪽 아이콘 탭(Overview/Spending/Wishlist/Recurring), This month · This
+   week 같은 기간 버튼.
+   배치(크기·간격): src/styles/widgets/money.css 의 같은 이름 섹션
+   ============================================================ */
+
+.money-section-tabs {
+  background: hsl(var(--background) / 0.96);
+  border-bottom: 1px solid hsl(var(--border) / 0.72);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.money-submit-button,
+.money-pill.is-active,
+.money-section-tab.is-active {
+  color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.16);
+  border-color: hsl(var(--primary) / 0.28);
+}
+
+.money-section-tab {
+  border-color: var(--gd-widget-control-border, hsl(var(--border) / 0.48));
+  background: var(--gd-widget-control-bg, hsl(var(--secondary) / 0.58));
+  color: hsl(var(--foreground) / var(--gd-label-primary));
+}
+
+.money-section-tab.is-active {
+  border-color: hsl(var(--primary) / 0.46);
+  background: var(--gd-widget-control-active-bg, hsl(var(--primary) / 0.2));
+  color: hsl(var(--foreground) / var(--gd-label-primary));
+}
+
+.money-period-control {
+  background: hsl(0 0% 100% / 0.18);
+  border: 1px solid hsl(0 0% 100% / 0.34);
+}
+
+.money-period-custom input {
+  border: 1px solid hsl(0 0% 100% / 0.38);
+  background: hsl(0 0% 100% / 0.26);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
+}
+
+.money-section-heading h3 {
+  color: hsl(var(--foreground) / var(--gd-label-primary));
+}
+
+.money-section-heading p {
+  color: hsl(var(--muted-foreground) / 0.75);
+}
+
+/* ※ 이 규칙은 "1. 위젯 뼈대와 공통 요소" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
+.money-form input,
+.money-form select,
+.money-form textarea,
+.money-detail-fields input,
+.money-detail-fields select,
+.money-detail-fields textarea,
+.money-budget-editor input,
+.money-purchase-dialog input,
+.money-purchase-dialog select {
+  border: 1px solid hsl(0 0% 100% / 0.38);
+  background: hsl(0 0% 100% / 0.26);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
+  outline: none;
+}
+
+/* ============================================================
+   3. Overview: 합계와 예산
+   ------------------------------------------------------------
+   "SELECTED PERIOD" 카드: 큰 합계 숫자, 지난 기간 대비, 월 예산 입력과 사용률.
+   배치(크기·간격): src/styles/widgets/money.css 의 같은 이름 섹션
+   ============================================================ */
+
+.money-overview-hero p {
+  color: hsl(var(--muted-foreground) / 0.78);
+}
+
+/* ============================================================
+   4. Overview: 차트
+   ------------------------------------------------------------
+   카테고리 도넛 차트와 범례, 가게별 막대.
+   배치(크기·간격): src/styles/widgets/money.css 의 같은 이름 섹션
+   ============================================================ */
+
+.money-category-row.is-selected {
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--money-color) 12%, hsl(var(--card) / 0.86)),
+      color-mix(in srgb, var(--money-color) 5%, hsl(var(--card) / 0.72))
+    );
+  border-color:
+    color-mix(in srgb, var(--money-color) 38%, hsl(var(--border) / 0.72));
+}
+
+.money-color-dot {
+  box-shadow: none;
 }
 
 .money-donut-svg {
@@ -122,10 +243,6 @@ body.theme-retro .money-detail-card {
 .money-donut-center {
   background: hsl(0 0% 100% / 0.28);
   border: 1px solid hsl(0 0% 100% / 0.34);
-}
-
-.money-donut-center span {
-  color: hsl(var(--muted-foreground) / 0.72);
 }
 
 .money-category-row {
@@ -163,77 +280,50 @@ body.theme-retro .money-detail-card {
   background: var(--money-bar-fill, hsl(var(--primary) / 0.42));
 }
 
-.money-section-tab {
-  border-color: var(--gd-widget-control-border, hsl(var(--border) / 0.48));
-  background: var(--gd-widget-control-bg, hsl(var(--secondary) / 0.58));
-  color: hsl(var(--foreground) / var(--gd-label-primary));
+/* ※ 이 규칙은 "3. Overview: 합계와 예산" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
+.money-budget-editor em {
+  color: hsl(var(--muted-foreground) / 0.7);
 }
 
-.money-section-tab.is-active {
-  border-color: hsl(var(--primary) / 0.46);
-  background: var(--gd-widget-control-active-bg, hsl(var(--primary) / 0.2));
-  color: hsl(var(--foreground) / var(--gd-label-primary));
+/* ============================================================
+   5. Spending: 거래 목록
+   ------------------------------------------------------------
+   날짜별 거래 한 줄: 제목, 카테고리·가게, 금액, 해시태그.
+   배치(크기·간격): src/styles/widgets/money.css 의 같은 이름 섹션
+   ============================================================ */
+
+.money-transaction-copy strong {
+  color: var(--gd-widget-item-ink);
 }
 
-.money-period-control {
-  background: hsl(0 0% 100% / 0.18);
-  border: 1px solid hsl(0 0% 100% / 0.34);
+.money-transaction-copy span {
+  color: var(--gd-widget-meta-ink);
 }
+
+/* ※ 이 규칙은 "4. Overview: 차트" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+
+.money-donut-center span {
+  color: hsl(var(--muted-foreground) / 0.72);
+}
+
+/* ※ 이 규칙은 "2. 화면 전환 탭과 기간 선택" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
 
 .money-period-custom span {
   color: hsl(var(--muted-foreground) / 0.76);
 }
 
-.money-period-custom input {
-  border: 1px solid hsl(0 0% 100% / 0.38);
-  background: hsl(0 0% 100% / 0.26);
-  color: hsl(var(--foreground) / var(--gd-label-primary));
-}
-
-.money-detail-card {
-  background:
-    linear-gradient(145deg, hsl(0 0% 100% / 0.48), hsl(0 0% 100% / 0.24));
-  border-color: hsl(0 0% 100% / 0.5);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-}
-
-.money-section-heading h3 {
-  color: hsl(var(--foreground) / var(--gd-label-primary));
-}
-
-.money-section-heading p {
-  color: hsl(var(--muted-foreground) / 0.75);
-}
-
-.money-overview-hero p {
-  color: hsl(var(--muted-foreground) / 0.78);
-}
-
-.money-budget-editor em {
-  color: hsl(var(--muted-foreground) / 0.7);
-}
+/* ※ 이 규칙은 "1. 위젯 뼈대와 공통 요소" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
 
 .money-form span,
 .money-detail-fields span,
 .money-budget-editor span,
 .money-purchase-dialog span {
   color: hsl(var(--muted-foreground) / 0.78);
-}
-
-.money-form input,
-.money-form select,
-.money-form textarea,
-.money-detail-fields input,
-.money-detail-fields select,
-.money-detail-fields textarea,
-.money-budget-editor input,
-.money-purchase-dialog input,
-.money-purchase-dialog select {
-  border: 1px solid hsl(0 0% 100% / 0.38);
-  background: hsl(0 0% 100% / 0.26);
-  color: hsl(var(--foreground) / var(--gd-label-primary));
-  outline: none;
 }
 
 .money-date-heading {
@@ -262,6 +352,43 @@ body.theme-retro .money-detail-card {
   color: hsl(var(--primary) / 0.72);
 }
 
+/* — Aurora 테마 전용 — */
+
+:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
+  .money-full-view-layer :is(.money-date-heading, .money-transaction-copy span) {
+  color: #e2e7fa !important;
+}
+
+:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
+  .money-full-view-layer .money-transaction-tags {
+  color: #ff9fbe !important;
+}
+
+/* ============================================================
+   6. 지출 입력·편집 폼
+   ------------------------------------------------------------
+   지출 추가·수정 폼과 사진 첨부.
+   배치(크기·간격): src/styles/widgets/money.css 의 같은 이름 섹션
+   ============================================================ */
+
+.money-wishlist-image,
+.money-image-empty {
+  background: hsl(0 0% 100% / 0.28);
+  border: 1px solid hsl(0 0% 100% / 0.34);
+  color: hsl(var(--muted-foreground) / 0.72);
+}
+
+/* ============================================================
+   7. Wishlist
+   ------------------------------------------------------------
+   사고 싶은 것 목록: 우선순위 별점, 구매 표시.
+   배치(크기·간격): src/styles/widgets/money.css 의 같은 이름 섹션
+   ============================================================ */
+
+.money-purchase-layer {
+  -webkit-backdrop-filter: blur(28px) saturate(135%);
+}
+
 .money-wishlist-card {
   background: hsl(0 0% 100% / 0.2);
   border: 1px solid hsl(0 0% 100% / 0.3);
@@ -270,13 +397,6 @@ body.theme-retro .money-detail-card {
 .money-wishlist-card.is-selected {
   background: hsl(var(--primary) / 0.12);
   border-color: hsl(var(--primary) / 0.24);
-}
-
-.money-wishlist-image,
-.money-image-empty {
-  background: hsl(0 0% 100% / 0.28);
-  border: 1px solid hsl(0 0% 100% / 0.34);
-  color: hsl(var(--muted-foreground) / 0.72);
 }
 
 .money-wishlist-copy span,
@@ -303,23 +423,7 @@ body.theme-retro .money-detail-card {
     inset 0 1px 0 hsl(0 0% 100% / 0.82);
 }
 
-.money-recurring-row {
-  background: hsl(0 0% 100% / 0.2);
-  border: 1px solid hsl(0 0% 100% / 0.3);
-}
-
-.money-recurring-row span {
-  color: hsl(var(--muted-foreground) / 0.72);
-}
-
-html[data-theme="glass-dark"] .money-detail-card,
-body[data-theme="glass-dark"] .money-detail-card,
-html.theme-glass-dark .money-detail-card,
-body.theme-glass-dark .money-detail-card {
-  background:
-    linear-gradient(145deg, rgb(35 42 62 / 0.76), rgb(17 23 38 / 0.64));
-  border-color: rgb(184 202 246 / 0.22);
-}
+/* — Glass Dark 테마 전용 — */
 
 html[data-theme="glass-dark"] .money-purchase-dialog,
 body[data-theme="glass-dark"] .money-purchase-dialog,
@@ -330,29 +434,18 @@ body.theme-glass-dark .money-purchase-dialog {
   border-color: rgb(184 202 246 / 0.24);
 }
 
-html[data-theme="pixel-desk"] .money-detail-card,
-body[data-theme="pixel-desk"] .money-detail-card,
-html.theme-pixel-desk .money-detail-card,
-body.theme-pixel-desk .money-detail-card,
-html[data-theme="retro"] .money-detail-card,
-body[data-theme="retro"] .money-detail-card,
-html.theme-retro .money-detail-card,
-body.theme-retro .money-detail-card {
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+/* ============================================================
+   8. Recurring
+   ------------------------------------------------------------
+   매달 나가는 고정 지출 목록.
+   배치(크기·간격): src/styles/widgets/money.css 의 같은 이름 섹션
+   ============================================================ */
+
+.money-recurring-row {
+  background: hsl(0 0% 100% / 0.2);
+  border: 1px solid hsl(0 0% 100% / 0.3);
 }
 
-:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
-  .money-full-view-layer :is(.money-detail-card, .money-transaction-row) {
-  color: #f5f6ff;
-}
-
-:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
-  .money-full-view-layer :is(.money-date-heading, .money-transaction-copy span) {
-  color: #e2e7fa !important;
-}
-
-:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
-  .money-full-view-layer .money-transaction-tags {
-  color: #ff9fbe !important;
+.money-recurring-row span {
+  color: hsl(var(--muted-foreground) / 0.72);
 }
