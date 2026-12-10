@@ -299,13 +299,6 @@ export const saveJournalEntries = (entries: JournalEntry[]) => {
   );
 };
 
-export const clearJournalStorage = () => {
-  if (typeof window === "undefined") return;
-
-  window.localStorage.removeItem(JOURNAL_STORAGE_KEY);
-  window.dispatchEvent(new CustomEvent("glassday:journal-cleared"));
-};
-
 export const getJournalEntryByDate = (
   entries: JournalEntry[],
   date: string
@@ -385,10 +378,6 @@ export const getDoneTodayTaskCount = (entry: JournalEntry) => {
   return entry.todayTasks.filter((task: JournalTask) => task.done).length;
 };
 
-export const getTodayTaskCount = (entry: JournalEntry) => {
-  return entry.todayTasks.length;
-};
-
 export const createClipFromSelection = ({
   entry,
   tag,
@@ -465,34 +454,3 @@ export const getEntryHashtags = (entry: JournalEntry) => {
   );
 };
 
-export const getJournalSummary = (entries: JournalEntry[]) => {
-  const today = todayString();
-  const todayEntry = getOrCreateJournalEntry(entries, today);
-  const progress = getJournalProgress(todayEntry);
-
-  const totalClips = entries.reduce((sum: number, entry: JournalEntry) => {
-    return sum + entry.clips.length;
-  }, 0);
-
-  const unfinishedTodayTasks = todayEntry.todayTasks.filter(
-    (task: JournalTask) => !task.done
-  ).length;
-
-  return {
-    today,
-    todayEntry,
-    progress,
-    totalEntries: entries.length,
-    totalClips,
-    unfinishedTodayTasks,
-  };
-};
-
-/* 기존 import 이름 대응용 aliases */
-export const loadJournal = loadJournalEntries;
-export const saveJournal = saveJournalEntries;
-export const createEmptyJournalEntry = createDefaultJournalEntry;
-export const getOrCreateEntry = getOrCreateJournalEntry;
-export const calculateJournalProgress = getJournalProgress;
-export const getHashtagsFromText = extractHashtags;
-export const getHashtagLibrary = collectHashtagLibrary;

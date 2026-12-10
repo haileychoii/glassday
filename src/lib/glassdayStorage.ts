@@ -167,65 +167,17 @@ const CLOUD_SYNC_DASHBOARD_STATE_PREFIXES = [
   "glassday.dashboard.tabs.",
 ] as const;
 
-const CLOUD_SYNC_MEANINGFUL_PREFIXES = [
-  "glassday.calendar.events.",
-  "glassday.career.applications.",
-  "glassday.career.items.",
-  "glassday.journal.entries.",
-  "glassday.diary.pages.",
-  "glassday.diary.habits.",
-  "glassday.diary.stickers.",
-  "glassday.diary.brush.",
-  "glassday.habits.tracker.",
-  "glassday.memo.notes.",
-  "glassday.quickCapture.inbox.",
-  "glassday.study.records.",
-  "glassday.study.tasks.",
-  "glassday.study.planner.",
-] as const;
-
 const isCloudSyncAllowedKey = (key: string) =>
   CLOUD_SYNC_ALLOWED_PREFIXES.some((prefix) => key.startsWith(prefix));
 
 const isCloudSyncDashboardStateKey = (key: string) =>
   CLOUD_SYNC_DASHBOARD_STATE_PREFIXES.some((prefix) => key.startsWith(prefix));
 
-const isMeaningfulCloudSyncKey = (key: string) =>
-  CLOUD_SYNC_MEANINGFUL_PREFIXES.some((prefix) => key.startsWith(prefix));
-
 const toTimestamp = (value: string | null | undefined) => {
   if (!value) return 0;
 
   const parsed = Date.parse(value);
   return Number.isFinite(parsed) ? parsed : 0;
-};
-
-const hasMeaningfulValue = (value: string) => {
-  const trimmed = value.trim();
-
-  if (!trimmed || trimmed === "null" || trimmed === "undefined") {
-    return false;
-  }
-
-  try {
-    const parsed = JSON.parse(trimmed) as unknown;
-
-    if (Array.isArray(parsed)) {
-      return parsed.length > 0;
-    }
-
-    if (parsed && typeof parsed === "object") {
-      return Object.keys(parsed as Record<string, unknown>).length > 0;
-    }
-
-    if (typeof parsed === "string") {
-      return parsed.trim().length > 0;
-    }
-
-    return Boolean(parsed);
-  } catch {
-    return trimmed.length > 0;
-  }
 };
 
 export const isCompatibleGlassdayStorageSnapshot = (
@@ -269,16 +221,6 @@ export const markGlassdayLocalSyncedAt = (syncedAt: string) => {
   if (!isBrowser()) return;
 
   window.localStorage.setItem(GLASSDAY_LOCAL_SYNC_UPDATED_AT_KEY, syncedAt);
-};
-
-export const getGlassdaySnapshotMeaningfulScore = (
-  snapshot: GlassdayStorageSnapshot
-) => {
-  return Object.entries(snapshot.data).reduce((score, [key, value]) => {
-    if (!isMeaningfulCloudSyncKey(key)) return score;
-
-    return score + (hasMeaningfulValue(value) ? 1 : 0);
-  }, 0);
 };
 
 export const getGlassdaySnapshotTimestamp = (

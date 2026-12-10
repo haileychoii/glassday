@@ -84,11 +84,6 @@ export const themeOptions: ThemeOption[] = [
   },
 ];
 
-/* 현재 Topbar selector는 숨겨져 있으나 이전 연결 호환을 위해 유지하는 option subset. */
-export const topbarThemeOptions = themeOptions.filter(
-  (theme) => theme.id !== "retro"
-);
-
 export const isThemeId = (value: unknown): value is ThemeId => {
   return themeOptions.some((theme) => theme.id === value);
 };

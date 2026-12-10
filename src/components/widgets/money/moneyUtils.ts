@@ -278,21 +278,9 @@ export const parseMoneyAmount = (value: string) => {
   return Number.isFinite(parsed) ? Math.max(0, parsed) : 0;
 };
 
-export const getMonthKey = (date: string) => {
-  return date.slice(0, 7);
-};
-
-export const getCurrentMonthKey = () => getMonthKey(getToday());
-
 export const getMonthLabel = (monthKey: string) => {
   const [year, month] = monthKey.split("-");
   return `${year}.${month}`;
-};
-
-export const getPreviousMonthKey = (monthKey: string) => {
-  const [year, month] = monthKey.split("-").map(Number);
-  const date = new Date(year, month - 2, 1);
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
 };
 
 export const getCategoryDefinition = (category: MoneyCategory) => {
@@ -580,13 +568,6 @@ export const touchMoneyData = (data: MoneyData): MoneyData => ({
    Overview, donut chart, store bars, and filtered spending views all read from
    the same transaction list so Wishlist purchases update every summary at once.
 ========================================================= */
-
-export const getTransactionsForMonth = (
-  transactions: MoneyTransaction[],
-  monthKey: string
-) => {
-  return transactions.filter((transaction) => getMonthKey(transaction.date) === monthKey);
-};
 
 export const getTotalAmount = (transactions: MoneyTransaction[]) => {
   return transactions.reduce((sum, transaction) => sum + transaction.amount, 0);

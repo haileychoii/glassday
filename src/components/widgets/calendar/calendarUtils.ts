@@ -81,16 +81,6 @@ export const getMonthDates = (value: string) => {
   };
 };
 
-export const chunkWeeks = (dates: string[]) => {
-  const weeks: string[][] = [];
-
-  for (let i = 0; i < dates.length; i += 7) {
-    weeks.push(dates.slice(i, i + 7));
-  }
-
-  return weeks;
-};
-
 export const eventTouchesDate = (event: CalendarEvent, date: string) => {
   return event.startDate <= date && event.endDate >= date;
 };
@@ -184,31 +174,6 @@ export const formatEventTimeForDate = (event: CalendarEvent, viewDate: string) =
   }
 
   return `Until ${formatShortDate(event.endDate)} ${event.endTime}`;
-};
-
-/** 기준일(baseDate)에서 종료일까지 남은 날짜 수. 0이면 오늘 마감. */
-export const getDaysUntil = (targetDate: string, baseDate: string) => {
-  const target = parseDate(targetDate).getTime();
-  const base = parseDate(baseDate).getTime();
-
-  return Math.round((target - base) / (1000 * 60 * 60 * 24));
-};
-
-/** 앱 전체 언어를 영어로 통일하기 위해 요일 약어도 영어로 반환한다. */
-export const getWeekdayLabel = (date: string) => {
-  const labels = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  return labels[parseDate(date).getDay()];
-};
-
-export const getShortDateLabel = (date: string) => {
-  const parsed = parseDate(date);
-  return `${parsed.getMonth() + 1}/${parsed.getDate()}`;
-};
-
-export const getMinutesFromTime = (time: string) => {
-  const [hour = "0", minute = "0"] = time.split(":");
-
-  return Number(hour) * 60 + Number(minute);
 };
 
 export const clamp = (value: number, min: number, max: number) => {
