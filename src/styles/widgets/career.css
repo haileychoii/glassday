@@ -1677,26 +1677,9 @@ body.theme-pixel-desk .career-cover-question-input {
 ========================================================= */
 
 @media (max-width: 768px) {
-  /* =======================================================
-     1. WIDGET ROOT
-     데스크탑 grid 레이아웃 해제
-  ======================================================= */
-
-  .career-widget {
-    width: 100% !important;
-
-    height: auto !important;
-    min-height: 0 !important;
-
-    padding: 14px !important;
-
-    display: flex !important;
-    flex-direction: column !important;
-
-    gap: 10px !important;
-
-    overflow: visible !important;
-  }
+  /* 1. WIDGET ROOT: 위젯 바깥 틀(padding, header-body 간격, 높이)은
+     mobile-shared-layout.css가 모든 위젯에 같은 규칙으로 준다.
+     예전 Career 전용 root 규칙(padding 14px, gap 10px, flex)은 삭제했다. */
 
   /* =======================================================
      2. HEADER
@@ -2666,16 +2649,6 @@ body.theme-pixel-desk .career-cover-question-input {
    Keep future color tweaks in this section so themes do not fight each other.
 ========================================================= */
 
-/* =========================================================
-   Career density guard
-   Older responsive rules still describe sizing and overflow behavior, but
-   section spacing always comes from the single Figma-facing token above.
-   화면 폭별 규칙이 바깥 세로 간격을 다시 키우지 못하도록 최종 우선순위를 둡니다.
-========================================================= */
-.career-widget {
-  gap: var(--career-layout-gap) !important;
-}
-
 /* Wide Career card → application pipeline board.
    The query is attached to `.career-widget`, so it reacts to the grid item's
    actual width rather than the browser window. In Board mode the compact
@@ -2699,77 +2672,18 @@ body.theme-pixel-desk .career-cover-question-input {
   }
 }
 
-/* Dashboard frame geometry and section rhythm. These declarations belong to
-   CareerWidget's own DOM: root frame, summary/filter/list regions, and the
-   board/list scroll area. Shared outer widget spacing remains in widget-system.css. */
-.dashboard-grid-item > .career-widget {
-  height: 100% !important;
-  display: grid !important;
-  grid-template-rows: auto auto auto minmax(0, 1fr) !important;
-  overflow: hidden !important;
-  padding: 0 !important;
-  gap: 0 !important;
-}
-
-.dashboard-grid-item > .career-widget > .career-list {
-  min-height: 0 !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  overscroll-behavior: contain !important;
-}
-
-.dashboard-grid-item > .career-widget > :is(
-    .career-summary-grid,
-    .career-filter-row,
-    .career-list,
-    .career-board
-  ) {
-  width: auto !important;
-  min-width: 0 !important;
-  margin-inline: var(--gd-widget-pad-x) !important;
-}
-
-.dashboard-grid-item > .career-widget > .career-summary-grid {
-  margin-top: var(--gd-widget-content-start-margin) !important;
-}
-
-.dashboard-grid-item > .career-widget > :is(
-    .career-filter-row,
-    .career-list,
-    .career-board
-  ) {
-  margin-top: var(--gd-widget-section-margin-y) !important;
-}
-
-.dashboard-grid-item > .career-widget > :is(.career-list, .career-board) {
-  margin-bottom: var(--gd-widget-pad-y) !important;
-}
-
 /* Lists use sibling margins for vertical rhythm. This avoids stacking a Grid
    gap with child margins when cards are moved or filtered. */
 .career-list,
-.career-board-column-body,
-.alert-center-list {
+.career-board-column-body {
   gap: 0 !important;
 }
 
 .career-list > * + *,
-.career-board-column-body > * + *,
-.alert-center-list > * + * {
+.career-board-column-body > * + * {
   margin-top: var(--gd-widget-section-margin-y) !important;
 }
 
-.dashboard-grid-item .study10-planner--widget {
-  gap: 0 !important;
-}
-
-.dashboard-grid-item .study10-planner--widget > * {
-  margin-block: 0 !important;
-}
-
-.dashboard-grid-item .study10-planner--widget > * + * {
-  margin-top: var(--gd-widget-section-margin-y) !important;
-}
 
 /* The list and board own vertical rhythm inside Career; this keeps the same
    tokenized interval when a card switches between list and kanban views. */

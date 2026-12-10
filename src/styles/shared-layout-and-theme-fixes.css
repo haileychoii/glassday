@@ -2456,7 +2456,8 @@
   > .career-widget-header {
   min-width: 0 !important;
   overflow: visible !important;
-  padding-right: 0 !important;
+  /* 헤더 좌우 padding은 widget-system.css가 모든 위젯에 같은 값으로 준다.
+     여기서 padding-right: 0을 따로 주던 예외는 실제로 적용되지도 않아 삭제했다. */
 }
 
 :is(

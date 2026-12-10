@@ -6,6 +6,23 @@
    Widget/Detail은 같은 DOM 구조에 mode class만 달라지고 같은 Study data를 공유한다.
    Timeline/side content는 container 크기에 따라 재배치되며 필요한 영역만 내부 scroll한다.
    ============================================================ */
+
+/* 대시보드 위젯 모드의 Study planner 세로 간격.
+   예전에는 widgets/career.css에 있었다(위젯 CSS는 자기 위젯 내용만 다룬다는
+   규칙에 따라 옮김). 원래 career.css가 study.css보다 먼저 로드됐으므로,
+   같은 순서를 지키려고 이 파일 맨 앞에 둔다. */
+.dashboard-grid-item .study10-planner--widget {
+  gap: 0 !important;
+}
+
+.dashboard-grid-item .study10-planner--widget > * {
+  margin-block: 0 !important;
+}
+
+.dashboard-grid-item .study10-planner--widget > * + * {
+  margin-top: var(--gd-widget-section-margin-y) !important;
+}
+
 /* =========================================================
    STUDY PLANNER WIDGET
 

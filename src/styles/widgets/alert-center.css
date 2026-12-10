@@ -166,3 +166,14 @@
 .alert-center-list > * + * {
   margin-top: var(--gd-widget-section-margin-y) !important;
 }
+
+/* 목록 세로 간격: 항목 사이를 공통 섹션 간격 토큰(layout-tokens.css)으로 맞춘다.
+   예전에는 widgets/career.css에 Career 목록과 같이 묶여 있었는데,
+   위젯 CSS는 자기 위젯 내용만 다룬다는 규칙에 따라 이 파일로 옮겼다. */
+.alert-center-list {
+  gap: 0 !important;
+}
+
+.alert-center-list > * + * {
+  margin-top: var(--gd-widget-section-margin-y) !important;
+}
