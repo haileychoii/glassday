@@ -112,16 +112,91 @@ export const sortEvents = (events: CalendarEvent[]) => {
   });
 };
 
+/* ------------------------------------------------------------
+   Event time / range labels (shared by every calendar surface)
+   ------------------------------------------------------------
+   이 블록의 함수들은 "일정 시간이 화면에 어떻게 적히는가"를 한곳에서 정한다.
+   예전에는 Day 목록, Week 목록, Today Focus 위젯이 각자 문자열을 만들어서
+   - Day/Week 카드: "2026-11-24 09:00 → 2026-12-13 10:00" (너무 길다)
+   - Today Focus  : "09:00–23:59" (여러 날 일정이 매일 9시~자정처럼 보였다)
+   처럼 서로 다르고 틀린 표시가 나왔다.
+
+   사용처:
+   - src/components/widgets/CalendarWidget.tsx      (Day / Week 목록 카드)
+   - src/components/widgets/TodayFocusWidget.tsx    (홈 Calendar 미니 목록)
+   - src/components/widgets/calendar/MonthCalendar.tsx (hover/tap 미리보기)
+   앱 언어는 영어로 통일하므로 월 이름도 영어 약어(Dec)를 쓴다. */
+
+const MONTH_SHORT_LABELS = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+
+/** "2026-12-13" → "Dec 13". 올해가 아니면 "Dec 13, 2027"처럼 연도를 붙인다. */
+export const formatShortDate = (value: string, now = new Date()) => {
+  const parsed = parseDate(value);
+  const label = `${MONTH_SHORT_LABELS[parsed.getMonth()]} ${parsed.getDate()}`;
+
+  return parsed.getFullYear() === now.getFullYear()
+    ? label
+    : `${label}, ${parsed.getFullYear()}`;
+};
+
+/** 시작일과 종료일이 다른 "여러 날 일정"인지. Month 막대/Week 묶음 판단에도 쓴다. */
+export const isMultiDayEvent = (event: CalendarEvent) =>
+  event.startDate !== event.endDate;
+
+/**
+ * 일정 전체 기간 라벨.
+ * - 하루 일정 : "09:00–10:00"
+ * - 여러 날   : "Nov 24 09:00 → Dec 13 10:00" (ISO 날짜 대신 짧은 영어 날짜)
+ * Day 목록 카드 아래 줄, Month 미리보기 등 "기간 전체"를 보여줄 곳에서 쓴다.
+ */
 export const formatEventTime = (event: CalendarEvent) => {
-  if (event.startDate === event.endDate) {
+  if (!isMultiDayEvent(event)) {
     return `${event.startTime}–${event.endTime}`;
   }
 
-  return `${event.startDate} ${event.startTime} → ${event.endDate} ${event.endTime}`;
+  return `${formatShortDate(event.startDate)} ${event.startTime} → ${formatShortDate(
+    event.endDate
+  )} ${event.endTime}`;
 };
 
+/**
+ * "특정 날짜(viewDate)에서 이 일정이 어떤 상태인지" 라벨.
+ * 여러 날 일정을 하루 단위 목록(Today Focus, Week의 날짜별 묶음)에 넣을 때 쓴다.
+ * - 하루 일정           : "09:00–10:00"
+ * - 시작일              : "Starts 09:00 · until Dec 13"
+ * - 종료일(마감일)      : "Ends today 10:00"
+ * - 중간 날짜           : "Until Dec 13 10:00"
+ */
+export const formatEventTimeForDate = (event: CalendarEvent, viewDate: string) => {
+  if (!isMultiDayEvent(event)) {
+    return `${event.startTime}–${event.endTime}`;
+  }
+
+  if (viewDate === event.startDate) {
+    return `Starts ${event.startTime} · until ${formatShortDate(event.endDate)}`;
+  }
+
+  if (viewDate === event.endDate) {
+    return `Ends today ${event.endTime}`;
+  }
+
+  return `Until ${formatShortDate(event.endDate)} ${event.endTime}`;
+};
+
+/** 기준일(baseDate)에서 종료일까지 남은 날짜 수. 0이면 오늘 마감. */
+export const getDaysUntil = (targetDate: string, baseDate: string) => {
+  const target = parseDate(targetDate).getTime();
+  const base = parseDate(baseDate).getTime();
+
+  return Math.round((target - base) / (1000 * 60 * 60 * 24));
+};
+
+/** 앱 전체 언어를 영어로 통일하기 위해 요일 약어도 영어로 반환한다. */
 export const getWeekdayLabel = (date: string) => {
-  const labels = ["일", "월", "화", "수", "목", "금", "토"];
+  const labels = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   return labels[parseDate(date).getDay()];
 };
 

@@ -40,6 +40,10 @@ import {
 } from "../../constants/widgetNavigation";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
 import { cn } from "../../lib/utils";
+/* Calendar 시간 라벨 공통 함수.
+   Today Focus의 Calendar 미니 목록이 Calendar 위젯(Day/Week 목록)과
+   같은 규칙으로 시간을 표시하도록 calendarUtils.ts의 함수를 재사용한다. */
+import { formatEventTimeForDate } from "./calendar/calendarUtils";
 
 type FocusTask = {
   id: string;
@@ -399,9 +403,11 @@ export const TodayFocusWidget = () => {
                     />
                     <div className="min-w-0">
                       <strong>{event.title}</strong>
-                      <span>
-                        {event.startTime}–{event.endTime}
-                      </span>
+                      {/* 여러 날에 걸친 일정(예: 11/30~12/13 서류 접수)은
+                          "09:00–23:59"처럼 시작/종료 시각만 붙이면 오늘 하루 일정으로
+                          오해된다. formatEventTimeForDate가 오늘 기준으로
+                          "Until Dec 13 23:59" / "Ends today 10:00" 등으로 바꿔 준다. */}
+                      <span>{formatEventTimeForDate(event, today)}</span>
                     </div>
                   </button>
                 ))
