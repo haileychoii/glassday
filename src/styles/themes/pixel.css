@@ -2461,8 +2461,9 @@ html[data-theme="pixel-desk"] .app-shell-main {
 
 /* Pixel Desk: 일정 카드 색상이 "버튼 기본 회색"에 지지 않게 하기
    ------------------------------------------------------------
-   대상: CalendarWidget.tsx의 Day 목록 카드(.calendar-event-item)와
-         Week compact 카드(.calendar-week-compact-event). 둘 다 <button>이고,
+   대상: CalendarWidget.tsx의 Day 목록 카드(.calendar-event-item),
+         Week compact 카드(.calendar-week-compact-event),
+         MonthCalendar.tsx의 좁은 화면 agenda 카드(.calendar-month-agenda-item). 모두 <button>이고,
          style="--event-color: ..."로 일정 색을 받는다.
    문제: 이 파일의 ".app-shell-surface button" 계열 규칙(Windows 95 버튼 면 #d4d0c8)이
          더 높은 우선순위로 덮어써서, 홈 화면(app shell 안)에서는 카드가 회색으로 나오고
@@ -2482,7 +2483,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
   html.theme-pixel,
   body.theme-pixel
 )
-  :is(.calendar-event-item, .calendar-week-compact-event):not(#gd-calendar-event-guard) {
+  :is(.calendar-event-item, .calendar-week-compact-event, .calendar-month-agenda-item):not(#gd-calendar-event-guard) {
   background:
     color-mix(in srgb, var(--event-color, #fff3b0) 86%, #ffffff 14%) !important;
   background-color: color-mix(in srgb, var(--event-color, #fff3b0) 86%, #ffffff 14%) !important;

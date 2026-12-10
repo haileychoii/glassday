@@ -8,11 +8,24 @@
  * Figma 구조: Weekday Header + Week Rows + Day Cell + Event Chip list
  * Variants: Outside Month / Today / Selected / Has Events
  * Responsive: container의 width/height에 맞춰 cell을 재분배하고 event는 cell 안에 유지한다.
+ *
+ * 좁은 화면(모바일, 좁은 위젯) 모드 — calendar.css "Month narrow mode" 블록과 짝:
+ * - 칸 안의 일정 칩/기간 막대/+N 버튼은 숨기고, 일정 색 점(.calendar-month-dots)만 보여 준다.
+ *   (예전에는 칩이 칸 아래에서 잘리고, 기간 막대는 제목 없는 선이라 무엇인지 알 수 없었다.)
+ * - 날짜를 탭하면 그리드 아래 "선택한 날 일정 목록"(.calendar-month-agenda)에
+ *   그날 일정이 제목/시간과 함께 나온다. hover 미리보기는 마우스가 있는 기기에서만
+ *   의미가 있어서, 터치 기기에서도 내용을 볼 수 있도록 이 목록을 둔다.
+ * - 넓은 화면에서는 기존 칩/막대 그리드를 그대로 쓰고 agenda는 CSS로 숨긴다.
  * ============================================================
  */
 import { useMemo, useState } from "react";
 import type { CalendarEvent } from "../../../types/dashboard";
 import { getEventColor } from "../../../constants/colors";
+/* 시간 라벨 공통 함수(calendarUtils.ts). Day/Week 목록, Today Focus와 같은 문구를 쓴다. */
+import {
+  formatEventTime,
+  formatEventTimeForDate,
+} from "./calendarUtils";
 import type {
   CSSProperties,
   MouseEvent as ReactMouseEvent,
@@ -56,9 +69,12 @@ type HoverPreview = {
   y: number;
 };
 
-const weekdayLabels = ["월", "화", "수", "목", "금", "토", "일"];
+/* 요일 머리줄. 앱 전체 언어를 영어로 통일하므로 영어 약어를 쓴다(월요일 시작). */
+const weekdayLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const MAX_RANGE_LANES = 2;
 const MAX_SINGLE_EVENTS = 2;
+/* 좁은 화면 모드에서 한 칸에 보여 줄 색 점 최대 개수. 넘치면 "+N" 글자로 표시한다. */
+const MAX_DAY_DOTS = 3;
 
 const pad2 = (value: number) => String(value).padStart(2, "0");
 
@@ -98,7 +114,7 @@ const getCalendarWeeks = (baseDate: string): WeekRow[] => {
   const currentMonth = parseDate(monthStart).getMonth();
   const today = toDateString(new Date());
 
-  return Array.from({ length: 6 }, (_, weekIndex) => {
+  const weeks = Array.from({ length: 6 }, (_, weekIndex) => {
     return Array.from({ length: 7 }, (_, dayIndex) => {
       const date = addDays(calendarStart, weekIndex * 7 + dayIndex);
       const parsed = parseDate(date);
@@ -112,6 +128,11 @@ const getCalendarWeeks = (baseDate: string): WeekRow[] => {
       };
     });
   });
+
+  /* 이번 달 날짜가 하나도 없는 주(예: 12월 보기의 1/4~1/10 줄)는 버린다.
+     항상 6주를 그리면 다음 달 한 주가 통째로 붙어서 공간만 차지했다.
+     달에 따라 4~6주가 되며, 줄 높이는 calendar.css grid가 남은 공간에 맞춰 나눈다. */
+  return weeks.filter((week) => week.some((day) => day.isCurrentMonth));
 };
 
 const isRangeEvent = (event: CalendarEvent) => {
@@ -229,6 +250,15 @@ export const MonthCalendar = ({
     return events.filter((event) => !isRangeEvent(event));
   }, [events]);
 
+  /* 특정 날짜에 걸쳐 있는 모든 일정(하루 일정 + 기간 일정), 시작 시각 순.
+     좁은 화면의 색 점과 아래 agenda 목록이 같은 결과를 쓴다. */
+  const getEventsOnDate = (date: string) =>
+    events
+      .filter((event) => event.startDate <= date && event.endDate >= date)
+      .sort((a, b) => a.startTime.localeCompare(b.startTime));
+
+  const selectedDayEvents = getEventsOnDate(baseDate);
+
   const handleDateSelect = (date: string) => {
     onSelectDate?.(date);
     onDateSelect?.(date);
@@ -246,10 +276,7 @@ export const MonthCalendar = ({
   ) => {
     setHoverPreview({
       title: event.title,
-      lines: [
-        `${event.startDate} ${event.startTime} → ${event.endDate} ${event.endTime}`,
-        event.location,
-      ].filter(Boolean),
+      lines: [formatEventTime(event), event.location].filter(Boolean),
       badge: event.source === "career" ? "Career Application" : undefined,
       notes: event.notes,
       x: mouseEvent.clientX,
@@ -263,10 +290,7 @@ export const MonthCalendar = ({
   ) => {
     setHoverPreview({
       title: event.title,
-      lines: [
-        `${event.startDate} ${event.startTime} → ${event.endDate} ${event.endTime}`,
-        event.location,
-      ].filter(Boolean),
+      lines: [formatEventTime(event), event.location].filter(Boolean),
       badge: event.source === "career" ? "Career Application" : undefined,
       notes: event.notes,
       x: mouseEvent.clientX,
@@ -371,14 +395,40 @@ export const MonthCalendar = ({
                       .join(" ")}
                   >
                     <div className="calendar-month-day-top">
-                      <span>{day.dayNumber}</span>
-
-                      {dayEventCount > 0 && (
-                        <span className="calendar-month-count">
-                          {dayEventCount}
-                        </span>
-                      )}
+                      {/* 날짜 숫자. 오늘이면 calendar.css의 .is-today 규칙이
+                          숫자 배경을 채워 강조한다(테마 색/모서리 규칙을 따름). */}
+                      <span className="calendar-month-day-number">
+                        {day.dayNumber}
+                      </span>
+                      {/* (삭제됨) 날짜 옆 일정 개수 배지.
+                          "30 6"처럼 날짜 두 개가 나란히 있는 것처럼 읽혀서 뺐다.
+                          개수는 넓은 화면에선 칩/+N, 좁은 화면에선 아래 색 점으로 전달한다. */}
                     </div>
+
+                    {/* 좁은 화면 전용 색 점 (넓은 화면에서는 CSS로 숨김).
+                        이 날에 걸친 일정(기간 일정 포함)의 색을 최대 MAX_DAY_DOTS개 찍고,
+                        나머지는 "+N" 글자로 보여 준다. aria-label로 개수를 읽어 준다. */}
+                    {dayEventCount > 0 && (
+                      <div
+                        className="calendar-month-dots"
+                        aria-label={`${dayEventCount} event${dayEventCount === 1 ? "" : "s"}`}
+                      >
+                        {getEventsOnDate(day.date)
+                          .slice(0, MAX_DAY_DOTS)
+                          .map((event) => (
+                            <span
+                              key={event.id}
+                              className="calendar-month-dot"
+                              style={{ background: getEventColor(event) }}
+                            />
+                          ))}
+                        {dayEventCount > MAX_DAY_DOTS && (
+                          <span className="calendar-month-dot-more">
+                            +{dayEventCount - MAX_DAY_DOTS}
+                          </span>
+                        )}
+                      </div>
+                    )}
 
                     <div className="calendar-month-single-events">
                       {visibleSingleEvents.map((event) => (
@@ -505,6 +555,41 @@ export const MonthCalendar = ({
         })}
       </div>
 
+      {/* ------------------------------------------------------------
+          Selected-day agenda (좁은 화면 전용, 넓은 화면은 CSS로 숨김)
+          ------------------------------------------------------------
+          날짜 칸을 탭하면 CalendarWidget의 selectedDate가 바뀌고(handleDateSelect →
+          onSelectDate), 이 목록이 그날 일정으로 갱신된다. 각 항목을 누르면
+          Day 목록과 같은 handleEventClick → 일정 편집 창 / Career detail이 열린다.
+          시간 문구는 formatEventTimeForDate("Until Dec 13 10:00" 등). */}
+      <section className="calendar-month-agenda" aria-live="polite">
+        <div className="calendar-month-agenda-title">
+          {new Intl.DateTimeFormat("en-US", {
+            weekday: "short",
+            month: "short",
+            day: "numeric",
+          }).format(parseDate(baseDate))}
+          <span>
+            {selectedDayEvents.length === 0
+              ? "No events"
+              : `${selectedDayEvents.length} event${selectedDayEvents.length === 1 ? "" : "s"}`}
+          </span>
+        </div>
+
+        {selectedDayEvents.map((event) => (
+          <button
+            key={event.id}
+            type="button"
+            className="calendar-month-agenda-item"
+            style={{ "--event-color": getEventColor(event) } as CSSProperties}
+            onClick={() => handleEventClick(event)}
+          >
+            <strong>{event.title}</strong>
+            <small>{formatEventTimeForDate(event, baseDate)}</small>
+          </button>
+        ))}
+      </section>
+
       {hoverPreview && (
         <div
           className="calendar-month-event-preview"
@@ -559,14 +644,7 @@ export const MonthCalendar = ({
   );
 };
 
+/* "+N" 미리보기 목록의 한 줄. 날짜/시간 표기는 calendarUtils.formatEventTime으로 통일. */
 const formatPreviewLine = (event: CalendarEvent) => {
-  const dateText =
-    event.startDate === event.endDate
-      ? event.startDate
-      : `${event.startDate} → ${event.endDate}`;
-  const timeText = event.startTime
-    ? `${event.startTime}${event.endTime ? `-${event.endTime}` : ""}`
-    : "All day";
-
-  return `${event.title} · ${dateText} · ${timeText}`;
+  return event.startTime ? formatEventTime(event) : "All day";
 };
