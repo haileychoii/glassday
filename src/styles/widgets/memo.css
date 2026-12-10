@@ -174,18 +174,6 @@
 }
 
 .memo-note-item {
-  --memo-note-surface-active:
-    color-mix(
-      in srgb,
-      var(--memo-note-surface, hsl(0 0% 100% / 0.72)) 72%,
-      white 28%
-    );
-  --memo-note-surface-hover:
-    color-mix(
-      in srgb,
-      var(--memo-note-surface, hsl(0 0% 100% / 0.42)) 52%,
-      white 48%
-    );
 
   width: 100%;
   min-height: 50px;

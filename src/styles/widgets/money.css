@@ -72,9 +72,6 @@
 .money-pill,
 .money-section-tab {
   min-width: 0;
-  border: 1px solid hsl(0 0% 100% / 0.42);
-  background: hsl(0 0% 100% / 0.28);
-  color: hsl(var(--foreground) / 0.72);
   transition:
     transform 150ms ease,
     background 150ms ease,
@@ -112,22 +109,6 @@
 .money-pill:hover,
 .money-section-tab:hover {
   transform: translateY(-1px);
-  color: hsl(var(--foreground) / 0.92);
-  background: hsl(0 0% 100% / 0.4);
-}
-
-.money-submit-button,
-.money-pill.is-active,
-.money-section-tab.is-active {
-  color: hsl(var(--primary));
-  background: hsl(var(--primary) / 0.16);
-  border-color: hsl(var(--primary) / 0.28);
-}
-
-.money-danger-button {
-  color: hsl(352 66% 42%);
-  background: hsl(352 90% 96% / 0.72);
-  border-color: hsl(352 78% 70% / 0.35);
 }
 
 .money-submit-button:disabled {
@@ -149,20 +130,16 @@
   font-weight: 850;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: hsl(var(--muted-foreground) / 0.72);
 }
 
 .money-empty {
   min-height: 44px;
-  border: 1px dashed hsl(0 0% 100% / 0.38);
   padding: var(--gd-space-lg);
   display: grid;
   place-items: center;
   text-align: center;
   font-size: 11px;
   font-weight: 700;
-  color: hsl(var(--muted-foreground) / 0.76);
-  background: hsl(0 0% 100% / 0.16);
 }
 
 /* =========================================================
@@ -172,8 +149,6 @@
 
 .money-detail-card {
   min-width: 0;
-  border: 1px solid hsl(0 0% 100% / 0.42);
-  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.52);
 }
 
 .money-section-heading {
@@ -202,11 +177,6 @@
   height: 100%;
   overflow: visible;
   /* Keep the Morandi palette soft without washing category differences out. */
-  filter: saturate(0.9) contrast(0.97);
-}
-
-.money-donut-track {
-  stroke: hsl(var(--foreground) / 0.08);
 }
 
 .money-donut-segment {
@@ -221,7 +191,6 @@
 .money-donut-segment:hover,
 .money-donut-segment.is-selected {
   opacity: 1;
-  filter: drop-shadow(0 3px 7px hsl(var(--foreground) / 0.12));
 }
 
 .money-donut-center {
@@ -232,8 +201,6 @@
   align-content: center;
   gap: 3px;
   text-align: center;
-  background: hsl(0 0% 100% / 0.28);
-  border: 1px solid hsl(0 0% 100% / 0.34);
 }
 
 .money-donut-center strong {
@@ -248,7 +215,6 @@
 .money-donut-center span {
   font-size: 8.5px;
   font-weight: 800;
-  color: hsl(var(--muted-foreground) / 0.72);
 }
 
 .money-category-list,
@@ -273,28 +239,11 @@
   text-align: left;
   /* The legend stays neutral; category color is reserved for the chart and dot.
      범례 전체가 무지개 타일처럼 보이지 않도록 선택 상태만 옅게 물들인다. */
-  background: hsl(0 0% 100% / 0.2);
-  border: 1px solid hsl(0 0% 100% / 0.34);
-}
-
-.money-category-row.is-selected {
-  background:
-    linear-gradient(
-      145deg,
-      color-mix(in srgb, var(--money-color) 18%, hsl(0 0% 100% / 0.34)),
-      color-mix(in srgb, var(--money-color) 8%, hsl(0 0% 100% / 0.18))
-    );
-  border-color:
-    color-mix(in srgb, var(--money-color) 44%, hsl(0 0% 100% / 0.34));
 }
 
 .money-color-dot {
   width: 8px;
   height: 8px;
-  background: var(--money-color);
-  box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--money-color) 13%, transparent),
-    inset 0 1px 0 hsl(0 0% 100% / 0.42);
 }
 
 .money-category-row span:nth-child(2),
@@ -321,7 +270,6 @@
   text-align: right;
   font-size: 10px;
   font-weight: 800;
-  color: hsl(var(--muted-foreground) / 0.72);
 }
 
 .money-store-row {
@@ -335,12 +283,10 @@
 .money-store-track {
   height: 9px;
   overflow: hidden;
-  background: hsl(0 0% 100% / 0.22);
 }
 
 .money-store-fill {
   height: 100%;
-  background: var(--money-bar-fill, hsl(var(--primary) / 0.42));
 }
 
 /* =========================================================
@@ -385,15 +331,6 @@
   gap: var(--gd-space-xs);
   font-size: 11px;
   font-weight: 850;
-  border-color: var(--gd-widget-control-border, hsl(var(--border) / 0.48));
-  background: var(--gd-widget-control-bg, hsl(var(--secondary) / 0.58));
-  color: hsl(var(--foreground) / 0.82);
-}
-
-.money-section-tab.is-active {
-  border-color: hsl(var(--primary) / 0.46);
-  background: var(--gd-widget-control-active-bg, hsl(var(--primary) / 0.2));
-  color: hsl(var(--foreground) / 0.96);
 }
 
 /* Period filter
@@ -406,8 +343,6 @@
   display: grid;
   gap: var(--gd-space-xs);
   padding: 8px;
-  background: hsl(0 0% 100% / 0.18);
-  border: 1px solid hsl(0 0% 100% / 0.34);
 }
 
 .money-period-buttons {
@@ -432,17 +367,13 @@
   margin-bottom: 4px;
   font-size: 10px;
   font-weight: 850;
-  color: hsl(var(--muted-foreground) / 0.76);
 }
 
 .money-period-custom input {
   width: 100%;
   min-width: 0;
   min-height: 32px;
-  border: 1px solid hsl(0 0% 100% / 0.38);
-  background: hsl(0 0% 100% / 0.26);
   padding: 0 var(--gd-space-sm);
-  color: hsl(var(--foreground) / 0.82);
   font-size: 11px;
   font-weight: 750;
 }
@@ -505,11 +436,6 @@
   display: grid;
   align-content: start;
   gap: var(--gd-widget-section-gap);
-  background:
-    linear-gradient(145deg, hsl(0 0% 100% / 0.48), hsl(0 0% 100% / 0.24));
-  border-color: hsl(0 0% 100% / 0.5);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
 }
 
 .money-section-heading h3 {
@@ -517,13 +443,11 @@
   font-size: 15px;
   font-weight: 900;
   line-height: 1.2;
-  color: hsl(var(--foreground) / 0.88);
 }
 
 .money-section-heading p {
   margin: 3px 0 0;
   font-size: 11px;
-  color: hsl(var(--muted-foreground) / 0.75);
 }
 
 .money-overview-hero {
@@ -549,7 +473,6 @@
   margin: 7px 0 0;
   font-size: 12px;
   font-weight: 750;
-  color: hsl(var(--muted-foreground) / 0.78);
 }
 
 .money-budget-editor {
@@ -561,7 +484,6 @@
   font-style: normal;
   font-size: 10.5px;
   font-weight: 800;
-  color: hsl(var(--muted-foreground) / 0.7);
 }
 
 .money-chart-card {
@@ -608,7 +530,6 @@
   margin-bottom: 5px;
   font-size: 10px;
   font-weight: 850;
-  color: hsl(var(--muted-foreground) / 0.78);
 }
 
 .money-form input,
@@ -623,13 +544,9 @@
   width: 100%;
   min-width: 0;
   min-height: 34px;
-  border: 1px solid hsl(0 0% 100% / 0.38);
-  background: hsl(0 0% 100% / 0.26);
   padding: 0 var(--gd-space-md);
-  color: hsl(var(--foreground) / 0.82);
   font-size: 12px;
   font-weight: 750;
-  outline: none;
 }
 
 .money-form textarea,
@@ -682,7 +599,6 @@
   gap: var(--gd-space-xs);
   font-size: 10.5px;
   font-weight: 850;
-  color: hsl(var(--muted-foreground) / 0.72);
 }
 
 .money-transaction-list {
@@ -699,23 +615,14 @@
   align-items: center;
   gap: var(--gd-space-sm);
   text-align: left;
-  background: hsl(0 0% 100% / 0.2);
-  border: 1px solid hsl(0 0% 100% / 0.3);
 }
 
 .money-transaction-row:hover {
-  background: hsl(0 0% 100% / 0.32);
   transform: translateY(-1px);
 }
 
 .money-transaction-row.is-recurring-projection {
   cursor: default;
-  background:
-    linear-gradient(
-      135deg,
-      hsl(155 70% 92% / 0.42),
-      hsl(0 0% 100% / 0.22)
-    );
 }
 
 .money-transaction-row.is-recurring-projection:hover {
@@ -765,7 +672,6 @@
   font-style: normal;
   font-size: 10px;
   font-weight: 850;
-  color: hsl(var(--primary) / 0.72);
 }
 
 .money-hashtag-filter-row {
@@ -824,22 +730,12 @@
   align-items: center;
   gap: var(--gd-space-sm);
   text-align: left;
-  background: hsl(0 0% 100% / 0.2);
-  border: 1px solid hsl(0 0% 100% / 0.3);
-}
-
-.money-wishlist-card.is-selected {
-  background: hsl(var(--primary) / 0.12);
-  border-color: hsl(var(--primary) / 0.24);
 }
 
 .money-wishlist-image,
 .money-image-empty {
   display: grid;
   place-items: center;
-  background: hsl(0 0% 100% / 0.28);
-  border: 1px solid hsl(0 0% 100% / 0.34);
-  color: hsl(var(--muted-foreground) / 0.72);
 }
 
 .money-wishlist-image {
@@ -875,13 +771,11 @@
   font-size: 10.5px;
   font-style: normal;
   font-weight: 750;
-  color: hsl(var(--muted-foreground) / 0.72);
 }
 
 .money-stars {
   font-size: 11px;
   letter-spacing: 0;
-  color: hsl(43 72% 54%);
 }
 
 .money-image-gallery {
@@ -910,19 +804,10 @@
   display: grid;
   place-items: center;
   padding: 22px;
-  background: hsl(var(--background) / 0.18);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 
 .money-purchase-dialog {
   width: min(420px, 100%);
-  border: 1px solid hsl(0 0% 100% / 0.5);
-  background:
-    linear-gradient(145deg, hsl(0 0% 100% / 0.82), hsl(0 0% 100% / 0.58));
-  box-shadow:
-    0 28px 90px hsl(240 38% 10% / 0.28),
-    inset 0 1px 0 hsl(0 0% 100% / 0.82);
   padding: var(--gd-space-xl);
   display: grid;
   gap: var(--gd-widget-section-gap);
@@ -940,8 +825,6 @@
   grid-template-columns: minmax(0, 1fr) auto auto auto;
   align-items: center;
   gap: var(--gd-space-sm);
-  background: hsl(0 0% 100% / 0.2);
-  border: 1px solid hsl(0 0% 100% / 0.3);
 }
 
 .money-recurring-row div {
@@ -965,7 +848,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 10.5px;
-  color: hsl(var(--muted-foreground) / 0.72);
 }
 
 .money-toggle-label {
@@ -1260,36 +1142,6 @@
    9. Theme-specific readability
 ========================================================= */
 
-html[data-theme="glass-dark"] .money-detail-card,
-body[data-theme="glass-dark"] .money-detail-card,
-html.theme-glass-dark .money-detail-card,
-body.theme-glass-dark .money-detail-card {
-  background:
-    linear-gradient(145deg, rgb(35 42 62 / 0.76), rgb(17 23 38 / 0.64));
-  border-color: rgb(184 202 246 / 0.22);
-}
-
-html[data-theme="glass-dark"] .money-purchase-dialog,
-body[data-theme="glass-dark"] .money-purchase-dialog,
-html.theme-glass-dark .money-purchase-dialog,
-body.theme-glass-dark .money-purchase-dialog {
-  background:
-    linear-gradient(145deg, rgb(31 38 57 / 0.9), rgb(18 24 39 / 0.78));
-  border-color: rgb(184 202 246 / 0.24);
-}
-
-html[data-theme="pixel-desk"] .money-detail-card,
-body[data-theme="pixel-desk"] .money-detail-card,
-html.theme-pixel-desk .money-detail-card,
-body.theme-pixel-desk .money-detail-card,
-html[data-theme="retro"] .money-detail-card,
-body[data-theme="retro"] .money-detail-card,
-html.theme-retro .money-detail-card,
-body.theme-retro .money-detail-card {
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
 /* The full-view portal needs a definite viewport-sized host: size containment
    otherwise collapses the Money card after it leaves its dashboard slot. */
 .money-full-view-layer {
@@ -1323,17 +1175,3 @@ body.theme-retro .money-detail-card {
 
 /* Aurora's wallpaper is dark, so muted Money metadata needs a brighter floor
    in the full-view cards and recurring transaction rows. */
-:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
-  .money-full-view-layer :is(.money-detail-card, .money-transaction-row) {
-  color: #f5f6ff;
-}
-
-:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
-  .money-full-view-layer :is(.money-date-heading, .money-transaction-copy span) {
-  color: #e2e7fa !important;
-}
-
-:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
-  .money-full-view-layer .money-transaction-tags {
-  color: #ff9fbe !important;
-}
