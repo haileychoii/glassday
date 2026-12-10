@@ -60,7 +60,7 @@
 
 .alert-center-title-row strong {
   min-width: 0;
-  font-size: 12px;
+  font-size: var(--gd-widget-text-meta);
   font-weight: 900;
   white-space: nowrap;
   overflow: hidden;
@@ -73,13 +73,13 @@
   padding: 0 7px;
   display: inline-flex;
   align-items: center;
-  font-size: 10px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 850;
 }
 
 .alert-center-content p {
   margin-top: 4px;
-  font-size: 11px;
+  font-size: var(--gd-widget-text-caption);
   line-height: 1.35;
 }
 

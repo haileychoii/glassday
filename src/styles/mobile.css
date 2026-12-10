@@ -1434,19 +1434,19 @@ body:has(.mobile-layout) .tab-action-toast {
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="alerts"] .alert-center-title-row strong {
-    font-size: 10px !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="alerts"] .alert-center-title-row span {
     height: 18px !important;
     max-width: 64px !important;
     padding-inline: 5px !important;
-    font-size: 8px !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="alerts"] .alert-center-content p {
     margin-top: 2px !important;
-    font-size: 9px !important;
+    font-size: var(--gd-widget-text-caption) !important;
     line-height: 1.25 !important;
     display: -webkit-box;
     -webkit-line-clamp: 1;
@@ -3016,7 +3016,7 @@ body:has(.mobile-layout)
     height: 40px !important;
     min-height: 40px !important;
     padding: 0 var(--gd-mobile-space-1) !important;
-    font-size: 11px !important;
+    font-size: var(--gd-widget-text-caption) !important;
     white-space: nowrap !important;
   }
 
@@ -3087,7 +3087,7 @@ body:has(.mobile-layout)
     body:has(.mobile-layout) .timer-floating-window
   ) .timer-widget-layout:not(.is-settings-visible)
     :is(.timer-widget-duration-label, .timer-widget-remaining-label) {
-    font-size: 12px !important;
+    font-size: var(--gd-widget-text-meta) !important;
     line-height: 1.2 !important;
   }
 
@@ -3134,7 +3134,7 @@ body:has(.mobile-layout)
     height: 44px !important;
     min-height: 44px !important;
     padding: 0 var(--gd-mobile-space-2) !important;
-    font-size: 12px !important;
+    font-size: var(--gd-widget-text-meta) !important;
   }
 }
 
@@ -3161,7 +3161,7 @@ body:has(.mobile-layout)
   .mobile-layout [data-widget-id="timer"],
   body:has(.mobile-layout) .timer-floating-window
 ) .timer-widget-time-edit-row input {
-  font-size: 16px;
+  font-size: var(--gd-widget-text-input);
 }
 
 /* 8. 타이머 완료 메시지
@@ -3195,7 +3195,7 @@ body:has(.mobile-layout)
 ) .timer-widget-layout:not(.is-settings-visible)
   .timer-widget-prompt-copy {
   display: block;
-  font-size: 12px;
+  font-size: var(--gd-widget-text-meta);
 }
 
 :is(
@@ -3206,7 +3206,7 @@ body:has(.mobile-layout)
   :is(.timer-widget-primary, .timer-widget-secondary) {
   min-height: 36px;
   height: 36px;
-  font-size: 11px;
+  font-size: var(--gd-widget-text-caption);
 }
 
 /* 9. 기존 FloatingWindow의 모바일 표시
@@ -3331,27 +3331,27 @@ body:has(.mobile-layout)
  */
 /* Journal content details that do not alter the shared frame or header. */
 .mobile-layout .daily-journal-widget .journal-summary-card > span {
-  font-size: 9px;
+  font-size: var(--gd-widget-text-caption);
   line-height: 1.2;
 }
 .mobile-layout .daily-journal-widget .journal-summary-card > strong {
   margin: 0 !important;
-  font-size: 14px;
+  font-size: var(--gd-widget-text-copy);
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 .mobile-layout .daily-journal-widget .journal-score-inline small {
-  font-size: 9px !important;
+  font-size: var(--gd-widget-text-caption) !important;
   font-weight: 650;
   line-height: 1.2;
 }
 .mobile-layout .daily-journal-widget .journal-score-stepper b {
   min-width: 12px;
-  font-size: 11px;
+  font-size: var(--gd-widget-text-caption);
   font-variant-numeric: tabular-nums;
 }
 .mobile-layout .daily-journal-widget .journal-task-item input {
-  font-size: 13px !important;
+  font-size: var(--gd-widget-text-item) !important;
   line-height: 1.3 !important;
 }
 
@@ -3360,7 +3360,7 @@ body:has(.mobile-layout)
   align-items: center !important;
   gap: 6px !important;
   font-weight: 750 !important;
-  font-size: 12px !important;
+  font-size: var(--gd-widget-text-meta) !important;
   line-height: 1.3 !important;
 }
 .mobile-layout .daily-journal-widget .journal-section-title svg {
@@ -3436,7 +3436,7 @@ body:has(.mobile-layout)
 }
 .mobile-layout .daily-journal-widget .journal-date-nav input {
   padding-inline: 3px !important;
-  font-size: 14px;
+  font-size: var(--gd-widget-text-copy);
   text-align: center !important;
 }
 
@@ -3507,7 +3507,7 @@ body:has(.mobile-layout)
   background: var(--journal-panel) !important;
   color: var(--journal-text) !important;
   text-align: left !important;
-  font-size: 12px !important;
+  font-size: var(--gd-widget-text-meta) !important;
   font-weight: 700 !important;
   cursor: pointer;
 }
@@ -3598,20 +3598,20 @@ body:has(.mobile-layout)
 .mobile-layout .daily-journal-widget .journal-section textarea {
   min-height: 76px !important;
   padding: 9px !important;
-  font-size: 13px;
+  font-size: var(--gd-widget-text-item);
   line-height: 1.5 !important;
 }
 .mobile-layout .daily-journal-widget :is(
   .journal-add-row input, .journal-clip-row input, .journal-mood-select
 ) {
   min-height: 40px !important;
-  font-size: 13px;
+  font-size: var(--gd-widget-text-item);
 }
 
 /* F. Keep the date readable on narrow phones without moving it into the title. */
 @media (max-width: 430px) {
   .mobile-layout .daily-journal-widget .journal-date-nav input {
-    font-size: 14px !important;
+    font-size: var(--gd-widget-text-copy) !important;
   }
   .mobile-layout .daily-journal-widget .journal-score-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -4638,7 +4638,7 @@ body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .mo
   }
 
   body:has(.mobile-layout) .study10-floating-window .floating-window-title {
-    font-size: 14px !important;
+    font-size: var(--gd-widget-text-copy) !important;
     line-height: 1.2 !important;
   }
 
@@ -4648,7 +4648,7 @@ body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .mo
     .study10-panel button, .study10-panel input, .study10-panel select,
     .study10-panel textarea
   ) {
-    font-size: 11px !important;
+    font-size: var(--gd-widget-text-caption) !important;
     line-height: 1.35 !important;
   }
 

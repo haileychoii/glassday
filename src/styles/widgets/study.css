@@ -104,13 +104,13 @@
 
 .study10-summary-card > span,
 .study10-summary-card > label {
-  font-size: 10px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 700;
 }
 
 .study10-summary-card > strong {
   overflow: hidden;
-  font-size: 15px;
+  font-size: var(--gd-widget-text-copy);
   font-weight: 750;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -129,12 +129,12 @@
   min-width: 0;
   height: 23px;
   padding: 0 6px;
-  font-size: 11px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 700;
 }
 
 .study10-goal-line strong {
-  font-size: 13px;
+  font-size: var(--gd-widget-text-item);
 }
 
 .study10-progress {
@@ -186,7 +186,7 @@
 
 .study10-today-button {
   padding: 0 10px;
-  font-size: 11px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 700;
 }
 
@@ -203,7 +203,7 @@
 .study10-date-control span {
   min-width: 0;
   overflow: hidden;
-  font-size: 12px;
+  font-size: var(--gd-widget-text-meta);
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -296,14 +296,14 @@
 .study10-subject-tool > span:not(.study10-subject-dot) {
   min-width: 0;
   overflow: hidden;
-  font-size: 11px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 750;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .study10-subject-tool small {
-  font-size: 9px;
+  font-size: var(--gd-widget-text-caption);
   white-space: nowrap;
 }
 
@@ -337,13 +337,13 @@
 }
 
 .study10-timer-copy span {
-  font-size: 9px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 700;
 }
 
 .study10-timer-copy strong {
   font-variant-numeric: tabular-nums;
-  font-size: 14px;
+  font-size: var(--gd-widget-text-copy);
   letter-spacing: 0;
 }
 
@@ -355,7 +355,7 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  font-size: 10px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 750;
 }
 
@@ -392,13 +392,13 @@
 }
 
 .study10-panel-heading span {
-  font-size: 12px;
+  font-size: var(--gd-widget-text-meta);
   font-weight: 780;
 }
 
 .study10-panel-heading small {
   overflow: hidden;
-  font-size: 9px;
+  font-size: var(--gd-widget-text-caption);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -435,7 +435,7 @@
 }
 
 .study10-minute-head span {
-  font-size: 8px;
+  font-size: var(--gd-widget-text-caption);
   text-align: center;
 }
 
@@ -447,7 +447,7 @@
 .study10-hour-label {
   display: flex;
   align-items: center;
-  font-size: 9px;
+  font-size: var(--gd-widget-text-caption);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
 }
@@ -494,7 +494,7 @@
   min-width: 0;
   height: 30px;
   padding: 0 8px;
-  font-size: 10px;
+  font-size: var(--gd-widget-text-caption);
 }
 
 .study10-estimate-input {
@@ -509,7 +509,7 @@
   width: 100%;
   min-width: 0;
   appearance: textfield;
-  font-size: 10px;
+  font-size: var(--gd-widget-text-caption);
 }
 
 .study10-estimate-input input::-webkit-inner-spin-button,
@@ -519,7 +519,7 @@
 }
 
 .study10-estimate-input span {
-  font-size: 9px;
+  font-size: var(--gd-widget-text-caption);
 }
 
 .study10-task-list {
@@ -587,14 +587,14 @@
 }
 
 .study10-task-copy strong {
-  font-size: 10px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 700;
 }
 
 .study10-task-copy small,
 .study10-empty,
 .study10-legacy-note {
-  font-size: 9px;
+  font-size: var(--gd-widget-text-caption);
 }
 
 .study10-empty {
@@ -611,7 +611,7 @@
   margin-top: var(--study10-gap-tight);
   padding: 9px;
   resize: vertical;
-  font-size: 10px;
+  font-size: var(--gd-widget-text-caption);
   line-height: 1.5;
 }
 
@@ -687,13 +687,13 @@
 .study10-subject-dialog-header span,
 .study10-subject-dialog-field > span,
 .study10-subject-total span {
-  font-size: 10px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 750;
 }
 
 .study10-subject-dialog-header strong {
   overflow: hidden;
-  font-size: 16px;
+  font-size: var(--gd-widget-text-input);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -717,7 +717,7 @@
 }
 
 .study10-subject-total strong {
-  font-size: 15px;
+  font-size: var(--gd-widget-text-copy);
   font-variant-numeric: tabular-nums;
 }
 
@@ -760,12 +760,12 @@
 }
 
 .study10-subject-color-field code {
-  font-size: 11px;
+  font-size: var(--gd-widget-text-caption);
 }
 
 .study10-subject-dialog-apply {
   min-height: 38px;
-  font-size: 11px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 800;
 }
 
@@ -814,7 +814,7 @@
   }
 
   .study10-summary-card > strong {
-    font-size: 13px;
+    font-size: var(--gd-widget-text-item);
   }
 
   .study10-subject-tools {
@@ -867,12 +867,12 @@
 
   .study10-summary-card > span,
   .study10-summary-card > label {
-    font-size: 8px;
+    font-size: var(--gd-widget-text-caption);
   }
 
   .study10-summary-card > strong,
   .study10-goal-line strong {
-    font-size: 11px;
+    font-size: var(--gd-widget-text-caption);
   }
 
   .study10-goal-line input {
@@ -888,7 +888,7 @@
     grid-row: auto;
     height: 30px;
     padding-inline: 4px;
-    font-size: 9px;
+    font-size: var(--gd-widget-text-caption);
   }
 
   .study10-subject-tool {

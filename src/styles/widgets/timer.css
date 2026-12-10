@@ -127,7 +127,7 @@
     height: 40px;
     min-height: 40px;
     padding-inline: 4px;
-    font-size: 11px;
+    font-size: var(--gd-widget-text-caption);
     white-space: nowrap;
   }
 
@@ -179,7 +179,7 @@
 
   .timer-widget-layout:not(.is-settings-visible)
     :is(.timer-widget-duration-label, .timer-widget-remaining-label) {
-    font-size: 12px;
+    font-size: var(--gd-widget-text-meta);
     line-height: 1.2;
   }
 
@@ -214,7 +214,7 @@
     height: 44px;
     min-height: 44px;
     padding-inline: var(--gd-space-sm, 8px);
-    font-size: 12px;
+    font-size: var(--gd-widget-text-meta);
   }
 }
 
@@ -374,13 +374,13 @@
 }
 
 .timer-widget-duration-label {
-  font-size: 10px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 850;
 }
 
 .timer-widget-meta,
 .timer-widget-prompt-copy {
-  font-size: 11px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 650;
   line-height: 1.45;
 }
@@ -402,7 +402,7 @@
 
   gap: 6px;
 
-  font-size: 11px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 800;
 }
 
@@ -411,7 +411,7 @@
 ========================================================= */
 
 .timer-widget-settings-title {
-  font-size: 11px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 850;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -428,7 +428,7 @@
 }
 
 .timer-widget-stepper-grid span {
-  font-size: 10px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 800;
 }
 
@@ -456,7 +456,7 @@
 .timer-widget-stepper strong {
   text-align: center;
 
-  font-size: 13px;
+  font-size: var(--gd-widget-text-item);
   font-weight: 850;
 }
 
@@ -483,7 +483,7 @@
 }
 
 .timer-widget-time-popover-title {
-  font-size: 10px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 850;
   line-height: 1;
   letter-spacing: 0.06em;
@@ -510,7 +510,7 @@
   align-items: center;
   justify-content: center;
 
-  font-size: 11px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 850;
 }
 
@@ -522,7 +522,7 @@
 
   text-align: center;
 
-  font-size: 12px;
+  font-size: var(--gd-widget-text-meta);
   font-weight: 850;
 }
 
