@@ -6,10 +6,12 @@
    ============================================================ */
 
 :root {
-  --gd-motion-fast: 140ms;
-  --gd-motion-base: 180ms;
-  --gd-motion-slow: 260ms;
-  --gd-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* 예전 이름 호환용 별칭. 실제 값은 design-tokens.css 의 모션 토큰 하나로 관리한다.
+     (140/180/260ms 처럼 따로 놀던 값을 100/200/300ms 세 단계로 정리) */
+  --gd-motion-fast: var(--gd-duration-instant);
+  --gd-motion-base: var(--gd-duration-quick);
+  --gd-motion-slow: var(--gd-duration-standard);
+  --gd-motion-ease: var(--gd-ease-decelerate);
 }
 
 /* Keep the common card surface calm while making state changes feel deliberate. */

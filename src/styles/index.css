@@ -33,6 +33,9 @@
    전체 앱 공통 여백, 폰트, 기본 디자인 시스템
    ============================================================ */
 
+/* Design tokens: 간격(4pt) / 글자(Apple HIG) / 터치 영역 / 모션 값의 단일 원본.
+   다른 모든 파일이 참조하므로 가장 먼저 불러온다. 설명: docs/design-system.md */
+@import "./design-tokens.css";
 @import "./layout-tokens.css";
 @import "./fonts.css";
 @import "./base.css";
