@@ -29,6 +29,24 @@ export const addDays = (value: string, amount: number) => {
   return toLocalDateInput(date);
 };
 
+/**
+ * Month/Week 그리드용 날짜 파서. MonthCalendar.tsx와 WeekTimeline.tsx가
+ * 똑같은 코드를 각자 갖고 있던 것을 여기 하나로 모았다.
+ * 위의 parseDate와 달리 "YYYY-MM"처럼 월/일이 빠진 값도 1로 채워서
+ * Invalid Date 대신 그 달 1일을 돌려준다(두 컴포넌트의 기존 동작 그대로).
+ */
+export const parseDateParts = (dateString: string) => {
+  const [year, month, day] = dateString.split("-").map(Number);
+  return new Date(year, (month ?? 1) - 1, day ?? 1);
+};
+
+/** parseDateParts 기준으로 날짜를 amount일 이동한 "YYYY-MM-DD". Month/Week 그리드가 쓴다. */
+export const shiftDateParts = (dateString: string, amount: number) => {
+  const date = parseDateParts(dateString);
+  date.setDate(date.getDate() + amount);
+  return toLocalDateInput(date);
+};
+
 export const addMonths = (value: string, amount: number) => {
   const date = parseDate(value);
   date.setMonth(date.getMonth() + amount);

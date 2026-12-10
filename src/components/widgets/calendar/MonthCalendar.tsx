@@ -21,8 +21,16 @@
 import { useMemo, useState } from "react";
 import type { CalendarEvent } from "../../../types/dashboard";
 import { getEventColor } from "../../../constants/colors";
-/* 시간 라벨 공통 함수(calendarUtils.ts). Day/Week 목록, Today Focus와 같은 문구를 쓴다. */
+/* calendarUtils.ts에서 가져오는 것:
+   - 시간 라벨 공통 함수: Day/Week 목록, Today Focus와 같은 문구를 쓴다.
+   - 날짜 계산 helper: 예전엔 이 파일과 WeekTimeline.tsx에 똑같이 복사돼 있었다.
+     호출부를 건드리지 않도록 기존 이름(toDateString 등)으로 alias해서 쓴다. */
 import {
+  toLocalDateInput as toDateString,
+  parseDateParts as parseDate,
+  shiftDateParts as addDays,
+  isMultiDayEvent as isRangeEvent,
+  eventTouchesRange as doesEventOverlapRange,
   formatEventTime,
   formatEventTimeForDate,
 } from "./calendarUtils";
@@ -78,23 +86,6 @@ const MAX_DAY_DOTS = 3;
 
 const pad2 = (value: number) => String(value).padStart(2, "0");
 
-const toDateString = (date: Date) => {
-  return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(
-    date.getDate()
-  )}`;
-};
-
-const parseDate = (dateString: string) => {
-  const [year, month, day] = dateString.split("-").map(Number);
-  return new Date(year, (month ?? 1) - 1, day ?? 1);
-};
-
-const addDays = (dateString: string, amount: number) => {
-  const date = parseDate(dateString);
-  date.setDate(date.getDate() + amount);
-  return toDateString(date);
-};
-
 const getMonthStart = (dateString: string) => {
   const date = parseDate(dateString);
   return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-01`;
@@ -133,18 +124,6 @@ const getCalendarWeeks = (baseDate: string): WeekRow[] => {
      항상 6주를 그리면 다음 달 한 주가 통째로 붙어서 공간만 차지했다.
      달에 따라 4~6주가 되며, 줄 높이는 calendar.css grid가 남은 공간에 맞춰 나눈다. */
   return weeks.filter((week) => week.some((day) => day.isCurrentMonth));
-};
-
-const isRangeEvent = (event: CalendarEvent) => {
-  return event.startDate !== event.endDate;
-};
-
-const doesEventOverlapRange = (
-  event: CalendarEvent,
-  rangeStart: string,
-  rangeEnd: string
-) => {
-  return event.startDate <= rangeEnd && event.endDate >= rangeStart;
 };
 
 const doesSegmentTouchColumn = (segment: RangeSegment, column: number) => {
