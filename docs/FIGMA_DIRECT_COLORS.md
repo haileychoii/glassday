@@ -4,7 +4,7 @@
 
 특정 위젯 상태가 구현과 다를 때에만 CSS 속성/원본값/선택자를 찾아 cascade와 실제 적용 위치를 확인한다. 중복 선언, gradient, shadow 및 덮어쓰인 선언도 포함될 수 있으므로 이 값만 보고 Figma 최종색이라고 판단하지 않는다.
 
-## src/styles/base.css (4)
+## src/styles/foundation/base.css (4)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -13,7 +13,7 @@
 | `background` | `radial-gradient(circle at 10% 6%, hsl(316 100% 94% / 0.72), transparent 34%), radial-gradient(circle at 90% 8%, hsl(204 100% 92% / 0.72), transparent 36%), radial-gradient(circle at 70% 82%, hsl(160 100% 90% / 0.42), transparent 38%), linear-gradient(135deg, hsl(280 72% 97%), hsl(205 82% 96%))` | `.bg-glass-gradient` · [136](../src/styles/base.css#L136) |
 | `color` | `hsl(var(--foreground))` | `.topbar, aside` · [157](../src/styles/base.css#L157) |
 
-## src/styles/command.css (27)
+## src/styles/app/command-palette.css (27)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -45,7 +45,7 @@
 | `color` | `hsl(var(--foreground) / 0.88)` | `.tab-action-toast` · [365](../src/styles/command.css#L365) |
 | `color` | `hsl(var(--primary))` | `.tab-action-toast button` · [373](../src/styles/command.css#L373) |
 
-## src/styles/controls.css (36)
+## src/styles/app/controls.css (36)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -86,7 +86,7 @@
 | `color` | `hsl(var(--foreground) / 0.92)` | `.calendar-view-button.is-active` · [408](../src/styles/controls.css#L408) |
 | `box-shadow` | `0 8px 18px -14px hsl(245 35% 32% / 0.24), inset 0 1px 0 hsl(0 0% 100% / 0.9)` | `.calendar-view-button.is-active` · [410](../src/styles/controls.css#L410) |
 
-## src/styles/dashboard-grid.css (22)
+## src/styles/app/dashboard-grid.css (22)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -113,7 +113,7 @@
 | `background` | `hsl(var(--primary) / 0.92)` | `.dashboard-tab-space.is-editing .react-resizable-handle-nw::after, .dashboard-tab-space.is-editing .react-resizable-handle-ne::after, .dashboard-tab-space.is-editing .react-resizable-handle-sw::after, .dashboard-tab-space.is-editing .react-resizable-handle-se::after` · [830](../src/styles/dashboard-grid.css#L830) |
 | `box-shadow` | `0 1px 5px hsl(var(--foreground) / 0.22)` | `.dashboard-tab-space.is-editing .react-resizable-handle-nw::after, .dashboard-tab-space.is-editing .react-resizable-handle-ne::after, .dashboard-tab-space.is-editing .react-resizable-handle-sw::after, .dashboard-tab-space.is-editing .react-resizable-handle-se::after` · [831](../src/styles/dashboard-grid.css#L831) |
 
-## src/styles/desktop-window.css (4)
+## src/styles/app/desktop-window.css (4)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -122,7 +122,7 @@
 | `background` | `linear-gradient(135deg, rgba(6, 10, 20, 0.18), rgba(6, 10, 20, 0.44)), var(--gd-theme-wallpaper) center / cover no-repeat` | `html.desktop-transparent[data-theme="aurora"] .tauri-app-window` · [90](../src/styles/desktop-window.css#L90) |
 | `background-color` | `hsl(var(--background, 231 32% 8%))` | `html.desktop-transparent[data-theme="aurora"] .tauri-app-window` · [93](../src/styles/desktop-window.css#L93) |
 
-## src/styles/glass-blur-surfaces.css (5)
+## src/styles/themes/app/glass-blur.css (5)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -132,7 +132,7 @@
 | `background` | `hsl(var(--background) / 0.3)` | `.money-full-view-layer::before` · [117](../src/styles/glass-blur-surfaces.css#L117) |
 | `background` | `hsl(var(--background) / 0.76)` | `.money-widget.is-full-view` · [123](../src/styles/glass-blur-surfaces.css#L123) |
 
-## src/styles/layout-modes.css (19)
+## src/styles/app/layout-modes.css (19)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -156,7 +156,7 @@
 | `border` | `1px solid hsl(0 0% 100% / 0.28)` | `.laptop-preview-mode-pill` · [364](../src/styles/layout-modes.css#L364) |
 | `box-shadow` | `0 30px 80px -40px hsl(240 40% 12% / 0.5), 0 12px 36px -18px hsl(240 28% 18% / 0.28)` | `.laptop-preview-window` · [372](../src/styles/layout-modes.css#L372) |
 
-## src/styles/layout.css (26)
+## src/styles/app/app-shell.css (26)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -187,7 +187,7 @@
 | `border` | `1px solid hsl(0 0% 100% / 0.34)` | `.tauri-app-window > .app-shell-surface` · [1348](../src/styles/layout.css#L1348) |
 | `background` | `linear-gradient( 135deg, hsl(0 0% 100% / 0.32), hsl(225 42% 92% / 0.16) )` | `.tauri-app-window > .app-shell-surface` · [1350](../src/styles/layout.css#L1350) |
 
-## src/styles/mobile-shared-layout.css (58)
+## src/styles/widget-frame/mobile-widget-frame.css (58)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -250,7 +250,7 @@
 | `color` | `#fff` | `:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk):has(.mobile-layout) .settings-theme-card.is-active` · [968](../src/styles/mobile-shared-layout.css#L968) |
 | `background` | `#000080` | `:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk):has(.mobile-layout) .settings-theme-card.is-active` · [969](../src/styles/mobile-shared-layout.css#L969) |
 
-## src/styles/mobile.css (181)
+## src/styles/responsive/mobile-app.css (181)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -436,7 +436,7 @@
 | `color` | `hsl(var(--foreground) / 0.86)` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout .mobile-header-actions button` · [5720](../src/styles/mobile.css#L5720) |
 | `box-shadow` | `inset 0 1px 0 rgb(255 255 255 / 0.48)` | `:is(html, body):is( [data-theme="glass-light"], .theme-glass-light, [data-theme="glass-dark"], .theme-glass-dark, [data-theme="aurora"], .theme-aurora ) .mobile-layout .mobile-header-actions button` · [5723](../src/styles/mobile.css#L5723) |
 
-## src/styles/motion-focus-and-accessibility.css (5)
+## src/styles/app/motion-and-focus.css (5)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -446,7 +446,7 @@
 | `box-shadow` | `0 0 0 3px hsl(var(--ring) / 0.18), inset 0 1px 0 hsl(0 0% 100% / 0.62)` | `:where(.glass-button, .icon-button, .control-button, .topbar-action-button):focus-visible` · [107](../src/styles/motion-focus-and-accessibility.css#L107) |
 | `border-color` | `hsl(var(--foreground) / 0.34)` | `.glass-card, .widget-frame` · [120](../src/styles/motion-focus-and-accessibility.css#L120) |
 
-## src/styles/overlays.css (5)
+## src/styles/app/floating-windows.css (5)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -456,7 +456,7 @@
 | `color` | `hsl(var(--foreground) / 0.48)` | `.floating-window-subtitle` · [149](../src/styles/overlays.css#L149) |
 | `background` | `repeating-linear-gradient(135deg, transparent 0 3px, var(--gd-widget-control-color, hsl(var(--muted-foreground) / 0.7)) 3.5px 4.5px)` | `.floating-window-resize-handle::after` · [199](../src/styles/overlays.css#L199) |
 
-## src/styles/react-flow-demo.css (18)
+## src/styles/app/dev-project-map.css (18)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -479,14 +479,14 @@
 | `stroke` | `#8290c9` | `.react-flow-demo .react-flow__edge-path` · [67](../src/styles/react-flow-demo.css#L67) |
 | `color` | `#687386` | `.react-flow-demo__hint` · [68](../src/styles/react-flow-demo.css#L68) |
 
-## src/styles/responsive.css (2)
+## src/styles/responsive/viewport-breakpoints.css (2)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
 | `border-top` | `1px solid hsl(var(--foreground) / 0.08)` | `.topbar-mobile-workspaces` · [384](../src/styles/responsive.css#L384) |
 | `border-top` | `1px solid hsl(var(--foreground) / 0.08)` | `.topbar-mobile-workspaces` · [570](../src/styles/responsive.css#L570) |
 
-## src/styles/shared-layout-and-theme-fixes.css (191)
+## src/styles/fixes/shared-layout-and-theme-fixes.css (191)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -700,7 +700,7 @@
 | `background` | `rgba(7, 11, 22, 0.18)` | `:is(html, body):is([data-theme="aurora"], .theme-aurora) ::-webkit-scrollbar-track` · [134](../src/styles/themes/aurora.css#L134) |
 | `background` | `linear-gradient(180deg, rgba(126, 219, 255, 0.38), rgba(167, 126, 255, 0.42))` | `:is(html, body):is([data-theme="aurora"], .theme-aurora) ::-webkit-scrollbar-thumb` · [137](../src/styles/themes/aurora.css#L137) |
 
-## src/styles/themes/career-surfaces.css (219)
+## src/styles/themes/widgets/career.css (219)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -1067,7 +1067,7 @@
 | `border` | `1px solid rgb(60 60 67 / 0.16)` | `:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-modal-actions > .career-icon-button:last-child` · [774](../src/styles/themes/mac-core.css#L774) |
 | `box-shadow` | `inset 0 1px 0 rgb(255 255 255 / 0.9), 0 8px 18px rgb(20 24 36 / 0.1)` | `:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-modal-actions > .career-icon-button:last-child` · [775](../src/styles/themes/mac-core.css#L775) |
 
-## src/styles/themes/memo-surfaces.css (108)
+## src/styles/themes/widgets/memo.css (108)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -1180,7 +1180,7 @@
 | `background` | `#c0c0c0` | `:is( html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) :is(.memo-floating-window, .memo-window) :is(.floating-window-body, .memo-floating-body)` · [1044](../src/styles/themes/memo-surfaces.css#L1044) |
 | `color` | `#000000` | `:is( html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) :is(.memo-floating-window, .memo-window) :is(.floating-window-body, .memo-floating-body)` · [1045](../src/styles/themes/memo-surfaces.css#L1045) |
 
-## src/styles/themes/money-surfaces.css (79)
+## src/styles/themes/widgets/money.css (79)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -1264,7 +1264,7 @@
 | `background` | `linear-gradient(145deg, rgb(31 38 57 / 0.9), rgb(18 24 39 / 0.78))` | `html[data-theme="glass-dark"] .money-purchase-dialog, body[data-theme="glass-dark"] .money-purchase-dialog, html.theme-glass-dark .money-purchase-dialog, body.theme-glass-dark .money-purchase-dialog` · [310](../src/styles/themes/money-surfaces.css#L310) |
 | `border-color` | `rgb(184 202 246 / 0.24)` | `html[data-theme="glass-dark"] .money-purchase-dialog, body[data-theme="glass-dark"] .money-purchase-dialog, html.theme-glass-dark .money-purchase-dialog, body.theme-glass-dark .money-purchase-dialog` · [312](../src/styles/themes/money-surfaces.css#L312) |
 
-## src/styles/themes/mood-surfaces.css (4)
+## src/styles/themes/widgets/mood.css (4)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -1672,7 +1672,7 @@
 | `color` | `#493740` | `:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro) .career-summary-card strong` · [1677](../src/styles/themes/retro.css#L1677) |
 | `color` | `#806c77` | `:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro) .career-summary-card span` · [1682](../src/styles/themes/retro.css#L1682) |
 
-## src/styles/themes/settings-surfaces.css (110)
+## src/styles/themes/app/settings-dialog.css (110)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -1787,7 +1787,7 @@
 | `border` | `2px solid #4277c3` | `html body .settings-modal-window .settings-theme-card.is-active` · [466](../src/styles/themes/settings-surfaces.css#L466) |
 | `box-shadow` | `inset 0 0 0 1px #4277c3` | `html body .settings-modal-window .settings-theme-card.is-active` · [467](../src/styles/themes/settings-surfaces.css#L467) |
 
-## src/styles/themes/study-surfaces.css (102)
+## src/styles/themes/widgets/study.css (102)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -1894,7 +1894,7 @@
 | `border-bottom-color` | `color-mix(in srgb, var(--study-subject-color, #505050) 36%, #505050 64%)` | `:is( html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .study10-task-row` · [646](../src/styles/themes/study-surfaces.css#L646) |
 | `box-shadow` | `inset 1px 1px 0 color-mix(in srgb, var(--study-subject-color) 16%, #ffffff 84%), inset -1px -1px 0 color-mix(in srgb, var(--study-subject-color) 64%, #505050 36%)` | `:is( html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) :is(.study10-subject-dot, .study10-task-color)` · [662](../src/styles/themes/study-surfaces.css#L662) |
 
-## src/styles/themes/timer-surfaces.css (41)
+## src/styles/themes/widgets/timer.css (41)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -1940,7 +1940,7 @@
 | `border` | `1px solid hsl(var(--primary) / 0.16)` | `.timer-widget-prompt` · [180](../src/styles/themes/timer-surfaces.css#L180) |
 | `background` | `hsl(var(--primary) / 0.08)` | `.timer-widget-prompt` · [182](../src/styles/themes/timer-surfaces.css#L182) |
 
-## src/styles/widget-radius-rules.css (13)
+## src/styles/widget-frame/corner-radius.css (13)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -2542,7 +2542,7 @@
 | `box-shadow` | `inset 0 1px 0 rgb(255 255 255 / 0.1), 0 16px 42px rgb(0 0 0 / 0.24)` | `html[data-theme="aurora"] .career-detail-section, body[data-theme="aurora"] .career-detail-section, html.theme-aurora .career-detail-section, body.theme-aurora .career-detail-section` · [3174](../src/styles/widgets/career.css#L3174) |
 | `color` | `hsl(var(--foreground) / 0.86)` | `.career-status-filter-select` · [3439](../src/styles/widgets/career.css#L3439) |
 
-## src/styles/widgets/detached-widget.css (8)
+## src/styles/app/widget-popout-window.css (8)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -2928,7 +2928,7 @@
 | `background` | `color-mix(in srgb, var(--mood-accent) 18%, #d7dbe3 82%)` | `html[data-theme="mac-core"] .mood-dot, body[data-theme="mac-core"] .mood-dot, html.theme-mac-core .mood-dot, body.theme-mac-core .mood-dot` · [298](../src/styles/widgets/mood.css#L298) |
 | `box-shadow` | `0 0 0 3px color-mix(in srgb, var(--mood-accent) 22%, transparent), 0 8px 18px -12px color-mix(in srgb, var(--mood-accent) 72%, transparent)` | `html[data-theme="mac-core"] .mood-dot-active, body[data-theme="mac-core"] .mood-dot-active, html.theme-mac-core .mood-dot-active, body.theme-mac-core .mood-dot-active` · [306](../src/styles/widgets/mood.css#L306) |
 
-## src/styles/widgets/settings.css (130)
+## src/styles/app/settings-dialog.css (130)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|
@@ -3079,7 +3079,7 @@
 | `color` | `hsl(var(--foreground))` | `.today-focus-empty-memo-action` · [284](../src/styles/widgets/today-focus.css#L284) |
 | `color` | `hsl(var(--foreground))` | `.today-focus-hero, .today-focus-section, .today-focus-block, .today-focus-task` · [326](../src/styles/widgets/today-focus.css#L326) |
 
-## src/styles/widgets/today.css (92)
+## src/styles/widgets/today-focus.css (92)
 
 | CSS 속성 | CSS 원본값 (조사 전용) | 적용 선택자·출처 |
 |---|---|---|

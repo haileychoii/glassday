@@ -95,15 +95,15 @@ WidgetId
 
 | UI 영역 | React 파일 | CSS 파일 | Data / Context | Type | Theme 연결 | Grid 등록 |
 |---|---|---|---|---|---|---|
-| Root | `src/App.tsx` | `base.css`, `responsive.css` | CloudSyncContext, DashboardDataContext | `workspace.ts` | `constants/themes.ts` | - |
-| App Shell | `components/layout/AppShell.tsx` | `layout-modes.css`, `base.css` | local UI state | `DashboardLayoutMode` | 모든 Theme CSS | - |
-| Sidebar | `components/layout/Sidebar.tsx` | `base.css`, `responsive.css`, Theme CSS | useDashboardTabs | DashboardTab | Theme별 sidebar override | - |
-| Topbar | `components/layout/Topbar.tsx` | `controls.css`, `responsive.css`, Theme CSS | layout/edit/settings callback | `DashboardLayoutMode` | Theme별 topbar override | - |
-| Workspace Tabs | `components/layout/WorkspaceTabsNav.tsx` | `responsive.css`, Theme CSS | useDashboardTabs | DashboardTab | icon/theme event | - |
-| Dashboard Grid | `components/grid/DashboardGrid.tsx` | `dashboard-grid.css`, `shared-layout-and-theme-fixes.css` | useDashboardTabs | GridLayoutItem, WidgetId | 공통 surface token | Renderer |
-| Floating Window | `components/common/FloatingWindow.tsx` | `overlays.css` | rect localStorage | FloatingWindowProps | Theme/Widget overrides | - |
-| Glass Card | `components/glass/GlassCard.tsx` | `layout-tokens.css`, `widget-system.css` | props | GlassCardProps | themes/*.css | 모든 Widget |
-| Settings | `components/settings/SettingsModal.tsx` | `layout.css`, `widgets/settings.css` | CloudSyncContext, backup/fonts/themes | ThemeId | 모든 Theme preview/override | - |
+| Root | `src/App.tsx` | `foundation/base.css`, `responsive/viewport-breakpoints.css` | CloudSyncContext, DashboardDataContext | `workspace.ts` | `constants/themes.ts` | - |
+| App Shell | `components/layout/AppShell.tsx` | `app/layout-modes.css`, `foundation/base.css` | local UI state | `DashboardLayoutMode` | 모든 Theme CSS | - |
+| Sidebar | `components/layout/Sidebar.tsx` | `foundation/base.css`, `responsive/viewport-breakpoints.css`, Theme CSS | useDashboardTabs | DashboardTab | Theme별 sidebar override | - |
+| Topbar | `components/layout/Topbar.tsx` | `app/controls.css`, `responsive/viewport-breakpoints.css`, Theme CSS | layout/edit/settings callback | `DashboardLayoutMode` | Theme별 topbar override | - |
+| Workspace Tabs | `components/layout/WorkspaceTabsNav.tsx` | `responsive/viewport-breakpoints.css`, Theme CSS | useDashboardTabs | DashboardTab | icon/theme event | - |
+| Dashboard Grid | `components/grid/DashboardGrid.tsx` | `app/dashboard-grid.css`, `fixes/shared-layout-and-theme-fixes.css` | useDashboardTabs | GridLayoutItem, WidgetId | 공통 surface token | Renderer |
+| Floating Window | `components/common/FloatingWindow.tsx` | `app/floating-windows.css` | rect localStorage | FloatingWindowProps | Theme/Widget overrides | - |
+| Glass Card | `components/glass/GlassCard.tsx` | `foundation/layout-tokens.css`, `widget-frame/widget-frame.css` | props | GlassCardProps | themes/*.css | 모든 Widget |
+| Settings | `components/settings/SettingsModal.tsx` | `app/app-shell.css`, `app/settings-dialog.css` | CloudSyncContext, backup/fonts/themes | ThemeId | 모든 Theme preview/override | - |
 | Today Focus | `components/widgets/TodayFocusWidget.tsx` | `widgets/today-focus.css` | DashboardDataContext, local tasks, Memo preview | local types | Theme surface | `today` |
 | Alert Center | `components/widgets/AlertCenterWidget.tsx` | `widgets/alert-center.css` | localStorage readers, studyUtils | local AlertItem | tone + Theme | `alerts` |
 | Calendar | `components/widgets/CalendarWidget.tsx` | `widgets/calendar.css` | DashboardDataContext | `dashboard.ts` | event color + Theme | `calendar` |
@@ -154,7 +154,7 @@ selector를 재사용한 뒤 `aurora.css`에서 surface를 재정의한다.
 - App surface: `--gd-app-bg`, `--gd-app-border`, `--gd-app-shadow`, `--gd-app-filter`
 - Widget surface: `--gd-surface-bg`, `--gd-surface-border`, `--gd-surface-shadow`, `--gd-surface-filter`
 - Inner/control surface: `--gd-inner-bg`, `--gd-inner-border`, `--gd-control-*`
-- Spacing: `--gd-space-*`, Widget Frame aliases in `layout-tokens.css`
+- Spacing: `--gd-space-*`, Widget Frame aliases in `foundation/layout-tokens.css`
 
 Theme 색을 바꿀 때 layout CSS의 `padding`, `gap`, Grid 좌표를 함께 수정하지 않는다.
 
@@ -232,24 +232,24 @@ Wide/Laptop mode, active tab, Grid layout, theme은 cloud restore 대상에서 �
 
 `src/styles/index.css`의 import 순서는 다음과 같다.
 
-1. `layout-tokens.css`, `fonts.css`, `base.css`
-2. `layout.css`, `layout-modes.css`, `controls.css`, `dashboard-grid.css`, `overlays.css`
+1. `foundation/layout-tokens.css`, `foundation/fonts.css`, `foundation/base.css`
+2. `app/app-shell.css`, `app/layout-modes.css`, `app/controls.css`, `app/dashboard-grid.css`, `app/floating-windows.css`
 3. 활성 Theme CSS + `themes/*.css`
 4. Widget CSS
-5. `responsive.css`, `shared-layout-and-theme-fixes.css`
+5. `responsive/viewport-breakpoints.css`, `fixes/shared-layout-and-theme-fixes.css`
 
 ### CSS 책임 경계
 
-- `layout-tokens.css`: 공통 spacing/geometry CSS custom properties
-- `base.css`: global reset and fallback app-shell surface
-- `widget-system.css`: one shared desktop Widget Frame geometry and typography layer
-- `layout-modes.css`: Wide/Laptop shell density
-- `dashboard-grid.css`: drag/resize/edit state
-- `overlays.css`: 공통 Floating Window layer/shell
+- `foundation/layout-tokens.css`: 공통 spacing/geometry CSS custom properties
+- `foundation/base.css`: global reset and fallback app-shell surface
+- `widget-frame/widget-frame.css`: one shared desktop Widget Frame geometry and typography layer
+- `app/layout-modes.css`: Wide/Laptop shell density
+- `app/dashboard-grid.css`: drag/resize/edit state
+- `app/floating-windows.css`: 공통 Floating Window layer/shell
 - `themes/*.css`: color, material, shadow, blur, theme-specific shape
 - `widgets/*.css`: 각 Widget 본문 내부 구성과 container query
-- `responsive.css`: viewport 기준 App shell/mobile 구조
-- `shared-layout-and-theme-fixes.css`: 마지막 safety guard; 신규 디자인을 두는 파일이 아님
+- `responsive/viewport-breakpoints.css`: viewport 기준 App shell/mobile 구조
+- `fixes/shared-layout-and-theme-fixes.css`: 마지막 safety guard; 신규 디자인을 두는 파일이 아님
 
 ## 7. 영향 범위 가이드
 
@@ -286,7 +286,7 @@ Wide/Laptop mode, active tab, Grid layout, theme은 cloud restore 대상에서 �
 
 ### Floating Window 스타일을 바꿀 때
 
-1. 공통 shell이면 `common/FloatingWindow.tsx` + `overlays.css`
+1. 공통 shell이면 `common/FloatingWindow.tsx` + `app/floating-windows.css`
 2. Widget body면 해당 Widget CSS
 3. Career/Settings는 custom portal 구현인지 별도 확인
 4. Theme별 background/blur/border override 확인
@@ -303,8 +303,8 @@ Wide/Laptop mode, active tab, Grid layout, theme은 cloud restore 대상에서 �
 
 ### 모바일/App shell을 변경할 때
 
-1. `responsive.css`의 viewport breakpoint
-2. `layout-modes.css`의 Laptop frame token과 혼동하지 않는다.
+1. `responsive/viewport-breakpoints.css`의 viewport breakpoint
+2. `app/layout-modes.css`의 Laptop frame token과 혼동하지 않는다.
 3. Sidebar/Topbar/WorkspaceTabsNav DOM 구조
 4. Widget 내부 변화는 해당 container query에서 처리한다.
 

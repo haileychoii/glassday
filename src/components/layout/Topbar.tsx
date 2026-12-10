@@ -12,9 +12,9 @@
  * - Title과 Actions 사이의 빈 공간을 Window Drag Region으로 사용한다.
  *
  * 스타일 연결:
- * - src/styles/layout.css
- * - src/styles/layout-modes.css
- * - src/styles/responsive.css
+ * - src/styles/app/app-shell.css
+ * - src/styles/app/layout-modes.css
+ * - src/styles/responsive/viewport-breakpoints.css
  * ============================================================
  */
 

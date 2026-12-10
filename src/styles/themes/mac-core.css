@@ -9,7 +9,7 @@
 /* =========================================================
    MAC CORE THEME
    Purpose: make Glassday feel like a native macOS utility window.
-   Keep layout geometry in layout.css / dashboard-grid.css.
+   Keep layout geometry in app/app-shell.css / app/dashboard-grid.css.
    Keep this file focused on material, hierarchy, color, shadow, and type.
 ========================================================= */
 

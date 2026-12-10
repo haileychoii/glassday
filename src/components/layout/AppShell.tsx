@@ -22,11 +22,11 @@
  *       └─ DashboardGrid.tsx
  *
  * [연결 CSS]
- * - layout.css
- * - layout-modes.css
- * - responsive.css
- * - shared-layout-and-theme-fixes.css
- * - desktop-window.css
+ * - app/app-shell.css
+ * - app/layout-modes.css
+ * - responsive/viewport-breakpoints.css
+ * - fixes/shared-layout-and-theme-fixes.css
+ * - app/desktop-window.css
  *
  * [Figma Mapping]
  * - Application Shell
@@ -204,7 +204,7 @@ export const AppShell = ({
 
      Tauri에서만 투명한 WebView 배경을 사용한다.
 
-     연결: desktop-window.css
+     연결: app/desktop-window.css
      ---------------------------------------------------------- */
 
   useEffect(() => {
@@ -532,8 +532,8 @@ export const AppShell = ({
      웹 전용 Preview Frame을 사용하지 않는다.
      Glassday Surface가 Window 전체를 채운다.
 
-     외곽 모서리: desktop-window.css / lib.rs
-     내부 레이아웃: layout.css / shared-layout-and-theme-fixes.css
+     외곽 모서리: app/desktop-window.css / lib.rs
+     내부 레이아웃: app/app-shell.css / fixes/shared-layout-and-theme-fixes.css
      ========================================================== */
 
   if (isTauriApp) {

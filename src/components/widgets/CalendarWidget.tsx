@@ -383,7 +383,7 @@ export const CalendarWidget = () => {
               </button>
 
               {/* 앞뒤 이동 버튼(calendar-nav-button)은 32px이라 gd-hit-target으로
-                  터치 기기에서 44px 터치 영역을 확보한다(design-tokens.css). */}
+                  터치 기기에서 44px 터치 영역을 확보한다(foundation/design-tokens.css). */}
               {/* 날짜 선택 input은 Day / Week / Month 모든 보기에서 같은 자리에 둔다.
                   예전에는 Week 보기에서만 이 자리가 "Dec 7 – Dec 13, 2026" 텍스트로
                   바뀌어서 보기 전환 때마다 툴바 폭과 모양이 흔들렸다.
@@ -460,7 +460,7 @@ export const CalendarWidget = () => {
                        세 번 반복되었다.
               - Week : "Dec 7 – Dec 13, 2026". date input은 선택한 하루만 보여 주므로
                        이번 주 범위는 여기서 알려 준다.
-              - Month: calendar.css / mobile.css 규칙이 원래 숨긴다(월 그리드가 범위 자체). */}
+              - Month: calendar.css / responsive/mobile-app.css 규칙이 원래 숨긴다(월 그리드가 범위 자체). */}
           {view !== "day" && (
             <div className="calendar-current-label" aria-live="polite">
               {formatHeaderLabel(selectedDate, view)}

@@ -1,13 +1,13 @@
 # Glassday Design System
 
 The rules every widget and theme follows. All the values live in
-`src/styles/design-tokens.css`. This document explains when to use each one.
+`src/styles/foundation/design-tokens.css`. This document explains when to use each one.
 
 It's based on Apple's Human Interface Guidelines (HIG), adapted for a dense
 dashboard of widgets.
 
 > One rule above the rest: **don't write a new px value.** If no token fits,
-> add one to `design-tokens.css` first, then use it.
+> add one to `foundation/design-tokens.css` first, then use it.
 
 ---
 
@@ -15,8 +15,8 @@ dashboard of widgets.
 
 | What | File |
 |---|---|
-| Colour, background, border, shadow, blur | `src/styles/themes/<widget>-surfaces.css` (and the theme files) |
-| Widget frame: outer padding, header, title size | Shared: `widget-system.css` + `layout-tokens.css` (desktop), `mobile-shared-layout.css` (phone) |
+| Colour, background, border, shadow, blur | `src/styles/themes/widgets/<widget>.css` (same file name as `widgets/<widget>.css`); theme palettes in `src/styles/themes/<theme>.css` |
+| Widget frame: outer padding, header, title size | Shared: `widget-frame/widget-frame.css` + `foundation/layout-tokens.css` (desktop), `widget-frame/mobile-widget-frame.css` (phone) |
 | Widget contents: layout of what's inside the frame | `src/styles/widgets/<widget>.css` |
 
 A widget CSS file should never set a colour or its own frame padding.
@@ -95,7 +95,7 @@ color: hsl(var(--foreground) / var(--gd-label-tertiary));  /* placeholders, disa
 | `--gd-ease-standard` | — | Changing state in place |
 
 - If the OS "Reduce Motion" setting is on, every animation drops to 0.01ms
-  (`motion-focus-and-accessibility.css`).
+  (`app/motion-and-focus.css`).
 - Animation has to have a purpose: show a state change or where something came from. No decorative motion.
 
 ## 6. Icons
@@ -126,8 +126,8 @@ Themes only change token *values*. They don't rewrite component rules.
 | Today Focus widget | ✅ Type, spacing, hit targets, icons |
 | Calendar widget (Day / Week / Month) | ✅ Type, spacing, hit targets |
 | Sync indicator (Saved/Local) | ✅ Motion tokens |
-| Career widget + detail window | ✅ Type, spacing, label levels, hit targets; colours in `themes/career-surfaces.css` |
-| Money widget + pop-out | ✅ Type, spacing, label levels, hit targets; colours in `themes/money-surfaces.css` |
-| Memo widget | ✅ Type, spacing, label levels; colours in `themes/memo-surfaces.css` |
+| Career widget + detail window | ✅ Type, spacing, label levels, hit targets; colours in `themes/widgets/career.css` |
+| Money widget + pop-out | ✅ Type, spacing, label levels, hit targets; colours in `themes/widgets/money.css` |
+| Memo widget | ✅ Type, spacing, label levels; colours in `themes/widgets/memo.css` |
 | Study / Journal / Habit / Timer | ⏳ Still using px values, colours still in widget CSS |
 | Global `--gd-space-xs/md` half steps | ⏳ Snap to the 4pt grid once all widgets are migrated |

@@ -6,7 +6,7 @@
    ============================================================ */
 
 :root {
-  /* 예전 이름 호환용 별칭. 실제 값은 design-tokens.css 의 모션 토큰 하나로 관리한다.
+  /* 예전 이름 호환용 별칭. 실제 값은 foundation/design-tokens.css 의 모션 토큰 하나로 관리한다.
      (140/180/260ms 처럼 따로 놀던 값을 100/200/300ms 세 단계로 정리) */
   --gd-motion-fast: var(--gd-duration-instant);
   --gd-motion-base: var(--gd-duration-quick);

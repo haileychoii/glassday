@@ -24,10 +24,10 @@
  *       └─ useDashboardTabs.ts
  *
  * [관련 CSS]
- * - dashboard-grid.css
- * - layout-modes.css
- * - responsive.css
- * - shared-layout-and-theme-fixes.css
+ * - app/dashboard-grid.css
+ * - app/layout-modes.css
+ * - responsive/viewport-breakpoints.css
+ * - fixes/shared-layout-and-theme-fixes.css
  *
  * [Grid 규칙]
  * - 모든 desktop Breakpoint는 같은 12-column 좌표계
@@ -118,10 +118,10 @@ const BREAKPOINTS = {
 /*
  * React Grid Layout geometry / Grid 라이브러리에 필요한 수치 설정:
  * - rowHeight: layout mode별 세로 셀 높이. 저장된 y/h 좌표의 실제 픽셀 크기를 정한다.
- * - `--gd-widget-outer-gap` in layout-tokens.css: shared card-to-card gap.
+ * - `--gd-widget-outer-gap` in foundation/layout-tokens.css: shared card-to-card gap.
  *
  * React Grid Layout은 margin을 숫자 prop으로 요구한다. CSS의 공통 spacing token을
- * 읽어 숫자로 넘기므로 간격의 원본은 layout-tokens.css 한 곳에 둔다.
+ * 읽어 숫자로 넘기므로 간격의 원본은 foundation/layout-tokens.css 한 곳에 둔다.
  */
 const readDashboardWidgetGap = (): number => {
   const token = getComputedStyle(document.documentElement)
@@ -153,7 +153,7 @@ const GRID_SETTINGS = {
    * The CSS token is passed below as React Grid Layout's two-axis `margin` prop.
    * This distance is outside each `.glass-card`; do not change a widget's
    * body padding to move cards farther apart. Change `--gd-widget-outer-gap`
-   * in layout-tokens.css to update the shared card gap; `rowHeight` remains
+   * in foundation/layout-tokens.css to update the shared card gap; `rowHeight` remains
    * a layout engine measurement, not visual widget padding.
    */
   wide: {
@@ -1915,7 +1915,7 @@ const DashboardCanvas = ({
   /* ----------------------------------------------------------
      M. CSS GRID VARIABLES
 
-     연결: src/styles/dashboard-grid.css
+     연결: src/styles/app/dashboard-grid.css
 
      Grid의 실제 숫자와 CSS 배경 격자가
      서로 일치하도록 CSS 변수로 전달한다.

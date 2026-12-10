@@ -12,8 +12,8 @@
  * - Edit 상태에서는 Custom Workspace 추가 버튼이 나타난다.
  *
  * 스타일 연결:
- * - Base: `src/styles/layout.css`
- * - Mode: `src/styles/layout-modes.css`, `src/styles/responsive.css`
+ * - Base: `src/styles/app/app-shell.css`
+ * - Mode: `src/styles/app/layout-modes.css`, `src/styles/responsive/viewport-breakpoints.css`
  * - Theme override: `src/styles/themes/*.css`
  *
  * Figma 구조:

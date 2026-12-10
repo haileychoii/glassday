@@ -3,7 +3,7 @@
 
    연결: AppShell, Topbar, Sidebar, mobile WorkspaceTabsNav 및 공통 Widget safety.
    이 파일은 브라우저 viewport 때문에 App shell 구조가 바뀌는 규칙만 담당한다.
-   Laptop mode 내부 density는 layout-modes.css token을 먼저 확인하고,
+   Laptop mode 내부 density는 app/layout-modes.css token을 먼저 확인하고,
    Widget 자체 width/height 대응은 widgets/*.css의 container query를 확인한다.
 
    Figma Variant:

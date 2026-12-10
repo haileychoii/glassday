@@ -15,9 +15,9 @@
    이 파일이 맡는 일:
    - fallback palette, shared radius/font, document reset, basic controls
    - app shell fallback surface and shared scrollbar behavior
-   - 위젯 프레임 치수·타이포그래피는 widget-system.css 한 곳에서 관리한다.
+   - 위젯 프레임 치수·타이포그래피는 widget-frame/widget-frame.css 한 곳에서 관리한다.
 
-   Tauri 전용 창 배치와 투명 배경은 layout.css / desktop-window.css에서 관리한다.
+   Tauri 전용 창 배치와 투명 배경은 app/app-shell.css / desktop-window.css에서 관리한다.
    ============================================================ */
 
 :root {
@@ -105,7 +105,7 @@ body {
 
 /* Mobile browser baseline belongs with the document reset, not inside the
    Mac Core theme. These platform defaults apply only while the mobile app
-   shell is mounted; mobile.css still owns its page/header/navigation layout. */
+   shell is mounted; responsive/mobile-app.css still owns its page/header/navigation layout. */
 html:has(.mobile-layout),
 body:has(.mobile-layout) {
   -webkit-text-size-adjust: 100%;

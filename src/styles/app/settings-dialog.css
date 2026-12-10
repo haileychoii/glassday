@@ -1,7 +1,7 @@
 /* ============================================================
    [Figma Mapping] Settings Floating Window Surface
    TSX: src/components/settings/SettingsModal.tsx
-   Structural size/section grid는 layout.css, portal layer는 overlays.css와 연결된다.
+   Structural size/section grid는 app/app-shell.css, portal layer는 overlays.css와 연결된다.
    이 파일은 backdrop/window surface, Theme Card, action/sync/auth state를 보완한다.
    Frames: Fixed Title Bar + Scroll Body + repeated Settings Card.
    Theme files may change only visual surfaces (color, border, radius, shadow, blur).

@@ -1,7 +1,7 @@
 /**
  * [Figma Mapping] Mobile Web / Header + Scroll Area + Bottom Navigation
  * App owns actions/providers; this shell only arranges their entry points.
- * Styles: styles/mobile.css. / 모바일 웹 전용이며 Tauri에는 렌더링하지 않습니다.
+ * Styles: styles/responsive/mobile-app.css. / 모바일 웹 전용이며 Tauri에는 렌더링하지 않습니다.
  */
 import { Check, Inbox, Pencil, Search, Settings, Trash2 } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";

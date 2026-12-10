@@ -15,8 +15,8 @@
  * - types/journal.ts
  * - widgets/journal/journalUtils.ts
  * - styles/widgets/journal.css
- * - styles/mobile.css
- * - styles/mobile.css
+ * - styles/responsive/mobile-app.css
+ * - styles/responsive/mobile-app.css
  *
  * [기능]
  * 1. 날짜별 Journal 불러오기 및 저장

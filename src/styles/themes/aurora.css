@@ -51,7 +51,7 @@
       rgba(38, 59, 118, 0.68)
     );
 
-  /* Semantic aliases used by base.css and widget-system.css. Every widget,
+  /* Semantic aliases used by foundation/base.css and widget-frame/widget-frame.css. Every widget,
      including Today Focus, resolves to the same app/card/panel/control roles.
      / 앱·위젯 종류와 관계없이 공통 역할별 재질 토큰을 사용합니다. */
   --gd-app-bg: var(--aurora-shell-bg);

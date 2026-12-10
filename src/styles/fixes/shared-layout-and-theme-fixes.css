@@ -1,7 +1,7 @@
 /* ============================================================
    Shared Layout and Theme Fixes — 마지막 공통 보정 레이어
 
-   연결: index.css에서 responsive.css 뒤, widget-system.css 앞에 로드한다.
+   연결: index.css에서 responsive/viewport-breakpoints.css 뒤, widget-frame/widget-frame.css 앞에 로드한다.
    이 파일은 공통 grid/scroll 안전 규칙, Laptop 미리보기 레이아웃 보정,
    그리고 기존 Pixel Desk·Mac Core 등 테마의 마감 보정을 포함한다.
    섹션 번호와 주석으로 대상 화면/테마를 구분한다.

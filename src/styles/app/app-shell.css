@@ -1,7 +1,7 @@
 
 /* ============================================================
    GLASSDAY — APP LAYOUT
-   파일: src/styles/layout.css
+   파일: src/styles/app/app-shell.css
    ============================================================
 
    [연결 컴포넌트]
@@ -1182,8 +1182,8 @@ aside .sidebar-workspace-list {
    연결:
    - AppShell.tsx
    - DashboardGrid.tsx
-   - desktop-window.css
-   - layout-modes.css
+   - app/desktop-window.css
+   - app/layout-modes.css
 
    구조:
    .tauri-app-window

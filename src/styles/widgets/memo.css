@@ -5,7 +5,7 @@
    Variants: List Popover / Inline List / Hidden List / Window Mode / Editing.
    Root는 container-type:size이며 Widget 자체 width/height로 presentation을 바꾼다.
    .memo-editor가 rich text의 Scroll Container이고 paper color/font는 per-note data다.
-   Floating base는 overlays.css, theme surface는 themes/*.css와 함께 확인한다.
+   Floating base는 app/floating-windows.css, theme surface는 themes/*.css와 함께 확인한다.
    ============================================================ */
 /* =========================================================
    MEMO
@@ -1288,7 +1288,7 @@
 
 /* =========================================================
    29. LATE COMPACT GUARDS
-   These rules used to live in shared-layout-and-theme-fixes.css.
+   These rules used to live in fixes/shared-layout-and-theme-fixes.css.
    Keep them here so memo-specific responsive behavior is readable in one file.
    ========================================================= */
 

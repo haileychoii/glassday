@@ -4,7 +4,7 @@
 
    연결 파일:
    - AppShell.tsx
-   - layout.css
+   - app/app-shell.css
    - src-tauri/src/lib.rs
    - src/lib/nativeGlassEffect.ts
 
@@ -139,7 +139,7 @@ html.desktop-transparent[data-theme]:not([data-theme="pixel-desk"])
 /* 06. Tauri host density
 
    Window-specific shell/control sizing belongs beside the native window host.
-   Widget frame title and subtitle remain owned by widget-system.css; this
+   Widget frame title and subtitle remain owned by widget-frame/widget-frame.css; this
    keeps only Tauri's host scale for shell controls and inner content labels.
 */
 

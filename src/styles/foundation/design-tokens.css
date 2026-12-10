@@ -7,7 +7,7 @@
    전체 규칙과 사용 예시는 docs/design-system.md 에 정리했다.
 
    로드 순서: src/styles/index.css 에서 가장 먼저 @import 된다.
-   → layout-tokens.css(위젯 프레임 크기), themes/*.css(색/모서리/폰트),
+   → foundation/layout-tokens.css(위젯 프레임 크기), themes/*.css(색/모서리/폰트),
      widgets/*.css(각 위젯) 가 모두 이 값을 참조할 수 있다.
 
    기준: Apple Human Interface Guidelines(HIG)
@@ -18,10 +18,10 @@
    - Color      : label / secondaryLabel / tertiaryLabel 처럼 "강조 단계"를 투명도로 표현한다.
                   실제 색(hue)은 테마 파일이 정한다.
    - Motion     : 짧고 목적 있는 전환, "동작 줄이기" 설정을 존중한다
-                  (motion-focus-and-accessibility.css 의 prefers-reduced-motion 블록).
+                  (app/motion-and-focus.css 의 prefers-reduced-motion 블록).
 
    테마별 예외는 이 파일 맨 아래에서 토큰 값만 바꾼다(규칙을 새로 만들지 않는다).
-   - Pixel Desk: 모든 모서리 0(widget-radius-rules.css / themes/pixel.css 가 담당),
+   - Pixel Desk: 모든 모서리 0(widget-frame/corner-radius.css / themes/pixel.css 가 담당),
                  Mona12 비트맵 폰트는 12px 격자에서 가장 선명하므로 작은 글자 단계를 12px로 맞춘다.
    ============================================================ */
 
@@ -104,7 +104,7 @@
        standard    iOS 기본 ease-in-out 에 가까운 곡선
        decelerate  화면에 들어올 때 (빠르게 시작해 부드럽게 멈춤)
        accelerate  화면에서 나갈 때
-     "동작 줄이기" 설정 시 motion-focus-and-accessibility.css 가 전부 0.01ms 로 바꾼다. */
+     "동작 줄이기" 설정 시 app/motion-and-focus.css 가 전부 0.01ms 로 바꾼다. */
   --gd-duration-instant: 100ms;
   --gd-duration-quick: 200ms;
   --gd-duration-standard: 300ms;

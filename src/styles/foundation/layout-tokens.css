@@ -81,8 +81,8 @@
      크기를 바꾸고 싶으면 위젯 파일이 아니라 여기 값 하나를 바꾸면
      모든 위젯이 함께 바뀐다.
 
-     값은 design-tokens.css 의 HIG 텍스트 스타일을 가리킨다.
-     Pixel Desk 테마는 design-tokens.css 맨 아래에서 11/12/13px 단계를
+     값은 foundation/design-tokens.css 의 HIG 텍스트 스타일을 가리킨다.
+     Pixel Desk 테마는 foundation/design-tokens.css 맨 아래에서 11/12/13px 단계를
      12px로 모으므로, 여기 단계도 자동으로 따라간다.
 
      단계        값(px)  HIG 원본      어디에 쓰나 (모든 위젯 공통)
@@ -178,7 +178,7 @@
   --gd-mobile-space-4: 16px;
   --gd-mobile-widget-gap: var(--gd-mobile-space-2);
   --gd-mobile-widget-inset: clamp(12px, 3vw, 16px);
-  /* These are the shared aliases consumed by mobile-shared-layout.css. Keep their
+  /* These are the shared aliases consumed by widget-frame/mobile-widget-frame.css. Keep their
      source values here so the final mobile frame never points at an undefined
      custom property. */
   --gd-mobile-content-gap: var(--gd-mobile-space-2);

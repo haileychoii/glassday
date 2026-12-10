@@ -64,7 +64,7 @@
 
 /* Memo's detached writing window is a normal utility window, not a glass
    overlay. Keep the dashboard and the memo contents crisp; Settings keeps its
-   own modal blur in settings-surfaces.css. The memo uses the active theme's
+   own modal blur in themes/app/settings-dialog.css. The memo uses the active theme's
    surface tokens for its frame, titlebar, and inset panels. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   .memo-floating-window {

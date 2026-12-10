@@ -10,7 +10,7 @@
   /* Secondary labels need enough contrast to survive the light glass layers. */
   --muted-foreground: 248 18% 40%;
 
-  /* Shared semantic materials; base.css/widget-system.css apply these roles
+  /* Shared semantic materials; foundation/base.css/widget-system.css apply these roles
      uniformly to shell, every widget frame, inner panels, and controls. */
   /* Keep the color character in the page background. Shell and widget layers
      use quieter, repeatable surfaces so content determines the hierarchy. */

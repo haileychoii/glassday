@@ -10,12 +10,12 @@
  * 연결:
  * - Parent/Open state: src/App.tsx
  * - Theme: src/constants/themes.ts + src/styles/themes/*.css
- * - Fonts: src/constants/fonts.ts + src/styles/fonts.css
+ * - Fonts: src/constants/fonts.ts + src/styles/foundation/fonts.css
  * - Scrollbar: src/constants/uiPreferences.ts
  * - Mobile tab labels: src/constants/uiPreferences.ts → mobile-navigation-label CSS
  * - Backup/Reset: src/utils/backup.ts
  * - Auth/Cloud: src/context/CloudSyncContext.tsx
- * - Style: src/styles/widgets/settings.css, overlays.css, theme overrides
+ * - Style: src/styles/app/settings-dialog.css, app/floating-windows.css, theme overrides
  *
  * Figma 구조:
  * - Floating Window, Draggable Title Bar, Scroll Body

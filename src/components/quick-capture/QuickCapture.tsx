@@ -10,7 +10,7 @@
  * Connections:
  * - Host: src/App.tsx
  * - Persistence: src/lib/quickCapture.ts
- * - Style: src/styles/command.css
+ * - Style: src/styles/app/command-palette.css
  *
  * UX:
  * - Default capture goes to Inbox.

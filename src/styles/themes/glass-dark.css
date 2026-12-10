@@ -8,7 +8,7 @@
 
 :is(html, body):is([data-theme="glass-dark"], .theme-glass-dark) {
   /* Keep text-bearing semantic colors explicit here instead of inheriting the
-     light-theme card/input defaults from base.css. This fixes dark labels,
+     light-theme card/input defaults from foundation/base.css. This fixes dark labels,
      fields, and secondary panels across widgets from one palette. */
   --background: 225 28% 7%;
   --foreground: 218 36% 97%;

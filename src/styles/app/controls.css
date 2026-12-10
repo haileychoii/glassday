@@ -266,7 +266,7 @@ textarea {
 
 /* =========================================================
    5. Topbar action button sizing
-   Layout position is handled in layout.css / shared-layout-and-theme-fixes.css
+   Layout position is handled in app/app-shell.css / fixes/shared-layout-and-theme-fixes.css
 ========================================================= */
 
 .topbar-action-button {

@@ -1704,7 +1704,7 @@ body:has(.mobile-layout) .calendar-floating-window button:focus-visible {
 
 /* ============================================================================
  * GLASSDAY — MOBILE CAREER / FULL REPLACEMENT
- * File: src/styles/mobile.css
+ * File: src/styles/responsive/mobile-app.css
  *
  * Components:
  *   MobileDashboard.tsx -> WidgetSlot.tsx -> CareerWidget.tsx
@@ -1837,7 +1837,7 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
  * ============================================================================
  *
  * 파일 위치:
- * src/styles/mobile.css
+ * src/styles/responsive/mobile-app.css
  *
  * 연결 구조:
  *
@@ -1849,8 +1849,8 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
  *
  * 관련 스타일:
  * - src/styles/widgets/memo.css : PC/모바일 공용 기본 디자인
- * - src/styles/overlays.css     : 공용 FloatingWindow
- * - src/styles/mobile.css       : 모바일 대시보드 레이아웃
+ * - src/styles/app/floating-windows.css     : 공용 FloatingWindow
+ * - src/styles/responsive/mobile-app.css       : 모바일 대시보드 레이아웃
  *
  * 이 파일의 목적:
  * 1. 모바일 메모 위젯 높이와 좌우 여백 정리
@@ -1870,7 +1870,7 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
  * 1. 모바일 대시보드의 Memo 위젯
  * ============================================================================
  *
- * Memo uses the shared scroll-card height token from mobile.css shared geometry section.
+ * Memo uses the shared scroll-card height token from responsive/mobile-app.css shared geometry section.
  * This file owns Memo internals; shared widget size stays in one place.
  * ============================================================================ */
 
@@ -2483,7 +2483,7 @@ body:has(.mobile-layout)
 
 /* ============================================================================
    GLASSDAY / MOBILE MONEY
-   파일: src/styles/mobile.css
+   파일: src/styles/responsive/mobile-app.css
    ============================================================================
 
    [이 파일이 담당하는 화면]
@@ -2493,7 +2493,7 @@ body:has(.mobile-layout)
    [연결 구조]
    src/main.tsx
      └─ src/styles/index.css
-          └─ mobile.css (현재 파일)
+          └─ responsive/mobile-app.css (현재 파일)
 
    src/App.tsx
      └─ src/components/mobile/MobileDashboard.tsx
@@ -2867,14 +2867,14 @@ body:has(.mobile-layout)
 
 /* ============================================================================
  * GLASSDAY — MOBILE TIMER / COMPACT v1
- * 파일: src/styles/mobile.css
+ * 파일: src/styles/responsive/mobile-app.css
  * ============================================================================
  *
  * [파일 연결]
  *
  * src/styles/index.css
  *   ├─ widgets/timer.css       기존 공용 스타일
- *   └─ mobile.css        현재 파일: 모바일 전용 보정
+ *   └─ responsive/mobile-app.css        현재 파일: 모바일 전용 보정
  *
  * src/components/mobile/MobileDashboard.tsx
  *   └─ WidgetSlot widgetId="timer"
@@ -3327,7 +3327,7 @@ body:has(.mobile-layout)
  * ============================================================================ */
 
 /* Mobile Daily Journal composition and Pixel Desk material overrides.
- * Shared frame/header geometry lives in mobile.css shared geometry section.
+ * Shared frame/header geometry lives in responsive/mobile-app.css shared geometry section.
  */
 /* Journal content details that do not alter the shared frame or header. */
 .mobile-layout .daily-journal-widget .journal-summary-card > span {
@@ -3380,7 +3380,7 @@ body:has(.mobile-layout)
 /* ============================================================================
  * 10. COMPACT MOBILE JOURNAL — final geometry + collapsible Summary
  *
- * Layout is owned here; shared title/frame geometry remains in mobile.css shared geometry section.
+ * Layout is owned here; shared title/frame geometry remains in responsive/mobile-app.css shared geometry section.
  *
  * DailyJournalWidget.tsx:
  *   .journal-summary-toggle (button with aria-expanded)
@@ -3625,9 +3625,9 @@ body:has(.mobile-layout)
 
 /* ============================================================================
  * GLASSDAY / MOBILE THEME SURFACES + SETTINGS
- * 파일: src/styles/mobile.css
+ * 파일: src/styles/responsive/mobile-app.css
  *
- * 연결: index.css (theme surface layer; shared geometry is in mobile-shared-layout.css)
+ * 연결: index.css (theme surface layer; shared geometry is in widget-frame/mobile-widget-frame.css)
  * - MobileLayout.tsx       : .mobile-header / .mobile-navigation surfaces
  * - GlassCard.tsx          : .widget-frame__header / __icon surfaces
  * - DailyJournalWidget.tsx: theme material only; layout is in this file
@@ -3654,7 +3654,7 @@ body:has(.mobile-layout)
   .theme-pastel, .theme-glass-light, .theme-glass-dark,
   .theme-aurora, .theme-mac-core, .theme-retro, .theme-pixel-desk
 ) .mobile-layout {
-  /* Memo's frame inset is owned by mobile-shared-layout.css. Keep only editor sizing. */
+  /* Memo's frame inset is owned by widget-frame/mobile-widget-frame.css. Keep only editor sizing. */
   & .mobile-widget-slot[data-widget-id="memo"] .memo-editor-shell {
     width: 100% !important;
     max-width: none !important;
@@ -3690,7 +3690,7 @@ body:has(.mobile-layout)
     scrollbar-gutter: auto !important;
   }
 }
-/* Widget frame material and header rules live in mobile-shared-layout.css. This file
+/* Widget frame material and header rules live in widget-frame/mobile-widget-frame.css. This file
  * keeps theme-specific materials and controls, with no second frame override. */
 /* 2. MAC CORE / MOBILE — iOS surfaces over the shared Mac Core wallpaper.
  * Keep the desktop theme background across widths; only app surfaces use iOS colors. */
@@ -3771,8 +3771,8 @@ body:has(.mobile-layout)
     box-sizing: border-box !important;
   }
   /* Shared title background and frame color are owned by
-     widget-header-surfaces.css; this layer only styles Mac-specific icons. */
-  /* Widget geometry and type scale are owned by mobile-shared-layout.css. */
+     themes/app/widget-header.css; this layer only styles Mac-specific icons. */
+  /* Widget geometry and type scale are owned by widget-frame/mobile-widget-frame.css. */
   & .widget-frame__icon {
     color: var(--ios-tint) !important;
     background: transparent !important;
@@ -4052,7 +4052,7 @@ body:has(.mobile-layout)
  */
 
 .mobile-layout {
-  /* Radius tokens come from base.css. Pixel Desk alone sets them to zero. */
+  /* Radius tokens come from foundation/base.css. Pixel Desk alone sets them to zero. */
   --mobile-space-2: var(--gd-mobile-space-2);
   --mobile-widget-gap: var(--gd-mobile-widget-gap);
   --mobile-widget-inset: var(--gd-mobile-widget-inset);
@@ -4257,7 +4257,7 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
 
 /*
  * Mobile glass material and wallpaper tuning.
- * The shared widget geometry lives in mobile-shared-layout.css; these theme scoped
+ * The shared widget geometry lives in widget-frame/mobile-widget-frame.css; these theme scoped
  * surface tokens give mobile glass cards enough tint and blur to read as glass.
  */
 
@@ -4299,7 +4299,7 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
 }
 
 /* Glass blur and material tokens are shared across portrait and landscape.
- * Corner geometry is owned by widget-radius-rules.css. */
+ * Corner geometry is owned by widget-frame/corner-radius.css. */
 
 :is(html, body):is(
   [data-theme="glass-light"], .theme-glass-light,

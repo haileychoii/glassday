@@ -123,7 +123,7 @@
 
 /* Sidebar workspace tabs are controls too: rounded in every theme except
    Pixel Desk, whose shared control token is zero. This also replaces the old
-   fixed 16px/14px values in layout.css for expanded and collapsed tabs. */
+   fixed 16px/14px values in app/app-shell.css for expanded and collapsed tabs. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   :is(.sidebar-tab-item, .sidebar-tab-main) {
   border-radius: var(--gd-radius-control);

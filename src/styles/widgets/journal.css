@@ -15,11 +15,11 @@
  *           └─ .journal-main-scroll (Today, Tomorrow, Memo, Clips 등)
  *
  * [다른 파일의 책임]
- * - widget-system.css: 모든 데스크톱 위젯의 공통 프레임
+ * - widget-frame/widget-frame.css: 모든 데스크톱 위젯의 공통 프레임
  * - themes/*.css: 테마별 표면·테두리·버튼 토큰
  * - themes/mac-core.css: Mac Core 전체의 재질과 타이포그래피
  * - themes/pixel.css: Pixel Desk의 PC 창 스타일
- * - mobile.css: 휴대폰 헤더·날짜 컨트롤 배치
+ * - responsive/mobile-app.css: 휴대폰 헤더·날짜 컨트롤 배치
  * - themes/pixel.css: Pixel Desk의 공통 Win95 외형
  *
  * [핵심 원칙]

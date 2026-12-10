@@ -5,7 +5,7 @@
  *
  * 터치 영역 (gd-hit-target):
  *   본문의 작은 버튼(career-delete-button, career-posting-link, career-filter-pill, career-small-button, career-floating-close-button)에는 className에 "gd-hit-target"을 붙였다.
- *   이 클래스는 src/styles/design-tokens.css 맨 아래에 정의돼 있고,
+ *   이 클래스는 src/styles/foundation/design-tokens.css 맨 아래에 정의돼 있고,
  *   손가락 기기(@media pointer: coarse)에서만 ::after로 투명한 44×44px 터치 영역을 깐다.
  *   보이는 크기·여백은 그대로라서 레이아웃은 바뀌지 않는다.
  *   위젯 헤더 버튼(추가·전체보기)은 공통 프레임 소관이라 여기서 붙이지 않았다.
@@ -1334,7 +1334,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
         {/*
          * Shared Widget Frame body / 공통 위젯 본문:
          * This wrapper fills the space below Career's header. The two shared
-         * classes connect it to base.css and widget-system.css, which provide
+         * classes connect it to foundation/base.css and widget-frame/widget-frame.css, which provide
          * the same inner inset used by GlassCard.tsx widgets. The Career-only
          * class connects to widgets/career.css for the summary/filter/list
          * grid inside this inset. Keep per-section spacing inside that grid;

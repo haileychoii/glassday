@@ -9,7 +9,7 @@
  */
 
 .mobile-layout {
-  /* Shared radius tokens come from base.css. Pixel Desk alone sets them to zero. */
+  /* Shared radius tokens come from foundation/base.css. Pixel Desk alone sets them to zero. */
   --mobile-space-2: var(--gd-mobile-space-2);
   --mobile-widget-gap: var(--gd-mobile-widget-gap);
   --mobile-widget-inset: var(--gd-mobile-widget-inset);
@@ -25,7 +25,7 @@
   --mobile-widget-title-size: var(--gd-mobile-widget-title-size);
   --mobile-widget-subtitle-size: var(--gd-mobile-widget-subtitle-size);
   --mobile-widget-min-body-height: var(--gd-mobile-widget-min-body-height);
-  /* Match base.css desktop widget icon slot and glyph dimensions. */
+  /* Match foundation/base.css desktop widget icon slot and glyph dimensions. */
   --mobile-widget-icon-size: var(--gd-mobile-widget-icon-size);
   --mobile-widget-icon-glyph-size: var(--gd-mobile-widget-icon-glyph-size);
   /* Keep header actions comfortably tappable on every phone width. */

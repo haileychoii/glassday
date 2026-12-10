@@ -41,7 +41,7 @@
 ========================================================= */
 
 /* Keep Pixel tokens more specific than the global :root defaults. The old
-   :where() selector had zero specificity, so base.css silently won and
+   :where() selector had zero specificity, so foundation/base.css silently won and
    component colors (active tabs, rings, and controls) ignored the Pixel palette. */
 :is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel) {
   /* Shared semantic surface roles resolve to native solid Pixel panels. */
@@ -786,9 +786,9 @@ html[data-theme="pixel-desk"] .app-shell-main {
 }
 
 /* Desktop widget shell size, header spacing, title typography, and body inset
-   are intentionally absent here. layout-tokens.css + widget-system.css own
+   are intentionally absent here. foundation/layout-tokens.css + widget-frame/widget-frame.css own
    those shared measurements; Pixel owns only its color, border, shadow, and
-   square-window appearance. Pixel mobile content sizing stays in mobile.css. */
+   square-window appearance. Pixel mobile content sizing stays in responsive/mobile-app.css. */
 
 /* Shared inner panels: same light gray surface, no glossy gradients. */
 :is(
@@ -1210,7 +1210,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
 
 /* Pixel title text inherits the shared title-bar color. Keep this selector for
    aliases in older saved dashboards; the shared surface is in
-   src/styles/widget-header-surfaces.css. */
+   src/styles/themes/app/widget-header.css. */
 :is(
   html[data-theme="pixel-desk"],
   body[data-theme="pixel-desk"],
@@ -1367,10 +1367,10 @@ html[data-theme="pixel-desk"] .app-shell-main {
    * 모바일 CSS는 가용 폭에 맞춰 내부 레이아웃만 조정한다.
    * ========================================================= */
 
-  /* widget-header-surfaces.css supplies the common title surface; this file only
+  /* themes/app/widget-header.css supplies the common title surface; this file only
    * provides Pixel's navy and white theme tokens. */
 
-  /* Shared mobile.css shared geometry section owns title alignment and icon dimensions.
+  /* Shared responsive/mobile-app.css shared geometry section owns title alignment and icon dimensions.
    * Pixel uses the exact same 26px artwork and no SVG glyph as laptop. */
 
   & :is(
@@ -1583,7 +1583,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
    *
    * 파일: TimerWidget.tsx
    *       widgets/timer.css
-   *       mobile.css Timer section
+   *       responsive/mobile-app.css Timer section
    *
    * Timer의 현재 베이지색은 기존 Pixel 테마에서 온다.
    * 바깥 창과 원형 시계의 배경을 통일한다.
@@ -1935,7 +1935,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
 }
 
 /* The outer widget is the dialog/window surface; the real shared titlebar
-   remains owned by widget-header-surfaces.css. */
+   remains owned by themes/app/widget-header.css. */
 :is(
   html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
   html.theme-pixel-desk, body.theme-pixel-desk,
@@ -2094,7 +2094,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
   box-shadow: var(--w95-shadow-input);
 }
 
-/* Pixel Desk shape tokens are centralized in widget-radius-rules.css. */
+/* Pixel Desk shape tokens are centralized in widget-frame/corner-radius.css. */
 
 /* =========================================================
    Pixel Desk final event color bridge
@@ -2211,7 +2211,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
 
 /* Pixel Desk small-web fallback
    This applies only to the pre-MobileLayout web shell at 768-920px. The
-   dedicated mobile shell has its matching surface in mobile.css. / 768~920px
+   dedicated mobile shell has its matching surface in responsive/mobile-app.css. / 768~920px
    구간의 Pixel 탭도 투명한 바가 아니라 실제 윈도우 패널처럼 보이게 한다. */
 @media (max-width: 920px) {
   :is(

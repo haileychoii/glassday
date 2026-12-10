@@ -12,7 +12,7 @@
  * - Registry: src/constants/widgets.ts, src/constants/themes.ts
  * - Search: src/lib/universalSearch.ts
  * - Navigation: src/constants/widgetNavigation.ts
- * - Style: src/styles/command.css
+ * - Style: src/styles/app/command-palette.css
  *
  * Extension:
  * - Add new commands by appending to the local registry in this component.

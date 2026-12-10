@@ -16,7 +16,7 @@ import {
   type Node,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import "../../styles/react-flow-demo.css";
+import "../../styles/app/dev-project-map.css";
 
 // Vite가 현재 src 아래 실제 소스 파일을 찾아 그래프의 입력으로 사용한다.
 // EN: Vite discovers real source files under src and uses them as graph input.

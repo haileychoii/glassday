@@ -96,7 +96,7 @@ body[data-theme="glass-light"] .tauri-app-window[data-layout-mode="laptop"] {
   --gd-theme-wallpaper: url("/glass-background/glass-light_wide_bg.png");
 }
 
-/* Shared shell and widget frame rules in base.css/widget-system.css consume the
+/* Shared shell and widget frame rules in foundation/base.css/widget-system.css consume the
    semantic material tokens above. This file keeps Glass Light-specific artwork
    and the intentionally denser settings-window treatment below. */
 

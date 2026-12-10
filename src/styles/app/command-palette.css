@@ -326,7 +326,7 @@
    투명 + 클릭 통과 처리한다. display:none이 아니라서 aria-live 영역은 유지된다.
    데스크톱에서는 구석에 마우스를 올리면 다시 보여 현재 상태를 확인할 수 있다. */
 .global-sync-indicator {
-  /* 모션 토큰(design-tokens.css): 작은 요소의 등장/퇴장 = quick(200ms).
+  /* 모션 토큰(foundation/design-tokens.css): 작은 요소의 등장/퇴장 = quick(200ms).
      사라질 때도 같은 곡선을 쓰며, "동작 줄이기" 설정 시 자동으로 0에 가깝게 줄어든다. */
   transition:
     opacity var(--gd-duration-quick) var(--gd-ease-standard),

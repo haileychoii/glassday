@@ -15,7 +15,7 @@ switches to the horizontal AppShell used by Laptop/Wide. Desktop and Tauri alway
 | I want to change... | Start here |
 |---|---|
 | A widget's behavior or content | `src/components/widgets/` and its matching `src/styles/widgets/` file |
-| Widget frame, Compact density, or grid placement | `src/components/glass/GlassCard.tsx`, `src/styles/compact-dashboard-density.css`, `src/components/grid/DashboardGrid.tsx` |
+| Widget frame, Compact density, or grid placement | `src/components/glass/GlassCard.tsx`, `src/styles/widget-frame/laptop-density.css`, `src/components/grid/DashboardGrid.tsx` |
 | A theme's colors and glass material | `src/styles/themes/`; CSS loading order is in `src/styles/index.css` |
 | Phone layout/navigation | `src/components/mobile/`, `src/components/layout/MobileLayout.tsx`, `src/styles/mobile-*.css` |
 | Desktop host window | `src-tauri/` (Tauri) or `native-shell/Glassday.WinUI/` (WinUI) |
@@ -52,8 +52,8 @@ modes on Starter and how to organize typography variables and reusable text styl
 | App / widget / inner card / control radius | 20px / 16px / 10px / 8px | Shared shape ladder; only Pixel Desk is square |
 | Theme surface | Per theme | Color, translucency/blur, border, and shadow |
 
-Figma token names map to CSS variables in `src/styles/layout-tokens.css`,
-`src/styles/widget-system.css`, and `src/styles/themes/*.css`. The handoff guide includes the full variable table, frame
+Figma token names map to CSS variables in `src/styles/foundation/layout-tokens.css`,
+`src/styles/widget-frame/widget-frame.css`, and `src/styles/themes/*.css`. The handoff guide includes the full variable table, frame
 construction, component variants, and review checklist.
 
 ![Glassday widget design system map](docs/assets/laptop-ui-system-map.svg)
@@ -117,12 +117,12 @@ npm run build
 
 | Change | Start here |
 |---|---|
-| Common widget spacing and typography | `src/styles/layout-tokens.css` → `src/styles/widget-system.css`; Compact override: `src/styles/compact-dashboard-density.css` |
+| Common widget spacing and typography | `src/styles/foundation/layout-tokens.css` → `src/styles/widget-frame/widget-frame.css`; Compact override: `src/styles/widget-frame/laptop-density.css` |
 | Desktop grid and the gap between widgets | `src/components/grid/DashboardGrid.tsx` (`GRID_SETTINGS`); Wide fallback: `--gd-widget-outer-gap` |
 | Shared widget frame markup | `src/components/glass/GlassCard.tsx` |
 | One widget's inner content | `src/components/widgets/` and `src/styles/widgets/` |
 | Theme colors, surfaces, borders, shadows | `src/styles/themes/[name].css` |
-| Mobile frame and responsive behavior | `src/styles/mobile-shared-layout.css`, `src/styles/mobile-*.css` |
+| Mobile frame and responsive behavior | `src/styles/widget-frame/mobile-widget-frame.css`, `src/styles/mobile-*.css` |
 | CSS import order | `src/styles/index.css` |
 
 See [docs](docs/) for component maps, token mappings, and design handoff notes.

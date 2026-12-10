@@ -9,11 +9,11 @@
  * Connections:
  * - Host: src/App.tsx
  * - Data: src/context/CloudSyncContext.tsx
- * - Style: src/styles/command.css
+ * - Style: src/styles/app/command-palette.css
  *
  * UX:
  * - Avoids adding save labels inside every widget.
- * - Auto-hide: 화면 오른쪽 아래에 position: fixed로 떠 있어서(command.css),
+ * - Auto-hide: 화면 오른쪽 아래에 position: fixed로 떠 있어서(app/command-palette.css),
  *   항상 보이면 Today Focus의 Career D-day 배지나 Calendar 카드처럼
  *   그 자리에 있는 내용을 계속 가렸다. 그래서
  *     · "Saved" / "Ready" / "Local" 같은 정상 상태 → 상태가 바뀐 직후

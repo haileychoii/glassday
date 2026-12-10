@@ -1,4 +1,4 @@
-/* Settings materials and theme preview artwork. Layout lives in widgets/settings.css. */
+/* Settings materials and theme preview artwork. Layout lives in app/settings-dialog.css. */
 
 
 .settings-modal-backdrop {
@@ -405,7 +405,7 @@
 
 /* Frost the page behind glass-theme settings as well as the translucent
    settings window itself. This visual rule is deliberately here, after
-   widgets/settings.css, so that file remains the sole owner of modal layout. */
+   app/settings-dialog.css, so that file remains the sole owner of modal layout. */
 :is(
   html[data-theme="pastel"], body[data-theme="pastel"],
   html.theme-pastel, body.theme-pastel,

@@ -3,7 +3,7 @@
 
    Scope: the shared `.app-shell-surface.is-laptop` used by the 720x540
    browser preview and the Tauri/WinUI host. Wide and Mobile are untouched.
-   The shell geometry lives in layout-modes.css; numeric grid height/gap lives
+   The shell geometry lives in app/layout-modes.css; numeric grid height/gap lives
    in DashboardGrid.tsx; this file scales the common widget frame and controls.
 
    KO: 공간이 작은 화면에서 글씨, 헤더, 내부 여백, 입력 요소를 함께 낮춰

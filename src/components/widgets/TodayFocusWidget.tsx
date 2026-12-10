@@ -11,7 +11,7 @@
  * - Shared Context: src/context/DashboardDataContext.tsx
  * - Local tasks: useLocalStorage / glassday.todayFocus.tasks.v1
  * - Cross-widget action: src/constants/widgetNavigation.ts
- * - Style: src/styles/widgets/today-focus.css, responsive.css, theme overrides
+ * - Style: src/styles/widgets/today-focus.css, responsive/viewport-breakpoints.css, theme overrides
  *
  * Figma 구조: Hero Summary, Top Tasks, Linked Mini Lists, Pinned Memo, Alert State
  * Variants: Default / Empty / Has Urgent Item / Compact
@@ -371,7 +371,7 @@ export const TodayFocusWidget = () => {
               >
                 {/* gd-hit-target: 보이는 버튼은 24px 그대로 두고, 터치 기기에서만
                     44×44px 투명 터치 영역을 더한다(Apple HIG 최소 터치 크기).
-                    정의: src/styles/design-tokens.css 맨 아래 "Utility: 44pt hit target". */}
+                    정의: src/styles/foundation/design-tokens.css 맨 아래 "Utility: 44pt hit target". */}
                 <button
                   type="button"
                   onClick={() =>

@@ -28,7 +28,7 @@ src/main.tsx
 | Mobile shell | `MobileLayout.tsx`, `MobileDashboard.tsx`, `MobileWidgetEditor.tsx` | mobile navigation, ordering, touch editing | desktop grid coordinates |
 | Persistent widget host | `WidgetRenderer.tsx`, `WidgetSlot.tsx`, `widgetHostContext.ts` | mounting once and moving DOM hosts | visual styling and persistence schema |
 | Widget behavior | `src/components/widgets/*.tsx` and their subfolders | input, actions, widget-specific data | global header geometry |
-| Shared widget frame | `GlassCard.tsx`, `layout-tokens.css`, `widget-system.css` | title, subtitle, icon slot, header/body spacing | theme-specific colors/material |
+| Shared widget frame | `GlassCard.tsx`, `foundation/layout-tokens.css`, `widget-frame/widget-frame.css` | title, subtitle, icon slot, header/body spacing | theme-specific colors/material |
 | Theme surface | `src/styles/themes/*.css` | color, material, radius, contrast, scrollbar | ordinary widget title size and spacing |
 | Widget styling | `src/styles/widgets/*.css` | inner panels, rows, charts, dense-view exceptions | app shell geometry |
 | Storage/auth | `src/context`, `src/lib`, `src/constants` | local/cloud/native persistence and auth | presentational layout |
@@ -36,8 +36,8 @@ src/main.tsx
 
 ## Change checklist
 
-1. If a change affects every widget, edit `layout-tokens.css` or
-   `widget-system.css` first; its values come from `layout-tokens.css`.
+1. If a change affects every widget, edit `foundation/layout-tokens.css` or
+   `widget-frame/widget-frame.css` first; its values come from `foundation/layout-tokens.css`.
 2. If a change affects only colors/material, edit the relevant theme file or
    the matching `src/styles/themes/*.css` file; do not add a second header geometry rule.
 3. If a change affects a widget's content, edit its TSX and its matching

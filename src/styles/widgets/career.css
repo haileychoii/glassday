@@ -212,7 +212,7 @@
    * Its direct children are `.career-widget-header` and `.career-widget__body`.
    * The root intentionally has no padding: outer card spacing is zero, while
    * header/body insets come from the shared Widget Frame rules in
-   * widget-system.css. This token is only the vertical gap among Career's
+   * widget-frame/widget-frame.css. This token is only the vertical gap among Career's
    * summary, filter rail, and list/board inside `.career-widget__body`.
    */
   --career-layout-gap: 4px;
@@ -785,7 +785,7 @@ html body .mobile-layout .career-status-select {
 }
 
 @container career-widget (max-width: 860px) {
-  /* 위젯 바깥 여백은 공통 프레임(widget-system.css / mobile-shared-layout.css) 담당이라
+  /* 위젯 바깥 여백은 공통 프레임(widget-frame/widget-frame.css / widget-frame/mobile-widget-frame.css) 담당이라
      여기서 .career-widget padding을 바꾸던 규칙은 지웠다(컨테이너 자신에는 @container가 적용되지 않아 원래도 무효). */
 
   .career-summary-grid {
@@ -2476,7 +2476,7 @@ body.theme-pixel-desk .career-cover-question-input {
 ========================================================= */
 
 @media (max-width: 370px) {
-  /* 좁은 화면의 위젯 바깥 여백도 공통 프레임 담당(mobile-shared-layout.css). 원래 규칙은 프레임 규칙에 밀려 적용되지 않았다. */
+  /* 좁은 화면의 위젯 바깥 여백도 공통 프레임 담당(widget-frame/mobile-widget-frame.css). 원래 규칙은 프레임 규칙에 밀려 적용되지 않았다. */
 
   .career-summary-card {
     min-height: 54px !important;

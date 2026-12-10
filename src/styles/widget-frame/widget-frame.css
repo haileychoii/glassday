@@ -15,7 +15,7 @@
    - This file owns ordinary desktop frame geometry: direct header/body
      children, title, subtitle, icon slot, header gap, and body start.
    - To change shared desktop spacing, edit semantic values in
-     layout-tokens.css. The selectors below connect those values to the DOM.
+     foundation/layout-tokens.css. The selectors below connect those values to the DOM.
 
    Theme contract / 테마 계약:
    - themes/*.css own semantic color/material tokens; this shared frame rule
@@ -76,7 +76,7 @@
      corner shape. Widget CSS still owns layout inside the body.
    ============================================================ */
 /* This frame contract applies to the desktop shell at every supported window
-   width. Portrait phone UI has no dashboard-grid-item and uses mobile-shared-layout.css. */
+   width. Portrait phone UI has no dashboard-grid-item and uses widget-frame/mobile-widget-frame.css. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
     :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
     > :is(.glass-card, .widget-frame, .career-widget) {

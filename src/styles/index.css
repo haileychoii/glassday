@@ -1,69 +1,92 @@
-
 /* ============================================================
-   GLASSDAY — CSS ENTRY
-   파일: src/styles/index.css
+   GLASSDAY — CSS 진입 파일 (src/styles/index.css)
+   ============================================================
+   불러오는 곳: src/main.tsx  (import "./styles/index.css")
 
-   연결: src/main.tsx
+   이 파일에는 스타일이 없다. 모든 CSS 파일을 "어떤 순서로" 불러올지만 정한다.
+   CSS는 나중에 불러온 규칙이 같은 우선순위의 앞 규칙을 이긴다.
+   그래서 아래 순서를 바꾸면 화면이 달라질 수 있다. 파일을 옮기거나
+   새로 만들 때도 순서는 그대로 두고 경로만 바꾼다.
 
-   전체 CSS의 적용 순서를 관리한다.
-   실제 스타일은 각 담당 CSS 파일에서 정의한다.
+   ------------------------------------------------------------
+   폴더 지도 — "무엇을 고치려면 어디를 여나"
+   ------------------------------------------------------------
+   foundation/     값과 바탕. 다른 모든 파일이 이 값을 가져다 쓴다.
+     design-tokens.css   간격(4pt), 글자(Apple HIG 원본 크기), 투명도 단계, 모션, 아이콘 크기
+     layout-tokens.css   위젯 틀 크기·여백, 위젯 글자 단계(--gd-widget-text-*), 앱 셸 크기
+     fonts.css           웹폰트 등록 (Pretendard, Mona12 등)
+     base.css            html/body 기본값, 모바일 브라우저 기본 동작
 
-   위젯 간격을 수정할 때의 파일 길잡이:
-   - 카드와 카드 사이: src/components/grid/DashboardGrid.tsx / GRID_SETTINGS.gap
-   - 공통 header/body 안쪽 여백·제목: layout-tokens.css -> widget-system.css
-   - Career 본문 내부 섹션 간격: widgets/career.css의 --career-layout-gap
-   - 위젯 색·배경·테두리·그림자: themes/<위젯>-surfaces.css (모든 위젯 적용 완료)
-   - 위젯 본문 글자 크기 단계: layout-tokens.css 의 --gd-widget-text-* (모든 위젯 공통)
-   - 위젯 CSS(widgets/*.css)는 본문 내용 레이아웃만 담당한다. 바깥 틀은 위 공통 파일.
-   - 위젯 내부 카드/목록/차트: 해당 widgets/<name>.css
-   - 모바일 브라우저 기본값: base.css
-   - 모바일 앱 셸·하단 내비게이션: mobile.css
-   - 모바일 공통 그리드·위젯 간격·헤더 규격: mobile-shared-layout.css
-     (값은 layout-tokens.css의 --gd-mobile-* 토큰에서 관리)
-   - 테마는 프레임의 색·재질·테두리·그림자만 담당한다.
-   - radius는 widget-radius-rules.css의 공통 토큰에서만 조절한다.
-     모든 데스크톱 위젯 프레임 크기와 글자는 마지막 widget-system.css에서 통일한다.
+   app/            위젯이 아닌 앱 화면의 배치
+     app-shell.css            사이드바, 상단바, 앱 바깥 틀
+     layout-modes.css         Wide / Laptop 보기 모드
+     controls.css             버튼·입력칸·세그먼트 같은 공통 컨트롤
+     dashboard-grid.css       위젯을 늘어놓는 데스크톱 그리드
+     floating-windows.css     위젯 상세 창(떠 있는 창) 공통 틀
+     command-palette.css      검색(⌘K), Quick Capture, 저장 상태 표시
+     settings-dialog.css      설정 창
+     widget-popout-window.css 위젯을 별도 창으로 띄웠을 때(Money 팝아웃)
+     desktop-window.css       Tauri 데스크톱 앱 창 모서리·배경
+     motion-and-focus.css     전환 속도, 키보드 포커스 표시, 동작 줄이기
+     dev-project-map.css      개발용 프로젝트 지도 화면 (index.css에서 불러오지 않음)
 
-   아래 import 순서는 CSS cascade에 영향을 준다. 특히 widget-system.css가
-   widget CSS 뒤에 와서 데스크톱 공통 geometry를 적용하고, mobile-shared-layout.css는
-   모바일 전용 공통값을 마지막에 적용한다. 순서를 바꾸면 우선순위가 달라질 수 있다.
+   themes/         모든 색. 색·배경·테두리·그림자·blur 는 여기에만 둔다.
+     <테마>.css            테마 한 개의 팔레트와 테마별 모양 (pastel, glass-light, …)
+     widgets/<위젯>.css    위젯 하나의 색 (widgets/<위젯>.css 와 파일 이름이 1:1로 같다)
+     app/<화면>.css        위젯이 아닌 화면의 색 (설정 창, 위젯 제목줄, 유리 blur)
+
+   widgets/        위젯 본문(내용)의 배치만. 색과 바깥 틀은 두지 않는다.
+     <위젯>.css            Today Focus, Calendar, Career, Memo, Money, Study, …
+
+   widget-frame/   모든 위젯이 똑같이 쓰는 바깥 틀
+     widget-frame.css          데스크톱 위젯 틀: 제목줄·본문 여백, 제목 크기
+     mobile-widget-frame.css   모바일 위젯 틀: 간격, 제목줄, 터치 크기
+     mobile-widget-stacking.css 모바일에서 위젯을 한 줄로 쌓는 규칙
+     corner-radius.css         앱·위젯·카드·컨트롤의 모서리 둥글기 단계
+     laptop-density.css        Laptop 모드에서 틀을 촘촘하게 줄이는 값
+
+   responsive/     화면 크기에 따라 바뀌는 앱 구조
+     viewport-breakpoints.css  브라우저 폭에 따른 앱 셸 변화
+     mobile-app.css            모바일 앱 셸·하단 내비게이션·모바일 전용 위젯 화면
+
+   fixes/          여러 화면에 걸친 마지막 보정 (새 규칙은 가능한 한 위 폴더에)
+     shared-layout-and-theme-fixes.css
+
+   자주 찾는 것:
+   - 위젯 카드 사이 간격 : src/components/grid/DashboardGrid.tsx 의 GRID_SETTINGS.gap
+   - 위젯 제목·여백       : foundation/layout-tokens.css → widget-frame/widget-frame.css
+   - 위젯 글자 크기 단계   : foundation/layout-tokens.css 의 --gd-widget-text-*
+   - 위젯 색             : themes/widgets/<위젯>.css
+   - 모서리 둥글기        : widget-frame/corner-radius.css
    ============================================================ */
 
 
 /* ============================================================
-   01. GLOBAL TOKENS
-
-   전체 앱 공통 여백, 폰트, 기본 디자인 시스템
+   01. 값과 바탕 (foundation)
+   다른 모든 파일이 이 값을 참조하므로 가장 먼저 불러온다.
    ============================================================ */
-
-/* Design tokens: 간격(4pt) / 글자(Apple HIG) / 터치 영역 / 모션 값의 단일 원본.
-   다른 모든 파일이 참조하므로 가장 먼저 불러온다. 설명: docs/design-system.md */
-@import "./design-tokens.css";
-@import "./layout-tokens.css";
-@import "./fonts.css";
-@import "./base.css";
+@import "./foundation/design-tokens.css";
+@import "./foundation/layout-tokens.css";
+@import "./foundation/fonts.css";
+@import "./foundation/base.css";
 
 
 /* ============================================================
-   02. SHARED APPLICATION LAYOUT
-
-   AppShell / Sidebar / Topbar / DashboardGrid
+   02. 앱 화면 배치 (app)
+   사이드바, 상단바, 그리드, 공통 컨트롤, 떠 있는 창, 검색
    ============================================================ */
-
-@import "./layout.css";
-@import "./layout-modes.css";
-@import "./controls.css";
-@import "./dashboard-grid.css";
-@import "./overlays.css";
-@import "./command.css";
+@import "./app/app-shell.css";
+@import "./app/layout-modes.css";
+@import "./app/controls.css";
+@import "./app/dashboard-grid.css";
+@import "./app/floating-windows.css";
+@import "./app/command-palette.css";
 
 
 /* ============================================================
-   03. THEME DESIGN SYSTEM
-
-   테마별 색상, 배경, 테두리, 재질
+   03. 테마 팔레트 (themes)
+   테마별 색 변수와 테마 고유 모양. 위젯 CSS보다 먼저 불러온다.
    ============================================================ */
-
 @import "./themes/pastel.css";
 @import "./themes/glass-light.css";
 @import "./themes/glass-dark.css";
@@ -72,14 +95,14 @@
 @import "./themes/pixel.css";
 @import "./themes/retro.css";
 
+
 /* ============================================================
-   04. WIDGET COMPONENTS
-
-   각 위젯의 내부 레이아웃과 디자인
+   04. 위젯 본문 배치 (widgets)
+   각 위젯 안쪽 내용의 크기·간격·정렬. 색은 05번 파일들에 있다.
+   설정 창(app/settings-dialog.css)은 위젯은 아니지만 예전부터 이 자리에서
+   불러왔고, 순서를 바꾸면 우선순위가 달라지므로 자리를 그대로 둔다.
    ============================================================ */
-
 @import "./widgets/today-focus.css";
-@import "./widgets/today.css";
 @import "./widgets/alert-center.css";
 @import "./widgets/calendar.css";
 @import "./widgets/career.css";
@@ -88,94 +111,82 @@
 @import "./widgets/memo.css";
 @import "./widgets/money.css";
 @import "./widgets/mood.css";
-@import "./widgets/settings.css";
+@import "./app/settings-dialog.css";
 @import "./widgets/study.css";
 @import "./widgets/timer.css";
 @import "./widgets/diary-workspace.css";
 
-/* Money / Journal 독립 위젯 창 */
-@import "./widgets/detached-widget.css";
-
-/* 위젯 색 레이어: 모든 위젯의 색·배경·테두리·그림자·blur.
-   widgets/*.css(내용 레이아웃) 뒤에 불러와야 위젯 파일보다 늦게 적용된다.
-   (mood/study/timer-surfaces 는 예전에 03. THEME 구역에 있었다.) */
-@import "./themes/career-surfaces.css";
-@import "./themes/money-surfaces.css";
-@import "./themes/memo-surfaces.css";
-@import "./themes/today-focus-surfaces.css";
-@import "./themes/today-surfaces.css";
-@import "./themes/calendar-surfaces.css";
-@import "./themes/alert-center-surfaces.css";
-@import "./themes/journal-surfaces.css";
-@import "./themes/habit-tracker-surfaces.css";
-@import "./themes/mood-surfaces.css";
-@import "./themes/study-surfaces.css";
-@import "./themes/timer-surfaces.css";
-@import "./themes/diary-workspace-surfaces.css";
+/* 위젯을 별도 창으로 띄웠을 때의 창 배치 (Money 팝아웃) */
+@import "./app/widget-popout-window.css";
 
 
 /* ============================================================
-   05. RESPONSIVE / CROSS-COMPONENT FIXES
-
-   화면 크기에 따른 레이아웃 및 공통 보정
+   05. 위젯 색 (themes/widgets)
+   04번 위젯 파일과 이름이 1:1로 같다. 예: widgets/career.css ↔ themes/widgets/career.css
+   위젯 파일보다 뒤에 불러와야 같은 규칙에서 색이 나중에 적용된다.
    ============================================================ */
-
-@import "./responsive.css";
-@import "./shared-layout-and-theme-fixes.css";
+@import "./themes/widgets/career.css";
+@import "./themes/widgets/money.css";
+@import "./themes/widgets/memo.css";
+@import "./themes/widgets/today-focus.css";
+@import "./themes/widgets/calendar.css";
+@import "./themes/widgets/alert-center.css";
+@import "./themes/widgets/journal.css";
+@import "./themes/widgets/habit-tracker.css";
+@import "./themes/widgets/mood.css";
+@import "./themes/widgets/study.css";
+@import "./themes/widgets/timer.css";
+@import "./themes/widgets/diary-workspace.css";
 
 
 /* ============================================================
-   06. MOBILE WEB
-
-   모바일 전체 레이아웃과 하단 내비게이션
-   각 모바일 위젯의 전용 UI
+   06. 화면 크기별 구조와 공통 보정 (responsive, fixes)
    ============================================================ */
-
-@import "./mobile.css";
+@import "./responsive/viewport-breakpoints.css";
+@import "./fixes/shared-layout-and-theme-fixes.css";
 
 
 /* ============================================================
-   07. THEME FINAL LAYER
-
-   Desktop / Mobile 테마 디자인 통일
+   07. 모바일 앱 (responsive/mobile-app.css)
+   모바일 전체 배치, 하단 내비게이션, 모바일 전용 위젯 화면
    ============================================================ */
+@import "./responsive/mobile-app.css";
 
+
+/* ============================================================
+   08. 마지막 테마 층
+   Pink Diary 테마는 모바일 규칙까지 덮어야 해서 모바일 뒤에 불러온다.
+   ============================================================ */
 @import "./themes/pink-diary.css";
 
 
 /* ============================================================
-   08. TAURI NATIVE WINDOW
-
-   투명 Host 및 실제 앱 창의 네 모서리 처리.
-   반드시 테마 CSS보다 뒤에서 불러온다.
+   09. Tauri 데스크톱 앱 창
+   투명 창 배경과 네 모서리. 테마 CSS보다 뒤에 있어야 한다.
    ============================================================ */
-
-@import "./desktop-window.css";
+@import "./app/desktop-window.css";
 
 
 /* ============================================================
-   09. FINAL SHARED SYSTEMS
-
-   widget-system.css = shared widget frame geometry + narrow-grid safety
-   base.css = document reset plus mobile browser/tap baseline
-   mobile-shared-layout.css = shared mobile geometry and touch sizing
-   motion-focus-and-accessibility.css = motion, focus and reduced-motion behavior
+   10. 위젯 공통 틀과 마감 (widget-frame, 마지막 층)
+   모든 위젯이 같은 틀을 쓰도록, 위젯 파일과 테마보다 뒤에서 덮는다.
    ============================================================ */
-
-@import "./widget-system.css";
-@import "./mobile-shared-layout.css";
-@import "./motion-focus-and-accessibility.css";
-
-/* Header material and radius hierarchy are distinct shared appearance roles.
-   widget-system.css above remains the sole desktop frame geometry owner. */
-@import "./widget-header-surfaces.css";
-@import "./mobile-widget-flow.css";
-@import "./glass-blur-surfaces.css";
-/* Settings surface comes after the settings component CSS so glass themes can
-   provide the final material without replacing the modal's layout rules. */
-@import "./themes/settings-surfaces.css";
-/* Radius must be last: every theme and widget consumes this single hierarchy.
-   Pixel Desk's square token is the only theme exception and is set in this file. */
-@import "./widget-radius-rules.css";
-/* Compact Dashboard density is a separate, theme-neutral layer. */
-@import "./compact-dashboard-density.css";
+/* 데스크톱 위젯 틀(제목줄·본문 여백·제목 크기) — 위젯 파일보다 뒤에 와야 통일된다 */
+@import "./widget-frame/widget-frame.css";
+/* 모바일 위젯 틀(간격·제목줄·터치 크기) */
+@import "./widget-frame/mobile-widget-frame.css";
+/* 전환 속도, 키보드 포커스, 동작 줄이기 */
+@import "./app/motion-and-focus.css";
+/* 위젯 제목줄의 색 (모양은 위 widget-frame.css, 색만 여기) */
+@import "./themes/app/widget-header.css";
+/* 모바일에서 위젯을 한 줄로 쌓을 때 앞 위젯 내용이 겹치지 않게 하는 규칙 */
+@import "./widget-frame/mobile-widget-stacking.css";
+/* 유리 테마의 blur — 앞 규칙들이 blur를 지우지 못하게 마지막에 다시 건다 */
+@import "./themes/app/glass-blur.css";
+/* 설정 창의 색 — 설정 창 배치(04번) 뒤에서 색만 덮는다 */
+@import "./themes/app/settings-dialog.css";
+/* 모서리 둥글기 — 모든 테마·위젯이 이 단계를 따르도록 거의 마지막에 둔다.
+   Pixel Desk만 모서리 0 (이 파일 안에서 처리) */
+@import "./widget-frame/corner-radius.css";
+/* Laptop 모드의 촘촘한 틀 값 — 테마와 무관한 별도 층 */
+@import "./widget-frame/laptop-density.css";

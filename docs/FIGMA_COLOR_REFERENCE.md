@@ -5,11 +5,11 @@ CSS에서 생성한 색상 토큰 목록이다. Figma에서 색을 만들 때 **
 - 입력 형식은 Figma Color Style 기준이다: `Solid Fill: Color #RRGGBB / Opacity NN%` 또는 `One Color Style Fill: Linear (각도deg): 위치% #RRGGBB / 불투명도% → ...`.
 - 선형 그라데이션은 각도와 모든 정지점 위치/HEX/불투명도를 한 줄에 적는다. 복합/방사형 그라데이션은 `Complex Fill`로 표시하며 importer가 임의 변환하지 않는다.
 - 같은 변수명이 여러 줄에 있으면 **선택자와 CSS 적용 순서**에 따라 달라진다. 이 표는 선언 목록이지 브라우저의 최종 computed style을 보증하지 않는다.
-- 범위: `base.css`, `themes/*.css`, `widgets/*.css`의 **색상 관련 CSS custom property 선언 전체**. 선택자에 직접 적힌 `color:`/`background:` 리터럴이나 사용자 데이터별 동적 색은 Figma 공통 변수로 묶지 않았다. 런타임 최종색은 CSS cascade와 사용자 데이터에 따라 달라질 수 있다.
+- 범위: `foundation/base.css`, `themes/*.css`, `widgets/*.css`의 **색상 관련 CSS custom property 선언 전체**. 선택자에 직접 적힌 `color:`/`background:` 리터럴이나 사용자 데이터별 동적 색은 Figma 공통 변수로 묶지 않았다. 런타임 최종색은 CSS cascade와 사용자 데이터에 따라 달라질 수 있다.
 
 ## 색상 선언
 
-### src/styles/base.css
+### src/styles/foundation/base.css
 
 | Figma 이름 | CSS 토큰 | Figma 입력값 | CSS 원본값 | 적용 선택자·출처 |
 |---|---|---|---|---|
@@ -203,7 +203,7 @@ CSS에서 생성한 색상 토큰 목록이다. Figma에서 색을 만들 때 **
 | `mac-core/gd-scrollbar-thumb` | `--gd-scrollbar-thumb` | Solid Fill: Color #3C3C43 / Opacity 24% | `rgb(60 60 67 / 0.24)` | `:is(html, body):is([data-theme="mac-core"], .theme-mac-core)` · [141](../src/styles/themes/mac-core.css#L141) |
 | `mac-core/gd-scrollbar-thumb-hover` | `--gd-scrollbar-thumb-hover` | Solid Fill: Color #3C3C43 / Opacity 36% | `rgb(60 60 67 / 0.36)` | `:is(html, body):is([data-theme="mac-core"], .theme-mac-core)` · [142](../src/styles/themes/mac-core.css#L142) |
 
-### src/styles/themes/mood-surfaces.css
+### src/styles/themes/widgets/mood.css
 
 | Figma 이름 | CSS 토큰 | Figma 입력값 | CSS 원본값 | 적용 선택자·출처 |
 |---|---|---|---|---|
@@ -452,7 +452,7 @@ CSS에서 생성한 색상 토큰 목록이다. Figma에서 색을 만들 때 **
 | `pink-diary/card` | `--card` | Solid Fill: Color #FCF8F9 / Opacity 100% | `340 36% 98%` | `:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)` · [1561](../src/styles/themes/retro.css#L1561) |
 | `pink-diary/muted-foreground` | `--muted-foreground` | Solid Fill: Color #7E6371 / Opacity 100% | `328 12% 44%` | `:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)` · [1562](../src/styles/themes/retro.css#L1562) |
 
-### src/styles/themes/study-surfaces.css
+### src/styles/themes/widgets/study.css
 
 | Figma 이름 | CSS 토큰 | Figma 입력값 | CSS 원본값 | 적용 선택자·출처 |
 |---|---|---|---|---|
