@@ -18,11 +18,11 @@
   <rect x="668" y="192" width="270" height="104" rx="17" class="purple"/>
   <text x="695" y="232" class="t">WidgetSlot / Renderer</text><text x="695" y="260" class="s">one live widget instance</text>
   <rect x="1007" y="176" width="376" height="136" rx="20" class="box"/>
-  <text x="1035" y="217" class="t">Shared Widget Frame</text><text x="1035" y="246" class="s">GlassCard.tsx + widget-system.css</text><text x="1035" y="274" class="s">Header / title / icon / actions / body</text>
+  <text x="1035" y="217" class="t">Shared Widget Frame</text><text x="1035" y="246" class="s">GlassCard.tsx + widget-frame.css</text><text x="1035" y="274" class="s">Header / title / icon / actions / body</text>
   <path d="M286 244h55M600 244h60M938 244h61" class="edge"/>
 
   <rect x="350" y="392" width="270" height="128" rx="17" class="blue"/>
-  <text x="379" y="432" class="t">Shared tokens</text><text x="379" y="461" class="s">layout-tokens.css</text><text x="379" y="487" class="s">widget-system.css · base.css fallback</text>
+  <text x="379" y="432" class="t">Shared tokens</text><text x="379" y="461" class="s">layout-tokens.css</text><text x="379" y="487" class="s">widget-frame.css · base.css fallback</text>
   <rect x="708" y="392" width="270" height="128" rx="17" class="pink"/>
   <text x="737" y="432" class="t">Widget body</text><text x="737" y="461" class="s">widgets/[name].css</text><text x="737" y="487" class="s">feature content and behavior</text>
   <rect x="1066" y="392" width="270" height="128" rx="17" class="purple"/>

@@ -207,12 +207,12 @@ CSS에서 생성한 색상 토큰 목록이다. Figma에서 색을 만들 때 **
 
 | Figma 이름 | CSS 토큰 | Figma 입력값 | CSS 원본값 | 적용 선택자·출처 |
 |---|---|---|---|---|
-| `mood-surfaces/mood-accent` | `--mood-accent` | Complex Fill: hsl(var(--primary)) | `hsl(var(--primary))` | `.mood-row` · [5](../src/styles/themes/mood-surfaces.css#L5) |
-| `mood-surfaces/mood-accent` | `--mood-accent` | Solid Fill: Color #B37CFF / Opacity 100% | `#b37cff` | `.mood-row[data-metric="energy"]` · [11](../src/styles/themes/mood-surfaces.css#L11) |
-| `mood-surfaces/mood-accent` | `--mood-accent` | Solid Fill: Color #7AAEFF / Opacity 100% | `#7aaeff` | `.mood-row[data-metric="focus"]` · [12](../src/styles/themes/mood-surfaces.css#L12) |
-| `mood-surfaces/mood-accent` | `--mood-accent` | Solid Fill: Color #F0BF74 / Opacity 100% | `#f0bf74` | `.mood-row[data-metric="sleepiness"]` · [13](../src/styles/themes/mood-surfaces.css#L13) |
-| `mood-surfaces/mood-accent` | `--mood-accent` | Solid Fill: Color #79D0A5 / Opacity 100% | `#79d0a5` | `.mood-row[data-metric="stress"]` · [14](../src/styles/themes/mood-surfaces.css#L14) |
-| `mood-surfaces/mood-accent` | `--mood-accent` | Solid Fill: Color #F295B3 / Opacity 100% | `#f295b3` | `.mood-row[data-metric="appetite"]` · [15](../src/styles/themes/mood-surfaces.css#L15) |
+| `mood-surfaces/mood-accent` | `--mood-accent` | Complex Fill: hsl(var(--primary)) | `hsl(var(--primary))` | `.mood-row` · [5](../src/styles/themes/widgets/mood.css#L5) |
+| `mood-surfaces/mood-accent` | `--mood-accent` | Solid Fill: Color #B37CFF / Opacity 100% | `#b37cff` | `.mood-row[data-metric="energy"]` · [11](../src/styles/themes/widgets/mood.css#L11) |
+| `mood-surfaces/mood-accent` | `--mood-accent` | Solid Fill: Color #7AAEFF / Opacity 100% | `#7aaeff` | `.mood-row[data-metric="focus"]` · [12](../src/styles/themes/widgets/mood.css#L12) |
+| `mood-surfaces/mood-accent` | `--mood-accent` | Solid Fill: Color #F0BF74 / Opacity 100% | `#f0bf74` | `.mood-row[data-metric="sleepiness"]` · [13](../src/styles/themes/widgets/mood.css#L13) |
+| `mood-surfaces/mood-accent` | `--mood-accent` | Solid Fill: Color #79D0A5 / Opacity 100% | `#79d0a5` | `.mood-row[data-metric="stress"]` · [14](../src/styles/themes/widgets/mood.css#L14) |
+| `mood-surfaces/mood-accent` | `--mood-accent` | Solid Fill: Color #F295B3 / Opacity 100% | `#f295b3` | `.mood-row[data-metric="appetite"]` · [15](../src/styles/themes/widgets/mood.css#L15) |
 
 ### src/styles/themes/pastel.css
 
@@ -456,13 +456,13 @@ CSS에서 생성한 색상 토큰 목록이다. Figma에서 색을 만들 때 **
 
 | Figma 이름 | CSS 토큰 | Figma 입력값 | CSS 원본값 | 적용 선택자·출처 |
 |---|---|---|---|---|
-| `study-surfaces/study10-panel-bg` | `--study10-panel-bg` | Complex Fill: var(--gd-widget-panel-bg) | `var(--gd-widget-panel-bg)` | `.study-widget, .study10-detail-body` · [7](../src/styles/themes/study-surfaces.css#L7) |
-| `study-surfaces/study10-panel-border` | `--study10-panel-border` | Complex Fill: var(--gd-widget-panel-border) | `var(--gd-widget-panel-border)` | `.study-widget, .study10-detail-body` · [8](../src/styles/themes/study-surfaces.css#L8) |
-| `study-surfaces/study10-control-bg` | `--study10-control-bg` | Complex Fill: var(--gd-widget-control-bg) | `var(--gd-widget-control-bg)` | `.study-widget, .study10-detail-body` · [10](../src/styles/themes/study-surfaces.css#L10) |
-| `study-surfaces/study10-control-border` | `--study10-control-border` | Complex Fill: var(--gd-widget-control-border) | `var(--gd-widget-control-border)` | `.study-widget, .study10-detail-body` · [11](../src/styles/themes/study-surfaces.css#L11) |
-| `study-surfaces/study10-control-active-bg` | `--study10-control-active-bg` | Complex Fill: var(--gd-widget-control-active-bg) | `var(--gd-widget-control-active-bg)` | `.study-widget, .study10-detail-body` · [12](../src/styles/themes/study-surfaces.css#L12) |
-| `study-surfaces/study10-accent-gradient` | `--study10-accent-gradient` | Complex Fill: linear-gradient( 100deg, color-mix(in srgb, #90dbf4 70%, hsl(var(--card))), color-mix(in srgb, #cfbaf0 64%, hsl(var(--card))) 48%, color-mix(in srgb, #f9c6c9 62%, hsl(var(--card))) 76%, color-mix(in srgb, #c9e4de 70%, hsl(var(--card))) ) | `linear-gradient( 100deg, color-mix(in srgb, #90dbf4 70%, hsl(var(--card))), color-mix(in srgb, #cfbaf0 64%, hsl(var(--card))) 48%, color-mix(in srgb, #f9c6c9 62%, hsl(var(--card))) 76%, color-mix(in srgb, #c9e4de 70%, hsl(var(--card))) )` | `.study-widget, .study10-detail-body` · [13](../src/styles/themes/study-surfaces.css#L13) |
-| `study-surfaces/study10-accent-gradient` | `--study10-accent-gradient` | One Color Style Fill: Linear (100deg): 0% #D9F1F5 / 100% → 48% #DDD2F3 / 100% → 76% #F6D8E5 / 100% → 100% #D9EEE8 / 100% | `linear-gradient(100deg, #d9f1f5, #ddd2f3 48%, #f6d8e5 76%, #d9eee8)` | `.study10-subject-dialog` · [372](../src/styles/themes/study-surfaces.css#L372) |
+| `study-surfaces/study10-panel-bg` | `--study10-panel-bg` | Complex Fill: var(--gd-widget-panel-bg) | `var(--gd-widget-panel-bg)` | `.study-widget, .study10-detail-body` · [7](../src/styles/themes/widgets/study.css#L7) |
+| `study-surfaces/study10-panel-border` | `--study10-panel-border` | Complex Fill: var(--gd-widget-panel-border) | `var(--gd-widget-panel-border)` | `.study-widget, .study10-detail-body` · [8](../src/styles/themes/widgets/study.css#L8) |
+| `study-surfaces/study10-control-bg` | `--study10-control-bg` | Complex Fill: var(--gd-widget-control-bg) | `var(--gd-widget-control-bg)` | `.study-widget, .study10-detail-body` · [10](../src/styles/themes/widgets/study.css#L10) |
+| `study-surfaces/study10-control-border` | `--study10-control-border` | Complex Fill: var(--gd-widget-control-border) | `var(--gd-widget-control-border)` | `.study-widget, .study10-detail-body` · [11](../src/styles/themes/widgets/study.css#L11) |
+| `study-surfaces/study10-control-active-bg` | `--study10-control-active-bg` | Complex Fill: var(--gd-widget-control-active-bg) | `var(--gd-widget-control-active-bg)` | `.study-widget, .study10-detail-body` · [12](../src/styles/themes/widgets/study.css#L12) |
+| `study-surfaces/study10-accent-gradient` | `--study10-accent-gradient` | Complex Fill: linear-gradient( 100deg, color-mix(in srgb, #90dbf4 70%, hsl(var(--card))), color-mix(in srgb, #cfbaf0 64%, hsl(var(--card))) 48%, color-mix(in srgb, #f9c6c9 62%, hsl(var(--card))) 76%, color-mix(in srgb, #c9e4de 70%, hsl(var(--card))) ) | `linear-gradient( 100deg, color-mix(in srgb, #90dbf4 70%, hsl(var(--card))), color-mix(in srgb, #cfbaf0 64%, hsl(var(--card))) 48%, color-mix(in srgb, #f9c6c9 62%, hsl(var(--card))) 76%, color-mix(in srgb, #c9e4de 70%, hsl(var(--card))) )` | `.study-widget, .study10-detail-body` · [13](../src/styles/themes/widgets/study.css#L13) |
+| `study-surfaces/study10-accent-gradient` | `--study10-accent-gradient` | One Color Style Fill: Linear (100deg): 0% #D9F1F5 / 100% → 48% #DDD2F3 / 100% → 76% #F6D8E5 / 100% → 100% #D9EEE8 / 100% | `linear-gradient(100deg, #d9f1f5, #ddd2f3 48%, #f6d8e5 76%, #d9eee8)` | `.study10-subject-dialog` · [372](../src/styles/themes/widgets/study.css#L372) |
 
 ### src/styles/widgets/calendar.css
 

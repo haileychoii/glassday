@@ -206,7 +206,7 @@ flowchart LR
  * [스타일 연결] className은 widgets/habit-tracker.css의 같은 선택자로 꾸밉니다.
  * [데이터] 완료/색상 저장은 이 컴포넌트의 state와 storage hook이 맡습니다.
  * [수정 영향] 제목줄의 높이나 카드 바깥 여백은 여기서 바꾸지 않고
- * mobile-shared-layout.css의 공통 Widget Frame 규칙을 사용합니다.
+ * widget-frame/mobile-widget-frame.css의 공통 Widget Frame 규칙을 사용합니다.
  */
 ```
 

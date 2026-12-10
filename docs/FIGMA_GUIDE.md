@@ -147,7 +147,7 @@ WidgetSlot.tsx + widgetHostContext.ts → 화면 간 같은 위젯 인스턴스 
 GlassCard.tsx → 일반 위젯의 공통 Widget Frame
 foundation/layout-tokens.css + widget-frame/widget-frame.css → 공통 데스크톱 위젯 규격
 widget-frame/mobile-widget-frame.css → 모바일 전용 공통 간격/헤더 규격
-themes/*.css + *-surfaces.css → 테마 표면/색/재질 및 일부 테마 예외
+themes/*.css + themes/widgets/*.css → 테마 표면/색/재질 및 일부 테마 예외
 styles/widgets/*.css → 각 위젯 내부 콘텐츠와 동작 상태
 ```
 
@@ -319,7 +319,7 @@ Spacing primitive는 `--gd-space-*` 및 `--gd-ratio-*`이고, 모바일은 별�
 
 **Effect 색 입력은 모두 Figma 필드 기준이다.** 각 effect row의 색상칸에는 `#RRGGBB`, 바로 옆 Opacity 칸에는 `%`를 따로 입력한다. `rgba()`와 8자리 HEX는 CSS 원본 확인용일 뿐 Figma 입력값으로 쓰지 않는다. Effect Style을 만들 때 표에 적힌 Drop/Inner/Background Blur를 한 스타일 안에 각각 추가한다. `Layer Blur`는 배경이 아니라 도형과 내부 콘텐츠를 흐리므로 backdrop 효과 대신 쓰지 않는다. `saturate()`/`brightness()`는 Figma Effect에 대응 필드가 없으므로 Description에 원본 token으로 기록한다. 반투명 표면 Fill과 gradient는 Color Style에 저장한다.
 
-이 목록은 여러 화면에서 재사용되는 앱 셸·위젯·패널의 테마 표면 효과와 명시적으로 요청된 참고 효과를 정리한다. `career-surfaces.css`, `settings-surfaces.css` 등 컴포넌트 전용 CSS에만 있는 hover/focus/개별 배지 그림자는 각 컴포넌트의 상태 Variant에 연결한다. 매 선택자마다 Effect Style을 복제하지 말고, 서로 다른 실제 값과 재사용 목적이 있을 때만 별도 Style로 분리한다.
+이 목록은 여러 화면에서 재사용되는 앱 셸·위젯·패널의 테마 표면 효과와 명시적으로 요청된 참고 효과를 정리한다. `themes/widgets/career.css`, `themes/widgets/settings.css` 등 컴포넌트 전용 CSS에만 있는 hover/focus/개별 배지 그림자는 각 컴포넌트의 상태 Variant에 연결한다. 매 선택자마다 Effect Style을 복제하지 말고, 서로 다른 실제 값과 재사용 목적이 있을 때만 별도 Style로 분리한다.
 
 #### 추가 제안 Effect Styles (현재 코드 미적용)
 
@@ -380,7 +380,7 @@ Color는 Collection에 넣지 말고 `Local styles → Color styles`에서 만�
 
 ## 10. Theme color sets
 
-테마 ID와 Settings 표시는 `src/constants/themes.ts`, 실제 표면과 스타일은 `src/styles/themes/` 및 `*-surfaces.css`에 있다. 아래 변수 이름은 현재 Figma 파일에 있는 naming convention과 실제 코드 연결을 맞추기 위한 예시다.
+테마 ID와 Settings 표시는 `src/constants/themes.ts`, 실제 표면과 스타일은 `src/styles/themes/` 및 `src/styles/themes/widgets/`에 있다. 아래 변수 이름은 현재 Figma 파일에 있는 naming convention과 실제 코드 연결을 맞추기 위한 예시다.
 
 | Figma Theme Board / Color Style prefix | 코드 ID         | 실제 테마 CSS                                                                 | Figma 표현과 확인점                                                                  |
 | ----------------------------------- | --------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |

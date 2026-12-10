@@ -27,7 +27,9 @@ flowchart LR
 - `className`은 TSX 요소의 이름표입니다. CSS는 이 이름표를 선택해 색, 크기, 간격, 배치를 정합니다.
 - `src/styles/index.css`는 CSS 목차이자 실제 로딩 순서입니다. 개별 TSX가 같은 CSS를 중복 import하지 않습니다.
 - 기준상 테마는 공통 surface token의 색/재질만 바꿔야 합니다. 현재 Mac Core/Pixel/Retro와
-  일부 `*-surfaces.css`에는 치수·배치 규칙도 남아 있습니다. 자세한 예외는 아래 적합도 표를 봅니다.
+  일부 테마 파일에는 치수·배치 규칙도 남아 있습니다. 자세한 예외는 아래 적합도 표를 봅니다.
+- 위젯 하나는 CSS 두 개로 나뉩니다: `widgets/<위젯>.css`(배치·크기·간격)와 `themes/widgets/<위젯>.css`(색·배경·테두리).
+  두 파일 모두 맨 위에 목차가 있고, 섹션 번호와 이름이 서로 같습니다.
 
 ## 화면별 찾기
 
@@ -55,8 +57,8 @@ flowchart LR
    → app/dashboard-grid.css → app/floating-windows.css → app/command-palette.css
    앱 셸, 표시 모드, 공통 컨트롤, 그리드와 팝업
 3. themes/{pastel,glass-light,glass-dark,aurora,mac-core,pixel,retro}.css
-   → themes/*-surfaces.css
-   각 테마 파일에서 palette와 semantic material을 함께 정의하고, 기존 보조 표면 파일만 뒤에서 적용
+   → themes/app/*.css (설정 창·위젯 머리줄·blur) → themes/widgets/*.css (위젯별 색)
+   각 테마 파일에서 palette와 semantic material을 정의하고, 앱·위젯별 색 파일이 뒤에서 적용
 4. widgets/*.css
    위젯 본문 내부 구성
 5. responsive/viewport-breakpoints.css → fixes/shared-layout-and-theme-fixes.css
@@ -119,7 +121,7 @@ flowchart LR
 | `widgets/memo.css` | Memo list/workspace/editor 내부와 상태 | 적합. note별 글꼴/종이 데이터와 widget frame geometry는 구분해야 한다. |
 | `widgets/money.css` | Money 화면/거래/상세 내부 | 적합. detail 내부 스크롤과 차트 색 데이터는 widget 책임이다. |
 | `widgets/mood.css` | Mood metric rows와 편집 상태 | 적합. row 표면 토큰 값은 theme surface와 공유한다. |
-| `app/settings-dialog.css` | Settings component 내부 구조/상태 | 부분 적합. Settings 바깥 창 구조는 `app/app-shell.css`와 `app/floating-windows.css`, 표면은 `settings-surfaces.css`에도 분산돼 있다. |
+| `app/settings-dialog.css` | Settings component 내부 구조/상태 | 부분 적합. Settings 바깥 창 구조는 `app/app-shell.css`와 `app/floating-windows.css`, 표면은 `themes/app/settings-dialog.css`에도 분산돼 있다. |
 | `widgets/study.css` | Study planner/timeline/detail 내부 | 적합. `fixes/shared-layout-and-theme-fixes.css`에 남은 Study spacing 보정과 겹치는 부분은 정리 대상이다. |
 | `widgets/timer.css` | Timer 모드/시계/액션/내부 설정 | 적합. floating shell은 detached/overlay 계층을 따른다. |
 | `widgets/diary-workspace.css` | Diary workspace canvas와 이동 가능한 note block | 적합. 좌표/resize는 grid engine 책임이다. |
@@ -130,7 +132,7 @@ flowchart LR
 1. `fixes/shared-layout-and-theme-fixes.css`에서 widget별 간격·치수는 원래 소유자인 token/widget CSS로 옮기고, 실제 safety rule만 남긴다.
 2. `widget-frame/mobile-widget-frame.css`와 `responsive/mobile-app.css`의 radius/위젯별 예외를 분리해 공통 모바일 geometry 한 곳과 각 위젯 콘텐츠 파일로 귀속시킨다.
 3. Mac Core/Pixel/Retro의 frame 치수·spacing·title typography를 공통 frame token으로 되돌리고, 테마에는 표면/색/테두리/그림자와 의도된 shape 차이만 남긴다.
-4. `*-surfaces.css`의 container/media layout을 위젯 CSS로 옮긴다. `today.css`의 legacy selector는 TSX/registry 참조를 다시 확인한 뒤 제거한다.
+4. (완료) 위젯 색은 `themes/widgets/<위젯>.css`, 배치는 `widgets/<위젯>.css`로 나눴고 `today.css`는 `today-focus.css`에 합쳤다.
 
 이 표는 CSS selector 및 import 순서를 읽어 판단한 책임 검토다. 브라우저에서 모든 theme×widget 조합을 시각 비교한 결과를 뜻하지는 않는다.
 

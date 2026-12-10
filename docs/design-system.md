@@ -20,7 +20,13 @@ dashboard of widgets.
 | Widget contents: layout of what's inside the frame | `src/styles/widgets/<widget>.css` |
 
 A widget CSS file should never set a colour or its own frame padding.
-Career, Money and Memo follow this rule; the other widgets are still being moved.
+Every widget follows this rule now.
+
+Both widget files (`widgets/<w>.css` and `themes/widgets/<w>.css`) open with the
+same header: what the widget is, which TSX renders it, and a numbered table of
+contents. The section numbers match between the two files, so "4. 지원 목록 행"
+is the same part of the screen in both. A "※" note marks rules that must stay
+behind an earlier rule for the cascade to give the same result.
 
 ---
 
@@ -42,7 +48,27 @@ Career, Money and Memo follow this rule; the other widgets are still being moved
   New code doesn't use them; they'll be replaced one at a time (see "Migration
   status" below).
 
-## 2. Typography — Apple HIG text styles
+## 2. Typography — widget text levels
+
+Widgets don't pick a font size themselves. They use one of nine **widget text
+levels** from `foundation/layout-tokens.css`, so the same kind of text is the same
+size in every widget. Each level points at an Apple HIG text style (table below).
+
+| Widget level | HIG style | Size | Use it for |
+|---|---|---|---|
+| `--gd-widget-text-caption` | caption2 | 11 | Smallest label, badge, axis tick |
+| `--gd-widget-text-meta` | caption | 12 | Time, date, count, secondary line |
+| `--gd-widget-text-item` | footnote | 13 | List row title, button label |
+| `--gd-widget-text-heading` | footnote | 13 | Section title inside a widget |
+| `--gd-widget-text-copy` | subheadline | 15 | Longer text, notes |
+| `--gd-widget-text-input` | callout | 16 | Text fields (no zoom on iOS) |
+| `--gd-widget-text-title` | headline | 17 | Card title, dialog title |
+| `--gd-widget-text-hero` | title3 | 20 | Widget hero sentence |
+| `--gd-widget-text-display` | title1 | 28 | Big number |
+
+To change how big "row titles" are in every widget, change one line in
+`layout-tokens.css`. The HIG tokens below are the values these levels point at;
+widget CSS shouldn't use them directly.
 
 | Token | Size | Use it for |
 |---|---|---|
@@ -129,5 +155,6 @@ Themes only change token *values*. They don't rewrite component rules.
 | Career widget + detail window | ✅ Type, spacing, label levels, hit targets; colours in `themes/widgets/career.css` |
 | Money widget + pop-out | ✅ Type, spacing, label levels, hit targets; colours in `themes/widgets/money.css` |
 | Memo widget | ✅ Type, spacing, label levels; colours in `themes/widgets/memo.css` |
-| Study / Journal / Habit / Timer | ⏳ Still using px values, colours still in widget CSS |
+| Study / Journal / Habit / Timer / Mood / Alert / Diary | ✅ Widget text levels; colours in `themes/widgets/<w>.css`. ⏳ 4pt spacing, label levels, hit targets |
+| All widget CSS files | ✅ Header + numbered sections, same numbers in layout and colour file |
 | Global `--gd-space-xs/md` half steps | ⏳ Snap to the 4pt grid once all widgets are migrated |
