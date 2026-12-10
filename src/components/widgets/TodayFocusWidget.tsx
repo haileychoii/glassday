@@ -17,7 +17,7 @@
  * Variants: Default / Empty / Has Urgent Item / Compact
  * ============================================================
  */
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import {
   AlertCircle,
   BriefcaseBusiness,
@@ -118,6 +118,20 @@ const getMemoPreview = (memo: MemoNotePreview) => {
   const plain = stripHtml(memo.html);
 
   return plain || "No memo content yet.";
+};
+
+/** 급한 Career 마감 경고 문구를 만든다. dDay 0 = 오늘 마감, 1 = 내일 마감. */
+const getUrgentAlertText = (items: { dDay: number }[]) => {
+  const dueToday = items.filter((item) => item.dDay === 0).length;
+  const dueTomorrow = items.filter((item) => item.dDay === 1).length;
+  const plural = (count: number) =>
+    `${count} application${count === 1 ? "" : "s"}`;
+
+  if (dueToday > 0) {
+    return `${plural(dueToday)} close${dueToday === 1 ? "s" : ""} today.`;
+  }
+
+  return `${plural(dueTomorrow)} close${dueTomorrow === 1 ? "s" : ""} tomorrow.`;
 };
 
 /* Today Focus is a cross-widget summary surface.
@@ -235,15 +249,30 @@ export const TodayFocusWidget = () => {
       ? Math.round((completedTasks / focusTasks.length) * 100)
       : 0;
 
+  /* 방금 "+" 버튼으로 추가된 할 일의 id.
+     아래 할 일 <input>의 ref 콜백이 이 id와 일치하는 칸에 한 번만 focus를 준다.
+     (focus 후 바로 null로 되돌려 다른 렌더에서 focus를 다시 빼앗지 않게 한다.) */
+  const [pendingFocusTaskId, setPendingFocusTaskId] = useState<string | null>(
+    null
+  );
+
+  /* 헤더 "+" 버튼(GlassCard actions)이 호출한다.
+     예전에는 text: "New focus task"를 채워 넣어서 매번 지우고 다시 써야 했다.
+     이제 빈 칸으로 만들고 placeholder("What needs focus?")로 안내하며,
+     곧바로 그 칸에 커서가 들어가도록 pendingFocusTaskId를 설정한다.
+     저장소: useLocalStorage("glassday.todayFocus.tasks.v1") — CloudSync가 동기화. */
   const addTask = () => {
+    const id = createId();
+
     setFocusTasks((prev) => [
       ...prev,
       {
-        id: createId(),
-        text: "New focus task",
+        id,
+        text: "",
         done: false,
       },
     ]);
+    setPendingFocusTaskId(id);
   };
 
   const updateTask = (id: string, patch: Partial<FocusTask>) => {
@@ -282,7 +311,9 @@ export const TodayFocusWidget = () => {
     <GlassCard
       className="today-focus-widget"
       title="Today Focus"
-      subtitle={`${today} · ${taskProgress}% clear`}
+      /* 헤더 보조 문구. 예전 "0% clear"는 의미가 모호해서
+         "완료 수/전체 수 done"으로 바꿨다. 퍼센트는 Hero 오른쪽 진행 링이 보여준다. */
+      subtitle={`${today} · ${completedTasks}/${focusTasks.length} done`}
       icon={<Sparkles className="w-4 h-4" />}
       actions={
         <button
@@ -364,6 +395,14 @@ export const TodayFocusWidget = () => {
                     })
                   }
                   spellCheck={false}
+                  placeholder="What needs focus?"
+                  ref={(node) => {
+                    /* addTask가 지정한 새 할 일 칸이면 커서를 넣는다. */
+                    if (node && task.id === pendingFocusTaskId) {
+                      node.focus();
+                      setPendingFocusTaskId(null);
+                    }
+                  }}
                   className="today-focus-task-input"
                   title={task.text || "Focus task"}
                 />
@@ -501,12 +540,16 @@ export const TodayFocusWidget = () => {
           </div>
         </section>
 
-        {(todayEvents.length > 0 || urgentCareers.some((item) => item.dDay <= 1)) && (
-          <div className="today-focus-alert">
+        {/* Alert State (빨간 경고 줄)
+            예전에는 "오늘 일정이 하나라도 있으면" 빨간색으로
+            "You have something scheduled today."를 띄웠다. 일정이 있다는 건 경고가
+            아니고, 위 Hero 문구와 내용도 겹쳤다.
+            이제는 정말 급한 경우 = Career 마감이 오늘(D-Day) 또는 내일(D-1)일 때만
+            보여 준다. 색상은 today.css / themes/*.css의 .today-focus-alert 규칙을 그대로 쓴다. */}
+        {urgentCareers.some((item) => item.dDay <= 1) && (
+          <div className="today-focus-alert" role="status">
             <AlertCircle className="w-3.5 h-3.5" />
-            {urgentCareers.some((item) => item.dDay === 0)
-              ? "Some applications close today."
-              : "You have something scheduled today."}
+            {getUrgentAlertText(urgentCareers)}
           </div>
         )}
       </div>
