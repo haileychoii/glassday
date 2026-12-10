@@ -1,0 +1,123 @@
+/* ============================================================
+   Today (Home 요약) — 색·재질 레이어
+   ============================================================
+   이 파일은 Today (Home 요약) 위젯의 색, 배경, 테두리, 그림자, blur 만 담는다.
+   - 크기·간격·배치(내용 레이아웃): src/styles/widgets/today.css
+   - 위젯 틀(바깥 여백, 헤더, 제목 크기): layout-tokens.css / widget-system.css /
+     mobile-shared-layout.css 공통 파일
+   - 글자 크기 단계: layout-tokens.css 의 --gd-widget-text-*
+   불러오는 순서는 src/styles/index.css 에서 widgets/*.css 뒤
+   (memo-surfaces.css 바로 다음)라서, 위젯 파일보다 늦게 적용된다.
+   ============================================================ *//*  ============================================================
+   TODAY WIDGET COLOURS (moved from widget CSS)
+
+   위젯 CSS에 있던 색·배경·테두리·그림자·blur 선언을 같은 selector,
+   같은 @media/@container 조건 그대로 옮겨 왔다. 원래 적용 순서를 유지하므로
+   화면 결과는 같다. 위젯 CSS에는 크기·간격·배치(내용 레이아웃)만 남는다.
+   ============================================================  */
+.today-focus-hero {
+  background:
+    radial-gradient(circle at 18% 12%, hsl(var(--primary) / 0.18), transparent 42%),
+    linear-gradient(
+      145deg,
+      hsl(0 0% 100% / 0.46),
+      hsl(0 0% 100% / 0.18)
+    );
+  border: 1px solid hsl(0 0% 100% / 0.48);
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.68),
+    0 18px 40px -32px hsl(var(--primary) / 0.36);
+}
+.today-focus-kicker {
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
+}
+.today-focus-main {
+  color: hsl(var(--foreground) / var(--gd-label-primary));
+}
+.today-focus-section {
+  background:
+    linear-gradient(
+      145deg,
+      hsl(0 0% 100% / 0.34),
+      hsl(0 0% 100% / 0.13)
+    );
+  border: 1px solid hsl(0 0% 100% / 0.42);
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.52);
+}
+.today-focus-section-title {
+  color: hsl(var(--foreground) / var(--gd-label-primary));
+}
+.today-focus-task {
+  background: hsl(0 0% 100% / 0.32);
+  border: 1px solid hsl(0 0% 100% / 0.42);
+}
+.today-focus-check {
+  color: hsl(var(--primary));
+}
+.today-focus-task-input {
+  background: transparent !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: hsl(var(--foreground) / var(--gd-label-primary));
+}
+.today-focus-delete {
+  color: hsl(350 70% 46% / 0.74);
+}
+.today-focus-mini-item,
+.today-focus-career-item,
+.today-focus-memo {
+  background: hsl(0 0% 100% / 0.3);
+  border: 1px solid hsl(0 0% 100% / 0.4);
+}
+.today-focus-mini-item.is-clickable:hover,
+.today-focus-career-item.is-clickable:hover,
+.today-focus-memo.is-clickable:hover {
+  background: hsl(0 0% 100% / 0.38);
+  border-color: hsl(var(--primary) / 0.2);
+}
+.today-focus-color {
+  border: 1px solid hsl(0 0% 100% / 0.65);
+}
+.today-focus-mini-item strong,
+.today-focus-career-item strong,
+.today-focus-memo strong {
+  color: hsl(var(--foreground) / var(--gd-label-primary));
+}
+.today-focus-mini-item span,
+.today-focus-career-item span,
+.today-focus-memo span {
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
+}
+.today-focus-dday {
+  color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.12);
+  border: 1px solid hsl(var(--primary) / 0.18);
+}
+.today-focus-dday.is-danger {
+  color: hsl(350 75% 46%);
+  background: hsl(350 100% 96% / 0.74);
+  border-color: hsl(350 80% 78% / 0.48);
+}
+.today-focus-memo svg {
+  color: hsl(var(--primary) / 0.72);
+}
+.today-focus-empty {
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
+  background: hsl(0 0% 100% / 0.22);
+  border: 1px dashed hsl(0 0% 100% / 0.38);
+}
+.today-focus-alert {
+  color: hsl(350 70% 44%);
+  background: hsl(350 100% 96% / 0.72);
+  border: 1px solid hsl(350 80% 78% / 0.42);
+}
+.today-focus .today-focus-task input {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.today-focus .today-focus-task {
+  background: hsl(0 0% 100% / 0.22) !important;
+  border: 1px solid hsl(0 0% 100% / 0.28) !important;
+}

@@ -1,0 +1,83 @@
+/* ============================================================
+   Today Focus — 색·재질 레이어
+   ============================================================
+   이 파일은 Today Focus 위젯의 색, 배경, 테두리, 그림자, blur 만 담는다.
+   - 크기·간격·배치(내용 레이아웃): src/styles/widgets/today-focus.css
+   - 위젯 틀(바깥 여백, 헤더, 제목 크기): layout-tokens.css / widget-system.css /
+     mobile-shared-layout.css 공통 파일
+   - 글자 크기 단계: layout-tokens.css 의 --gd-widget-text-*
+   불러오는 순서는 src/styles/index.css 에서 widgets/*.css 뒤
+   (memo-surfaces.css 바로 다음)라서, 위젯 파일보다 늦게 적용된다.
+   ============================================================ *//*  ============================================================
+   TODAY-FOCUS WIDGET COLOURS (moved from widget CSS)
+
+   위젯 CSS에 있던 색·배경·테두리·그림자·blur 선언을 같은 selector,
+   같은 @media/@container 조건 그대로 옮겨 왔다. 원래 적용 순서를 유지하므로
+   화면 결과는 같다. 위젯 CSS에는 크기·간격·배치(내용 레이아웃)만 남는다.
+   ============================================================  */
+.today-focus-progress {
+  color: hsl(var(--foreground));
+}
+.today-focus-progress svg {
+  fill: none;
+}
+.today-focus-progress-track { stroke: hsl(var(--foreground) / 0.18); }
+.today-focus-progress-value { stroke: hsl(var(--primary)); }
+.today-focus-progress span {
+  color: inherit;
+}
+.today-focus-kicker {
+  color: hsl(var(--muted-foreground));
+}
+.today-focus-section-title {
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
+}
+.today-focus-task-input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+}
+.today-focus-mini-item,
+.today-focus-career-item,
+.today-focus-memo {
+  color: inherit;
+}
+.today-focus-mini-item span,
+.today-focus-career-item span,
+.today-focus-memo span {
+  color: var(--gd-widget-meta-ink);
+}
+.today-focus-empty {
+  color: hsl(var(--muted-foreground));
+}
+.today-focus-empty-memo {
+  color: hsl(var(--foreground));
+  background: var(--gd-widget-panel-bg);
+  border: 1px solid var(--gd-widget-panel-border);
+  box-shadow: var(--gd-widget-panel-shadow);
+}
+.today-focus-empty-memo > svg {
+  color: hsl(var(--primary));
+}
+.today-focus-empty-memo span {
+  color: hsl(var(--muted-foreground));
+}
+.today-focus-empty-memo-action {
+  color: hsl(var(--foreground));
+}
+.today-focus-hero,
+.today-focus-section,
+.today-focus-task {
+  color: hsl(var(--foreground));
+  background: var(--gd-widget-panel-bg);
+  border: 1px solid var(--gd-widget-panel-border);
+  box-shadow: var(--gd-widget-panel-shadow);
+}
+.today-focus-task > .today-focus-task-input:not(#gd-today-focus-guard):not(:focus) {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+}

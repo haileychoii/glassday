@@ -4,7 +4,17 @@
    .today-mini-* selector는 현재 src/components에서 사용되지 않는 이전 summary style이다.
    Frames: Completion Summary, Quick Add Form, Task Row List.
    현재 Dashboard home summary는 TodayFocusWidget.tsx와 today-focus.css를 사용한다.
-   ============================================================ */
+   ============================================================ *//*  ------------------------------------------------------------
+   today 내용 레이아웃 중 다른 위젯 파일에 있던 규칙
+   (예: Career 자기소개서 화면 규칙이 calendar.css에 있었다).
+   원래 순서대로 여기로 옮겼고, 색은 themes/today-surfaces.css로 갔다.
+   ------------------------------------------------------------  */
+
+.today-focus {
+  min-width: 0;
+  display: grid;
+  gap: var(--gd-widget-stack-gap);
+}
 /* =========================================================
    TODAY WIDGETS
    Widget-local styles for:
@@ -23,23 +33,11 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--gd-sp-4);
-  background:
-    radial-gradient(circle at 18% 12%, hsl(var(--primary) / 0.18), transparent 42%),
-    linear-gradient(
-      145deg,
-      hsl(0 0% 100% / 0.46),
-      hsl(0 0% 100% / 0.18)
-    );
-  border: 1px solid hsl(0 0% 100% / 0.48);
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.68),
-    0 18px 40px -32px hsl(var(--primary) / 0.36);
 }
 
 .today-focus-kicker {
   font-size: var(--gd-widget-text-caption);
   font-weight: 800;
-  color: hsl(var(--foreground) / var(--gd-label-secondary));
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -49,20 +47,11 @@
   font-size: var(--gd-widget-text-hero);
   font-weight: 850;
   line-height: 1.1;
-  color: hsl(var(--foreground) / var(--gd-label-primary));
 }
 
 .today-focus-section {
   min-height: 0;
   padding: var(--gd-widget-panel-pad);
-  background:
-    linear-gradient(
-      145deg,
-      hsl(0 0% 100% / 0.34),
-      hsl(0 0% 100% / 0.13)
-    );
-  border: 1px solid hsl(0 0% 100% / 0.42);
-  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.52);
 }
 
 .today-focus-section-title {
@@ -74,7 +63,6 @@
   font-weight: var(--gd-section-title-weight);
   line-height: var(--gd-section-title-line-height);
   letter-spacing: var(--gd-section-title-tracking);
-  color: hsl(var(--foreground) / var(--gd-label-primary));
 }
 
 .today-focus-task-list {
@@ -88,8 +76,6 @@
   display: flex;
   align-items: center;
   gap: var(--gd-widget-inline-gap);
-  background: hsl(0 0% 100% / 0.32);
-  border: 1px solid hsl(0 0% 100% / 0.42);
 }
 
 .today-focus-task.is-done {
@@ -103,20 +89,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: hsl(var(--primary));
 }
 
 .today-focus-task-input {
   min-width: 0;
   flex: 1;
-  background: transparent !important;
-  border: 0 !important;
-  outline: none !important;
-  box-shadow: none !important;
   padding: 0 !important;
   font-size: var(--gd-widget-text-meta);
   font-weight: 700;
-  color: hsl(var(--foreground) / var(--gd-label-primary));
 }
 
 .today-focus-task.is-done .today-focus-task-input {
@@ -130,7 +110,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: hsl(350 70% 46% / 0.74);
   opacity: 0;
   transition: opacity 160ms ease;
 }
@@ -163,8 +142,6 @@
   align-items: center;
   gap: var(--gd-sp-2);
   overflow: hidden;
-  background: hsl(0 0% 100% / 0.3);
-  border: 1px solid hsl(0 0% 100% / 0.4);
   box-sizing: border-box;
 }
 
@@ -196,15 +173,12 @@
 .today-focus-career-item.is-clickable:hover,
 .today-focus-memo.is-clickable:hover {
   transform: translateY(-1px);
-  background: hsl(0 0% 100% / 0.38);
-  border-color: hsl(var(--primary) / 0.2);
 }
 
 .today-focus-color {
   width: 8px;
   height: 28px;
   flex-shrink: 0;
-  border: 1px solid hsl(0 0% 100% / 0.65);
 }
 
 .today-focus-mini-item strong,
@@ -214,7 +188,6 @@
   font-size: var(--gd-widget-text-meta);
   font-weight: 850;
   line-height: 1.1;
-  color: hsl(var(--foreground) / var(--gd-label-primary));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -226,7 +199,6 @@
   display: block;
   margin-top: var(--gd-sp-1);
   font-size: var(--gd-widget-text-caption);
-  color: hsl(var(--foreground) / var(--gd-label-secondary));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -245,20 +217,10 @@
   justify-content: center;
   font-size: var(--gd-widget-text-caption);
   font-weight: 900;
-  color: hsl(var(--primary));
-  background: hsl(var(--primary) / 0.12);
-  border: 1px solid hsl(var(--primary) / 0.18);
-}
-
-.today-focus-dday.is-danger {
-  color: hsl(350 75% 46%);
-  background: hsl(350 100% 96% / 0.74);
-  border-color: hsl(350 80% 78% / 0.48);
 }
 
 .today-focus-memo svg {
   flex-shrink: 0;
-  color: hsl(var(--primary) / 0.72);
 }
 
 .today-focus-empty {
@@ -267,9 +229,6 @@
   display: flex;
   align-items: center;
   font-size: var(--gd-widget-text-caption);
-  color: hsl(var(--foreground) / var(--gd-label-secondary));
-  background: hsl(0 0% 100% / 0.22);
-  border: 1px dashed hsl(0 0% 100% / 0.38);
 }
 
 .today-focus-alert {
@@ -280,9 +239,6 @@
   gap: var(--gd-sp-2);
   font-size: var(--gd-widget-text-caption);
   font-weight: 800;
-  color: hsl(350 70% 44%);
-  background: hsl(350 100% 96% / 0.72);
-  border: 1px solid hsl(350 80% 78% / 0.42);
 }
 
 /* ================================
@@ -329,9 +285,6 @@
    ================================ */
 
 .today-focus .today-focus-task input {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
   padding: 0 !important;
   height: auto !important;
 }
@@ -340,8 +293,6 @@
 .today-focus .today-focus-task {
   min-height: 34px !important;
   padding: 8px 10px !important;
-  background: hsl(0 0% 100% / 0.22) !important;
-  border: 1px solid hsl(0 0% 100% / 0.28) !important;
 }
 
 /* ================================

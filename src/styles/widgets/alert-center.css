@@ -144,21 +144,6 @@
 
 /* Alert row and marker appearance uses shared theme roles. This component
    owns which elements receive those roles, while themes own their values. */
-.alert-center-item {
-  color: hsl(var(--foreground));
-  background: var(--gd-widget-panel-bg);
-  border: 1px solid var(--gd-widget-panel-border);
-  box-shadow: var(--gd-widget-panel-shadow);
-}
-
-:is(.alert-center-icon, .alert-center-title-row span) {
-  color: hsl(var(--foreground));
-  background: var(--gd-widget-control-bg);
-  border: 1px solid var(--gd-widget-control-border);
-}
-.alert-center-title-row strong { color: hsl(var(--foreground)); }
-.alert-center-content p { color: hsl(var(--muted-foreground)); }
-.alert-center-danger-icon { color: hsl(var(--destructive, 0 72% 42%)); }
 
 /* Alert rows use the shared section interval so list spacing is independent
    of whether the widget is rendered in a narrow or wide grid cell. */

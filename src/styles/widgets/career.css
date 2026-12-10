@@ -2684,7 +2684,6 @@ body.theme-pixel-desk .career-cover-question-input {
   margin-top: var(--gd-widget-section-margin-y) !important;
 }
 
-
 /* The list and board own vertical rhythm inside Career; this keeps the same
    tokenized interval when a card switches between list and kanban views. */
 .career-list,

@@ -1,0 +1,233 @@
+/* ============================================================
+   Habit Tracker — 색·재질 레이어
+   ============================================================
+   이 파일은 Habit Tracker 위젯의 색, 배경, 테두리, 그림자, blur 만 담는다.
+   - 크기·간격·배치(내용 레이아웃): src/styles/widgets/habit-tracker.css
+   - 위젯 틀(바깥 여백, 헤더, 제목 크기): layout-tokens.css / widget-system.css /
+     mobile-shared-layout.css 공통 파일
+   - 글자 크기 단계: layout-tokens.css 의 --gd-widget-text-*
+   불러오는 순서는 src/styles/index.css 에서 widgets/*.css 뒤
+   (memo-surfaces.css 바로 다음)라서, 위젯 파일보다 늦게 적용된다.
+   ============================================================ *//*  ============================================================
+   HABIT-TRACKER WIDGET COLOURS (moved from widget CSS)
+
+   위젯 CSS에 있던 색·배경·테두리·그림자·blur 선언을 같은 selector,
+   같은 @media/@container 조건 그대로 옮겨 왔다. 원래 적용 순서를 유지하므로
+   화면 결과는 같다. 위젯 CSS에는 크기·간격·배치(내용 레이아웃)만 남는다.
+   ============================================================  */
+.habit-tracker__progress-copy {
+  color: hsl(var(--muted-foreground));
+}
+.habit-tracker__progress-copy strong {
+  color: hsl(var(--foreground));
+}
+.habit-tracker__progress-track {
+  background: var(--gd-widget-panel-bg, hsl(var(--muted) / 0.45));
+}
+.habit-tracker__progress-track > span {
+  background: hsl(var(--primary));
+}
+.habit-tracker__item {
+  border: 1px solid var(--gd-widget-panel-border, hsl(var(--border) / 0.5));
+  background: var(--gd-widget-panel-bg, hsl(var(--card) / 0.5));
+}
+.habit-tracker__check {
+  color: hsl(var(--primary-foreground));
+  border: 1px solid var(--gd-widget-control-border, hsl(var(--border)));
+  background: var(--gd-widget-control-bg, hsl(var(--background) / 0.5));
+}
+.habit-tracker__check.is-complete {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary));
+}
+.habit-tracker__name {
+  color: hsl(var(--foreground));
+}
+.habit-tracker__name.is-complete {
+  color: hsl(var(--muted-foreground));
+}
+.habit-tracker__streak {
+  color: hsl(var(--muted-foreground));
+}
+.habit-tracker__streak svg {
+  color: hsl(var(--primary));
+}
+.habit-tracker__remove,
+.habit-tracker__add-toggle {
+  color: hsl(var(--muted-foreground));
+  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.55));
+  background: var(--gd-widget-control-bg, hsl(var(--card) / 0.6));
+}
+.habit-tracker__remove:hover,
+.habit-tracker__add-toggle:hover {
+  color: hsl(var(--foreground));
+}
+.habit-tracker__add-toggle {
+  color: hsl(var(--foreground));
+}
+.habit-tracker__empty {
+  color: hsl(var(--muted-foreground));
+  border: 1px dashed var(--gd-widget-panel-border, hsl(var(--border) / 0.55));
+}
+.habit-tracker__empty button,
+.habit-tracker__form button {
+  color: hsl(var(--primary-foreground));
+  border: 0;
+  background: hsl(var(--primary));
+}
+.habit-tracker__form input {
+  color: hsl(var(--foreground));
+  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.55));
+  outline: none;
+  background: var(--gd-widget-control-bg, hsl(var(--background) / 0.5));
+}
+.habit-tracker__form input:focus-visible,
+.habit-tracker__check:focus-visible,
+.habit-tracker__remove:focus-visible,
+.habit-tracker__add-toggle:focus-visible,
+.habit-tracker__empty button:focus-visible,
+.habit-tracker__form button:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+.habit-tracker__mobile-summary {
+  border: 1px solid var(--gd-inner-border, hsl(var(--border) / 0.5));
+  background: var(--gd-inner-bg, hsl(var(--card) / 0.5));
+}
+.habit-tracker__mobile-summary > div:first-child > span {
+  color: hsl(var(--muted-foreground));
+}
+.habit-tracker__mobile-summary > div:first-child > strong {
+  color: hsl(var(--foreground));
+}
+.habit-tracker__mobile-summary > div:first-child > strong small {
+  color: hsl(var(--muted-foreground));
+}
+.habit-tracker__mobile-percent {
+  color: hsl(var(--foreground));
+}
+.habit-tracker__mobile-progress {
+  background: hsl(var(--foreground) / 0.1);
+}
+.habit-tracker__mobile-progress > span {
+  background: hsl(var(--primary));
+}
+.habit-tracker__week-heading {
+  color: hsl(var(--foreground));
+}
+.habit-tracker__week-heading > span:last-child {
+  color: hsl(var(--muted-foreground));
+}
+.habit-tracker__week-labels {
+  color: hsl(var(--muted-foreground));
+}
+.habit-tracker__mobile-card {
+  border: 1px solid var(--gd-inner-border, hsl(var(--border) / 0.48));
+  background: var(--gd-inner-bg, hsl(var(--card) / 0.48));
+  box-shadow: var(--gd-widget-panel-shadow, none);
+}
+.habit-tracker__mobile-mark {
+  color: var(--habit-accent);
+  background: color-mix(in srgb, var(--habit-accent) 14%, transparent);
+}
+.habit-tracker__mobile-name {
+  color: hsl(var(--foreground));
+}
+.habit-tracker__mobile-streak {
+  color: hsl(var(--muted-foreground));
+}
+.habit-tracker__mobile-streak svg { color: var(--habit-accent); }
+.habit-tracker__edit-toggle,
+.habit-tracker__edit-form button {
+  color: hsl(var(--muted-foreground));
+  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.5));
+  background: var(--gd-widget-control-bg, hsl(var(--background) / 0.4));
+}
+.habit-tracker__edit-color-label {
+  color: hsl(var(--muted-foreground));
+}
+.habit-tracker__edit-close {
+  color: hsl(var(--muted-foreground));
+  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.5));
+  background: var(--gd-widget-control-bg, hsl(var(--background) / 0.4));
+}
+.habit-tracker__edit-form .habit-tracker__edit-colors button {
+  border: 2px solid transparent;
+  background: var(--habit-swatch);
+}
+.habit-tracker__edit-form .habit-tracker__edit-colors button.is-selected {
+  border-color: hsl(var(--foreground));
+  box-shadow: inset 0 0 0 2px var(--gd-widget-control-bg, white);
+}
+.habit-tracker__custom-color {
+  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.5));
+  color: hsl(var(--muted-foreground));
+}
+.habit-tracker__custom-color input[type="color"] {
+  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.55));
+  background: transparent;
+}
+.habit-tracker__custom-color input[type="color"]::-webkit-color-swatch {
+  border: 0;
+}
+.habit-tracker__edit-form > input {
+  color: hsl(var(--foreground));
+  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.55));
+  outline: none;
+  background: var(--gd-widget-control-bg, hsl(var(--background) / 0.5));
+}
+.habit-tracker__edit-form :is(input, button, .habit-tracker__custom-color):focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+.habit-tracker__history-toggle {
+  color: hsl(var(--primary));
+  border: 0;
+  background: transparent;
+}
+.habit-tracker__day {
+  border: 0;
+  background: transparent;
+}
+.habit-tracker__day > span {
+  color: hsl(var(--muted-foreground));
+  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.48));
+  background: var(--gd-widget-control-bg, hsl(var(--background) / 0.32));
+}
+.habit-tracker__day.is-complete > span {
+  color: white;
+  border-color: var(--habit-accent);
+  background: var(--habit-accent);
+}
+.habit-tracker__day.is-today > span {
+  outline: 2px solid color-mix(in srgb, var(--habit-accent) 45%, transparent);
+  outline-offset: 2px;
+}
+.habit-tracker__day:focus-visible,
+.habit-tracker__history-toggle:focus-visible,
+.habit-tracker__heatmap-cell:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+.habit-tracker__heatmap-wrap {
+  border-top: 1px solid var(--gd-inner-border, hsl(var(--border) / 0.45));
+}
+.habit-tracker__heatmap-caption {
+  color: hsl(var(--muted-foreground));
+}
+.habit-tracker__heatmap-cell {
+  border: 1px solid transparent;
+  background: hsl(var(--foreground) / 0.08);
+}
+.habit-tracker__heatmap-cell.is-complete {
+  background: color-mix(in srgb, var(--habit-accent) 84%, white);
+}
+.habit-tracker__heatmap-cell.is-today { border-color: var(--habit-accent); }
+.habit-tracker__mobile-empty {
+  color: hsl(var(--muted-foreground));
+}
+.habit-tracker__mobile-empty button {
+  color: hsl(var(--primary-foreground));
+  border: 0;
+  background: hsl(var(--primary));
+}

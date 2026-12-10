@@ -1,0 +1,137 @@
+/* ============================================================
+   Daily Journal — 색·재질 레이어
+   ============================================================
+   이 파일은 Daily Journal 위젯의 색, 배경, 테두리, 그림자, blur 만 담는다.
+   - 크기·간격·배치(내용 레이아웃): src/styles/widgets/journal.css
+   - 위젯 틀(바깥 여백, 헤더, 제목 크기): layout-tokens.css / widget-system.css /
+     mobile-shared-layout.css 공통 파일
+   - 글자 크기 단계: layout-tokens.css 의 --gd-widget-text-*
+   불러오는 순서는 src/styles/index.css 에서 widgets/*.css 뒤
+   (memo-surfaces.css 바로 다음)라서, 위젯 파일보다 늦게 적용된다.
+   ============================================================ *//*  ============================================================
+   JOURNAL WIDGET COLOURS (moved from widget CSS)
+
+   위젯 CSS에 있던 색·배경·테두리·그림자·blur 선언을 같은 selector,
+   같은 @media/@container 조건 그대로 옮겨 왔다. 원래 적용 순서를 유지하므로
+   화면 결과는 같다. 위젯 CSS에는 크기·간격·배치(내용 레이아웃)만 남는다.
+   ============================================================  */
+.daily-journal-widget {
+  --journal-panel: var(--gd-widget-panel-bg, hsl(var(--card)));
+  --journal-panel-border: var(--gd-widget-panel-border, hsl(var(--border)));
+  --journal-control: var(--gd-widget-control-bg, hsl(var(--secondary)));
+  --journal-control-border: var(--gd-widget-control-border, hsl(var(--border)));
+  --journal-accent: hsl(var(--primary));
+  --journal-text: hsl(var(--foreground));
+  --journal-muted: hsl(var(--muted-foreground));
+}
+.journal-date-nav :is(button, input) {
+  border: 1px solid var(--journal-control-border);
+  background: var(--journal-control);
+  color: var(--journal-text);
+}
+.journal-summary-card {
+  border: 1px solid var(--journal-panel-border);
+  background: var(--journal-panel);
+  box-shadow: var(--journal-panel-shadow);
+}
+.journal-summary-card > span {
+  color: var(--journal-muted);
+}
+.journal-summary-card > strong {
+  color: var(--journal-text);
+}
+.journal-score-strip-card {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.journal-score-inline {
+  border: 1px solid var(--journal-control-border);
+  background: var(--journal-control);
+}
+.journal-score-inline small {
+  color: var(--journal-muted);
+}
+.journal-score-stepper button {
+  border: 1px solid var(--journal-control-border);
+  background: var(--journal-control);
+  color: var(--journal-text);
+}
+.journal-score-stepper b {
+  color: var(--journal-text);
+}
+.journal-section {
+  border: 1px solid var(--journal-panel-border);
+  background: var(--journal-panel);
+  box-shadow: var(--journal-panel-shadow);
+}
+.journal-section-title {
+  color: var(--journal-text);
+}
+.journal-add-row input,
+.journal-clip-row input,
+.journal-mood-select,
+.journal-section textarea {
+  border: 1px solid var(--journal-control-border);
+  background: var(--journal-control);
+  color: var(--journal-text);
+  outline-offset: 2px;
+}
+.journal-add-row button,
+.journal-clip-row button {
+  border: 1px solid var(--journal-control-border);
+  background: var(--journal-control);
+  color: var(--journal-text);
+}
+.journal-task-item {
+  border: 1px solid var(--journal-control-border);
+  background: var(--journal-control);
+}
+.journal-task-check,
+.journal-task-delete-select,
+.journal-task-delete-confirm button {
+  border: 1px solid var(--journal-control-border);
+  background: var(--journal-control);
+  color: var(--journal-text);
+}
+.journal-task-check { color: var(--journal-accent); }
+.journal-task-delete-select::before {
+  background: var(--journal-muted);
+}
+.journal-task-delete-confirm button:first-child { color: hsl(150 48% 38%); }
+.journal-task-delete-confirm button:last-child,
+.journal-clip-item button:hover { color: hsl(350 70% 45%); }
+.journal-task-item input {
+  outline: none;
+  background: transparent;
+  color: var(--journal-text);
+}
+.journal-clip-item,
+.journal-library-item {
+  border: 1px solid var(--journal-control-border);
+  background: var(--journal-control);
+}
+.journal-clip-item strong { color: var(--journal-accent); }
+.journal-clip-item span {
+  color: var(--journal-muted);
+}
+.journal-clip-item button {
+  border: 1px solid var(--journal-control-border);
+  background: var(--journal-control);
+  color: var(--journal-text);
+}
+.journal-library-item strong { color: var(--journal-text); }
+.journal-library-item span { color: var(--journal-accent); }
+.journal-tag-tools button,
+.journal-hashtag-row span,
+.journal-muted {
+  border: 1px solid var(--journal-control-border);
+  background: var(--journal-control);
+  color: var(--journal-text);
+}
+.journal-muted { color: var(--journal-muted); }
+.journal-empty-box {
+  border: 1px dashed var(--journal-panel-border);
+  background: var(--journal-control);
+  color: var(--journal-muted);
+}

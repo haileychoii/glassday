@@ -320,10 +320,6 @@
   height: 14px;
 }
 
-.study10-eraser-tool.is-active {
-  --study-subject-color: hsl(var(--foreground) / 0.56);
-}
-
 .study10-timer {
   min-width: 0;
   padding: 7px 8px 7px 10px;

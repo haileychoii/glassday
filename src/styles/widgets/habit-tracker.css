@@ -24,12 +24,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  color: hsl(var(--muted-foreground));
   font-size: 12px;
 }
 
 .habit-tracker__progress-copy strong {
-  color: hsl(var(--foreground));
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
@@ -37,13 +35,11 @@
 .habit-tracker__progress-track {
   height: 7px;
   overflow: hidden;
-  background: var(--gd-widget-panel-bg, hsl(var(--muted) / 0.45));
 }
 
 .habit-tracker__progress-track > span {
   display: block;
   height: 100%;
-  background: hsl(var(--primary));
   transition: width 220ms ease;
 }
 
@@ -62,8 +58,6 @@
   min-width: 0;
   min-height: 52px;
   padding: 7px 8px;
-  border: 1px solid var(--gd-widget-panel-border, hsl(var(--border) / 0.5));
-  background: var(--gd-widget-panel-bg, hsl(var(--card) / 0.5));
 }
 
 .habit-tracker__check {
@@ -73,9 +67,6 @@
   width: 30px;
   height: 30px;
   padding: 0;
-  color: hsl(var(--primary-foreground));
-  border: 1px solid var(--gd-widget-control-border, hsl(var(--border)));
-  background: var(--gd-widget-control-bg, hsl(var(--background) / 0.5));
   cursor: pointer;
   transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
@@ -84,24 +75,14 @@
   transform: scale(0.94);
 }
 
-.habit-tracker__check.is-complete {
-  border-color: hsl(var(--primary));
-  background: hsl(var(--primary));
-}
-
 .habit-tracker__name {
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
-  color: hsl(var(--foreground));
   font-size: 13px;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.habit-tracker__name.is-complete {
-  color: hsl(var(--muted-foreground));
 }
 
 .habit-tracker__streak {
@@ -109,13 +90,8 @@
   flex: 0 0 auto;
   align-items: center;
   gap: 3px;
-  color: hsl(var(--muted-foreground));
   font-size: 12px;
   font-variant-numeric: tabular-nums;
-}
-
-.habit-tracker__streak svg {
-  color: hsl(var(--primary));
 }
 
 .habit-tracker__remove,
@@ -126,22 +102,13 @@
   width: 36px;
   height: 36px;
   padding: 0;
-  color: hsl(var(--muted-foreground));
-  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.55));
-  background: var(--gd-widget-control-bg, hsl(var(--card) / 0.6));
   cursor: pointer;
   transition: color 160ms ease, background 160ms ease, transform 160ms ease;
-}
-
-.habit-tracker__remove:hover,
-.habit-tracker__add-toggle:hover {
-  color: hsl(var(--foreground));
 }
 
 .habit-tracker__add-toggle {
   width: var(--mobile-widget-action-size, 40px);
   height: var(--mobile-widget-action-size, 40px);
-  color: hsl(var(--foreground));
 }
 
 .habit-tracker__empty {
@@ -149,8 +116,6 @@
   justify-items: center;
   gap: 12px;
   padding: 20px 12px;
-  color: hsl(var(--muted-foreground));
-  border: 1px dashed var(--gd-widget-panel-border, hsl(var(--border) / 0.55));
   text-align: center;
   font-size: 13px;
 }
@@ -163,9 +128,6 @@
   gap: 6px;
   min-height: 38px;
   padding: 0 12px;
-  color: hsl(var(--primary-foreground));
-  border: 0;
-  background: hsl(var(--primary));
   font-size: 12px;
   font-weight: 650;
   cursor: pointer;
@@ -183,20 +145,6 @@
   min-width: 0;
   min-height: 40px;
   padding: 0 12px;
-  color: hsl(var(--foreground));
-  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.55));
-  outline: none;
-  background: var(--gd-widget-control-bg, hsl(var(--background) / 0.5));
-}
-
-.habit-tracker__form input:focus-visible,
-.habit-tracker__check:focus-visible,
-.habit-tracker__remove:focus-visible,
-.habit-tracker__add-toggle:focus-visible,
-.habit-tracker__empty button:focus-visible,
-.habit-tracker__form button:focus-visible {
-  outline: 2px solid hsl(var(--primary));
-  outline-offset: 2px;
 }
 
 .habit-tracker__form button:disabled {
@@ -231,8 +179,6 @@
   align-items: center;
   gap: 3px 8px;
   padding: 10px 12px;
-  border: 1px solid var(--gd-inner-border, hsl(var(--border) / 0.5));
-  background: var(--gd-inner-bg, hsl(var(--card) / 0.5));
 }
 
 .habit-tracker__mobile-summary > div:first-child {
@@ -241,25 +187,21 @@
 }
 
 .habit-tracker__mobile-summary > div:first-child > span {
-  color: hsl(var(--muted-foreground));
   font-size: 11px;
 }
 
 .habit-tracker__mobile-summary > div:first-child > strong {
-  color: hsl(var(--foreground));
   font-size: 20px;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 
 .habit-tracker__mobile-summary > div:first-child > strong small {
-  color: hsl(var(--muted-foreground));
   font-size: 13px;
   font-weight: 600;
 }
 
 .habit-tracker__mobile-percent {
-  color: hsl(var(--foreground));
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
@@ -268,13 +210,11 @@
   grid-column: 1 / -1;
   height: 5px;
   overflow: hidden;
-  background: hsl(var(--foreground) / 0.1);
 }
 
 .habit-tracker__mobile-progress > span {
   display: block;
   height: 100%;
-  background: hsl(var(--primary));
   transition: width 180ms ease;
 }
 
@@ -305,13 +245,11 @@
   justify-content: space-between;
   gap: 8px;
   padding: 0 2px;
-  color: hsl(var(--foreground));
   font-size: 12px;
   font-weight: 700;
 }
 
 .habit-tracker__week-heading > span:last-child {
-  color: hsl(var(--muted-foreground));
   font-size: 11px;
   font-weight: 550;
   font-variant-numeric: tabular-nums;
@@ -327,7 +265,6 @@
 
 .habit-tracker__week-labels {
   margin-top: -5px;
-  color: hsl(var(--muted-foreground));
   font-size: 10px;
   font-weight: 600;
 }
@@ -345,9 +282,6 @@
   gap: 7px;
   min-width: 0;
   padding: 9px 9px 7px;
-  border: 1px solid var(--gd-inner-border, hsl(var(--border) / 0.48));
-  background: var(--gd-inner-bg, hsl(var(--card) / 0.48));
-  box-shadow: var(--gd-widget-panel-shadow, none);
 }
 
 .habit-tracker__mobile-card-head {
@@ -363,15 +297,12 @@
   place-items: center;
   width: 28px;
   height: 28px;
-  color: var(--habit-accent);
-  background: color-mix(in srgb, var(--habit-accent) 14%, transparent);
 }
 
 .habit-tracker__mobile-name {
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
-  color: hsl(var(--foreground));
   font-size: 13px;
   font-weight: 700;
   text-overflow: ellipsis;
@@ -383,12 +314,9 @@
   align-items: center;
   gap: 2px;
   flex: none;
-  color: hsl(var(--muted-foreground));
   font-size: 10px;
   font-variant-numeric: tabular-nums;
 }
-
-.habit-tracker__mobile-streak svg { color: var(--habit-accent); }
 
 .habit-tracker__edit-toggle,
 .habit-tracker__edit-form button {
@@ -400,9 +328,6 @@
   height: 32px;
   min-height: 32px;
   padding: 0;
-  color: hsl(var(--muted-foreground));
-  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.5));
-  background: var(--gd-widget-control-bg, hsl(var(--background) / 0.4));
   cursor: pointer;
 }
 
@@ -423,7 +348,6 @@
 
 .habit-tracker__edit-color-label {
   flex: none;
-  color: hsl(var(--muted-foreground));
   font-size: 12px;
   font-weight: 650;
 }
@@ -450,9 +374,6 @@
   height: 32px;
   min-height: 32px;
   padding: 0;
-  color: hsl(var(--muted-foreground));
-  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.5));
-  background: var(--gd-widget-control-bg, hsl(var(--background) / 0.4));
   cursor: pointer;
 }
 
@@ -462,13 +383,6 @@
   min-width: 24px;
   height: 24px;
   min-height: 24px;
-  border: 2px solid transparent;
-  background: var(--habit-swatch);
-}
-
-.habit-tracker__edit-form .habit-tracker__edit-colors button.is-selected {
-  border-color: hsl(var(--foreground));
-  box-shadow: inset 0 0 0 2px var(--gd-widget-control-bg, white);
 }
 
 .habit-tracker__custom-color {
@@ -477,8 +391,6 @@
   gap: 4px;
   min-height: 32px;
   padding: 2px 7px 2px 2px;
-  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.5));
-  color: hsl(var(--muted-foreground));
   font-size: 11px;
   font-weight: 650;
   cursor: pointer;
@@ -493,8 +405,6 @@
   height: 24px;
   min-height: 24px;
   padding: 2px;
-  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.55));
-  background: transparent;
   cursor: pointer;
 }
 
@@ -502,26 +412,13 @@
   padding: 0;
 }
 
-.habit-tracker__custom-color input[type="color"]::-webkit-color-swatch {
-  border: 0;
-}
-
 .habit-tracker__edit-form > input {
   width: 100%;
   min-width: 0;
   height: 36px;
   padding: 0 9px;
-  color: hsl(var(--foreground));
-  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.55));
-  outline: none;
-  background: var(--gd-widget-control-bg, hsl(var(--background) / 0.5));
   font-size: 13px;
   line-height: 18px;
-}
-
-.habit-tracker__edit-form :is(input, button, .habit-tracker__custom-color):focus-visible {
-  outline: 2px solid hsl(var(--primary));
-  outline-offset: 2px;
 }
 
 .habit-tracker__edit-form button:disabled {
@@ -534,9 +431,6 @@
   min-width: 38px;
   min-height: 32px;
   padding: 0 5px;
-  color: hsl(var(--primary));
-  border: 0;
-  background: transparent;
   font-size: 10px;
   font-weight: 700;
   cursor: pointer;
@@ -549,8 +443,6 @@
   min-width: 0;
   height: 40px;
   padding: 0;
-  border: 0;
-  background: transparent;
   cursor: pointer;
 }
 
@@ -559,9 +451,6 @@
   place-items: center;
   width: 28px;
   height: 28px;
-  color: hsl(var(--muted-foreground));
-  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.48));
-  background: var(--gd-widget-control-bg, hsl(var(--background) / 0.32));
   font-size: 10px;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
@@ -570,37 +459,17 @@
 
 .habit-tracker__day:active > span { transform: scale(0.9); }
 
-.habit-tracker__day.is-complete > span {
-  color: white;
-  border-color: var(--habit-accent);
-  background: var(--habit-accent);
-}
-
-.habit-tracker__day.is-today > span {
-  outline: 2px solid color-mix(in srgb, var(--habit-accent) 45%, transparent);
-  outline-offset: 2px;
-}
-
 .habit-tracker__day:disabled { cursor: default; opacity: 0.36; }
-
-.habit-tracker__day:focus-visible,
-.habit-tracker__history-toggle:focus-visible,
-.habit-tracker__heatmap-cell:focus-visible {
-  outline: 2px solid hsl(var(--primary));
-  outline-offset: 2px;
-}
 
 .habit-tracker__heatmap-wrap {
   display: grid;
   gap: 7px;
   padding: 8px 2px 2px;
-  border-top: 1px solid var(--gd-inner-border, hsl(var(--border) / 0.45));
 }
 
 .habit-tracker__heatmap-caption {
   display: flex;
   justify-content: space-between;
-  color: hsl(var(--muted-foreground));
   font-size: 10px;
   font-variant-numeric: tabular-nums;
 }
@@ -616,23 +485,14 @@
   width: min(100%, 28px);
   aspect-ratio: 1;
   padding: 0;
-  border: 1px solid transparent;
-  background: hsl(var(--foreground) / 0.08);
   cursor: pointer;
 }
-
-.habit-tracker__heatmap-cell.is-complete {
-  background: color-mix(in srgb, var(--habit-accent) 84%, white);
-}
-
-.habit-tracker__heatmap-cell.is-today { border-color: var(--habit-accent); }
 
 .habit-tracker__mobile-empty {
   display: grid;
   justify-items: center;
   gap: 8px;
   padding: 18px 10px;
-  color: hsl(var(--muted-foreground));
   text-align: center;
   font-size: 12px;
 }
@@ -644,9 +504,6 @@
   gap: 5px;
   min-height: 40px;
   padding: 0 12px;
-  color: hsl(var(--primary-foreground));
-  border: 0;
-  background: hsl(var(--primary));
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
