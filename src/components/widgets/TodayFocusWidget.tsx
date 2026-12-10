@@ -312,7 +312,13 @@ export const TodayFocusWidget = () => {
           <div className="today-focus-progress" role="progressbar" aria-label="Focus tasks completed" aria-valuemin={0} aria-valuemax={100} aria-valuenow={taskProgress}>
             <svg viewBox="0 0 48 48" aria-hidden="true">
               <circle className="today-focus-progress-track" cx="24" cy="24" r="20" />
-              <circle className="today-focus-progress-value" cx="24" cy="24" r="20" pathLength="100" strokeDasharray={`${taskProgress} 100`} />
+              {/* 진행 링의 채워진 부분.
+                  stroke-linecap: round(today-focus.css의 .today-focus-progress-value)
+                  때문에 dasharray가 "0 100"이어도 선 끝 캡이 그려져 0%일 때
+                  링 위쪽에 점 하나가 찍혔다. 0%면 아예 그리지 않는다. */}
+              {taskProgress > 0 && (
+                <circle className="today-focus-progress-value" cx="24" cy="24" r="20" pathLength="100" strokeDasharray={`${taskProgress} 100`} />
+              )}
             </svg>
             <span>{taskProgress}%</span>
           </div>
