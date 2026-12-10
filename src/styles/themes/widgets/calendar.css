@@ -810,7 +810,8 @@ body.theme-pixel-desk .calendar-month-single-chip {
 }
 
 /* ※ 이 규칙은 "5. 여러 날 일정 막대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .calendar-month-single-chip,
 .calendar-month-range-layer .calendar-range-chip {
@@ -819,9 +820,6 @@ body.theme-pixel-desk .calendar-month-single-chip {
   border-color: color-mix(in srgb, var(--event-color, #bfd8ff) 72%, #ffffff 28%) !important;
   filter: saturate(1.08) brightness(1.02) !important;
 }
-
-/* ※ 이 규칙은 "5. 여러 날 일정 막대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
 
 .calendar-month-single-chip:hover,
 .calendar-month-range-layer .calendar-range-chip:hover {
@@ -962,14 +960,12 @@ body.theme-pixel-desk .calendar-month-single-chip {
 }
 
 /* ※ 이 규칙은 "4. 주간 시간표 (Week 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .calendar-week-event span {
   color: hsl(225 20% 30% / 0.62);
 }
-
-/* ※ 이 규칙은 "4. 주간 시간표 (Week 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
 
 .calendar-week-current-time > span {
   color: #ffffff;
@@ -1032,7 +1028,8 @@ body.theme-glass-dark .calendar-floating-window .event-color-picker {
 }
 
 /* ※ 이 규칙은 "7. "+N개 더" 목록" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 /* — 모든 테마 공통 — */
 
@@ -1041,7 +1038,8 @@ body.theme-glass-dark .calendar-floating-window .event-color-picker {
 }
 
 /* ※ 이 규칙은 "4. 주간 시간표 (Week 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .calendar-week-edit-grid span {
   border-bottom: 1px dashed hsl(var(--foreground) / 0.08);
@@ -1073,7 +1071,8 @@ body.theme-glass-dark .calendar-floating-window .event-color-picker {
 }
 
 /* ※ 이 규칙은 "4. 주간 시간표 (Week 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 /* — Pixel Desk 테마 전용 — */
 
@@ -1106,9 +1105,6 @@ body.theme-glass-dark .calendar-floating-window .event-color-picker {
   filter: saturate(1.05) brightness(1.02) !important;
 }
 
-/* ※ 이 규칙은 "4. 주간 시간표 (Week 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
-
 :is(
   html[data-theme="pixel-desk"],
   body[data-theme="pixel-desk"],
@@ -1126,7 +1122,8 @@ body.theme-glass-dark .calendar-floating-window .event-color-picker {
 }
 
 /* ※ 이 규칙은 "3. 일정 목록 (Day 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 :is(
   html[data-theme="pixel-desk"],
@@ -1144,14 +1141,16 @@ body.theme-glass-dark .calendar-floating-window .event-color-picker {
 }
 
 /* ※ 이 규칙은 "4. 주간 시간표 (Week 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 /* — 모든 테마 공통 — */
 
 .calendar-week-compact-date span { color: hsl(var(--foreground) / var(--gd-label-secondary)); }
 
 /* ※ 이 규칙은 "1. 위젯 뼈대와 크기 변수" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 /* — Aurora 테마 전용 — */
 
@@ -1163,16 +1162,14 @@ body.theme-glass-dark .calendar-floating-window .event-color-picker {
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 8px 20px rgb(0 0 0 / 0.18) !important;
 }
 
-/* ※ 이 규칙은 "1. 위젯 뼈대와 크기 변수" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
-
 :is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
   :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-event-title {
   color: #ffffff !important;
 }
 
 /* ※ 이 규칙은 "3. 일정 목록 (Day 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 :is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
   :is(.calendar-widget-card, .calendar-full-view-layer) :is(.calendar-event-time, .calendar-event-location) {
@@ -1180,7 +1177,8 @@ body.theme-glass-dark .calendar-floating-window .event-color-picker {
 }
 
 /* ※ 이 규칙은 "1. 위젯 뼈대와 크기 변수" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 :is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
   :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-current-label {
@@ -1188,7 +1186,8 @@ body.theme-glass-dark .calendar-floating-window .event-color-picker {
 }
 
 /* ※ 이 규칙은 "6. 월 달력 (Month 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 /* — 모든 테마 공통 — */
 

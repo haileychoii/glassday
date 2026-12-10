@@ -211,7 +211,8 @@
 }
 
 /* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .study10-panel-heading small {
   color: hsl(var(--muted-foreground) / 0.82);
@@ -666,16 +667,14 @@
 }
 
 /* ※ 이 규칙은 "4. 과목 버튼" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .study10-subject-dialog-header span,
 .study10-subject-dialog-field > span,
 .study10-subject-total span {
   color: hsl(var(--muted-foreground) / 0.86);
 }
-
-/* ※ 이 규칙은 "4. 과목 버튼" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
 
 .study10-subject-dialog-field input:not([type="color"]),
 .study10-subject-dialog-field textarea {
@@ -685,25 +684,16 @@
   outline: none;
 }
 
-/* ※ 이 규칙은 "4. 과목 버튼" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
-
 .study10-subject-dialog-field input:focus,
 .study10-subject-dialog-field textarea:focus {
   border-color: color-mix(in srgb, var(--study-subject-color) 72%, hsl(var(--border)));
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--study-subject-color) 18%, transparent);
 }
 
-/* ※ 이 규칙은 "4. 과목 버튼" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
-
 .study10-subject-color-field input[type="color"] {
   border: 0;
   background: transparent;
 }
-
-/* ※ 이 규칙은 "4. 과목 버튼" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
 
 /* — Pixel Desk · Retro 테마 전용 — */
 
@@ -776,7 +766,8 @@
 }
 
 /* ※ 이 규칙은 "4. 과목 버튼" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 :is(
     html[data-theme="pixel-desk"],

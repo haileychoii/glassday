@@ -211,7 +211,8 @@
 .journal-library-item span { color: var(--journal-accent); }
 
 /* ※ 이 규칙은 "4. 기록 섹션 공통" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .journal-tag-tools button,
 .journal-hashtag-row span,
@@ -220,8 +221,5 @@
   background: var(--journal-control);
   color: var(--journal-text);
 }
-
-/* ※ 이 규칙은 "4. 기록 섹션 공통" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
 
 .journal-muted { color: var(--journal-muted); }

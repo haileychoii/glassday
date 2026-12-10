@@ -320,7 +320,8 @@
 .habit-tracker__mobile-streak svg { color: var(--habit-accent); }
 
 /* ※ 이 규칙은 "5. 기록 보기" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
-   적용돼야 결과가 같아서 이 섹션에 둔다. 앞으로 옮기면 화면이 달라질 수 있다. */
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .habit-tracker__day > span {
   color: hsl(var(--muted-foreground));
