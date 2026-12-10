@@ -69,19 +69,13 @@
   --background: 174 100% 25%;
   --foreground: 0 0% 0%;
   --card: 0 0% 78%;
-  --card-foreground: 0 0% 0%;
-  --popover: 0 0% 78%;
-  --popover-foreground: 0 0% 0%;
   --primary: 240 100% 25%;
   --primary-foreground: 0 0% 100%;
   --secondary: 0 0% 78%;
-  --secondary-foreground: 0 0% 0%;
   --muted: 0 0% 70%;
   --muted-foreground: 0 0% 24%;
   --accent: 240 100% 25%;
-  --accent-foreground: 0 0% 100%;
   --border: 0 0% 54%;
-  --input: 0 0% 100%;
   --ring: 240 100% 25%;
 
   /* Default Pixel Desk type
@@ -1913,7 +1907,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   --w95-black: #000;
   --w95-gray: #808080;
   --w95-navy: #0f0086;
-  --w95-teal: #008080;
   --w95-inner-face: #dedede;
   --w95-inner-line: #808080;
   /* Pixel Desk has one radius rule: every widget surface is square. */
@@ -1925,10 +1918,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
     inset 2px 2px 0 var(--w95-white),
     inset -4px -4px 0 var(--w95-gray),
     inset 4px 4px 0 var(--w95-face-light);
-  --w95-shadow-raised-deep:
-    inset -2px -2px 0 var(--w95-black),
-    inset 2px 2px 0 var(--w95-white),
-    inset -4px -4px 0 var(--w95-gray);
   --w95-shadow-pressed:
     inset -2px -2px 0 var(--w95-white),
     inset 2px 2px 0 var(--w95-black),

@@ -22,7 +22,6 @@
   --primary-foreground: 330 35% 12%;
   --border: 326 21% 88%;
   --ring: 337 68% 58%;
-  --radius: 16px;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro) body {

@@ -35,32 +35,21 @@ body.theme-retro {
   --foreground: 338 30% 24%;
 
   --card: 350 55% 95%;
-  --card-foreground: 338 30% 24%;
-
-  --popover: 350 55% 96%;
-  --popover-foreground: 338 30% 24%;
 
   --primary: 337 68% 58%;
   --primary-foreground: 330 35% 12%;
 
   --secondary: 345 45% 88%;
-  --secondary-foreground: 338 30% 24%;
 
   --muted: 345 28% 87%;
   --muted-foreground: 338 18% 43%;
 
   --accent: 337 72% 62%;
-  --accent-foreground: 330 35% 12%;
 
   --destructive: 0 72% 42%;
-  --destructive-foreground: 0 0% 100%;
 
   --border: 340 28% 69%;
-  --input: 0 0% 100%;
   --ring: 337 68% 58%;
-
-  --radius: 12px;
-  --retro-radius: 18px;
 
   --retro-bg: #e9a7bb;
   --retro-panel: #f8e8e8;
@@ -497,10 +486,6 @@ body.theme-retro .calendar-event-time {
    - XP.css-style native dropdown/input clarity
 ========================================================= */
 
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro) {
-  --retro-window-gap: 4px;
-}
-
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card, .floating-window, .settings-modal-window, .memo-window, .memo-floating-window) {
   backdrop-filter: none !important;
@@ -929,7 +914,6 @@ body.theme-retro {
    ========================================================= */
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro) {
   --foreground: 327 30% 24%;
-  --card-foreground: 327 30% 24%;
   --primary: 331 76% 62%;
   --border: 329 38% 49%;
   --retro-panel-mid: #ffd7e9;
@@ -939,7 +923,6 @@ body.theme-retro {
   --retro-menu: #ffd1e6;
   --retro-menu-border: #c56b99;
   --retro-titlebar-height: 29px;
-  --retro-titlebar-control-height: 21px;
   --retro-font-stack:
     "Mona12",
     "MonaS12",
@@ -1249,9 +1232,6 @@ body.theme-retro {
 /* Soft stationery finish: keep the existing Retro layout, but remove the hard
    pixel/bevel treatment so the supplied pink cat and journal art feels native.
    연결: WorkspaceTabsNav.tsx의 retro emoji + retro palette tokens above. */
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro) {
-  --radius: var(--retro-radius);
-}
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.app-shell, .dashboard-layout, .dashboard-shell, .glass-card, .widget-frame,

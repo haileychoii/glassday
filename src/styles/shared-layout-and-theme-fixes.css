@@ -772,7 +772,6 @@
   --pixel-inner-face: #d8d8cc;
   --pixel-inner-face-bright: #ecece2;
   --pixel-inner-face-soft: #e3e3d7;
-  --pixel-inner-shadow: #707068;
   --pixel-inner-dark: #404040;
   --pixel-inner-mid: #8a8a82;
   --pixel-inner-light: #ffffff;
@@ -1128,7 +1127,6 @@
   --mac-app-surface: var(--mac-material-medium);
   --mac-app-surface-strong: var(--mac-material-thick);
   --mac-app-grouped-border: var(--mac-material-edge);
-  --mac-app-separator: var(--mac-window-separator);
   --mac-app-shadow: var(--mac-inner-shadow);
   --mac-app-control: var(--mac-control-bg);
   --mac-app-control-hover: var(--mac-control-hover-bg);

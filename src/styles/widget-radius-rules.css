@@ -24,7 +24,6 @@
   --gd-radius-panel: var(--gd-radius-card);
   --gd-radius-inner: var(--gd-radius-card);
   --gd-radius-button: var(--gd-radius-control);
-  --gd-widget-inner-radius: var(--gd-radius-card);
   --gd-radius-pill: 999px;
   --gd-radius-circle: 50%;
 }
@@ -44,7 +43,6 @@
   --gd-radius-inner: 0px;
   --gd-radius-pill: 0px;
   --gd-radius-circle: 0px;
-  --gd-widget-inner-radius: 0px;
 }
 
 /* App/window surfaces use one shared outer frame radius. */
@@ -515,7 +513,6 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-picker-option {
 ) .diary-workspace *::after {
   border-radius: 0 !important;
 }
-
 
 /* The mobile Add action is the single round floating control in the dock,
    including Pixel Desk's otherwise square control system. */

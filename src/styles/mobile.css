@@ -3043,7 +3043,6 @@ body:has(.mobile-layout)
   ) .timer-widget-layout:not(.is-settings-visible) .timer-widget-focus-stage {
     /* Fill the middle track while preserving a gap above the action row. */
     --timer-stage-size: min(116px, 100cqi, 100cqb) !important;
-    --timer-ring-radius: calc(var(--timer-stage-size) * 0.4) !important;
     display: grid !important;
     place-items: center !important;
     width: var(--timer-stage-size) !important;
@@ -3700,7 +3699,6 @@ body:has(.mobile-layout)
   html.theme-mac-core, body.theme-mac-core
 ) .mobile-layout {
   color-scheme: light;
-  --ios-background: #f2f2f7;
   --ios-surface: #ffffff;
   --gd-widget-header-bg: var(--ios-surface);
   --gd-widget-header-color: var(--ios-label);
@@ -3710,8 +3708,6 @@ body:has(.mobile-layout)
   --ios-secondary-label: #6e6e73;
   --ios-tint: #007aff;
   --ios-tint-soft: rgb(0 122 255 / 0.09);
-  --ios-radius: var(--gd-radius-widget);
-  --ios-inner-radius: var(--gd-radius-card);
   --ios-shadow: 0 2px 12px rgb(22 24 32 / 0.035);
   --gd-widget-panel-bg: var(--ios-secondary-surface);
   --gd-widget-panel-border: var(--ios-separator);
@@ -4057,14 +4053,11 @@ body:has(.mobile-layout)
 
 .mobile-layout {
   /* Radius tokens come from base.css. Pixel Desk alone sets them to zero. */
-  --mobile-space-1: var(--gd-mobile-space-1);
   --mobile-space-2: var(--gd-mobile-space-2);
-  --mobile-space-4: var(--gd-mobile-space-4);
   --mobile-widget-gap: var(--gd-mobile-widget-gap);
   --mobile-widget-inset: var(--gd-mobile-widget-inset);
   --mobile-content-gap: var(--gd-mobile-content-gap);
   --mobile-tight-gap: var(--gd-mobile-tight-gap);
-  --mobile-control-gap: var(--gd-mobile-control-gap);
   --mobile-page-gutter: var(--gd-mobile-page-gutter);
   --mobile-widget-header-height: var(--gd-mobile-widget-header-height);
   --mobile-widget-header-pad-inline: var(--gd-mobile-widget-inset);

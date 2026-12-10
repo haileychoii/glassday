@@ -61,12 +61,10 @@
   --gd-widget-shell-pad-bottom: var(--gd-widget-frame-pad-bottom);
   --gd-widget-header-anchor-y: var(--gd-widget-frame-header-y);
   --gd-widget-content-gap-top: var(--gd-widget-frame-content-gap-top);
-  --gd-widget-header-row-min-height: var(--gd-widget-header-min-height);
   --gd-widget-pad-x: var(--gd-widget-shell-pad-x);
   --gd-widget-pad-y: var(--gd-widget-shell-pad-bottom);
   --gd-widget-header-pad-top: var(--gd-widget-header-anchor-y);
   --gd-widget-header-pad-bottom: var(--gd-widget-desktop-header-bottom);
-  --gd-widget-title-gap: var(--gd-ratio-1);
   --gd-widget-stack-gap: var(--gd-space-md);
   --gd-widget-panel-pad: var(--gd-widget-desktop-panel-pad);
   --gd-widget-inline-gap: var(--gd-space-xs);
@@ -145,7 +143,6 @@
   --gd-mobile-space-4: 16px;
   --gd-mobile-widget-gap: var(--gd-mobile-space-2);
   --gd-mobile-widget-inset: clamp(12px, 3vw, 16px);
-  --gd-mobile-widget-content-top: var(--gd-mobile-space-2);
   /* These are the shared aliases consumed by mobile-shared-layout.css. Keep their
      source values here so the final mobile frame never points at an undefined
      custom property. */

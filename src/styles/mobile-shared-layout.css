@@ -10,17 +10,11 @@
 
 .mobile-layout {
   /* Shared radius tokens come from base.css. Pixel Desk alone sets them to zero. */
-  --mobile-space-1: var(--gd-mobile-space-1);
   --mobile-space-2: var(--gd-mobile-space-2);
-  --mobile-space-4: var(--gd-mobile-space-4);
   --mobile-widget-gap: var(--gd-mobile-widget-gap);
   --mobile-widget-inset: var(--gd-mobile-widget-inset);
-  --mobile-widget-header-pad-y: var(--gd-mobile-widget-header-pad-y);
-  --mobile-widget-header-gap: var(--gd-mobile-space-2);
-  --mobile-widget-copy-gap: var(--gd-mobile-space-1);
   --mobile-content-gap: var(--gd-mobile-content-gap);
   --mobile-tight-gap: var(--gd-mobile-tight-gap);
-  --mobile-control-gap: var(--gd-mobile-control-gap);
   /* At a 375px phone width this resolves to the reference's balanced 16px
    * side inset, then scales gently with the available screen width. */
   --mobile-page-gutter: var(--gd-mobile-page-gutter);

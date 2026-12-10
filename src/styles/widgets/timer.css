@@ -147,7 +147,6 @@
 
   .timer-widget-layout:not(.is-settings-visible) .timer-widget-focus-stage {
     --timer-stage-size: min(116px, 100cqi, 100cqb);
-    --timer-ring-radius: calc(var(--timer-stage-size) * 0.4);
     display: grid;
     place-items: center;
     width: var(--timer-stage-size);
@@ -285,7 +284,6 @@
 ========================================================= */
 
 .timer-widget-focus-stage {
-  --timer-ring-radius: clamp(68px, 29cqi, 90px);
 
   position: relative;
 

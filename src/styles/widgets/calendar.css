@@ -293,7 +293,6 @@
    ================================ */
 
 .calendar-week-timeline {
-  --calendar-week-outer-line: hsl(var(--foreground) / 0.14);
 
   flex: 1;
   min-height: 0;

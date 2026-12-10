@@ -25,7 +25,6 @@
   --foreground: 248 28% 18%;
 
   --card: 0 0% 100%;
-  --card-foreground: 248 28% 18%;
 
   --primary: 337 68% 58%;
   --primary-foreground: 330 35% 12%;
@@ -34,7 +33,6 @@
   --muted-foreground: 248 14% 48%;
 
   --border: 250 35% 88%;
-  --input: 250 35% 88%;
   --ring: 337 68% 58%;
 
   /* Semantic material fallbacks: themes override color/material in themes/*.css.
