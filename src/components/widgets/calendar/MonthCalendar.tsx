@@ -73,7 +73,7 @@ type HoverPreview = {
 const weekdayLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const MAX_RANGE_LANES = 2;
 const MAX_SINGLE_EVENTS = 2;
-/* 좁은 화면 모드에서 한 칸에 보여 줄 색 점 최대 개수. 넘치면 "+N" 글자로 표시한다. */
+/* 좁은 화면 모드에서 한 칸에 보여 줄 색 점 최대 개수. 나머지는 agenda 목록에서 본다. */
 const MAX_DAY_DOTS = 3;
 
 const pad2 = (value: number) => String(value).padStart(2, "0");
@@ -406,8 +406,11 @@ export const MonthCalendar = ({
                     </div>
 
                     {/* 좁은 화면 전용 색 점 (넓은 화면에서는 CSS로 숨김).
-                        이 날에 걸친 일정(기간 일정 포함)의 색을 최대 MAX_DAY_DOTS개 찍고,
-                        나머지는 "+N" 글자로 보여 준다. aria-label로 개수를 읽어 준다. */}
+                        이 날에 걸친 일정(기간 일정 포함)의 색을 최대 MAX_DAY_DOTS개만 찍는다.
+                        Apple 캘린더처럼 칸 안에는 "일정 있음" 신호만 두고, 개수/내용은
+                        탭했을 때 아래 agenda 목록에서 보여 준다.
+                        (예전 "+N" 글자는 약 45px 칸에서 옆 칸으로 넘쳐서 뺐다.)
+                        정확한 개수는 aria-label로 화면 읽기 프로그램에 전달한다. */}
                     {dayEventCount > 0 && (
                       <div
                         className="calendar-month-dots"
@@ -422,11 +425,6 @@ export const MonthCalendar = ({
                               style={{ background: getEventColor(event) }}
                             />
                           ))}
-                        {dayEventCount > MAX_DAY_DOTS && (
-                          <span className="calendar-month-dot-more">
-                            +{dayEventCount - MAX_DAY_DOTS}
-                          </span>
-                        )}
                       </div>
                     )}
 
