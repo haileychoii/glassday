@@ -6,8 +6,9 @@
  *
  * 연결:
  * App.tsx
- *  ├─ MobileWidgetEditor.tsx : 모바일 위젯 편집
- *  └─ MobileDashboard.tsx    : 편집 결과 표시
+ *  ├─ MobileLayout.tsx    : 편집 모드 토글(상단 탭 바)
+ *  └─ MobileDashboard.tsx : 편집 모드에서 위젯 추가/삭제/크기 변경과 결과 표시
+ *    (예전 별도 편집 화면 MobileWidgetEditor.tsx는 쓰이지 않아 삭제됨)
  *
  * 데이터:
  * - 모바일 배치만 glassday.mobile.widgets.v1에 저장

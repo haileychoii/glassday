@@ -627,7 +627,8 @@ function GlassdayApp() {
      - DashboardGrid 편집 모드 전환
 
      Mobile:
-     - MobileWidgetEditor 열기 / 닫기
+     - MobileLayout/MobileDashboard의 editMode 켜기 / 끄기
+       (위젯 편집 UI는 MobileDashboard 안에서 바로 보인다)
 
      실제 위젯 좌표 저장은 DashboardGrid에서 담당한다.
   ---------------------------------------------------------- */
