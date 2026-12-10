@@ -339,7 +339,7 @@
    viewport crosses responsive breakpoints. In laptop mode this widget should
    react only to its own container size. */
 .app-mode-stage.is-laptop-mode .today-focus {
-  gap: 10px !important;
+  gap: var(--gd-sp-2) !important;
 }
 
 .app-mode-stage.is-laptop-mode .today-focus-card,
@@ -357,7 +357,7 @@
 }
 
 .app-mode-stage.is-laptop-mode .today-focus-hero {
-  padding: 12px !important;
+  padding: var(--gd-sp-3) !important;
   grid-template-columns: minmax(0, 1fr) auto !important;
   align-items: center !important;
   gap: var(--gd-widget-stack-gap) !important;
@@ -384,12 +384,12 @@
 
 .app-mode-stage.is-laptop-mode .today-focus-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 10px !important;
+  gap: var(--gd-sp-2) !important;
 }
 
 .app-mode-stage.is-laptop-mode .today-focus-section,
 .app-mode-stage.is-laptop-mode .today-focus-block {
-  padding: 12px !important;
+  padding: var(--gd-sp-3) !important;
 }
 
 .app-mode-stage.is-laptop-mode .today-focus-section-title {
@@ -398,7 +398,7 @@
 
 .app-mode-stage.is-laptop-mode .today-focus-task {
   min-height: 34px !important;
-  padding: 8px 10px !important;
+  padding: var(--gd-sp-2) var(--gd-sp-2) !important;
 }
 
 .app-mode-stage.is-laptop-mode .today-focus-task-input {
@@ -409,7 +409,7 @@
 .app-mode-stage.is-laptop-mode .today-focus-career-item,
 .app-mode-stage.is-laptop-mode .today-focus-memo {
   min-height: 40px !important;
-  padding: 8px !important;
+  padding: var(--gd-sp-2) !important;
 }
 
 .app-mode-stage.is-laptop-mode .today-focus-mini-item strong,

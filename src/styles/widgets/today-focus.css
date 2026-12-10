@@ -67,7 +67,7 @@
 }
 
 .today-focus-kicker {
-  margin-bottom: 4px;
+  margin-bottom: var(--gd-sp-1);
   font-size: var(--gd-font-caption2);
   line-height: 1.2;
   font-weight: 750;
@@ -108,7 +108,7 @@
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--gd-sp-2);
   font-size: var(--gd-font-caption);
   line-height: 1.25;
   font-weight: 800;
@@ -230,7 +230,7 @@
 
 .today-focus-empty {
   min-width: 0;
-  padding: 8px 0;
+  padding: var(--gd-sp-2) 0;
   color: hsl(var(--muted-foreground));
   font-size: var(--gd-font-caption2);
   line-height: 1.35;
@@ -239,10 +239,10 @@
 .today-focus-empty-memo {
   min-width: 0;
   min-height: 52px;
-  padding: 8px 10px;
+  padding: var(--gd-sp-2) var(--gd-sp-2);
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--gd-sp-2);
   color: hsl(var(--foreground));
   background: var(--gd-widget-panel-bg);
   border: 1px solid var(--gd-widget-panel-border);
@@ -260,7 +260,7 @@
   min-width: 0;
   flex: 1 1 auto;
   display: grid;
-  gap: 2px;
+  gap: var(--gd-sp-half);
 }
 
 .today-focus-empty-memo strong {
@@ -279,7 +279,7 @@
 
 .today-focus-empty-memo-action {
   min-height: 30px;
-  padding: 4px 9px;
+  padding: var(--gd-sp-1) var(--gd-sp-2);
   flex: 0 0 auto;
   color: hsl(var(--foreground));
   font-size: var(--gd-font-caption2);
@@ -363,7 +363,7 @@
    Pixel Desk(radius 0, Mona12) / Mac Core / 기타 테마의 규칙이 그대로 유지된다. */
 .today-focus-task > .today-focus-task-input:not(#gd-today-focus-guard) {
   box-sizing: border-box;
-  padding-inline: 6px !important;
+  padding-inline: var(--gd-sp-2) !important;
 }
 
 .today-focus-task > .today-focus-task-input:not(#gd-today-focus-guard):not(:focus) {

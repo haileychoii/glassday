@@ -1360,8 +1360,8 @@ body:has(.mobile-layout) .tab-action-toast {
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-task {
     min-height: 32px;
-    padding: 4px 6px;
-    gap: 5px;
+    padding: var(--gd-sp-1) var(--gd-sp-2);
+    gap: var(--gd-sp-1);
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-task-input {
@@ -1414,18 +1414,18 @@ body:has(.mobile-layout) .tab-action-toast {
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-dday {
     font-size: var(--gd-font-caption2);
-    padding: 3px 5px;
+    padding: var(--gd-sp-1) var(--gd-sp-1);
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-empty-memo {
     min-height: 48px;
-    padding: 7px 8px;
-    gap: 7px;
+    padding: var(--gd-sp-2) var(--gd-sp-2);
+    gap: var(--gd-sp-2);
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-empty-memo-action {
     min-height: 28px;
-    padding-inline: 7px;
+    padding-inline: var(--gd-sp-2);
     font-size: var(--gd-font-caption2);
   }
 
@@ -1518,8 +1518,8 @@ body:has(.mobile-layout) .tab-action-toast {
   overflow: visible !important;
 }
 .mobile-layout .mobile-widget-slot[data-widget-id="calendar"] .calendar-sync-preview {
-  margin-top: 4px !important;
-  padding: 6px 8px !important;
+  margin-top: var(--gd-sp-1) !important;
+  padding: var(--gd-sp-2) var(--gd-sp-2) !important;
 }
 
 .mobile-layout .mobile-calendar-card,
@@ -1555,11 +1555,11 @@ body:has(.mobile-layout) .mobile-calendar-detail * {
   align-items: center;
   justify-content: space-between;
   min-width: 0;
-  gap: 10px;
+  gap: var(--gd-sp-2);
 }
 .mobile-layout .mobile-calendar-card__label {
   display: inline-flex;
-  gap: 7px;
+  gap: var(--gd-sp-2);
   align-items: center;
   font-weight: 800;
   font-size: var(--gd-font-subheadline);
@@ -1569,8 +1569,8 @@ body:has(.mobile-layout) .mobile-calendar-detail * {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 8px 4px;
+  gap: var(--gd-sp-1);
+  padding: var(--gd-sp-2) var(--gd-sp-1);
   border: 0;
   background: transparent;
   color: hsl(var(--foreground) / 0.74);
@@ -1580,14 +1580,14 @@ body:has(.mobile-layout) .mobile-calendar-detail * {
   cursor: pointer;
 }
 .mobile-layout .mobile-calendar-card__summary {
-  padding: 12px;
+  padding: var(--gd-sp-3);
   border: 1px solid var(--mc-border);
   background: var(--mc-surface);
 }
 .mobile-layout .mobile-calendar-card__summary > div {
   min-width: 0;
   display: grid;
-  gap: 4px;
+  gap: var(--gd-sp-1);
 }
 .mobile-layout .mobile-calendar-card__summary strong {
   font-size: var(--gd-font-title3);
@@ -1626,7 +1626,7 @@ body:has(.mobile-layout) .mobile-calendar-detail__add {
 body:has(.mobile-layout) .mobile-calendar-week-strip {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
+  gap: var(--gd-sp-1);
   min-width: 0;
 }
 .mobile-layout .mobile-calendar-week-day,
@@ -1635,10 +1635,10 @@ body:has(.mobile-layout) .mobile-calendar-week-day {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: var(--gd-sp-1);
   min-width: 0;
   min-height: 64px;
-  padding: 7px 1px;
+  padding: var(--gd-sp-2) 1px;
   border: 1px solid transparent;
   background: transparent;
   color: hsl(var(--foreground) / 0.78);
@@ -1687,7 +1687,7 @@ body:has(.mobile-layout) .mobile-calendar-agenda,
 body:has(.mobile-layout) .mobile-calendar-date-groups {
   min-width: 0;
   display: grid;
-  gap: 8px;
+  gap: var(--gd-sp-2);
 }
 .mobile-layout .mobile-calendar-event,
 body:has(.mobile-layout) .mobile-calendar-event {
@@ -1696,9 +1696,9 @@ body:has(.mobile-layout) .mobile-calendar-event {
   min-height: 58px;
   display: grid;
   grid-template-columns: 4px minmax(0, 1fr) 18px;
-  gap: 11px;
+  gap: var(--gd-sp-3);
   align-items: center;
-  padding: 9px 11px;
+  padding: var(--gd-sp-2) var(--gd-sp-3);
   border: 1px solid var(--mc-border);
   background: var(--mc-surface);
   text-align: left;
@@ -1715,7 +1715,7 @@ body:has(.mobile-layout) .mobile-calendar-event__accent {
 body:has(.mobile-layout) .mobile-calendar-event__content {
   min-width: 0;
   display: grid;
-  gap: 4px;
+  gap: var(--gd-sp-1);
 }
 .mobile-layout .mobile-calendar-event__title,
 body:has(.mobile-layout) .mobile-calendar-event__title {
@@ -1724,12 +1724,12 @@ body:has(.mobile-layout) .mobile-calendar-event__title {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: var(--gd-sp-1);
   overflow-wrap: anywhere;
 }
 .mobile-layout .mobile-calendar-event__career,
 body:has(.mobile-layout) .mobile-calendar-event__career {
-  padding: 2px 5px;
+  padding: var(--gd-sp-half) var(--gd-sp-1);
   font-size: var(--gd-font-caption2);
   font-weight: 800;
   background: hsl(var(--primary) / 0.13);
@@ -1737,7 +1737,7 @@ body:has(.mobile-layout) .mobile-calendar-event__career {
 .mobile-layout .mobile-calendar-event__meta,
 body:has(.mobile-layout) .mobile-calendar-event__meta {
   display: flex;
-  gap: 5px;
+  gap: var(--gd-sp-1);
   align-items: center;
   font-size: var(--gd-font-caption2);
   color: hsl(var(--muted-foreground));
@@ -1751,7 +1751,7 @@ body:has(.mobile-layout) .mobile-calendar-event__chevron {
 .mobile-layout .mobile-calendar-empty,
 body:has(.mobile-layout) .mobile-calendar-empty {
   border: 1px dashed var(--mc-border);
-  padding: 15px 12px;
+  padding: var(--gd-sp-4) var(--gd-sp-3);
   margin: 0;
   font-size: var(--gd-font-caption);
   line-height: 1.5;
@@ -1782,7 +1782,7 @@ body:has(.mobile-layout) .mobile-calendar-detail__header {
   display: grid;
   grid-template-columns: 90px minmax(0, 1fr) 50px;
   align-items: center;
-  gap: 7px;
+  gap: var(--gd-sp-2);
   border-bottom: 1px solid var(--mc-border);
   background: var(--gd-surface-bg, hsl(var(--card) / 0.84));
 }
@@ -1799,8 +1799,8 @@ body:has(.mobile-layout) .mobile-calendar-period-nav > button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  padding: 0 6px;
+  gap: var(--gd-sp-half);
+  padding: 0 var(--gd-sp-2);
   border: 0;
   background: transparent;
   color: inherit;
@@ -1901,7 +1901,7 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="stud
     .mobile-widget-slot[data-widget-id="today"] .today-focus-task-input {
     box-sizing: border-box;
     min-height: 30px;
-    padding: 0 4px;
+    padding: 0 var(--gd-sp-1);
     border: 0 !important;
     outline: 0 !important;
     background: transparent !important;
@@ -1922,13 +1922,13 @@ body:has(.mobile-layout) .mobile-calendar-detail__scroll {
   padding: 13px max(12px, env(safe-area-inset-right)) calc(35px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   display: grid;
   align-content: start;
-  gap: 14px;
+  gap: var(--gd-sp-4);
 }
 body:has(.mobile-layout) .mobile-calendar-view-switch {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
-  padding: 4px;
+  gap: var(--gd-sp-1);
+  padding: var(--gd-sp-1);
   border: 1px solid var(--mc-border);
   background: var(--mc-surface);
 }
@@ -1949,13 +1949,13 @@ body:has(.mobile-layout) .mobile-calendar-period-nav {
   min-width: 0;
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) 48px 44px;
-  gap: 3px;
+  gap: var(--gd-sp-1);
   align-items: center;
 }
 body:has(.mobile-layout) .mobile-calendar-period-nav > div {
   min-width: 0;
   display: grid;
-  gap: 3px;
+  gap: var(--gd-sp-1);
   text-align: center;
 }
 body:has(.mobile-layout) .mobile-calendar-period-nav > div strong {
@@ -1975,7 +1975,7 @@ body:has(.mobile-layout) .mobile-calendar-date-group__heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--gd-sp-2);
 }
 body:has(.mobile-layout) .mobile-calendar-detail__list-heading strong,
 body:has(.mobile-layout) .mobile-calendar-date-group__heading strong {
@@ -1989,10 +1989,10 @@ body:has(.mobile-layout) .mobile-calendar-date-group__heading small {
 body:has(.mobile-layout) .mobile-calendar-date-group {
   min-width: 0;
   display: grid;
-  gap: 8px;
+  gap: var(--gd-sp-2);
 }
 body:has(.mobile-layout) .mobile-calendar-date-group + .mobile-calendar-date-group {
-  padding-top: 12px;
+  padding-top: var(--gd-sp-3);
   border-top: 1px solid var(--mc-border);
 }
 
@@ -2004,9 +2004,9 @@ body:has(.mobile-layout) .mobile-calendar-date-group + .mobile-calendar-date-gro
    --------------------------------------------------------------------------- */
 body:has(.mobile-layout) .mobile-calendar-month {
   display: grid;
-  gap: 6px;
+  gap: var(--gd-sp-2);
   min-width: 0;
-  padding: 10px 6px;
+  padding: var(--gd-sp-2) var(--gd-sp-2);
   background: var(--mc-surface);
   border: 1px solid var(--mc-border);
 }
@@ -2014,7 +2014,7 @@ body:has(.mobile-layout) .mobile-calendar-month__weekdays,
 body:has(.mobile-layout) .mobile-calendar-month__grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 2px;
+  gap: var(--gd-sp-half);
   min-width: 0;
 }
 body:has(.mobile-layout) .mobile-calendar-month__weekdays > span {
@@ -2028,11 +2028,11 @@ body:has(.mobile-layout) .mobile-calendar-month__day {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: var(--gd-sp-1);
   min-height: 45px;
   min-width: 0;
   border: 1px solid transparent;
-  padding: 5px 0;
+  padding: var(--gd-sp-1) 0;
   background: transparent;
   color: inherit;
   font-size: var(--gd-font-caption);
@@ -2050,7 +2050,7 @@ body:has(.mobile-layout) .mobile-calendar-month__day.is-today > span:first-child
 }
 body:has(.mobile-layout) .mobile-calendar-month__dots {
   display: flex;
-  gap: 2px;
+  gap: var(--gd-sp-half);
   justify-content: center;
   min-height: 4px;
 }
@@ -2107,15 +2107,15 @@ body:has(.mobile-layout) .calendar-floating-window .calendar-modal-body {
   padding: 12px 12px calc(24px + env(safe-area-inset-bottom)) !important;
   overflow-y: auto !important;
   overscroll-behavior: contain;
-  gap: 8px !important;
+  gap: var(--gd-sp-2) !important;
 }
 body:has(.mobile-layout) .calendar-floating-window .calendar-detail-grid {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) !important;
-  gap: 6px !important;
+  gap: var(--gd-sp-2) !important;
 }
 body:has(.mobile-layout) .calendar-floating-window .calendar-field {
-  gap: 4px !important;
+  gap: var(--gd-sp-1) !important;
 }
 body:has(.mobile-layout) .calendar-floating-window :is(input, textarea, select) {
   min-height: 44px;
@@ -2125,7 +2125,7 @@ body:has(.mobile-layout) .calendar-floating-window .calendar-modal-actions {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 8px;
+  gap: var(--gd-sp-2);
 }
 body:has(.mobile-layout) .calendar-floating-window :is(.calendar-danger-button, .calendar-done-button) {
   width: 100%;
@@ -2144,8 +2144,8 @@ body:has(.mobile-layout) .calendar-floating-window button:focus-visible {
 }
 
 @media (max-width: 360px) {
-  body:has(.mobile-layout) .mobile-calendar-detail__scroll { padding-inline: 8px; }
-  body:has(.mobile-layout) .mobile-calendar-month { padding-inline: 2px; }
+  body:has(.mobile-layout) .mobile-calendar-detail__scroll { padding-inline: var(--gd-sp-2); }
+  body:has(.mobile-layout) .mobile-calendar-month { padding-inline: var(--gd-sp-half); }
   .mobile-layout .mobile-calendar-week-day,
   body:has(.mobile-layout) .mobile-calendar-week-day { min-height: 58px; }
 }
@@ -2167,8 +2167,8 @@ body:has(.mobile-layout) .calendar-floating-window button:focus-visible {
 
 .mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
   .mobile-calendar-card__summary {
-  padding: 8px !important;
-  gap: 8px !important;
+  padding: var(--gd-sp-2) !important;
+  gap: var(--gd-sp-2) !important;
 }
 
 .mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
@@ -2179,14 +2179,14 @@ body:has(.mobile-layout) .calendar-floating-window button:focus-visible {
 
 .mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
   .mobile-calendar-week-strip {
-  gap: 3px !important;
+  gap: var(--gd-sp-1) !important;
 }
 
 .mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
   .mobile-calendar-week-day {
   min-height: 54px !important;
-  padding-block: 6px !important;
-  gap: 3px !important;
+  padding-block: var(--gd-sp-2) !important;
+  gap: var(--gd-sp-1) !important;
 }
 
 .mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
@@ -2203,8 +2203,8 @@ body:has(.mobile-layout) .calendar-floating-window button:focus-visible {
   .mobile-calendar-event {
   min-height: 52px !important;
   grid-template-columns: 3px minmax(0, 1fr) 16px !important;
-  gap: 8px !important;
-  padding: 8px !important;
+  gap: var(--gd-sp-2) !important;
+  padding: var(--gd-sp-2) !important;
 }
 
 .mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
@@ -2221,9 +2221,9 @@ body:has(.mobile-layout) .calendar-floating-window button:focus-visible {
 /* The detail portal is a separate screen, but it uses the same compact rhythm.
  * 상세 화면도 홈 카드와 같은 간격을 사용해 불필요한 빈 공간을 줄입니다. */
 body:has(.mobile-layout) .mobile-calendar-detail__scroll {
-  padding-top: 10px !important;
+  padding-top: var(--gd-sp-2) !important;
   padding-bottom: calc(24px + env(safe-area-inset-bottom)) !important;
-  gap: 10px !important;
+  gap: var(--gd-sp-2) !important;
 }
 
 body:has(.mobile-layout) .mobile-calendar-detail__header {
@@ -2231,7 +2231,7 @@ body:has(.mobile-layout) .mobile-calendar-detail__header {
 }
 
 body:has(.mobile-layout) .mobile-calendar-view-switch {
-  padding: 3px !important;
+  padding: var(--gd-sp-1) !important;
 }
 
 body:has(.mobile-layout) .mobile-calendar-view-switch button {
@@ -2241,7 +2241,7 @@ body:has(.mobile-layout) .mobile-calendar-view-switch button {
 body:has(.mobile-layout) .mobile-calendar-period-nav {
   position: relative;
   grid-template-columns: 44px minmax(0, 1fr) 48px 44px !important;
-  gap: 2px !important;
+  gap: var(--gd-sp-half) !important;
 }
 
 body:has(.mobile-layout) .mobile-calendar-period-nav > button:first-child {
@@ -2278,25 +2278,25 @@ body:has(.mobile-layout) .mobile-calendar-period-nav > div strong {
 }
 
 body:has(.mobile-layout) .mobile-calendar-date-group {
-  gap: 6px !important;
+  gap: var(--gd-sp-2) !important;
 }
 
 body:has(.mobile-layout)
   .mobile-calendar-date-group + .mobile-calendar-date-group {
-  padding-top: 8px !important;
+  padding-top: var(--gd-sp-2) !important;
 }
 
 @media (max-width: 360px) {
   /* 320px phone: preserve 44px controls, reduce only visual padding. */
   .mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
     .mobile-calendar-card__summary {
-    padding-inline: 7px !important;
+    padding-inline: var(--gd-sp-2) !important;
   }
 
   .mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
     .mobile-calendar-event {
     grid-template-columns: 3px minmax(0, 1fr) 14px !important;
-    gap: 6px !important;
+    gap: var(--gd-sp-2) !important;
   }
 }
 
@@ -5834,7 +5834,7 @@ body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .mo
   /* Calendar day cards: keep event names prominent while reducing the
      oversized title and date text in the compact mobile agenda. */
   body:has(.mobile-layout) :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-event-item {
-    padding: 8px 12px !important;
+    padding: var(--gd-sp-2) var(--gd-sp-3) !important;
     border-left-width: 4px !important;
   }
 
@@ -5851,11 +5851,11 @@ body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .mo
   }
 
   body:has(.mobile-layout) .calendar-event-list {
-    gap: 8px !important;
+    gap: var(--gd-sp-2) !important;
   }
 
   body:has(.mobile-layout) .calendar-event-time {
-    margin-top: 2px !important;
+    margin-top: var(--gd-sp-half) !important;
   }
 
   body:has(.mobile-layout) .calendar-widget-frame:has(.calendar-view-body.is-month-view) .calendar-current-label {
@@ -5866,7 +5866,7 @@ body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .mo
   }
 
   body:has(.mobile-layout) .calendar-widget-frame:has(.calendar-view-body.is-month-view) {
-    gap: 6px !important;
+    gap: var(--gd-sp-2) !important;
   }
 
   /* Keep every workspace and the add button in view in the compact dock.
@@ -5878,7 +5878,7 @@ body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .mo
 
   /* Give event and application titles breathing room from their retro borders. */
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="calendar"] .calendar-event-item {
-    padding: 8px 12px !important;
+    padding: var(--gd-sp-2) var(--gd-sp-3) !important;
     border-left-width: 4px !important;
   }
 
@@ -5943,6 +5943,6 @@ body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .mo
 /* Keep Day view event cards close together on mobile, including desktop-site
    browser mode where the viewport may exceed the phone breakpoint. */
 body:has(.mobile-layout) .mobile-layout .calendar-event-list {
-  gap: 4px !important;
-  row-gap: 4px !important;
+  gap: var(--gd-sp-1) !important;
+  row-gap: var(--gd-sp-1) !important;
 }

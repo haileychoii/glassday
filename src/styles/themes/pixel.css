@@ -2669,8 +2669,8 @@ html[data-theme="pixel-desk"] .app-shell-main {
 
 :is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
   .mobile-layout .calendar-floating-window .event-color-picker {
-  gap: 4px !important;
-  padding: 6px !important;
+  gap: var(--gd-sp-1) !important;
+  padding: var(--gd-sp-2) !important;
 }
 
 :is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)

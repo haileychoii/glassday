@@ -77,7 +77,7 @@
 .app-shell-surface.is-laptop .dashboard-grid-item
   :where(.widget-empty-state, .empty-state, .calendar-empty-state) {
   min-height: 0;
-  padding: 8px !important;
+  padding: var(--gd-sp-2) !important;
   font-size: var(--gd-font-caption2) !important;
 }
 
@@ -95,11 +95,11 @@
 }
 
 .app-shell-surface.is-laptop .calendar-widget-card .calendar-event-list {
-  gap: 3px;
+  gap: var(--gd-sp-1);
 }
 
 .app-shell-surface.is-laptop .calendar-widget-card .calendar-event-item {
-  padding: 4px 6px !important;
+  padding: var(--gd-sp-1) var(--gd-sp-2) !important;
   min-height: 40px !important;
   overflow: hidden;
 }
@@ -129,6 +129,6 @@
 
 .app-shell-surface.is-laptop .calendar-widget-card .calendar-career-badge {
   flex: 0 0 auto;
-  padding: 1px 4px;
+  padding: 1px var(--gd-sp-1);
   font-size: var(--gd-font-caption2) !important;
 }

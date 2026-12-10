@@ -457,17 +457,17 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--gd-sp-2);
   overflow: hidden;
 }
 
 .today-focus-hero {
   min-height: 82px;
-  padding: 14px;
+  padding: var(--gd-sp-4);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: var(--gd-sp-4);
   background:
     radial-gradient(circle at 18% 12%, hsl(var(--primary) / 0.18), transparent 42%),
     linear-gradient(
@@ -490,7 +490,7 @@
 }
 
 .today-focus-main {
-  margin-top: 3px;
+  margin-top: var(--gd-sp-1);
   font-size: var(--gd-font-title3);
   font-weight: 850;
   line-height: 1.1;
@@ -559,7 +559,7 @@
 
 .today-focus-task {
   min-height: 34px;
-  padding: 0 8px;
+  padding: 0 var(--gd-sp-2);
   display: flex;
   align-items: center;
   gap: var(--gd-widget-inline-gap);
@@ -618,13 +618,13 @@
   min-height: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--gd-sp-3);
 }
 
 .today-focus-mini-list,
 .today-focus-memo-list {
   display: grid;
-  gap: 8px;
+  gap: var(--gd-sp-2);
 }
 
 .today-focus-mini-item,
@@ -633,10 +633,10 @@
   width: 100%;
   max-width: 100%;
   min-height: 42px;
-  padding: 9px;
+  padding: var(--gd-sp-2);
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--gd-sp-2);
   overflow: hidden;
   background: hsl(0 0% 100% / 0.3);
   border: 1px solid hsl(0 0% 100% / 0.4);
@@ -699,7 +699,7 @@
 .today-focus-career-item span,
 .today-focus-memo span {
   display: block;
-  margin-top: 3px;
+  margin-top: var(--gd-sp-1);
   font-size: var(--gd-font-caption2);
   color: hsl(var(--foreground) / 0.68);
   white-space: nowrap;
@@ -713,7 +713,7 @@
 
 .today-focus-dday {
   height: 24px;
-  padding: 0 8px;
+  padding: 0 var(--gd-sp-2);
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -738,7 +738,7 @@
 
 .today-focus-empty {
   min-height: 38px;
-  padding: 11px;
+  padding: var(--gd-sp-3);
   display: flex;
   align-items: center;
   font-size: var(--gd-font-caption2);
@@ -749,10 +749,10 @@
 
 .today-focus-alert {
   min-height: 36px;
-  padding: 0 12px;
+  padding: 0 var(--gd-sp-3);
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--gd-sp-2);
   font-size: var(--gd-font-caption2);
   font-weight: 800;
   color: hsl(350 70% 44%);
@@ -954,7 +954,7 @@
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) auto !important;
   align-items: center !important;
-  gap: 8px !important;
+  gap: var(--gd-sp-2) !important;
 }
 
 .today-focus-career-item > div {
@@ -969,13 +969,13 @@
 @container today-focus-widget (max-width: 430px) {
   .today-focus-hero {
     min-height: 68px;
-    padding: 10px 11px !important;
+    padding: var(--gd-sp-2) var(--gd-sp-3) !important;
     grid-template-columns: minmax(0, 1fr) 50px;
-    gap: 8px;
+    gap: var(--gd-sp-2);
   }
 
   .today-focus-main {
-    margin-top: 2px;
+    margin-top: var(--gd-sp-half);
     padding: 0 !important;
     font-size: var(--gd-font-body);
     display: -webkit-box;
@@ -999,7 +999,7 @@
     grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: minmax(152px, 78cqw);
-    gap: 8px;
+    gap: var(--gd-sp-2);
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-inline: contain;
@@ -1011,7 +1011,7 @@
   }
 
   .today-focus-section {
-    padding: 9px 10px !important;
+    padding: var(--gd-sp-2) var(--gd-sp-2) !important;
   }
 
   .today-focus-delete {
@@ -1027,15 +1027,15 @@
 
   .today-focus-hero {
     min-height: 62px;
-    padding-block: 8px !important;
+    padding-block: var(--gd-sp-2) !important;
   }
 
   .today-focus-section {
-    padding-block: 8px !important;
+    padding-block: var(--gd-sp-2) !important;
   }
 
   .today-focus-section-title {
-    margin-bottom: 5px;
+    margin-bottom: var(--gd-sp-1);
   }
 }
 
