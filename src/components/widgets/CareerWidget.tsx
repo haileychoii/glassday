@@ -3,6 +3,13 @@
  * [Figma Mapping] Dashboard / Career Widget + Career Detail Window
  * ============================================================
  *
+ * 터치 영역 (gd-hit-target):
+ *   본문의 작은 버튼(career-delete-button, career-posting-link, career-filter-pill, career-small-button, career-floating-close-button)에는 className에 "gd-hit-target"을 붙였다.
+ *   이 클래스는 src/styles/design-tokens.css 맨 아래에 정의돼 있고,
+ *   손가락 기기(@media pointer: coarse)에서만 ::after로 투명한 44×44px 터치 영역을 깐다.
+ *   보이는 크기·여백은 그대로라서 레이아웃은 바뀌지 않는다.
+ *   위젯 헤더 버튼(추가·전체보기)은 공통 프레임 소관이라 여기서 붙이지 않았다.
+ *
  * 화면 역할:
  * - 지원 현황을 Summary, List, Board로 표시하고 선택한 지원 건을 Floating Detail에서 편집한다.
  * - 지원 기간은 Calendar event와 양방향 연결되며 detail은 Calendar에서도 열 수 있다.
@@ -1181,7 +1188,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                 event.stopPropagation();
                 deleteCareerItem(item.id);
               }}
-              className="career-delete-button"
+              className="career-delete-button gd-hit-target"
               title="Delete"
               aria-label={`Delete ${item.company || "career"} application`}
             >
@@ -1226,7 +1233,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
           {item.postingUrl && (
             <button
               type="button"
-              className="career-posting-link"
+              className="career-posting-link gd-hit-target"
               title={item.postingUrl}
               onClick={(event) => {
                 event.stopPropagation();
@@ -1248,7 +1255,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
              */
             <button
               type="button"
-              className="career-posting-link is-missing"
+              className="career-posting-link is-missing gd-hit-target"
               aria-label={`Add posting URL for ${item.company || "this application"}`}
               onClick={(event) => {
                 event.stopPropagation();
@@ -1362,7 +1369,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                 hasChosenViewRef.current = true;
                 setViewMode("list");
               }}
-              className={`career-filter-pill ${viewMode === "list" ? "is-active" : ""}`}
+              className={`career-filter-pill gd-hit-target ${viewMode === "list" ? "is-active" : ""}`}
             >
               <List className="w-3.5 h-3.5" />
               List
@@ -1374,7 +1381,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                 hasChosenViewRef.current = true;
                 setViewMode("board");
               }}
-              className={`career-filter-pill ${viewMode === "board" ? "is-active" : ""}`}
+              className={`career-filter-pill gd-hit-target ${viewMode === "board" ? "is-active" : ""}`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
               Board
@@ -1506,7 +1513,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                     <button
                       type="button"
                       onClick={() => void openExternalUrl(selectedItem.postingUrl)}
-                      className="career-small-button"
+                      className="career-small-button gd-hit-target"
                       title={selectedItem.postingUrl}
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -1517,7 +1524,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                   <button
                     type="button"
                     onClick={closeWindow}
-                    className="career-icon-button career-floating-close-button"
+                    className="career-icon-button career-floating-close-button gd-hit-target"
                     aria-label="Close career detail"
                     title="Close"
                   >
@@ -1817,7 +1824,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                               key={option.kind}
                               type="button"
                               onClick={() => addCareerStage(option.kind)}
-                              className="career-small-button"
+                              className="career-small-button gd-hit-target"
                             >
                               <Plus className="w-3.5 h-3.5" />
                               {option.label}
@@ -2077,7 +2084,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                     <button
                       type="button"
                       onClick={addCoverLetterItem}
-                      className="career-small-button"
+                      className="career-small-button gd-hit-target"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       Add Question
@@ -2188,7 +2195,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                                 onClick={() =>
                                   removeCoverLetterItem(item.id)
                                 }
-                                className="career-delete-button"
+                                className="career-delete-button gd-hit-target"
                                 title="Delete question"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />

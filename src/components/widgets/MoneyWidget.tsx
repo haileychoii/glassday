@@ -3,6 +3,13 @@
  * [Figma Mapping] Dashboard / Money Widget + Finance Detail
  * ============================================================
  *
+ * 터치 영역 (gd-hit-target):
+ *   본문의 작은 버튼(money-section-tab, money-pill, 본문 안의 money-icon-button(헤더의 전체보기 버튼은 제외))에는 className에 "gd-hit-target"을 붙였다.
+ *   이 클래스는 src/styles/design-tokens.css 맨 아래에 정의돼 있고,
+ *   손가락 기기(@media pointer: coarse)에서만 ::after로 투명한 44×44px 터치 영역을 깐다.
+ *   보이는 크기·여백은 그대로라서 레이아웃은 바뀌지 않는다.
+ *   위젯 헤더 버튼(추가·전체보기)은 공통 프레임 소관이라 여기서 붙이지 않았다.
+ *
  * 화면 역할:
  * - Grid 안의 기본 위젯 본문에서 Overview, Spending, Wishlist, Recurring 전체 기능을 제공한다.
  * - 지출 항목을 누르면 같은 Spending 흐름 아래에 inline editor가 열리고 별도 floating 창은 쓰지 않는다.
@@ -785,7 +792,7 @@ const TransactionList = ({
                           event.stopPropagation();
                           onDelete(transaction.id);
                         }}
-                        className="money-icon-button"
+                        className="money-icon-button gd-hit-target"
                         title="Delete transaction"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -1450,7 +1457,7 @@ export const MoneyWidget = () => {
                   onClick={() => setSection(item)}
                   aria-label={`${item[0].toUpperCase() + item.slice(1)} section`}
                   title={item[0].toUpperCase() + item.slice(1)}
-                  className={cn("money-section-tab", section === item && "is-active")}
+                  className={cn("money-section-tab gd-hit-target", section === item && "is-active")}
                 >
                   {item === "overview" && <ReceiptText className="w-3.5 h-3.5" />}
                   {item === "spending" && <ShoppingBag className="w-3.5 h-3.5" />}
@@ -1474,7 +1481,7 @@ export const MoneyWidget = () => {
                   type="button"
                   onClick={() => setPeriodPreset(option.id)}
                   className={cn(
-                    "money-pill",
+                    "money-pill gd-hit-target",
                     periodPreset === option.id && "is-active"
                   )}
                 >
@@ -1786,7 +1793,7 @@ export const MoneyWidget = () => {
                       key={view}
                       type="button"
                       onClick={() => setSpendingView(view)}
-                      className={cn("money-pill", spendingView === view && "is-active")}
+                      className={cn("money-pill gd-hit-target", spendingView === view && "is-active")}
                     >
                       {view}
                     </button>
@@ -1799,7 +1806,7 @@ export const MoneyWidget = () => {
                       type="button"
                       onClick={() => setSelectedExpenseTag(null)}
                       className={cn(
-                        "money-pill",
+                        "money-pill gd-hit-target",
                         selectedExpenseTag === null && "is-active"
                       )}
                     >
@@ -1816,7 +1823,7 @@ export const MoneyWidget = () => {
                           )
                         }
                         className={cn(
-                          "money-pill",
+                          "money-pill gd-hit-target",
                           selectedExpenseTag === tag && "is-active"
                         )}
                       >
@@ -1850,7 +1857,7 @@ export const MoneyWidget = () => {
                       <button
                         type="button"
                         onClick={closeTransactionEditor}
-                        className="money-icon-button"
+                        className="money-icon-button gd-hit-target"
                         aria-label="Close expense editor"
                         title="Close"
                       >
@@ -2188,7 +2195,7 @@ export const MoneyWidget = () => {
                       key={view}
                       type="button"
                       onClick={() => setWishlistView(view)}
-                      className={cn("money-pill", wishlistView === view && "is-active")}
+                      className={cn("money-pill gd-hit-target", wishlistView === view && "is-active")}
                     >
                       {view}
                     </button>
@@ -2246,7 +2253,7 @@ export const MoneyWidget = () => {
                       <button
                         type="button"
                         onClick={() => setSelectedWishlistId(null)}
-                        className="money-icon-button"
+                        className="money-icon-button gd-hit-target"
                         title="Close wishlist detail"
                       >
                         <X className="w-3.5 h-3.5" />
@@ -2500,7 +2507,7 @@ export const MoneyWidget = () => {
                             active: !item.active,
                           })
                         }
-                        className={cn("money-pill", item.active && "is-active")}
+                        className={cn("money-pill gd-hit-target", item.active && "is-active")}
                       >
                         {item.active ? "Active" : "Paused"}
                       </button>
@@ -2508,7 +2515,7 @@ export const MoneyWidget = () => {
                       <button
                         type="button"
                         onClick={() => removeRecurring(item.id)}
-                        className="money-icon-button"
+                        className="money-icon-button gd-hit-target"
                         title="Delete recurring expense"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -2535,7 +2542,7 @@ export const MoneyWidget = () => {
                     setPurchaseItemId(null);
                     setPurchaseDraft(null);
                   }}
-                  className="money-icon-button"
+                  className="money-icon-button gd-hit-target"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
