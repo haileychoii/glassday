@@ -39,9 +39,7 @@ textarea {
 ========================================================= */
 
 .glass-button,
-.topbar-action-button,
-.icon-button,
-.control-button {
+.topbar-action-button {
   /* Shared widget controls stay compact without reducing their hit target. */
   height: var(--gd-control-height-sm);
   border-radius: var(--gd-radius-button);
@@ -70,17 +68,13 @@ textarea {
 }
 
 .glass-button:hover,
-.topbar-action-button:hover,
-.icon-button:hover,
-.control-button:hover {
+.topbar-action-button:hover {
   color: hsl(var(--foreground) / 0.9);
   background: hsl(0 0% 100% / 0.5);
 }
 
 .glass-button:active,
-.topbar-action-button:active,
-.icon-button:active,
-.control-button:active {
+.topbar-action-button:active {
   transform: translateY(1px);
   color: hsl(var(--foreground) / 0.96);
   background: var(--gd-control-active-bg);
@@ -92,11 +86,7 @@ textarea {
 .glass-button[aria-selected="true"],
 .topbar-action-button.is-active,
 .topbar-action-button[aria-pressed="true"],
-.topbar-action-button[aria-selected="true"],
-.icon-button.is-active,
-.icon-button[aria-pressed="true"],
-.icon-button[aria-selected="true"],
-.control-button.is-active {
+.topbar-action-button[aria-selected="true"] {
   color: hsl(var(--foreground) / 0.94);
   background: var(--gd-control-active-bg);
   border-color: var(--gd-control-border);
@@ -307,8 +297,7 @@ textarea {
 
 .career-icon-button,
 .memo-mini-button,
-.calendar-nav-button,
-.widget-icon-button {
+.calendar-nav-button {
   width: var(--gd-control-height-md);
   height: var(--gd-control-height-md);
   min-width: var(--gd-control-height-md);
@@ -335,16 +324,14 @@ textarea {
 
 .career-icon-button:hover,
 .memo-mini-button:hover,
-.calendar-nav-button:hover,
-.widget-icon-button:hover {
+.calendar-nav-button:hover {
   color: hsl(var(--foreground) / 0.9);
   background: hsl(0 0% 100% / 0.52);
 }
 
 .career-icon-button:active,
 .memo-mini-button:active,
-.calendar-nav-button:active,
-.widget-icon-button:active {
+.calendar-nav-button:active {
   transform: translateY(1px);
 }
 
@@ -523,7 +510,6 @@ body.theme-retro .calendar-view-button {
     height: 36px;
   }
 }
-
 
 /* Combined class used by the theme picker keeps the same shared control flow. */
 .theme-segmented-control.theme-button-group {

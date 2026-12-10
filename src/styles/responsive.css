@@ -23,9 +23,7 @@ main {
 
 .relative.z-10.min-h-screen,
 .glass-panel,
-.liquid-shell,
-.dashboard-layout,
-.app-layout {
+.liquid-shell {
   min-width: 0 !important;
 }
 
@@ -687,8 +685,7 @@ main {
       var(--gd-shell-pad-bottom) !important;
   }
 
-  .react-grid-item > .dashboard-grid-item,
-  .react-grid-item > .dashboard-grid-item-content {
+  .react-grid-item > .dashboard-grid-item {
     padding: var(--gd-grid-item-edge-pad) !important;
   }
 
@@ -718,8 +715,7 @@ main {
   }
 
   .today-focus-hero,
-  .today-focus-section,
-  .today-focus-block {
+.today-focus-section {
     padding: var(--gd-widget-panel-pad) !important;
   }
 
@@ -773,7 +769,6 @@ main {
    Today Focus, Calendar, Study, and the other cards own their responsive
    transitions in `styles/widgets/*.css` through named container queries.
    위젯 크기가 같다면 브라우저 크기와 관계없이 같은 레이아웃을 유지합니다. */
-
 
 /* Responsive topbar workspace picker and compact pre-mobile web shell. */
 .topbar-mobile-workspaces { display: none; }

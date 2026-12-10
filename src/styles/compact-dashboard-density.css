@@ -81,12 +81,6 @@
   font-size: var(--gd-font-caption2) !important;
 }
 
-.app-shell-surface.is-laptop .dashboard-grid-item
-  :where(.widget-section-title, .section-heading) {
-  font-size: var(--gd-section-title-size) !important;
-  line-height: 1.2;
-}
-
 /* CalendarWidget.tsx day list: keep the company/action title readable in one
    line, with its time below. The list owns overflow, not the event button. */
 .app-shell-surface.is-laptop .calendar-widget-card .calendar-current-label {

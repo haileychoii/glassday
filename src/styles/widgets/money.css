@@ -170,27 +170,6 @@
    Small cards show summary, donut, top category, recent transactions.
 ========================================================= */
 
-.money-dashboard {
-  height: 100%;
-  min-height: 0;
-  max-height: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: var(--gd-widget-section-gap);
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding: 0 2px 4px;
-  overscroll-behavior: contain;
-  scrollbar-gutter: stable;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
-}
-
-.money-summary-panel,
-.money-budget-panel,
-.money-visual-panel,
-.money-recent-panel,
 .money-detail-card {
   min-width: 0;
   border: 1px solid hsl(0 0% 100% / 0.42);
@@ -199,125 +178,12 @@
   box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.52);
 }
 
-.money-summary-panel {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--gd-widget-stack-gap);
-  align-items: center;
-  padding: var(--gd-widget-panel-pad);
-}
-
-.money-summary-copy {
-  min-width: 0;
-  display: grid;
-  gap: 3px;
-}
-
-.money-summary-copy span,
-.money-budget-mini span,
-.money-panel-heading span {
-  font-size: 10.5px;
-  font-weight: 800;
-  color: hsl(var(--muted-foreground) / 0.76);
-}
-
-.money-summary-copy strong {
-  font-size: 22px;
-  font-weight: 900;
-  line-height: 1;
-  color: hsl(var(--foreground) / 0.88);
-}
-
-.money-summary-copy em {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-style: normal;
-  font-size: 10.5px;
-  font-weight: 700;
-  color: hsl(var(--muted-foreground) / 0.78);
-}
-
-.money-budget-mini {
-  width: 68px;
-  height: 58px;
-  display: grid;
-  place-items: center;
-  background: hsl(0 0% 100% / 0.22);
-  border: 1px solid hsl(0 0% 100% / 0.34);
-}
-
-.money-budget-mini strong {
-  font-size: 15px;
-  font-weight: 900;
-}
-
-.money-budget-panel,
-.money-recent-panel {
-  padding: var(--gd-widget-panel-pad);
-  display: grid;
-  gap: var(--gd-widget-section-gap);
-}
-
-.money-panel-heading,
 .money-section-heading {
   min-width: 0;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--gd-widget-stack-gap);
-}
-
-.money-panel-heading strong {
-  font-size: 12px;
-  font-weight: 850;
-}
-
-.money-panel-heading button {
-  font-size: 10.5px;
-  font-weight: 800;
-  color: hsl(var(--primary));
-}
-
-.money-budget-track {
-  height: 9px;
-  overflow: hidden;
-  background: hsl(0 0% 100% / 0.26);
-}
-
-.money-budget-fill {
-  height: 100%;
-  background:
-    linear-gradient(90deg, hsl(var(--primary) / 0.58), hsl(var(--primary) / 0.28));
-  transition: width 220ms ease;
-}
-
-.money-visual-panel {
-  padding: var(--gd-widget-panel-pad);
-  display: grid;
-  grid-template-columns: 132px minmax(0, 1fr);
-  align-items: center;
-  gap: var(--gd-widget-stack-gap);
-}
-
-.money-top-category {
-  min-width: 0;
-  display: grid;
-  gap: 5px;
-}
-
-.money-top-category span {
-  font-size: 10px;
-  font-weight: 800;
-  color: hsl(var(--muted-foreground) / 0.7);
-}
-
-.money-top-category strong {
-  font-size: 13px;
-  font-weight: 900;
-  line-height: 1.25;
-  color: hsl(var(--foreground) / 0.82);
 }
 
 /* =========================================================
@@ -1121,61 +987,7 @@
    Reacts to Money widget width, not browser viewport.
 ========================================================= */
 
-@container money-widget (max-width: 620px) {
-
-  .money-summary-panel {
-    grid-template-columns: minmax(0, 1fr) 58px;
-    padding: 10px;
-  }
-
-  .money-summary-copy strong {
-    font-size: 18px;
-  }
-
-  .money-budget-mini {
-    width: 58px;
-    height: 52px;
-  }
-
-  .money-visual-panel {
-    grid-template-columns: 104px minmax(0, 1fr);
-    padding: 10px;
-  }
-
-  .money-visual-panel .money-donut {
-    width: 104px;
-  }
-
-  .money-recent-panel .money-date-heading {
-    display: none;
-  }
-}
-
 @container money-widget (max-width: 420px) {
-  .money-dashboard {
-    gap: var(--gd-space-xs);
-  }
-
-  .money-summary-panel,
-  .money-budget-panel,
-  .money-visual-panel,
-  .money-recent-panel {
-    padding: 9px;
-  }
-
-  .money-visual-panel {
-    grid-template-columns: 86px minmax(0, 1fr);
-    justify-items: stretch;
-    align-items: center;
-  }
-
-  .money-visual-panel .money-donut {
-    width: 86px;
-  }
-
-  .money-top-category {
-    width: 100%;
-  }
 
   .money-transaction-row {
     min-height: 40px;
@@ -1189,35 +1001,6 @@
 }
 
 @container money-widget (max-height: 360px) {
-  .money-dashboard {
-    gap: 7px;
-    overflow-y: auto;
-    padding-block-end: 2px;
-  }
-
-  .money-summary-panel,
-  .money-budget-panel,
-  .money-visual-panel,
-  .money-recent-panel {
-    padding: 8px;
-  }
-
-  .money-summary-copy strong {
-    font-size: 17px;
-  }
-
-  .money-budget-mini {
-    width: 48px;
-    height: 42px;
-  }
-
-  .money-visual-panel {
-    grid-template-columns: 76px minmax(0, 1fr);
-  }
-
-  .money-visual-panel .money-donut {
-    width: 76px;
-  }
 
   .money-donut-center {
     inset: 18px;
@@ -1232,8 +1015,7 @@
     grid-template-columns: 8px minmax(0, 1fr) auto;
   }
 
-  .money-category-row em,
-  .money-panel-heading span {
+  .money-category-row em {
     display: none;
   }
 

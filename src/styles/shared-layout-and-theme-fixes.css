@@ -15,19 +15,6 @@
    ============================================================ */
 
 /* =========================================================
-   1. Remove decorative overlay layers only
-   Keep structure intact and strip purely visual noise layers
-========================================================= */
-
-.diagonal-pattern,
-.card-stripe-overlay,
-.glass-card-shine,
-.noise-overlay {
-  display: none !important;
-  background-image: none !important;
-}
-
-/* =========================================================
    2. Dashboard grid spacing / width
 ========================================================= */
 
@@ -37,8 +24,7 @@
 }
 
 .react-grid-item,
-.dashboard-grid-item,
-.dashboard-grid-item-content {
+.dashboard-grid-item {
   min-width: 0;
   min-height: 0;
   max-width: 100%;
@@ -48,22 +34,18 @@
    3. Scroll safety
 ========================================================= */
 
-.glass-card-body,
-.card-body,
-.widget-body {
+.glass-card-body {
   min-height: 0;
   overflow: auto;
 }
 
-.widget-scroll-area,
 .calendar-event-list,
 .alert-center-list,
 .alert-list,
 .journal-main-scroll,
 .memo-note-list,
 .memo-floating-body,
-.career-list,
-.study-list {
+.career-list {
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
@@ -74,20 +56,6 @@
 /* Let widgets scroll naturally on touch devices without breaking the grid. */
 .react-grid-item {
   touch-action: auto;
-}
-
-.widget-drag-handle {
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-}
-
-.widget-drag-handle:active {
-  cursor: grabbing;
-}
-
-.dashboard-grid-item:not(.is-editing) .widget-drag-handle {
-  display: none;
 }
 
 /* =========================================================
@@ -230,7 +198,6 @@
   text-overflow: ellipsis !important;
 }
 
-
 .app-mode-stage.is-laptop-mode .topbar-mobile-workspaces {
   display: none !important;
   width: 0 !important;
@@ -342,13 +309,11 @@
   gap: var(--gd-sp-2) !important;
 }
 
-.app-mode-stage.is-laptop-mode .today-focus-card,
 .app-mode-stage.is-laptop-mode .today-focus-widget {
   padding: 0 !important;
   min-height: 0 !important;
 }
 
-.app-mode-stage.is-laptop-mode .today-focus-card .glass-card-body,
 .app-mode-stage.is-laptop-mode .today-focus-widget .glass-card-body {
   height: 100% !important;
   min-height: 0 !important;
@@ -372,23 +337,12 @@
   font-size: var(--gd-font-caption2) !important;
 }
 
-.app-mode-stage.is-laptop-mode .today-focus-ring {
-  width: 64px !important;
-  height: 64px !important;
-  min-width: 64px !important;
-}
-
-.app-mode-stage.is-laptop-mode .today-focus-ring span {
-  font-size: var(--gd-font-subheadline) !important;
-}
-
 .app-mode-stage.is-laptop-mode .today-focus-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: var(--gd-sp-2) !important;
 }
 
-.app-mode-stage.is-laptop-mode .today-focus-section,
-.app-mode-stage.is-laptop-mode .today-focus-block {
+.app-mode-stage.is-laptop-mode .today-focus-section {
   padding: var(--gd-sp-3) !important;
 }
 
@@ -1193,7 +1147,6 @@
   backdrop-filter: blur(var(--mac-material-blur)) saturate(var(--mac-material-saturation)) !important;
   -webkit-backdrop-filter: blur(var(--mac-material-blur)) saturate(var(--mac-material-saturation)) !important;
 }
-
 
 /* Mac Core grouped surfaces
    Repeated widget internals should feel like Settings/Finder grouped rows,
@@ -2358,7 +2311,6 @@
     html.theme-mac-core,
     body.theme-mac-core
   )
-
 
 /* Mac Core Career list borders:
    Every summary/list/board card receives the same subtle system separator, so

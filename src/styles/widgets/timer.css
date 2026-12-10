@@ -343,22 +343,6 @@
   transition: stroke-dashoffset 220ms ease;
 }
 
-.timer-widget-progress-dot {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-
-  z-index: 2;
-
-  width: 11px;
-  height: 11px;
-
-  transform:
-    translate(-50%, -50%)
-    rotate(calc(var(--timer-progress) * 360deg))
-    translateY(calc(-1 * var(--timer-ring-radius)));
-}
-
 /* =========================================================
    CLOCK
 ========================================================= */
@@ -384,8 +368,7 @@
   letter-spacing: -0.045em;
 }
 
-.timer-widget-duration-label,
-.timer-widget-remaining-label {
+.timer-widget-duration-label {
   max-width: 100%;
 
   overflow: hidden;
@@ -398,11 +381,6 @@
 .timer-widget-duration-label {
   font-size: 10px;
   font-weight: 850;
-}
-
-.timer-widget-remaining-label {
-  font-size: 9px;
-  font-weight: 750;
 }
 
 .timer-widget-meta,

@@ -85,14 +85,6 @@
   overflow: hidden;
 }
 
-.money-popout-button {
-  width: 32px;
-  min-width: 32px;
-  height: 32px;
-  min-height: 32px;
-  padding: 0;
-}
-
 .journal-popout-button svg {
   width: 14px;
   height: 14px;

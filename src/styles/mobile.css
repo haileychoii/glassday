@@ -1169,7 +1169,6 @@ body:has(.mobile-layout) .tab-action-toast {
   }
 }
 
-
 /* 모바일 위젯 간격 및 폰트 밀도 */
 @media (max-width: 767px) {
   .mobile-header {
@@ -1336,13 +1335,6 @@ body:has(.mobile-layout) .tab-action-toast {
     letter-spacing: -0.02em;
   }
 
-  body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-ring {
-    width: 42px;
-    height: 42px;
-    flex-basis: 42px;
-    font-size: var(--gd-font-caption2);
-  }
-
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-section {
     padding: var(--gd-mobile-widget-inset);
     gap: var(--gd-mobile-tight-gap);
@@ -1467,7 +1459,6 @@ body:has(.mobile-layout) .tab-action-toast {
   }
 }
 
-
 /* ============================================================================
  * MOBILE SECTION: Calendar
  * Kept with the other mobile rules so the mobile layer has one entry point.
@@ -1520,293 +1511,6 @@ body:has(.mobile-layout) .tab-action-toast {
 .mobile-layout .mobile-widget-slot[data-widget-id="calendar"] .calendar-sync-preview {
   margin-top: var(--gd-sp-1) !important;
   padding: var(--gd-sp-2) var(--gd-sp-2) !important;
-}
-
-.mobile-layout .mobile-calendar-card,
-body:has(.mobile-layout) .mobile-calendar-detail {
-  /* 색과 재질은 현재 테마의 panel/control token을 공유합니다. */
-  --mc-surface: var(--gd-widget-panel-bg, hsl(var(--card) / 0.82));
-  --mc-border: var(--gd-widget-panel-border, hsl(var(--border) / 0.38));
-  --mc-control: var(--gd-widget-control-bg, hsl(var(--card) / 0.55));
-  color: hsl(var(--foreground));
-  box-sizing: border-box;
-}
-
-.mobile-layout .mobile-calendar-card *,
-body:has(.mobile-layout) .mobile-calendar-detail * {
-  box-sizing: border-box;
-}
-
-/* ---------------------------------------------------------------------------
-   2. MOBILE CARD — WORKSPACE / HOME
-   ---------------------------------------------------------------------------
-   목표: 선택일의 일정과 다음 일정 몇 개만 빠르게 확인하도록 한 장으로 표시.
-   '전체 보기'는 모바일 상세 화면, '+'는 기존 일정 편집창을 엽니다.
-   --------------------------------------------------------------------------- */
-.mobile-layout .mobile-calendar-card {
-  width: 100%;
-  min-width: 0;
-  display: grid;
-}
-.mobile-layout .mobile-calendar-card__header,
-.mobile-layout .mobile-calendar-card__summary,
-.mobile-layout .mobile-calendar-card__agenda-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-width: 0;
-  gap: var(--gd-sp-2);
-}
-.mobile-layout .mobile-calendar-card__label {
-  display: inline-flex;
-  gap: var(--gd-sp-2);
-  align-items: center;
-  font-weight: 800;
-  font-size: var(--gd-font-subheadline);
-}
-.mobile-layout .mobile-calendar-card__open,
-.mobile-layout .mobile-calendar-more {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--gd-sp-1);
-  padding: var(--gd-sp-2) var(--gd-sp-1);
-  border: 0;
-  background: transparent;
-  color: hsl(var(--foreground) / var(--gd-label-secondary));
-  font-size: var(--gd-font-caption);
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.mobile-layout .mobile-calendar-card__summary {
-  padding: var(--gd-sp-3);
-  border: 1px solid var(--mc-border);
-  background: var(--mc-surface);
-}
-.mobile-layout .mobile-calendar-card__summary > div {
-  min-width: 0;
-  display: grid;
-  gap: var(--gd-sp-1);
-}
-.mobile-layout .mobile-calendar-card__summary strong {
-  font-size: var(--gd-font-title3);
-  font-weight: 820;
-  overflow-wrap: anywhere;
-}
-.mobile-layout .mobile-calendar-card__summary span {
-  font-size: var(--gd-font-caption2);
-  color: hsl(var(--muted-foreground));
-}
-body:has(.mobile-layout) .mobile-calendar-detail__add {
-  flex: 0 0 auto;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  background: hsl(var(--primary) / 0.14);
-  color: hsl(var(--foreground));
-  border: 1px solid hsl(var(--primary) / 0.26);
-  cursor: pointer;
-}
-.mobile-layout .mobile-calendar-card__agenda-heading strong { font-size: var(--gd-font-footnote); }
-.mobile-layout .mobile-calendar-card__agenda-heading span {
-  font-size: var(--gd-font-caption2);
-  color: hsl(var(--muted-foreground));
-}
-
-/* ---------------------------------------------------------------------------
-   2-1. 7-DAY STRIP — SUMMARY & FULL WEEK VIEW
-   ---------------------------------------------------------------------------
-   날짜를 누르면 React selectedDate만 변경됩니다. 저장된 Calendar 이벤트나
-   Career 일정을 변경하지 않습니다. 7개의 날짜를 균등 배치합니다.
-   --------------------------------------------------------------------------- */
-.mobile-layout .mobile-calendar-week-strip,
-body:has(.mobile-layout) .mobile-calendar-week-strip {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: var(--gd-sp-1);
-  min-width: 0;
-}
-.mobile-layout .mobile-calendar-week-day,
-body:has(.mobile-layout) .mobile-calendar-week-day {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--gd-sp-1);
-  min-width: 0;
-  min-height: 64px;
-  padding: var(--gd-sp-2) 1px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: hsl(var(--foreground) / var(--gd-label-secondary));
-  cursor: pointer;
-}
-.mobile-layout .mobile-calendar-week-day span,
-body:has(.mobile-layout) .mobile-calendar-week-day span {
-  font-size: var(--gd-font-caption2);
-}
-.mobile-layout .mobile-calendar-week-day strong,
-body:has(.mobile-layout) .mobile-calendar-week-day strong {
-  font-size: var(--gd-font-subheadline);
-  font-variant-numeric: tabular-nums;
-}
-.mobile-layout .mobile-calendar-week-day i,
-body:has(.mobile-layout) .mobile-calendar-week-day i {
-  width: 4px;
-  height: 4px;
-  background: transparent;
-}
-.mobile-layout .mobile-calendar-week-day i.has-event,
-body:has(.mobile-layout) .mobile-calendar-week-day i.has-event {
-  background: hsl(var(--primary));
-}
-.mobile-layout .mobile-calendar-week-day.is-selected,
-body:has(.mobile-layout) .mobile-calendar-week-day.is-selected {
-  background: hsl(var(--primary) / 0.16);
-  border-color: hsl(var(--primary) / 0.34);
-  color: hsl(var(--foreground));
-}
-.mobile-layout .mobile-calendar-week-day.is-today strong,
-body:has(.mobile-layout) .mobile-calendar-week-day.is-today strong {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-/* ---------------------------------------------------------------------------
-   2-2. EVENT ROW / EMPTY STATE
-   ---------------------------------------------------------------------------
-   카드에서는 최대 3개, 상세에서는 전부 보여줍니다. 모든 행은 터치 높이 50px+
-   보장하고 행사 색상은 CalendarWidget과 동일한 getEventColor()를 사용합니다.
-   --------------------------------------------------------------------------- */
-.mobile-layout .mobile-calendar-agenda,
-body:has(.mobile-layout) .mobile-calendar-agenda,
-body:has(.mobile-layout) .mobile-calendar-date-groups {
-  min-width: 0;
-  display: grid;
-  gap: var(--gd-sp-2);
-}
-.mobile-layout .mobile-calendar-event,
-body:has(.mobile-layout) .mobile-calendar-event {
-  width: 100%;
-  min-width: 0;
-  min-height: 58px;
-  display: grid;
-  grid-template-columns: 4px minmax(0, 1fr) 18px;
-  gap: var(--gd-sp-3);
-  align-items: center;
-  padding: var(--gd-sp-2) var(--gd-sp-3);
-  border: 1px solid var(--mc-border);
-  background: var(--mc-surface);
-  text-align: left;
-  color: inherit;
-  cursor: pointer;
-}
-.mobile-layout .mobile-calendar-event__accent,
-body:has(.mobile-layout) .mobile-calendar-event__accent {
-  height: 100%;
-  min-height: 32px;
-  background: var(--mobile-calendar-event-color, hsl(var(--primary)));
-}
-.mobile-layout .mobile-calendar-event__content,
-body:has(.mobile-layout) .mobile-calendar-event__content {
-  min-width: 0;
-  display: grid;
-  gap: var(--gd-sp-1);
-}
-.mobile-layout .mobile-calendar-event__title,
-body:has(.mobile-layout) .mobile-calendar-event__title {
-  font-size: var(--gd-font-footnote);
-  font-weight: 760;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--gd-sp-1);
-  overflow-wrap: anywhere;
-}
-.mobile-layout .mobile-calendar-event__career,
-body:has(.mobile-layout) .mobile-calendar-event__career {
-  padding: var(--gd-sp-half) var(--gd-sp-1);
-  font-size: var(--gd-font-caption2);
-  font-weight: 800;
-  background: hsl(var(--primary) / 0.13);
-}
-.mobile-layout .mobile-calendar-event__meta,
-body:has(.mobile-layout) .mobile-calendar-event__meta {
-  display: flex;
-  gap: var(--gd-sp-1);
-  align-items: center;
-  font-size: var(--gd-font-caption2);
-  color: hsl(var(--muted-foreground));
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
-.mobile-layout .mobile-calendar-event__chevron,
-body:has(.mobile-layout) .mobile-calendar-event__chevron {
-  color: hsl(var(--muted-foreground));
-}
-.mobile-layout .mobile-calendar-empty,
-body:has(.mobile-layout) .mobile-calendar-empty {
-  border: 1px dashed var(--mc-border);
-  padding: var(--gd-sp-4) var(--gd-sp-3);
-  margin: 0;
-  font-size: var(--gd-font-caption);
-  line-height: 1.5;
-  color: hsl(var(--muted-foreground));
-}
-
-/* ---------------------------------------------------------------------------
-   3. MOBILE FULL-SCREEN CALENDAR (createPortal(document.body))
-   ---------------------------------------------------------------------------
-   z-index는 기존 FloatingWindow 이벤트 편집창(2147482600)보다 낮게 둡니다.
-   덕분에 모바일 일정 목록을 누르면 편집창이 전체 화면 위에 정상 표시됩니다.
-   --------------------------------------------------------------------------- */
-body:has(.mobile-layout) .mobile-calendar-detail {
-  position: fixed;
-  inset: 0;
-  z-index: 2147482000;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  overflow: hidden;
-  background: hsl(var(--background));
-}
-body:has(.mobile-layout) .mobile-calendar-detail__header {
-  min-height: 60px;
-  padding: calc(7px + env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 7px max(10px, env(safe-area-inset-left));
-  display: grid;
-  grid-template-columns: 90px minmax(0, 1fr) 50px;
-  align-items: center;
-  gap: var(--gd-sp-2);
-  border-bottom: 1px solid var(--mc-border);
-  background: var(--gd-surface-bg, hsl(var(--card) / 0.84));
-}
-body:has(.mobile-layout) .mobile-calendar-detail__header h2 {
-  margin: 0;
-  text-align: center;
-  font-size: var(--gd-font-body);
-  font-weight: 800;
-}
-body:has(.mobile-layout) .mobile-calendar-detail__back,
-body:has(.mobile-layout) .mobile-calendar-period-nav > button {
-  min-width: 44px;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--gd-sp-half);
-  padding: 0 var(--gd-sp-2);
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font-size: var(--gd-font-footnote);
-  font-weight: 700;
-  cursor: pointer;
 }
 /* Study Planner starts directly with its summary row. Use a smaller top inset
    than the default mobile body padding so the title-to-content gap matches the
@@ -1913,152 +1617,6 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="stud
     line-height: 1.4;
   }
 }
-body:has(.mobile-layout) .mobile-calendar-detail__scroll {
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior-y: contain;
-  -webkit-overflow-scrolling: touch;
-  padding: 13px max(12px, env(safe-area-inset-right)) calc(35px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
-  display: grid;
-  align-content: start;
-  gap: var(--gd-sp-4);
-}
-body:has(.mobile-layout) .mobile-calendar-view-switch {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gd-sp-1);
-  padding: var(--gd-sp-1);
-  border: 1px solid var(--mc-border);
-  background: var(--mc-surface);
-}
-body:has(.mobile-layout) .mobile-calendar-view-switch button {
-  min-height: 41px;
-  border: 0;
-  background: transparent;
-  color: hsl(var(--foreground) / var(--gd-label-secondary));
-  font-size: var(--gd-font-footnote);
-  cursor: pointer;
-}
-body:has(.mobile-layout) .mobile-calendar-view-switch button.is-selected {
-  color: hsl(var(--foreground));
-  font-weight: 800;
-  background: hsl(var(--primary) / 0.17);
-}
-body:has(.mobile-layout) .mobile-calendar-period-nav {
-  min-width: 0;
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 48px 44px;
-  gap: var(--gd-sp-1);
-  align-items: center;
-}
-body:has(.mobile-layout) .mobile-calendar-period-nav > div {
-  min-width: 0;
-  display: grid;
-  gap: var(--gd-sp-1);
-  text-align: center;
-}
-body:has(.mobile-layout) .mobile-calendar-period-nav > div strong {
-  font-size: var(--gd-font-body);
-}
-body:has(.mobile-layout) .mobile-calendar-period-nav > div span {
-  color: hsl(var(--muted-foreground));
-  font-size: var(--gd-font-caption2);
-}
-body:has(.mobile-layout) .mobile-calendar-period-nav .mobile-calendar-period-nav__today {
-  font-size: var(--gd-font-caption);
-  background: var(--mc-control);
-  border: 1px solid var(--mc-border);
-}
-body:has(.mobile-layout) .mobile-calendar-detail__list-heading,
-body:has(.mobile-layout) .mobile-calendar-date-group__heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--gd-sp-2);
-}
-body:has(.mobile-layout) .mobile-calendar-detail__list-heading strong,
-body:has(.mobile-layout) .mobile-calendar-date-group__heading strong {
-  font-size: var(--gd-font-subheadline);
-}
-body:has(.mobile-layout) .mobile-calendar-detail__list-heading span,
-body:has(.mobile-layout) .mobile-calendar-date-group__heading small {
-  color: hsl(var(--muted-foreground));
-  font-size: var(--gd-font-caption2);
-}
-body:has(.mobile-layout) .mobile-calendar-date-group {
-  min-width: 0;
-  display: grid;
-  gap: var(--gd-sp-2);
-}
-body:has(.mobile-layout) .mobile-calendar-date-group + .mobile-calendar-date-group {
-  padding-top: var(--gd-sp-3);
-  border-top: 1px solid var(--mc-border);
-}
-
-/* ---------------------------------------------------------------------------
-   3-1. MONTH GRID — 7 columns x 6 weeks
-   ---------------------------------------------------------------------------
-   날짜별 칸에 일정이 있으면 최대 3개 점 표시. 점은 클릭 대상이 아니며 버튼 전체가
-   44px 이상 높이이므로 작은 화면에서도 날짜 선택이 비교적 쉽습니다.
-   --------------------------------------------------------------------------- */
-body:has(.mobile-layout) .mobile-calendar-month {
-  display: grid;
-  gap: var(--gd-sp-2);
-  min-width: 0;
-  padding: var(--gd-sp-2) var(--gd-sp-2);
-  background: var(--mc-surface);
-  border: 1px solid var(--mc-border);
-}
-body:has(.mobile-layout) .mobile-calendar-month__weekdays,
-body:has(.mobile-layout) .mobile-calendar-month__grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: var(--gd-sp-half);
-  min-width: 0;
-}
-body:has(.mobile-layout) .mobile-calendar-month__weekdays > span {
-  text-align: center;
-  font-size: var(--gd-font-caption2);
-  font-weight: 700;
-  color: hsl(var(--muted-foreground));
-}
-body:has(.mobile-layout) .mobile-calendar-month__day {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--gd-sp-1);
-  min-height: 45px;
-  min-width: 0;
-  border: 1px solid transparent;
-  padding: var(--gd-sp-1) 0;
-  background: transparent;
-  color: inherit;
-  font-size: var(--gd-font-caption);
-  cursor: pointer;
-}
-body:has(.mobile-layout) .mobile-calendar-month__day.is-other-month { opacity: .34; }
-body:has(.mobile-layout) .mobile-calendar-month__day.is-selected {
-  background: hsl(var(--primary) / .16);
-  border-color: hsl(var(--primary) / .38);
-  font-weight: 800;
-}
-body:has(.mobile-layout) .mobile-calendar-month__day.is-today > span:first-child {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-body:has(.mobile-layout) .mobile-calendar-month__dots {
-  display: flex;
-  gap: var(--gd-sp-half);
-  justify-content: center;
-  min-height: 4px;
-}
-body:has(.mobile-layout) .mobile-calendar-month__dots i {
-  width: 4px;
-  height: 4px;
-  background: hsl(var(--primary));
-}
 
 /* ---------------------------------------------------------------------------
    4. EXISTING CalendarWidget EDITOR — MOBILE ONLY
@@ -2136,176 +1694,17 @@ body:has(.mobile-layout) .calendar-floating-window :is(.calendar-danger-button, 
 /* ---------------------------------------------------------------------------
    5. ACCESSIBILITY, SMALL PHONE, AND THEME ADAPTATION
    --------------------------------------------------------------------------- */
-.mobile-layout .mobile-calendar-card button:focus-visible,
-body:has(.mobile-layout) .mobile-calendar-detail button:focus-visible,
 body:has(.mobile-layout) .calendar-floating-window button:focus-visible {
   outline: 2px solid hsl(var(--primary));
   outline-offset: 2px;
 }
 
-@media (max-width: 360px) {
-  body:has(.mobile-layout) .mobile-calendar-detail__scroll { padding-inline: var(--gd-sp-2); }
-  body:has(.mobile-layout) .mobile-calendar-month { padding-inline: var(--gd-sp-half); }
-  .mobile-layout .mobile-calendar-week-day,
-  body:has(.mobile-layout) .mobile-calendar-week-day { min-height: 58px; }
-}
-
 /* Pixel Desk: square visual language is preserved; layout/interaction stays mobile. */
-
-/* ===========================================================================
-   6. CALENDAR MOBILE DENSITY PASS — one inset, fewer nested panels
-   ===========================================================================
-   연결 / Connected files:
-   - CalendarWidget.tsx: shared date toolbar, view switch and event editor
-   - mobile.css shared geometry section: shared --mobile-widget-inset
-
-   Calendar는 바깥 카드 1개와 실제 조작 요소만 남겨야 합니다.
-   날짜 요약과 일정 행은 의미가 있는 콘텐츠이므로 유지하되,
-   각 요소가 서로 다른 padding을 가져 세로로 늘어나던 부분만 줄입니다.
-   터치 대상은 44px 안팎을 유지하고, 좁은 화면에서 같은 위젯의 배치를 조정합니다.
-   =========================================================================== */
-
-.mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
-  .mobile-calendar-card__summary {
-  padding: var(--gd-sp-2) !important;
-  gap: var(--gd-sp-2) !important;
-}
-
-.mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
-  .mobile-calendar-card__summary strong {
-  font-size: var(--gd-font-callout) !important;
-  line-height: 1.25 !important;
-}
-
-.mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
-  .mobile-calendar-week-strip {
-  gap: var(--gd-sp-1) !important;
-}
-
-.mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
-  .mobile-calendar-week-day {
-  min-height: 54px !important;
-  padding-block: var(--gd-sp-2) !important;
-  gap: var(--gd-sp-1) !important;
-}
-
-.mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
-  .mobile-calendar-week-day strong {
-  font-size: var(--gd-font-subheadline) !important;
-}
-
-.mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
-  .mobile-calendar-agenda {
-  gap: var(--mobile-control-gap, 6px) !important;
-}
-
-.mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
-  .mobile-calendar-event {
-  min-height: 52px !important;
-  grid-template-columns: 3px minmax(0, 1fr) 16px !important;
-  gap: var(--gd-sp-2) !important;
-  padding: var(--gd-sp-2) !important;
-}
-
-.mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
-  .mobile-calendar-event__title {
-  font-size: var(--gd-font-caption) !important;
-  line-height: 1.25 !important;
-}
-
-.mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
-  .mobile-calendar-event__meta {
-  font-size: var(--gd-font-caption2) !important;
-}
-
-/* The detail portal is a separate screen, but it uses the same compact rhythm.
- * 상세 화면도 홈 카드와 같은 간격을 사용해 불필요한 빈 공간을 줄입니다. */
-body:has(.mobile-layout) .mobile-calendar-detail__scroll {
-  padding-top: var(--gd-sp-2) !important;
-  padding-bottom: calc(24px + env(safe-area-inset-bottom)) !important;
-  gap: var(--gd-sp-2) !important;
-}
-
-body:has(.mobile-layout) .mobile-calendar-detail__header {
-  min-height: 56px !important;
-}
-
-body:has(.mobile-layout) .mobile-calendar-view-switch {
-  padding: var(--gd-sp-1) !important;
-}
-
-body:has(.mobile-layout) .mobile-calendar-view-switch button {
-  min-height: 38px !important;
-}
-
-body:has(.mobile-layout) .mobile-calendar-period-nav {
-  position: relative;
-  grid-template-columns: 44px minmax(0, 1fr) 48px 44px !important;
-  gap: var(--gd-sp-half) !important;
-}
-
-body:has(.mobile-layout) .mobile-calendar-period-nav > button:first-child {
-  grid-column: 1;
-}
-
-body:has(.mobile-layout) .mobile-calendar-period-nav > div {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 50%;
-  width: max-content;
-  max-width: calc(100% - 180px);
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
-body:has(.mobile-layout) .mobile-calendar-period-nav > div :is(strong, span) {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-body:has(.mobile-layout) .mobile-calendar-period-nav .mobile-calendar-period-nav__today {
-  grid-column: 3;
-  justify-self: center;
-}
-
-body:has(.mobile-layout) .mobile-calendar-period-nav > button:last-child {
-  grid-column: 4;
-}
-
-body:has(.mobile-layout) .mobile-calendar-period-nav > div strong {
-  font-size: var(--gd-font-subheadline) !important;
-}
-
-body:has(.mobile-layout) .mobile-calendar-date-group {
-  gap: var(--gd-sp-2) !important;
-}
-
-body:has(.mobile-layout)
-  .mobile-calendar-date-group + .mobile-calendar-date-group {
-  padding-top: var(--gd-sp-2) !important;
-}
-
-@media (max-width: 360px) {
-  /* 320px phone: preserve 44px controls, reduce only visual padding. */
-  .mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
-    .mobile-calendar-card__summary {
-    padding-inline: var(--gd-sp-2) !important;
-  }
-
-  .mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
-    .mobile-calendar-event {
-    grid-template-columns: 3px minmax(0, 1fr) 14px !important;
-    gap: var(--gd-sp-2) !important;
-  }
-}
-
 
 /* ============================================================================
  * MOBILE SECTION: Career
  * Kept with the other mobile rules so the mobile layer has one entry point.
  * ============================================================================ */
-
 
 /* ============================================================================
  * GLASSDAY — MOBILE CAREER / FULL REPLACEMENT
@@ -2336,491 +1735,6 @@ body:has(.mobile-layout)
   box-sizing: border-box;
   justify-self: stretch;
   overflow: visible;
-}
-
-/* 02. Shared Career sizing/colors.
- * Keep the semantic theme surfaces: native iOS/Pixel colors come from later CSS. */
-.mobile-career-card,
-.mobile-career-detail {
-  /* Career shares the same mobile row rhythm and page gutter as other widgets.
-     Career도 다른 위젯과 공통 행 간격·화면 여백을 공유합니다. */
-  --mc-surface: var(--gd-widget-panel-bg, hsl(var(--card) / 0.87));
-  --mc-border: var(--gd-widget-panel-border, hsl(var(--border) / 0.4));
-  --mc-control: var(--gd-widget-control-bg, hsl(var(--card) / 0.74));
-  color: hsl(var(--foreground));
-  font-size: 13px;
-  line-height: 1.4;
-}
-
-.mobile-career-card,
-.mobile-career-card *,
-.mobile-career-detail,
-.mobile-career-detail * {
-  box-sizing: border-box;
-}
-
-/* Career only defines its content grid here. The shared mobile frame owns
- * the outer border, material, radius and clipping for every widget. */
-.mobile-layout .mobile-widget-slot[data-widget-id="career"] > .mobile-career-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-}
-
-/* Keep card children in the single intrinsic-width-safe grid track.
- * Do NOT add child margin-inline or width:calc(...): the later theme files
- * deliberately control titlebar bleed for Mac Core and Pixel Desk. */
-.mobile-career-card > :is(
-  .mobile-career-card__header,
-  .mobile-career-metrics,
-  .mobile-career-card__section-head,
-  .mobile-career-next,
-  .mobile-career-card__empty,
-  .mobile-career-card__preview
-) {
-  min-width: 0;
-}
-
-/* 03. Summary header — Career title + 'View all' action. */
-.mobile-career-card__header,
-.mobile-career-card__section-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-width: 0;
-  gap: 6px;
-}
-
-.mobile-career-card__heading {
-  display: inline-flex;
-  align-items: center;
-  min-width: 0;
-  gap: 6px;
-  font-size: 15px;
-  font-weight: 800;
-}
-
-.mobile-career-card__heading svg { flex: none; }
-.mobile-career-card__section-head strong { font-size: 13px; }
-
-.mobile-career-card__open,
-.mobile-career-card__add {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  min-height: 38px;
-  padding: 6px 3px;
-  gap: 4px;
-  border: 0;
-  background: transparent;
-  color: hsl(var(--foreground) / 0.75);
-  font-size: 12px;
-  font-weight: 750;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-/* The add action is icon-only on phones, so keep its tap target square instead
- * of letting the former text label stretch it across the section header.
- * 모바일 추가 버튼은 아이콘만 보여주고 누르기 좋은 정사각형 크기를 유지합니다. */
-.mobile-career-card__add {
-  width: 40px;
-  min-width: 40px;
-  height: 40px;
-  min-height: 40px;
-  padding: 0;
-  border: 1px solid var(--mc-border);
-  background: var(--mc-surface);
-}
-
-/* 04. Three equal metrics (total / in progress / upcoming). */
-.mobile-career-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.mobile-career-metrics > div {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  min-width: 0;
-  min-height: 50px;
-  padding: 6px 3px;
-  gap: 2px;
-  border: 1px solid var(--mc-border);
-  background: var(--mc-surface);
-}
-
-.mobile-career-metrics strong {
-  font-size: 18px;
-  line-height: 1.1;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-
-.mobile-career-metrics span {
-  color: hsl(var(--muted-foreground));
-  font-size: 11px;
-  white-space: nowrap;
-}
-
-/* 05. Nearest hiring event. D-day remains in the right column. */
-.mobile-career-next {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  min-width: 0;
-  min-height: 46px;
-  padding: 7px 9px;
-  gap: 2px 6px;
-  border: 1px solid var(--mc-border);
-  background: var(--mc-surface);
-}
-
-.mobile-career-next > span {
-  grid-column: 1;
-  color: hsl(var(--muted-foreground));
-  font-size: 11px;
-}
-
-.mobile-career-next > strong {
-  grid-column: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 13px;
-}
-
-.mobile-career-next > b {
-  grid-column: 2;
-  grid-row: 1 / 3;
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-}
-
-/* 06. Dashboard company preview + full-screen company list. */
-.mobile-career-card__preview,
-.mobile-career-detail__list {
-  display: grid;
-  min-width: 0;
-  gap: 6px;
-}
-
-.mobile-career-card__empty {
-  min-width: 0;
-  margin: 0;
-  padding: 10px 8px;
-  border: 1px dashed var(--mc-border);
-  color: hsl(var(--muted-foreground));
-  font-size: 12px;
-}
-
-.mobile-career-row {
-  display: grid;
-  grid-template-columns: 4px minmax(0, 1fr);
-  grid-template-rows: minmax(0, auto) auto;
-  align-items: center;
-  width: 100%;
-  min-width: 0;
-  min-height: 55px;
-  padding: var(--gd-mobile-row-pad-y) var(--gd-mobile-row-pad-x);
-  gap: 2px 7px;
-  border: 1px solid var(--mc-border);
-  background: var(--mc-surface);
-  color: inherit;
-  text-align: left;
-}
-
-.mobile-career-row__accent {
-  grid-column: 1;
-  grid-row: 1 / -1;
-  width: 4px;
-  min-height: 33px;
-  align-self: stretch;
-  background: var(--mc-company-color, #c6def1);
-}
-
-.mobile-career-row__main {
-  display: grid;
-  grid-column: 2;
-  grid-row: 1;
-  grid-template-columns: minmax(0, 1fr) 16px;
-  align-items: center;
-  width: 100%;
-  min-width: 0;
-  min-height: 42px;
-  padding: 0;
-  gap: 7px;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  text-align: left;
-  font: inherit;
-  cursor: pointer;
-}
-
-.mobile-career-row__posting-link {
-  display: inline-flex;
-  grid-column: 2;
-  grid-row: 2;
-  align-items: center;
-  justify-self: start;
-  min-height: 30px;
-  padding: 2px 0;
-  gap: 4px;
-  color: hsl(var(--primary));
-  font-size: 12px;
-  font-weight: 700;
-  text-decoration: none;
-  font-family: inherit;
-  cursor: pointer;
-}
-.mobile-career-row__posting-link.is-missing {
-  border: 0;
-  background: transparent;
-  color: hsl(var(--muted-foreground));
-}
-.mobile-career-row__posting-link:focus-visible,
-.mobile-career-row__main:focus-visible {
-  outline: 2px solid hsl(var(--primary));
-  outline-offset: 2px;
-}
-.mobile-career-row--compact .mobile-career-row__accent {
-  grid-row: 1;
-}
-
-.mobile-career-row__content {
-  display: grid;
-  min-width: 0;
-  gap: 2px;
-}
-
-.mobile-career-row__top {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  gap: 5px;
-}
-
-.mobile-career-row__top strong,
-.mobile-career-row__role {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.mobile-career-row__top strong {
-  font-size: 13px;
-  font-weight: 750;
-}
-
-.mobile-career-row__role {
-  color: hsl(var(--muted-foreground));
-  font-size: 11px;
-}
-
-.mobile-career-row__schedule {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 3px;
-  color: hsl(var(--foreground) / 0.73);
-  font-size: 11px;
-}
-
-.mobile-career-row__schedule b {
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
-.mobile-career-row__schedule b.is-urgent { color: #bc4c63; }
-.mobile-career-row__chevron { color: hsl(var(--muted-foreground)); }
-
-/* Status colors are semantic; preserve them in every theme. */
-.mobile-career-status {
-  flex: none;
-  padding: 2px 5px;
-  color: hsl(var(--foreground) / 0.8);
-  background: hsl(var(--primary) / 0.1);
-  font-size: 10px;
-  font-weight: 700;
-}
-.mobile-career-status--interview { background: #e7e0f7; color: #55447a; }
-.mobile-career-status--rejected { background: #e7e7e7; color: #555; }
-.mobile-career-status--offer { background: #d5eee4; color: #286851; }
-
-/* Legacy selectors below supported the retired separate mobile career list.
- * The active UI now uses CareerWidget inside the shared widget host. */
-.mobile-career-detail {
-  position: fixed;
-  inset: 0;
-  z-index: 99000;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  width: 100%;
-  height: 100dvh;
-  min-width: 0;
-  padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
-  overflow: hidden;
-  background: hsl(var(--background));
-}
-
-.mobile-career-detail__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-width: 0;
-  min-height: 62px;
-  padding: var(--gd-mobile-row-pad-y) var(--gd-mobile-page-gutter);
-  gap: 8px;
-  border-bottom: 1px solid var(--mc-border);
-}
-
-.mobile-career-detail__header > div:first-child { min-width: 0; }
-.mobile-career-detail__header > div:first-child > span {
-  display: block;
-  color: hsl(var(--muted-foreground));
-  font-size: 10px;
-  letter-spacing: 0.06em;
-}
-
-.mobile-career-detail__header h2 {
-  display: flex;
-  align-items: baseline;
-  margin: 0;
-  gap: 7px;
-  font-size: 18px;
-  font-weight: 800;
-}
-.mobile-career-detail__header h2 small {
-  color: hsl(var(--muted-foreground));
-  font-size: 12px;
-}
-
-.mobile-career-detail__header-actions {
-  display: flex;
-  flex: none;
-  gap: 5px;
-}
-.mobile-career-detail__header-actions button {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--mc-border);
-  background: var(--mc-control);
-  color: inherit;
-  cursor: pointer;
-}
-
-.mobile-career-detail__scroll {
-  display: grid;
-  align-content: start;
-  min-height: 0;
-  padding: var(--gd-mobile-row-pad-y) var(--gd-mobile-page-gutter)
-    calc(var(--gd-mobile-page-gutter) + env(safe-area-inset-bottom));
-  gap: 10px;
-  overflow: hidden auto;
-  overscroll-behavior-y: contain;
-  -webkit-overflow-scrolling: touch;
-}
-
-/* 08. Search controls — 16px input prevents Safari input zoom. */
-.mobile-career-search {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 9px;
-  gap: 6px;
-  border: 1px solid var(--mc-border);
-  background: var(--mc-control);
-}
-.mobile-career-search input {
-  flex: 1;
-  min-width: 0;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: inherit;
-  font-size: 16px;
-}
-.mobile-career-search button {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 32px;
-  height: 40px;
-  border: 0;
-  background: transparent;
-  color: hsl(var(--muted-foreground));
-}
-
-/* 09. Status filters scroll horizontally; the full list scrolls vertically. */
-.mobile-career-status-rail {
-  display: flex;
-  align-items: center;
-  flex: none;
-  width: 100%;
-  min-width: 0;
-  height: 42px;
-  min-height: 42px;
-  padding: 0 0 2px;
-  gap: 6px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-}
-.mobile-career-status-rail::-webkit-scrollbar { display: none; }
-.mobile-career-status-rail button {
-  flex: none;
-  min-height: 36px;
-  padding: 0 10px;
-  border: 1px solid var(--mc-border);
-  background: var(--mc-control);
-  color: hsl(var(--foreground) / 0.7);
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.mobile-career-status-rail button.is-active {
-  border-color: hsl(var(--primary) / 0.4);
-  background: hsl(var(--primary) / 0.14);
-  color: hsl(var(--foreground));
-}
-.mobile-career-detail__subhead {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-.mobile-career-detail__subhead strong { font-size: 13px; }
-.mobile-career-upcoming-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-}
-.mobile-career-upcoming-toggle input {
-  width: 18px;
-  height: 18px;
-  accent-color: hsl(var(--primary));
-}
-.mobile-career-detail__empty {
-  padding: 22px 8px;
-  border: 1px dashed var(--mc-border);
-  color: hsl(var(--muted-foreground));
-  font-size: 13px;
-  text-align: center;
 }
 
 /* 10. Company detail editor from CareerWidget.tsx is a different body portal.
@@ -2917,24 +1831,10 @@ body:has(.mobile-layout) .career-floating-body :is(
 }
 body:has(.mobile-layout) .career-window-resize-handle { display: none !important; }
 
-/* 14. Keyboard focus and reduced motion. */
-.mobile-career-card__open:focus-visible,
-.mobile-career-card__add:focus-visible,
-.mobile-career-status-rail button:focus-visible,
-.mobile-career-detail__header-actions button:focus-visible {
-  outline: 2px solid hsl(var(--primary));
-  outline-offset: 2px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .mobile-career-row { transition: none; }
-}
-
-
 /* ============================================================================
  * MOBILE SECTION: Memo
  * Kept with the other mobile rules so the mobile layer has one entry point.
  * ============================================================================ */
-
 
 /* ============================================================================
  * GLASSDAY — MOBILE MEMO
@@ -2970,7 +1870,6 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
  * 이 CSS는 저장 형식을 수정하지 않는다.
  * ============================================================================ */
 
-
 /* ============================================================================
  * 1. 모바일 대시보드의 Memo 위젯
  * ============================================================================
@@ -2983,7 +1882,6 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
 .mobile-widget-slot[data-widget-id="memo"] {
   min-width: 0;
 }
-
 
 /* 기존 MemoWidget 프레임 유지 */
 
@@ -2998,7 +1896,6 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
   grid-template-rows: auto minmax(0, 1fr);
 }
 
-
 /* 위젯 본문 여백 */
 
 .mobile-layout
@@ -3008,7 +1905,6 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
   min-height: 0;
   overflow: hidden;
 }
-
 
 /* ============================================================================
  * 2. 메모 미리보기
@@ -3036,7 +1932,6 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
   gap: var(--mobile-space-2);
 }
 
-
 /* 작은 미리보기에서는 서식 툴바 숨김
  *
  * 실제 서식 기능은 삭제되지 않는다.
@@ -3048,7 +1943,6 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
 .memo-toolbar {
   display: none;
 }
-
 
 /* 메모 제목 */
 
@@ -3065,7 +1959,6 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
   line-height: 1.4;
 }
 
-
 /* 메모 본문 미리보기 */
 
 .mobile-layout
@@ -3081,7 +1974,6 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
   overflow: auto;
 }
 
-
 /* 편집 버튼의 긴 텍스트는 작은 카드에서 생략 */
 
 .mobile-layout
@@ -3089,7 +1981,6 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
 .memo-edit-label {
   display: none;
 }
-
 
 /* ============================================================================
  * 3. 모바일 메모 목록 팝오버
@@ -3110,7 +2001,6 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
   height: 100%;
   padding: 8px;
 }
-
 
 /* ============================================================================
  * 4. Memo FloatingWindow → 모바일 전체 화면
@@ -3150,7 +2040,6 @@ body:has(.mobile-layout)
   overflow: hidden !important;
 }
 
-
 /* ============================================================================
  * 5. 전체 화면 헤더
  * ============================================================================
@@ -3174,7 +2063,6 @@ body:has(.mobile-layout)
   cursor: default;
 }
 
-
 /* 제목 영역 */
 
 body:has(.mobile-layout)
@@ -3184,7 +2072,6 @@ body:has(.mobile-layout)
   font-weight: 800;
 }
 
-
 /* 보조 설명은 작은 화면에서 생략 */
 
 body:has(.mobile-layout)
@@ -3192,7 +2079,6 @@ body:has(.mobile-layout)
 .floating-window-subtitle {
   display: none;
 }
-
 
 /* 상단 버튼은 줄바꿈하지 않고 가로 스크롤 */
 
@@ -3231,7 +2117,6 @@ body:has(.mobile-layout)
 
   font-size: 12px;
 }
-
 
 /* ============================================================================
  * 6. 전체 화면 본문
@@ -3284,14 +2169,12 @@ body:has(.mobile-layout)
   overflow: hidden;
 }
 
-
 /* PC용 사이드바 폭 조절 핸들 제거 */
 
 body:has(.mobile-layout)
 .memo-window-resizer {
   display: none;
 }
-
 
 /* ============================================================================
  * 7. 목록 모드
@@ -3328,7 +2211,6 @@ body:has(.mobile-layout)
   display: none;
 }
 
-
 /* 메모 목록 한 줄 */
 
 body:has(.mobile-layout)
@@ -3340,7 +2222,6 @@ body:has(.mobile-layout)
   gap: 8px;
 }
 
-
 /* 메모 제목 */
 
 body:has(.mobile-layout)
@@ -3350,7 +2231,6 @@ body:has(.mobile-layout)
   line-height: 1.4;
 }
 
-
 /* 미리보기 */
 
 body:has(.mobile-layout)
@@ -3359,7 +2239,6 @@ body:has(.mobile-layout)
   font-size: 11px;
   line-height: 1.4;
 }
-
 
 /* ============================================================================
  * 8. 편집 모드
@@ -3397,7 +2276,6 @@ body:has(.mobile-layout)
   overflow: hidden;
 }
 
-
 /* 편집 화면에서 목록 패널 숨김 */
 
 body:has(.mobile-layout)
@@ -3405,7 +2283,6 @@ body:has(.mobile-layout)
 > .memo-list-panel {
   display: none;
 }
-
 
 /* ============================================================================
  * 9. 편집기 제목
@@ -3431,7 +2308,6 @@ body:has(.mobile-layout)
   font-size: 16px;
   font-weight: 750;
 }
-
 
 /* ============================================================================
  * 10. 리치 텍스트 툴바
@@ -3475,7 +2351,6 @@ body:has(.mobile-layout)
   display: none;
 }
 
-
 /* 툴바 아이콘 버튼 */
 
 body:has(.mobile-layout)
@@ -3486,7 +2361,6 @@ body:has(.mobile-layout)
   min-width: 36px;
   height: 36px;
 }
-
 
 /* 글꼴 및 크기 선택 */
 
@@ -3503,7 +2377,6 @@ body:has(.mobile-layout)
 
   font-size: 13px;
 }
-
 
 /* ============================================================================
  * 11. 메모 색상 팔레트
@@ -3534,7 +2407,6 @@ body:has(.mobile-layout)
   overflow-x: auto;
   overflow-y: hidden;
 }
-
 
 /* ============================================================================
  * 12. 실제 메모 편집 영역
@@ -3567,7 +2439,6 @@ body:has(.mobile-layout)
   overflow-wrap: anywhere;
 }
 
-
 /* ============================================================================
  * 13. TXT 저장 다이얼로그
  * ============================================================================
@@ -3598,7 +2469,6 @@ body:has(.mobile-layout)
   font-size: 16px;
 }
 
-
 /* ============================================================================
  * 14. 키보드 접근성
  * ============================================================================ */
@@ -3610,12 +2480,10 @@ body:has(.mobile-layout)
   outline-offset: 2px;
 }
 
-
 /* ============================================================================
  * MOBILE SECTION: Money
  * Kept with the other mobile rules so the mobile layer has one entry point.
  * ============================================================================ */
-
 
 /* ============================================================================
    GLASSDAY / MOBILE MONEY
@@ -3668,7 +2536,6 @@ body:has(.mobile-layout)
    두 조건을 모두 만족할 때만 아래 스타일이 적용된다.
    ============================================================================ */
 
-
 /* ============================================================================
    1. MONEY 위젯 본문
    ============================================================================
@@ -3717,7 +2584,6 @@ body:has(.mobile-layout)
   max-height: none !important;
   overflow: visible !important;
 }
-
 
 /* ============================================================================
    2. 섹션 탭
@@ -3770,7 +2636,6 @@ body:has(.mobile-layout)
   display: inline;
 }
 
-
 /* ============================================================================
    3. 기간 필터
    ============================================================================
@@ -3812,7 +2677,6 @@ body:has(.mobile-layout)
   font-size: 11px;
 }
 
-
 /* ============================================================================
    4. 공통 콘텐츠 카드
    ============================================================================
@@ -3841,7 +2705,6 @@ body:has(.mobile-layout)
   -webkit-backdrop-filter: none;
 }
 
-
 /* 제목 위에 반복되는 장식용 영문 라벨만 숨긴다.
    기능 이름(h3)과 실제 금액/데이터는 그대로 표시한다. */
 
@@ -3854,7 +2717,6 @@ body:has(.mobile-layout)
   font-size: 14px;
   line-height: 1.35;
 }
-
 
 /* ============================================================================
    5. Overview / 지출 분석
@@ -3886,7 +2748,6 @@ body:has(.mobile-layout)
   font-size: 22px;
   line-height: 1.2;
 }
-
 
 /* ============================================================================
    6. 거래 목록
@@ -3924,7 +2785,6 @@ body:has(.mobile-layout)
   justify-content: flex-end;
 }
 
-
 /* ============================================================================
    7. 상점별 소비 내역
    ============================================================================
@@ -3943,7 +2803,6 @@ body:has(.mobile-layout)
   grid-template-columns: minmax(66px, 0.8fr) minmax(0, 1fr) auto;
   gap: 6px;
 }
-
 
 /* ============================================================================
    8. 지출/위시리스트 입력창
@@ -3975,7 +2834,6 @@ body:has(.mobile-layout)
   font-size: 14px;
 }
 
-
 /* ============================================================================
    9. 위시리스트 구매 확인창
    ============================================================================
@@ -4006,12 +2864,10 @@ body:has(.mobile-layout)
   padding: 12px;
 }
 
-
 /* ============================================================================
  * MOBILE SECTION: Timer
  * Kept with the other mobile rules so the mobile layer has one entry point.
  * ============================================================================ */
-
 
 /* ============================================================================
  * GLASSDAY — MOBILE TIMER / COMPACT v1
@@ -4052,7 +2908,6 @@ body:has(.mobile-layout)
  * 새로 추가할 시간 설정 항목은 기본적으로 숨기고,
  * 위 두 모바일 화면에서만 표시한다.
  * ============================================================================ */
-
 
 /* Single mobile layout contract for the dashboard and floating timer.
  * Header/body sizing comes from the shared widget frame; this file owns only
@@ -4314,65 +3169,6 @@ body:has(.mobile-layout)
   font-size: 16px;
 }
 
-
-/* 7. 휴식 시간 설정
- *
- * 아래 JSX 수정에서 사용하는 클래스다.
- *
- * 데스크톱에서는 기존 Focus 편집창 그대로 유지한다.
- * 모바일에서만 Short/Long break 설정 행을 표시한다.
- *
- * 각 행:
- * [시간 종류] [-] [현재 분] [+]
- */
-.timer-widget-break-options {
-  display: none;
-}
-
-:is(
-  .mobile-layout [data-widget-id="timer"],
-  body:has(.mobile-layout) .timer-floating-window
-) .timer-widget-break-options {
-  display: grid;
-  gap: 6px;
-}
-
-:is(
-  .mobile-layout [data-widget-id="timer"],
-  body:has(.mobile-layout) .timer-floating-window
-) .timer-widget-break-option {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 30px 36px 30px;
-  align-items: center;
-  gap: 4px;
-
-  font-size: 11px;
-}
-
-:is(
-  .mobile-layout [data-widget-id="timer"],
-  body:has(.mobile-layout) .timer-floating-window
-) .timer-widget-break-option button {
-  display: grid;
-  place-items: center;
-
-  width: 30px;
-  height: 34px;
-
-  border: 1px solid hsl(var(--border) / 0.4);
-
-  background: hsl(var(--card) / 0.5);
-}
-
-:is(
-  .mobile-layout [data-widget-id="timer"],
-  body:has(.mobile-layout) .timer-floating-window
-) .timer-widget-break-option strong {
-  text-align: center;
-  font-size: 12px;
-}
-
-
 /* 8. 타이머 완료 메시지
  *
  * completionPrompt가 있을 때만 TimerWidget.tsx가 렌더링한다.
@@ -4417,7 +3213,6 @@ body:has(.mobile-layout)
   height: 36px;
   font-size: 11px;
 }
-
 
 /* 9. 기존 FloatingWindow의 모바일 표시
  *
@@ -4518,7 +3313,6 @@ body:has(.mobile-layout)
   }
 }
 
-
 /* 10. 키보드 접근성
  *
  * 외부 키보드 또는 키보드 탐색을 사용하는 경우
@@ -4531,7 +3325,6 @@ body:has(.mobile-layout)
   outline: 2px solid hsl(var(--primary));
   outline-offset: 2px;
 }
-
 
 /* ============================================================================
  * MOBILE SECTION: Daily Journal
@@ -4829,7 +3622,6 @@ body:has(.mobile-layout)
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
-
 
 /* ============================================================================
  * MOBILE SECTION: Mobile theme surfaces and settings
@@ -5252,7 +4044,6 @@ body:has(.mobile-layout)
   }
 }
 
-
 /* ============================================================================
  * MOBILE SECTION: Shared mobile geometry
  * Kept with the other mobile rules so the mobile layer has one entry point.
@@ -5341,11 +4132,7 @@ body:has(.mobile-layout)
 
 /* Only define shared card geometry here. Themes own whether a stroke is
  * visible and which material is used. */
-.mobile-layout .mobile-widget-slot[data-widget-id] > .widget-instance-root > .glass-card,
-.mobile-layout .mobile-widget-slot[data-widget-id] > :is(
-  .mobile-career-card,
-  .mobile-calendar-card
-) {
+.mobile-layout .mobile-widget-slot[data-widget-id] > .widget-instance-root > .glass-card {
   overflow: hidden;
 }
 
@@ -5471,27 +4258,8 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
  * editor's legacy white stroke and highlight in the compact dashboard card;
  * keep its note-specific paper fill and typography intact. */
 
-/* Mobile settings are a focused full-screen surface, not another translucent
- * widget. Keep the dashboard out of the text layer and give controls room to
- * breathe on phone-sized screens. */
-@media (max-width: 767px) {
-}
-
 /* All mobile widget content surfaces use the same nested radius step. Color,
    fill, shadow and borders still come from their active theme. */
-
-/* Settings geometry has one owner across every theme. Theme styles may paint
-   these same boxes, but cannot change their dimensions or spacing. */
-
-@media (max-width: 767px) {
-}
-
-/* Theme selectors are intentionally more specific in their visual layer.
-   Repeat only shared geometry here so their colors/borders still win. */
-
-@media (max-width: 767px) {
-}
-
 
 /* ============================================================================
  * MOBILE SECTION: Mobile glass surfaces
@@ -5543,7 +4311,6 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
 
 /* Glass blur and material tokens are shared across portrait and landscape.
  * Corner geometry is owned by widget-radius-rules.css. */
-
 
 :is(html, body):is(
   [data-theme="glass-light"], .theme-glass-light,
@@ -5763,32 +4530,6 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
   -webkit-backdrop-filter: var(--gd-surface-filter, blur(28px) saturate(160%)) !important;
 }
 
-/* Portal header: keep Back close to the screen edge and center the title on
-   the viewport, regardless of the unequal widths of Back and Add controls. */
-body:has(.mobile-layout) .mobile-calendar-detail__header {
-  position: relative;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
-  padding-inline-start: max(6px, env(safe-area-inset-left));
-}
-
-body:has(.mobile-layout) .mobile-calendar-detail__back {
-  grid-column: 1;
-  justify-self: start;
-  justify-content: flex-start;
-  padding-inline: 0;
-}
-
-body:has(.mobile-layout) .mobile-calendar-detail__header h2 {
-  grid-column: 2;
-  justify-self: center;
-  white-space: nowrap;
-}
-
-body:has(.mobile-layout) .mobile-calendar-detail__add {
-  grid-column: 3;
-  justify-self: end;
-}
-
 /* Fixed save feedback is intentionally below modal portals, otherwise it can
    cover list rows and controls in full-screen widget views. */
 body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .money-full-view-layer, .calendar-full-view-layer)
@@ -5938,7 +4679,6 @@ body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .mo
     display: none !important;
   }
 }
-
 
 /* Keep Day view event cards close together on mobile, including desktop-site
    browser mode where the viewport may exceed the phone breakpoint. */

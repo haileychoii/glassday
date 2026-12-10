@@ -59,21 +59,12 @@
   stroke: hsl(var(--primary) / 0.9);
 }
 
-.timer-widget-progress-dot {
-
-  background: hsl(var(--primary));
-
-  box-shadow:
-    0 0 14px hsl(var(--primary) / 0.42);
-}
-
 .timer-widget-clock {
 
   color: hsl(var(--foreground) / 0.94);
 }
 
-.timer-widget-duration-label,
-.timer-widget-remaining-label {
+.timer-widget-duration-label {
 
   color: hsl(var(--muted-foreground) / 0.86);
 }

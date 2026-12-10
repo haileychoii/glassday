@@ -73,11 +73,6 @@
   border-color: hsl(42 90% 82% / 0.58);
 }
 
-/* Progress uses the theme's mint-to-pink accent, without changing its shape. */
-.theme-pastel :is(.progress-fill, .money-progress-fill) {
-  background: linear-gradient(90deg, hsl(166 70% 78%), hsl(318 78% 78%));
-}
-
 /* Journal score categories carry different meanings, so retain their colors. */
 .theme-pastel .journal-score-grid label {
   border-color: hsl(0 0% 100% / 0.48);

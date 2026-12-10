@@ -18,13 +18,8 @@
 .glass-card,
 .widget-frame,
 .settings-theme-card,
-.workspace-tab,
 .settings-action-card,
-.workspace-icon-option-grid button,
-.workspace-background-option-grid button,
-.topbar-action-button,
-.icon-button,
-.control-button {
+.topbar-action-button {
   transition:
     background-color var(--gd-motion-base) var(--gd-motion-ease),
     border-color var(--gd-motion-base) var(--gd-motion-ease),
@@ -34,15 +29,13 @@
 }
 
 /* Dialogs enter with a small spatial cue instead of a hard pop. */
-.settings-modal-backdrop,
-.workspace-appearance-backdrop {
+.settings-modal-backdrop {
   background: hsl(var(--foreground) / 0.1);
   backdrop-filter: blur(5px) saturate(112%);
   -webkit-backdrop-filter: blur(5px) saturate(112%);
 }
 
 .settings-modal-window,
-.workspace-appearance-dialog,
 .floating-window {
   transition:
     opacity var(--gd-motion-slow) var(--gd-motion-ease),
@@ -52,8 +45,7 @@
 
 @starting-style {
   .settings-modal-window,
-  .workspace-appearance-dialog,
-  .floating-window {
+.floating-window {
     opacity: 0;
     transform: translateY(8px) scale(0.985);
   }
@@ -61,18 +53,14 @@
 
 @media (hover: hover) and (pointer: fine) {
   .settings-theme-card:hover,
-  .settings-action-card:hover,
-  .workspace-icon-option-grid button:hover,
-  .workspace-background-option-grid button:hover {
+.settings-action-card:hover {
     transform: translateY(-1px);
     border-color: hsl(var(--ring) / 0.48);
   }
 }
 
 .settings-theme-card:focus-visible,
-.settings-action-card:focus-visible,
-.workspace-icon-option-grid button:focus-visible,
-.workspace-background-option-grid button:focus-visible {
+.settings-action-card:focus-visible {
   outline: 2px solid hsl(var(--ring) / 0.82);
   outline-offset: 3px;
 }

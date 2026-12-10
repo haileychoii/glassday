@@ -295,9 +295,6 @@ html[data-theme="glass-light"] .calendar-view-button.is-active,
 html[data-theme="glass-light"] .career-filter-pill.is-active,
 html[data-theme="glass-light"] .money-pill.is-active,
 html[data-theme="glass-light"] .money-section-tab.is-active,
-html[data-theme="glass-light"] .study-pomodoro-mode.is-active,
-html[data-theme="glass-light"] .study-subject-card.is-active,
-html[data-theme="glass-light"] .study-detail-subject-card.is-active,
 html[data-theme="glass-light"] .timer-widget-mode-button.is-active,
 body[data-theme="glass-light"] .theme-segment-button.is-active,
 body[data-theme="glass-light"] .glass-button.is-active,
@@ -306,9 +303,6 @@ body[data-theme="glass-light"] .calendar-view-button.is-active,
 body[data-theme="glass-light"] .career-filter-pill.is-active,
 body[data-theme="glass-light"] .money-pill.is-active,
 body[data-theme="glass-light"] .money-section-tab.is-active,
-body[data-theme="glass-light"] .study-pomodoro-mode.is-active,
-body[data-theme="glass-light"] .study-subject-card.is-active,
-body[data-theme="glass-light"] .study-detail-subject-card.is-active,
 body[data-theme="glass-light"] .timer-widget-mode-button.is-active {
   color: hsl(var(--foreground) / 0.96) !important;
   background: var(--gd-glass-light-holo-surface) !important;
@@ -318,9 +312,7 @@ body[data-theme="glass-light"] .timer-widget-mode-button.is-active {
     0 10px 24px var(--gd-glass-light-holo-shadow) !important;
 }
 
-html[data-theme="glass-light"] .money-budget-fill,
 html[data-theme="glass-light"] .money-store-fill,
-body[data-theme="glass-light"] .money-budget-fill,
 body[data-theme="glass-light"] .money-store-fill {
   background: var(--gd-glass-light-holo-progress) !important;
 }
@@ -330,25 +322,13 @@ body[data-theme="glass-light"] .timer-widget-progress-value {
   stroke: rgba(108, 165, 210, 0.92) !important;
 }
 
-html[data-theme="glass-light"] .timer-widget-progress-dot,
-body[data-theme="glass-light"] .timer-widget-progress-dot {
-  background: var(--gd-glass-light-holo-progress) !important;
-  box-shadow: 0 0 14px rgba(124, 178, 218, 0.22) !important;
-}
-
 html[data-theme="glass-light"] .widget-frame__actions .glass-button,
 html[data-theme="glass-light"] .glass-card-header > .glass-button,
-html[data-theme="glass-light"] .study-record-form button,
-html[data-theme="glass-light"] .study-task-form button,
-html[data-theme="glass-light"] .study-detail-record-form button,
 html[data-theme="glass-light"] .career-icon-button,
 html[data-theme="glass-light"] .money-action-button,
 html[data-theme="glass-light"] .money-icon-button,
 body[data-theme="glass-light"] .widget-frame__actions .glass-button,
 body[data-theme="glass-light"] .glass-card-header > .glass-button,
-body[data-theme="glass-light"] .study-record-form button,
-body[data-theme="glass-light"] .study-task-form button,
-body[data-theme="glass-light"] .study-detail-record-form button,
 body[data-theme="glass-light"] .career-icon-button,
 body[data-theme="glass-light"] .money-action-button,
 body[data-theme="glass-light"] .money-icon-button {
@@ -362,17 +342,11 @@ body[data-theme="glass-light"] .money-icon-button {
 
 html[data-theme="glass-light"] .widget-frame__actions .glass-button:hover,
 html[data-theme="glass-light"] .glass-card-header > .glass-button:hover,
-html[data-theme="glass-light"] .study-record-form button:hover,
-html[data-theme="glass-light"] .study-task-form button:hover,
-html[data-theme="glass-light"] .study-detail-record-form button:hover,
 html[data-theme="glass-light"] .career-icon-button:hover,
 html[data-theme="glass-light"] .money-action-button:hover,
 html[data-theme="glass-light"] .money-icon-button:hover,
 body[data-theme="glass-light"] .widget-frame__actions .glass-button:hover,
 body[data-theme="glass-light"] .glass-card-header > .glass-button:hover,
-body[data-theme="glass-light"] .study-record-form button:hover,
-body[data-theme="glass-light"] .study-task-form button:hover,
-body[data-theme="glass-light"] .study-detail-record-form button:hover,
 body[data-theme="glass-light"] .career-icon-button:hover,
 body[data-theme="glass-light"] .money-action-button:hover,
 body[data-theme="glass-light"] .money-icon-button:hover {
@@ -382,27 +356,6 @@ body[data-theme="glass-light"] .money-icon-button:hover {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.78),
     0 12px 28px rgba(119, 155, 205, 0.17) !important;
-}
-
-
-html[data-theme="glass-light"] .today-focus-ring,
-html[data-theme="glass-light"] .today-focus-progress-ring,
-html[data-theme="glass-light"] .today-progress-ring,
-body[data-theme="glass-light"] .today-focus-ring,
-body[data-theme="glass-light"] .today-focus-progress-ring,
-body[data-theme="glass-light"] .today-progress-ring {
-  background:
-    conic-gradient(
-      from 18deg,
-      rgba(120, 190, 226, 0.78),
-      rgba(208, 184, 235, 0.52) 36%,
-      rgba(244, 194, 225, 0.56) 64%,
-      rgba(166, 220, 208, 0.68) 86%,
-      rgba(120, 190, 226, 0.78)
-    ) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.78),
-    0 12px 26px rgba(119, 155, 205, 0.18) !important;
 }
 
 html[data-theme="glass-light"] .today-focus-check,
@@ -545,7 +498,6 @@ body[data-theme="glass-light"] ::-webkit-scrollbar-thumb:hover {
   background-clip: padding-box;
 }
 
-
 /* ============================================================
    TAURI ONLY — BACKGROUNDLESS GLASS LIGHT
    ------------------------------------------------------------
@@ -557,7 +509,6 @@ body[data-theme="glass-light"] ::-webkit-scrollbar-thumb:hover {
    - 실제 Desktop은 보이되 밝은 우윳빛 blur 막으로 흐림
    - Sidebar / Topbar / Widgets는 같은 frosted material로 유지
    ============================================================ */
-
 
 /* ============================================================
    1. TAURI ROOT / STAGE
@@ -572,14 +523,11 @@ body.desktop-transparent[data-theme="glass-light"] #root,
 html.desktop-transparent[data-theme="glass-light"] .app-mode-stage,
 body.desktop-transparent[data-theme="glass-light"] .app-mode-stage,
 html.desktop-transparent[data-theme="glass-light"] .tauri-app-window,
-body.desktop-transparent[data-theme="glass-light"] .tauri-app-window,
-html.desktop-transparent[data-theme="glass-light"] .tauri-glassday-root,
-body.desktop-transparent[data-theme="glass-light"] .tauri-glassday-root {
+body.desktop-transparent[data-theme="glass-light"] .tauri-app-window {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
 }
-
 
 /* ============================================================
    2. 기존 Web용 Gradient Background 제거
@@ -600,7 +548,6 @@ html.desktop-transparent[data-theme="glass-light"]
   background: var(--gd-theme-wallpaper) center / cover no-repeat !important;
   background-color: hsl(var(--background, 220 30% 98%)) !important;
 }
-
 
 /* ============================================================
    3. APP SHELL
@@ -656,7 +603,6 @@ body.desktop-transparent[data-theme="glass-light"]
     0 18px 46px rgba(44, 54, 86, 0.07) !important;
 }
 
-
 /* ============================================================
    4. 구조용 내부 Layer도 투명
 ============================================================ */
@@ -672,7 +618,6 @@ body.desktop-transparent[data-theme="glass-light"] .app-shell-main {
   background-color: transparent !important;
   background-image: none !important;
 }
-
 
 /* ============================================================
    5. SIDEBAR
@@ -706,7 +651,6 @@ body.desktop-transparent[data-theme="glass-light"] .sidebar {
     saturate(146%) !important;
 }
 
-
 /* ============================================================
    6. TOPBAR
 ============================================================ */
@@ -735,7 +679,6 @@ body.desktop-transparent[data-theme="glass-light"] .topbar {
     blur(26px)
     saturate(146%) !important;
 }
-
 
 /* ============================================================
    7. WIDGETS
@@ -766,7 +709,6 @@ body.desktop-transparent[data-theme="glass-light"] .glass-card {
     blur(28px)
     saturate(146%) !important;
 }
-
 
 /* ============================================================
    9. BUTTON / INPUT

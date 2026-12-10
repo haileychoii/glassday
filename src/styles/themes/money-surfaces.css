@@ -1,6 +1,5 @@
 /* Money colors and surfaces. Layout lives in widgets/money.css. */
 
-
 .money-action-button,
 .money-icon-button,
 .money-text-button,
@@ -49,53 +48,10 @@
   background: var(--gd-widget-panel-bg, hsl(var(--card) / 0.62));
 }
 
-.money-summary-panel,
-.money-budget-panel,
-.money-visual-panel,
-.money-recent-panel,
 .money-detail-card {
   border: 1px solid var(--gd-widget-panel-border, hsl(var(--border) / 0.72));
   background: var(--gd-widget-panel-bg, hsl(var(--card) / 0.76));
   box-shadow: var(--gd-widget-panel-shadow, none);
-}
-
-.money-summary-copy span,
-.money-budget-mini span,
-.money-panel-heading span {
-  color: hsl(var(--muted-foreground) / 0.76);
-}
-
-.money-summary-copy strong {
-  color: hsl(var(--foreground) / 0.88);
-}
-
-.money-summary-copy em {
-  color: hsl(var(--muted-foreground) / 0.78);
-}
-
-.money-budget-mini {
-  background: hsl(var(--muted) / 0.5);
-  border: 1px solid hsl(var(--border) / 0.62);
-}
-
-.money-panel-heading button {
-  color: hsl(var(--primary));
-}
-
-.money-budget-track {
-  background: hsl(var(--muted) / 0.72);
-}
-
-.money-budget-fill {
-  background: hsl(var(--primary) / 0.72);
-}
-
-.money-top-category span {
-  color: hsl(var(--muted-foreground) / 0.7);
-}
-
-.money-top-category strong {
-  color: hsl(var(--foreground) / 0.82);
 }
 
 .money-donut-svg {
@@ -287,24 +243,6 @@
 
 .money-recurring-row span {
   color: hsl(var(--muted-foreground) / 0.72);
-}
-
-@container money-widget (max-width: 420px) {
-}
-
-@container money-widget (max-height: 360px) {
-}
-
-@container money-widget (max-height: 360px) {
-}
-
-@container money-detail-panel (max-width: 560px) {
-}
-
-@container money-detail-panel (max-height: 460px) {
-}
-
-@container money-detail-panel (max-width: 430px) {
 }
 
 html[data-theme="glass-dark"] .money-purchase-dialog,

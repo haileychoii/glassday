@@ -98,29 +98,6 @@ body.theme-retro {
   font-family: var(--glassday-app-font, "Pretendard", "Malgun Gothic", sans-serif) !important;
 }
 
-/* App shell */
-html[data-theme="retro"] .app-shell,
-body[data-theme="retro"] .app-shell,
-html.theme-retro .app-shell,
-body.theme-retro .app-shell,
-html[data-theme="retro"] .dashboard-layout,
-body[data-theme="retro"] .dashboard-layout,
-html.theme-retro .dashboard-layout,
-body.theme-retro .dashboard-layout,
-html[data-theme="retro"] .dashboard-shell,
-body[data-theme="retro"] .dashboard-shell,
-html.theme-retro .dashboard-shell,
-body.theme-retro .dashboard-shell {
-  background: var(--retro-panel) !important;
-  border-top: 2px solid var(--retro-white) !important;
-  border-left: 2px solid var(--retro-white) !important;
-  border-right: 2px solid var(--retro-panel-darker) !important;
-  border-bottom: 2px solid var(--retro-panel-darker) !important;
-  box-shadow:
-    inset -1px -1px 0 var(--retro-panel-dark),
-    inset 1px 1px 0 var(--retro-panel-light) !important;
-}
-
 /* Sidebar */
 html[data-theme="retro"] .sidebar,
 body[data-theme="retro"] .sidebar,
@@ -502,8 +479,6 @@ body.theme-retro .calendar-event-time {
     min-height: auto !important;
   }
 
-
-
 }
 
 /* ============================================================
@@ -542,7 +517,6 @@ body.theme-retro .calendar-event-time {
   -webkit-backdrop-filter: none !important;
   opacity: 1 !important;
 }
-
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card-title, .widget-card-title, .widget-frame__title, .widget-frame__header h3) {
@@ -1280,7 +1254,6 @@ body.theme-retro {
     4px 4px 0 rgb(55 64 82 / 0.34) !important;
 }
 
-
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.floating-window-titlebar, .settings-modal-header, .memo-floating-window-titlebar) {
   background: var(--retro-title) !important;
@@ -1583,7 +1556,6 @@ body.theme-retro {
   overflow: hidden !important;
   backdrop-filter: none !important;
 }
-
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.floating-window-titlebar, .settings-modal-header) {

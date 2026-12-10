@@ -84,18 +84,6 @@
   overflow-wrap: anywhere;
 }
 
-.today-focus-ring {
-  /* The widget surface layer supplies its theme material; this rule only
-     reserves a stable square for the progress value. */
-  width: 48px;
-  height: 48px;
-  flex: 0 0 48px;
-  display: grid;
-  place-items: center;
-  font-size: var(--gd-font-caption);
-  font-weight: 800;
-}
-
 .today-focus-section {
   min-width: 0;
   padding: var(--gd-widget-panel-pad);
@@ -312,21 +300,13 @@
   .today-focus-main {
     font-size: var(--gd-font-body);
   }
-
-  .today-focus-ring {
-    width: 42px;
-    height: 42px;
-    flex-basis: 42px;
-  }
 }
-
 
 /* Shared semantic material for Today Focus inner panels.
    Geometry stays above; the active theme supplies the same panel tokens used
    by other widgets, so this component does not invent its own palette. */
 .today-focus-hero,
 .today-focus-section,
-.today-focus-block,
 .today-focus-task {
   color: hsl(var(--foreground));
   background: var(--gd-widget-panel-bg);

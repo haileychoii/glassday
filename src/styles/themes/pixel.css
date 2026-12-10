@@ -116,40 +116,10 @@
 }
 
 /* 배경 장식 제거 */
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .bg-glass-gradient,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .aurora-bg,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .aurora-orb,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .cloud-bg,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .gradient-orb,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .background-orb,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .liquid-orb,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .glass-bg-layer,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .noise-overlay,
-:where(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel
-) .diagonal-pattern {
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .bg-glass-gradient {
   display: none !important;
   background: none !important;
   background-image: none !important;
-}
-
-/* no desktop icons/folders */
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .pixel-desktop-decor,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .pixel-desktop-icon,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .pixel-desktop-icon-box,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .pixel-desktop-icon-label,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .apple-desktop-decor,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .apple-desktop-folder,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .apple-folder-shape {
-  display: none !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
 }
 
 /* =========================================================
@@ -157,14 +127,7 @@
 ========================================================= */
 
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .liquid-shell,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .glass-panel,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .app-shell,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .dashboard-shell,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .workspace-shell,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .desktop-shell,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .main-shell,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .dashboard-layout,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .app-layout {
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .glass-panel {
   background: #c0c0c0 !important;
   border-top: 2px solid #ffffff !important;
   border-left: 2px solid #ffffff !important;
@@ -440,8 +403,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
 ========================================================= */
 
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .react-grid-item,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .dashboard-grid-item,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .dashboard-grid-item-content {
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .dashboard-grid-item {
   overflow: visible !important;
   clip-path: none !important;
   box-shadow: none !important;
@@ -480,7 +442,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 ========================================================= */
 
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-window,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .calendar-modal-window,
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .settings-modal-window,
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .career-modal-window,
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .floating-window {
@@ -498,7 +459,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 }
 
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-window-titlebar,
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .calendar-modal-header,
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .settings-modal-header,
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .career-modal-header,
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .floating-window-titlebar {
@@ -706,7 +666,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   background: #d4d0c8;
 }
 
-
 /* ============================================================================
  * PIXEL THEME SECTION: Desktop Pixel parity
  * Kept in this file so the single Pixel theme has one stylesheet entry point.
@@ -816,7 +775,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-
 
 :is(
   html[data-theme="pixel-desk"],
@@ -979,124 +937,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   color: var(--pixel-desktop-text) !important;
   border: 0 !important;
   box-shadow: var(--w95-shadow-input) !important;
-}
-
-/*
- * Supplied asset: public/windows95-app-icons-1.png
- *
- * EN: Pixel Desk workspace icons use fixed 28px boxes. The image is a
- * transparent Windows 95 sprite sheet scaled once, then cropped by position.
- * KO: 제공받은 Windows 95 스프라이트를 한 번만 축소하고 위치만 잘라 쓴다.
- * 접힌 사이드바에서도 같은 28px 박스를 유지해 아이콘이 찌그러지지 않는다.
- */
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-) .app-shell-surface .pixel-tab-sprite {
-  display: inline-block !important;
-  flex: 0 0 28px !important;
-  width: 28px !important;
-  min-width: 28px !important;
-  height: 28px !important;
-  min-height: 28px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  background-image: url("/windows95-app-icons-1.png") !important;
-  background-repeat: no-repeat !important;
-  background-size: 247px 308px !important;
-  image-rendering: pixelated;
-  overflow: hidden;
-}
-
-/* Sprite positions correspond to the supplied 7-column Windows 95 sheet. */
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-) .app-shell-surface .pixel-tab-sprite-home {
-  background-position: -216px -15px !important;
-}
-
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-) .app-shell-surface .pixel-tab-sprite-career {
-  background-position: -75px -174px !important;
-}
-
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-) .app-shell-surface .pixel-tab-sprite-study {
-  background-position: -4px -215px !important;
-}
-
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-) .app-shell-surface .pixel-tab-sprite-memo {
-  background-position: -110px -54px !important;
-}
-
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-) .app-shell-surface .pixel-tab-sprite-life {
-  background-position: -75px -134px !important;
-}
-
-/* Collapsed mode hides the label only; the sprite stays square and centered. */
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-) .app-shell-surface .sidebar-tab-item.is-collapsed .pixel-tab-sprite {
-  flex: 0 0 28px !important;
-  width: 28px !important;
-  min-width: 28px !important;
-  height: 28px !important;
-  min-height: 28px !important;
-  transform: none !important;
 }
 
 /*
@@ -1370,7 +1210,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   box-shadow: var(--w95-shadow-pressed) !important;
 }
 
-
 /* ============================================================================
  * PIXEL THEME SECTION: Shared Pixel widget headers
  * Kept in this file so the single Pixel theme has one stylesheet entry point.
@@ -1407,12 +1246,10 @@ html[data-theme="pixel-desk"] .app-shell-main {
   color: var(--w95-light, var(--pixel-desktop-light, #fff)) !important;
 }
 
-
 /* ============================================================================
  * PIXEL THEME SECTION: Mobile Pixel layout and controls
  * Kept in this file so the single Pixel theme has one stylesheet entry point.
  * ============================================================================ */
-
 
 /* ============================================================================
  * GLASSDAY — MOBILE PIXEL DESK / WINDOWS 95
@@ -1530,21 +1367,12 @@ html[data-theme="pixel-desk"] .app-shell-main {
    * 실제 헤더가 있으므로 두 가짜 요소는 모바일에서 제거.
    * ========================================================= */
 
-
-
   /* =========================================================
    * 5. Shared GlassCard frame
    *
    * 모든 위젯이 같은 GlassCard 제목줄과 본문 틀을 사용한다.
    * 모바일 CSS는 가용 폭에 맞춰 내부 레이아웃만 조정한다.
    * ========================================================= */
-
-  & :is(
-    .mobile-calendar-card,
-    .mobile-career-card
-  ) {
-    overflow: hidden;
-  }
 
   /* widget-header-surfaces.css supplies the common title surface; this file only
    * provides Pixel's navy and white theme tokens. */
@@ -1685,26 +1513,8 @@ html[data-theme="pixel-desk"] .app-shell-main {
    * 기능 데이터와 의미 있는 상태 색상은 유지한다.
    * ========================================================= */
 
-  & :is(
-    .mobile-calendar-card__summary,
-    .mobile-career-metrics > div,
-    .mobile-career-next
-  ) {
-    background: var(--w95-panel) !important;
-    background-image: none !important;
-  }
-
   /* Career rows retain their content color; the shared inner-panel rule below
      owns their border and corners. */
-  & .mobile-career-row {
-    background: var(--w95-panel) !important;
-    color: var(--w95-text) !important;
-  }
-
-  & .mobile-career-status {
-    background: var(--w95-panel) !important;
-    color: var(--w95-text) !important;
-  }
 
   /* =========================================================
    * 11. Daily Journal 베이지 배경 제거
@@ -1839,11 +1649,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
       var(--w95-dark) !important;
 
     background: var(--w95-title) !important;
-    color: #ffffff !important;
-  }
-
-  & .mobile-calendar-week-day.is-selected
-    :is(span, strong) {
     color: #ffffff !important;
   }
 
@@ -2081,122 +1886,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
     box-shadow: var(--w95-shadow-pressed) !important;
   }
 }
-
-
-/* ============================================================================
- * 18. 모바일 전체 화면 상세 보기
- *
- * Study / Calendar / Career의 전체 보기는 Portal로 렌더링한다.
- * 따라서 .mobile-layout 바깥에 위치한다.
- *
- * Pixel Desk + 모바일 화면이 존재하는 경우에만 스타일 적용.
- * ============================================================================ */
-
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-):has(.mobile-layout) {
-
-  /* 상세 페이지 공통 회색 배경 */
-
-  & :is(
-    .mobile-calendar-detail,
-    .mobile-career-detail
-  ) {
-    background: #c0c0c0 !important;
-    color: #000000 !important;
-  }
-
-  /* 상세 페이지 공통 남색 제목줄 */
-
-  & :is(
-    .mobile-calendar-detail__header,
-    .mobile-career-detail__header
-  ) {
-    background: #000080 !important;
-    color: #ffffff !important;
-    border-bottom: 2px solid #404040 !important;
-  }
-
-  & :is(
-    .mobile-calendar-detail__header h2,
-    .mobile-career-detail__header h2
-  ) {
-    color: #ffffff !important;
-  }
-
-  /* Career detail is a portal outside .mobile-layout. Keep one Windows
-     frame around each company row; inner controls stay flat so nested bevels
-     do not look like buttons trapped inside the card. */
-  & .mobile-career-detail__header > div:first-child > span,
-  & .mobile-career-detail__header h2 small {
-    color: #dfdfdf !important;
-  }
-
-  & .mobile-career-search {
-    border: 1px solid #808080 !important;
-    background: #dfdfdf !important;
-    box-shadow: inset 1px 1px 0 #808080 !important;
-  }
-
-  & .mobile-career-search input {
-    border: 0 !important;
-    outline: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-
-  & .mobile-career-status-rail {
-    overflow: visible !important;
-  }
-
-  & .mobile-career-status-rail button {
-    border: 2px solid !important;
-    border-color: #ffffff #404040 #404040 #ffffff !important;
-    background: #c0c0c0 !important;
-    color: #000000 !important;
-    box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080 !important;
-  }
-
-  & .mobile-career-status-rail button.is-active {
-    border-color: #404040 #ffffff #ffffff #404040 !important;
-    background: #000080 !important;
-    color: #ffffff !important;
-    box-shadow: inset 1px 1px 0 #000040 !important;
-  }
-
-  & .mobile-career-detail .mobile-career-row {
-    border: 1px solid #808080 !important;
-    background: #dfdfdf !important;
-    box-shadow: inset 1px 1px 0 #ffffff !important;
-  }
-
-  & .mobile-career-detail .mobile-career-row__main {
-    border: 0 !important;
-    background: transparent !important;
-    color: #000000 !important;
-    box-shadow: none !important;
-  }
-
-  & .mobile-career-detail .mobile-career-row__posting-link {
-    border: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-
-  & .mobile-career-detail .mobile-career-status {
-    border: 1px solid #808080 !important;
-    background: #c0c0c0 !important;
-    color: #000000 !important;
-  }
-}
-
 
 /* ============================================================================
  * PIXEL THEME SECTION: 95CSS surfaces and controls
@@ -2535,7 +2224,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   :is(strong, span, .calendar-event-title, .calendar-event-time, .calendar-event-location) {
   color: #111111 !important;
 }
-
 
 /* Pixel Desk small-web fallback
    This applies only to the pre-MobileLayout web shell at 768-920px. The

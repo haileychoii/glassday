@@ -1,7 +1,6 @@
 /* Memo materials and colors. Layout lives in widgets/memo.css.
    Surfaces and controls consume the same semantic tokens as other widgets. */
 
-
 .memo-list-panel {
 
   border: 0;
@@ -692,12 +691,6 @@ body.theme-glass-dark
     );
 }
 
-@container memo-widget (max-width: 700px) {
-}
-
-@container memo-widget (max-width: 700px) {
-}
-
 @container memo-widget (max-width: 560px) {
   .memo-list-panel {
 
@@ -710,12 +703,6 @@ body.theme-glass-dark
       inset -1px 0 0
         hsl(0 0% 100% / 0.62);
   }
-}
-
-@container memo-widget (max-width: 560px) {
-}
-
-@media (max-width: 760px) {
 }
 
 .memo-editor img[data-memo-image="true"],
@@ -800,9 +787,6 @@ body.theme-glass-dark
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
-}
-
-@container memo-widget (max-width: 560px) {
 }
 
 .memo-window,

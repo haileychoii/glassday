@@ -1,6 +1,5 @@
 /* Career surfaces and theme materials. Layout lives in widgets/career.css. */
 
-
 .career-icon-button {
   background: hsl(0 0% 100% / 0.34);
   border: 1px solid hsl(0 0% 100% / 0.48);
@@ -282,15 +281,6 @@
   border: 1px dashed hsl(0 0% 100% / 0.38);
 }
 
-@container career-widget (max-width: 860px) {
-}
-
-@container career-widget (max-width: 680px) {
-}
-
-@container career-widget (max-width: 560px) {
-}
-
 .career-floating-window {
   background:
     linear-gradient(145deg, hsl(0 0% 100% / 0.72), hsl(0 0% 100% / 0.38));
@@ -453,9 +443,6 @@
   }
 }
 
-@media (max-width: 768px) {
-}
-
 .career-stage-card {
   background:
     linear-gradient(145deg, hsl(0 0% 100% / 0.36), hsl(0 0% 100% / 0.18));
@@ -534,21 +521,6 @@ body.theme-pixel-desk .career-cover-question-input {
 }
 
 @media (max-width: 768px) {
-}
-
-@media (max-width: 768px) {
-}
-
-@media (max-width: 768px) {
-}
-
-@media (max-width: 768px) {
-}
-
-@media (max-width: 768px) {
-}
-
-@media (max-width: 768px) {
 
   .career-floating-layer {
 
@@ -557,36 +529,6 @@ body.theme-pixel-desk .career-cover-question-input {
     backdrop-filter: blur(10px) !important;
     -webkit-backdrop-filter: blur(10px) !important;
   }
-}
-
-@media (max-width: 768px) {
-}
-
-@media (max-width: 768px) {
-}
-
-@media (max-width: 768px) {
-}
-
-@media (max-width: 768px) {
-}
-
-@media (max-width: 768px) {
-}
-
-@media (max-width: 768px) {
-}
-
-@media (max-width: 768px) {
-}
-
-@media (max-width: 768px) {
-}
-
-@media (max-width: 768px) {
-}
-
-@media (max-width: 768px) {
 }
 
 html[data-theme="glass-dark"] .career-field input,
