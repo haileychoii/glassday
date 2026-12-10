@@ -3581,12 +3581,10 @@ body.theme-glass-dark .calendar-floating-window .event-color-picker {
    a complete Monday–Sunday list at any viewport size, including narrow laptop
    widgets and the full-view portal on a phone. */
 .calendar-week-compact { display: none; }
-.calendar-week-navigation-label {
-  min-width: 0; flex: 1 1 auto; text-align: center;
-  font-size: 13px; font-weight: 750; white-space: nowrap;
-  overflow: hidden; text-overflow: ellipsis;
-}
-.calendar-current-label.is-week-view { display: none; }
+/* (삭제됨) .calendar-week-navigation-label / .calendar-current-label.is-week-view
+   Week 보기에서 date input 대신 범위 텍스트를 넣던 규칙. 지금은 모든 보기가 같은
+   date input을 쓰고, Week 범위는 .calendar-current-label에 표시한다
+   (CalendarWidget.tsx의 "보기 범위 라벨" 주석 참고). */
 .calendar-week-compact-day { display: grid; gap: 6px; padding: 9px 2px 12px; border-bottom: 1px solid var(--gd-inner-border); }
 .calendar-week-compact-date {
   width: 100%; min-height: 30px; padding: 3px 8px;
@@ -3607,6 +3605,18 @@ body.theme-glass-dark .calendar-floating-window .event-color-picker {
 .calendar-week-compact-event strong { min-width: 0; font-size: 12px; overflow-wrap: anywhere; }
 .calendar-week-compact-event small { min-width: 0; font-size: 10px; opacity: .72; }
 .calendar-week-compact-empty { margin: 0; padding: 5px 10px; font-size: 11px; opacity: .65; }
+/* Week compact 보강 (CalendarWidget.tsx "Week compact list" 블록과 짝)
+   - .is-static        : "This week" 묶음 머리줄. 날짜 버튼이 아니라 클릭되지 않는 제목.
+   - .is-today         : 오늘 날짜 머리줄을 primary 색으로 구분.
+   - -event-title      : 일정 제목 + Career 배지를 한 줄에 놓는 행(Day 목록 카드와 같은 배치).
+   - scrollbar-gutter  : 스크롤바가 생겨도 첫 카드만 폭이 좁아지지 않도록 공간을 항상 확보.
+     (예전 스크린샷에서 "Mon, Dec 7"과 첫 카드만 오른쪽 끝이 어긋났던 원인) */
+.calendar-week-compact { scrollbar-gutter: stable; }
+.calendar-week-compact-date.is-static { cursor: default; }
+.calendar-week-compact-day.is-today .calendar-week-compact-date { color: hsl(var(--primary)); }
+.calendar-week-compact-event-title {
+  min-width: 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
 @container calendar-widget (max-width: 680px) {
   .calendar-week-compact { display: grid; flex: 1 1 0; min-height: 0; overflow-y: auto; align-content: start; }
   .calendar-week-timeline { display: none !important; }

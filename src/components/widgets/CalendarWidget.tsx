@@ -56,7 +56,9 @@ import {
   eventTouchesDate,
   eventTouchesRange,
   formatEventTime,
+  formatEventTimeForDate,
   getMonthDates,
+  isMultiDayEvent,
   getWeekDates,
   sortEvents,
   toLocalDateInput,
@@ -380,18 +382,17 @@ export const CalendarWidget = () => {
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
 
-              {view === "week" ? (
-                <span className="calendar-week-navigation-label" aria-live="polite">
-                  {formatHeaderLabel(selectedDate, "week")}
-                </span>
-              ) : (
-                <input
-                  type="date"
-                  value={selectedDate}
-                  onChange={(event) => setSelectedDate(event.target.value)}
-                  className="calendar-date-input"
-                />
-              )}
+              {/* 날짜 선택 input은 Day / Week / Month 모든 보기에서 같은 자리에 둔다.
+                  예전에는 Week 보기에서만 이 자리가 "Dec 7 – Dec 13, 2026" 텍스트로
+                  바뀌어서 보기 전환 때마다 툴바 폭과 모양이 흔들렸다.
+                  Week 범위 텍스트는 아래 calendar-current-label로 옮겼다. */}
+              <input
+                type="date"
+                value={selectedDate}
+                onChange={(event) => setSelectedDate(event.target.value)}
+                className="calendar-date-input"
+                aria-label="Selected date"
+              />
 
               <button
                 type="button"
@@ -451,9 +452,18 @@ export const CalendarWidget = () => {
             </div>
           </div>
 
-          <div className={cn("calendar-current-label", view === "week" && "is-week-view") }>
-            {formatHeaderLabel(selectedDate, view)}
-          </div>
+          {/* 보기 범위 라벨
+              - Day  : 숨김. 헤더 subtitle("2026-12-10 · THU")과 date input이 이미 같은
+                       날짜를 보여 주므로 "Thursday, December 10, 2026"까지 쓰면 같은 날짜가
+                       세 번 반복되었다.
+              - Week : "Dec 7 – Dec 13, 2026". date input은 선택한 하루만 보여 주므로
+                       이번 주 범위는 여기서 알려 준다.
+              - Month: calendar.css / mobile.css 규칙이 원래 숨긴다(월 그리드가 범위 자체). */}
+          {view !== "day" && (
+            <div className="calendar-current-label" aria-live="polite">
+              {formatHeaderLabel(selectedDate, view)}
+            </div>
+          )}
 
           {/* Primary Content: Day list, Week Timeline, Month Grid 중 선택된 Variant */}
           <div
@@ -475,22 +485,114 @@ export const CalendarWidget = () => {
                 onEventClick={openEvent}
               />
             ) : view === "week" ? (
-              <><div className="calendar-week-compact">
-                {getWeekDates(selectedDate).map((date) => {
-                  const dateEvents = visibleEvents.filter((event) => eventTouchesDate(event, date));
-                  return <section key={date} className={cn("calendar-week-compact-day", date === selectedDate && "is-selected")}>
-                    <button type="button" className="calendar-week-compact-date" onClick={() => setSelectedDate(date)}>
-                      {new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric" }).format(new Date(`${date}T00:00:00`))}
-                      <span>{dateEvents.length}</span>
-                    </button>
-                    {dateEvents.length === 0 ? <p className="calendar-week-compact-empty">No events</p> : dateEvents.map((event) => (
-                      <button key={event.id} type="button" className="calendar-week-compact-event" onClick={() => openEvent(event)} style={{ "--event-color": getEventColor(event) } as CSSProperties}>
+              <>
+              {/* ------------------------------------------------------------
+                  Week compact list (좁은 위젯/모바일 전용 Week 보기)
+                  ------------------------------------------------------------
+                  calendar.css의 @container calendar-widget (max-width: 680px)
+                  규칙이 이 목록을 보이게 하고 아래 WeekTimeline(7열 시간표)은 숨긴다.
+
+                  예전 문제: 여러 날 일정(서류 접수 기간 등)이 걸쳐 있는 날마다 모두
+                  다시 나와서, 기간 일정 5개 × 7일 = 카드 35장이 쌓였다.
+
+                  지금 구조:
+                  1) "This week" 묶음: 이번 주에 걸쳐 있는 여러 날 일정을 한 번씩만 보여 준다.
+                  2) 날짜별 묶음: 그날 하루짜리 일정 + 그날 "시작"하거나 "끝나는"
+                     여러 날 일정만 넣는다(중간 날짜에는 반복하지 않음).
+                     시간 라벨은 calendarUtils.ts의 formatEventTimeForDate가
+                     "Starts 09:00 · until Dec 13" / "Ends today 10:00"처럼 만든다.
+                  카드 모양은 renderWeekCompactEvent 하나로 통일해 색상(--event-color)과
+                  Career 배지가 Day 목록과 같은 규칙으로 나온다. */}
+              <div className="calendar-week-compact">
+                {(() => {
+                  const weekDates = getWeekDates(selectedDate);
+                  const spanningEvents = visibleEvents.filter(
+                    (event) =>
+                      isMultiDayEvent(event) &&
+                      eventTouchesRange(event, weekDates[0], weekDates[6])
+                  );
+
+                  const renderWeekCompactEvent = (
+                    event: CalendarEvent,
+                    timeLabel: string
+                  ) => (
+                    <button
+                      key={event.id}
+                      type="button"
+                      className="calendar-week-compact-event"
+                      onClick={() => openEvent(event)}
+                      style={{ "--event-color": getEventColor(event) } as CSSProperties}
+                    >
+                      <span className="calendar-week-compact-event-title">
                         <strong>{event.title}</strong>
-                        <small>{formatEventTime(event)}</small>
-                      </button>
-                    ))}
-                  </section>;
-                })}
+                        {event.source === "career" && (
+                          <span className="calendar-career-badge">Career</span>
+                        )}
+                      </span>
+                      <small>{timeLabel}</small>
+                    </button>
+                  );
+
+                  return (
+                    <>
+                      {spanningEvents.length > 0 && (
+                        <section className="calendar-week-compact-day is-spanning">
+                          <div className="calendar-week-compact-date is-static">
+                            This week
+                            <span>{spanningEvents.length}</span>
+                          </div>
+                          {spanningEvents.map((event) =>
+                            renderWeekCompactEvent(event, formatEventTime(event))
+                          )}
+                        </section>
+                      )}
+
+                      {weekDates.map((date) => {
+                        const dateEvents = visibleEvents.filter((event) =>
+                          isMultiDayEvent(event)
+                            ? event.startDate === date || event.endDate === date
+                            : eventTouchesDate(event, date)
+                        );
+
+                        return (
+                          <section
+                            key={date}
+                            className={cn(
+                              "calendar-week-compact-day",
+                              date === selectedDate && "is-selected",
+                              date === toLocalDateInput() && "is-today"
+                            )}
+                          >
+                            <button
+                              type="button"
+                              className="calendar-week-compact-date"
+                              onClick={() => setSelectedDate(date)}
+                            >
+                              {new Intl.DateTimeFormat("en-US", {
+                                weekday: "short",
+                                month: "short",
+                                day: "numeric",
+                              }).format(new Date(`${date}T00:00:00`))}
+                              {dateEvents.length > 0 && (
+                                <span>{dateEvents.length}</span>
+                              )}
+                            </button>
+                            {dateEvents.length === 0 ? (
+                              <p className="calendar-week-compact-empty">No events</p>
+                            ) : (
+                              dateEvents.map((event) =>
+                                renderWeekCompactEvent(
+                                  event,
+                                  formatEventTimeForDate(event, date)
+                                )
+                              )
+                            )}
+                          </section>
+                        );
+                      })}
+                    </>
+                  );
+                })()}
               </div><WeekTimeline
                 selectedDate={selectedDate}
                 events={visibleEvents}
