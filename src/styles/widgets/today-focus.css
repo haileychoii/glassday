@@ -37,7 +37,7 @@
 .today-focus-progress-track { stroke: hsl(var(--foreground) / 0.18); }
 .today-focus-progress-value { stroke: hsl(var(--primary)); stroke-linecap: round; }
 .today-focus-progress span {
-  font-size: 12px;
+  font-size: var(--gd-font-caption);
   line-height: 1;
   font-weight: 750;
   color: inherit;
@@ -68,7 +68,7 @@
 
 .today-focus-kicker {
   margin-bottom: 4px;
-  font-size: 11px;
+  font-size: var(--gd-font-caption2);
   line-height: 1.2;
   font-weight: 750;
   letter-spacing: 0.06em;
@@ -92,7 +92,7 @@
   flex: 0 0 48px;
   display: grid;
   place-items: center;
-  font-size: 12px;
+  font-size: var(--gd-font-caption);
   font-weight: 800;
 }
 
@@ -109,7 +109,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 12px;
+  font-size: var(--gd-font-caption);
   line-height: 1.25;
   font-weight: 800;
 }
@@ -223,7 +223,7 @@
 .today-focus-dday {
   flex: 0 0 auto;
   margin-left: auto;
-  font-size: 11px;
+  font-size: var(--gd-font-caption2);
   font-weight: 800;
   white-space: nowrap;
 }
@@ -232,7 +232,7 @@
   min-width: 0;
   padding: 8px 0;
   color: hsl(var(--muted-foreground));
-  font-size: 11px;
+  font-size: var(--gd-font-caption2);
   line-height: 1.35;
 }
 
@@ -264,14 +264,14 @@
 }
 
 .today-focus-empty-memo strong {
-  font-size: 11px;
+  font-size: var(--gd-font-caption2);
   line-height: 1.2;
 }
 
 .today-focus-empty-memo span {
   overflow: hidden;
   color: hsl(var(--muted-foreground));
-  font-size: 10px;
+  font-size: var(--gd-font-caption2);
   line-height: 1.25;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -282,7 +282,7 @@
   padding: 4px 9px;
   flex: 0 0 auto;
   color: hsl(var(--foreground));
-  font-size: 10px;
+  font-size: var(--gd-font-caption2);
   font-weight: 700;
 }
 
@@ -293,7 +293,7 @@
   display: flex;
   align-items: center;
   gap: var(--gd-widget-section-gap-tight);
-  font-size: 11px;
+  font-size: var(--gd-font-caption2);
   line-height: 1.35;
 }
 
@@ -305,7 +305,7 @@
   }
 
   .today-focus-main {
-    font-size: 17px;
+    font-size: var(--gd-font-body);
   }
 
   .today-focus-ring {

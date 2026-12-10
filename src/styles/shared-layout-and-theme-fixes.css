@@ -364,12 +364,12 @@
 }
 
 .app-mode-stage.is-laptop-mode .today-focus-main {
-  font-size: 14px !important;
+  font-size: var(--gd-font-subheadline) !important;
   line-height: 1.2 !important;
 }
 
 .app-mode-stage.is-laptop-mode .today-focus-kicker {
-  font-size: 10px !important;
+  font-size: var(--gd-font-caption2) !important;
 }
 
 .app-mode-stage.is-laptop-mode .today-focus-ring {
@@ -379,7 +379,7 @@
 }
 
 .app-mode-stage.is-laptop-mode .today-focus-ring span {
-  font-size: 15px !important;
+  font-size: var(--gd-font-subheadline) !important;
 }
 
 .app-mode-stage.is-laptop-mode .today-focus-grid {
@@ -393,7 +393,7 @@
 }
 
 .app-mode-stage.is-laptop-mode .today-focus-section-title {
-  font-size: 12px !important;
+  font-size: var(--gd-font-caption) !important;
 }
 
 .app-mode-stage.is-laptop-mode .today-focus-task {
@@ -402,7 +402,7 @@
 }
 
 .app-mode-stage.is-laptop-mode .today-focus-task-input {
-  font-size: 11px !important;
+  font-size: var(--gd-font-caption2) !important;
 }
 
 .app-mode-stage.is-laptop-mode .today-focus-mini-item,
@@ -415,18 +415,18 @@
 .app-mode-stage.is-laptop-mode .today-focus-mini-item strong,
 .app-mode-stage.is-laptop-mode .today-focus-career-item strong,
 .app-mode-stage.is-laptop-mode .today-focus-memo strong {
-  font-size: 11px !important;
+  font-size: var(--gd-font-caption2) !important;
 }
 
 .app-mode-stage.is-laptop-mode .today-focus-mini-item span,
 .app-mode-stage.is-laptop-mode .today-focus-career-item span,
 .app-mode-stage.is-laptop-mode .today-focus-memo span {
-  font-size: 10px !important;
+  font-size: var(--gd-font-caption2) !important;
 }
 
 .app-mode-stage.is-laptop-mode .today-focus-empty,
 .app-mode-stage.is-laptop-mode .today-focus-alert {
-  font-size: 10.5px !important;
+  font-size: var(--gd-font-caption2) !important;
 }
 
 /* =========================================================

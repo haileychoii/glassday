@@ -1326,7 +1326,7 @@ body:has(.mobile-layout) .tab-action-toast {
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-kicker {
-    font-size: 9px;
+    font-size: var(--gd-font-caption2);
     line-height: 1.1;
   }
 
@@ -1340,7 +1340,7 @@ body:has(.mobile-layout) .tab-action-toast {
     width: 42px;
     height: 42px;
     flex-basis: 42px;
-    font-size: 11px;
+    font-size: var(--gd-font-caption2);
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-section {
@@ -1349,7 +1349,7 @@ body:has(.mobile-layout) .tab-action-toast {
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-section-title {
-    font-size: 11px;
+    font-size: var(--gd-font-caption2);
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-task-list,
@@ -1367,7 +1367,7 @@ body:has(.mobile-layout) .tab-action-toast {
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-task-input {
     min-width: 0;
     color: hsl(var(--foreground) / 0.94);
-    font-size: 8px !important;
+    font-size: var(--gd-font-caption2) !important;
     line-height: 1.3;
   }
 
@@ -1403,17 +1403,17 @@ body:has(.mobile-layout) .tab-action-toast {
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] :is(.today-focus-mini-item strong, .today-focus-career-item strong, .today-focus-memo strong) {
-    font-size: 10px;
+    font-size: var(--gd-font-caption2);
     line-height: 1.2;
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] :is(.today-focus-mini-item span, .today-focus-career-item span, .today-focus-memo span) {
-    font-size: 9px;
+    font-size: var(--gd-font-caption2);
     line-height: 1.2;
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-dday {
-    font-size: 9px;
+    font-size: var(--gd-font-caption2);
     padding: 3px 5px;
   }
 
@@ -1426,7 +1426,7 @@ body:has(.mobile-layout) .tab-action-toast {
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-empty-memo-action {
     min-height: 28px;
     padding-inline: 7px;
-    font-size: 9px;
+    font-size: var(--gd-font-caption2);
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="alerts"] .alert-center-list {
@@ -1562,7 +1562,7 @@ body:has(.mobile-layout) .mobile-calendar-detail * {
   gap: 7px;
   align-items: center;
   font-weight: 800;
-  font-size: 14px;
+  font-size: var(--gd-font-subheadline);
 }
 .mobile-layout .mobile-calendar-card__open,
 .mobile-layout .mobile-calendar-more {
@@ -1574,7 +1574,7 @@ body:has(.mobile-layout) .mobile-calendar-detail * {
   border: 0;
   background: transparent;
   color: hsl(var(--foreground) / 0.74);
-  font-size: 12px;
+  font-size: var(--gd-font-caption);
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
@@ -1590,12 +1590,12 @@ body:has(.mobile-layout) .mobile-calendar-detail * {
   gap: 4px;
 }
 .mobile-layout .mobile-calendar-card__summary strong {
-  font-size: 19px;
+  font-size: var(--gd-font-title3);
   font-weight: 820;
   overflow-wrap: anywhere;
 }
 .mobile-layout .mobile-calendar-card__summary span {
-  font-size: 11px;
+  font-size: var(--gd-font-caption2);
   color: hsl(var(--muted-foreground));
 }
 body:has(.mobile-layout) .mobile-calendar-detail__add {
@@ -1610,9 +1610,9 @@ body:has(.mobile-layout) .mobile-calendar-detail__add {
   border: 1px solid hsl(var(--primary) / 0.26);
   cursor: pointer;
 }
-.mobile-layout .mobile-calendar-card__agenda-heading strong { font-size: 13px; }
+.mobile-layout .mobile-calendar-card__agenda-heading strong { font-size: var(--gd-font-footnote); }
 .mobile-layout .mobile-calendar-card__agenda-heading span {
-  font-size: 11px;
+  font-size: var(--gd-font-caption2);
   color: hsl(var(--muted-foreground));
 }
 
@@ -1646,11 +1646,11 @@ body:has(.mobile-layout) .mobile-calendar-week-day {
 }
 .mobile-layout .mobile-calendar-week-day span,
 body:has(.mobile-layout) .mobile-calendar-week-day span {
-  font-size: 10px;
+  font-size: var(--gd-font-caption2);
 }
 .mobile-layout .mobile-calendar-week-day strong,
 body:has(.mobile-layout) .mobile-calendar-week-day strong {
-  font-size: 15px;
+  font-size: var(--gd-font-subheadline);
   font-variant-numeric: tabular-nums;
 }
 .mobile-layout .mobile-calendar-week-day i,
@@ -1719,7 +1719,7 @@ body:has(.mobile-layout) .mobile-calendar-event__content {
 }
 .mobile-layout .mobile-calendar-event__title,
 body:has(.mobile-layout) .mobile-calendar-event__title {
-  font-size: 13px;
+  font-size: var(--gd-font-footnote);
   font-weight: 760;
   display: flex;
   align-items: center;
@@ -1730,7 +1730,7 @@ body:has(.mobile-layout) .mobile-calendar-event__title {
 .mobile-layout .mobile-calendar-event__career,
 body:has(.mobile-layout) .mobile-calendar-event__career {
   padding: 2px 5px;
-  font-size: 9px;
+  font-size: var(--gd-font-caption2);
   font-weight: 800;
   background: hsl(var(--primary) / 0.13);
 }
@@ -1739,7 +1739,7 @@ body:has(.mobile-layout) .mobile-calendar-event__meta {
   display: flex;
   gap: 5px;
   align-items: center;
-  font-size: 11px;
+  font-size: var(--gd-font-caption2);
   color: hsl(var(--muted-foreground));
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
@@ -1753,7 +1753,7 @@ body:has(.mobile-layout) .mobile-calendar-empty {
   border: 1px dashed var(--mc-border);
   padding: 15px 12px;
   margin: 0;
-  font-size: 12px;
+  font-size: var(--gd-font-caption);
   line-height: 1.5;
   color: hsl(var(--muted-foreground));
 }
@@ -1789,7 +1789,7 @@ body:has(.mobile-layout) .mobile-calendar-detail__header {
 body:has(.mobile-layout) .mobile-calendar-detail__header h2 {
   margin: 0;
   text-align: center;
-  font-size: 17px;
+  font-size: var(--gd-font-body);
   font-weight: 800;
 }
 body:has(.mobile-layout) .mobile-calendar-detail__back,
@@ -1804,7 +1804,7 @@ body:has(.mobile-layout) .mobile-calendar-period-nav > button {
   border: 0;
   background: transparent;
   color: inherit;
-  font-size: 13px;
+  font-size: var(--gd-font-footnote);
   font-weight: 700;
   cursor: pointer;
 }
@@ -1908,7 +1908,7 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="stud
     box-shadow: none !important;
     color: inherit;
     font-family: inherit !important;
-    font-size: 10px !important;
+    font-size: var(--gd-font-caption2) !important;
     font-weight: 500;
     line-height: 1.4;
   }
@@ -1937,7 +1937,7 @@ body:has(.mobile-layout) .mobile-calendar-view-switch button {
   border: 0;
   background: transparent;
   color: hsl(var(--foreground) / 0.74);
-  font-size: 13px;
+  font-size: var(--gd-font-footnote);
   cursor: pointer;
 }
 body:has(.mobile-layout) .mobile-calendar-view-switch button.is-selected {
@@ -1959,14 +1959,14 @@ body:has(.mobile-layout) .mobile-calendar-period-nav > div {
   text-align: center;
 }
 body:has(.mobile-layout) .mobile-calendar-period-nav > div strong {
-  font-size: 17px;
+  font-size: var(--gd-font-body);
 }
 body:has(.mobile-layout) .mobile-calendar-period-nav > div span {
   color: hsl(var(--muted-foreground));
-  font-size: 11px;
+  font-size: var(--gd-font-caption2);
 }
 body:has(.mobile-layout) .mobile-calendar-period-nav .mobile-calendar-period-nav__today {
-  font-size: 12px;
+  font-size: var(--gd-font-caption);
   background: var(--mc-control);
   border: 1px solid var(--mc-border);
 }
@@ -1979,12 +1979,12 @@ body:has(.mobile-layout) .mobile-calendar-date-group__heading {
 }
 body:has(.mobile-layout) .mobile-calendar-detail__list-heading strong,
 body:has(.mobile-layout) .mobile-calendar-date-group__heading strong {
-  font-size: 14px;
+  font-size: var(--gd-font-subheadline);
 }
 body:has(.mobile-layout) .mobile-calendar-detail__list-heading span,
 body:has(.mobile-layout) .mobile-calendar-date-group__heading small {
   color: hsl(var(--muted-foreground));
-  font-size: 11px;
+  font-size: var(--gd-font-caption2);
 }
 body:has(.mobile-layout) .mobile-calendar-date-group {
   min-width: 0;
@@ -2019,7 +2019,7 @@ body:has(.mobile-layout) .mobile-calendar-month__grid {
 }
 body:has(.mobile-layout) .mobile-calendar-month__weekdays > span {
   text-align: center;
-  font-size: 10px;
+  font-size: var(--gd-font-caption2);
   font-weight: 700;
   color: hsl(var(--muted-foreground));
 }
@@ -2035,7 +2035,7 @@ body:has(.mobile-layout) .mobile-calendar-month__day {
   padding: 5px 0;
   background: transparent;
   color: inherit;
-  font-size: 12px;
+  font-size: var(--gd-font-caption);
   cursor: pointer;
 }
 body:has(.mobile-layout) .mobile-calendar-month__day.is-other-month { opacity: .34; }
@@ -2119,7 +2119,7 @@ body:has(.mobile-layout) .calendar-floating-window .calendar-field {
 }
 body:has(.mobile-layout) .calendar-floating-window :is(input, textarea, select) {
   min-height: 44px;
-  font-size: 12px !important;
+  font-size: var(--gd-font-caption) !important;
 }
 body:has(.mobile-layout) .calendar-floating-window .calendar-modal-actions {
   display: flex;
@@ -2173,7 +2173,7 @@ body:has(.mobile-layout) .calendar-floating-window button:focus-visible {
 
 .mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
   .mobile-calendar-card__summary strong {
-  font-size: 16px !important;
+  font-size: var(--gd-font-callout) !important;
   line-height: 1.25 !important;
 }
 
@@ -2191,7 +2191,7 @@ body:has(.mobile-layout) .calendar-floating-window button:focus-visible {
 
 .mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
   .mobile-calendar-week-day strong {
-  font-size: 14px !important;
+  font-size: var(--gd-font-subheadline) !important;
 }
 
 .mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
@@ -2209,13 +2209,13 @@ body:has(.mobile-layout) .calendar-floating-window button:focus-visible {
 
 .mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
   .mobile-calendar-event__title {
-  font-size: 12px !important;
+  font-size: var(--gd-font-caption) !important;
   line-height: 1.25 !important;
 }
 
 .mobile-layout .mobile-widget-slot[data-widget-id="calendar"]
   .mobile-calendar-event__meta {
-  font-size: 10px !important;
+  font-size: var(--gd-font-caption2) !important;
 }
 
 /* The detail portal is a separate screen, but it uses the same compact rhythm.
@@ -2274,7 +2274,7 @@ body:has(.mobile-layout) .mobile-calendar-period-nav > button:last-child {
 }
 
 body:has(.mobile-layout) .mobile-calendar-period-nav > div strong {
-  font-size: 15px !important;
+  font-size: var(--gd-font-subheadline) !important;
 }
 
 body:has(.mobile-layout) .mobile-calendar-date-group {
@@ -5839,14 +5839,14 @@ body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .mo
   }
 
   body:has(.mobile-layout) :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-event-title {
-    font-size: 11px !important;
+    font-size: var(--gd-font-caption2) !important;
     line-height: 1.3 !important;
   }
 
   body:has(.mobile-layout) :is(.calendar-widget-card, .calendar-full-view-layer) :is(
     .calendar-event-time, .calendar-event-location
   ) {
-    font-size: 9px !important;
+    font-size: var(--gd-font-caption2) !important;
     line-height: 1.35 !important;
   }
 
