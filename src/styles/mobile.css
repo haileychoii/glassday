@@ -1366,7 +1366,7 @@ body:has(.mobile-layout) .tab-action-toast {
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-task-input {
     min-width: 0;
-    color: hsl(var(--foreground) / 0.94);
+    color: hsl(var(--foreground) / var(--gd-label-primary));
     font-size: var(--gd-font-caption2) !important;
     line-height: 1.3;
   }
@@ -1573,7 +1573,7 @@ body:has(.mobile-layout) .mobile-calendar-detail * {
   padding: var(--gd-sp-2) var(--gd-sp-1);
   border: 0;
   background: transparent;
-  color: hsl(var(--foreground) / 0.74);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
   font-size: var(--gd-font-caption);
   font-weight: 700;
   white-space: nowrap;
@@ -1641,7 +1641,7 @@ body:has(.mobile-layout) .mobile-calendar-week-day {
   padding: var(--gd-sp-2) 1px;
   border: 1px solid transparent;
   background: transparent;
-  color: hsl(var(--foreground) / 0.78);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
   cursor: pointer;
 }
 .mobile-layout .mobile-calendar-week-day span,
@@ -1936,7 +1936,7 @@ body:has(.mobile-layout) .mobile-calendar-view-switch button {
   min-height: 41px;
   border: 0;
   background: transparent;
-  color: hsl(var(--foreground) / 0.74);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
   font-size: var(--gd-font-footnote);
   cursor: pointer;
 }
