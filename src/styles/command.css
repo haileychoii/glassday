@@ -321,6 +321,29 @@
   pointer-events: auto;
 }
 
+/* Auto-hide state (GlobalSyncIndicator.tsx가 정상 상태 2.4초 뒤에 붙이는 클래스).
+   fixed 칩이 아래쪽 내용(Career D-day, Calendar 카드 등)을 가리지 않도록
+   투명 + 클릭 통과 처리한다. display:none이 아니라서 aria-live 영역은 유지된다.
+   데스크톱에서는 구석에 마우스를 올리면 다시 보여 현재 상태를 확인할 수 있다. */
+.global-sync-indicator {
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.global-sync-indicator.is-hidden {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .global-sync-indicator.is-hidden:hover {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .global-sync-indicator.is-syncing svg {
   animation: gd-sync-spin 1s linear infinite;
 }
