@@ -27,3 +27,5 @@ dist-ssr
 # Local dev/test output
 *.err
 test-results/
+__MACOSX/
+._*
