@@ -266,9 +266,8 @@
 
 /* 높이가 좁아질 때 padding 줄이기 */
 @container today-focus-widget (max-width: 900px) {
-  .today-focus-widget {
-    padding: 14px !important;
-  }
+  /* 위젯 바깥 여백은 공통 프레임 담당이라 .today-focus-widget padding 규칙은 지웠다.
+     (today-focus-widget 컨테이너 자신에게는 이 @container 조건이 적용되지 않아 원래도 무효였다.) */
 
   .today-focus {
     gap: 8px !important;
@@ -339,9 +338,8 @@
 
 /* 높이가 부족하면 패딩 줄이고 스크롤 */
 @container today-focus-widget (max-height: 760px) {
-  .today-focus-widget {
-    padding: 14px !important;
-  }
+  /* 위젯 바깥 여백은 공통 프레임 담당이라 .today-focus-widget padding 규칙은 지웠다.
+     (today-focus-widget 컨테이너 자신에게는 이 @container 조건이 적용되지 않아 원래도 무효였다.) */
 
   .today-focus {
     gap: 8px !important;

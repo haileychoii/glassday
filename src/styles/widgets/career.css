@@ -785,9 +785,8 @@ html body .mobile-layout .career-status-select {
 }
 
 @container career-widget (max-width: 860px) {
-  .career-widget {
-    padding: 0 !important;
-  }
+  /* 위젯 바깥 여백은 공통 프레임(widget-system.css / mobile-shared-layout.css) 담당이라
+     여기서 .career-widget padding을 바꾸던 규칙은 지웠다(컨테이너 자신에는 @container가 적용되지 않아 원래도 무효). */
 
   .career-summary-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
@@ -2477,9 +2476,7 @@ body.theme-pixel-desk .career-cover-question-input {
 ========================================================= */
 
 @media (max-width: 370px) {
-  .career-widget {
-    padding: var(--gd-sp-3) !important;
-  }
+  /* 좁은 화면의 위젯 바깥 여백도 공통 프레임 담당(mobile-shared-layout.css). 원래 규칙은 프레임 규칙에 밀려 적용되지 않았다. */
 
   .career-summary-card {
     min-height: 54px !important;

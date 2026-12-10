@@ -309,8 +309,8 @@
   gap: var(--gd-sp-2) !important;
 }
 
+/* Laptop 모드 Today Focus: 바깥 여백(padding)은 공통 프레임 담당이라 여기서 지웠다. 높이 제한만 남긴다. */
 .app-mode-stage.is-laptop-mode .today-focus-widget {
-  padding: 0 !important;
   min-height: 0 !important;
 }
 
