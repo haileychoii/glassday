@@ -215,7 +215,7 @@
 }
 
 .memo-note-preview {
-  margin-top: 3px;
+  margin-top: var(--gd-sp-1);
 
   font-size: var(--gd-font-caption2);
   line-height: 1.3;
@@ -304,7 +304,7 @@
   display: flex;
   align-items: center;
 
-  gap: 6px;
+  gap: var(--gd-sp-2);
 }
 
 /* =========================================================
@@ -321,7 +321,7 @@
   min-height: 28px;
 
   margin: 0 auto;
-  padding: 0 2px;
+  padding: 0 var(--gd-sp-half);
 
   font-size:
     clamp(14px, 1.8cqi, 17px);
@@ -364,7 +364,7 @@
   height: 30px;
   max-width: 150px;
 
-  padding: 0 10px;
+  padding: 0 var(--gd-sp-2);
 
   font-size: var(--gd-font-caption);
 }
@@ -400,7 +400,7 @@
 
   min-width: 34px;
 
-  padding: 0 8px;
+  padding: 0 var(--gd-sp-2);
 
   font-size: var(--gd-font-caption2);
   font-weight: 800;
@@ -454,7 +454,7 @@
 
   margin: 0 auto;
 
-  padding: 4px 0;
+  padding: var(--gd-sp-1) 0;
 }
 
 .memo-color-chip {
@@ -500,12 +500,12 @@
 .memo-editor-label {
   min-height: 24px;
 
-  padding: 0 4px;
+  padding: 0 var(--gd-sp-1);
 
   display: inline-flex;
   align-items: center;
 
-  gap: 5px;
+  gap: var(--gd-sp-1);
 
   font-size: var(--gd-font-caption2);
   font-weight: 750;
@@ -569,19 +569,19 @@
 .memo-editor table {
   width: 100%;
 
-  margin: 10px 0;
+  margin: var(--gd-sp-2) 0;
 }
 
 .memo-editor td,
 .memo-editor th {
   min-width: 60px;
 
-  padding: 6px 8px;
+  padding: var(--gd-sp-2) var(--gd-sp-2);
 }
 
 .memo-editor ul,
 .memo-editor ol {
-  padding-left: 22px;
+  padding-left: var(--gd-sp-6);
 }
 
 /* =========================================================
@@ -610,7 +610,7 @@
 
   align-items: center;
 
-  gap: 8px;
+  gap: var(--gd-sp-2);
 }
 
 .memo-tag-library {
@@ -636,22 +636,22 @@
 
   min-width: 200px;
 
-  padding: 8px;
+  padding: var(--gd-sp-2);
 
   display: grid;
 
-  gap: 4px;
+  gap: var(--gd-sp-1);
 }
 
 .memo-table-context-item {
   min-height: 34px;
 
-  padding: 0 10px;
+  padding: 0 var(--gd-sp-2);
 
   display: flex;
   align-items: center;
 
-  gap: 8px;
+  gap: var(--gd-sp-2);
 
   font-size: var(--gd-font-caption);
   font-weight: 600;
@@ -662,7 +662,7 @@
 .memo-table-context-divider {
   height: 1px;
 
-  margin: 4px 2px;
+  margin: var(--gd-sp-1) var(--gd-sp-half);
 }
 
 /* =========================================================
@@ -676,7 +676,7 @@
 
   z-index: 999999;
 
-  padding: 28px;
+  padding: var(--gd-sp-8);
 
   display: flex;
   align-items: center;
@@ -690,37 +690,37 @@
 
   width: min(460px, 92vw);
 
-  padding: 18px;
+  padding: var(--gd-sp-4);
 }
 
 .memo-save-input {
   width: 100%;
   height: 44px;
 
-  margin-top: 8px;
-  padding: 0 14px;
+  margin-top: var(--gd-sp-2);
+  padding: 0 var(--gd-sp-4);
 
   font-size: var(--gd-font-subheadline);
   font-weight: 600;
 }
 
 .memo-save-options {
-  margin-top: 16px;
+  margin-top: var(--gd-sp-4);
 
   display: grid;
 
-  gap: 10px;
+  gap: var(--gd-sp-2);
 }
 
 .memo-save-option {
   width: 100%;
 
-  padding: 12px;
+  padding: var(--gd-sp-3);
 
   display: flex;
   align-items: center;
 
-  gap: 12px;
+  gap: var(--gd-sp-3);
 
   text-align: left;
 
@@ -797,13 +797,13 @@
 .memo-floating-window-titlebar {
   height: 68px;
 
-  padding: 0 22px;
+  padding: 0 var(--gd-sp-6);
 
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  gap: 16px;
+  gap: var(--gd-sp-4);
 
   cursor: move;
 }
@@ -823,7 +823,7 @@
   height: 100%;
   min-height: 0;
 
-  padding: 14px;
+  padding: var(--gd-sp-4);
 
   display: grid;
 
@@ -928,9 +928,9 @@
   }
 
   .memo-workspace {
-    padding: 14px;
+    padding: var(--gd-sp-4);
 
-    gap: 9px;
+    gap: var(--gd-sp-2);
   }
 
   .memo-title-input,
@@ -940,13 +940,13 @@
 
   .memo-toolbar,
   .memo-editor-toolbar {
-    gap: 6px;
+    gap: var(--gd-sp-2);
   }
 
   .memo-editor,
   .memo-window-editor,
   [contenteditable="true"].memo-editor {
-    padding: 22px 24px;
+    padding: var(--gd-sp-6) var(--gd-sp-6);
 
     font-size: var(--gd-font-subheadline);
   }
@@ -959,13 +959,13 @@
     min-height: 32px;
 
     padding:
-      2px 8px 6px;
+      var(--gd-sp-half) var(--gd-sp-2) var(--gd-sp-2);
 
     font-size: var(--gd-font-footnote);
   }
 
   .memo-list-panel {
-    padding: 10px 9px;
+    padding: var(--gd-sp-2) var(--gd-sp-2);
   }
 
   .memo-list-header {
@@ -975,7 +975,7 @@
   .memo-note-item {
     min-height: 52px;
 
-    padding: 8px 9px;
+    padding: var(--gd-sp-2) var(--gd-sp-2);
   }
 
   .memo-note-title {
@@ -992,9 +992,9 @@
   }
 
   .memo-workspace {
-    padding: 10px;
+    padding: var(--gd-sp-2);
 
-    gap: 7px;
+    gap: var(--gd-sp-2);
   }
 
   .memo-title-input,
@@ -1011,7 +1011,7 @@
   .memo-editor-toolbar {
     min-height: 34px;
 
-    gap: 5px;
+    gap: var(--gd-sp-1);
   }
 
   .memo-tool-button {
@@ -1031,7 +1031,7 @@
 
     max-width: 120px;
 
-    padding: 0 8px;
+    padding: 0 var(--gd-sp-2);
 
     font-size: var(--gd-font-caption2);
   }
@@ -1052,7 +1052,7 @@
   .memo-editor,
   .memo-window-editor,
   [contenteditable="true"].memo-editor {
-    padding: 15px 13px;
+    padding: var(--gd-sp-4) var(--gd-sp-3);
 
     font-size: var(--gd-font-footnote);
 
@@ -1065,7 +1065,7 @@
       auto
       minmax(0, 1fr);
 
-    gap: 5px;
+    gap: var(--gd-sp-1);
   }
 }
 
@@ -1120,9 +1120,9 @@
   }
 
   .memo-workspace {
-    padding: 8px;
+    padding: var(--gd-sp-2);
 
-    gap: 6px;
+    gap: var(--gd-sp-2);
   }
 
   .memo-title-input,
@@ -1137,7 +1137,7 @@
 
   .memo-toolbar,
   .memo-editor-toolbar {
-    gap: 4px;
+    gap: var(--gd-sp-1);
   }
 
   .memo-tool-button {
@@ -1154,7 +1154,7 @@
   .memo-editor,
   .memo-window-editor,
   [contenteditable="true"].memo-editor {
-    padding: 13px 11px;
+    padding: var(--gd-sp-3) var(--gd-sp-3);
 
     font-size: var(--gd-font-caption);
 
@@ -1169,7 +1169,7 @@
     min-height: 29px;
 
     padding:
-      0 7px 5px;
+      0 var(--gd-sp-2) var(--gd-sp-1);
 
     font-size: var(--gd-font-caption);
   }
@@ -1184,7 +1184,7 @@
   }
 
   .memo-workspace {
-    padding: 6px;
+    padding: var(--gd-sp-2);
   }
 
   .memo-title-input,
@@ -1200,7 +1200,7 @@
   .memo-editor,
   .memo-window-editor,
   [contenteditable="true"].memo-editor {
-    padding: 11px 10px;
+    padding: var(--gd-sp-3) var(--gd-sp-2);
 
     font-size: var(--gd-font-caption);
 
@@ -1232,14 +1232,14 @@
   .memo-floating-window-titlebar {
     height: 56px;
 
-    padding: 0 14px;
+    padding: 0 var(--gd-sp-4);
   }
 
   .memo-floating-body {
     grid-template-columns:
       minmax(0, 1fr);
 
-    padding: 10px;
+    padding: var(--gd-sp-2);
   }
 
   .memo-floating-body
@@ -1265,7 +1265,7 @@
 
   .memo-floating-window
   .memo-editor {
-    padding: 15px 13px;
+    padding: var(--gd-sp-4) var(--gd-sp-3);
 
     font-size: var(--gd-font-footnote);
   }
@@ -1331,7 +1331,7 @@
   max-width: 100%;
   height: auto;
   max-height: 520px;
-  margin: 8px 0;
+  margin: var(--gd-sp-2) 0;
   display: block;
   object-fit: contain;
 }
@@ -1348,7 +1348,7 @@
 .memo-widget .memo-app.is-compact-list-open {
   grid-template-columns: minmax(0, 1fr) clamp(156px, 28%, 220px) !important;
   grid-template-rows: minmax(0, 1fr) !important;
-  gap: 8px;
+  gap: var(--gd-sp-2);
 }
 
 .memo-widget .memo-app.is-compact-list-open > .memo-workspace {
@@ -1379,13 +1379,13 @@
   }
 
   .memo-widget .memo-list-panel {
-    padding: 12px 10px;
+    padding: var(--gd-sp-3) var(--gd-sp-2);
   }
 
   .memo-widget .memo-note-item {
     min-height: 52px;
-    padding: 9px;
-    gap: 7px;
+    padding: var(--gd-sp-2);
+    gap: var(--gd-sp-2);
   }
 
   .memo-widget .memo-note-preview {
@@ -1393,7 +1393,7 @@
   }
 
   .memo-widget .memo-toolbar {
-    gap: 6px;
+    gap: var(--gd-sp-2);
   }
 
   .memo-widget .memo-select {
@@ -1421,7 +1421,7 @@
     max-width: calc(100% - 12px);
     height: min(330px, calc(100% - 12px));
     max-height: calc(100% - 12px);
-    padding: 12px 10px;
+    padding: var(--gd-sp-3) var(--gd-sp-2);
     transform: translateX(calc(-100% - 12px));
     opacity: 0;
     overflow: hidden;
@@ -1475,7 +1475,7 @@
   }
 
   .memo-widget .memo-workspace {
-    padding: 6px;
+    padding: var(--gd-sp-2);
   }
 
   .memo-widget .memo-title-input,
@@ -1491,7 +1491,7 @@
   }
 
   .memo-widget .memo-editor {
-    padding: 9px;
+    padding: var(--gd-sp-2);
   }
 }
 
@@ -1658,7 +1658,7 @@
 
   .memo-widget .memo-editor,
   .memo-widget [contenteditable="true"].memo-editor {
-    padding: 9px;
+    padding: var(--gd-sp-2);
   }
 }
 
@@ -1669,8 +1669,8 @@
 @container memo-widget (max-height: 360px) {
   .memo-widget .memo-workspace {
     --memo-widget-paper-bottom-inset: 4px;
-    padding-top: 4px;
-    gap: 4px;
+    padding-top: var(--gd-sp-1);
+    gap: var(--gd-sp-1);
   }
 
   .memo-widget .memo-title-input,
@@ -1700,14 +1700,14 @@
   .memo-widget .memo-editor,
   .memo-widget [contenteditable="true"].memo-editor {
     min-height: 52px;
-    padding: 9px 10px;
+    padding: var(--gd-sp-2) var(--gd-sp-2);
   }
 }
 
 @container memo-widget (max-height: 280px) {
   .memo-widget .memo-workspace {
     padding: 3px 5px var(--memo-widget-paper-bottom-inset);
-    gap: 3px;
+    gap: var(--gd-sp-1);
   }
 
   .memo-widget .memo-title-input,

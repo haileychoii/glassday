@@ -718,7 +718,7 @@
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-floating-titlebar {
   position: relative !important;
   min-height: 66px !important;
-  padding: 10px 16px 10px 70px !important;
+  padding: var(--gd-sp-2) var(--gd-sp-4) var(--gd-sp-2) 70px !important; /* 70px = 신호등 버튼 자리라서 4pt 반올림하지 않음 */
 }
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-floating-titlebar::before {
@@ -789,8 +789,8 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
 }
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-floating-body {
-  padding: 14px !important;
-  gap: 12px !important;
+  padding: var(--gd-sp-4) !important;
+  gap: var(--gd-sp-3) !important;
 }
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)

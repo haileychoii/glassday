@@ -278,7 +278,7 @@
   min-width: 0;
   height: auto !important;
   min-height: 0 !important;
-  padding: 0 22px 0 8px !important;
+  padding: 0 var(--gd-sp-6) 0 var(--gd-sp-2) !important;
   overflow: hidden;
   color: hsl(var(--foreground) / .86) !important;
   font-family: inherit;
@@ -298,7 +298,7 @@
     .career-widget .career-status-control > .career-status-label {
     height: auto !important;
     min-height: 0 !important;
-    padding: 0 22px 0 8px !important;
+    padding: 0 var(--gd-sp-6) 0 var(--gd-sp-2) !important;
     font-size: var(--gd-font-caption) !important;
     line-height: 1.2 !important;
   }
@@ -316,7 +316,7 @@
   max-width: 100% !important;
   height: 100% !important;
   min-height: 0 !important;
-  padding: 0 25px 0 8px !important;
+  padding: 0 var(--gd-sp-6) 0 var(--gd-sp-2) !important;
   font-family: inherit !important;
   font-size: var(--gd-font-caption) !important;
   font-weight: 600 !important;
@@ -340,7 +340,7 @@
   box-sizing: border-box;
   height: 28px !important;
   min-height: 28px !important;
-  padding: 0 7px !important;
+  padding: 0 var(--gd-sp-2) !important;
   font-size: var(--gd-font-caption2) !important;
   line-height: 1.2 !important;
   border-radius: var(--gd-radius-card) !important;

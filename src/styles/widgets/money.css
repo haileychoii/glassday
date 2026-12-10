@@ -57,7 +57,7 @@
   min-height: 0;
   height: 100%;
   max-height: 100%;
-  padding: 0 2px 4px;
+  padding: 0 var(--gd-sp-half) var(--gd-sp-1);
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
@@ -199,7 +199,7 @@
   display: grid;
   place-items: center;
   align-content: center;
-  gap: 3px;
+  gap: var(--gd-sp-1);
   text-align: center;
 }
 
@@ -307,10 +307,10 @@
   gap: var(--gd-widget-section-gap);
   overflow-y: auto;
   overflow-x: hidden;
-  padding-right: 2px;
+  padding-right: var(--gd-sp-half);
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
-  padding-bottom: 2px;
+  padding-bottom: var(--gd-sp-half);
 }
 
 .money-section-tabs {
@@ -319,7 +319,7 @@
   flex: 0 0 auto;
   flex-wrap: wrap;
   gap: var(--gd-space-xs);
-  padding-block: 0 2px;
+  padding-block: 0 var(--gd-sp-half);
 }
 
 .money-section-tab {
@@ -342,7 +342,7 @@
   min-width: 0;
   display: grid;
   gap: var(--gd-space-xs);
-  padding: 8px;
+  padding: var(--gd-sp-2);
 }
 
 .money-period-buttons {
@@ -364,7 +364,7 @@
 
 .money-period-custom span {
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: var(--gd-sp-1);
   font-size: var(--gd-font-caption2);
   font-weight: 850;
 }
@@ -389,7 +389,7 @@
   display: grid;
   align-content: start;
   gap: var(--gd-widget-section-gap);
-  padding-inline: 2px;
+  padding-inline: var(--gd-sp-half);
   overscroll-behavior: contain;
   scrollbar-gutter: auto;
 }
@@ -417,7 +417,7 @@
 
 .money-wishlist-add-card.is-collapsed,
 .money-expense-add-card.is-collapsed {
-  padding-block: 12px;
+  padding-block: var(--gd-sp-3);
 }
 
 .money-wishlist-add-card.is-collapsed .money-section-heading,
@@ -439,14 +439,14 @@
 }
 
 .money-section-heading h3 {
-  margin: 2px 0 0;
+  margin: var(--gd-sp-half) 0 0;
   font-size: var(--gd-font-subheadline);
   font-weight: 900;
   line-height: 1.2;
 }
 
 .money-section-heading p {
-  margin: 3px 0 0;
+  margin: var(--gd-sp-1) 0 0;
   font-size: var(--gd-font-caption2);
 }
 
@@ -457,7 +457,7 @@
 }
 
 .money-overview-hero h3 {
-  margin: 2px 0 8px;
+  margin: var(--gd-sp-half) 0 var(--gd-sp-2);
   font-size: var(--gd-font-title3);
   font-weight: 900;
 }
@@ -470,7 +470,7 @@
 }
 
 .money-overview-hero p {
-  margin: 7px 0 0;
+  margin: var(--gd-sp-2) 0 0;
   font-size: var(--gd-font-caption);
   font-weight: 750;
 }
@@ -527,7 +527,7 @@
 .money-budget-editor span,
 .money-purchase-dialog span {
   display: block;
-  margin-bottom: 5px;
+  margin-bottom: var(--gd-sp-1);
   font-size: var(--gd-font-caption2);
   font-weight: 850;
 }
@@ -609,7 +609,7 @@
 .money-transaction-row {
   min-width: 0;
   min-height: 44px;
-  padding: 8px;
+  padding: var(--gd-sp-2);
   display: grid;
   grid-template-columns: 7px minmax(0, 1fr) auto;
   align-items: center;
@@ -694,7 +694,7 @@
 }
 
 .money-expense-editor-form {
-  padding: 18px;
+  padding: var(--gd-sp-4);
   display: grid;
   gap: var(--gd-widget-stack-gap);
 }
@@ -754,7 +754,7 @@
 .money-wishlist-copy {
   min-width: 0;
   display: grid;
-  gap: 3px;
+  gap: var(--gd-sp-1);
 }
 
 .money-wishlist-copy strong {
@@ -803,7 +803,7 @@
   z-index: 8;
   display: grid;
   place-items: center;
-  padding: 22px;
+  padding: var(--gd-sp-6);
 }
 
 .money-purchase-dialog {
@@ -830,7 +830,7 @@
 .money-recurring-row div {
   min-width: 0;
   display: grid;
-  gap: 3px;
+  gap: var(--gd-sp-1);
 }
 
 .money-recurring-row strong {
@@ -933,7 +933,7 @@
   .money-section-tabs {
     flex-wrap: nowrap;
     overflow-x: auto;
-    padding-bottom: 2px;
+    padding-bottom: var(--gd-sp-half);
   }
 
   .money-section-tab {
@@ -950,7 +950,7 @@
   }
 
   .money-detail-card {
-    padding: 10px;
+    padding: var(--gd-sp-2);
     gap: var(--gd-space-sm);
   }
 
@@ -984,7 +984,7 @@
   .money-category-row {
     min-height: 30px;
     grid-template-columns: 8px minmax(0, 1fr) auto;
-    padding-inline: 8px;
+    padding-inline: var(--gd-sp-2);
   }
 
   .money-category-row em {
@@ -1007,30 +1007,30 @@
 
 @container money-detail-panel (max-height: 460px) {
   .money-detail {
-    gap: 8px;
+    gap: var(--gd-sp-2);
   }
 
   .money-section-tabs {
     flex-wrap: nowrap;
     overflow-x: auto;
-    padding-bottom: 2px;
+    padding-bottom: var(--gd-sp-half);
   }
 
   .money-section-tab {
     min-height: 30px;
-    padding: 0 10px;
+    padding: 0 var(--gd-sp-2);
   }
 
   .money-overview-grid,
   .money-spending-layout,
   .money-wishlist-layout,
   .money-recurring-layout {
-    gap: 8px;
+    gap: var(--gd-sp-2);
   }
 
   .money-detail-card {
-    padding: 9px;
-    gap: 8px;
+    padding: var(--gd-sp-2);
+    gap: var(--gd-sp-2);
   }
 
   .money-overview-hero {
@@ -1038,7 +1038,7 @@
   }
 
   .money-overview-hero h3 {
-    margin-bottom: 4px;
+    margin-bottom: var(--gd-sp-1);
     font-size: var(--gd-font-subheadline);
   }
 
@@ -1059,7 +1059,7 @@
   }
 
   .money-detail-card {
-    padding: 8px;
+    padding: var(--gd-sp-2);
   }
 
   .money-form input,
@@ -1089,7 +1089,7 @@
 
   .money-chart-layout {
     grid-template-columns: 88px minmax(0, 1fr);
-    gap: 8px;
+    gap: var(--gd-sp-2);
   }
 
   .money-chart-layout .money-donut,
