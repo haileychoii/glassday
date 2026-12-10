@@ -11,6 +11,19 @@ dashboard of widgets.
 
 ---
 
+## 0. Where each style lives
+
+| What | File |
+|---|---|
+| Colour, background, border, shadow, blur | `src/styles/themes/<widget>-surfaces.css` (and the theme files) |
+| Widget frame: outer padding, header, title size | Shared: `widget-system.css` + `layout-tokens.css` (desktop), `mobile-shared-layout.css` (phone) |
+| Widget contents: layout of what's inside the frame | `src/styles/widgets/<widget>.css` |
+
+A widget CSS file should never set a colour or its own frame padding.
+Career, Money and Memo follow this rule; the other widgets are still being moved.
+
+---
+
 ## 1. Spacing — 4pt grid
 
 | Token | Value | Use it for |
@@ -113,5 +126,8 @@ Themes only change token *values*. They don't rewrite component rules.
 | Today Focus widget | ✅ Type, spacing, hit targets, icons |
 | Calendar widget (Day / Week / Month) | ✅ Type, spacing, hit targets |
 | Sync indicator (Saved/Local) | ✅ Motion tokens |
-| Career / Memo / Money / Study / Journal / Habit / Timer | ⏳ Still using px values |
+| Career widget + detail window | ✅ Type, spacing, label levels, hit targets; colours in `themes/career-surfaces.css` |
+| Money widget + pop-out | ✅ Type, spacing, label levels, hit targets; colours in `themes/money-surfaces.css` |
+| Memo widget | ✅ Type, spacing, label levels; colours in `themes/memo-surfaces.css` |
+| Study / Journal / Habit / Timer | ⏳ Still using px values, colours still in widget CSS |
 | Global `--gd-space-xs/md` half steps | ⏳ Snap to the 4pt grid once all widgets are migrated |
