@@ -1,16 +1,47 @@
 /* ============================================================
-   [Figma Mapping] Study 10-minute Planner
-   TSX: StudyWidget.tsx, study/StudyDetailWindow.tsx
-   Frames: Summary, Date Bar, Subject/Timer Control, Timeline, Task/Memo Side Panel.
-   --study10-gap과 --study10-panel-pad가 planner Auto Layout의 우선 spacing token이다.
-   Widget/Detail은 같은 DOM 구조에 mode class만 달라지고 같은 Study data를 공유한다.
-   Timeline/side content는 container 크기에 따라 재배치되며 필요한 영역만 내부 scroll한다.
+   Study Planner 위젯 — 배치 (widgets/study.css)
+   ============================================================
+   무엇을 담나
+     공부 기록 위젯. 오늘 요약(공부 시간·할 일·목표), 날짜 이동, 과목 버튼, 실시간 타이머, 10분 단위
+     시간표, 할 일 목록으로 이루어진다.
+     이 파일은 위젯 "내용물"의 크기·간격·정렬·글자 크기 단계만 담는다.
+     색은 여기 두지 않는다. 위젯 바깥 틀(제목줄, 바깥 여백)도 여기 두지 않는다.
+
+   함께 보는 파일
+     - 색·배경·테두리: src/styles/themes/widgets/study.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/StudyWidget.tsx (상세 창: study/StudyDetailWindow.tsx)
+     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-frame.css
+     - 글자 크기 단계(--gd-widget-text-*) / 간격(--gd-sp-*): src/styles/foundation/layout-tokens.css,
+       src/styles/foundation/design-tokens.css
+
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다.
+     - "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - @container / @media 블록은 위젯 폭·화면 폭이 좁을 때만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
+
+   목차
+      1. 위젯 뼈대
+      2. 오늘 요약 카드
+      3. 날짜 이동
+      4. 과목 버튼
+      5. 실시간 기록 타이머
+      6. 10분 시간표
+      7. 할 일과 메모
+   ============================================================ */
+
+/* ============================================================
+   1. 위젯 뼈대
+   ------------------------------------------------------------
+   위젯 컨테이너, 플래너 전체 배치, 공통 크기 변수(--study10-*).
+   색: src/styles/themes/widgets/study.css 의 같은 이름 섹션
    ============================================================ */
 
 /* 대시보드 위젯 모드의 Study planner 세로 간격.
    예전에는 widgets/career.css에 있었다(위젯 CSS는 자기 위젯 내용만 다룬다는
    규칙에 따라 옮김). 원래 career.css가 study.css보다 먼저 로드됐으므로,
    같은 순서를 지키려고 이 파일 맨 앞에 둔다. */
+
 .dashboard-grid-item .study10-planner--widget {
   gap: 0 !important;
 }
@@ -23,20 +54,18 @@
   margin-top: var(--gd-widget-section-margin-y) !important;
 }
 
-/* =========================================================
+/*
    STUDY PLANNER WIDGET
-
    Figma / code map:
    1. .study10-summary       = summary strip
    2. .study10-date-bar      = date navigation
    3. .study10-control-band  = subjects + live timer
    4. .study10-workspace     = timeline + task/note column
-
    Spacing rule:
    Change --study10-gap or --study10-panel-pad first. Child components use
    these two values instead of stacking unrelated margins and paddings.
    / 간격은 아래 두 토큰을 먼저 조절하면 위젯 전체에 일관되게 반영됩니다.
-========================================================= */
+ */
 
 .study-widget,
 .study10-detail-body {
@@ -79,6 +108,122 @@
   cursor: default;
   opacity: 0.45;
 }
+
+/* ---------------------------------------------------------
+   3. Subject tools and live timer
+--------------------------------------------------------- */
+
+.study10-control-band {
+  min-width: 0;
+  display: grid;
+  gap: var(--study10-gap-tight);
+}
+
+/* ---------------------------------------------------------
+   4. Main workspace and shared panels
+--------------------------------------------------------- */
+
+.study10-workspace {
+  min-width: 0;
+  display: grid;
+  gap: var(--study10-gap);
+  align-items: start;
+}
+
+.study10-panel {
+  min-width: 0;
+  padding: var(--study10-panel-pad);
+}
+
+.study10-panel-heading {
+  min-width: 0;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--study10-gap);
+}
+
+.study10-panel-heading > div {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--study10-gap-tight);
+}
+
+.study10-panel-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Task and note column */
+
+.study10-side-stack {
+  min-width: 0;
+  display: grid;
+  gap: var(--study10-gap);
+}
+
+/* ---------------------------------------------------------
+   Floating detail
+   It uses the same planner content and container queries as the widget.
+--------------------------------------------------------- */
+
+.study10-floating-window .floating-window-body {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.study10-detail-body {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--gd-space-md, 10px);
+  overflow: auto;
+  container-type: size;
+  container-name: study-widget;
+}
+
+/* ---------------------------------------------------------
+   Container-responsive layouts
+   Breakpoints follow the widget/window itself, never the browser viewport.
+--------------------------------------------------------- */
+
+@container study-widget (min-width: 720px) {
+  .study10-control-band {
+    grid-template-columns: minmax(0, 1fr) 178px;
+    align-items: stretch;
+  }
+
+  .study10-workspace {
+    grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.9fr);
+  }
+
+  .study10-timer {
+    align-self: stretch;
+  }
+}
+
+/* Study Planner regions follow the shared vertical section token. The planner
+   keeps its own inner structure in this file instead of the global override layer. */
+
+.dashboard-grid-item .study10-planner--widget { gap: 0 !important; }
+
+.dashboard-grid-item .study10-planner--widget > * { margin-block: 0 !important; }
+
+.dashboard-grid-item .study10-planner--widget > * + * {
+  margin-top: var(--gd-widget-section-margin-y) !important;
+}
+
+/* ============================================================
+   2. 오늘 요약 카드
+   ------------------------------------------------------------
+   "오늘 공부 · 할 일 · 목표" 세 칸, 목표 입력과 진행 막대.
+   색: src/styles/themes/widgets/study.css 의 같은 이름 섹션
+   ============================================================ */
 
 /* ---------------------------------------------------------
    1. Summary strip
@@ -149,6 +294,13 @@
   transition: width 180ms ease;
 }
 
+/* ============================================================
+   3. 날짜 이동
+   ------------------------------------------------------------
+   ‹ 날짜 › 이동, "오늘" 버튼.
+   색: src/styles/themes/widgets/study.css 의 같은 이름 섹션
+   ============================================================ */
+
 /* ---------------------------------------------------------
    2. Date navigation
    This row is outside inner scrollers, so it remains reachable at low heights.
@@ -173,15 +325,6 @@
 .study10-icon-button {
   width: var(--study10-control-height);
   padding: 0;
-}
-
-.study10-icon-button svg,
-.study10-timer-button svg,
-.study10-add-button svg,
-.study10-eraser-tool svg {
-  width: 14px;
-  height: 14px;
-  flex: 0 0 auto;
 }
 
 .study10-today-button {
@@ -216,14 +359,20 @@
   color-scheme: light dark;
 }
 
-/* ---------------------------------------------------------
-   3. Subject tools and live timer
---------------------------------------------------------- */
+/* ============================================================
+   4. 과목 버튼
+   ------------------------------------------------------------
+   경제학·NCS 같은 과목 버튼, "+ 과목", 지우개.
+   색: src/styles/themes/widgets/study.css 의 같은 이름 섹션
+   ============================================================ */
 
-.study10-control-band {
-  min-width: 0;
-  display: grid;
-  gap: var(--study10-gap-tight);
+.study10-icon-button svg,
+.study10-timer-button svg,
+.study10-add-button svg,
+.study10-eraser-tool svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
 }
 
 .study10-subject-tools {
@@ -238,6 +387,7 @@
    Four equal columns keep the frequently used subjects visible without an
    invisible horizontal scrollbar. / 선택된 과목을 다시 누르면 별도 설정
    팝오버가 열리므로 chip 안에는 선택 정보만 남긴다. */
+
 .study10-subject-control {
   position: relative;
   min-width: 0;
@@ -320,6 +470,120 @@
   height: 14px;
 }
 
+.study10-timer-button,
+.study10-add-button {
+  min-height: 30px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 750;
+}
+
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.study10-panel-heading small {
+  overflow: hidden;
+  font-size: var(--gd-widget-text-caption);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------
+   Subject settings popover
+   Rendered through document.body so Dashboard and Floating Window overflow
+   cannot clip it. The transparent layer exists only to commit on outside click.
+--------------------------------------------------------- */
+
+.study10-subject-dialog-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 100080;
+  padding: 16px;
+  display: grid;
+  place-items: center;
+}
+
+.study10-subject-dialog {
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(520px, calc(100vh - 32px));
+  padding: 14px;
+  overflow-y: auto;
+  display: grid;
+  gap: 11px;
+}
+
+.study10-subject-dialog-header,
+.study10-subject-total {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.study10-subject-dialog-header > div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.study10-subject-dialog-close {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+}
+
+.study10-subject-dialog-field {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.study10-subject-dialog-field input:not([type="color"]) {
+  height: 36px;
+  padding: 0 10px;
+}
+
+.study10-subject-color-field > div {
+  min-height: 38px;
+  padding: 4px 8px 4px 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.study10-subject-color-field code {
+  font-size: var(--gd-widget-text-caption);
+}
+
+@container study-widget (min-width: 940px) {
+  .study10-subject-tools {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .study10-subject-tool {
+    grid-template-columns: 7px minmax(0, 1fr);
+  }
+
+  .study10-subject-tool small {
+    grid-column: 2;
+  }
+}
+
+/* ============================================================
+   5. 실시간 기록 타이머
+   ------------------------------------------------------------
+   "실시간 기록 00:00:00"과 시작 버튼.
+   색: src/styles/themes/widgets/study.css 의 같은 이름 섹션
+   ============================================================ */
+
 .study10-timer {
   min-width: 0;
   padding: 7px 8px 7px 10px;
@@ -347,71 +611,25 @@
   letter-spacing: 0;
 }
 
-.study10-timer-button,
-.study10-add-button {
-  min-height: 30px;
-  padding: 0 10px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  font-size: var(--gd-widget-text-caption);
-  font-weight: 750;
-}
-
-/* ---------------------------------------------------------
-   4. Main workspace and shared panels
---------------------------------------------------------- */
-
-.study10-workspace {
-  min-width: 0;
-  display: grid;
-  gap: var(--study10-gap);
-  align-items: start;
-}
-
-.study10-panel {
-  min-width: 0;
-  padding: var(--study10-panel-pad);
-}
-
-.study10-panel-heading {
-  min-width: 0;
-  min-height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--study10-gap);
-}
-
-.study10-panel-heading > div {
-  min-width: 0;
-  display: flex;
-  align-items: baseline;
-  gap: var(--study10-gap-tight);
-}
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .study10-panel-heading span {
   font-size: var(--gd-widget-text-meta);
   font-weight: 780;
 }
 
-.study10-panel-heading small {
-  overflow: hidden;
-  font-size: var(--gd-widget-text-caption);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.study10-panel-actions {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
+/* ============================================================
+   6. 10분 시간표
+   ------------------------------------------------------------
+   시간 줄(06~24시)과 10분 칸, 칠한 칸, 잠금.
+   색: src/styles/themes/widgets/study.css 의 같은 이름 섹션
+   ============================================================ */
 
 /* Timeline grid
    The minute header and every hour row share the same seven columns. */
+
 .study10-timeline-scroll {
   max-height: 430px;
   margin-top: var(--study10-gap-tight);
@@ -474,12 +692,24 @@
   transform: none;
 }
 
-/* Task and note column */
-.study10-side-stack {
-  min-width: 0;
-  display: grid;
-  gap: var(--study10-gap);
+/* ※ 이 규칙은 "2. 오늘 요약 카드" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+@media (prefers-reduced-motion: reduce) {
+  .study10-progress span,
+  .study10-subject-tool,
+  .study10-slot {
+    transition: none;
+  }
 }
+
+/* ============================================================
+   7. 할 일과 메모
+   ------------------------------------------------------------
+   과목별 할 일, 예상 시간, 오늘 메모, 예전 형식 메모.
+   색: src/styles/themes/widgets/study.css 의 같은 이름 섹션
+   ============================================================ */
 
 .study10-task-form {
   min-width: 0;
@@ -620,69 +850,17 @@
   line-height: 1.45;
 }
 
-/* ---------------------------------------------------------
-   Floating detail
-   It uses the same planner content and container queries as the widget.
---------------------------------------------------------- */
-
-.study10-floating-window .floating-window-body {
-  min-height: 0;
-  overflow: hidden;
-}
-
-.study10-detail-body {
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  padding: var(--gd-space-md, 10px);
-  overflow: auto;
-  container-type: size;
-  container-name: study-widget;
-}
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .study10-planner--detail {
   min-height: 100%;
 }
 
-/* ---------------------------------------------------------
-   Subject settings popover
-   Rendered through document.body so Dashboard and Floating Window overflow
-   cannot clip it. The transparent layer exists only to commit on outside click.
---------------------------------------------------------- */
-
-.study10-subject-dialog-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 100080;
-  padding: 16px;
-  display: grid;
-  place-items: center;
-}
-
-.study10-subject-dialog {
-  width: min(360px, calc(100vw - 32px));
-  max-height: min(520px, calc(100vh - 32px));
-  padding: 14px;
-  overflow-y: auto;
-  display: grid;
-  gap: 11px;
-}
-
-.study10-subject-dialog-header,
-.study10-subject-total {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.study10-subject-dialog-header > div {
-  min-width: 0;
-  display: grid;
-  gap: 2px;
-}
+/* ※ 이 규칙은 "4. 과목 버튼" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .study10-subject-dialog-header span,
 .study10-subject-dialog-field > span,
@@ -696,14 +874,6 @@
   font-size: var(--gd-widget-text-input);
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.study10-subject-dialog-close {
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  display: inline-grid;
-  place-items: center;
 }
 
 .study10-subject-dialog-close svg {
@@ -721,35 +891,16 @@
   font-variant-numeric: tabular-nums;
 }
 
-.study10-subject-dialog-field {
-  min-width: 0;
-  display: grid;
-  gap: 5px;
-}
-
 .study10-subject-dialog-field input:not([type="color"]),
 .study10-subject-dialog-field textarea {
   width: 100%;
   min-width: 0;
 }
 
-.study10-subject-dialog-field input:not([type="color"]) {
-  height: 36px;
-  padding: 0 10px;
-}
-
 .study10-subject-dialog-field textarea {
   min-height: 88px;
   padding: 9px 10px;
   resize: vertical;
-}
-
-.study10-subject-color-field > div {
-  min-height: 38px;
-  padding: 4px 8px 4px 5px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
 
 .study10-subject-color-field input[type="color"] {
@@ -759,48 +910,10 @@
   cursor: pointer;
 }
 
-.study10-subject-color-field code {
-  font-size: var(--gd-widget-text-caption);
-}
-
 .study10-subject-dialog-apply {
   min-height: 38px;
   font-size: var(--gd-widget-text-caption);
   font-weight: 800;
-}
-
-/* ---------------------------------------------------------
-   Container-responsive layouts
-   Breakpoints follow the widget/window itself, never the browser viewport.
---------------------------------------------------------- */
-
-@container study-widget (min-width: 720px) {
-  .study10-control-band {
-    grid-template-columns: minmax(0, 1fr) 178px;
-    align-items: stretch;
-  }
-
-  .study10-workspace {
-    grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.9fr);
-  }
-
-  .study10-timer {
-    align-self: stretch;
-  }
-}
-
-@container study-widget (min-width: 940px) {
-  .study10-subject-tools {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .study10-subject-tool {
-    grid-template-columns: 7px minmax(0, 1fr);
-  }
-
-  .study10-subject-tool small {
-    grid-column: 2;
-  }
 }
 
 @container study-widget (max-width: 560px) {
@@ -854,6 +967,10 @@
     padding: 9px;
   }
 }
+
+/* ※ 이 규칙은 "2. 오늘 요약 카드" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 @container study-widget (max-width: 390px) {
   .study10-summary {
@@ -955,24 +1072,12 @@
   }
 }
 
+/* ※ 이 규칙은 "6. 10분 시간표" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 @container study-widget (max-height: 390px) {
   .study10-timeline-scroll {
     max-height: 180px;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .study10-progress span,
-  .study10-subject-tool,
-  .study10-slot {
-    transition: none;
-  }
-}
-
-/* Study Planner regions follow the shared vertical section token. The planner
-   keeps its own inner structure in this file instead of the global override layer. */
-.dashboard-grid-item .study10-planner--widget { gap: 0 !important; }
-.dashboard-grid-item .study10-planner--widget > * { margin-block: 0 !important; }
-.dashboard-grid-item .study10-planner--widget > * + * {
-  margin-top: var(--gd-widget-section-margin-y) !important;
 }

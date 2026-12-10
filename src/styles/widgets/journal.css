@@ -1,37 +1,43 @@
-/* ============================================================================
- * GLASSDAY / DAILY JOURNAL — ALL THEMES
- * 파일: src/styles/widgets/journal.css
- * ============================================================================
- *
- * [화면 연결]
- * App.tsx → MobileDashboard.tsx 또는 DashboardGrid.tsx
- *         → WidgetSlot.tsx → DailyJournalWidget.tsx → GlassCard.tsx
- *
- * DailyJournalWidget.tsx의 실제 구조:
- * .daily-journal-widget (GlassCard: 제목·아이콘·날짜 선택)
- *   └─ .widget-frame__body
- *       └─ .journal-content
- *           ├─ .journal-summary-row (Progress / Tasks / Clips / Condition)
- *           └─ .journal-main-scroll (Today, Tomorrow, Memo, Clips 등)
- *
- * [다른 파일의 책임]
- * - widget-frame/widget-frame.css: 모든 데스크톱 위젯의 공통 프레임
- * - themes/*.css: 테마별 표면·테두리·버튼 토큰
- * - themes/mac-core.css: Mac Core 전체의 재질과 타이포그래피
- * - themes/pixel.css: Pixel Desk의 PC 창 스타일
- * - responsive/mobile-app.css: 휴대폰 헤더·날짜 컨트롤 배치
- * - themes/pixel.css: Pixel Desk의 공통 Win95 외형
- *
- * [핵심 원칙]
- * 1. Mac/Pixel/Pastel/Glass/Aurora/Retro 모두 같은 JSX와 레이아웃 사용.
- * 2. 콘텐츠의 색을 테마 이름별로 하드코딩하지 않고 공통 변수를 사용.
- * 3. 실제 위젯 너비를 @container로 감지. 브라우저 너비만으로 판단하지 않음.
- * 4. 요약은 위쪽에 유지하고 긴 항목 목록만 내부 스크롤.
- * 5. 새 wrapper, 가짜 제목줄(::before), 중첩된 장식 패널을 추가하지 않음.
- * 6. 화면별로 중복되어 있던 !important 및 상충하는 1/2/4열 규칙 정리.
- * ============================================================================ */
+/* ============================================================
+   Daily Journal 위젯 — 배치 (widgets/journal.css)
+   ============================================================
+   무엇을 담나
+     하루 기록 위젯. 날짜 이동, 진행 요약, 컨디션 점수, 오늘·내일 할 일, 회사 기록, 클립 보관함으로
+     이루어진다.
+     이 파일은 위젯 "내용물"의 크기·간격·정렬·글자 크기 단계만 담는다.
+     색은 여기 두지 않는다. 위젯 바깥 틀(제목줄, 바깥 여백)도 여기 두지 않는다.
+
+   함께 보는 파일
+     - 색·배경·테두리: src/styles/themes/widgets/journal.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/DailyJournalWidget.tsx
+     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-frame.css
+     - 글자 크기 단계(--gd-widget-text-*) / 간격(--gd-sp-*): src/styles/foundation/layout-tokens.css,
+       src/styles/foundation/design-tokens.css
+
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다.
+     - "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - @container / @media 블록은 위젯 폭·화면 폭이 좁을 때만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
+
+   목차
+      1. 위젯 뼈대
+      2. 날짜 이동
+      3. 요약과 컨디션 점수
+      4. 기록 섹션 공통
+      5. 할 일 목록
+      6. 클립과 보관함
+   ============================================================ */
+
+/* ============================================================
+   1. 위젯 뼈대
+   ------------------------------------------------------------
+   위젯 본문 격자와 스크롤 영역.
+   색: src/styles/themes/widgets/journal.css 의 같은 이름 섹션
+   ============================================================ */
 
 /* 01. Journal 전용 설정값. Figma에서도 같은 토큰으로 매핑 가능. */
+
 .daily-journal-widget {
   --journal-gap: 8px;
   --journal-panel-shadow: var(--gd-widget-panel-shadow, none);
@@ -47,6 +53,7 @@
 
 /* 02. GlassCard 공통 본문 안에서 Journal만 자체 스크롤을 갖는다.
  * 다른 위젯의 .widget-frame__body에는 영향 없음. */
+
 .daily-journal-widget > .widget-frame__body {
   display: grid;
   grid-template-rows: minmax(0, 1fr);
@@ -56,6 +63,7 @@
 }
 
 /* 03. 화면의 두 영역: 위 요약(고정) / 아래 목록(스크롤). */
+
 .journal-content {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
@@ -77,9 +85,17 @@
   -webkit-overflow-scrolling: touch;
 }
 
+/* ============================================================
+   2. 날짜 이동
+   ------------------------------------------------------------
+   제목줄 옆 ← 날짜 → 이동 버튼과 날짜 입력칸.
+   색: src/styles/themes/widgets/journal.css 의 같은 이름 섹션
+   ============================================================ */
+
 /* 04. 날짜 이동 버튼은 GlassCard의 actions에 렌더링된다.
  * DailyJournalWidget.tsx → Previous / date input / Next.
  * 헤더에서의 줄바꿈은 공통 GlassCard와 mobile.css가 담당한다. */
+
 .journal-date-nav {
   display: flex;
   align-items: center;
@@ -105,9 +121,17 @@
   font-weight: 700;
 }
 
+/* ============================================================
+   3. 요약과 컨디션 점수
+   ------------------------------------------------------------
+   PROGRESS · TASKS · CLIPS 요약 칸, Energy/Focus/Sleepy/Stress 점수 조절.
+   색: src/styles/themes/widgets/journal.css 의 같은 이름 섹션
+   ============================================================ */
+
 /* 05. 상단 요약: 넓은 위젯은 3개 카운터 + Condition 한 행.
  * 너비 760px 이하에서는 3개 카운터 위 / Condition 아래.
  * @container는 위젯 자체 너비 기준이므로 PC Grid 크기에도 반응한다. */
+
 .journal-summary-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 0.7fr)) minmax(280px, 1.9fr);
@@ -140,6 +164,7 @@
 
 /* 06. Condition: 별도의 큰 카드 안에 다시 작은 카드를 중첩하지 않는다.
  * 자식 4개 점수 카드만 패널로 유지해 불필요한 이중 테두리를 방지한다. */
+
 .journal-score-strip-card {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
@@ -203,8 +228,24 @@
   font-weight: 800;
 }
 
+.journal-add-row input,
+.journal-clip-row input,
+.journal-mood-select {
+  height: 38px;
+  padding-inline: 9px;
+  font-size: var(--gd-widget-text-meta);
+}
+
+/* ============================================================
+   4. 기록 섹션 공통
+   ------------------------------------------------------------
+   Today Tasks · Tomorrow · Condition · Work Log 각 섹션의 틀과 제목.
+   색: src/styles/themes/widgets/journal.css 의 같은 이름 섹션
+   ============================================================ */
+
 /* 07. 오늘/내일 할 일, 메모, 취업 기록, 클립, 태그 목록의 섹션.
  * DailyJournalWidget.tsx의 .journal-main-scroll > section들이 대상. */
+
 .journal-section {
   min-width: 0;
   padding: 10px;
@@ -223,6 +264,7 @@
 
 /* 08. 새 항목 입력: 입력창+추가 버튼을 한 줄로 유지.
  * 좁은 화면에서도 전체 폭 버튼을 다음 줄로 내리지 않는다. */
+
 .journal-add-row,
 .journal-clip-row {
   display: grid;
@@ -232,25 +274,12 @@
   margin-bottom: 8px;
 }
 
-/* 클립 추가 영역은 액션 버튼에 조금 더 넓은 폭이 필요하다. */
-.journal-clip-row {
-  grid-template-columns: minmax(0, 1fr) 86px;
-}
-
 .journal-add-row input,
 .journal-clip-row input,
 .journal-mood-select,
 .journal-section textarea {
   width: 100%;
   min-width: 0;
-}
-
-.journal-add-row input,
-.journal-clip-row input,
-.journal-mood-select {
-  height: 38px;
-  padding-inline: 9px;
-  font-size: var(--gd-widget-text-meta);
 }
 
 .journal-add-row button,
@@ -271,14 +300,27 @@
   line-height: 1.6;
 }
 
-/* 09. 할 일·클립·라이브러리 목록. 선택·삭제 상태는 TSX가 결정한다. */
-.journal-task-list,
-.journal-clip-list,
-.journal-library-list {
-  display: grid;
-  gap: 6px;
-  min-width: 0;
+/* 10. 태그·빈 상태. 해시태그 색은 테마의 primary를 따른다. */
+
+.journal-tag-tools,
+.journal-hashtag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
 }
+
+.journal-empty-box {
+  padding: 10px;
+  font-size: var(--gd-widget-text-meta);
+}
+
+/* ============================================================
+   5. 할 일 목록
+   ------------------------------------------------------------
+   할 일 입력칸, 할 일 한 줄과 체크.
+   색: src/styles/themes/widgets/journal.css 의 같은 이름 섹션
+   ============================================================ */
 
 .journal-task-item {
   display: grid;
@@ -290,6 +332,7 @@
 }
 
 .journal-task-item.is-done { opacity: 0.56; }
+
 .journal-task-item.is-done input { text-decoration: line-through; }
 
 .journal-task-check,
@@ -301,7 +344,9 @@
   height: 18px;
   padding: 0;
 }
+
 .journal-task-delete-select { justify-self: end; }
+
 .journal-task-delete-select::before {
   content: "";
   width: 6px;
@@ -321,6 +366,29 @@
   font-size: var(--gd-widget-text-meta);
 }
 
+/* ============================================================
+   6. 클립과 보관함
+   ------------------------------------------------------------
+   저장한 링크·메모 클립, 지난 기록 보관함.
+   색: src/styles/themes/widgets/journal.css 의 같은 이름 섹션
+   ============================================================ */
+
+/* 클립 추가 영역은 액션 버튼에 조금 더 넓은 폭이 필요하다. */
+
+.journal-clip-row {
+  grid-template-columns: minmax(0, 1fr) 86px;
+}
+
+/* 09. 할 일·클립·라이브러리 목록. 선택·삭제 상태는 TSX가 결정한다. */
+
+.journal-task-list,
+.journal-clip-list,
+.journal-library-list {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
 .journal-clip-item,
 .journal-library-item {
   display: flex;
@@ -332,7 +400,9 @@
 }
 
 .journal-clip-item > div { min-width: 0; }
+
 .journal-clip-item strong { display: block; font-size: var(--gd-widget-text-caption); }
+
 .journal-clip-item span {
   display: block;
   margin-top: 3px;
@@ -341,6 +411,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
 .journal-clip-item button {
   flex: 0 0 30px;
   display: grid;
@@ -351,17 +422,14 @@
 }
 
 .journal-library-list { margin-top: 8px; }
+
 .journal-library-item strong { min-width: 0; font-size: var(--gd-widget-text-caption); }
+
 .journal-library-item span { font-size: var(--gd-widget-text-caption); font-weight: 800; }
 
-/* 10. 태그·빈 상태. 해시태그 색은 테마의 primary를 따른다. */
-.journal-tag-tools,
-.journal-hashtag-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 7px;
-}
+/* ※ 이 규칙은 "4. 기록 섹션 공통" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .journal-tag-tools button,
 .journal-hashtag-row span,
@@ -373,13 +441,14 @@
   font-size: var(--gd-widget-text-caption);
   font-weight: 750;
 }
-.journal-empty-box {
-  padding: 10px;
-  font-size: var(--gd-widget-text-meta);
-}
+
+/* ※ 이 규칙은 "3. 요약과 컨디션 점수" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 /* 11. 넓은 창보다 작은 위젯: 카운터 3개 + Condition 전체 폭.
  * 여기서만 4열 → 3열 구조 전환. 기존의 중복된 860/760/680/600/560을 제거. */
+
 @container journal-widget (max-width: 760px) {
   .journal-summary-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .journal-score-strip-card {
@@ -393,6 +462,7 @@
 
 /* 12. 아주 좁은 위젯: Condition 4개를 2열로.
  * 4열 버튼이 서로 겹치지 않도록 하고 가로 스크롤은 만들지 않는다. */
+
 @container journal-widget (max-width: 350px) {
   .journal-summary-card { padding: 6px; min-height: 38px; }
   .journal-summary-card > span { font-size: var(--gd-widget-text-caption); }
@@ -406,6 +476,7 @@
 
 /* 13. 높이가 낮은 데스크톱 위젯은 요약만 압축하고
  * 본문 스크롤은 유지한다. 글씨/버튼까지 무조건 축소하지 않는다. */
+
 @container journal-widget (max-height: 430px) {
   .journal-content { gap: 5px; }
   .journal-summary-card { min-height: 36px; padding-block: 4px; }

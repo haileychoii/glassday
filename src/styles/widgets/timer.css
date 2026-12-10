@@ -1,17 +1,37 @@
 /* ============================================================
-   [Figma Mapping] Pomodoro Timer Widget + Floating Timer
-   TSX: src/components/widgets/TimerWidget.tsx
-   Frames: Mode Toggle, Progress Clock, Action Row, Completion Prompt, Settings Card.
-   Variants: Focus/Break, Running/Paused, Settings Open, Floating, Compact.
-   timer-widget container query가 작은 크기에서 불필요한 panel을 재배치한다.
-   Progress/accent color는 active Theme semantic token을 사용한다.
+   Timer 위젯 — 배치 (widgets/timer.css)
+   ============================================================
+   무엇을 담나
+     뽀모도로 타이머 위젯. Focus/Short Break/Long Break 전환, 가운데 원형 시계,
+     Start/Reset/Next 버튼으로 이루어진다.
+     이 파일은 위젯 "내용물"의 크기·간격·정렬·글자 크기 단계만 담는다.
+     색은 여기 두지 않는다. 위젯 바깥 틀(제목줄, 바깥 여백)도 여기 두지 않는다.
+
+   함께 보는 파일
+     - 색·배경·테두리: src/styles/themes/widgets/timer.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/TimerWidget.tsx (동작: timer/usePomodoroTimer.ts)
+     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-frame.css
+     - 글자 크기 단계(--gd-widget-text-*) / 간격(--gd-sp-*): src/styles/foundation/layout-tokens.css,
+       src/styles/foundation/design-tokens.css
+
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다.
+     - "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - @container / @media 블록은 위젯 폭·화면 폭이 좁을 때만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
+
+   목차
+      1. 타이머 위젯
+      2. 타이머 떠 있는 창
    ============================================================ */
-/* =========================================================
-   TIMER — FULL REPLACEMENT
-   - large centered timer ring
-   - start button always visible
-   - compact / settings / floating layouts
-========================================================= */
+
+/* ============================================================
+   1. 타이머 위젯
+   ------------------------------------------------------------
+   모드 전환 버튼, 원형 진행 링과 시계 숫자, 아래 동작 버튼 줄. (클래스가 모두 .timer-widget-* 로
+   시작한다.)
+   색: src/styles/themes/widgets/timer.css 의 같은 이름 섹션
+   ============================================================ */
 
 .timer-widget {
   width: 100%;
@@ -45,10 +65,6 @@
   overflow: hidden;
 }
 
-/* =========================================================
-   ROOT LAYOUT
-========================================================= */
-
 .timer-widget-layout {
   flex: 1 1 auto;
 
@@ -75,10 +91,6 @@
     minmax(220px, 0.85fr);
 }
 
-/* =========================================================
-   PANELS
-========================================================= */
-
 .timer-widget-main-card,
 .timer-widget-settings-card {
   width: 100%;
@@ -93,6 +105,7 @@
  * a laptop or landscape dashboard. The query follows this card's own width,
  * so a wide dashboard viewport cannot leave the timer in its desktop layout.
  * 세로 모바일에서 쓰는 타이머 구성을 위젯 폭 기준으로도 재사용한다. */
+
 @container timer-widget (max-width: 560px) {
   .timer-widget-layout:not(.is-settings-visible) > .timer-widget-main-card {
     position: relative;
@@ -240,10 +253,6 @@
   overflow-y: auto;
 }
 
-/* =========================================================
-   MODE / ACTION ROWS
-========================================================= */
-
 .timer-widget-mode-row,
 .timer-widget-action-row,
 .timer-widget-prompt-actions {
@@ -275,10 +284,6 @@
 .timer-widget-action-row {
   justify-content: center;
 }
-
-/* =========================================================
-   TIMER STAGE
-========================================================= */
 
 .timer-widget-focus-stage {
 
@@ -313,10 +318,6 @@
   appearance: none;
 }
 
-/* =========================================================
-   PROGRESS RING
-========================================================= */
-
 .timer-widget-progress-svg {
   position: absolute;
   inset: 0;
@@ -337,10 +338,6 @@
 
   transition: stroke-dashoffset 220ms ease;
 }
-
-/* =========================================================
-   CLOCK
-========================================================= */
 
 .timer-widget-clock-stack {
   position: relative;
@@ -371,9 +368,6 @@
   white-space: nowrap;
 
   line-height: 1.15;
-}
-
-.timer-widget-duration-label {
   font-size: var(--gd-widget-text-caption);
   font-weight: 850;
 }
@@ -384,10 +378,6 @@
   font-weight: 650;
   line-height: 1.45;
 }
-
-/* =========================================================
-   BUTTONS
-========================================================= */
 
 .timer-widget-mode-button,
 .timer-widget-primary,
@@ -405,10 +395,6 @@
   font-size: var(--gd-widget-text-caption);
   font-weight: 800;
 }
-
-/* =========================================================
-   SETTINGS
-========================================================= */
 
 .timer-widget-settings-title {
   font-size: var(--gd-widget-text-caption);
@@ -459,10 +445,6 @@
   font-size: var(--gd-widget-text-item);
   font-weight: 850;
 }
-
-/* =========================================================
-   TIME EDIT POPOVER
-========================================================= */
 
 .timer-widget-time-popover {
   position: absolute;
@@ -526,34 +508,11 @@
   font-weight: 850;
 }
 
-/* =========================================================
-   COMPLETION PROMPT
-========================================================= */
-
 .timer-widget-prompt {
   padding: 12px;
 
   display: grid;
   gap: 10px;
-}
-
-/* =========================================================
-   FLOATING TIMER
-========================================================= */
-
-.timer-floating-body {
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-
-  padding: 12px;
-
-  overflow: hidden;
-}
-
-.timer-floating-window {
-  resize: both;
 }
 
 .timer-widget-layout.is-floating-mode .timer-widget-clock {
@@ -563,6 +522,7 @@
 /* Floating windows fill their content track; the dashboard's 0.75fr layout
    deliberately reserves room for other content and must not leave a blank
    quarter below the floating timer controls. */
+
 .timer-floating-window .timer-widget-layout.is-floating-mode {
   grid-template-rows: minmax(0, 1fr) !important;
 }
@@ -570,6 +530,7 @@
 /* The timer can collapse to a compact clock, then progressively reveal its
    controls as the user enlarges the floating window. Container queries are
    scoped to the window, so dashboard size and layout do not affect it. */
+
 @container floating-window (max-height: 250px) {
   .timer-floating-window .floating-window-titlebar {
     height: 42px;
@@ -613,4 +574,26 @@
   .timer-floating-window .timer-widget-action-row {
     display: flex;
   }
+}
+
+/* ============================================================
+   2. 타이머 떠 있는 창
+   ------------------------------------------------------------
+   오른쪽 위 ↗ 버튼으로 연 별도 타이머 창.
+   색: src/styles/themes/widgets/timer.css 의 같은 이름 섹션
+   ============================================================ */
+
+.timer-floating-body {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  padding: 12px;
+
+  overflow: hidden;
+}
+
+.timer-floating-window {
+  resize: both;
 }

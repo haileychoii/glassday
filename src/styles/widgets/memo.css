@@ -1,23 +1,42 @@
 /* ============================================================
-   [Figma Mapping] Memo Widget + Memo Floating Window
-   TSX: src/components/widgets/MemoWidget.tsx
-   Frames: Header Actions, Memo List Panel, Workspace Title/Toolbar/Editor.
-   Variants: List Popover / Inline List / Hidden List / Window Mode / Editing.
-   Root는 container-type:size이며 Widget 자체 width/height로 presentation을 바꾼다.
-   .memo-editor가 rich text의 Scroll Container이고 paper color/font는 per-note data다.
-   Floating base는 app/floating-windows.css, theme surface는 themes/*.css와 함께 확인한다.
-   ============================================================ */
-/* =========================================================
-   MEMO
-   Unified memo stylesheet for:
-   - dashboard widget mode
-   - floating window mode
-   - note list, toolbar, editor, and memo dialogs
-========================================================= */
+   Memo 위젯 — 배치 (widgets/memo.css)
+   ============================================================
+   무엇을 담나
+     메모 라이브러리 위젯. 메모 목록, 메모 보기·편집기, 서식 도구줄, 표, 색 고르기, 메모 전용 떠 있는
+     창으로 이루어진다.
+     이 파일은 위젯 "내용물"의 크기·간격·정렬·글자 크기 단계만 담는다.
+     색은 여기 두지 않는다. 위젯 바깥 틀(제목줄, 바깥 여백)도 여기 두지 않는다.
 
-/* =========================================================
-   1. ROOT / APP LAYOUT
-   ========================================================= */
+   함께 보는 파일
+     - 색·배경·테두리: src/styles/themes/widgets/memo.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/MemoWidget.tsx
+     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-frame.css
+     - 글자 크기 단계(--gd-widget-text-*) / 간격(--gd-sp-*): src/styles/foundation/layout-tokens.css,
+       src/styles/foundation/design-tokens.css
+
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다.
+     - "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - @container / @media 블록은 위젯 폭·화면 폭이 좁을 때만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
+
+   목차
+      1. 위젯 뼈대
+      2. 메모 목록
+      3. 메모 제목과 본문 보기
+      4. 편집기와 서식 도구줄
+      5. 표
+      6. 색 고르기
+      7. 저장 상태
+      8. 메모 떠 있는 창
+   ============================================================ */
+
+/* ============================================================
+   1. 위젯 뼈대
+   ------------------------------------------------------------
+   위젯 안쪽 앱 배치(목록 + 본문 두 칸), 좁은 화면용 압축 배치.
+   색: src/styles/themes/widgets/memo.css 의 같은 이름 섹션
+   ============================================================ */
 
 .memo-widget {
   container-type: size;
@@ -47,19 +66,109 @@
   overflow: hidden;
 }
 
-/* =========================================================
-   2. WIDGET TITLE
-   Disabled because the real widget header is rendered in TSX
-   ========================================================= */
-
 .memo-app::before {
   content: none;
   display: none;
 }
 
-/* =========================================================
-   3. MEMO LIST SIDEBAR
-   ========================================================= */
+.memo-app > .memo-workspace,
+.memo-layout > .memo-workspace {
+  grid-row: 1;
+}
+
+.memo-workspace {
+  width: 100%;
+  min-width: 0;
+
+  height: 100%;
+  min-height: 0;
+
+  padding: var(--gd-widget-panel-pad);
+
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--gd-widget-section-gap-tight);
+
+  overflow: hidden;
+}
+
+.memo-workspace.is-window-mode {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+.memo-app > .memo-workspace,
+.memo-layout > .memo-workspace {
+  grid-column: 1;
+}
+
+.memo-floating-body > .memo-workspace {
+  grid-column: 3;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.memo-floating-body.is-window-list-hidden
+> .memo-workspace {
+  grid-column: 1 / -1;
+}
+
+.memo-app {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+}
+
+.memo-widget > .widget-frame__body {
+  height: auto;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.memo-widget .memo-workspace {
+  min-height: 0;
+}
+
+.memo-widget .memo-app.is-compact-list-open {
+  grid-template-columns: minmax(0, 1fr) clamp(156px, 28%, 220px) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  gap: var(--gd-sp-2);
+}
+
+.memo-widget .memo-app.is-compact-list-open > .memo-workspace {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+}
+
+.memo-widget .memo-compact-toggle.is-inline-visible {
+  display: none !important;
+}
+
+/* Widget paper viewport
+   This single inset controls the visible breathing room below the memo paper.
+   메모 종이가 위젯 테두리에 붙어 잘린 것처럼 보일 때 이 값만 조절하면 된다. */
+
+.memo-widget {
+  --memo-widget-paper-bottom-inset: 6px;
+}
+
+.memo-widget .memo-app.is-inline-list-open > .memo-workspace {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+}
+
+/* ============================================================
+   2. 메모 목록
+   ------------------------------------------------------------
+   왼쪽(또는 위) 메모 목록, 목록 머리줄, 작은 미리보기.
+   색: src/styles/themes/widgets/memo.css 의 같은 이름 섹션
+   ============================================================ */
 
 .memo-app > .memo-list-panel,
 .memo-layout > .memo-list-panel {
@@ -84,6 +193,10 @@
   overflow-y: auto;
 }
 
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 .memo-widget-list-popover {
   position: absolute;
 
@@ -96,10 +209,6 @@
   max-width: calc(100% - 12px);
   height: min(100%, 420px);
 }
-
-/* =========================================================
-   4. LIST HEADER
-   ========================================================= */
 
 .memo-list-header {
   flex: 0 0 auto;
@@ -155,9 +264,52 @@
   transform: translateY(-1px);
 }
 
-/* =========================================================
-   5. NOTE LIST
-   ========================================================= */
+.memo-floating-body > .memo-list-panel {
+  grid-column: 1;
+}
+
+.memo-widget .memo-app.is-compact-list-open > .memo-list-panel {
+  position: relative;
+  inset: auto;
+  grid-column: 2;
+  grid-row: 1;
+  z-index: 1;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+@media (max-width: 860px) {
+  .memo-floating-body {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: minmax(130px, 28%) minmax(0, 1fr) !important;
+  }
+
+  .memo-floating-body .memo-list-panel {
+    max-height: none !important;
+  }
+
+  .memo-floating-body .memo-note-list {
+    display: grid !important;
+    grid-auto-flow: column !important;
+    grid-auto-columns: minmax(150px, 40%) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
+}
+
+/* ============================================================
+   3. 메모 제목과 본문 보기
+   ------------------------------------------------------------
+   선택한 메모의 제목, 본문 보기 화면, 태그, 이미지.
+   색: src/styles/themes/widgets/memo.css 의 같은 이름 섹션
+   ============================================================ */
 
 .memo-note-list {
   flex: 1 1 auto;
@@ -190,10 +342,6 @@
     border-color 160ms ease,
     transform 160ms ease;
 }
-
-/* =========================================================
-   6. NOTE TEXT
-   ========================================================= */
 
 .memo-note-title {
   min-width: 0;
@@ -248,43 +396,9 @@
     color 160ms ease;
 }
 
-/* =========================================================
-   7. WORKSPACE
-   ========================================================= */
-
-.memo-app > .memo-workspace,
-.memo-layout > .memo-workspace {
-  grid-row: 1;
-}
-
-.memo-workspace {
-  width: 100%;
-  min-width: 0;
-
-  height: 100%;
-  min-height: 0;
-
-  padding: var(--gd-widget-panel-pad);
-
-  display: flex;
-  flex-direction: column;
-
-  gap: var(--gd-widget-section-gap-tight);
-
-  overflow: hidden;
-}
-
-.memo-workspace.is-window-mode {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-
-  overflow: hidden;
-}
-
-/* =========================================================
-   8. WORKSPACE HEADER
-   ========================================================= */
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .memo-workspace-header {
   flex: 0 0 auto;
@@ -306,10 +420,6 @@
 
   gap: var(--gd-sp-2);
 }
-
-/* =========================================================
-   9. TITLE
-   ========================================================= */
 
 .memo-title-input,
 .memo-title-view {
@@ -336,9 +446,12 @@
   text-overflow: ellipsis;
 }
 
-/* =========================================================
-   10. TOOLBAR
-   ========================================================= */
+/* ============================================================
+   4. 편집기와 서식 도구줄
+   ------------------------------------------------------------
+   본문 편집 영역, 굵게·목록 같은 서식 버튼, 글꼴·크기 선택.
+   색: src/styles/themes/widgets/memo.css 의 같은 이름 섹션
+   ============================================================ */
 
 .memo-toolbar,
 .memo-editor-toolbar {
@@ -395,6 +508,52 @@
   transform: none;
 }
 
+.memo-editor-locked {
+  cursor: default;
+}
+
+.memo-editor:empty::before {
+  content: attr(data-placeholder);
+
+  pointer-events: none;
+}
+
+.memo-editor table {
+  width: 100%;
+
+  margin: var(--gd-sp-2) 0;
+}
+
+.memo-editor td,
+.memo-editor th {
+  min-width: 60px;
+
+  padding: var(--gd-sp-2) var(--gd-sp-2);
+}
+
+.memo-editor ul,
+.memo-editor ol {
+  padding-left: var(--gd-sp-6);
+}
+
+.memo-editor img[data-memo-image="true"],
+.memo-window-editor img[data-memo-image="true"] {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 520px;
+  margin: var(--gd-sp-2) 0;
+  display: block;
+  object-fit: contain;
+}
+
+/* ============================================================
+   5. 표
+   ------------------------------------------------------------
+   메모 안에 넣은 표의 칸과 머리줄.
+   색: src/styles/themes/widgets/memo.css 의 같은 이름 섹션
+   ============================================================ */
+
 .memo-table-tool {
   width: auto;
 
@@ -406,9 +565,12 @@
   font-weight: 800;
 }
 
-/* =========================================================
-   11. COLOR AREA
-   ========================================================= */
+/* ============================================================
+   6. 색 고르기
+   ------------------------------------------------------------
+   메모 색 칩과 색 견본.
+   색: src/styles/themes/widgets/memo.css 의 같은 이름 섹션
+   ============================================================ */
 
 .memo-color-area {
   flex: 0 0 auto;
@@ -475,9 +637,9 @@
   min-width: 16px;
 }
 
-/* =========================================================
-   12. EDITOR SHELL
-   ========================================================= */
+/* ※ 이 규칙은 "4. 편집기와 서식 도구줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .memo-editor-shell {
   flex: 1 1 auto;
@@ -510,10 +672,6 @@
   font-size: var(--gd-widget-text-caption);
   font-weight: 750;
 }
-
-/* =========================================================
-   13. EDITOR
-   ========================================================= */
 
 .memo-editor,
 .memo-window-editor,
@@ -552,41 +710,9 @@
   word-break: break-word;
 }
 
-.memo-editor-locked {
-  cursor: default;
-}
-
-.memo-editor:empty::before {
-  content: attr(data-placeholder);
-
-  pointer-events: none;
-}
-
-/* =========================================================
-   14. EDITOR CONTENT
-   ========================================================= */
-
-.memo-editor table {
-  width: 100%;
-
-  margin: var(--gd-sp-2) 0;
-}
-
-.memo-editor td,
-.memo-editor th {
-  min-width: 60px;
-
-  padding: var(--gd-sp-2) var(--gd-sp-2);
-}
-
-.memo-editor ul,
-.memo-editor ol {
-  padding-left: var(--gd-sp-6);
-}
-
-/* =========================================================
-   15. TAG TOOLS
-   ========================================================= */
+/* ※ 이 규칙은 "3. 메모 제목과 본문 보기" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .memo-tag-tools,
 .memo-tag-library {
@@ -625,9 +751,9 @@
   overflow-y: auto;
 }
 
-/* =========================================================
-   16. TABLE CONTEXT MENU
-   ========================================================= */
+/* ※ 이 규칙은 "5. 표" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .memo-table-context-menu {
   position: fixed;
@@ -665,9 +791,179 @@
   margin: var(--gd-sp-1) var(--gd-sp-half);
 }
 
-/* =========================================================
-   17. SAVE DIALOG
-   ========================================================= */
+/* ※ 이 규칙은 "4. 편집기와 서식 도구줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.memo-widget .memo-editor-shell {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+/* ※ 이 규칙은 "3. 메모 제목과 본문 보기" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.memo-widget .memo-title-input,
+.memo-widget .memo-title-view,
+.memo-widget .memo-toolbar,
+.memo-widget .memo-editor {
+  width: 100%;
+  max-width: 860px;
+}
+
+@container memo-widget (max-width: 760px) {
+  .memo-widget .memo-app.is-compact-list-open {
+    grid-template-columns: minmax(0, 1fr) clamp(150px, 34%, 210px) !important;
+  }
+
+  .memo-widget .memo-list-panel {
+    padding: var(--gd-sp-3) var(--gd-sp-2);
+  }
+
+  .memo-widget .memo-note-item {
+    min-height: 52px;
+    padding: var(--gd-sp-2);
+    gap: var(--gd-sp-2);
+  }
+
+  .memo-widget .memo-note-preview {
+    display: none;
+  }
+
+  .memo-widget .memo-toolbar {
+    gap: var(--gd-sp-2);
+  }
+
+  .memo-widget .memo-select {
+    max-width: 118px;
+  }
+}
+
+/* ※ 이 규칙은 "2. 메모 목록" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+@container memo-widget (max-width: 560px) {
+  .memo-widget .memo-compact-toggle,
+  .memo-widget .memo-list-close {
+    display: inline-flex;
+  }
+
+  .memo-widget .memo-app {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+  }
+
+  .memo-widget .memo-list-panel {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    bottom: auto;
+    width: min(236px, calc(100% - 12px));
+    max-width: calc(100% - 12px);
+    height: min(330px, calc(100% - 12px));
+    max-height: calc(100% - 12px);
+    padding: var(--gd-sp-3) var(--gd-sp-2);
+    transform: translateX(calc(-100% - 12px));
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  .memo-widget .memo-app.is-compact-list-open > .memo-list-panel {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: auto;
+    bottom: auto;
+    grid-column: 1;
+    grid-row: 1;
+    width: min(236px, calc(100% - 12px));
+    max-width: calc(100% - 12px);
+    height: min(330px, calc(100% - 12px));
+    max-height: calc(100% - 12px);
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 30;
+  }
+
+  .memo-widget .memo-app.is-compact-list-open .memo-list-panel {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .memo-widget .memo-note-list {
+    display: flex;
+    flex-direction: column;
+    grid-auto-flow: initial;
+    grid-auto-columns: initial;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .memo-widget .memo-workspace {
+    grid-row: 1 !important;
+    grid-column: 1 !important;
+  }
+}
+
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.memo-widget .memo-app.is-inline-list-open {
+  grid-template-columns:
+    clamp(164px, 28cqw, 226px)
+    minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  gap: clamp(6px, 1.1cqw, 10px);
+}
+
+/* ※ 이 규칙은 "2. 메모 목록" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.memo-widget .memo-app.is-inline-list-open > .memo-list-panel {
+  position: relative;
+  inset: auto;
+  grid-column: 1;
+  grid-row: 1;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ※ 이 규칙은 "4. 편집기와 서식 도구줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.memo-widget .memo-title-input,
+.memo-widget .memo-title-view,
+.memo-widget .memo-toolbar,
+.memo-widget .memo-editor-toolbar,
+.memo-widget .memo-editor {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+/* ============================================================
+   7. 저장 상태
+   ------------------------------------------------------------
+   "저장됨" 같은 저장 상태 표시.
+   색: src/styles/themes/widgets/memo.css 의 같은 이름 섹션
+   ============================================================ */
 
 .memo-save-backdrop {
   position: fixed;
@@ -734,19 +1030,12 @@
   transform: translateY(-1px);
 }
 
-/* =========================================================
-   18. WORKSPACE FILL
-   Widget mode uses a full-width editor with the list as a popup.
-   ========================================================= */
-
-.memo-app > .memo-workspace,
-.memo-layout > .memo-workspace {
-  grid-column: 1;
-}
-
-/* =========================================================
-   19. FLOATING WINDOW LAYER
-   ========================================================= */
+/* ============================================================
+   8. 메모 떠 있는 창
+   ------------------------------------------------------------
+   메모를 크게 펼친 별도 창: 제목줄, 창 본문.
+   색: src/styles/themes/widgets/memo.css 의 같은 이름 섹션
+   ============================================================ */
 
 .memo-window-backdrop {
   display: contents !important;
@@ -763,10 +1052,6 @@
 
   pointer-events: none;
 }
-
-/* =========================================================
-   20. FLOATING WINDOW
-   ========================================================= */
 
 .memo-window,
 .memo-floating-window {
@@ -789,10 +1074,6 @@
   overflow: hidden;
 }
 
-/* =========================================================
-   21. FLOATING WINDOW TITLEBAR
-   ========================================================= */
-
 .memo-window-titlebar,
 .memo-floating-window-titlebar {
   height: 68px;
@@ -812,10 +1093,6 @@
 .memo-floating-window-titlebar button {
   cursor: pointer;
 }
-
-/* =========================================================
-   22. FLOATING BODY
-   ========================================================= */
 
 .memo-floating-body {
   width: 100%;
@@ -839,30 +1116,10 @@
   overflow: hidden;
 }
 
-.memo-floating-body > .memo-list-panel {
-  grid-column: 1;
-}
-
-.memo-floating-body > .memo-workspace {
-  grid-column: 3;
-
-  width: 100%;
-  min-width: 0;
-}
-
 .memo-floating-body.is-window-list-hidden {
   grid-template-columns:
     minmax(0, 1fr);
 }
-
-.memo-floating-body.is-window-list-hidden
-> .memo-workspace {
-  grid-column: 1 / -1;
-}
-
-/* =========================================================
-   23. WINDOW RESIZER
-   ========================================================= */
 
 .memo-window-resizer {
   position: relative;
@@ -887,6 +1144,10 @@
     translateX(-50%);
 }
 
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 .memo-widget-resizer {
   position: relative;
   grid-column: 2;
@@ -905,18 +1166,9 @@
   transform: translateX(-50%);
 }
 
-/* =========================================================
-   24. GLASS LIGHT
-   ========================================================= */
-
-/* =========================================================
-   25. GLASS DARK
-   ========================================================= */
-
-/* =========================================================
-   26. RESPONSIVE
-   Widget actual width based
-   ========================================================= */
+/* ※ 이 규칙은 "4. 편집기와 서식 도구줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 /* ---------- medium ---------- */
 
@@ -951,6 +1203,10 @@
     font-size: var(--gd-widget-text-copy);
   }
 }
+
+/* ※ 이 규칙은 "3. 메모 제목과 본문 보기" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 /* ---------- narrow ---------- */
 
@@ -1069,6 +1325,10 @@
   }
 }
 
+/* ※ 이 규칙은 "4. 편집기와 서식 도구줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 /* ---------- compact ---------- */
 
 @container memo-widget (max-width: 560px) {
@@ -1162,6 +1422,10 @@
   }
 }
 
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 /* ---------- very compact ---------- */
 
 @container memo-widget (max-width: 420px) {
@@ -1207,10 +1471,6 @@
     line-height: 1.55;
   }
 }
-
-/* =========================================================
-   27. FLOATING WINDOW MOBILE
-   ========================================================= */
 
 @media (max-width: 760px) {
   .memo-window,
@@ -1271,14 +1531,9 @@
   }
 }
 
-/* =========================================================
-   28. WIDGET FINAL OVERRIDES
-   ========================================================= */
-
-.memo-app {
-  grid-template-columns: minmax(0, 1fr) !important;
-  grid-template-rows: minmax(0, 1fr) !important;
-}
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 @container memo-widget (max-width: 560px) {
   .memo-widget-resizer {
@@ -1286,55 +1541,22 @@
   }
 }
 
-/* =========================================================
-   29. LATE COMPACT GUARDS
-   These rules used to live in fixes/shared-layout-and-theme-fixes.css.
-   Keep them here so memo-specific responsive behavior is readable in one file.
-   ========================================================= */
-
-.memo-widget > .widget-frame__body {
-  height: auto;
-  min-height: 0;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  overflow: hidden;
-}
-
-.memo-widget .memo-workspace {
-  min-height: 0;
-}
-
-.memo-widget .memo-editor-shell {
-  flex: 1 1 0;
-  min-height: 0;
-}
-
-.memo-widget .memo-title-input,
-.memo-widget .memo-title-view,
-.memo-widget .memo-toolbar,
-.memo-widget .memo-editor {
-  width: 100%;
-  max-width: 860px;
-}
+/* ※ 이 규칙은 "3. 메모 제목과 본문 보기" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 /* Inline memo images
    Images live inside the rich-text HTML, so the editor owns their width and
    scrolling instead of creating a second gallery surface.
    사진이 길어져도 위젯 밖으로 밀지 않고 기존 메모 편집기 안에서 스크롤됩니다. */
+
 .memo-image-input {
   display: none;
 }
 
-.memo-editor img[data-memo-image="true"],
-.memo-window-editor img[data-memo-image="true"] {
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 520px;
-  margin: var(--gd-sp-2) 0;
-  display: block;
-  object-fit: contain;
-}
+/* ※ 이 규칙은 "4. 편집기와 서식 도구줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .memo-widget .memo-editor {
   height: auto;
@@ -1343,129 +1565,6 @@
   overflow: auto;
   overscroll-behavior: contain;
   padding: clamp(10px, 2.2cqw, 18px) clamp(10px, 2.8cqw, 22px);
-}
-
-.memo-widget .memo-app.is-compact-list-open {
-  grid-template-columns: minmax(0, 1fr) clamp(156px, 28%, 220px) !important;
-  grid-template-rows: minmax(0, 1fr) !important;
-  gap: var(--gd-sp-2);
-}
-
-.memo-widget .memo-app.is-compact-list-open > .memo-workspace {
-  grid-column: 1 !important;
-  grid-row: 1 !important;
-}
-
-.memo-widget .memo-app.is-compact-list-open > .memo-list-panel {
-  position: relative;
-  inset: auto;
-  grid-column: 2;
-  grid-row: 1;
-  z-index: 1;
-  width: auto;
-  max-width: none;
-  height: 100%;
-  max-height: none;
-  transform: none;
-  opacity: 1;
-  pointer-events: auto;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
-@container memo-widget (max-width: 760px) {
-  .memo-widget .memo-app.is-compact-list-open {
-    grid-template-columns: minmax(0, 1fr) clamp(150px, 34%, 210px) !important;
-  }
-
-  .memo-widget .memo-list-panel {
-    padding: var(--gd-sp-3) var(--gd-sp-2);
-  }
-
-  .memo-widget .memo-note-item {
-    min-height: 52px;
-    padding: var(--gd-sp-2);
-    gap: var(--gd-sp-2);
-  }
-
-  .memo-widget .memo-note-preview {
-    display: none;
-  }
-
-  .memo-widget .memo-toolbar {
-    gap: var(--gd-sp-2);
-  }
-
-  .memo-widget .memo-select {
-    max-width: 118px;
-  }
-}
-
-@container memo-widget (max-width: 560px) {
-  .memo-widget .memo-compact-toggle,
-  .memo-widget .memo-list-close {
-    display: inline-flex;
-  }
-
-  .memo-widget .memo-app {
-    grid-template-columns: 1fr !important;
-    grid-template-rows: minmax(0, 1fr) !important;
-  }
-
-  .memo-widget .memo-list-panel {
-    position: absolute;
-    top: 6px;
-    left: 6px;
-    bottom: auto;
-    width: min(236px, calc(100% - 12px));
-    max-width: calc(100% - 12px);
-    height: min(330px, calc(100% - 12px));
-    max-height: calc(100% - 12px);
-    padding: var(--gd-sp-3) var(--gd-sp-2);
-    transform: translateX(calc(-100% - 12px));
-    opacity: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 30;
-  }
-
-  .memo-widget .memo-app.is-compact-list-open > .memo-list-panel {
-    position: absolute;
-    top: 6px;
-    left: 6px;
-    right: auto;
-    bottom: auto;
-    grid-column: 1;
-    grid-row: 1;
-    width: min(236px, calc(100% - 12px));
-    max-width: calc(100% - 12px);
-    height: min(330px, calc(100% - 12px));
-    max-height: calc(100% - 12px);
-    transform: translateX(0);
-    opacity: 1;
-    pointer-events: auto;
-    z-index: 30;
-  }
-
-  .memo-widget .memo-app.is-compact-list-open .memo-list-panel {
-    transform: translateX(0);
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .memo-widget .memo-note-list {
-    display: flex;
-    flex-direction: column;
-    grid-auto-flow: initial;
-    grid-auto-columns: initial;
-    overflow-y: auto;
-    overflow-x: hidden;
-  }
-
-  .memo-widget .memo-workspace {
-    grid-row: 1 !important;
-    grid-column: 1 !important;
-  }
 }
 
 @container memo-widget (max-width: 390px) {
@@ -1495,72 +1594,9 @@
   }
 }
 
-@media (max-width: 860px) {
-  .memo-floating-body {
-    grid-template-columns: 1fr !important;
-    grid-template-rows: minmax(130px, 28%) minmax(0, 1fr) !important;
-  }
-
-  .memo-floating-body .memo-list-panel {
-    max-height: none !important;
-  }
-
-  .memo-floating-body .memo-note-list {
-    display: grid !important;
-    grid-auto-flow: column !important;
-    grid-auto-columns: minmax(150px, 40%) !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-  }
-}
-
-/* =========================================================
-   30. WIDGET RESPONSIVE COMPOSITION
-   The dashboard widget uses one continuous writing surface. The memo list only
-   becomes a fixed left rail when the widget itself is wide enough; otherwise
-   the same list is a small popover over the editor.
-   ========================================================= */
-
-.memo-widget .memo-compact-toggle.is-inline-visible {
-  display: none !important;
-}
-
-/* Widget paper viewport
-   This single inset controls the visible breathing room below the memo paper.
-   메모 종이가 위젯 테두리에 붙어 잘린 것처럼 보일 때 이 값만 조절하면 된다. */
-.memo-widget {
-  --memo-widget-paper-bottom-inset: 6px;
-}
-
-.memo-widget .memo-app.is-inline-list-open {
-  grid-template-columns:
-    clamp(164px, 28cqw, 226px)
-    minmax(0, 1fr) !important;
-  grid-template-rows: minmax(0, 1fr) !important;
-  gap: clamp(6px, 1.1cqw, 10px);
-}
-
-.memo-widget .memo-app.is-inline-list-open > .memo-list-panel {
-  position: relative;
-  inset: auto;
-  grid-column: 1;
-  grid-row: 1;
-  width: auto;
-  max-width: none;
-  height: 100%;
-  max-height: none;
-  transform: none;
-  opacity: 1;
-  pointer-events: auto;
-  z-index: 1;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
-.memo-widget .memo-app.is-inline-list-open > .memo-workspace {
-  grid-column: 2 !important;
-  grid-row: 1 !important;
-}
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .memo-widget .memo-workspace {
   padding:
@@ -1570,19 +1606,17 @@
   gap: clamp(5px, 0.95cqw, 8px);
 }
 
+/* ※ 이 규칙은 "4. 편집기와 서식 도구줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 .memo-widget .memo-editor-shell {
   overflow: hidden;
 }
 
-.memo-widget .memo-title-input,
-.memo-widget .memo-title-view,
-.memo-widget .memo-toolbar,
-.memo-widget .memo-editor-toolbar,
-.memo-widget .memo-editor {
-  width: 100%;
-  max-width: none;
-  margin-inline: 0;
-}
+/* ※ 이 규칙은 "3. 메모 제목과 본문 보기" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .memo-widget .memo-title-input,
 .memo-widget .memo-title-view {
@@ -1590,6 +1624,10 @@
   min-height: clamp(24px, 3.5cqw, 28px);
   line-height: clamp(24px, 3.5cqw, 28px);
 }
+
+/* ※ 이 규칙은 "4. 편집기와 서식 도구줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .memo-widget .memo-toolbar,
 .memo-widget .memo-editor-toolbar {
@@ -1611,15 +1649,19 @@
   scrollbar-gutter: stable;
 }
 
-/* =========================================================
-   30-1. Final widget sizing contract
-   Figma: Fixed Header + Flexible Writing Surface
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
+/*
+   Widget sizing contract
+   Figma: Fixed Header + Flexible Writing Surface
    The workspace consumes every remaining row and the editor is the only
    vertical Scroll Container. This prevents the paper edge from looking cut
    off when Dashboard Grid height changes. / 위젯 높이가 달라져도 메모 종이
    자체가 잘린 듯 보이지 않고, 긴 내용만 종이 안에서 스크롤된다.
-========================================================= */
+ */
+
 .memo-widget > .widget-frame__body,
 .memo-widget .memo-app,
 .memo-widget .memo-workspace {
@@ -1635,10 +1677,18 @@
   overflow: hidden;
 }
 
+/* ※ 이 규칙은 "4. 편집기와 서식 도구줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 .memo-widget .memo-editor {
   flex: 1 1 0;
   scrollbar-gutter: stable both-edges;
 }
+
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 @container memo-widget (max-width: 560px) {
   .memo-widget .memo-widget-list-popover {
@@ -1662,10 +1712,15 @@
   }
 }
 
+/* ※ 이 규칙은 "4. 편집기와 서식 도구줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 /* Height-responsive editor density
    Short widgets keep every writing control on one compact horizontal rail,
    leaving the remaining height to the memo paper and its internal scrollbar.
    세로가 짧을 때 툴바가 여러 줄로 늘어나 편집기를 밀어내지 않게 한다. */
+
 @container memo-widget (max-height: 360px) {
   .memo-widget .memo-workspace {
     --memo-widget-paper-bottom-inset: 4px;
@@ -1727,18 +1782,6 @@
     height: 24px;
   }
 }
-
-/* =========================================================
-   31. THEME SHAPE GUARD
-   Modern themes use the shared card radius. Pixel Desk owns its square shape
-   in the final Pixel block below; the legacy Retro variant remains square.
-   ========================================================= */
-
-/* =========================================================
-   31. FLOATING WINDOW READABILITY GUARD
-   Floating memo windows should feel glassy, but the dashboard behind them
-   should not be readable through the editor surface.
-   ========================================================= */
 
 /* Pixel Desk's Memo portal is rendered outside WidgetSlot. Keep both the
  * dashboard card and the portal on the same Windows 95 surfaces; this final

@@ -1,29 +1,43 @@
 /* ============================================================
-   [Figma Mapping] Money Widget + Finance Detail
-   TSX: src/components/widgets/MoneyWidget.tsx
-   Inline Frames: Overview / Spending / Wishlist / Recurring.
-   Repeated Components: .money-detail-card, Transaction Row, Wishlist Card, Form Field.
-   Money root/container query가 Widget density를 정하고 detail body가 자체 Scroll Container다.
-   Category chart color는 moneyUtils data palette이며 Theme surface token과 구분한다.
+   Money 위젯 — 배치 (widgets/money.css)
+   ============================================================
+   무엇을 담나
+     지출 관리 위젯. Overview · Spending · Wishlist · Recurring 네 화면을 위쪽
+     아이콘 탭으로 전환한다. Money 팝아웃 창(?floatingWidget=money)도 같은 규칙을 쓴다.
+     이 파일은 위젯 "내용물"의 크기·간격·정렬·글자 크기 단계만 담는다.
+     색은 여기 두지 않는다. 위젯 바깥 틀(제목줄, 바깥 여백)도 여기 두지 않는다.
+
+   함께 보는 파일
+     - 색·배경·테두리: src/styles/themes/widgets/money.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/MoneyWidget.tsx
+     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-frame.css
+     - 글자 크기 단계(--gd-widget-text-*) / 간격(--gd-sp-*): src/styles/foundation/layout-tokens.css,
+       src/styles/foundation/design-tokens.css
+
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다.
+     - "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - @container / @media 블록은 위젯 폭·화면 폭이 좁을 때만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
+
+   목차
+      1. 위젯 뼈대와 공통 요소
+      2. 화면 전환 탭과 기간 선택
+      3. Overview: 합계와 예산
+      4. Overview: 차트
+      5. Spending: 거래 목록
+      6. 지출 입력·편집 폼
+      7. Wishlist
+      8. Recurring
    ============================================================ */
-/* =========================================================
-   MONEY WIDGET
-   Personal finance surfaces for:
-   - inline dashboard detail
-   - spending transaction database
-   - wishlist purchase flow
-   - recurring expense model
 
-   Figma-friendly naming:
-   money-detail        = widget-owned scroll body
-   money-detail-card   = repeated panels inside the widget detail
-   money-form          = shared input grid
-   money-section-tabs  = Overview / Spending / Wishlist / Recurring nav
-========================================================= */
-
-/* =========================================================
-   1. Widget root and shared primitives
-========================================================= */
+/* ============================================================
+   1. 위젯 뼈대와 공통 요소
+   ------------------------------------------------------------
+   위젯 본문 스크롤 영역, 카드 틀(.money-detail-card), 작은 제목(eyebrow), 버튼, 빈 상태,
+   전체 보기 배치.
+   색: src/styles/themes/widgets/money.css 의 같은 이름 섹션
+   ============================================================ */
 
 .money-widget {
   container-type: size;
@@ -53,6 +67,7 @@
    so the widget body owns scrolling
    and each section consumes normal full-width flow instead of reserving empty
    edit space beside the ledger. / 플로팅창을 없애고 위젯 내부에서 바로 관리한다. */
+
 .money-widget .money-detail {
   min-height: 0;
   height: 100%;
@@ -142,14 +157,92 @@
   font-weight: 700;
 }
 
-/* =========================================================
-   2. Compact dashboard widget
-   Small cards show summary, donut, top category, recent transactions.
-========================================================= */
-
 .money-detail-card {
   min-width: 0;
+  padding: var(--gd-widget-panel-pad);
+  display: grid;
+  align-content: start;
+  gap: var(--gd-widget-section-gap);
 }
+
+.money-detail {
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  container-type: size;
+  container-name: money-detail-panel;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gd-widget-section-gap);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: var(--gd-sp-half);
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding-bottom: var(--gd-sp-half);
+}
+
+.money-form,
+.money-detail-fields {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gd-widget-section-gap);
+}
+
+.money-form-wide,
+.money-submit-button {
+  grid-column: 1 / -1;
+}
+
+.money-toggle-label {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gd-space-xs);
+}
+
+/* The full-view portal needs a definite viewport-sized host: size containment
+   otherwise collapses the Money card after it leaves its dashboard slot. */
+
+.money-full-view-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482500;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.money-full-view-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.money-full-view-layer > .money-widget {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  border-radius: var(--gd-radius-widget);
+}
+
+.money-full-view-layer .money-detail { min-width: 0; }
+
+/* ============================================================
+   2. 화면 전환 탭과 기간 선택
+   ------------------------------------------------------------
+   위쪽 아이콘 탭(Overview/Spending/Wishlist/Recurring), This month · This
+   week 같은 기간 버튼.
+   색: src/styles/themes/widgets/money.css 의 같은 이름 섹션
+   ============================================================ */
 
 .money-section-heading {
   min-width: 0;
@@ -159,9 +252,200 @@
   gap: var(--gd-widget-stack-gap);
 }
 
-/* =========================================================
-   3. Donut and chart primitives
-========================================================= */
+.money-section-tabs {
+  min-width: 0;
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: var(--gd-space-xs);
+  padding-block: 0 var(--gd-sp-half);
+}
+
+.money-section-tab {
+  min-height: 34px;
+  padding: 0 var(--gd-space-lg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gd-space-xs);
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 850;
+}
+
+/* Period filter
+   The selected date range is the source for overview totals, charts, store
+   bars, and the spending ledger. / 기간 버튼 하나로 합계와 시각화, 소비 내역이
+   모두 같은 범위를 보도록 상단에 가벼운 필터를 둔다. */
+
+.money-period-control {
+  flex: 0 0 auto;
+  min-width: 0;
+  display: grid;
+  gap: var(--gd-space-xs);
+  padding: var(--gd-sp-2);
+}
+
+.money-period-buttons {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gd-space-xs);
+}
+
+.money-period-custom {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 160px));
+  gap: var(--gd-space-xs);
+}
+
+.money-period-custom label {
+  min-width: 0;
+}
+
+.money-period-custom input {
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 var(--gd-space-sm);
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 750;
+}
+
+.money-wishlist-add-card.is-collapsed .money-section-heading,
+.money-expense-add-card.is-collapsed .money-section-heading {
+  align-items: center;
+}
+
+.money-section-heading h3 {
+  margin: var(--gd-sp-half) 0 0;
+  font-size: var(--gd-widget-text-copy);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.money-section-heading p {
+  margin: var(--gd-sp-1) 0 0;
+  font-size: var(--gd-widget-text-caption);
+}
+
+/* ※ 이 규칙은 "1. 위젯 뼈대와 공통 요소" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.money-form label,
+.money-detail-fields label,
+.money-budget-editor,
+.money-purchase-dialog label {
+  min-width: 0;
+}
+
+.money-form input,
+.money-form select,
+.money-form textarea,
+.money-detail-fields input,
+.money-detail-fields select,
+.money-detail-fields textarea,
+.money-budget-editor input,
+.money-purchase-dialog input,
+.money-purchase-dialog select {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  padding: 0 var(--gd-space-md);
+  font-size: var(--gd-widget-text-meta);
+  font-weight: 750;
+}
+
+.money-form textarea,
+.money-detail-fields textarea {
+  min-height: 72px;
+  padding-block: var(--gd-space-sm);
+  resize: vertical;
+}
+
+.money-quick-add,
+.money-pill-row {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gd-space-xs);
+}
+
+.money-quick-add button,
+.money-pill {
+  min-height: 28px;
+  padding: 0 var(--gd-space-md);
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 800;
+}
+
+/* ※ 이 규칙은 "1. 위젯 뼈대와 공통 요소" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.money-toggle-label input {
+  width: 16px;
+  height: 16px;
+}
+
+.money-full-view-layer .money-section-tabs { flex-shrink: 0; }
+
+/* ============================================================
+   3. Overview: 합계와 예산
+   ------------------------------------------------------------
+   "SELECTED PERIOD" 카드: 큰 합계 숫자, 지난 기간 대비, 월 예산 입력과 사용률.
+   색: src/styles/themes/widgets/money.css 의 같은 이름 섹션
+   ============================================================ */
+
+.money-overview-grid,
+.money-spending-layout,
+.money-wishlist-layout,
+.money-recurring-layout {
+  flex: 0 0 auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  display: grid;
+  align-content: start;
+  gap: var(--gd-widget-section-gap);
+  padding-inline: var(--gd-sp-half);
+  overscroll-behavior: contain;
+  scrollbar-gutter: auto;
+}
+
+.money-overview-grid {
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+}
+
+.money-overview-hero {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.38fr);
+  align-items: center;
+}
+
+.money-overview-hero h3 {
+  margin: var(--gd-sp-half) 0 var(--gd-sp-2);
+  font-size: var(--gd-widget-text-hero);
+  font-weight: 900;
+}
+
+.money-overview-hero p {
+  margin: var(--gd-sp-2) 0 0;
+  font-size: var(--gd-widget-text-meta);
+  font-weight: 750;
+}
+
+.money-budget-editor {
+  display: grid;
+  gap: var(--gd-space-xs);
+}
+
+/* ============================================================
+   4. Overview: 차트
+   ------------------------------------------------------------
+   카테고리 도넛 차트와 범례, 가게별 막대.
+   색: src/styles/themes/widgets/money.css 의 같은 이름 섹션
+   ============================================================ */
 
 .money-donut {
   width: 132px;
@@ -289,78 +573,9 @@
   height: 100%;
 }
 
-/* =========================================================
-   4. Inline detail layout
-   Money used to rely on a floating detail shell. The widget now owns its
-   complete detail surface, so scrolling and responsive behavior live here.
-   / Money는 별도 플로팅창 없이 기본 위젯 본문에서 전체 내용을 보여준다.
-========================================================= */
-
-.money-detail {
-  height: 100%;
-  max-height: 100%;
-  min-height: 0;
-  container-type: size;
-  container-name: money-detail-panel;
-  display: flex;
-  flex-direction: column;
-  gap: var(--gd-widget-section-gap);
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding-right: var(--gd-sp-half);
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
-  padding-bottom: var(--gd-sp-half);
-}
-
-.money-section-tabs {
-  min-width: 0;
-  display: flex;
-  flex: 0 0 auto;
-  flex-wrap: wrap;
-  gap: var(--gd-space-xs);
-  padding-block: 0 var(--gd-sp-half);
-}
-
-.money-section-tab {
-  min-height: 34px;
-  padding: 0 var(--gd-space-lg);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--gd-space-xs);
-  font-size: var(--gd-widget-text-caption);
-  font-weight: 850;
-}
-
-/* Period filter
-   The selected date range is the source for overview totals, charts, store
-   bars, and the spending ledger. / 기간 버튼 하나로 합계와 시각화, 소비 내역이
-   모두 같은 범위를 보도록 상단에 가벼운 필터를 둔다. */
-.money-period-control {
-  flex: 0 0 auto;
-  min-width: 0;
-  display: grid;
-  gap: var(--gd-space-xs);
-  padding: var(--gd-sp-2);
-}
-
-.money-period-buttons {
-  min-width: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--gd-space-xs);
-}
-
-.money-period-custom {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 160px));
-  gap: var(--gd-space-xs);
-}
-
-.money-period-custom label {
-  min-width: 0;
-}
+/* ※ 이 규칙은 "2. 화면 전환 탭과 기간 선택" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .money-period-custom span {
   display: block;
@@ -369,115 +584,15 @@
   font-weight: 850;
 }
 
-.money-period-custom input {
-  width: 100%;
-  min-width: 0;
-  min-height: 32px;
-  padding: 0 var(--gd-space-sm);
-  font-size: var(--gd-widget-text-caption);
-  font-weight: 750;
-}
-
-.money-overview-grid,
-.money-spending-layout,
-.money-wishlist-layout,
-.money-recurring-layout {
-  flex: 0 0 auto;
-  min-height: 0;
-  max-height: none;
-  overflow: visible;
-  display: grid;
-  align-content: start;
-  gap: var(--gd-widget-section-gap);
-  padding-inline: var(--gd-sp-half);
-  overscroll-behavior: contain;
-  scrollbar-gutter: auto;
-}
-
-.money-overview-grid {
-  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
-}
-
-.money-spending-layout {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.money-recurring-layout {
-  grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr);
-}
-
-.money-wishlist-layout {
-  grid-template-columns: minmax(280px, 0.92fr) minmax(320px, 1.08fr);
-}
-
-.money-wishlist-add-card,
-.money-expense-add-card {
-  grid-column: 1 / -1;
-}
-
-.money-wishlist-add-card.is-collapsed,
-.money-expense-add-card.is-collapsed {
-  padding-block: var(--gd-sp-3);
-}
-
-.money-wishlist-add-card.is-collapsed .money-section-heading,
-.money-expense-add-card.is-collapsed .money-section-heading {
-  align-items: center;
-}
-
-.money-wishlist-toggle,
-.money-expense-toggle {
-  min-height: 32px;
-  white-space: nowrap;
-}
-
-.money-detail-card {
-  padding: var(--gd-widget-panel-pad);
-  display: grid;
-  align-content: start;
-  gap: var(--gd-widget-section-gap);
-}
-
-.money-section-heading h3 {
-  margin: var(--gd-sp-half) 0 0;
-  font-size: var(--gd-widget-text-copy);
-  font-weight: 900;
-  line-height: 1.2;
-}
-
-.money-section-heading p {
-  margin: var(--gd-sp-1) 0 0;
-  font-size: var(--gd-widget-text-caption);
-}
-
-.money-overview-hero {
-  grid-column: 1 / -1;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.38fr);
-  align-items: center;
-}
-
-.money-overview-hero h3 {
-  margin: var(--gd-sp-half) 0 var(--gd-sp-2);
-  font-size: var(--gd-widget-text-hero);
-  font-weight: 900;
-}
+/* ※ 이 규칙은 "3. Overview: 합계와 예산" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .money-overview-hero strong {
   display: block;
   font-size: var(--gd-widget-text-display);
   font-weight: 950;
   line-height: 1;
-}
-
-.money-overview-hero p {
-  margin: var(--gd-sp-2) 0 0;
-  font-size: var(--gd-widget-text-meta);
-  font-weight: 750;
-}
-
-.money-budget-editor {
-  display: grid;
-  gap: var(--gd-space-xs);
 }
 
 .money-budget-editor em {
@@ -503,24 +618,9 @@
   justify-self: start;
 }
 
-/* =========================================================
-   5. Forms and transaction lists
-========================================================= */
-
-.money-form,
-.money-detail-fields {
-  min-width: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gd-widget-section-gap);
-}
-
-.money-form label,
-.money-detail-fields label,
-.money-budget-editor,
-.money-purchase-dialog label {
-  min-width: 0;
-}
+/* ※ 이 규칙은 "1. 위젯 뼈대와 공통 요소" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .money-form span,
 .money-detail-fields span,
@@ -532,49 +632,15 @@
   font-weight: 850;
 }
 
-.money-form input,
-.money-form select,
-.money-form textarea,
-.money-detail-fields input,
-.money-detail-fields select,
-.money-detail-fields textarea,
-.money-budget-editor input,
-.money-purchase-dialog input,
-.money-purchase-dialog select {
-  width: 100%;
-  min-width: 0;
-  min-height: 34px;
-  padding: 0 var(--gd-space-md);
-  font-size: var(--gd-widget-text-meta);
-  font-weight: 750;
-}
+/* ============================================================
+   5. Spending: 거래 목록
+   ------------------------------------------------------------
+   날짜별 거래 한 줄: 제목, 카테고리·가게, 금액, 해시태그.
+   색: src/styles/themes/widgets/money.css 의 같은 이름 섹션
+   ============================================================ */
 
-.money-form textarea,
-.money-detail-fields textarea {
-  min-height: 72px;
-  padding-block: var(--gd-space-sm);
-  resize: vertical;
-}
-
-.money-form-wide,
-.money-submit-button {
-  grid-column: 1 / -1;
-}
-
-.money-quick-add,
-.money-pill-row {
-  min-width: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--gd-space-xs);
-}
-
-.money-quick-add button,
-.money-pill {
-  min-height: 28px;
-  padding: 0 var(--gd-space-md);
-  font-size: var(--gd-widget-text-caption);
-  font-weight: 800;
+.money-spending-layout {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .money-list-card {
@@ -693,6 +759,70 @@
   white-space: nowrap;
 }
 
+@container money-widget (max-width: 420px) {
+
+  .money-transaction-row {
+    min-height: 40px;
+    grid-template-columns: 6px minmax(0, 1fr);
+  }
+
+  .money-transaction-side {
+    grid-column: 2;
+    justify-content: space-between;
+  }
+}
+
+/* ※ 이 규칙은 "4. Overview: 차트" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+@container money-widget (max-height: 360px) {
+
+  .money-donut-center {
+    inset: 18px;
+  }
+
+  .money-donut-center span {
+    display: none;
+  }
+
+  .money-category-row {
+    min-height: 28px;
+    grid-template-columns: 8px minmax(0, 1fr) auto;
+  }
+
+  .money-category-row em {
+    display: none;
+  }
+
+  .money-transaction-row {
+    min-height: 34px;
+  }
+}
+
+/* ============================================================
+   6. 지출 입력·편집 폼
+   ------------------------------------------------------------
+   지출 추가·수정 폼과 사진 첨부.
+   색: src/styles/themes/widgets/money.css 의 같은 이름 섹션
+   ============================================================ */
+
+.money-wishlist-add-card,
+.money-expense-add-card {
+  grid-column: 1 / -1;
+}
+
+.money-wishlist-add-card.is-collapsed,
+.money-expense-add-card.is-collapsed {
+  padding-block: var(--gd-sp-3);
+}
+
+.money-wishlist-toggle,
+.money-expense-toggle {
+  min-height: 32px;
+  white-space: nowrap;
+}
+
 .money-expense-editor-form {
   padding: var(--gd-sp-4);
   display: grid;
@@ -712,9 +842,42 @@
   gap: var(--gd-space-xs);
 }
 
-/* =========================================================
-   6. Wishlist and purchase dialog
-========================================================= */
+.money-wishlist-image,
+.money-image-empty {
+  display: grid;
+  place-items: center;
+}
+
+.money-wishlist-image img,
+.money-image-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.money-image-gallery {
+  min-height: 92px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gd-space-xs);
+}
+
+.money-image-gallery img,
+.money-image-empty {
+  aspect-ratio: 1.25;
+  min-height: 78px;
+}
+
+/* ============================================================
+   7. Wishlist
+   ------------------------------------------------------------
+   사고 싶은 것 목록: 우선순위 별점, 구매 표시.
+   색: src/styles/themes/widgets/money.css 의 같은 이름 섹션
+   ============================================================ */
+
+.money-wishlist-layout {
+  grid-template-columns: minmax(280px, 0.92fr) minmax(320px, 1.08fr);
+}
 
 .money-wishlist-list,
 .money-recurring-list {
@@ -732,23 +895,10 @@
   text-align: left;
 }
 
-.money-wishlist-image,
-.money-image-empty {
-  display: grid;
-  place-items: center;
-}
-
 .money-wishlist-image {
   width: 48px;
   height: 48px;
   overflow: hidden;
-}
-
-.money-wishlist-image img,
-.money-image-gallery img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .money-wishlist-copy {
@@ -778,19 +928,6 @@
   letter-spacing: 0;
 }
 
-.money-image-gallery {
-  min-height: 92px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gd-space-xs);
-}
-
-.money-image-gallery img,
-.money-image-empty {
-  aspect-ratio: 1.25;
-  min-height: 78px;
-}
-
 .money-wishlist-actions {
   display: flex;
   flex-wrap: wrap;
@@ -813,9 +950,16 @@
   gap: var(--gd-widget-section-gap);
 }
 
-/* =========================================================
-   7. Recurring rows
-========================================================= */
+/* ============================================================
+   8. Recurring
+   ------------------------------------------------------------
+   매달 나가는 고정 지출 목록.
+   색: src/styles/themes/widgets/money.css 의 같은 이름 섹션
+   ============================================================ */
+
+.money-recurring-layout {
+  grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr);
+}
 
 .money-recurring-row {
   min-width: 0;
@@ -850,63 +994,14 @@
   font-size: var(--gd-widget-text-caption);
 }
 
-.money-toggle-label {
-  min-height: 34px;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--gd-space-xs);
-}
-
-.money-toggle-label input {
-  width: 16px;
-  height: 16px;
-}
-
-/* =========================================================
-   8. Container responsive behavior
-   Reacts to Money widget width, not browser viewport.
-========================================================= */
-
-@container money-widget (max-width: 420px) {
-
-  .money-transaction-row {
-    min-height: 40px;
-    grid-template-columns: 6px minmax(0, 1fr);
-  }
-
-  .money-transaction-side {
-    grid-column: 2;
-    justify-content: space-between;
-  }
-}
-
-@container money-widget (max-height: 360px) {
-
-  .money-donut-center {
-    inset: 18px;
-  }
-
-  .money-donut-center span {
-    display: none;
-  }
-
-  .money-category-row {
-    min-height: 28px;
-    grid-template-columns: 8px minmax(0, 1fr) auto;
-  }
-
-  .money-category-row em {
-    display: none;
-  }
-
-  .money-transaction-row {
-    min-height: 34px;
-  }
-}
+/* ※ 이 규칙은 "3. Overview: 합계와 예산" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 /* Inline detail responsive rules use the widget-owned detail container. This
    keeps Money usable when only the widget cell changes size, preventing empty
    side gutters or overlapping forms. / 위젯 내부 크기 기준으로 반응형 처리한다. */
+
 @container money-detail-panel (max-width: 820px) {
   .money-overview-grid,
   .money-spending-layout,
@@ -924,6 +1019,10 @@
     width: min(148px, 100%);
   }
 }
+
+/* ※ 이 규칙은 "4. Overview: 차트" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 @container money-detail-panel (max-width: 560px) {
   .money-detail {
@@ -1005,6 +1104,10 @@
   }
 }
 
+/* ※ 이 규칙은 "3. Overview: 합계와 예산" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 @container money-detail-panel (max-height: 460px) {
   .money-detail {
     gap: var(--gd-sp-2);
@@ -1051,6 +1154,10 @@
   }
 }
 
+/* ※ 이 규칙은 "1. 위젯 뼈대와 공통 요소" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 @container money-detail-panel (max-height: 360px) {
   .money-section-heading p,
   .money-overview-hero p,
@@ -1071,6 +1178,10 @@
     min-height: 30px;
   }
 }
+
+/* ※ 이 규칙은 "4. Overview: 차트" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 @container money-detail-panel (max-width: 430px) {
   .money-section-tab span {
@@ -1106,6 +1217,10 @@
   }
 }
 
+/* ※ 이 규칙은 "3. Overview: 합계와 예산" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 @media (max-width: 980px) {
   .money-overview-grid,
   .money-spending-layout,
@@ -1116,6 +1231,10 @@
   }
 
 }
+
+/* ※ 이 규칙은 "2. 화면 전환 탭과 기간 선택" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 @media (max-width: 680px) {
   .money-form,
@@ -1137,41 +1256,6 @@
     padding: 0;
   }
 }
-
-/* =========================================================
-   9. Theme-specific readability
-========================================================= */
-
-/* The full-view portal needs a definite viewport-sized host: size containment
-   otherwise collapses the Money card after it leaves its dashboard slot. */
-.money-full-view-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 2147482500;
-  display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
-    max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
-  overflow: hidden;
-  isolation: isolate;
-}
-.money-full-view-layer::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-.money-full-view-layer > .money-widget {
-  width: 100% !important;
-  height: 100% !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  border-radius: var(--gd-radius-widget);
-}
-.money-full-view-layer .money-section-tabs { flex-shrink: 0; }
-.money-full-view-layer .money-detail { min-width: 0; }
 
 /* Aurora's wallpaper is dark, so muted Money metadata needs a brighter floor
    in the full-view cards and recurring transaction rows. */

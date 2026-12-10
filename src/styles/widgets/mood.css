@@ -1,18 +1,37 @@
 /* ============================================================
-   [Figma Mapping] Mood Widget
-   TSX: src/components/widgets/MoodWidget.tsx
-   Frame: Vertical Metric Row list.
-   Component Set: Metric Row / score 1..5 / Read Only · Editing.
-   container-name:mood-widget 기준으로 row density를 조절하며 body가 Scroll Container다.
-   metric별 dot accent와 Widget/row surface는 theme override와 함께 적용된다.
+   Mood 위젯 — 배치 (widgets/mood.css)
+   ============================================================
+   무엇을 담나
+     컨디션 기록 위젯. Energy · Focus · Sleepiness · Stress · Appetite 다섯
+     줄을 1~5 단계로 고른다.
+     이 파일은 위젯 "내용물"의 크기·간격·정렬·글자 크기 단계만 담는다.
+     색은 여기 두지 않는다. 위젯 바깥 틀(제목줄, 바깥 여백)도 여기 두지 않는다.
+
+   함께 보는 파일
+     - 색·배경·테두리: src/styles/themes/widgets/mood.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/MoodWidget.tsx
+     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-frame.css
+     - 글자 크기 단계(--gd-widget-text-*) / 간격(--gd-sp-*): src/styles/foundation/layout-tokens.css,
+       src/styles/foundation/design-tokens.css
+
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다.
+     - "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - @container / @media 블록은 위젯 폭·화면 폭이 좁을 때만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
+
+   목차
+      1. 위젯 뼈대와 목록
+      2. 기록 한 줄
+      3. 1~5 단계 버튼
    ============================================================ */
-/* =========================================================
-   MOOD
-   Widget-local styles for:
-   - metric row spacing
-   - theme-aware active dot colors
-   - consistent label/value contrast across themes
-========================================================= */
+
+/* ============================================================
+   1. 위젯 뼈대와 목록
+   ------------------------------------------------------------
+   다섯 줄 목록과 줄 사이 간격.
+   색: src/styles/themes/widgets/mood.css 의 같은 이름 섹션
+   ============================================================ */
 
 .mood-widget .glass-card-body {
   container-type: inline-size;
@@ -28,6 +47,26 @@
   display: grid;
   gap: var(--gd-widget-stack-gap, 8px);
 }
+
+/* Wide variant: use the available width for parallel metric rows instead of
+   stretching five short rows across a mostly empty panel. */
+
+@container mood-widget (min-width: 640px) {
+  .mood-list {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+  }
+
+  .mood-reset-button {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ============================================================
+   2. 기록 한 줄
+   ------------------------------------------------------------
+   줄 틀, 항목 이름, 오른쪽 "3/5 Steady" 값, 항목별 강조색(--mood-accent).
+   색: src/styles/themes/widgets/mood.css 의 같은 이름 섹션
+   ============================================================ */
 
 .mood-row {
   min-width: 0;
@@ -89,6 +128,26 @@
   text-overflow: ellipsis;
 }
 
+/* — Pixel Desk 테마 전용 — */
+
+html[data-theme="pixel-desk"] .mood-row,
+body[data-theme="pixel-desk"] .mood-row,
+html.theme-pixel-desk .mood-row,
+body.theme-pixel-desk .mood-row,
+html.theme-pixel .mood-row,
+body.theme-pixel .mood-row {
+  padding: 5px 7px;
+  /* Pixel Desk mood rows use Win98 raised panels while keeping the metric
+     color visible. / 회색 평면 패널이 아니라 지표색이 보이는 입체 패널로 둔다. */
+}
+
+/* ============================================================
+   3. 1~5 단계 버튼
+   ------------------------------------------------------------
+   단계 버튼 줄과 선택된 단계, 초기화 버튼.
+   색: src/styles/themes/widgets/mood.css 의 같은 이름 섹션
+   ============================================================ */
+
 .mood-track {
   min-width: 0;
   display: grid;
@@ -129,16 +188,9 @@
   transition: color 140ms ease;
 }
 
-html[data-theme="pixel-desk"] .mood-row,
-body[data-theme="pixel-desk"] .mood-row,
-html.theme-pixel-desk .mood-row,
-body.theme-pixel-desk .mood-row,
-html.theme-pixel .mood-row,
-body.theme-pixel .mood-row {
-  padding: 5px 7px;
-  /* Pixel Desk mood rows use Win98 raised panels while keeping the metric
-     color visible. / 회색 평면 패널이 아니라 지표색이 보이는 입체 패널로 둔다. */
-}
+/* ※ 이 규칙은 "2. 기록 한 줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 @container mood-widget (max-width: 360px) {
   .mood-list {
@@ -167,17 +219,5 @@ body.theme-pixel .mood-row {
   .mood-dot {
     height: 22px;
     font-size: var(--gd-widget-text-caption);
-  }
-}
-
-/* Wide variant: use the available width for parallel metric rows instead of
-   stretching five short rows across a mostly empty panel. */
-@container mood-widget (min-width: 640px) {
-  .mood-list {
-    grid-template-columns: repeat(2, minmax(220px, 1fr));
-  }
-
-  .mood-reset-button {
-    grid-column: 1 / -1;
   }
 }

@@ -1,3 +1,41 @@
+/* ============================================================
+   Habit Tracker 위젯 — 배치 (widgets/habit-tracker.css)
+   ============================================================
+   무엇을 담나
+     매일 지키는 습관과 연속 기록 위젯. 오늘 달성률, 습관 목록과 체크, 습관 추가·편집 폼, 주간·히트맵
+     기록으로 이루어진다.
+     이 파일은 위젯 "내용물"의 크기·간격·정렬·글자 크기 단계만 담는다.
+     색은 여기 두지 않는다. 위젯 바깥 틀(제목줄, 바깥 여백)도 여기 두지 않는다.
+
+   함께 보는 파일
+     - 색·배경·테두리: src/styles/themes/widgets/habit-tracker.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/HabitTrackerWidget.tsx
+     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-frame.css
+     - 글자 크기 단계(--gd-widget-text-*) / 간격(--gd-sp-*): src/styles/foundation/layout-tokens.css,
+       src/styles/foundation/design-tokens.css
+
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다.
+     - "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - @container / @media 블록은 위젯 폭·화면 폭이 좁을 때만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
+
+   목차
+      1. 위젯 뼈대
+      2. 오늘 달성률
+      3. 습관 목록
+      4. 습관 추가·편집
+      5. 기록 보기
+      6. 모바일 전용 화면
+   ============================================================ */
+
+/* ============================================================
+   1. 위젯 뼈대
+   ------------------------------------------------------------
+   위젯 본문 스크롤 영역.
+   색: src/styles/themes/widgets/habit-tracker.css 의 같은 이름 섹션
+   ============================================================ */
+
 .habit-tracker-widget {
   container-name: habit-tracker;
   container-type: inline-size;
@@ -13,6 +51,22 @@
   gap: 14px;
   min-width: 0;
 }
+
+.mobile-layout .habit-tracker__content {
+  display: none;
+}
+
+.mobile-layout .habit-tracker-widget > .widget-frame__body {
+  /* Keep the weekly tracker visible while the shared mobile frame owns its inset. */
+  overflow: visible;
+}
+
+/* ============================================================
+   2. 오늘 달성률
+   ------------------------------------------------------------
+   "오늘의 달성 0 / 0" 숫자와 진행 막대.
+   색: src/styles/themes/widgets/habit-tracker.css 의 같은 이름 섹션
+   ============================================================ */
 
 .habit-tracker__progress {
   display: grid;
@@ -42,6 +96,13 @@
   height: 100%;
   transition: width 220ms ease;
 }
+
+/* ============================================================
+   3. 습관 목록
+   ------------------------------------------------------------
+   습관 한 줄: 체크 버튼, 이름, 연속 일수, 삭제 버튼. 빈 상태 안내.
+   색: src/styles/themes/widgets/habit-tracker.css 의 같은 이름 섹션
+   ============================================================ */
 
 .habit-tracker__list {
   display: grid;
@@ -106,11 +167,6 @@
   transition: color 160ms ease, background 160ms ease, transform 160ms ease;
 }
 
-.habit-tracker__add-toggle {
-  width: var(--mobile-widget-action-size, 40px);
-  height: var(--mobile-widget-action-size, 40px);
-}
-
 .habit-tracker__empty {
   display: grid;
   justify-items: center;
@@ -133,6 +189,29 @@
   cursor: pointer;
 }
 
+@container habit-tracker (max-width: 340px) {
+  .habit-tracker__item {
+    gap: 7px;
+    padding-inline: 6px;
+  }
+
+  .habit-tracker__name {
+    font-size: var(--gd-widget-text-meta);
+  }
+}
+
+/* ============================================================
+   4. 습관 추가·편집
+   ------------------------------------------------------------
+   "습관 추가" 버튼, 추가 폼, 편집 화면, 사용자 정의 입력.
+   색: src/styles/themes/widgets/habit-tracker.css 의 같은 이름 섹션
+   ============================================================ */
+
+.habit-tracker__add-toggle {
+  width: var(--mobile-widget-action-size, 40px);
+  height: var(--mobile-widget-action-size, 40px);
+}
+
 .habit-tracker__form {
   display: flex;
   gap: 8px;
@@ -152,19 +231,193 @@
   opacity: 0.5;
 }
 
+.habit-tracker__edit-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+}
+
+.habit-tracker__edit-color-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.habit-tracker__edit-color-label {
+  flex: none;
+  font-size: var(--gd-widget-text-meta);
+  font-weight: 650;
+}
+
+.habit-tracker__edit-colors {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  min-width: 0;
+  padding: 2px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.habit-tracker__edit-colors::-webkit-scrollbar { display: none; }
+
+.habit-tracker__edit-close {
+  display: grid;
+  flex: 0 0 32px;
+  place-items: center;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.habit-tracker__edit-form .habit-tracker__edit-colors button {
+  flex: 0 0 24px;
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  min-height: 24px;
+}
+
+.habit-tracker__custom-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 2px 7px 2px 2px;
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.habit-tracker__custom-color input[type="color"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 24px;
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  min-height: 24px;
+  padding: 2px;
+  cursor: pointer;
+}
+
+.habit-tracker__custom-color input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.habit-tracker__edit-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ============================================================
+   5. 기록 보기
+   ------------------------------------------------------------
+   주간 기록 줄, 날짜 칸, 히트맵, 지난 기록.
+   색: src/styles/themes/widgets/habit-tracker.css 의 같은 이름 섹션
+   ============================================================ */
+
+.habit-tracker__week-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px;
+  font-size: var(--gd-widget-text-meta);
+  font-weight: 700;
+}
+
+.habit-tracker__week-heading > span:last-child {
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+
+.habit-tracker__week-labels,
+.habit-tracker__week-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+}
+
+.habit-tracker__week-labels {
+  margin-top: -5px;
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 600;
+}
+
+.habit-tracker__history-toggle {
+  flex: none;
+  min-width: 38px;
+  min-height: 32px;
+  padding: 0 5px;
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.habit-tracker__day {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.habit-tracker__day:active > span { transform: scale(0.9); }
+
+.habit-tracker__day:disabled { cursor: default; opacity: 0.36; }
+
+.habit-tracker__heatmap-wrap {
+  display: grid;
+  gap: 7px;
+  padding: 8px 2px 2px;
+}
+
+.habit-tracker__heatmap-caption {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--gd-widget-text-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.habit-tracker__heatmap {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  justify-items: center;
+  gap: 4px;
+}
+
+.habit-tracker__heatmap-cell {
+  width: min(100%, 28px);
+  aspect-ratio: 1;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* ============================================================
+   6. 모바일 전용 화면
+   ------------------------------------------------------------
+   휴대폰에서만 쓰는 습관 카드 배치.
+   색: src/styles/themes/widgets/habit-tracker.css 의 같은 이름 섹션
+   ============================================================ */
+
 /* Mobile turns the plain checklist into an at-a-glance weekly tracker.
  * Its surfaces still use the active theme's shared widget tokens. */
+
 .habit-tracker__mobile {
   display: none;
-}
-
-.mobile-layout .habit-tracker__content {
-  display: none;
-}
-
-.mobile-layout .habit-tracker-widget > .widget-frame__body {
-  /* Keep the weekly tracker visible while the shared mobile frame owns its inset. */
-  overflow: visible;
 }
 
 .mobile-layout .habit-tracker__mobile {
@@ -239,36 +492,6 @@
   font-size: var(--gd-widget-text-caption);
 }
 
-.habit-tracker__week-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 0 2px;
-  font-size: var(--gd-widget-text-meta);
-  font-weight: 700;
-}
-
-.habit-tracker__week-heading > span:last-child {
-  font-size: var(--gd-widget-text-caption);
-  font-weight: 550;
-  font-variant-numeric: tabular-nums;
-}
-
-.habit-tracker__week-labels,
-.habit-tracker__week-days {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  align-items: center;
-  justify-items: center;
-}
-
-.habit-tracker__week-labels {
-  margin-top: -5px;
-  font-size: var(--gd-widget-text-caption);
-  font-weight: 600;
-}
-
 .habit-tracker__mobile-list {
   display: grid;
   gap: 8px;
@@ -318,6 +541,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* ※ 이 규칙은 "4. 습관 추가·편집" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 .habit-tracker__edit-toggle,
 .habit-tracker__edit-form button {
   display: grid;
@@ -331,87 +558,6 @@
   cursor: pointer;
 }
 
-.habit-tracker__edit-form {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
-  min-width: 0;
-  margin: 0;
-}
-
-.habit-tracker__edit-color-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.habit-tracker__edit-color-label {
-  flex: none;
-  font-size: var(--gd-widget-text-meta);
-  font-weight: 650;
-}
-
-.habit-tracker__edit-colors {
-  display: flex;
-  flex: 1 1 auto;
-  align-items: center;
-  flex-wrap: nowrap;
-  gap: 6px;
-  min-width: 0;
-  padding: 2px 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.habit-tracker__edit-colors::-webkit-scrollbar { display: none; }
-
-.habit-tracker__edit-close {
-  display: grid;
-  flex: 0 0 32px;
-  place-items: center;
-  width: 32px;
-  min-width: 32px;
-  height: 32px;
-  min-height: 32px;
-  padding: 0;
-  cursor: pointer;
-}
-
-.habit-tracker__edit-form .habit-tracker__edit-colors button {
-  flex: 0 0 24px;
-  width: 24px;
-  min-width: 24px;
-  height: 24px;
-  min-height: 24px;
-}
-
-.habit-tracker__custom-color {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 32px;
-  padding: 2px 7px 2px 2px;
-  font-size: var(--gd-widget-text-caption);
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.habit-tracker__custom-color input[type="color"] {
-  appearance: none;
-  -webkit-appearance: none;
-  flex: 0 0 24px;
-  width: 24px;
-  min-width: 24px;
-  height: 24px;
-  min-height: 24px;
-  padding: 2px;
-  cursor: pointer;
-}
-
-.habit-tracker__custom-color input[type="color"]::-webkit-color-swatch-wrapper {
-  padding: 0;
-}
-
 .habit-tracker__edit-form > input {
   width: 100%;
   min-width: 0;
@@ -421,30 +567,9 @@
   line-height: 18px;
 }
 
-.habit-tracker__edit-form button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-.habit-tracker__history-toggle {
-  flex: none;
-  min-width: 38px;
-  min-height: 32px;
-  padding: 0 5px;
-  font-size: var(--gd-widget-text-caption);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.habit-tracker__day {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  min-width: 0;
-  height: 40px;
-  padding: 0;
-  cursor: pointer;
-}
+/* ※ 이 규칙은 "5. 기록 보기" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .habit-tracker__day > span {
   display: grid;
@@ -455,37 +580,6 @@
   font-weight: 650;
   font-variant-numeric: tabular-nums;
   transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
-}
-
-.habit-tracker__day:active > span { transform: scale(0.9); }
-
-.habit-tracker__day:disabled { cursor: default; opacity: 0.36; }
-
-.habit-tracker__heatmap-wrap {
-  display: grid;
-  gap: 7px;
-  padding: 8px 2px 2px;
-}
-
-.habit-tracker__heatmap-caption {
-  display: flex;
-  justify-content: space-between;
-  font-size: var(--gd-widget-text-caption);
-  font-variant-numeric: tabular-nums;
-}
-
-.habit-tracker__heatmap {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  justify-items: center;
-  gap: 4px;
-}
-
-.habit-tracker__heatmap-cell {
-  width: min(100%, 28px);
-  aspect-ratio: 1;
-  padding: 0;
-  cursor: pointer;
 }
 
 .habit-tracker__mobile-empty {
@@ -516,21 +610,15 @@
   .habit-tracker__history-toggle { min-width: 34px; padding-inline: 3px; }
 }
 
-@container habit-tracker (max-width: 340px) {
-  .habit-tracker__item {
-    gap: 7px;
-    padding-inline: 6px;
-  }
-
-  .habit-tracker__name {
-    font-size: var(--gd-widget-text-meta);
-  }
-}
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 /* Pick the weekly mobile composition from the widget's own width, not from
    the browser's device breakpoint. A narrow Habit Tracker column in a wide
    or Laptop landscape dashboard gets the same readable portrait cards as the
    phone layout, while a wider column keeps the compact checklist. */
+
 @container habit-tracker (max-width: 500px) {
   .habit-tracker__content {
     display: none;
@@ -542,6 +630,10 @@
     min-width: 0;
   }
 }
+
+/* ※ 이 규칙은 "3. 습관 목록" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 @media (prefers-reduced-motion: reduce) {
   .habit-tracker__progress-track > span,

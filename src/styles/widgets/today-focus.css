@@ -1,9 +1,40 @@
 /* ============================================================
-   Today Focus content layout
+   Today Focus 위젯 — 배치 (widgets/today-focus.css)
+   ============================================================
+   무엇을 담나
+     Home 탭 맨 위 위젯. 오늘의 핵심 문장, 진행률 링, 집중 할 일 3개, 그리고
+     Calendar·Career·Memo 요약을 한 카드에 모아 보여준다.
+     이 파일은 위젯 "내용물"의 크기·간격·정렬·글자 크기 단계만 담는다.
+     색은 여기 두지 않는다. 위젯 바깥 틀(제목줄, 바깥 여백)도 여기 두지 않는다.
 
-   The shared GlassCard owns the outer frame and title bar. Theme files own
-   colors, surfaces, shadows, and corner radius. This file only arranges the
-   Today Focus content rendered by TodayFocusWidget.tsx.
+   함께 보는 파일
+     - 색·배경·테두리: src/styles/themes/widgets/today-focus.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/TodayFocusWidget.tsx
+     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-frame.css
+     - 글자 크기 단계(--gd-widget-text-*) / 간격(--gd-sp-*): src/styles/foundation/layout-tokens.css,
+       src/styles/foundation/design-tokens.css
+
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다.
+     - "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - @container / @media 블록은 위젯 폭·화면 폭이 좁을 때만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
+
+   목차
+      1. 위젯 뼈대
+      2. Hero 문장과 진행률 링
+      3. 요약 칸 공통
+      4. 집중 할 일 목록
+      5. Calendar · Career 미니 행
+      6. Pinned Memo
+      7. 빈 상태
+   ============================================================ */
+
+/* ============================================================
+   1. 위젯 뼈대
+   ------------------------------------------------------------
+   위젯 안쪽 전체 격자(.today-focus, .today-focus-grid). 칸 배치와 칸 사이 간격.
+   색: src/styles/themes/widgets/today-focus.css 의 같은 이름 섹션
    ============================================================ */
 
 .today-focus-widget {
@@ -12,8 +43,121 @@
   min-width: 0;
 }
 
+.today-focus-grid {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gd-widget-section-gap);
+}
+
+/*  ------------------------------------------------------------
+   today 내용 레이아웃 중 다른 위젯 파일에 있던 규칙
+   (예: Career 자기소개서 화면 규칙이 calendar.css에 있었다).
+   원래 순서대로 여기로 옮겼고, 색은 themes/today-surfaces.css로 갔다.
+   ------------------------------------------------------------  */
+
+.today-focus {
+  min-width: 0;
+  display: grid;
+  gap: var(--gd-widget-stack-gap);
+}
+
+.today-focus-widget {
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.today-focus-widget .glass-card-body {
+  overflow: auto !important;
+}
+
+/* Today Focus 내부 전체 레이아웃 */
+
+.today-focus {
+  overflow: hidden !important;
+}
+
+/* 안쪽 섹션은 절대 겹치지 않게 */
+
+.today-focus > * {
+  flex-shrink: 0 !important;
+}
+
+/* 높이가 좁아질 때 padding 줄이기 */
+
+@container today-focus-widget (max-width: 900px) {
+  /* 위젯 바깥 여백은 공통 프레임 담당이라 .today-focus-widget padding 규칙은 지웠다.
+     (today-focus-widget 컨테이너 자신에게는 이 @container 조건이 적용되지 않아 원래도 무효였다.) */
+
+  .today-focus {
+    gap: 8px !important;
+  }
+
+  .today-focus-main,
+.today-focus-section {
+    padding: 10px 12px !important;
+  }
+}
+
+.today-focus-widget .glass-card-body {
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+.today-focus {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+.react-grid-item .today-focus-widget .glass-card-body {
+  overflow: hidden !important;
+}
+
+.react-grid-item .today-focus {
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+  /* Scroll Frame / Vertical Auto Layout
+     Keep every direct panel inside the readable content lane instead of
+     allowing its right border to meet the scrollbar track. */
+  padding-inline: var(--gd-widget-scroll-content-inset) !important;
+  scrollbar-gutter: stable !important;
+  box-sizing: border-box !important;
+}
+
+/* 높이가 부족하면 패딩 줄이고 스크롤 */
+
+@container today-focus-widget (max-height: 760px) {
+  /* 위젯 바깥 여백은 공통 프레임 담당이라 .today-focus-widget padding 규칙은 지웠다.
+     (today-focus-widget 컨테이너 자신에게는 이 @container 조건이 적용되지 않아 원래도 무효였다.) */
+
+  .today-focus {
+    gap: 8px !important;
+  }
+
+  .today-focus-main,
+.today-focus-section {
+    padding: 10px 12px !important;
+  }
+}
+
+/* ============================================================
+   2. Hero 문장과 진행률 링
+   ------------------------------------------------------------
+   맨 위 "TODAY / 3 things need attention" 문장과 오른쪽 0% 원형 진행률.
+   색: src/styles/themes/widgets/today-focus.css 의 같은 이름 섹션
+   ============================================================ */
+
 /* SVG keeps the progress arc independent of theme panel backgrounds and
    corner-radius rules. The center inherits the actual hero surface. */
+
 .today-focus-progress {
   position: relative;
   width: 48px;
@@ -31,19 +175,14 @@
   stroke-width: 3;
   transform: rotate(-90deg);
 }
+
 .today-focus-progress-value { stroke-linecap: round; }
+
 .today-focus-progress span {
   font-size: var(--gd-widget-text-meta);
   line-height: 1;
   font-weight: 750;
   font-variant-numeric: tabular-nums;
-}
-
-.today-focus-grid {
-  min-width: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gd-widget-section-gap);
 }
 
 .today-focus-hero {
@@ -72,18 +211,117 @@
   overflow-wrap: anywhere;
 }
 
+.today-focus-alert {
+  min-width: 0;
+  padding: var(--gd-widget-control-pad-y, 8px)
+    var(--gd-widget-control-pad-x, 10px);
+  display: flex;
+  align-items: center;
+  gap: var(--gd-widget-section-gap-tight);
+  font-size: var(--gd-widget-text-caption);
+  line-height: 1.35;
+}
+
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+@container today-focus-widget (max-width: 560px) {
+  /* Compact layouts follow the card's own width in every display mode, so
+     laptop previews do not need a separate Today Focus override block. */
+  .today-focus-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .today-focus-main {
+    font-size: var(--gd-widget-text-title);
+  }
+}
+
+.today-focus-hero {
+  min-height: 82px;
+  padding: var(--gd-sp-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gd-sp-4);
+}
+
+.today-focus-kicker {
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.today-focus-main {
+  margin-top: var(--gd-sp-1);
+  font-size: var(--gd-widget-text-hero);
+  font-weight: 850;
+  line-height: 1.1;
+}
+
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.today-focus-grid {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gd-sp-3);
+}
+
+.today-focus-alert {
+  min-height: 36px;
+  padding: 0 var(--gd-sp-3);
+  display: flex;
+  align-items: center;
+  gap: var(--gd-sp-2);
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 800;
+}
+
+.today-focus-main,
+.today-focus-section {
+  flex-shrink: 0 !important;
+}
+
+/* today-focus.css의 legacy `.today-focus-main` panel alias가 현재 TSX의
+   headline element와 이름이 겹친다. Hero 안쪽 headline은 별도 Card가 아니므로
+   padding/grid를 제거해 Summary가 중첩 Card처럼 보이지 않게 한다. */
+
+.today-focus-hero .today-focus-main {
+  width: auto;
+  min-width: 0;
+  padding: 0;
+  display: block;
+  font-size: var(--gd-widget-text-hero);
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+
+/* ============================================================
+   3. 요약 칸 공통
+   ------------------------------------------------------------
+   Focus tasks · Calendar · Career · Pinned Memo 각 칸의 틀과 칸 제목.
+   색: src/styles/themes/widgets/today-focus.css 의 같은 이름 섹션
+   ============================================================ */
+
 .today-focus-section {
   min-width: 0;
-  padding: var(--gd-widget-panel-pad);
   display: grid;
   align-content: start;
   gap: var(--gd-widget-section-gap-tight);
+  min-height: 0;
+  padding: var(--gd-widget-panel-pad);
 }
 
 /* 섹션 제목 (Focus tasks / Calendar / Career / Pinned Memo)
    Apple 그룹 목록의 section header처럼: 아이콘 없이 글자만,
    footnote 크기 + semibold + secondaryLabel 색으로 내용(항목 제목)보다 한 단계 낮춘다.
    아이콘을 뺀 이유는 TodayFocusWidget.tsx 첫 섹션 제목 주석 참고. */
+
 .today-focus-section-title {
   min-width: 0;
   display: flex;
@@ -98,6 +336,24 @@
   flex: 0 0 auto;
 }
 
+.today-focus-section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--gd-section-title-gap);
+  margin-bottom: var(--gd-section-title-margin-bottom);
+  font-size: var(--gd-section-title-size);
+  font-weight: var(--gd-section-title-weight);
+  line-height: var(--gd-section-title-line-height);
+  letter-spacing: var(--gd-section-title-tracking);
+}
+
+/* ============================================================
+   4. 집중 할 일 목록
+   ------------------------------------------------------------
+   Focus tasks 칸의 할 일 행, 완료 체크 동그라미, 입력칸, 삭제 버튼.
+   색: src/styles/themes/widgets/today-focus.css 의 같은 이름 섹션
+   ============================================================ */
+
 .today-focus-task-list,
 .today-focus-mini-list,
 .today-focus-memo-list {
@@ -109,6 +365,8 @@
 .today-focus-task-list {
   max-height: 220px;
   overflow: auto;
+  display: grid;
+  gap: var(--gd-widget-section-gap);
 }
 
 .today-focus-task {
@@ -143,6 +401,187 @@
   text-decoration: line-through;
   opacity: 0.58;
 }
+
+/* Shared semantic material for Today Focus inner panels.
+   Geometry stays above; the active theme supplies the same panel tokens used
+   by other widgets, so this component does not invent its own palette. */
+
+/*
+   Today Focus task text: "plain text until you edit it"
+   대상 요소: TodayFocusWidget.tsx의 할 일 행
+   <div class="today-focus-task">
+   <button class="today-focus-check"> ○ </button>
+   <input  class="today-focus-task-input">   ← 이 규칙의 대상
+   <button class="today-focus-delete"> 🗑 </button>
+   </div>
+   문제였던 것:
+   - 테마 파일(예: themes/pixel.css의 ".app-shell-surface input" 규칙)이
+   앱 안의 모든 input을 흰색 오목(inset) 입력칸으로 바꾼다.
+   - 할 일 텍스트도 <input>이라서 항상 폼 입력칸처럼 보였고,
+   padding: 0 이라 inset 그림자(약 4px)가 첫 글자를 덮어 "Check"의 C가 잘렸다.
+   - responsive/mobile-app.css / pixel.css에는 이 칸을 투명하게 만드는 예외 규칙이 있었지만
+   ".mobile-widget-slot[data-widget-id=today]" 아래만 겨냥한다.
+   현재 모바일 홈은 DashboardGrid(.dashboard-grid-item) 안에 위젯을 그리므로
+   그 예외가 더 이상 적용되지 않았다.
+   해결:
+   - 포커스가 없을 때(:not(:focus))는 테마와 무관하게 투명/무테 = 일반 텍스트처럼 보인다.
+   - 포커스가 들어오면 이 규칙이 빠지고, 현재 테마의 input 스타일
+   (Pixel Desk라면 흰 inset 칸, 다른 테마는 각자의 입력칸)이 그대로 나타나
+   "지금 편집 중"이라는 신호가 된다.
+   - 좌우 padding은 포커스 여부와 상관없이 항상 둬서 inset 그림자가 글자를 덮지 않게 한다.
+   :not(#gd-today-focus-guard) 는 존재하지 않는 id를 부정하는 선택자로,
+   의미는 없고 "ID 1개" 만큼의 우선순위만 더해 준다. 테마 파일들의 input 규칙은
+   클래스/속성 선택자를 여러 개 겹쳐 !important로 쓰고 있어서, 파일 로드 순서에
+   기대지 않고 확실히 이기기 위해 사용한다. 모서리(radius)와 폰트는 건드리지 않으므로
+   Pixel Desk(radius 0, Mona12) / Mac Core / 기타 테마의 규칙이 그대로 유지된다.
+ */
+
+.today-focus-task > .today-focus-task-input:not(#gd-today-focus-guard) {
+  box-sizing: border-box;
+  padding-inline: var(--gd-sp-2) !important;
+}
+
+.today-focus-task {
+  min-height: 34px;
+  padding: 0 var(--gd-sp-2);
+  display: flex;
+  align-items: center;
+  gap: var(--gd-widget-inline-gap);
+}
+
+.today-focus-task.is-done {
+  opacity: 0.55;
+}
+
+.today-focus-check {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.today-focus-task-input {
+  min-width: 0;
+  flex: 1;
+  padding: 0 !important;
+  font-size: var(--gd-widget-text-meta);
+  font-weight: 700;
+}
+
+.today-focus-task.is-done .today-focus-task-input {
+  text-decoration: line-through;
+}
+
+.today-focus-delete {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.today-focus-task:hover .today-focus-delete {
+  opacity: 1;
+}
+
+.today-focus .today-focus-task input {
+  padding: 0 !important;
+  height: auto !important;
+}
+
+/* Top3 각 row는 부드러운 pill 느낌만 */
+
+.today-focus .today-focus-task {
+  min-height: 34px !important;
+  padding: 8px 10px !important;
+}
+
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+@container today-focus-widget (max-width: 430px) {
+  .today-focus-hero {
+    min-height: 68px;
+    padding: var(--gd-sp-2) var(--gd-sp-3) !important;
+    grid-template-columns: minmax(0, 1fr) 50px;
+    gap: var(--gd-sp-2);
+  }
+
+  .today-focus-main {
+    margin-top: var(--gd-sp-half);
+    padding: 0 !important;
+    font-size: var(--gd-widget-text-title);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .today-focus-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(152px, 78cqw);
+    gap: var(--gd-sp-2);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+
+  .today-focus-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .today-focus-section {
+    padding: var(--gd-sp-2) var(--gd-sp-2) !important;
+  }
+
+  .today-focus-delete {
+    opacity: 0.62;
+  }
+}
+
+/* ※ 이 규칙은 "3. 요약 칸 공통" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+@container today-focus-widget (max-height: 420px) {
+  .today-focus {
+    gap: 7px !important;
+  }
+
+  .today-focus-hero {
+    min-height: 62px;
+    padding-block: var(--gd-sp-2) !important;
+  }
+
+  .today-focus-section {
+    padding-block: var(--gd-sp-2) !important;
+  }
+
+  .today-focus-section-title {
+    margin-bottom: var(--gd-sp-1);
+  }
+}
+
+@media (hover: none) {
+  .today-focus-delete {
+    opacity: 0.62;
+  }
+}
+
+/* ============================================================
+   5. Calendar · Career 미니 행
+   ------------------------------------------------------------
+   다른 위젯에서 가져온 일정·지원 건 한 줄 요약. 왼쪽 색 막대, D-day 배지.
+   색: src/styles/themes/widgets/today-focus.css 의 같은 이름 섹션
+   ============================================================ */
 
 .today-focus-mini-item,
 .today-focus-career-item,
@@ -200,7 +639,83 @@
   font-size: var(--gd-widget-text-caption);
   font-weight: 800;
   white-space: nowrap;
+  justify-self: end !important;
+  align-self: center !important;
 }
+
+.today-focus-mini-list,
+.today-focus-memo-list {
+  display: grid;
+  gap: var(--gd-sp-2);
+}
+
+.today-focus-mini-item,
+.today-focus-career-item,
+.today-focus-memo {
+  width: 100%;
+  max-width: 100%;
+  min-height: 42px;
+  padding: var(--gd-sp-2);
+  display: flex;
+  align-items: center;
+  gap: var(--gd-sp-2);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.today-focus-mini-item.is-clickable,
+.today-focus-career-item.is-clickable,
+.today-focus-memo.is-clickable {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.today-focus-mini-item.is-clickable:hover,
+.today-focus-career-item.is-clickable:hover,
+.today-focus-memo.is-clickable:hover {
+  transform: translateY(-1px);
+}
+
+.today-focus-color {
+  width: 8px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.today-focus-career-item {
+  justify-content: space-between;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: var(--gd-sp-2) !important;
+}
+
+.today-focus-dday {
+  height: 24px;
+  padding: 0 var(--gd-sp-2);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 900;
+}
+
+.today-focus-career-item > div {
+  min-width: 0 !important;
+}
+
+/* ============================================================
+   7. 빈 상태
+   ------------------------------------------------------------
+   보여줄 내용이 없을 때의 안내 문구.
+   색: src/styles/themes/widgets/today-focus.css 의 같은 이름 섹션
+   ============================================================ */
 
 .today-focus-empty {
   min-width: 0;
@@ -252,260 +767,21 @@
   font-weight: 700;
 }
 
-.today-focus-alert {
-  min-width: 0;
-  padding: var(--gd-widget-control-pad-y, 8px)
-    var(--gd-widget-control-pad-x, 10px);
-  display: flex;
-  align-items: center;
-  gap: var(--gd-widget-section-gap-tight);
-  font-size: var(--gd-widget-text-caption);
-  line-height: 1.35;
-}
-
-@container today-focus-widget (max-width: 560px) {
-  /* Compact layouts follow the card's own width in every display mode, so
-     laptop previews do not need a separate Today Focus override block. */
-  .today-focus-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .today-focus-main {
-    font-size: var(--gd-widget-text-title);
-  }
-}
-
-/* Shared semantic material for Today Focus inner panels.
-   Geometry stays above; the active theme supplies the same panel tokens used
-   by other widgets, so this component does not invent its own palette. */
-
-/* ============================================================
-   Today Focus task text: "plain text until you edit it"
-   ============================================================
-   대상 요소: TodayFocusWidget.tsx의 할 일 행
-     <div class="today-focus-task">
-       <button class="today-focus-check"> ○ </button>
-       <input  class="today-focus-task-input">   ← 이 규칙의 대상
-       <button class="today-focus-delete"> 🗑 </button>
-     </div>
-
-   문제였던 것:
-   - 테마 파일(예: themes/pixel.css의 ".app-shell-surface input" 규칙)이
-     앱 안의 모든 input을 흰색 오목(inset) 입력칸으로 바꾼다.
-   - 할 일 텍스트도 <input>이라서 항상 폼 입력칸처럼 보였고,
-     padding: 0 이라 inset 그림자(약 4px)가 첫 글자를 덮어 "Check"의 C가 잘렸다.
-   - responsive/mobile-app.css / pixel.css에는 이 칸을 투명하게 만드는 예외 규칙이 있었지만
-     ".mobile-widget-slot[data-widget-id=today]" 아래만 겨냥한다.
-     현재 모바일 홈은 DashboardGrid(.dashboard-grid-item) 안에 위젯을 그리므로
-     그 예외가 더 이상 적용되지 않았다.
-
-   해결:
-   - 포커스가 없을 때(:not(:focus))는 테마와 무관하게 투명/무테 = 일반 텍스트처럼 보인다.
-   - 포커스가 들어오면 이 규칙이 빠지고, 현재 테마의 input 스타일
-     (Pixel Desk라면 흰 inset 칸, 다른 테마는 각자의 입력칸)이 그대로 나타나
-     "지금 편집 중"이라는 신호가 된다.
-   - 좌우 padding은 포커스 여부와 상관없이 항상 둬서 inset 그림자가 글자를 덮지 않게 한다.
-
-   :not(#gd-today-focus-guard) 는 존재하지 않는 id를 부정하는 선택자로,
-   의미는 없고 "ID 1개" 만큼의 우선순위만 더해 준다. 테마 파일들의 input 규칙은
-   클래스/속성 선택자를 여러 개 겹쳐 !important로 쓰고 있어서, 파일 로드 순서에
-   기대지 않고 확실히 이기기 위해 사용한다. 모서리(radius)와 폰트는 건드리지 않으므로
-   Pixel Desk(radius 0, Mona12) / Mac Core / 기타 테마의 규칙이 그대로 유지된다. */
-.today-focus-task > .today-focus-task-input:not(#gd-today-focus-guard) {
-  box-sizing: border-box;
-  padding-inline: var(--gd-sp-2) !important;
-}
-
-
-/* ============================================================
-   (아래부터) 예전 widgets/today-focus.css 내용
-   ------------------------------------------------------------
-   Today Focus 위젯 CSS가 today-focus.css / today.css 두 파일로 나뉘어 있었다.
-   두 파일은 원래도 이 순서로 연달아 불러왔으므로, 그대로 이어 붙여
-   적용 순서는 같다. 위쪽 = 기본 구조, 아래쪽 = Hero 문장·크기별 보정.
-   ============================================================ */
-
-/* ============================================================
-   [Figma Mapping] Standalone Today Task Styles + Legacy Today Mini
-   Active TSX reference: TodayTasksWidget.tsx (현재 DashboardGrid에는 미등록).
-   .today-mini-* selector는 현재 src/components에서 사용되지 않는 이전 summary style이다.
-   Frames: Completion Summary, Quick Add Form, Task Row List.
-   현재 Dashboard home summary는 TodayFocusWidget.tsx와 today-focus.css를 사용한다.
-   ============================================================ *//*  ------------------------------------------------------------
-   today 내용 레이아웃 중 다른 위젯 파일에 있던 규칙
-   (예: Career 자기소개서 화면 규칙이 calendar.css에 있었다).
-   원래 순서대로 여기로 옮겼고, 색은 themes/today-surfaces.css로 갔다.
-   ------------------------------------------------------------  */
-
-.today-focus {
-  min-width: 0;
-  display: grid;
-  gap: var(--gd-widget-stack-gap);
-}
-/* =========================================================
-   TODAY WIDGETS
-   Widget-local styles for:
-   - Today mini dashboard blocks
-   - Today task list and quick-add controls
-========================================================= */
-
-/* ================================
-   Today Focus Widget
-   ================================ */
-
-.today-focus-hero {
-  min-height: 82px;
-  padding: var(--gd-sp-4);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--gd-sp-4);
-}
-
-.today-focus-kicker {
-  font-size: var(--gd-widget-text-caption);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.today-focus-main {
-  margin-top: var(--gd-sp-1);
-  font-size: var(--gd-widget-text-hero);
-  font-weight: 850;
-  line-height: 1.1;
-}
-
-.today-focus-section {
-  min-height: 0;
-  padding: var(--gd-widget-panel-pad);
-}
-
-.today-focus-section-title {
-  display: flex;
-  align-items: center;
-  gap: var(--gd-section-title-gap);
-  margin-bottom: var(--gd-section-title-margin-bottom);
-  font-size: var(--gd-section-title-size);
-  font-weight: var(--gd-section-title-weight);
-  line-height: var(--gd-section-title-line-height);
-  letter-spacing: var(--gd-section-title-tracking);
-}
-
-.today-focus-task-list {
-  display: grid;
-  gap: var(--gd-widget-section-gap);
-}
-
-.today-focus-task {
-  min-height: 34px;
-  padding: 0 var(--gd-sp-2);
-  display: flex;
-  align-items: center;
-  gap: var(--gd-widget-inline-gap);
-}
-
-.today-focus-task.is-done {
-  opacity: 0.55;
-}
-
-.today-focus-check {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.today-focus-task-input {
-  min-width: 0;
-  flex: 1;
-  padding: 0 !important;
-  font-size: var(--gd-widget-text-meta);
-  font-weight: 700;
-}
-
-.today-focus-task.is-done .today-focus-task-input {
-  text-decoration: line-through;
-}
-
-.today-focus-delete {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 160ms ease;
-}
-
-.today-focus-task:hover .today-focus-delete {
-  opacity: 1;
-}
-
-.today-focus-grid {
-  min-height: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gd-sp-3);
-}
-
-.today-focus-mini-list,
-.today-focus-memo-list {
-  display: grid;
-  gap: var(--gd-sp-2);
-}
-
-.today-focus-mini-item,
-.today-focus-career-item,
-.today-focus-memo {
-  width: 100%;
-  max-width: 100%;
-  min-height: 42px;
-  padding: var(--gd-sp-2);
-  display: flex;
-  align-items: center;
-  gap: var(--gd-sp-2);
-  overflow: hidden;
-  box-sizing: border-box;
-}
+/* ※ 이 규칙은 "5. Calendar · Career 미니 행" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 /* Linked row text contract
    The label column consumes only the space left by its icon/badge and clips
    before the scroll rail. / 긴 일정·회사·메모 문구가 오른쪽 테두리나
    D-day badge를 밀어내지 않고 행 내부에서 줄어듭니다. */
+
 .today-focus-mini-item > div,
 .today-focus-career-item > div,
 .today-focus-memo > div {
   min-width: 0;
   flex: 1 1 auto;
   overflow: hidden;
-}
-
-.today-focus-mini-item.is-clickable,
-.today-focus-career-item.is-clickable,
-.today-focus-memo.is-clickable {
-  width: 100%;
-  text-align: left;
-  cursor: pointer;
-  transition:
-    transform 160ms ease,
-    background 160ms ease,
-    border-color 160ms ease;
-}
-
-.today-focus-mini-item.is-clickable:hover,
-.today-focus-career-item.is-clickable:hover,
-.today-focus-memo.is-clickable:hover {
-  transform: translateY(-1px);
-}
-
-.today-focus-color {
-  width: 8px;
-  height: 28px;
-  flex-shrink: 0;
 }
 
 .today-focus-mini-item strong,
@@ -531,20 +807,9 @@
   text-overflow: ellipsis;
 }
 
-.today-focus-career-item {
-  justify-content: space-between;
-}
-
-.today-focus-dday {
-  height: 24px;
-  padding: 0 var(--gd-sp-2);
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--gd-widget-text-caption);
-  font-weight: 900;
-}
+/* ※ 이 규칙은 "6. Pinned Memo" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .today-focus-memo svg {
   flex-shrink: 0;
@@ -556,227 +821,4 @@
   display: flex;
   align-items: center;
   font-size: var(--gd-widget-text-caption);
-}
-
-.today-focus-alert {
-  min-height: 36px;
-  padding: 0 var(--gd-sp-3);
-  display: flex;
-  align-items: center;
-  gap: var(--gd-sp-2);
-  font-size: var(--gd-widget-text-caption);
-  font-weight: 800;
-}
-
-/* ================================
-   FIX: Today Focus responsive overlap
-   ================================ */
-
-.today-focus-widget {
-  min-height: 0 !important;
-  overflow: hidden !important;
-}
-
-.today-focus-widget .glass-card-body {
-  overflow: auto !important;
-}
-
-/* Today Focus 내부 전체 레이아웃 */
-.today-focus {
-  overflow: hidden !important;
-}
-
-/* 안쪽 섹션은 절대 겹치지 않게 */
-.today-focus > * {
-  flex-shrink: 0 !important;
-}
-
-/* 높이가 좁아질 때 padding 줄이기 */
-@container today-focus-widget (max-width: 900px) {
-  /* 위젯 바깥 여백은 공통 프레임 담당이라 .today-focus-widget padding 규칙은 지웠다.
-     (today-focus-widget 컨테이너 자신에게는 이 @container 조건이 적용되지 않아 원래도 무효였다.) */
-
-  .today-focus {
-    gap: 8px !important;
-  }
-
-  .today-focus-main,
-.today-focus-section {
-    padding: 10px 12px !important;
-  }
-}
-
-/* ================================
-   FIX: Top 3 ugly input rectangles
-   ================================ */
-
-.today-focus .today-focus-task input {
-  padding: 0 !important;
-  height: auto !important;
-}
-
-/* Top3 각 row는 부드러운 pill 느낌만 */
-.today-focus .today-focus-task {
-  min-height: 34px !important;
-  padding: 8px 10px !important;
-}
-
-/* ================================
-   Today Focus: compact height safety
-   ================================ */
-
-.today-focus-widget .glass-card-body {
-  height: 100% !important;
-  min-height: 0 !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-}
-
-.today-focus {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 12px !important;
-  height: 100% !important;
-  min-height: 0 !important;
-}
-
-.react-grid-item .today-focus-widget .glass-card-body {
-  overflow: hidden !important;
-}
-
-.react-grid-item .today-focus {
-  min-height: 0 !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  overscroll-behavior: contain !important;
-  -webkit-overflow-scrolling: touch !important;
-  /* Scroll Frame / Vertical Auto Layout
-     Keep every direct panel inside the readable content lane instead of
-     allowing its right border to meet the scrollbar track. */
-  padding-inline: var(--gd-widget-scroll-content-inset) !important;
-  scrollbar-gutter: stable !important;
-  box-sizing: border-box !important;
-}
-
-.today-focus-main,
-.today-focus-section {
-  flex-shrink: 0 !important;
-}
-
-/* 높이가 부족하면 패딩 줄이고 스크롤 */
-@container today-focus-widget (max-height: 760px) {
-  /* 위젯 바깥 여백은 공통 프레임 담당이라 .today-focus-widget padding 규칙은 지웠다.
-     (today-focus-widget 컨테이너 자신에게는 이 @container 조건이 적용되지 않아 원래도 무효였다.) */
-
-  .today-focus {
-    gap: 8px !important;
-  }
-
-  .today-focus-main,
-.today-focus-section {
-    padding: 10px 12px !important;
-  }
-}
-
-/* =========================================================
-   Today Focus responsive UX consolidation
-   핵심 Summary와 Top 3는 위쪽에 유지하고 linked summary만 필요할 때
-   수평 탐색한다. Widget 자체 크기만 사용하므로 browser viewport 변화가
-   같은 크기의 card 내부 구성을 바꾸지 않는다.
-========================================================= */
-
-/* today-focus.css의 legacy `.today-focus-main` panel alias가 현재 TSX의
-   headline element와 이름이 겹친다. Hero 안쪽 headline은 별도 Card가 아니므로
-   padding/grid를 제거해 Summary가 중첩 Card처럼 보이지 않게 한다. */
-.today-focus-hero .today-focus-main {
-  width: auto;
-  min-width: 0;
-  padding: 0;
-  display: block;
-  font-size: var(--gd-widget-text-hero);
-  line-height: 1.08;
-  letter-spacing: 0;
-}
-
-.today-focus-career-item {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) auto !important;
-  align-items: center !important;
-  gap: var(--gd-sp-2) !important;
-}
-
-.today-focus-career-item > div {
-  min-width: 0 !important;
-}
-
-.today-focus-dday {
-  justify-self: end !important;
-  align-self: center !important;
-}
-
-@container today-focus-widget (max-width: 430px) {
-  .today-focus-hero {
-    min-height: 68px;
-    padding: var(--gd-sp-2) var(--gd-sp-3) !important;
-    grid-template-columns: minmax(0, 1fr) 50px;
-    gap: var(--gd-sp-2);
-  }
-
-  .today-focus-main {
-    margin-top: var(--gd-sp-half);
-    padding: 0 !important;
-    font-size: var(--gd-widget-text-title);
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .today-focus-grid {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(152px, 78cqw);
-    gap: var(--gd-sp-2);
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-inline: contain;
-    scrollbar-width: none;
-  }
-
-  .today-focus-grid::-webkit-scrollbar {
-    display: none;
-  }
-
-  .today-focus-section {
-    padding: var(--gd-sp-2) var(--gd-sp-2) !important;
-  }
-
-  .today-focus-delete {
-    opacity: 0.62;
-  }
-}
-
-@container today-focus-widget (max-height: 420px) {
-  .today-focus {
-    gap: 7px !important;
-  }
-
-  .today-focus-hero {
-    min-height: 62px;
-    padding-block: var(--gd-sp-2) !important;
-  }
-
-  .today-focus-section {
-    padding-block: var(--gd-sp-2) !important;
-  }
-
-  .today-focus-section-title {
-    margin-bottom: var(--gd-sp-1);
-  }
-}
-
-@media (hover: none) {
-  .today-focus-delete {
-    opacity: 0.62;
-  }
 }
