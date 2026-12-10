@@ -1210,13 +1210,13 @@ body:has(.mobile-layout) .tab-action-toast {
 
   body:has(.mobile-layout)
     .mobile-widget-slot[data-widget-id="career"] .career-summary-card strong {
-    font-size: 15px !important;
+    font-size: var(--gd-font-subheadline) !important;
   }
 
   body:has(.mobile-layout)
     .mobile-widget-slot[data-widget-id="career"] .career-summary-card span {
     margin-top: 3px !important;
-    font-size: 8.5px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 
   body:has(.mobile-layout)
@@ -1230,7 +1230,7 @@ body:has(.mobile-layout) .tab-action-toast {
     height: 24px !important;
     min-height: 24px !important;
     padding-inline: 7px !important;
-    font-size: 8.5px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 
   body:has(.mobile-layout)
@@ -1250,20 +1250,20 @@ body:has(.mobile-layout) .tab-action-toast {
 
   body:has(.mobile-layout)
     .mobile-widget-slot[data-widget-id="career"] .career-list-title strong {
-    font-size: 11px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 
   body:has(.mobile-layout)
     .mobile-widget-slot[data-widget-id="career"] .career-list-title span {
     margin-top: 1px !important;
-    font-size: 8.5px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 
   body:has(.mobile-layout)
     .mobile-widget-slot[data-widget-id="career"] .career-dday-pill {
     min-height: 22px !important;
     padding: 3px 5px !important;
-    font-size: 8px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 
   body:has(.mobile-layout)
@@ -1284,7 +1284,7 @@ body:has(.mobile-layout) .tab-action-toast {
     .mobile-widget-slot[data-widget-id="career"] .career-status-pill {
     min-height: 18px !important;
     padding-inline: 5px !important;
-    font-size: 7.5px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 }
 
@@ -1761,11 +1761,11 @@ body:has(.mobile-layout) .career-floating-titlebar {
 body:has(.mobile-layout) .career-floating-title > svg { display: none; }
 body:has(.mobile-layout) .career-floating-title h2 {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--gd-font-callout);
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
-body:has(.mobile-layout) .career-floating-title p { font-size: 11px; }
+body:has(.mobile-layout) .career-floating-title p { font-size: var(--gd-font-caption2); }
 body:has(.mobile-layout) .career-floating-close-button {
   min-width: 42px;
   min-height: 42px;
@@ -1773,7 +1773,7 @@ body:has(.mobile-layout) .career-floating-close-button {
 body:has(.mobile-layout) .career-modal-actions .career-small-button {
   max-width: 116px;
   padding-inline: 7px;
-  font-size: 11px;
+  font-size: var(--gd-font-caption2);
 }
 
 /* 12. Detail editor: one outer horizontal inset instead of nested padding.
@@ -1823,7 +1823,7 @@ body:has(.mobile-layout) .career-floating-body :is(
 ) {
   min-width: 0;
   max-width: 100%;
-  font-size: 16px;
+  font-size: var(--gd-font-callout);
 }
 body:has(.mobile-layout) .career-window-resize-handle { display: none !important; }
 
@@ -1951,7 +1951,7 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
   margin: 0;
   padding: 0;
 
-  font-size: 15px;
+  font-size: var(--gd-font-subheadline);
   line-height: 1.4;
 }
 
@@ -2064,7 +2064,7 @@ body:has(.mobile-layout)
 body:has(.mobile-layout)
 .memo-floating-window-titlebar
 .floating-window-title {
-  font-size: 14px;
+  font-size: var(--gd-font-subheadline);
   font-weight: 800;
 }
 
@@ -2111,7 +2111,7 @@ body:has(.mobile-layout)
   min-height: 38px;
   padding-inline: 8px;
 
-  font-size: 12px;
+  font-size: var(--gd-font-caption);
 }
 
 /* ============================================================================
@@ -2223,7 +2223,7 @@ body:has(.mobile-layout)
 body:has(.mobile-layout)
 .memo-floating-body
 .memo-note-title {
-  font-size: 13px;
+  font-size: var(--gd-font-footnote);
   line-height: 1.4;
 }
 
@@ -2232,7 +2232,7 @@ body:has(.mobile-layout)
 body:has(.mobile-layout)
 .memo-floating-body
 .memo-note-preview {
-  font-size: 11px;
+  font-size: var(--gd-font-caption2);
   line-height: 1.4;
 }
 
@@ -2301,7 +2301,7 @@ body:has(.mobile-layout)
 
   line-height: 1.4;
 
-  font-size: 16px;
+  font-size: var(--gd-font-callout);
   font-weight: 750;
 }
 
@@ -2371,7 +2371,7 @@ body:has(.mobile-layout)
   height: 36px;
   padding-inline: 8px;
 
-  font-size: 13px;
+  font-size: var(--gd-font-footnote);
 }
 
 /* ============================================================================
@@ -2462,7 +2462,7 @@ body:has(.mobile-layout)
 
 body:has(.mobile-layout)
 .memo-save-input {
-  font-size: 16px;
+  font-size: var(--gd-font-callout);
 }
 
 /* ============================================================================
@@ -2624,7 +2624,7 @@ body:has(.mobile-layout)
 
   padding: 0 10px;
 
-  font-size: 12px;
+  font-size: var(--gd-font-caption);
 }
 
 /* money.css의 모바일 아이콘 전용 규칙을 해제한다. */
@@ -2670,7 +2670,7 @@ body:has(.mobile-layout)
   flex: 0 0 auto;
   min-height: 36px;
   padding-inline: 10px;
-  font-size: 11px;
+  font-size: var(--gd-font-caption2);
 }
 
 /* ============================================================================
@@ -2710,7 +2710,7 @@ body:has(.mobile-layout)
 
 .mobile-layout [data-widget-id="money"] .money-section-heading h3 {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--gd-font-subheadline);
   line-height: 1.35;
 }
 
@@ -2741,7 +2741,7 @@ body:has(.mobile-layout)
 }
 
 .mobile-layout [data-widget-id="money"] .money-overview-hero strong {
-  font-size: 22px;
+  font-size: var(--gd-font-title2);
   line-height: 1.2;
 }
 
@@ -2827,7 +2827,7 @@ body:has(.mobile-layout)
   max-width: 100%;
   min-width: 0;
   min-height: 40px;
-  font-size: 14px;
+  font-size: var(--gd-font-subheadline);
 }
 
 /* ============================================================================
@@ -4535,30 +4535,30 @@ body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .mo
   /* Career editor: the 16px form override made every field feel oversized on
      phone screens, especially with the Pixel theme's bitmap typeface. */
   body:has(.mobile-layout) .career-floating-title h2 {
-    font-size: 14px !important;
+    font-size: var(--gd-font-subheadline) !important;
     line-height: 1.25 !important;
   }
 
   body:has(.mobile-layout) .career-floating-body .career-section-title {
-    font-size: 11px !important;
+    font-size: var(--gd-font-caption2) !important;
     line-height: 1.35 !important;
   }
 
   body:has(.mobile-layout) .career-floating-body .career-field > span {
-    font-size: 11px !important;
+    font-size: var(--gd-font-caption2) !important;
     line-height: 1.3 !important;
   }
 
   body:has(.mobile-layout) .career-floating-window .career-field :is(
     input:not([type="file"]), select, textarea
   ) {
-    font-size: 12px !important;
+    font-size: var(--gd-font-caption) !important;
     line-height: 1.4 !important;
   }
 
   body:has(.mobile-layout) .career-floating-body .career-application-files,
   body:has(.mobile-layout) .career-floating-body .career-job-images {
-    font-size: 12px !important;
+    font-size: var(--gd-font-caption) !important;
   }
 
   /* Calendar day cards: keep event names prominent while reducing the

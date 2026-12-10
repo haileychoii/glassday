@@ -13,7 +13,7 @@
 .career-sync-hint {
   margin-top: var(--gd-widget-stack-gap);
   padding: var(--gd-widget-gap) var(--gd-widget-panel-pad);
-  font-size: 12px;
+  font-size: var(--gd-font-caption);
 }
 
 .career-cover-section {
@@ -22,7 +22,7 @@
 
 .career-section-subtitle {
   margin: 4px 0 0 !important;
-  font-size: 11px !important;
+  font-size: var(--gd-font-caption2) !important;
   font-weight: 650 !important;
 }
 
@@ -62,7 +62,7 @@
   height: auto !important;
   padding: 11px 13px !important;
 
-  font-size: 13px !important;
+  font-size: var(--gd-font-footnote) !important;
   font-weight: 750 !important;
   line-height: 1.45 !important;
 
@@ -79,7 +79,7 @@
   height: 42px !important;
   padding: 0 12px !important;
 
-  font-size: 12px !important;
+  font-size: var(--gd-font-caption) !important;
   font-weight: 850 !important;
 }
 
@@ -94,7 +94,7 @@
 }
 
 .career-cover-limit-field span {
-  font-size: 9px !important;
+  font-size: var(--gd-font-caption2) !important;
   font-weight: 850 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
@@ -104,7 +104,7 @@
   width: 100% !important;
   height: 42px !important;
   padding: 0 10px !important;
-  font-size: 12px !important;
+  font-size: var(--gd-font-caption) !important;
   font-weight: 800 !important;
 }
 
@@ -130,12 +130,12 @@
 }
 
 .career-cover-writing-header span {
-  font-size: 11px !important;
+  font-size: var(--gd-font-caption2) !important;
   font-weight: 850 !important;
 }
 
 .career-cover-writing-header strong {
-  font-size: 11px !important;
+  font-size: var(--gd-font-caption2) !important;
   font-weight: 900 !important;
 }
 
@@ -149,7 +149,7 @@
 
   padding: 12px 13px !important;
 
-  font-size: 12px !important;
+  font-size: var(--gd-font-caption) !important;
   line-height: 1.6 !important;
   font-weight: 650 !important;
 
@@ -166,7 +166,7 @@
 
 .career-cover-limit-warning {
   margin-top: -2px !important;
-  font-size: 11px !important;
+  font-size: var(--gd-font-caption2) !important;
   font-weight: 850 !important;
 }
 .career-cl-header,
@@ -292,7 +292,7 @@
 
 .career-summary-card strong {
   display: block;
-  font-size: 22px;
+  font-size: var(--gd-font-title2);
   line-height: 1;
   font-weight: 900;
 }
@@ -300,7 +300,7 @@
 .career-summary-card span {
   display: block;
   margin-top: 6px;
-  font-size: 10px;
+  font-size: var(--gd-font-caption2);
   font-weight: 800;
 }
 
@@ -338,7 +338,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--gd-space-2xs);
-  font-size: 11px;
+  font-size: var(--gd-font-caption2);
   font-weight: 800;
   text-transform: capitalize;
   flex: 0 0 auto;
@@ -386,7 +386,7 @@
 }
 
 .career-board-column-header strong {
-  font-size: 12px;
+  font-size: var(--gd-font-caption);
   font-weight: 900;
 }
 
@@ -397,7 +397,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
+  font-size: var(--gd-font-caption2);
   font-weight: 900;
 }
 
@@ -522,7 +522,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  font-size: var(--gd-font-callout);
 }
 
 .career-list-meta {
@@ -543,7 +543,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--gd-space-2xs);
-  font-size: 10px;
+  font-size: var(--gd-font-caption2);
   font-weight: 800;
 }
 
@@ -559,7 +559,7 @@
   min-height: 22px;
   height: 22px;
   flex: 0 0 auto;
-  font-size: 10px;
+  font-size: var(--gd-font-caption2);
   font-weight: 800;
   line-height: 1;
 }
@@ -573,7 +573,7 @@
 /* Inline status is a compact list control, not a full-size form field. */
 html body .career-widget .career-status-select,
 html body .mobile-layout .career-status-select {
-  font-size: 12px !important;
+  font-size: var(--gd-font-caption) !important;
   font-weight: 600 !important;
   line-height: 1.25 !important;
   height: 30px !important;
@@ -605,7 +605,7 @@ html body .mobile-layout .career-status-select {
 .career-priority-tag,
 .career-dday-pill {
   flex-shrink: 0;
-  font-size: 10px;
+  font-size: var(--gd-font-caption2);
   padding: 4px 8px;
   text-transform: capitalize;
 }
@@ -656,14 +656,14 @@ html body .mobile-layout .career-status-select {
 
 .career-modal-header h2 {
   margin-top: 4px;
-  font-size: 24px;
+  font-size: var(--gd-font-title2);
   font-weight: 850;
   letter-spacing: -0.04em;
 }
 
 .career-modal-header p {
   margin-top: 4px;
-  font-size: 13px;
+  font-size: var(--gd-font-footnote);
 }
 
 .career-modal-body {
@@ -695,12 +695,12 @@ html body .mobile-layout .career-status-select {
 .career-stage-status,
 .career-stage-memo {
   height: 36px;
-  font-size: 12px;
+  font-size: var(--gd-font-caption);
 }
 
 .career-textarea {
   padding: 12px;
-  font-size: 12px;
+  font-size: var(--gd-font-caption);
 }
 
 .career-small-button {
@@ -733,7 +733,7 @@ html body .mobile-layout .career-status-select {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: var(--gd-font-caption2);
   font-weight: 900;
 }
 
@@ -763,7 +763,7 @@ html body .mobile-layout .career-status-select {
 
 .career-empty-box {
   padding: 14px;
-  font-size: 12px;
+  font-size: var(--gd-font-caption);
 }
 
 @media (max-width: 900px) {
@@ -804,12 +804,12 @@ html body .mobile-layout .career-status-select {
   }
 
   .career-summary-card strong {
-    font-size: 18px !important;
+    font-size: var(--gd-font-title3) !important;
   }
 
   .career-summary-card span {
     margin-top: 4px !important;
-    font-size: 9px !important;
+    font-size: var(--gd-font-caption2) !important;
     line-height: 1.15 !important;
   }
 
@@ -832,7 +832,7 @@ html body .mobile-layout .career-status-select {
   }
 
   .career-summary-card strong {
-    font-size: 16px !important;
+    font-size: var(--gd-font-callout) !important;
   }
 
   .career-list-item {
@@ -875,12 +875,12 @@ html body .mobile-layout .career-status-select {
   }
 
   .career-summary-card strong {
-    font-size: 15px !important;
+    font-size: var(--gd-font-subheadline) !important;
   }
 
   .career-summary-card span {
     margin-top: 4px !important;
-    font-size: 9px !important;
+    font-size: var(--gd-font-caption2) !important;
     line-height: 1.15 !important;
   }
 
@@ -901,7 +901,7 @@ html body .mobile-layout .career-status-select {
   }
 
   .career-list-meta span {
-    font-size: 9px !important;
+    font-size: var(--gd-font-caption2) !important;
     min-height: 20px !important;
     padding: 0 6px !important;
   }
@@ -919,7 +919,7 @@ html body .mobile-layout .career-status-select {
   }
 
   .career-summary-card strong {
-    font-size: 15px !important;
+    font-size: var(--gd-font-subheadline) !important;
   }
 
   .career-summary-card span {
@@ -975,7 +975,7 @@ html body .mobile-layout .career-status-select {
 }
 
 .career-modal-kicker {
-  font-size: 10px;
+  font-size: var(--gd-font-caption2);
   font-weight: 850;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -984,7 +984,7 @@ html body .mobile-layout .career-status-select {
 .career-floating-title h2 {
   margin: 2px 0 0;
   max-width: 420px;
-  font-size: 19px;
+  font-size: var(--gd-font-title3);
   font-weight: 850;
   letter-spacing: -0.04em;
   white-space: nowrap;
@@ -1016,7 +1016,7 @@ html body .mobile-layout .career-status-select {
 
 .career-section-title {
   margin-bottom: 12px;
-  font-size: 12px;
+  font-size: var(--gd-font-caption);
   font-weight: 850;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1075,7 +1075,7 @@ html body .mobile-layout .career-status-select {
 }
 
 .career-field span {
-  font-size: 11px;
+  font-size: var(--gd-font-caption2);
   font-weight: 800;
 }
 
@@ -1093,7 +1093,7 @@ html body .mobile-layout .career-status-select {
   width: 100%;
   min-width: 0;
   padding: 10px 12px;
-  font-size: 12px;
+  font-size: var(--gd-font-caption);
 }
 
 .career-textarea {
@@ -1155,12 +1155,12 @@ html body .mobile-layout .career-status-select {
 }
 
 .career-job-images-header strong {
-  font-size: 11px;
+  font-size: var(--gd-font-caption2);
   font-weight: 850;
 }
 
 .career-job-images-header span {
-  font-size: 10px;
+  font-size: var(--gd-font-caption2);
 }
 
 .career-job-image-add {
@@ -1172,7 +1172,7 @@ html body .mobile-layout .career-status-select {
   justify-content: center;
   gap: 6px;
   cursor: pointer;
-  font-size: 11px;
+  font-size: var(--gd-font-caption2);
   font-weight: 800;
 }
 
@@ -1186,7 +1186,7 @@ html body .mobile-layout .career-status-select {
   padding: 10px 12px;
   display: flex;
   align-items: center;
-  font-size: 11px;
+  font-size: var(--gd-font-caption2);
   line-height: 1.4;
 }
 
@@ -1225,7 +1225,7 @@ html body .mobile-layout .career-status-select {
   min-width: 0;
   padding: 7px 9px;
   overflow: hidden;
-  font-size: 10px;
+  font-size: var(--gd-font-caption2);
   font-weight: 750;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -1246,7 +1246,7 @@ html body .mobile-layout .career-status-select {
 .career-window-preview {
   margin-bottom: 12px;
   padding: 11px 12px;
-  font-size: 12px;
+  font-size: var(--gd-font-caption);
   line-height: 1.45;
 }
 
@@ -1315,7 +1315,7 @@ html body .mobile-layout .career-status-select {
 .career-small-button {
   height: 30px;
   padding: 0 12px;
-  font-size: 12px;
+  font-size: var(--gd-font-caption);
   font-weight: 800;
 }
 
@@ -1329,7 +1329,7 @@ html body .mobile-layout .career-status-select {
 .career-danger-button {
   height: 38px;
   padding: 0 14px;
-  font-size: 12px;
+  font-size: var(--gd-font-caption);
   font-weight: 850;
 }
 
@@ -1408,7 +1408,7 @@ html body .mobile-layout .career-status-select {
 .career-stage-card .career-field input {
   height: 36px;
   padding: 0 12px;
-  font-size: 12px;
+  font-size: var(--gd-font-caption);
 }
 
 .career-stage-bottom {
@@ -1443,14 +1443,14 @@ html body .mobile-layout .career-status-select {
   min-height: 58px;
   padding: 10px 12px;
   resize: vertical;
-  font-size: 12px;
+  font-size: var(--gd-font-caption);
   line-height: 1.45;
 }
 
 .career-stage-sync-note {
   align-self: center;
   max-width: 220px;
-  font-size: 10px;
+  font-size: var(--gd-font-caption2);
   font-weight: 700;
   text-align: right;
 }
@@ -1482,7 +1482,7 @@ html body .mobile-layout .career-status-select {
 
 .career-section-subtitle {
   margin: 4px 0 0;
-  font-size: 11px;
+  font-size: var(--gd-font-caption2);
   font-weight: 650;
 }
 
@@ -1508,7 +1508,7 @@ html body .mobile-layout .career-status-select {
   min-width: 120px !important;
   height: 42px !important;
   padding: 0 10px !important;
-  font-size: 12px !important;
+  font-size: var(--gd-font-caption) !important;
   font-weight: 750 !important;
 }
 
@@ -1519,7 +1519,7 @@ html body .mobile-layout .career-status-select {
 }
 
 .career-cover-writing-line label span {
-  font-size: 11px !important;
+  font-size: var(--gd-font-caption2) !important;
   font-weight: 850 !important;
 }
 
@@ -1527,7 +1527,7 @@ html body .mobile-layout .career-status-select {
 .career-cover-strategy-textarea {
   min-height: 96px !important;
   padding: 11px 12px !important;
-  font-size: 12px !important;
+  font-size: var(--gd-font-caption) !important;
   line-height: 1.55 !important;
 }
 
@@ -1583,7 +1583,7 @@ html body .mobile-layout .career-status-select {
 
   padding: 12px 14px !important;
 
-  font-size: 13px !important;
+  font-size: var(--gd-font-footnote) !important;
   font-weight: 750 !important;
   line-height: 1.55 !important;
 
@@ -1709,7 +1709,7 @@ body.theme-pixel-desk .career-cover-question-input {
   }
 
   .career-summary-card strong {
-    font-size: 18px !important;
+    font-size: var(--gd-font-title3) !important;
     line-height: 1 !important;
   }
 
@@ -1718,7 +1718,7 @@ body.theme-pixel-desk .career-cover-question-input {
 
     margin-top: 5px !important;
 
-    font-size: 8.5px !important;
+    font-size: var(--gd-font-caption2) !important;
     line-height: 1.1 !important;
 
     white-space: nowrap !important;
@@ -1781,7 +1781,7 @@ body.theme-pixel-desk .career-cover-question-input {
 
     gap: 4px !important;
 
-    font-size: 9.5px !important;
+    font-size: var(--gd-font-caption2) !important;
     line-height: 1 !important;
 
     white-space: nowrap !important;
@@ -1903,7 +1903,7 @@ body.theme-pixel-desk .career-cover-question-input {
 
     padding: 4px 7px !important;
 
-    font-size: 8.5px !important;
+    font-size: var(--gd-font-caption2) !important;
     line-height: 1 !important;
 
     white-space: nowrap !important;
@@ -1956,7 +1956,7 @@ body.theme-pixel-desk .career-cover-question-input {
 
     gap: 3px !important;
 
-    font-size: 8px !important;
+    font-size: var(--gd-font-caption2) !important;
     line-height: 1 !important;
 
     white-space: nowrap !important;
@@ -1972,7 +1972,7 @@ body.theme-pixel-desk .career-cover-question-input {
 
     padding: 3px 6px !important;
 
-    font-size: 8px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 
   /* =======================================================
@@ -1984,7 +1984,7 @@ body.theme-pixel-desk .career-cover-question-input {
 
     padding: 12px !important;
 
-    font-size: 10px !important;
+    font-size: var(--gd-font-caption2) !important;
     line-height: 1.4 !important;
   }
 
@@ -2036,14 +2036,14 @@ body.theme-pixel-desk .career-cover-question-input {
   }
 
   .career-board-column-header strong {
-    font-size: 10.5px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 
   .career-board-column-header span {
     min-width: 19px !important;
     height: 19px !important;
 
-    font-size: 8px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 
   .career-board-column-body {
@@ -2130,7 +2130,7 @@ body.theme-pixel-desk .career-cover-question-input {
   }
 
   .career-modal-kicker {
-    font-size: 7.5px !important;
+    font-size: var(--gd-font-caption2) !important;
     line-height: 1 !important;
   }
 
@@ -2139,14 +2139,14 @@ body.theme-pixel-desk .career-cover-question-input {
 
     margin-top: 2px !important;
 
-    font-size: 13.5px !important;
+    font-size: var(--gd-font-footnote) !important;
     line-height: 1.15 !important;
   }
 
   .career-floating-title p {
     margin-top: 2px !important;
 
-    font-size: 9px !important;
+    font-size: var(--gd-font-caption2) !important;
     line-height: 1.15 !important;
   }
 
@@ -2161,7 +2161,7 @@ body.theme-pixel-desk .career-cover-question-input {
 
     padding: 0 8px !important;
 
-    font-size: 8.5px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 
   .career-modal-actions .career-small-button svg {
@@ -2209,14 +2209,14 @@ body.theme-pixel-desk .career-cover-question-input {
   .career-section-title {
     margin-bottom: 8px !important;
 
-    font-size: 9.5px !important;
+    font-size: var(--gd-font-caption2) !important;
     line-height: 1.25 !important;
   }
 
   .career-section-subtitle {
     margin-top: 3px !important;
 
-    font-size: 8.5px !important;
+    font-size: var(--gd-font-caption2) !important;
     line-height: 1.35 !important;
   }
 
@@ -2231,13 +2231,13 @@ body.theme-pixel-desk .career-cover-question-input {
 
     padding: 0 8px !important;
 
-    font-size: 8.5px !important;
+    font-size: var(--gd-font-caption2) !important;
 
     white-space: nowrap !important;
   }
 
   .career-stage-toolbar-toggle {
-    font-size: 9px !important;
+    font-size: var(--gd-font-caption2) !important;
     letter-spacing: 0.035em !important;
   }
 
@@ -2266,7 +2266,7 @@ body.theme-pixel-desk .career-cover-question-input {
   }
 
   .career-field span {
-    font-size: 8.5px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 
   .career-field input,
@@ -2275,7 +2275,7 @@ body.theme-pixel-desk .career-cover-question-input {
 
     padding: 0 8px !important;
 
-    font-size: 9.5px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 
   .career-stage-card {
@@ -2288,14 +2288,14 @@ body.theme-pixel-desk .career-cover-question-input {
   .career-stage-status {
     height: 33px !important;
     padding-inline: 8px !important;
-    font-size: 9.5px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 
   .career-field textarea,
   .career-textarea {
     padding: 9px !important;
 
-    font-size: 10.5px !important;
+    font-size: var(--gd-font-caption2) !important;
     line-height: 1.45 !important;
   }
 
@@ -2309,7 +2309,7 @@ body.theme-pixel-desk .career-cover-question-input {
 
     padding: 8px 9px !important;
 
-    font-size: 8.5px !important;
+    font-size: var(--gd-font-caption2) !important;
     line-height: 1.45 !important;
   }
 
@@ -2358,7 +2358,7 @@ body.theme-pixel-desk .career-cover-question-input {
 
     padding: 9px !important;
 
-    font-size: 10.5px !important;
+    font-size: var(--gd-font-caption2) !important;
     line-height: 1.45 !important;
   }
 
@@ -2372,7 +2372,7 @@ body.theme-pixel-desk .career-cover-question-input {
 
     padding: 0 7px !important;
 
-    font-size: 9.5px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 
   .career-cover-limit-field {
@@ -2387,7 +2387,7 @@ body.theme-pixel-desk .career-cover-question-input {
   }
 
   .career-cover-limit-field span {
-    font-size: 7.5px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 
   .career-cover-limit-field input {
@@ -2397,7 +2397,7 @@ body.theme-pixel-desk .career-cover-question-input {
 
     padding: 0 7px !important;
 
-    font-size: 9.5px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 
   .career-cover-question-line > .career-delete-button {
@@ -2426,14 +2426,14 @@ body.theme-pixel-desk .career-cover-question-input {
 
   .career-cover-writing-header span,
   .career-cover-writing-header strong {
-    font-size: 8px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 
   .career-cover-answer-textarea,
   .career-cover-strategy-textarea {
     padding: 8px 9px !important;
 
-    font-size: 10.5px !important;
+    font-size: var(--gd-font-caption2) !important;
     line-height: 1.45 !important;
   }
 
@@ -2464,7 +2464,7 @@ body.theme-pixel-desk .career-cover-question-input {
 
     padding: 0 10px !important;
 
-    font-size: 9.5px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 
   .career-window-resize-handle {
@@ -2486,11 +2486,11 @@ body.theme-pixel-desk .career-cover-question-input {
   }
 
   .career-summary-card strong {
-    font-size: 16px !important;
+    font-size: var(--gd-font-callout) !important;
   }
 
   .career-summary-card span {
-    font-size: 7.5px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 
   .career-detail-grid {
@@ -2567,7 +2567,7 @@ body.theme-pixel-desk .career-cover-question-input {
   justify-content: center !important;
   gap: 6px !important;
   padding: 0 10px !important;
-  font-size: 11px !important;
+  font-size: var(--gd-font-caption2) !important;
   font-weight: 850 !important;
 }
 
@@ -2580,7 +2580,7 @@ body.theme-pixel-desk .career-cover-question-input {
   justify-content: center !important;
   gap: 5px !important;
   padding: 0 10px !important;
-  font-size: 11px !important;
+  font-size: var(--gd-font-caption2) !important;
   font-weight: 850 !important;
 }
 
@@ -2631,12 +2631,12 @@ body.theme-pixel-desk .career-cover-question-input {
 
   .career-cover-done-toggle {
     height: 34px !important;
-    font-size: 9.5px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 
   .career-cover-collapse-toggle {
     height: 34px !important;
-    font-size: 9.5px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 }
 
@@ -2790,20 +2790,20 @@ body.theme-pixel-desk .career-cover-question-input {
 @media (max-width: 767px) {
   body:has(.mobile-layout) .career-floating-window .career-field :is(input:not([type="file"]), select, textarea) {
     box-sizing: border-box; width: 100%; min-width: 0;
-    font-family: inherit !important; font-size: 16px !important;
+    font-family: inherit !important; font-size: var(--gd-font-callout) !important;
     line-height: 1.5 !important; padding: 10px 12px !important;
   }
   body:has(.mobile-layout) .career-floating-window .career-field :is(input:not([type="file"]), select) {
     height: 44px !important; min-height: 44px !important;
   }
   body:has(.mobile-layout) .career-floating-window .career-field > span {
-    font-size: 12px !important; line-height: 1.4;
+    font-size: var(--gd-font-caption) !important; line-height: 1.4;
   }
   body:has(.mobile-layout) .career-floating-window .career-detail-grid { gap: 14px !important; }
   body:has(.mobile-layout) .career-floating-window .career-job-images-header {
     display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
   }
-  body:has(.mobile-layout) .career-floating-window .career-document-download { font-size: 12px; }
+  body:has(.mobile-layout) .career-floating-window .career-document-download { font-size: var(--gd-font-caption); }
 }
 
 /* Career toolbar and application deadline placement. The status is one native
@@ -2824,7 +2824,7 @@ body.theme-pixel-desk .career-cover-question-input {
   padding: 0 8px;
   border-radius: var(--gd-radius-control);
   font: inherit;
-  font-size: 10px;
+  font-size: var(--gd-font-caption2);
   font-weight: 750;
 }
 
@@ -2833,7 +2833,7 @@ body.theme-pixel-desk .career-cover-question-input {
 @media (max-width: 767px) {
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="career"]
     .career-status-filter-select {
-    font-size: 8px !important;
+    font-size: var(--gd-font-caption2) !important;
     font-weight: 650 !important;
     line-height: 1 !important;
     padding-inline: 6px 20px !important;
@@ -2882,7 +2882,7 @@ body.theme-pixel-desk .career-cover-question-input {
     min-width: 96px !important;
     max-width: 128px !important;
     height: 27px !important;
-    font-size: 8px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 
   .career-list-title-row {
@@ -2894,7 +2894,7 @@ body.theme-pixel-desk .career-cover-question-input {
     max-width: 40% !important;
     min-height: 22px !important;
     padding: 3px 6px !important;
-    font-size: 8.5px !important;
+    font-size: var(--gd-font-caption2) !important;
   }
 
   .career-board-card .career-list-top {
