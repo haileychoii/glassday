@@ -2705,3 +2705,34 @@ html[data-theme="pixel-desk"] .app-shell-main {
   outline: 2px solid #000000 !important;
   outline-offset: -3px !important;
 }
+
+/* ============================================================
+   Pixel Desk: 선택된 보기 탭(Day / Week / Month) 구분
+   ============================================================
+   대상: CalendarWidget.tsx의 .calendar-view-toggle 안 버튼 3개.
+         현재 보기 버튼에 .is-active + aria-pressed="true"가 붙는다.
+   문제: 위쪽 규칙은 선택된 버튼에 "눌린 inset 그림자"만 주어서,
+         회색 면이 그대로인 채 1px 그림자 방향만 바뀌어 거의 구분되지 않았다.
+   해결: Windows 95의 "켜진 토글 버튼"처럼 흰색/회색 2px 체크무늬(dither) 면을
+         깔고, 눌린 그림자는 유지한다. 모서리는 Pixel Desk 규칙대로 0이다.
+   :not(#gd-view-toggle-guard)는 버튼 기본 면 규칙(!important 다수)을 이기기 위한
+   우선순위 보정용이며 실제 id와는 무관하다. */
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+)
+  .calendar-view-toggle .calendar-view-button.is-active:not(#gd-view-toggle-guard) {
+  background:
+    repeating-conic-gradient(#ffffff 0 25%, #c0c0c0 0 50%) 0 0 / 2px 2px !important;
+  box-shadow:
+    inset 1px 1px 0 #000000,
+    inset 2px 2px 0 #808080,
+    inset -1px -1px 0 #ffffff !important;
+  color: #000000 !important;
+}
