@@ -369,6 +369,9 @@ export const TodayFocusWidget = () => {
                 key={task.id}
                 className={cn("today-focus-task", task.done && "is-done")}
               >
+                {/* gd-hit-target: 보이는 버튼은 24px 그대로 두고, 터치 기기에서만
+                    44×44px 투명 터치 영역을 더한다(Apple HIG 최소 터치 크기).
+                    정의: src/styles/design-tokens.css 맨 아래 "Utility: 44pt hit target". */}
                 <button
                   type="button"
                   onClick={() =>
@@ -376,7 +379,7 @@ export const TodayFocusWidget = () => {
                       done: !task.done,
                     })
                   }
-                  className="today-focus-check"
+                  className="today-focus-check gd-hit-target"
                   aria-label={task.done ? "Mark task as incomplete" : "Mark task as complete"}
                   title={task.done ? "Mark as incomplete" : "Mark as complete"}
                 >
@@ -410,7 +413,7 @@ export const TodayFocusWidget = () => {
                 <button
                   type="button"
                   onClick={() => removeTask(task.id)}
-                  className="today-focus-delete"
+                  className="today-focus-delete gd-hit-target"
                   aria-label="Delete focus task"
                   title="Delete task"
                 >

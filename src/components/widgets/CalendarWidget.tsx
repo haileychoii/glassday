@@ -375,13 +375,15 @@ export const CalendarWidget = () => {
               <button
                 type="button"
                 onClick={goPrev}
-                className="calendar-nav-button"
+                className="calendar-nav-button gd-hit-target"
                 aria-label={`Previous ${view}`}
                 title={`Previous ${view}`}
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
 
+              {/* 앞뒤 이동 버튼(calendar-nav-button)은 32px이라 gd-hit-target으로
+                  터치 기기에서 44px 터치 영역을 확보한다(design-tokens.css). */}
               {/* 날짜 선택 input은 Day / Week / Month 모든 보기에서 같은 자리에 둔다.
                   예전에는 Week 보기에서만 이 자리가 "Dec 7 – Dec 13, 2026" 텍스트로
                   바뀌어서 보기 전환 때마다 툴바 폭과 모양이 흔들렸다.
@@ -397,7 +399,7 @@ export const CalendarWidget = () => {
               <button
                 type="button"
                 onClick={goNext}
-                className="calendar-nav-button"
+                className="calendar-nav-button gd-hit-target"
                 aria-label={`Next ${view}`}
                 title={`Next ${view}`}
               >
