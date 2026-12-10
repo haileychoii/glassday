@@ -20,11 +20,8 @@
 import { useMemo, useState } from "react";
 import {
   AlertCircle,
-  BriefcaseBusiness,
-  CalendarDays,
   Check,
   Circle,
-  Pin,
   Plus,
   Sparkles,
   StickyNote,
@@ -358,8 +355,11 @@ export const TodayFocusWidget = () => {
         {/* Figma Frame: Editable focus task list. The list scrolls internally
             so older saved tasks remain reachable without pushing out summaries. */}
         <section className="today-focus-section">
+          {/* 섹션 제목에는 아이콘을 붙이지 않는다 (docs/design-system.md "6. Icons").
+              예전에는 Focus tasks / Calendar / Career / Pinned Memo 앞에 각각
+              Check / CalendarDays / Briefcase / Pin 아이콘이 있었는데, 글자와 같은 뜻을
+              반복할 뿐이라 화면만 복잡하게 만들었다. 위젯 정체성 아이콘은 헤더(Sparkles) 하나로 충분하다. */}
           <div className="today-focus-section-title">
-            <Check className="w-3.5 h-3.5" />
             Focus tasks
           </div>
 
@@ -428,7 +428,6 @@ export const TodayFocusWidget = () => {
         <div className="today-focus-grid">
           <section className="today-focus-section">
             <div className="today-focus-section-title">
-              <CalendarDays className="w-3.5 h-3.5" />
               Calendar
             </div>
 
@@ -465,7 +464,6 @@ export const TodayFocusWidget = () => {
 
           <section className="today-focus-section">
             <div className="today-focus-section-title">
-              <BriefcaseBusiness className="w-3.5 h-3.5" />
               Career
             </div>
 
@@ -502,7 +500,6 @@ export const TodayFocusWidget = () => {
 
         <section className="today-focus-section">
           <div className="today-focus-section-title">
-            <Pin className="w-3.5 h-3.5" />
             Pinned Memo
           </div>
 

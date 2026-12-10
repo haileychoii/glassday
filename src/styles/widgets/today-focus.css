@@ -104,14 +104,19 @@
   gap: var(--gd-widget-section-gap-tight);
 }
 
+/* 섹션 제목 (Focus tasks / Calendar / Career / Pinned Memo)
+   Apple 그룹 목록의 section header처럼: 아이콘 없이 글자만,
+   footnote 크기 + semibold + secondaryLabel 색으로 내용(항목 제목)보다 한 단계 낮춘다.
+   아이콘을 뺀 이유는 TodayFocusWidget.tsx 첫 섹션 제목 주석 참고. */
 .today-focus-section-title {
   min-width: 0;
   display: flex;
   align-items: center;
   gap: var(--gd-sp-2);
-  font-size: var(--gd-font-caption);
-  line-height: 1.25;
-  font-weight: 800;
+  font-size: var(--gd-font-footnote);
+  line-height: var(--gd-leading-tight);
+  font-weight: var(--gd-weight-semibold);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .today-focus-section-title svg {
