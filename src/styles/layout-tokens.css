@@ -66,9 +66,7 @@
   --gd-widget-pad-y: var(--gd-widget-shell-pad-bottom);
   --gd-widget-header-pad-top: var(--gd-widget-header-anchor-y);
   --gd-widget-header-pad-bottom: var(--gd-widget-desktop-header-bottom);
-  --gd-widget-header-gap: var(--gd-ratio-2);
   --gd-widget-title-gap: var(--gd-ratio-1);
-  --gd-widget-copy-gap: var(--gd-ratio-1);
   --gd-widget-stack-gap: var(--gd-space-md);
   --gd-widget-panel-pad: var(--gd-widget-desktop-panel-pad);
   --gd-widget-inline-gap: var(--gd-space-xs);

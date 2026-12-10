@@ -662,7 +662,6 @@
   justify-content: flex-start;
   gap: 5px;
   width: fit-content;
-  max-width: 100%;
   margin: 0;
   padding: 8px 12px;
   background: hsl(var(--card));
@@ -788,7 +787,6 @@
   background: transparent;
   color: inherit;
   font-size: 11px;
-  max-width: 70px;
 }
 .diary-zoom-control {
   display: inline-flex;
@@ -1392,10 +1390,6 @@
   border: 1px solid hsl(var(--border));
   font-size: 9px;
 }
-.diary-layer-actions {
-  display: flex;
-  gap: 3px;
-}
 .diary-sticker-tray .diary-layer-actions button {
   width: 28px;
   min-width: 28px;
@@ -1544,12 +1538,6 @@
   }
   .diary-studio--tools-left { padding-left: 112px; }
   .diary-studio--tools-right { padding-right: 112px; }
-  .diary-view-nav {
-    margin-bottom: 4px;
-  }
-  .diary-page-header {
-    margin-bottom: 4px;
-  }
   .diary-page-header h2 {
     font-size: 15px;
   }
@@ -2045,7 +2033,6 @@ html body .diary-workspace .diary-paper .diary-written {
 .diary-local-dark {color-scheme:dark}
 .diary-tools select{min-width:64px;max-width:110px}
 .diary-tool-option {white-space:nowrap}
-
 
 /* Reserve a real gutter for vertical tool docks at every viewport size. */
 .diary-workspace .diary-studio--tools-left { padding-left: 112px; }

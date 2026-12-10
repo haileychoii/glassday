@@ -181,9 +181,6 @@
 
   border: 2px solid hsl(var(--primary) / 0.72);
 
-  box-shadow:
-    0 0 0 4px hsl(var(--primary) / 0.1);
-
   pointer-events: none;
 }
 
@@ -331,16 +328,6 @@
 
 .react-grid-item.react-grid-placeholder {
   z-index: 2 !important;
-
-  opacity: 1 !important;
-
-  border:
-    1px solid
-    hsl(var(--primary) / 0.42);
-
-
-  background:
-    hsl(var(--primary) / 0.12);
 }
 
 /* =========================================================
@@ -349,21 +336,9 @@
 
 .dashboard-tab-space.is-editing
 .react-resizable-handle {
-  position: absolute !important;
-
-  z-index: 70 !important;
-
-  display: block !important;
-
-  margin: 0 !important;
-  padding: 0 !important;
 
   transform: none !important;
-
-  background-image: none !important;
   background-color: transparent !important;
-
-  opacity: 0;
 
   transition: opacity 120ms ease;
 }
@@ -593,8 +568,6 @@
 
   background: transparent !important;
   background-image: none !important;
-
-  pointer-events: auto !important;
 }
 
 /* Reveal handles on hover or while a resize is already in progress. */
@@ -609,7 +582,6 @@
 
 /* Top edge */
 .dashboard-tab-space.is-editing .react-resizable-handle-n {
-  top: -7px !important;
   left: 18px !important;
   right: 18px !important;
 
@@ -621,7 +593,6 @@
 
 /* Bottom edge */
 .dashboard-tab-space.is-editing .react-resizable-handle-s {
-  bottom: -7px !important;
   left: 18px !important;
   right: 18px !important;
 
@@ -633,7 +604,6 @@
 
 /* Left edge */
 .dashboard-tab-space.is-editing .react-resizable-handle-w {
-  left: -7px !important;
   top: 18px !important;
   bottom: 18px !important;
 
@@ -645,7 +615,6 @@
 
 /* Right edge */
 .dashboard-tab-space.is-editing .react-resizable-handle-e {
-  right: -7px !important;
   top: 18px !important;
   bottom: 18px !important;
 
@@ -656,13 +625,6 @@
 }
 
 /* Corner handles */
-.dashboard-tab-space.is-editing .react-resizable-handle-nw,
-.dashboard-tab-space.is-editing .react-resizable-handle-ne,
-.dashboard-tab-space.is-editing .react-resizable-handle-sw,
-.dashboard-tab-space.is-editing .react-resizable-handle-se {
-  width: 20px !important;
-  height: 20px !important;
-}
 
 .dashboard-tab-space.is-editing .react-resizable-handle-nw {
   top: -8px !important;

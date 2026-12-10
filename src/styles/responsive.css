@@ -606,7 +606,6 @@ main {
 
   .topbar-action-button {
     height: var(--gd-topbar-action-height) !important;
-    padding-inline: var(--gd-topbar-action-pad-x) !important;
     font-size: var(--gd-topbar-action-font-size) !important;
     font-weight: 700 !important;
   }

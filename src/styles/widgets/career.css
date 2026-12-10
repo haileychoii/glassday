@@ -340,7 +340,6 @@
 }
 
 .career-list-title-row {
-  gap: var(--gd-widget-section-gap);
   min-width: 0;
 }
 
@@ -603,14 +602,6 @@ html body .mobile-layout .career-status-select {
   border-bottom: 1px solid hsl(0 0% 100% / 0.4);
 }
 
-.career-modal-kicker {
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: hsl(var(--foreground) / 0.38);
-}
-
 .career-modal-header h2 {
   margin-top: 4px;
   font-size: 24px;
@@ -624,10 +615,6 @@ html body .mobile-layout .career-status-select {
   color: hsl(var(--foreground) / 0.48);
 }
 
-.career-modal-actions {
-  gap: 8px;
-}
-
 .career-modal-body {
   max-height: calc(90vh - 130px);
   overflow: auto;
@@ -636,37 +623,8 @@ html body .mobile-layout .career-status-select {
   gap: var(--gd-widget-stack-gap);
 }
 
-.career-detail-section {
-  background: hsl(0 0% 100% / 0.24);
-  border: 1px solid hsl(0 0% 100% / 0.4);
-  padding: var(--gd-space-xl);
-}
-
 .career-section-title {
-  font-size: var(--gd-section-title-size);
-  font-weight: var(--gd-section-title-weight);
   line-height: var(--gd-section-title-line-height);
-  letter-spacing: var(--gd-section-title-tracking);
-  color: hsl(var(--foreground) / 0.7);
-  margin-bottom: var(--gd-section-title-margin-bottom);
-}
-
-.career-detail-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gd-widget-stack-gap);
-}
-
-.career-field {
-  min-width: 0;
-  display: grid;
-  gap: var(--gd-widget-inline-gap);
-}
-
-.career-field span {
-  font-size: 11px;
-  color: hsl(var(--foreground) / 0.48);
-  font-weight: 800;
 }
 
 .career-field input,
@@ -694,23 +652,16 @@ html body .mobile-layout .career-status-select {
 }
 
 .career-textarea {
-  min-height: 110px;
   padding: 12px;
-  resize: vertical;
   font-size: 12px;
-  line-height: 1.55;
 }
 
 .career-small-button {
-  height: 32px;
-  padding: 0 11px;
   background: hsl(0 0% 100% / 0.36);
   border: 1px solid hsl(0 0% 100% / 0.48);
   display: inline-flex;
   align-items: center;
   gap: var(--gd-widget-inline-gap);
-  font-size: 12px;
-  font-weight: 800;
 }
 
 .career-stage-list {
@@ -773,14 +724,12 @@ html body .mobile-layout .career-status-select {
 
 .career-stage-top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 130px 32px;
   gap: var(--gd-widget-section-gap);
 }
 
 .career-stage-bottom {
   margin-top: var(--gd-widget-section-gap);
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
   gap: 8px;
 }
 
@@ -987,13 +936,7 @@ html body .mobile-layout .career-status-select {
   min-height: 520px;
   overflow: hidden;
   pointer-events: auto;
-  background:
-    linear-gradient(145deg, hsl(0 0% 100% / 0.72), hsl(0 0% 100% / 0.38));
   border: 1px solid hsl(0 0% 100% / 0.68);
-  box-shadow:
-    0 36px 110px hsl(240 40% 20% / 0.22),
-    inset 0 1px 0 hsl(0 0% 100% / 0.82);
-  backdrop-filter: blur(34px) saturate(165%);
   -webkit-backdrop-filter: blur(34px) saturate(165%);
 }
 
@@ -1007,8 +950,6 @@ html body .mobile-layout .career-status-select {
   cursor: grab;
   user-select: none;
   border-bottom: 1px solid hsl(0 0% 100% / 0.42);
-  background:
-    linear-gradient(180deg, hsl(0 0% 100% / 0.42), hsl(0 0% 100% / 0.16));
 }
 
 .career-floating-titlebar:active {
@@ -1070,13 +1011,7 @@ html body .mobile-layout .career-status-select {
 
 .career-detail-section {
   padding: 16px;
-  background:
-    linear-gradient(145deg, hsl(0 0% 100% / 0.5), hsl(0 0% 100% / 0.24));
   border: 1px solid hsl(0 0% 100% / 0.54);
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.58),
-    0 14px 32px hsl(240 30% 20% / 0.08);
-  backdrop-filter: blur(26px) saturate(140%);
   -webkit-backdrop-filter: blur(26px) saturate(140%);
 }
 
@@ -1176,10 +1111,6 @@ html body .mobile-layout .career-status-select {
   min-height: 96px;
   resize: vertical;
   line-height: 1.55;
-}
-
-.career-notes-textarea {
-  min-height: 140px;
 }
 
 /* ============================================================
@@ -1399,10 +1330,6 @@ html body .mobile-layout .career-status-select {
   align-items: center;
 }
 
-.career-cl-header {
-  grid-template-columns: 24px 140px 36px;
-}
-
 .career-link-row {
   display: grid;
   grid-template-columns: 24px minmax(0, 0.8fr) minmax(0, 1.4fr) 36px 36px;
@@ -1461,28 +1388,13 @@ html body .mobile-layout .career-status-select {
 }
 
 @media (max-width: 768px) {
-  .career-floating-layer {
-    pointer-events: auto;
-    background: hsl(240 30% 10% / 0.16);
-  }
 
   .career-floating-window {
-    left: 12px !important;
-    top: 12px !important;
-    width: calc(100vw - 24px) !important;
     height: calc(100vh - 24px) !important;
-    min-width: 0;
-    min-height: 0;
   }
 
   .career-floating-titlebar {
-    min-height: 68px;
     padding: 14px;
-  }
-
-  .career-floating-title h2 {
-    max-width: 180px;
-    font-size: 16px;
   }
 
   .career-floating-body {
@@ -1498,10 +1410,6 @@ html body .mobile-layout .career-status-select {
 
   .career-cl-header {
     grid-template-columns: 24px 1fr 36px;
-  }
-
-  .career-window-resize-handle {
-    display: none;
   }
 }
 
@@ -1661,8 +1569,6 @@ html body .mobile-layout .career-status-select {
 }
 
 .career-cover-wide-row {
-  width: 100% !important;
-  min-width: 0 !important;
   display: grid !important;
   gap: 10px !important;
   padding: 12px !important;
@@ -1673,29 +1579,10 @@ html body .mobile-layout .career-status-select {
     0 10px 26px hsl(240 30% 20% / 0.05) !important;
 }
 
-.career-cover-question-line {
-  width: 100% !important;
-  min-width: 0 !important;
-  display: grid !important;
-  grid-template-columns: 24px minmax(0, 1fr) 120px 36px !important;
-  align-items: center !important;
-  gap: 10px !important;
-}
-
 .career-cover-icon {
   width: 16px !important;
   height: 16px !important;
   color: hsl(var(--foreground) / 0.68) !important;
-}
-
-.career-cover-question-input {
-  width: 100% !important;
-  min-width: 0 !important;
-  height: 42px !important;
-  padding: 0 13px !important;
-  font-size: 13px !important;
-  font-weight: 750 !important;
-  line-height: 1.2 !important;
 }
 
 .career-cover-status-select {
@@ -1705,14 +1592,6 @@ html body .mobile-layout .career-status-select {
   padding: 0 10px !important;
   font-size: 12px !important;
   font-weight: 750 !important;
-}
-
-.career-cover-writing-line {
-  width: 100% !important;
-  min-width: 0 !important;
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-  gap: 10px !important;
 }
 
 .career-cover-writing-line label {
@@ -1729,10 +1608,7 @@ html body .mobile-layout .career-status-select {
 
 .career-cover-answer-textarea,
 .career-cover-strategy-textarea {
-  width: 100% !important;
-  min-width: 0 !important;
   min-height: 96px !important;
-  resize: vertical !important;
   padding: 11px 12px !important;
   font-size: 12px !important;
   line-height: 1.55 !important;
@@ -1751,21 +1627,6 @@ html body .mobile-layout .career-status-select {
 /* Pixel Desk에서도 질문칸 넓게 유지 */
 
 /* 모바일은 너무 좁으니까 세로 전환 */
-@media (max-width: 768px) {
-  .career-cover-question-line {
-    grid-template-columns: 22px minmax(0, 1fr) 36px !important;
-  }
-
-  .career-cover-status-select {
-    grid-column: 2 / -1 !important;
-    width: 100% !important;
-    min-width: 0 !important;
-  }
-
-  .career-cover-writing-line {
-    grid-template-columns: 1fr !important;
-  }
-}
 
 /* =========================================================
    Career Cover Letter — stable layout fix
@@ -1781,17 +1642,11 @@ html body .mobile-layout .career-status-select {
 
 /* 질문 / Limit / Delete 줄 안정화 */
 .career-cover-question-line {
-  width: 100% !important;
   min-width: 0 !important;
-  display: grid !important;
-  grid-template-columns: 24px minmax(0, 1fr) 104px 38px !important;
-  align-items: start !important;
-  gap: 10px !important;
 }
 
 /* 질문 아이콘 위치 고정 */
 .career-cover-icon {
-  margin-top: 38px !important;
   flex-shrink: 0 !important;
 }
 
@@ -1807,13 +1662,6 @@ html body .mobile-layout .career-status-select {
 .career-cover-question-input {
   width: 100% !important;
   min-width: 0 !important;
-
-  height: 128px !important;
-  min-height: 128px !important;
-  max-height: 128px !important;
-
-  resize: none !important;
-  overflow-y: auto !important;
   overflow-x: hidden !important;
 
   padding: 12px 14px !important;
@@ -1834,8 +1682,6 @@ html body .mobile-layout .career-status-select {
 
 /* Limit 위치 고정 */
 .career-cover-limit-field {
-  width: 104px !important;
-  min-width: 104px !important;
   margin-top: 26px !important;
   display: grid !important;
   gap: 6px !important;
@@ -1848,10 +1694,7 @@ html body .mobile-layout .career-status-select {
 
 /* 삭제 버튼 위치 고정 */
 .career-cover-question-line > .career-delete-button {
-  width: 38px !important;
-  height: 38px !important;
   margin-top: 48px !important;
-  align-self: start !important;
 }
 
 /* Answer / Strategy는 아래에서만 커지게 */
@@ -1904,29 +1747,17 @@ body.theme-pixel-desk .career-cover-question-input {
 
 /* 모바일 */
 @media (max-width: 768px) {
-  .career-cover-question-line {
-    grid-template-columns: 1fr !important;
-  }
 
   .career-cover-icon {
     display: none !important;
   }
 
   .career-cover-limit-field {
-    width: 100% !important;
-    min-width: 0 !important;
     margin-top: 0 !important;
   }
 
   .career-cover-question-line > .career-delete-button {
     margin-top: 0 !important;
-    justify-self: end !important;
-  }
-
-  .career-cover-question-input {
-    height: 150px !important;
-    min-height: 150px !important;
-    max-height: 150px !important;
   }
 }
 
@@ -2627,11 +2458,6 @@ body.theme-pixel-desk .career-cover-question-input {
 
     display: grid !important;
 
-    grid-template-columns:
-      minmax(0, 1fr)
-      76px
-      29px !important;
-
     align-items: end !important;
 
     gap: 6px !important;
@@ -2641,10 +2467,6 @@ body.theme-pixel-desk .career-cover-question-input {
     grid-column: 1 / -1 !important;
 
     width: 100% !important;
-
-    height: 100px !important;
-    min-height: 100px !important;
-    max-height: 100px !important;
 
     padding: 9px !important;
 
@@ -2762,7 +2584,6 @@ body.theme-pixel-desk .career-cover-question-input {
   }
 }
 
-
 /* =========================================================
    VERY SMALL PHONE
 ========================================================= */
@@ -2877,26 +2698,10 @@ body.theme-glass-dark .career-review-item {
 ========================================================= */
 
 .career-floating-window {
-  background:
-    linear-gradient(145deg, rgb(255 255 255 / 0.86), rgb(246 247 252 / 0.72)) !important;
-  border-color: rgb(255 255 255 / 0.72) !important;
-  box-shadow:
-    0 36px 120px rgb(22 18 45 / 0.34),
-    inset 0 1px 0 rgb(255 255 255 / 0.9) !important;
-  backdrop-filter: blur(46px) saturate(170%) !important;
   -webkit-backdrop-filter: blur(46px) saturate(170%) !important;
 }
 
-.career-floating-titlebar {
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.66), rgb(255 255 255 / 0.32)) !important;
-}
-
 .career-detail-section {
-  background:
-    linear-gradient(145deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.42)) !important;
-  border-color: rgb(255 255 255 / 0.62) !important;
-  backdrop-filter: blur(34px) saturate(150%) !important;
   -webkit-backdrop-filter: blur(34px) saturate(150%) !important;
 }
 
@@ -3380,8 +3185,6 @@ body.theme-retro .career-floating-window {
    becomes the vertical scroll region and filters wrap to the available width. */
 @container career-widget (max-width: 720px) {
   .career-filter-row {
-    flex-wrap: wrap !important;
-    overflow: visible !important;
     white-space: normal !important;
   }
 
@@ -3427,7 +3230,6 @@ body.theme-retro .career-floating-window {
 
   .career-board-card .career-list-top {
     min-width: 0 !important;
-    grid-template-columns: minmax(0, 1fr) !important;
   }
 
   .career-board-card .career-list-side {

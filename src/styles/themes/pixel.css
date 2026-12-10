@@ -844,7 +844,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   background: var(--pixel-desktop-panel) !important;
   background-image: none !important;
   border: var(--pixel-desktop-flat-width) solid var(--pixel-desktop-shadow) !important;
-  box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
@@ -1550,8 +1549,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 
   & .alert-center-item {
     border: var(--w95-flat-width) solid var(--w95-shadow) !important;
-
-    background: var(--w95-panel) !important;
     background-image: none !important;
 
     box-shadow: none !important;
@@ -1826,8 +1823,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   ) {
 
     background: #ffffff !important;
-
-    border: var(--w95-bevel-width) solid !important;
     border-color:
       var(--w95-shadow)
       var(--w95-light)

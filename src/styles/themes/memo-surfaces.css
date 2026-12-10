@@ -433,55 +433,23 @@
 .memo-window,
 .memo-floating-window {
 
-  background:
-    linear-gradient(
-      145deg,
-      rgb(255 255 255 / 0.46),
-      rgb(255 255 255 / 0.24)
-    );
-
   border:
     1px solid rgb(255 255 255 / 0.44);
-
-  backdrop-filter:
-    blur(48px)
-    saturate(158%);
 
   -webkit-backdrop-filter:
     blur(48px)
     saturate(158%);
-
-  box-shadow:
-    0 42px 120px -46px
-      rgb(20 20 40 / 0.36),
-    inset 0 1px 0
-      rgb(255 255 255 / 0.74);
 }
 
 .memo-window-titlebar,
 .memo-floating-window-titlebar {
 
-  background:
-    linear-gradient(
-      180deg,
-      rgb(255 255 255 / 0.36),
-      rgb(255 255 255 / 0.18)
-    );
-
   border-bottom:
     1px solid rgb(255 255 255 / 0.28);
 }
 
-.memo-floating-window .floating-window-body,
-.memo-floating-window .memo-floating-body {
-  background: transparent;
-}
-
 .memo-floating-window .memo-list-panel,
 .memo-floating-window .memo-workspace {
-  backdrop-filter:
-    blur(26px)
-    saturate(138%);
 
   -webkit-backdrop-filter:
     blur(26px)
@@ -626,33 +594,6 @@ body.theme-glass-dark
 
   border-bottom-color:
     rgb(194 210 255 / 0.12);
-}
-
-html[data-theme="glass-dark"]
-.memo-floating-window .memo-list-panel,
-
-html[data-theme="glass-dark"]
-.memo-floating-window .memo-workspace,
-
-body[data-theme="glass-dark"]
-.memo-floating-window .memo-list-panel,
-
-body[data-theme="glass-dark"]
-.memo-floating-window .memo-workspace,
-
-html.theme-glass-dark
-.memo-floating-window .memo-list-panel,
-
-html.theme-glass-dark
-.memo-floating-window .memo-workspace,
-
-body.theme-glass-dark
-.memo-floating-window .memo-list-panel,
-
-body.theme-glass-dark
-.memo-floating-window .memo-workspace {
-  background:
-    rgb(18 23 36 / 0.28);
 }
 
 html[data-theme="glass-dark"]

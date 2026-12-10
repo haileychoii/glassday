@@ -58,7 +58,6 @@ body:has(.mobile-layout) .mobile-layout .mobile-header-actions {
 }
 
 body:has(.mobile-layout) .mobile-layout .mobile-navigation {
-  gap: var(--gd-mobile-space-1) !important;
   padding: var(--gd-mobile-space-2) max(var(--gd-mobile-space-2), env(safe-area-inset-right))
     calc(var(--gd-mobile-space-2) + env(safe-area-inset-bottom))
     max(var(--gd-mobile-space-2), env(safe-area-inset-left)) !important;
@@ -66,7 +65,6 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation {
 
 body:has(.mobile-layout) .mobile-layout .mobile-navigation-item {
   gap: var(--gd-mobile-space-1) !important;
-  padding: var(--gd-mobile-space-1) !important;
 }
 
 /* Keep the dock compact whenever the mobile shell is active, including Android

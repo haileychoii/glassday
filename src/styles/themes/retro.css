@@ -498,21 +498,11 @@ body.theme-retro .calendar-event-time {
 ========================================================= */
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro) {
-  --retro-titlebar-height: 28px;
-  --retro-titlebar-control-height: 22px;
   --retro-window-gap: 4px;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card, .floating-window, .settings-modal-window, .memo-window, .memo-floating-window) {
-  background: var(--retro-panel) !important;
-  border-top: 2px solid var(--retro-white) !important;
-  border-left: 2px solid var(--retro-white) !important;
-  border-right: 2px solid var(--retro-panel-darker) !important;
-  border-bottom: 2px solid var(--retro-panel-darker) !important;
-  box-shadow:
-    var(--retro-raised-border),
-    4px 4px 0 rgb(0 0 0 / 0.32) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   opacity: 1 !important;
@@ -545,17 +535,6 @@ body.theme-retro .calendar-event-time {
 /* Real widget commands occupy the native titlebar slot. The previous fake
    minimize/close decoration was removed because it collided with Add/Refresh.
    실제 기능 버튼만 같은 높이로 정렬합니다. */
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  :is(.glass-card-body, .widget-frame__body, .floating-window-body, .settings-modal-body) {
-  background: var(--retro-client) !important;
-  color: var(--retro-text) !important;
-  border-top: 2px solid var(--retro-panel-darker) !important;
-  border-left: 2px solid var(--retro-panel-darker) !important;
-  border-right: 2px solid var(--retro-white) !important;
-  border-bottom: 2px solid var(--retro-white) !important;
-  box-shadow: var(--retro-sunken-border) !important;
-}
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   .glass-card-body::after {
@@ -593,15 +572,7 @@ body.theme-retro .calendar-event-time {
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(input, textarea, select, .memo-editor, .memo-window-editor, [contenteditable="true"].memo-editor) {
-  background: var(--retro-field) !important;
   color: var(--retro-text) !important;
-  border-top: 2px solid var(--retro-panel-darker) !important;
-  border-left: 2px solid var(--retro-panel-darker) !important;
-  border-right: 2px solid var(--retro-white) !important;
-  border-bottom: 2px solid var(--retro-white) !important;
-  box-shadow:
-    inset 1px 1px 0 var(--retro-panel-dark),
-    inset -1px -1px 0 var(--retro-panel-light) !important;
   font-family: "MS Sans Serif", Tahoma, sans-serif !important;
 }
 
@@ -642,9 +613,6 @@ body.theme-retro .calendar-event-time {
   min-height: var(--retro-titlebar-height) !important;
   height: var(--retro-titlebar-height) !important;
   padding: 3px 6px !important;
-  color: var(--retro-white) !important;
-  background: linear-gradient(90deg, var(--retro-title), var(--retro-title-2)) !important;
-  border-bottom: 2px solid var(--retro-panel-darker) !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
@@ -715,28 +683,8 @@ body.theme-retro .calendar-event-time {
    ============================================================ */
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro) {
-  --retro-bg: #ffd7ee;
-  --retro-panel: #ffd1e8;
-  --retro-panel-light: #fff7fc;
-  --retro-panel-dark: #db7fb4;
-  --retro-panel-darker: #26384d;
-  --retro-window: #fff7fb;
-  --retro-title: #ff8fc5;
-  --retro-title-2: #f55aa4;
-  --retro-text: #253348;
-  --retro-muted: #6b5a73;
   --retro-white: #ffffff;
-  --retro-cream: #fff7fb;
-  --retro-field: #ffffff;
-  --retro-client: #ffeaf5;
   --retro-yellow: #ffe5a7;
-  --retro-blue: #dce8ff;
-  --retro-raised-border:
-    inset 1px 1px 0 #ffffff,
-    inset -1px -1px 0 #d870a9;
-  --retro-sunken-border:
-    inset 1px 1px 0 #8f6485,
-    inset -1px -1px 0 #ffffff;
 
   color: var(--retro-text) !important;
 }
@@ -746,58 +694,23 @@ html[data-theme="retro"] body,
 body[data-theme="retro"],
 html.theme-retro body,
 body.theme-retro {
-  background:
-    radial-gradient(circle at 8% 8%, rgb(255 255 255 / 0.78), transparent 18%),
-    radial-gradient(circle at 86% 10%, rgb(255 255 255 / 0.62), transparent 20%),
-    linear-gradient(rgb(244 139 195 / 0.34) 2px, transparent 2px),
-    linear-gradient(90deg, rgb(244 139 195 / 0.34) 2px, transparent 2px),
-    linear-gradient(180deg, #ffe2f1 0%, #ffd0e9 56%, #ffc0df 100%) !important;
-  background-size:
-    auto,
-    auto,
-    34px 34px,
-    34px 34px,
-    auto !important;
   color: var(--retro-text) !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.app-shell-surface, .glass-panel, .liquid-shell, .app-shell, .dashboard-shell, .dashboard-layout, .app-layout) {
-  background:
-    linear-gradient(180deg, #ffe8f4 0%, #ffc8e3 100%) !important;
-  border-top: 2px solid #fff9fd !important;
-  border-left: 2px solid #fff9fd !important;
-  border-right: 2px solid #26384d !important;
-  border-bottom: 2px solid #26384d !important;
-  box-shadow:
-    inset 1px 1px 0 #ffffff,
-    inset -1px -1px 0 #cf73aa,
-    8px 8px 0 rgb(38 56 77 / 0.28) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.sidebar, aside, .topbar) {
-  background:
-    linear-gradient(180deg, #ffeef7 0%, #ffc7e2 100%) !important;
   color: var(--retro-text) !important;
-  border-color: #26384d !important;
-  box-shadow:
-    inset 1px 1px 0 #ffffff,
-    inset -1px -1px 0 #cf73aa !important;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  .topbar {
-  min-height: 68px !important;
-  border-bottom: 2px solid #26384d !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.topbar h1, .topbar-title h1) {
   color: var(--retro-text) !important;
-  text-shadow: 1px 1px 0 #ffffff !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
@@ -807,58 +720,23 @@ body.theme-retro {
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card, .floating-window, .settings-modal-window, .memo-window, .memo-floating-window) {
-  background:
-    linear-gradient(180deg, #fff7fb 0%, #ffe0ef 100%) !important;
   color: var(--retro-text) !important;
   border-top: 2px solid #ffffff !important;
   border-left: 2px solid #ffffff !important;
   border-right: 2px solid #26384d !important;
   border-bottom: 2px solid #26384d !important;
-  box-shadow:
-    inset 1px 1px 0 #ffffff,
-    inset -1px -1px 0 #d870a9,
-    5px 5px 0 rgb(38 56 77 / 0.42) !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.floating-window-titlebar, .settings-modal-header, .memo-floating-window-titlebar) {
   color: #ffffff !important;
-  background:
-    linear-gradient(180deg, #ffbee0 0%, #ff88bf 48%, #e84f9a 100%) !important;
   border-bottom: 2px solid #26384d !important;
-  box-shadow:
-    inset 1px 1px 0 rgb(255 255 255 / 0.82),
-    inset -1px -1px 0 rgb(120 37 86 / 0.42) !important;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  :is(.glass-card-title, .widget-card-title, .widget-frame__title, .widget-frame__header h3, .floating-window-title, .settings-modal-header h2) {
-  color: #ffffff !important;
-  text-shadow: 1px 1px 0 #7a2f5f !important;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  :is(.glass-card-subtitle, .widget-card-subtitle, .widget-frame__subtitle, .widget-frame__header p, .floating-window-subtitle, .settings-modal-header p) {
-  color: rgb(255 255 255 / 0.86) !important;
-  text-shadow: 1px 1px 0 rgb(122 47 95 / 0.52) !important;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  :is(.glass-card-icon, .widget-card-icon, .widget-frame__icon, .settings-modal-icon) {
-  color: #ffffff !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card-body, .widget-frame__body, .floating-window-body, .settings-modal-body) {
-  background:
-    linear-gradient(180deg, #fff7fb 0%, #ffe8f4 100%) !important;
-  border-top: 2px solid #8f6485 !important;
-  border-left: 2px solid #8f6485 !important;
   border-right: 2px solid #ffffff !important;
   border-bottom: 2px solid #ffffff !important;
-  box-shadow:
-    inset 1px 1px 0 #cb9fbd,
-    inset -1px -1px 0 #ffffff !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
@@ -882,8 +760,6 @@ body.theme-retro {
     .daily-journal-section,
     .mood-row
   ) {
-  background:
-    linear-gradient(180deg, #fff9fd 0%, #ffe1f0 100%) !important;
   color: var(--retro-text) !important;
   border-top: 2px solid #ffffff !important;
   border-left: 2px solid #ffffff !important;
@@ -897,30 +773,16 @@ body.theme-retro {
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(button, .glass-button, .money-action-button, .money-icon-button, .money-secondary-button, .money-submit-button, .calendar-nav-button, .calendar-view-button, .career-icon-button, .career-small-button, .theme-segment-button) {
   color: var(--retro-text) !important;
-  background:
-    linear-gradient(180deg, #fff3fa 0%, #ffb5d7 100%) !important;
   border-top: 2px solid #ffffff !important;
   border-left: 2px solid #ffffff !important;
   border-right: 2px solid #26384d !important;
   border-bottom: 2px solid #26384d !important;
-  box-shadow:
-    inset 1px 1px 0 #ffffff,
-    inset -1px -1px 0 #d870a9,
-    2px 2px 0 rgb(38 56 77 / 0.35) !important;
   text-shadow: 1px 1px 0 rgb(255 255 255 / 0.72) !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(button:active, button.is-active, .glass-button.is-active, .calendar-view-button.is-active, .theme-segment-button.is-active, .money-section-tab.is-active, .theme-card.is-active) {
-  color: #ffffff !important;
-  background:
-    linear-gradient(180deg, #e84f9a 0%, #b73e7a 100%) !important;
-  border-top: 2px solid #26384d !important;
-  border-left: 2px solid #26384d !important;
-  border-right: 2px solid #ffffff !important;
-  border-bottom: 2px solid #ffffff !important;
   box-shadow: var(--retro-sunken-border) !important;
-  text-shadow: 1px 1px 0 #6f244f !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
@@ -946,18 +808,7 @@ body.theme-retro {
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   ::-webkit-scrollbar-track {
-  background: #ffe1f0 !important;
   border: 1px solid #d870a9 !important;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  ::-webkit-scrollbar-thumb {
-  background:
-    linear-gradient(180deg, #ffb9dc, #f36fad) !important;
-  border-top: 2px solid #ffffff !important;
-  border-left: 2px solid #ffffff !important;
-  border-right: 2px solid #26384d !important;
-  border-bottom: 2px solid #26384d !important;
 }
 
 /* ============================================================
@@ -970,38 +821,7 @@ body.theme-retro {
    ============================================================ */
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro) {
-  --retro-bg: #ffe7f2;
-  --retro-panel: #d7d7d7;
-  --retro-panel-light: #f5f5f5;
-  --retro-panel-dark: #8d8d8d;
-  --retro-panel-darker: #3f4650;
-  --retro-window: #d7d7d7;
-  --retro-title: #f59bc5;
-  --retro-title-2: #f7b4d4;
-  --retro-text: #202833;
-  --retro-muted: #5e6470;
   --retro-cream: #ffffff;
-  --retro-client: #f8f8f8;
-  --retro-pink-soft: #ffd8ea;
-  --retro-raised-border:
-    inset 1px 1px 0 #ffffff,
-    inset -1px -1px 0 #8d8d8d;
-  --retro-sunken-border:
-    inset 1px 1px 0 #6e6e6e,
-    inset -1px -1px 0 #ffffff;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro),
-html[data-theme="retro"] body,
-body[data-theme="retro"],
-html.theme-retro body,
-body.theme-retro {
-  background:
-    radial-gradient(circle at 8% 10%, rgb(255 255 255 / 0.78) 0 10px, transparent 38px),
-    radial-gradient(circle at 84% 18%, rgb(255 255 255 / 0.58) 0 18px, transparent 68px),
-    linear-gradient(rgb(235 123 179 / 0.2) 2px, transparent 2px),
-    linear-gradient(90deg, rgb(235 123 179 / 0.2) 2px, transparent 2px),
-    #ffe7f2 !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
@@ -1011,10 +831,6 @@ body.theme-retro {
   border-left-color: #ffffff !important;
   border-right-color: var(--retro-panel-darker) !important;
   border-bottom-color: var(--retro-panel-darker) !important;
-  box-shadow:
-    inset 1px 1px 0 #ffffff,
-    inset -1px -1px 0 var(--retro-panel-dark),
-    7px 7px 0 rgb(63 70 80 / 0.26) !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
@@ -1031,7 +847,6 @@ body.theme-retro {
    앱 상단바는 민트빛 OS 메뉴 스트립으로 분리한다. */
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   .topbar {
-  background: #c6ead8 !important;
   border-top-color: #f3fff9 !important;
   border-left-color: #f3fff9 !important;
   border-right-color: #50695f !important;
@@ -1045,24 +860,15 @@ body.theme-retro {
   border-left-color: #ffffff !important;
   border-right-color: var(--retro-panel-darker) !important;
   border-bottom-color: var(--retro-panel-darker) !important;
-  box-shadow:
-    inset 1px 1px 0 #ffffff,
-    inset -1px -1px 0 var(--retro-panel-dark),
-    5px 5px 0 rgb(63 70 80 / 0.32) !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.floating-window-titlebar, .settings-modal-header, .memo-floating-window-titlebar) {
-  background: #f49ac9 !important;
   border-bottom-color: var(--retro-panel-darker) !important;
-  box-shadow:
-    inset 1px 1px 0 rgb(255 255 255 / 0.72),
-    inset -1px -1px 0 rgb(161 73 118 / 0.42) !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card-body, .widget-frame__body, .floating-window-body, .settings-modal-body) {
-  background: #f8f8f8 !important;
   border-top-color: #6e6e6e !important;
   border-left-color: #6e6e6e !important;
 }
@@ -1105,13 +911,6 @@ body.theme-retro {
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  :is(button.is-active, .glass-button.is-active, .calendar-view-button.is-active, .theme-segment-button.is-active, .money-section-tab.is-active) {
-  background: var(--retro-title) !important;
-  color: #ffffff !important;
-  text-shadow: 1px 1px 0 #a14976 !important;
-}
-
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(input, textarea, select, .memo-editor, .memo-window-editor, [contenteditable="true"].memo-editor) {
   border-top-color: #6e6e6e !important;
   border-left-color: #6e6e6e !important;
@@ -1129,27 +928,12 @@ body.theme-retro {
    - memo paper color remains data-owned via --memo-paper-surface
    ========================================================= */
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro) {
-  --background: 335 88% 93%;
   --foreground: 327 30% 24%;
-  --card: 331 68% 88%;
   --card-foreground: 327 30% 24%;
   --primary: 331 76% 62%;
-  --muted-foreground: 329 24% 45%;
   --border: 329 38% 49%;
-
-  --retro-bg: #ffd9ec;
-  --retro-panel: #f8bfd9;
-  --retro-panel-light: #fff8fc;
   --retro-panel-mid: #ffd7e9;
-  --retro-panel-dark: #d37ca8;
-  --retro-panel-darker: #7e3e62;
-  --retro-window: #fbd0e3;
-  --retro-title: #e85f9f;
-  --retro-title-2: #b64f82;
-  --retro-text: #4f2940;
-  --retro-muted: #8b5d75;
   --retro-field: #fffafd;
-  --retro-client: #fff0f8;
   --retro-pink-soft: #ffd1e8;
   --retro-blue: #f0d8ff;
   --retro-menu: #ffd1e6;
@@ -1165,12 +949,6 @@ body.theme-retro {
     Tahoma,
     Arial,
     sans-serif;
-  --retro-raised-border:
-    inset 1px 1px 0 var(--retro-white),
-    inset -1px -1px 0 var(--retro-panel-dark);
-  --retro-sunken-border:
-    inset 1px 1px 0 #6f7480,
-    inset -1px -1px 0 var(--retro-white);
   font-family: var(--glassday-app-font, var(--retro-font-stack)) !important;
 }
 
@@ -1275,8 +1053,6 @@ body.theme-retro {
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card-title, .widget-card-title, .widget-frame__title, .widget-frame__header h3, .floating-window-title, .settings-modal-header h2) {
-  color: var(--retro-white) !important;
-  text-shadow: 1px 1px 0 var(--retro-title-2) !important;
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
@@ -1284,7 +1060,6 @@ body.theme-retro {
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card-subtitle, .widget-card-subtitle, .widget-frame__subtitle, .widget-frame__header p, .floating-window-subtitle, .settings-modal-header p) {
-  text-shadow: 1px 1px 0 var(--retro-title-2) !important;
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
@@ -1476,8 +1251,6 @@ body.theme-retro {
    연결: WorkspaceTabsNav.tsx의 retro emoji + retro palette tokens above. */
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro) {
   --radius: var(--retro-radius);
-  --retro-raised-border: 0 8px 24px rgb(132 64 91 / 0.12);
-  --retro-sunken-border: inset 0 1px 3px rgb(132 64 91 / 0.12);
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)

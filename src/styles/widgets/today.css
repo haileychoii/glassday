@@ -16,15 +16,6 @@
    Today Focus Widget
    ================================ */
 
-.today-focus {
-  height: 100%;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--gd-sp-2);
-  overflow: hidden;
-}
-
 .today-focus-hero {
   min-height: 82px;
   padding: var(--gd-sp-4);
@@ -304,17 +295,11 @@
 }
 
 .today-focus-widget .glass-card-body {
-  min-height: 0 !important;
   overflow: auto !important;
 }
 
 /* Today Focus 내부 전체 레이아웃 */
 .today-focus {
-  height: 100% !important;
-  min-height: 0 !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 12px !important;
   overflow: hidden !important;
 }
 
