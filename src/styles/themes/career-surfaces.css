@@ -60,7 +60,7 @@
 }
 
 .career-stage-sync-toggle {
-  color: hsl(var(--foreground) / 0.66);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
   background: hsl(0 0% 100% / 0.28);
   border: 1px solid hsl(0 0% 100% / 0.42);
 }
@@ -134,7 +134,7 @@ body.theme-retro .career-floating-window {
 .career-sync-hint {
   background: hsl(0 0% 100% / 0.24);
   border: 1px solid hsl(0 0% 100% / 0.34);
-  color: hsl(var(--foreground) / 0.58);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .career-section-subtitle {
@@ -178,7 +178,7 @@ body.theme-retro .career-floating-window {
 }
 
 .career-cover-limit-field input {
-  color: hsl(var(--foreground) / 0.9) !important;
+  color: hsl(var(--foreground) / var(--gd-label-primary)) !important;
   background: hsl(0 0% 100% / 0.38) !important;
   border: 1px solid hsl(0 0% 100% / 0.46) !important;
 }
@@ -188,7 +188,7 @@ body.theme-retro .career-floating-window {
 }
 
 .career-cover-writing-header strong {
-  color: hsl(var(--foreground) / 0.58) !important;
+  color: hsl(var(--foreground) / var(--gd-label-secondary)) !important;
 }
 
 .career-cover-writing-header strong.is-over {
@@ -198,7 +198,7 @@ body.theme-retro .career-floating-window {
 .career-cover-answer-textarea,
 .career-cover-strategy-textarea {
 
-  color: hsl(var(--foreground) / 0.88) !important;
+  color: hsl(var(--foreground) / var(--gd-label-primary)) !important;
   background: hsl(0 0% 100% / 0.34) !important;
   border: 1px solid hsl(0 0% 100% / 0.42) !important;
 }
@@ -226,7 +226,7 @@ body.theme-pixel-desk .career-cover-status-select option {
 .career-icon-button {
   background: hsl(0 0% 100% / 0.34);
   border: 1px solid hsl(0 0% 100% / 0.48);
-  color: hsl(var(--foreground) / 0.66);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .career-summary-card {
@@ -235,17 +235,17 @@ body.theme-pixel-desk .career-cover-status-select option {
 }
 
 .career-summary-card strong {
-  color: hsl(var(--foreground) / 0.82);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
 }
 
 .career-summary-card span {
-  color: hsl(var(--foreground) / 0.42);
+  color: hsl(var(--foreground) / var(--gd-label-tertiary));
 }
 
 .career-filter-pill {
   background: hsl(0 0% 100% / 0.28);
   border: 1px solid hsl(0 0% 100% / 0.42);
-  color: hsl(var(--foreground) / 0.52);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .career-filter-pill.is-active {
@@ -260,7 +260,7 @@ body.theme-pixel-desk .career-cover-status-select option {
 }
 
 .career-board-column-header strong {
-  color: hsl(var(--foreground) / 0.74);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .career-board-column-header span {
@@ -319,7 +319,7 @@ body.theme-pixel-desk .career-cover-status-select option {
 }
 
 .career-list-star {
-  color: hsl(var(--foreground) / 0.28);
+  color: hsl(var(--foreground) / var(--gd-label-tertiary));
   background: hsl(0 0% 100% / 0.28);
   border: 1px solid hsl(0 0% 100% / 0.42);
 }
@@ -331,7 +331,7 @@ body.theme-pixel-desk .career-cover-status-select option {
 }
 
 .career-list-meta span {
-  color: hsl(var(--foreground) / 0.48);
+  color: hsl(var(--foreground) / var(--gd-label-tertiary));
   background: hsl(0 0% 100% / 0.24);
   border: 1px solid hsl(0 0% 100% / 0.36);
 }
@@ -340,14 +340,14 @@ body.theme-pixel-desk .career-cover-status-select option {
 .career-posting-link {
   border: 1px solid hsl(0 0% 100% / 0.36);
   background: hsl(0 0% 100% / 0.24);
-  color: hsl(var(--foreground) / 0.68);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .career-posting-link:hover,
 .career-posting-link:focus-visible,
 .career-status-select:hover,
 .career-status-select:focus-visible {
-  color: hsl(var(--foreground) / 0.92);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
   border-color: hsl(var(--ring) / 0.68);
   background: hsl(0 0% 100% / 0.42);
 }
@@ -357,7 +357,7 @@ body.theme-pixel-desk .career-cover-status-select option {
 .career-dday-pill {
   border: 1px solid hsl(0 0% 100% / 0.42);
   background: hsl(0 0% 100% / 0.32);
-  color: hsl(var(--foreground) / 0.68);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .career-priority-tag.is-high {
@@ -401,7 +401,7 @@ body.theme-pixel-desk .career-cover-status-select option {
 .career-delete-button {
   background: hsl(0 0% 100% / 0.32);
   border: 1px solid hsl(0 0% 100% / 0.42);
-  color: hsl(var(--foreground) / 0.55);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .career-delete-button:hover {
@@ -440,7 +440,7 @@ body.theme-pixel-desk .career-cover-status-select option {
 }
 
 .career-modal-header p {
-  color: hsl(var(--foreground) / 0.48);
+  color: hsl(var(--foreground) / var(--gd-label-tertiary));
 }
 
 .career-field input,
@@ -452,7 +452,7 @@ body.theme-pixel-desk .career-cover-status-select option {
   background: hsl(0 0% 100% / 0.34);
   border: 1px solid hsl(0 0% 100% / 0.46);
   outline: none;
-  color: hsl(var(--foreground) / 0.76);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .career-small-button {
@@ -461,7 +461,7 @@ body.theme-pixel-desk .career-cover-status-select option {
 }
 
 .career-stage-marker {
-  color: hsl(var(--foreground) / 0.54);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
   background: hsl(0 0% 100% / 0.34);
   border: 1px solid hsl(0 0% 100% / 0.48);
 }
@@ -498,7 +498,7 @@ body.theme-pixel-desk .career-cover-status-select option {
 }
 
 .career-empty-box {
-  color: hsl(var(--foreground) / 0.42);
+  color: hsl(var(--foreground) / var(--gd-label-tertiary));
   background: hsl(0 0% 100% / 0.18);
   border: 1px dashed hsl(0 0% 100% / 0.38);
 }
@@ -534,7 +534,7 @@ body.theme-pixel-desk .career-cover-status-select option {
 }
 
 .career-section-title {
-  color: hsl(var(--foreground) / 0.68);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .career-stage-toolbar-toggle {
@@ -566,7 +566,7 @@ body.theme-pixel-desk .career-cover-status-select option {
 }
 
 .career-job-images-header strong {
-  color: hsl(var(--foreground) / 0.76);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .career-job-images-header span {
@@ -574,7 +574,7 @@ body.theme-pixel-desk .career-cover-status-select option {
 }
 
 .career-job-image-add {
-  color: hsl(var(--foreground) / 0.74);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
   background: hsl(0 0% 100% / 0.38);
   border: 1px solid hsl(0 0% 100% / 0.54);
 }
@@ -607,7 +607,7 @@ body.theme-pixel-desk .career-cover-status-select option {
 }
 
 .career-job-image-card figcaption {
-  color: hsl(var(--foreground) / 0.7);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .career-job-image-delete {
@@ -619,7 +619,7 @@ body.theme-pixel-desk .career-cover-status-select option {
 
 .career-sync-note,
 .career-window-preview {
-  color: hsl(var(--foreground) / 0.68);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
   background: hsl(0 0% 100% / 0.34);
   border: 1px solid hsl(0 0% 100% / 0.42);
   backdrop-filter: blur(24px) saturate(136%);
@@ -640,7 +640,7 @@ body.theme-pixel-desk .career-cover-status-select option {
 .career-danger-button {
   border: 1px solid hsl(0 0% 100% / 0.5);
   background: hsl(0 0% 100% / 0.34);
-  color: hsl(var(--foreground) / 0.78);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
   backdrop-filter: blur(20px) saturate(130%);
   -webkit-backdrop-filter: blur(20px) saturate(130%);
 }
@@ -669,7 +669,7 @@ body.theme-pixel-desk .career-cover-status-select option {
 .career-stage-card .career-field input {
   border: 1px solid hsl(0 0% 100% / 0.5);
   background: hsl(0 0% 100% / 0.36);
-  color: hsl(var(--foreground) / 0.78);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
   outline: none;
   backdrop-filter: blur(20px) saturate(130%);
   -webkit-backdrop-filter: blur(20px) saturate(130%);
@@ -678,7 +678,7 @@ body.theme-pixel-desk .career-cover-status-select option {
 .career-stage-estimate-field input {
   border: 1px solid hsl(0 0% 100% / 0.5);
   background: hsl(0 0% 100% / 0.36);
-  color: hsl(var(--foreground) / 0.78);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
   outline: none;
   backdrop-filter: blur(20px) saturate(130%);
   -webkit-backdrop-filter: blur(20px) saturate(130%);
@@ -689,7 +689,7 @@ body.theme-pixel-desk .career-cover-status-select option {
 }
 
 .career-stage-marker.status-skipped {
-  color: hsl(var(--foreground) / 0.42);
+  color: hsl(var(--foreground) / var(--gd-label-tertiary));
   background: hsl(0 0% 90% / 0.5);
 }
 
@@ -706,7 +706,7 @@ body.theme-pixel-desk .career-cover-status-select option {
 }
 
 .career-cover-icon {
-  color: hsl(var(--foreground) / 0.68) !important;
+  color: hsl(var(--foreground) / var(--gd-label-secondary)) !important;
 }
 
 .career-cover-writing-line label span {
@@ -715,7 +715,7 @@ body.theme-pixel-desk .career-cover-status-select option {
 
 .career-cover-question-input {
 
-  color: hsl(var(--foreground) / 0.92) !important;
+  color: hsl(var(--foreground) / var(--gd-label-primary)) !important;
   background: hsl(0 0% 100% / 0.46) !important;
   border: 1px solid hsl(0 0% 100% / 0.52) !important;
 }
@@ -834,13 +834,13 @@ body.theme-glass-dark .career-review-item {
 }
 
 .career-cover-done-toggle {
-  color: hsl(var(--foreground) / 0.68) !important;
+  color: hsl(var(--foreground) / var(--gd-label-secondary)) !important;
   background: rgb(255 255 255 / 0.36) !important;
   border: 1px solid rgb(255 255 255 / 0.48) !important;
 }
 
 .career-cover-collapse-toggle {
-  color: hsl(var(--foreground) / 0.66) !important;
+  color: hsl(var(--foreground) / var(--gd-label-secondary)) !important;
   background: rgb(255 255 255 / 0.34) !important;
   border: 1px solid rgb(255 255 255 / 0.46) !important;
 }
@@ -1052,7 +1052,7 @@ body.theme-retro .career-floating-window {
 }
 
 .career-status-filter-select {
-  color: hsl(var(--foreground) / 0.86);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
   background: var(--gd-control-bg);
   border: 1px solid var(--gd-control-border);
 }

@@ -63,7 +63,7 @@ body.theme-retro .money-detail-card {
 .money-section-tab {
   border: 1px solid hsl(0 0% 100% / 0.42);
   background: hsl(0 0% 100% / 0.28);
-  color: hsl(var(--foreground) / 0.72);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .money-action-button:hover,
@@ -73,7 +73,7 @@ body.theme-retro .money-detail-card {
 .money-submit-button:hover,
 .money-pill:hover,
 .money-section-tab:hover {
-  color: hsl(var(--foreground) / 0.92);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
   background: hsl(0 0% 100% / 0.4);
 }
 
@@ -166,13 +166,13 @@ body.theme-retro .money-detail-card {
 .money-section-tab {
   border-color: var(--gd-widget-control-border, hsl(var(--border) / 0.48));
   background: var(--gd-widget-control-bg, hsl(var(--secondary) / 0.58));
-  color: hsl(var(--foreground) / 0.82);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
 }
 
 .money-section-tab.is-active {
   border-color: hsl(var(--primary) / 0.46);
   background: var(--gd-widget-control-active-bg, hsl(var(--primary) / 0.2));
-  color: hsl(var(--foreground) / 0.96);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
 }
 
 .money-period-control {
@@ -187,7 +187,7 @@ body.theme-retro .money-detail-card {
 .money-period-custom input {
   border: 1px solid hsl(0 0% 100% / 0.38);
   background: hsl(0 0% 100% / 0.26);
-  color: hsl(var(--foreground) / 0.82);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
 }
 
 .money-detail-card {
@@ -199,7 +199,7 @@ body.theme-retro .money-detail-card {
 }
 
 .money-section-heading h3 {
-  color: hsl(var(--foreground) / 0.88);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
 }
 
 .money-section-heading p {
@@ -232,7 +232,7 @@ body.theme-retro .money-detail-card {
 .money-purchase-dialog select {
   border: 1px solid hsl(0 0% 100% / 0.38);
   background: hsl(0 0% 100% / 0.26);
-  color: hsl(var(--foreground) / 0.82);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
   outline: none;
 }
 

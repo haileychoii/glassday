@@ -26,7 +26,7 @@
 .memo-list-header {
 
   color:
-    hsl(var(--foreground) / 0.82);
+    hsl(var(--foreground) / var(--gd-label-primary));
 }
 
 .memo-mini-button,
@@ -35,7 +35,7 @@
 
   background: var(--gd-control-bg);
   border: 1px solid var(--gd-control-border);
-  color: hsl(var(--foreground) / 0.9);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
 }
 
 .memo-mini-button:hover,
@@ -98,7 +98,7 @@
 
   background: var(--gd-control-bg);
   border: 1px solid var(--gd-control-border);
-  color: hsl(var(--foreground) / 0.9);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
 }
 
 .memo-note-delete:hover {
@@ -156,7 +156,7 @@
 .memo-color-label {
 
   color:
-    hsl(var(--foreground) / 0.78);
+    hsl(var(--foreground) / var(--gd-label-primary));
 }
 
 .memo-color-chip {
@@ -197,7 +197,7 @@
 .memo-editor-label {
 
   color:
-    hsl(var(--foreground) / 0.78);
+    hsl(var(--foreground) / var(--gd-label-primary));
 }
 
 .memo-editor,
@@ -271,7 +271,7 @@
 .memo-editor:empty::before {
 
   color:
-    hsl(var(--foreground) / 0.34);
+    hsl(var(--foreground) / var(--gd-label-tertiary));
 }
 
 .memo-editor table {
@@ -318,7 +318,7 @@
   border: 0;
 
   color:
-    hsl(var(--foreground) / 0.82);
+    hsl(var(--foreground) / var(--gd-label-primary));
 
   background: transparent;
 }
@@ -685,7 +685,7 @@ body.theme-glass-dark
   .memo-widget .memo-title-view,
   .memo-widget .memo-title-input,
   .memo-widget .memo-editor {
-    color: hsl(var(--foreground) / 0.9);
+    color: hsl(var(--foreground) / var(--gd-label-primary));
   }
 }
 
