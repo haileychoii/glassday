@@ -3764,3 +3764,20 @@ html body .calendar-full-view-layer > .calendar-widget-card {
   :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-current-label {
   color: #f2f4ff !important;
 }
+
+/* ============================================================
+   Day 목록 카드 왼쪽 색 줄 (Pixel Desk 제외 모든 테마)
+   ============================================================
+   대상: CalendarWidget.tsx Day 보기의 .calendar-event-item (<button>).
+   TSX는 style="--event-color: …; border-left: 6px solid …"를 인라인으로 주지만,
+   이 파일 위쪽과 shared-layout-and-theme-fixes.css의 ".calendar-event-item
+   { border-left: 1px solid rgba(255,255,255,.38) !important }" 같은 규칙이
+   !important로 인라인 값을 이겨서, Pastel 등에서 홈 화면 카드의 일정 색 줄이 사라졌다.
+   Week compact 카드(.calendar-week-compact-event)는 4px 색 줄이 있으므로 같은 모양으로 맞춘다.
+
+   Pixel Desk는 카드 전체를 일정 색으로 칠하고 Win95 3D 테두리를 쓰므로
+   (themes/pixel.css "일정 카드 색상" 블록) 여기서 제외한다.
+   :not(#gd-calendar-stripe-guard)는 우선순위 보정용(ID 1개)이며 실제 id와 무관하다. */
+html:not([data-theme="pixel-desk"]) .calendar-event-item:not(#gd-calendar-stripe-guard) {
+  border-left: 4px solid var(--event-color, hsl(var(--primary))) !important;
+}
