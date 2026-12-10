@@ -37,7 +37,7 @@
 .today-focus-progress-track { stroke: hsl(var(--foreground) / 0.18); }
 .today-focus-progress-value { stroke: hsl(var(--primary)); stroke-linecap: round; }
 .today-focus-progress span {
-  font-size: var(--gd-font-caption);
+  font-size: var(--gd-widget-text-meta);
   line-height: 1;
   font-weight: 750;
   color: inherit;
@@ -68,7 +68,7 @@
 
 .today-focus-kicker {
   margin-bottom: var(--gd-sp-1);
-  font-size: var(--gd-font-caption2);
+  font-size: var(--gd-widget-text-caption);
   line-height: 1.2;
   font-weight: 750;
   letter-spacing: 0.06em;
@@ -101,7 +101,7 @@
   display: flex;
   align-items: center;
   gap: var(--gd-sp-2);
-  font-size: var(--gd-font-footnote);
+  font-size: var(--gd-widget-text-item);
   line-height: var(--gd-leading-tight);
   font-weight: var(--gd-weight-semibold);
   color: hsl(var(--foreground) / var(--gd-label-secondary));
@@ -216,7 +216,7 @@
 .today-focus-dday {
   flex: 0 0 auto;
   margin-left: auto;
-  font-size: var(--gd-font-caption2);
+  font-size: var(--gd-widget-text-caption);
   font-weight: 800;
   white-space: nowrap;
 }
@@ -225,7 +225,7 @@
   min-width: 0;
   padding: var(--gd-sp-2) 0;
   color: hsl(var(--muted-foreground));
-  font-size: var(--gd-font-caption2);
+  font-size: var(--gd-widget-text-caption);
   line-height: 1.35;
 }
 
@@ -257,14 +257,14 @@
 }
 
 .today-focus-empty-memo strong {
-  font-size: var(--gd-font-caption2);
+  font-size: var(--gd-widget-text-caption);
   line-height: 1.2;
 }
 
 .today-focus-empty-memo span {
   overflow: hidden;
   color: hsl(var(--muted-foreground));
-  font-size: var(--gd-font-caption2);
+  font-size: var(--gd-widget-text-caption);
   line-height: 1.25;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -275,7 +275,7 @@
   padding: var(--gd-sp-1) var(--gd-sp-2);
   flex: 0 0 auto;
   color: hsl(var(--foreground));
-  font-size: var(--gd-font-caption2);
+  font-size: var(--gd-widget-text-caption);
   font-weight: 700;
 }
 
@@ -286,7 +286,7 @@
   display: flex;
   align-items: center;
   gap: var(--gd-widget-section-gap-tight);
-  font-size: var(--gd-font-caption2);
+  font-size: var(--gd-widget-text-caption);
   line-height: 1.35;
 }
 
@@ -298,7 +298,7 @@
   }
 
   .today-focus-main {
-    font-size: var(--gd-font-body);
+    font-size: var(--gd-widget-text-title);
   }
 }
 

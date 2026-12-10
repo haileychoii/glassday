@@ -71,13 +71,48 @@
   --gd-widget-section-gap-tight: var(--gd-space-xs);
   --gd-widget-section-gap: var(--gd-space-sm);
 
-  /* Figma Text Styles: Widget/Section uses --gd-section-title-size.
-     Widget/Item and Widget/Meta are the two lines inside repeated rows
-     (Calendar events, Money transactions, Today Focus summaries).
-     위젯의 이름이 아니라 정보 역할에 따라 본문 글자 크기를 선택합니다.
-     항목명은 Item, 보조 정보(시간·카테고리·직무)는 Meta입니다. */
-  --gd-widget-item-font-size: 12px;
-  --gd-widget-meta-font-size: 11px;
+  /* ----------------------------------------------------------
+     Widget text levels — 모든 위젯 본문의 글자 크기 단계 (단일 원본)
+     ----------------------------------------------------------
+     모든 위젯은 내용만 다르고 글자 단계는 같아야 한다.
+     그래서 위젯 CSS(src/styles/widgets/*.css, mobile.css의 위젯 규칙 등)는
+     font-size에 px 숫자나 --gd-font-*(HIG 원본 값)를 직접 쓰지 않고
+     아래 --gd-widget-text-* 단계 중 하나만 고른다.
+     크기를 바꾸고 싶으면 위젯 파일이 아니라 여기 값 하나를 바꾸면
+     모든 위젯이 함께 바뀐다.
+
+     값은 design-tokens.css 의 HIG 텍스트 스타일을 가리킨다.
+     Pixel Desk 테마는 design-tokens.css 맨 아래에서 11/12/13px 단계를
+     12px로 모으므로, 여기 단계도 자동으로 따라간다.
+
+     단계        값(px)  HIG 원본      어디에 쓰나 (모든 위젯 공통)
+     caption     11      caption2      eyebrow("SELECTED PERIOD"), 배지, 아주 작은 라벨
+     meta        12      caption       보조 정보: 시간, 날짜, 카테고리, 개수
+     item        13      footnote      목록 한 줄의 제목, 버튼·칩 글자
+     heading     13      footnote      위젯 안 섹션 제목 (굵기로 item과 구분, 아래 --gd-section-title-*)
+     copy        15      subheadline   긴 본문, 메모 내용, 카드 부제
+     input       16      callout       입력칸·선택칸 (모바일 Safari 자동 확대 방지 최소 16px)
+     title       17      headline      카드 안에서 가장 강조되는 한 줄
+     hero        20      title3        위젯의 핵심 문장·핵심 숫자 (Today 문장, Money 합계)
+     display     28      title1        화면에서 가장 큰 숫자 (넓은 화면의 Money 합계)
+
+     위젯 프레임 자체(제목·부제)는 이 단계가 아니라 아래
+     --gd-widget-title-size / --gd-widget-subtitle-size 를 쓴다. */
+  --gd-widget-text-caption: var(--gd-font-caption2);
+  --gd-widget-text-meta: var(--gd-font-caption);
+  --gd-widget-text-item: var(--gd-font-footnote);
+  --gd-widget-text-heading: var(--gd-font-footnote);
+  --gd-widget-text-copy: var(--gd-font-subheadline);
+  --gd-widget-text-input: var(--gd-font-callout);
+  --gd-widget-text-title: var(--gd-font-headline);
+  --gd-widget-text-hero: var(--gd-font-title3);
+  --gd-widget-text-display: var(--gd-font-title1);
+
+  /* 반복되는 목록 행(Calendar 일정, Money 거래, Today Focus 요약, Career 지원 건)의
+     두 줄. 예전에는 12px / 11px 로 단계 표와 따로 놀았다.
+     이제 위 단계의 item / meta 를 그대로 가리킨다(이름은 기존 CSS 호환용). */
+  --gd-widget-item-font-size: var(--gd-widget-text-item);
+  --gd-widget-meta-font-size: var(--gd-widget-text-meta);
   --gd-widget-item-copy-gap: 3px;
   --gd-widget-item-line-height: 1.3;
   --gd-widget-meta-line-height: 1.35;
@@ -117,7 +152,7 @@
   --gd-widget-section-margin-y: var(--gd-space-sm);
   --gd-widget-content-start-margin: var(--gd-space-lg);
   --gd-widget-section-title-bottom: var(--gd-space-sm);
-  --gd-section-title-size: 13px;
+  --gd-section-title-size: var(--gd-widget-text-heading); /* 섹션 제목 = heading 단계 (위 표) */
   --gd-section-title-weight: 700;
   --gd-section-title-line-height: 1.3;
   --gd-section-title-tracking: -0.01em;
