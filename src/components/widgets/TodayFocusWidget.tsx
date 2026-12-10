@@ -176,6 +176,55 @@ export const TodayFocusWidget = () => {
       .slice(0, 2);
   }, [memoNotesV1, memoNotesV2]);
 
+  /* ------------------------------------------------------------
+     Hero "N things need attention" count (deduplicated)
+     ------------------------------------------------------------
+     무엇을 세는가:
+     - todayEvents   : 오늘 날짜에 걸쳐 있는 Calendar 일정 (위 useMemo)
+     - urgentCareers : 마감이 0~7일 남은 Career 지원 건 (위 useMemo)
+
+     왜 단순 합계가 아닌가:
+     Career 위젯(src/components/widgets/CareerWidget.tsx)은 지원 기간을
+     Calendar 일정으로도 "투영(projection)"해서 calendarEvents에 넣는다.
+     이때 생성된 CalendarEvent는 source === "career" 이고
+     careerApplicationId(또는 구버전 데이터는 sourceId)에 원본 Career id를 담는다.
+     (타입 정의: src/types/dashboard.ts 의 CalendarEvent)
+     그래서 "하나손해보험 · 서류 접수" 같은 항목은 Calendar 목록과 Career 목록에
+     둘 다 나타나고, 예전처럼 length를 더하면 같은 일이 두 번 세어졌다.
+
+     해결:
+     - 각 항목을 "career:<id>" 또는 "event:<id>" 키로 바꿔 Set에 넣는다.
+     - Career 투영 일정은 원본 Career id 키를 쓰므로 Career 항목과 같은 키가 되어
+       자동으로 한 번만 세어진다.
+     - 투영 연결 id가 없는 오래된 데이터를 위해, 일정 제목이 "회사명 · ..." 으로
+       시작하면 같은 Career로 보는 보조 규칙도 둔다. */
+  const attentionCount = useMemo(() => {
+    const keys = new Set<string>();
+
+    urgentCareers.forEach((item) => keys.add(`career:${item.id}`));
+
+    todayEvents.forEach((event) => {
+      const linkedCareerId = event.careerApplicationId ?? event.sourceId;
+
+      if (event.source === "career" && linkedCareerId) {
+        keys.add(`career:${linkedCareerId}`);
+        return;
+      }
+
+      const titleMatchedCareer = urgentCareers.find(
+        (item) => item.company && event.title.startsWith(`${item.company} ·`)
+      );
+
+      keys.add(
+        titleMatchedCareer
+          ? `career:${titleMatchedCareer.id}`
+          : `event:${event.id}`
+      );
+    });
+
+    return keys.size;
+  }, [todayEvents, urgentCareers]);
+
   const completedTasks = focusTasks.filter((task) => task.done).length;
   const taskProgress =
     focusTasks.length > 0
@@ -248,8 +297,10 @@ export const TodayFocusWidget = () => {
           <div>
             <div className="today-focus-kicker">Today</div>
             <div className="today-focus-main">
-              {todayEvents.length + urgentCareers.length > 0
-                ? `${todayEvents.length + urgentCareers.length} things need attention`
+              {/* attentionCount: Calendar 일정 + Career 마감을 중복 없이 센 값.
+                  계산 방식은 위 attentionCount useMemo 주석 참고. */}
+              {attentionCount > 0
+                ? `${attentionCount} ${attentionCount === 1 ? "thing needs" : "things need"} attention`
                 : "A clean day"}
             </div>
           </div>
