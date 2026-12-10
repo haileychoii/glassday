@@ -658,17 +658,29 @@ export const CalendarWidget = () => {
             )}
           </div>
 
-          {/* Figma Frame: Sync Footer / Fixed support action */}
+          {/* Figma Frame: Sync Footer / Fixed support action
+              Google Calendar OAuth 연동은 아직 구현되지 않았다.
+              예전 버튼 문구 "Connect later"는 눌러야 하는 주 동작처럼 보이는데
+              실제로는 아무 일도 하지 않아 혼란스러웠다.
+              - 상태 문구: "Not connected" (지금 상태를 사실대로)
+              - 버튼    : "Connect"를 disabled로 두고 title로 "Coming soon"을 알린다.
+              실제 연동을 붙일 때는 disabled를 풀고 onClick에 OAuth 시작을 연결하면 된다.
+              스타일: calendar.css의 .calendar-sync-preview / .calendar-sync-button */}
           <div className="calendar-sync-preview">
             <div>
               <div className="text-xs font-semibold">Google Calendar Sync</div>
               <div className="text-[11px] text-muted-foreground mt-0.5">
-                UI ready · OAuth connection later
+                Not connected
               </div>
             </div>
 
-            <button type="button" className="calendar-sync-button">
-              Connect later
+            <button
+              type="button"
+              className="calendar-sync-button"
+              disabled
+              title="Google Calendar sync is coming soon"
+            >
+              Connect
             </button>
           </div>
         </div>

@@ -238,6 +238,13 @@
   font-size: 11px;
 }
 
+/* 연동 기능이 준비되기 전까지 Connect 버튼은 disabled(CalendarWidget.tsx Sync Footer).
+   테마별 버튼 면은 그대로 두고 투명도와 커서만 바꿔 "아직 누를 수 없음"을 표시한다. */
+.calendar-sync-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .calendar-modal-backdrop {
   position: fixed;
   inset: 0;
