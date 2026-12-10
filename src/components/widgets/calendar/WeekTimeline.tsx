@@ -510,8 +510,10 @@ export const WeekTimeline = ({
 
     if (!hasChanged) return;
 
+    /* Week 시간표에서 블록 가장자리를 끌어 시간을 바꾼 뒤 확인을 받는 창.
+       앱 언어를 영어로 통일하면서 문구를 영어로 바꿨다(동작은 동일). */
     const ok = window.confirm(
-      `${resizeSelection.event.title} 일정 시간을 ${draft.startDate} ${draft.startTime} → ${draft.endDate} ${draft.endTime}로 변경할까요?`
+      `Change "${resizeSelection.event.title}" to ${draft.startDate} ${draft.startTime} → ${draft.endDate} ${draft.endTime}?`
     );
 
     if (ok) {

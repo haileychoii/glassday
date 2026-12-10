@@ -79,10 +79,12 @@ export const MobileLayout = ({
           <span>Glassday</span>
           {editMode && activeTab && !activeTab.locked ? (
             <div className="mobile-heading-edit-row">
+              {/* 모바일 상단 제목 편집 모드(연필 버튼 → editMode).
+                  화면 읽기 프로그램/툴팁 문구는 앱 언어(영어)로 통일한다. */}
               <input
                 className="mobile-heading-name-input"
                 value={draftLabel}
-                aria-label="워크스페이스 이름 수정"
+                aria-label="Rename workspace"
                 onChange={(event) => setDraftLabel(event.target.value)}
                 onBlur={saveTabLabel}
                 onKeyDown={(event) => {
@@ -99,8 +101,8 @@ export const MobileLayout = ({
               <button
                 type="button"
                 className="mobile-heading-delete"
-                title="탭 삭제"
-                aria-label={`${label} 탭 삭제`}
+                title="Delete tab"
+                aria-label={`Delete ${label} tab`}
                 onClick={() => onRemoveTab(activeTab.id)}
               >
                 <Trash2 size={16} aria-hidden="true" />
