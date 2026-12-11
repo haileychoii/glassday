@@ -343,7 +343,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
 }
 
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .sidebar-tab-main {
-  height: 30px !important;
+  /* 높이는 공통 사이드바 탭 규칙을 따른다(예전 30px 고정 → 접힌 탭에서 아이콘이 끼었다). */
   padding: 0 8px !important;
   background: #c0c0c0 !important;
   color: #000000 !important;
@@ -356,9 +356,10 @@ html[data-theme="pixel-desk"] .app-shell-main {
     -1px -1px 0 #808080 inset !important;
 }
 
+/* 접힌 사이드바 탭: 크기는 공통 규칙(다른 테마와 같은 48×40 버튼)을 따른다.
+   예전에는 여기서 28×28로 줄여서 28px 비트맵 아이콘이 버튼을 꽉 채워 "끼어" 보였다.
+   (테마 파일은 색·질감만 — 크기 규칙은 두지 않는다.) */
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .sidebar-tab-item.is-collapsed .sidebar-tab-main {
-  width: 28px !important;
-  height: 28px !important;
   padding: 0 !important;
 }
 

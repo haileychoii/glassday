@@ -420,6 +420,17 @@
   cursor: not-allowed;
 }
 
+/* 과목 버튼은 색 선택기와 함께 .study10-subject-control 상자에 싸여 있다.
+   예전에는 height: 100%로 상자를 채웠는데, 노트북 모드 공통 규칙
+   (widget-frame/laptop-density.css: 위젯 안 모든 button { height: auto !important })이
+   이를 지워서 과목 버튼만 24px로 줄고 "+ Subject"/"Eraser"(상자 없이 격자에 바로 놓여
+   줄 높이 37px로 늘어남)와 높이가 달라졌다.
+   상자를 grid로 만들면 안의 버튼이 height 값과 상관없이 늘어나서(stretch) 모든 모드에서
+   같은 줄의 버튼과 높이가 같다. */
+.study10-subject-control {
+  display: grid;
+}
+
 .study10-subject-control .study10-subject-tool {
   width: 100%;
   height: 100%;
