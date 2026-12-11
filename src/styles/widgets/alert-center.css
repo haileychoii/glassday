@@ -43,6 +43,10 @@
   display: grid;
   grid-auto-rows: max-content;
   align-content: start;
+  /* 카드 사이 간격은 이 gap 하나뿐이다 (layout-tokens.css --gd-widget-section-gap = 8px).
+     예전에는 gap 0 + 형제 margin-top(* + *) 로 띄웠는데, 넓은 화면의 2열 grid 에서
+     첫 줄 두 번째 카드까지 margin-top 을 받아 한 칸 아래로 어긋났다. */
+  gap: var(--gd-widget-section-gap);
   overflow: auto;
 }
 
@@ -60,22 +64,6 @@
 /* Alert row and marker appearance uses shared theme roles. This component
    owns which elements receive those roles, while themes own their values. */
 
-/* Alert rows use the shared section interval so list spacing is independent
-   of whether the widget is rendered in a narrow or wide grid cell. */
-
-.alert-center-list { gap: 0 !important; }
-
-.alert-center-list > * + * {
-  margin-top: var(--gd-widget-section-margin-y) !important;
-}
-
-/* 목록 세로 간격: 항목 사이를 공통 섹션 간격 토큰(foundation/layout-tokens.css)으로 맞춘다.
-   예전에는 widgets/career.css에 Career 목록과 같이 묶여 있었는데,
-   위젯 CSS는 자기 위젯 내용만 다룬다는 규칙에 따라 이 파일로 옮겼다. */
-
-.alert-center-list {
-  gap: 0 !important;
-}
 
 /* ============================================================
    2. 알림 카드
@@ -141,10 +129,6 @@
    작은 card에서도 metadata 때문에 action/description이 밀리지 않게 한다. */
 
 @container alert-center-widget (max-width: 420px) {
-  .alert-center-list {
-    gap: var(--gd-sp-2);
-  }
-
   .alert-center-item {
     min-height: 54px;
     grid-template-columns: 30px minmax(0, 1fr) 14px;

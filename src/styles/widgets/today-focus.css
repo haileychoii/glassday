@@ -312,7 +312,10 @@
   min-width: 0;
   display: grid;
   align-content: start;
-  gap: var(--gd-widget-section-gap-tight);
+  /* 섹션 = [제목] + [목록] 두 줄뿐이다. 제목 ~ 목록 간격은 이 gap 하나로만 만든다.
+     예전에는 gap 4px + 제목 margin-bottom 8px 가 더해져 12px 이 됐다 (두 속성이 겹침).
+     값은 layout-tokens.css 의 --gd-section-title-space (데스크톱 8, 노트북 4). */
+  gap: var(--gd-section-title-space);
   min-height: 0;
   padding: var(--gd-widget-panel-pad);
 }
@@ -322,15 +325,6 @@
    footnote 크기 + semibold + secondaryLabel 색으로 내용(항목 제목)보다 한 단계 낮춘다.
    아이콘을 뺀 이유는 TodayFocusWidget.tsx 첫 섹션 제목 주석 참고. */
 
-.today-focus-section-title {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: var(--gd-sp-2);
-  font-size: var(--gd-widget-text-item);
-  line-height: var(--gd-leading-tight);
-  font-weight: var(--gd-weight-semibold);
-}
 
 .today-focus-section-title svg {
   flex: 0 0 auto;
@@ -339,8 +333,9 @@
 .today-focus-section-title {
   display: flex;
   align-items: center;
+  min-width: 0;
   gap: var(--gd-section-title-gap);
-  margin-bottom: var(--gd-section-title-margin-bottom);
+  /* 아래 여백 없음: 제목 ~ 목록 간격은 부모 .today-focus-section 의 gap 이 맡는다. */
   font-size: var(--gd-section-title-size);
   font-weight: var(--gd-section-title-weight);
   line-height: var(--gd-section-title-line-height);
@@ -563,10 +558,6 @@
 
   .today-focus-section {
     padding-block: var(--gd-sp-2) !important;
-  }
-
-  .today-focus-section-title {
-    margin-bottom: var(--gd-sp-1);
   }
 }
 
@@ -800,7 +791,9 @@
 .today-focus-career-item span,
 .today-focus-memo span {
   display: block;
-  margin-top: var(--gd-sp-1);
+  /* 제목(strong) ~ 시간/보조 줄(span) 간격은 부모 div 의 grid gap
+     (--gd-widget-item-copy-gap = 4px) 하나로만 만든다. 예전 margin-top 4px 은
+     그 gap 에 더해져 8px 이 됐으므로 지웠다. */
   font-size: var(--gd-widget-text-caption);
   white-space: nowrap;
   overflow: hidden;

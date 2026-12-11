@@ -176,12 +176,14 @@
 
 .diary-recent {
   display: grid;
-  gap: var(--gd-sp-1);
-  margin-top: 36px;
+  /* "기록한 날" 라벨과 그 아래 날짜 버튼들 사이 간격을 gap 하나(8px)로만 만든다.
+     예전에는 gap 4px + 라벨 margin-bottom 8px 이 더해져 라벨 아래만 12px 이었다. */
+  gap: var(--gd-sp-2);
+  /* 위 "오늘의 페이지" 버튼과의 거리. 36px 은 4pt 단계에 없어 가장 가까운 32px 로 맞춘다. */
+  margin-top: var(--gd-sp-8);
 }
 
 .diary-recent > small {
-  margin-bottom: var(--gd-sp-2);
   font-size: var(--gd-widget-text-caption);
 }
 
@@ -297,7 +299,14 @@
   align-items: center;
   gap: var(--gd-sp-3);
   max-width: 1000px;
-  margin: 0 auto var(--gd-sp-5);
+  /* 세로 간격 규칙 (.diary-studio 안의 줄들):
+     각 줄은 "아래쪽 margin 하나"로만 다음 줄과 띄운다. 위쪽 margin·음수 margin 은 쓰지 않는다.
+       .diary-view-nav    ↓ 12px (모바일 8px)
+       .diary-page-header ↓ 12px (모바일 8px)   ← 이 값
+       .diary-page-strip  ↓ 16px (모바일 8px)
+     예전에는 header 아래 20px 을 주고 strip 에 -8px 을 줘서 12px 을 만들었고,
+     모바일에서는 header 를 -24px 끌어올려 위의 일간/주간/월간 탭과 겹쳤다. */
+  margin: 0 auto var(--gd-sp-3);
 }
 
 .diary-page-header > div:first-child {
@@ -335,6 +344,7 @@
   font-size: 0;
 }
 
+
 .diary-page-actions input::-webkit-calendar-picker-indicator {
   width: 16px;
   height: 16px;
@@ -358,7 +368,7 @@
   justify-content: center;
   gap: var(--gd-sp-4);
   max-width: 1000px;
-  margin: calc(var(--gd-sp-2) * -1) auto var(--gd-sp-4);
+  margin: 0 auto var(--gd-sp-4);
   font-size: var(--gd-widget-text-caption);
 }
 
@@ -2298,12 +2308,12 @@ html body .diary-workspace .diary-paper .diary-written {
    앞으로 옮기면 화면이 달라질 수 있다. */
 
 @media (max-width: 800px) {
-  .diary-view-nav { margin-bottom: 0; }
+  /* 모바일: 위 세 줄(탭 / 날짜 헤더 / 페이지 줄) 아래 간격을 모두 8px 하나로 맞춘다. */
+  .diary-view-nav { margin-bottom: var(--gd-sp-2); }
   .diary-page-header {
     grid-template-columns: 30px minmax(0, 1fr) auto;
     gap: var(--gd-sp-1);
-    margin-top: calc(var(--gd-sp-6) * -1);
-    margin-bottom: 0;
+    margin-bottom: var(--gd-sp-2);
   }
   .diary-page-header > div:first-child,
   .diary-page-actions {
@@ -2319,8 +2329,7 @@ html body .diary-workspace .diary-paper .diary-written {
   .diary-page-strip {
     flex-wrap: wrap;
     gap: var(--gd-sp-1) var(--gd-sp-2);
-    margin-top: calc(var(--gd-sp-2) * -1);
-    margin-bottom: var(--gd-sp-1);
+    margin-bottom: var(--gd-sp-2);
   }
   .diary-day-overview {
     grid-template-columns: repeat(2, minmax(0, 1fr));

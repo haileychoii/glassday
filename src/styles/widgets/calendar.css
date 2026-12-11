@@ -2156,8 +2156,11 @@ body.theme-pixel-desk .calendar-range-chip {
   align-items: center;
   justify-content: space-between;
   gap: var(--gd-widget-stack-gap);
+  /* 위 요소와의 간격은 부모 .calendar-widget-frame 의 gap 이 만든다.
+     margin-top: auto 는 "간격"이 아니라 남는 높이가 있을 때 이 줄을 맨 아래로 미는 용도다
+     (남는 높이가 없으면 0 이 되어 부모 gap 만 남는다). 그래서 좁은 화면/모바일에서
+     margin-top 을 숫자로 다시 주지 않는다 — 주면 gap + margin 이 겹쳐 두 배가 된다. */
   margin-top: auto !important;
-  padding-top: var(--gd-sp-2) !important;
 }
 
 .calendar-sync-button {
@@ -2207,7 +2210,6 @@ body.theme-pixel-desk .calendar-range-chip {
   }
 
   .calendar-sync-preview {
-    margin-top: var(--gd-widget-stack-gap) !important;
     align-items: stretch !important;
     flex-direction: column !important;
   }
@@ -2248,10 +2250,6 @@ body.theme-pixel-desk .calendar-range-chip {
     gap: var(--gd-sp-2) !important;
   }
 
-  .calendar-sync-preview {
-    padding: var(--gd-sp-2) var(--gd-sp-2) !important;
-    margin-top: 0 !important;
-  }
 
   .calendar-widget-frame {
     --gd-calendar-month-row-min: clamp(36px, 7cqw, 44px);
@@ -2316,7 +2314,6 @@ body.theme-pixel-desk .calendar-range-chip {
   .calendar-sync-preview {
     flex-direction: row !important;
     align-items: center !important;
-    padding: var(--gd-sp-2) var(--gd-sp-2) !important;
     margin-top: 0 !important;
   }
 
@@ -2338,7 +2335,6 @@ body.theme-pixel-desk .calendar-range-chip {
   .calendar-sync-preview {
     flex-direction: row !important;
     align-items: center !important;
-    padding: var(--gd-sp-2) var(--gd-sp-2) !important;
     margin-top: 0 !important;
   }
 

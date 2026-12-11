@@ -2786,24 +2786,16 @@ body.theme-pixel-desk .career-cover-question-input {
    적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
    앞으로 옮기면 화면이 달라질 수 있다. */
 
-/* Lists use sibling margins for vertical rhythm. This avoids stacking a Grid
-   gap with child margins when cards are moved or filtered. */
+/* 목록(List 보기)과 칸반 열(Board 보기)의 카드 사이 간격은 부모 gap 하나로만 만든다.
+   값: layout-tokens.css 의 --gd-widget-section-gap (8px, 노트북 모드도 같은 단어를 따른다).
+   예전에는 gap 0 + 형제 margin-top(* + *) 방식이었고, 모바일에서는 그 위에 gap 4px 이
+   다시 더해져 카드 사이가 12px 이 됐다. 여기서 !important 로 한 번에 정하므로
+   다른 곳(모바일·좁은 컨테이너)에서 이 간격을 다시 주지 않는다. */
 
 .career-list,
 .career-board-column-body {
-  gap: 0 !important;
+  gap: var(--gd-widget-section-gap) !important;
 }
-
-.career-list > * + *,
-.career-board-column-body > * + * {
-  margin-top: var(--gd-widget-section-margin-y) !important;
-}
-
-/* The list and board own vertical rhythm inside Career; this keeps the same
-   tokenized interval when a card switches between list and kanban views. */
-
-.career-list,
-.career-board-column-body { gap: 0 !important; }
 
 /* ※ 이 규칙은 "7. 상세 창 입력 영역" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
    적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).

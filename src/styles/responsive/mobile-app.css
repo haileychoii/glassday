@@ -1234,11 +1234,6 @@ body:has(.mobile-layout) .tab-action-toast {
   }
 
   body:has(.mobile-layout)
-    .mobile-widget-slot[data-widget-id="career"] .career-list {
-    gap: var(--gd-sp-1) !important;
-  }
-
-  body:has(.mobile-layout)
     .mobile-widget-slot[data-widget-id="career"] .career-list-item {
     gap: var(--gd-sp-1) !important;
   }
@@ -1417,10 +1412,6 @@ body:has(.mobile-layout) .tab-action-toast {
     font-size: var(--gd-widget-text-caption);
   }
 
-  body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="alerts"] .alert-center-list {
-    gap: var(--gd-sp-2) !important;
-  }
-
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="alerts"] .alert-center-item {
     min-height: 48px !important;
     padding: var(--gd-sp-2) var(--gd-sp-2) !important;
@@ -1503,10 +1494,6 @@ body:has(.mobile-layout) .tab-action-toast {
   flex: 0 0 auto !important;
   min-height: 180px !important;
   overflow: visible !important;
-}
-.mobile-layout .mobile-widget-slot[data-widget-id="calendar"] .calendar-sync-preview {
-  margin-top: var(--gd-sp-1) !important;
-  padding: var(--gd-sp-2) var(--gd-sp-2) !important;
 }
 /* Glass Dark does not replace the base --card token, which is white. The
    icon-picker portal uses that token directly, so give this dialog an explicit

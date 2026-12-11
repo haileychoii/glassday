@@ -126,7 +126,10 @@
      --gd-widget-gap                 8px   (예전 이름) stack-gap 과 같음
      --gd-widget-item-copy-gap       4px   목록 행의 제목 ~ 시간 줄
      --gd-section-title-gap          4px   섹션 제목 안: 아이콘 ~ 제목 글자
-     --gd-section-title-margin-bottom 8px  섹션 제목 ~ 섹션 내용
+     --gd-section-title-space        8px   섹션 제목 ~ 섹션 내용. 이 값 하나만 쓴다:
+                                           부모가 flex/grid 면 부모 gap 으로,
+                                           부모가 block 이면 제목의 margin-bottom 으로.
+                                           (gap 과 margin 을 동시에 주지 않는다)
      ========================================================== */
   --gd-widget-inline-gap: 8px;
   --gd-widget-section-gap-tight: 4px;
@@ -140,7 +143,7 @@
   --gd-widget-item-line-height: 1.3;
   --gd-widget-meta-line-height: 1.35;
   --gd-section-title-gap: 4px;
-  --gd-section-title-margin-bottom: 8px;
+  --gd-section-title-space: 8px;
 
   /* 예전 간격 이름 (위젯 CSS 일부가 아직 쓴다). 새 코드는 --gd-sp-* 나 위 간격 단어를 쓴다.
      예전에는 6px·10px 같은 반 칸 값이었지만 지금은 모두 4pt 격자 위 값이다. */
@@ -316,7 +319,7 @@
   --gd-widget-gap-tight: 4px;
   --gd-widget-gap: 8px;
   --gd-section-title-size: var(--gd-font-caption2);
-  --gd-section-title-margin-bottom: 4px;
+  --gd-section-title-space: 4px;
 
   --gd-control-height-sm: 24px;
   --gd-control-height-md: 28px;
