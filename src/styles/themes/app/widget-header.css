@@ -16,6 +16,9 @@
   --gd-widget-action-border: 1px solid var(--gd-widget-control-border);
   --gd-widget-action-ink: hsl(var(--foreground) / 0.88);
   --gd-widget-action-shadow: none;
+  /* 마우스를 올렸을 때 배경. 기본은 평소 배경과 같아 변화가 없고,
+     Mac Core 처럼 테두리 없는 글리프 버튼을 쓰는 테마만 옅은 채움을 준다. */
+  --gd-widget-action-hover-bg: var(--gd-widget-action-bg);
 }
 
 :is(html[data-theme="pastel"], body[data-theme="pastel"], html.theme-pastel, body.theme-pastel) {
@@ -35,7 +38,20 @@
 :is(html[data-theme="mac-core"], body[data-theme="mac-core"], html.theme-mac-core, body.theme-mac-core) {
   --gd-widget-header-bg: var(--mac-widget-header-bg);
   --gd-widget-header-color: var(--mac-title-text);
-  --gd-widget-header-border: 1px solid rgb(60 60 67 / 0.12);
+  /* 제목줄 아래 구분선은 border 가 아니라 inset 그림자(헤어라인)로 그린다.
+     border 는 높이를 1px 늘려 다른 테마와 제목줄 규격이 달라졌다 (layout-tokens.css 의
+     header-pad + icon 합이 모든 테마에서 같아야 한다). 그림자는 공간을 차지하지 않는다.
+     Apple 의 separator 색(rgb 60 60 67 / 0.29)의 절반 두께 느낌을 내려고 0.18 을 쓴다. */
+  --gd-widget-header-border: 0;
+  --gd-widget-header-shadow: inset 0 -1px 0 var(--mac-separator);
+  /* 헤더 오른쪽 + / 확대 버튼: macOS 툴바·iOS 내비게이션 바처럼
+     테두리·배경 없는 파란 글리프 버튼. 올리면 옅은 회색 채움, 누르면 조금 더 진하게. */
+  --gd-widget-action-bg: transparent;
+  --gd-widget-action-border: 1px solid transparent;
+  --gd-widget-action-ink: var(--mac-blue);
+  --gd-widget-action-shadow: none;
+  --gd-widget-action-hover-bg: var(--mac-fill-quaternary);
+  --gd-widget-action-active-bg: var(--mac-fill-tertiary);
 }
 
 :is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk,
@@ -56,8 +72,9 @@
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro) {
   --gd-widget-header-bg: var(--pd-rose-soft, #f8eaf0);
   --gd-widget-header-color: var(--pd-ink, #3d3038);
-  --gd-widget-header-border: 1px solid var(--pd-border, #e7d8df);
-  --gd-widget-header-shadow: none;
+  /* 구분선은 inset 그림자로 (Mac Core 와 같은 이유: border 는 제목줄 높이를 1px 늘린다). */
+  --gd-widget-header-border: 0;
+  --gd-widget-header-shadow: inset 0 -1px 0 var(--pd-border, #e7d8df);
 }
 
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"], html.pixel-desk, body.pixel-desk)
@@ -80,6 +97,11 @@ html body .glass-card.widget-frame > .widget-frame__header
   border: var(--gd-widget-action-border) !important;
   border-radius: var(--gd-radius-control) !important;
   box-shadow: var(--gd-widget-action-shadow) !important;
+}
+
+html body .glass-card.widget-frame > .widget-frame__header
+  .widget-frame__actions button:hover {
+  background: var(--gd-widget-action-hover-bg) !important;
 }
 
 html body .glass-card.widget-frame > .widget-frame__header
