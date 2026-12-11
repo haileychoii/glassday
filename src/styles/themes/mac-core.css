@@ -215,9 +215,44 @@
   -webkit-backdrop-filter: var(--gd-app-filter) !important;
 }
 
+/* ================================================================
+   ★ Mac Core 전용 예외: 창 상단 = macOS "통합 툴바(unified toolbar)" 규격
+   ----------------------------------------------------------------
+   다른 모든 테마는 공통 상단바 규격(높이 72px, 제목 24px — foundation/layout-tokens.css
+   --gd-topbar-min-height, app/app-shell.css .topbar-title h1)을 쓴다.
+   Mac Core 만 사용자 결정(2026-12)에 따라 실제 macOS 창처럼 바꾼다:
+   - 높이 52px: Finder·메일·캘린더처럼 신호등 버튼, 창 제목, 도구 버튼이 한 줄에 놓이는
+     통합 툴바 높이(macOS 11 이후 기본 툴바 약 52pt).
+   - 창 제목 15px 굵게(semibold): macOS 툴바 제목 크기. 24px 큰 제목은 iOS 대형 제목에 가깝다.
+   - 제목 앞 반짝이 아이콘 숨김: macOS 창 제목에는 아이콘이 없다.
+   이 높이 토큰 하나만 바꾸면 아래 연결 요소가 모두 같이 움직인다:
+     · .liquid-shell::before (제목줄 띠 배경 높이)
+     · 신호등 버튼 세로 위치 (top: (높이 - 10px) / 2)
+     · aside padding-top / .sidebar-brand 높이 (사이드바 접기 버튼이 신호등 줄에 오도록)
+   노트북 모드(46px, app/layout-modes.css)와 Tauri 창(46px, app/desktop-window.css)은
+   더 안쪽 요소에서 토큰을 다시 정하므로 그 값이 그대로 우선한다.
+   html[data-theme] 선택자는 :root(viewport-breakpoints.css 의 74/80px 재정의)보다
+   우선순위가 높아 모든 화면 폭에서 52px 이 된다.
+   ================================================================ */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) {
+  --gd-topbar-min-height: 52px;
+}
+
+/* (Mac Core 전용 예외 — 위 설명 참고) 창 제목: 15px semibold, 반짝이 아이콘 없음.
+   노트북 모드의 제목 20px 규칙(app/layout-modes.css)도 이겨야 해서 :not(#gd-mac-title)로
+   우선순위를 올린다(ID 1개 보정, 실제 id와 무관). macOS 창 제목은 창 크기와 상관없이 같다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .topbar-title h1:not(#gd-mac-title) {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .topbar-sparkle {
+  display: none !important;
+}
+
 /* Native titlebar strip across the full window.
-   높이는 모든 테마 공통 상단바 높이 토큰(--gd-topbar-min-height, foundation/layout-tokens.css 72px)을
-   그대로 따른다. 예전에는 Mac Core 만 52px 이라 상단바 규격이 테마마다 달랐다. */
+   높이는 상단바 높이 토큰(--gd-topbar-min-height)을 따른다. Mac Core 에서는 바로 위
+   "Mac Core 전용 예외" 블록이 이 토큰을 52px 로 정한다. */
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .liquid-shell::before {
   content: "";
   position: absolute;
@@ -443,7 +478,6 @@
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .topbar-title h1 {
   color: var(--mac-title-text) !important;
-  font-weight: 650 !important;
   letter-spacing: 0 !important;
 }
 
@@ -901,7 +935,6 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)
   :where(.floating-window-title, .settings-modal-header h2, .settings-header h2, .settings-titlebar h2) {
   color: var(--mac-title-text) !important;
-  font-weight: 650 !important;
   letter-spacing: 0 !important;
 }
 
