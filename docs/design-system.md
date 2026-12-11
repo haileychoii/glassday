@@ -16,17 +16,55 @@ dashboard of widgets.
 | What | File |
 |---|---|
 | Colour, background, border, shadow, blur | `src/styles/themes/widgets/<widget>.css` (same file name as `widgets/<widget>.css`); theme palettes in `src/styles/themes/<theme>.css` |
-| Widget frame: outer padding, header, title size | Shared: `widget-frame/widget-frame.css` + `foundation/layout-tokens.css` (desktop), `widget-frame/mobile-widget-frame.css` (phone) |
+| Every size of the widget frame (padding, header, icon, title, actions, where content starts) and every text level | **One file:** `foundation/layout-tokens.css`. `widget-frame/widget-frame.css` (desktop) and `widget-frame/mobile-widget-frame.css` (phone) only *read* those tokens |
+| Corner radius | `widget-frame/corner-radius.css` (one ladder, Pixel Desk sets it to 0) |
 | Widget contents: layout of what's inside the frame | `src/styles/widgets/<widget>.css` |
 
-A widget CSS file should never set a colour or its own frame padding.
-Every widget follows this rule now.
+A widget CSS file never sets a colour, a border colour, a shadow or its own
+frame size. A theme file never sets a size: every theme uses exactly the same
+spec (same paddings, header height, text sizes), and only paints it.
+Every widget and theme follows this rule now.
 
 Both widget files (`widgets/<w>.css` and `themes/widgets/<w>.css`) open with the
 same header: what the widget is, which TSX renders it, and a numbered table of
 contents. The section numbers match between the two files, so "4. 지원 목록 행"
 is the same part of the screen in both. A "※" note marks rules that must stay
 behind an earlier rule for the cascade to give the same result.
+
+---
+
+## 0.1 Widget frame spec (same for every widget and every theme)
+
+```
+┌───────────────────────────── widget ─────────────────────────────┐
+│ ↕ header-pad-top                                                  │
+│ [icon]  ↔ header-gap  Title        (title-size)      [+] [⤢]      │
+│                       Subtitle     (subtitle-size)   action-size  │
+│ ↕ header-pad-bottom                                               │
+│ ─────────────── hairline (inset shadow, takes no space) ───────── │
+│ ↕ content-gap-top                                                 │
+│ ↔ pad-x   content …                                    pad-x ↔    │
+│ ↕ pad-y                                                           │
+└───────────────────────────────────────────────────────────────────┘
+```
+
+| Token (`--gd-widget-…`) | Desktop | Laptop mode | Phone (`--gd-mobile-widget-…`) |
+|---|---|---|---|
+| `pad-x` / `pad-y` (outer padding) | 16 / 16 | 8 / 8 | inset 16 |
+| `header-pad-top` / `-bottom` | 12 / 8 | 4 / 4 | `header-pad-y` 8 / 8 |
+| `header-icon-size` | 28 | 20 | 24 (glyph 16) |
+| `header-gap` (icon ↔ title) | 8 | 4 | 8 |
+| `copy-gap` (title ↕ subtitle) | 4 | 2 | 4 |
+| `title-size` / `subtitle-size` | 15 / 12 | 13 / 11 | 16 / 12 |
+| `action-size` (header buttons) / glyph | 32 / 16 | 24 | 44 (touch) / 16 |
+| `content-gap-top` (where content starts) | 4 | 2 | 4 |
+| Header height | icon + pad-top + pad-bottom = 48 | 28 | 60 |
+| Phone top bar | — | — | 60, page title 16 |
+
+- Separators under the widget header and the phone top bar are drawn with an
+  `inset` box-shadow, never a border, so they never change the height.
+- To change any of these, change one line in `layout-tokens.css` section 2/7/9.
+  Nothing else in the codebase sets these sizes.
 
 ---
 
@@ -44,9 +82,46 @@ behind an earlier rule for the cascade to give the same result.
 | `--gd-sp-8` | 32px | Empty-state spacing |
 
 - Only use these for `padding`, `margin` and `gap`. Borders stay at 1px or 2px.
-- The older `--gd-space-xs` (6px) and `--gd-space-md` (10px) are half steps.
-  New code doesn't use them; they'll be replaced one at a time (see "Migration
-  status" below).
+- The older `--gd-space-*` names now resolve to grid values too
+  (2xs 4, xs/sm/md 8, lg 12, xl 16, 2xl 20). Off-grid values were snapped to the
+  nearest 4px (6/10/14 went to the 8pt multiple).
+
+### One value per gap
+
+The space between two blocks comes from **one** property, so a Figma auto-layout
+"spacing" maps to one number:
+
+- Parent is flex/grid → the parent's `gap`. The children have no margin.
+- Parent is normal block flow → the upper block's `margin-bottom` only.
+- Never `gap` + `margin` together, never a negative margin to cancel padding,
+  never `top`/`position` nudges for spacing.
+- `margin-top: auto` is allowed: it only pushes a row to the bottom and adds no space.
+
+Content spacing words (in `layout-tokens.css` §3):
+
+| Token | Value | Use it for |
+|---|---|---|
+| `--gd-widget-inline-gap` | 8 | Items on one line |
+| `--gd-widget-section-gap-tight` | 4 | Two lines that belong together |
+| `--gd-widget-section-gap` | 8 | Between list rows / cards |
+| `--gd-widget-stack-gap` | 8 | Between big blocks in a widget |
+| `--gd-widget-panel-pad` | 8 | Padding inside an inner panel |
+| `--gd-widget-item-copy-gap` | 4 | Row title ↕ its time/meta line |
+| `--gd-section-title-space` | 8 (laptop 4) | Section title ↕ section content |
+
+## 1.1 Corner radius
+
+| Token | Value | Use it for |
+|---|---|---|
+| `--gd-radius-app` | 24 | App window |
+| `--gd-radius-widget` | 20 | Widget frame |
+| `--gd-radius-card` | 16 | Inner panels, rows, cards |
+| `--gd-radius-control` | 12 | Buttons, inputs, selects |
+| `--gd-radius-pill` | 999 | Badges, chips, pills, segmented tracks |
+| `--gd-radius-circle` | 50% | Avatars, dots, check circles |
+
+Every theme is rounded with these values. **Pixel Desk is the only exception:
+all of them are 0.** Text elements never get a radius (it clips glyphs).
 
 ## 2. Typography — widget text levels
 
@@ -141,6 +216,34 @@ Themes only change token *values*. They don't rewrite component rules.
 | Corners | 0 everywhere | Rounded | Rounded |
 | Font | Mona12 | Apple SD Gothic Neo | Pretendard |
 | Small text | 12px | HIG sizes | HIG sizes |
+| Sizes / spacing | Shared spec | Shared spec | Shared spec |
+
+### Mac Core = Apple's own look
+
+Mac Core should look like Apple made it (macOS window on desktop, iOS app on
+the phone). Its colours are Apple's light-mode system values, as tokens in
+`themes/mac-core.css`:
+
+| Token | Value | HIG name |
+|---|---|---|
+| `--mac-blue` | #007AFF | systemBlue (light) |
+| `--mac-separator` | rgb(60 60 67 / 0.18) | separator |
+| `--mac-fill-primary` … `quaternary` | rgb(120 120 128 / 0.20 → 0.08) | systemFill … quaternarySystemFill |
+
+- Inner panels and rows: grouped style, quaternary fill, **no border, no shadow**.
+- Header actions (+, expand): borderless blue glyphs; hover = quaternary fill,
+  pressed = tertiary fill (macOS toolbar / iOS nav bar buttons).
+- Segmented controls: tertiary-fill track, white selected segment, small shadow.
+- Selected sidebar row and default buttons: flat systemBlue, white text, no glow.
+- Section 11 of the file holds the iPhone colours (iOS surfaces, nav bar,
+  settings sheet); the matching sizes stay in `responsive/mobile-app.css`.
+
+## 8. Language
+
+The interface is English only: labels, tooltips, aria labels, placeholders,
+errors and date formats (`en-US`). Korean appears in code only where the app
+reads what the user types (Korean hashtags, merchant names, the 원 amount
+pattern); those places are commented.
 
 ---
 
@@ -155,6 +258,10 @@ Themes only change token *values*. They don't rewrite component rules.
 | Career widget + detail window | ✅ Type, spacing, label levels, hit targets; colours in `themes/widgets/career.css` |
 | Money widget + pop-out | ✅ Type, spacing, label levels, hit targets; colours in `themes/widgets/money.css` |
 | Memo widget | ✅ Type, spacing, label levels; colours in `themes/widgets/memo.css` |
-| Study / Journal / Habit / Timer / Mood / Alert / Diary | ✅ Widget text levels; colours in `themes/widgets/<w>.css`. ⏳ 4pt spacing, label levels, hit targets |
+| Study / Journal / Habit / Timer / Mood / Alert / Diary | ✅ Widget text levels, 4pt spacing, one value per gap; colours in `themes/widgets/<w>.css`. ⏳ label levels, hit targets |
+| Widget frame | ✅ One spec in `layout-tokens.css` for every theme (desktop, laptop, phone) |
+| Corner radius | ✅ One ladder; everything rounded except Pixel Desk |
+| Mac Core | ✅ Apple system colours, grouped panels, toolbar-style actions |
+| English UI | ✅ All widgets, settings, pickers, mobile |
 | All widget CSS files | ✅ Header + numbered sections, same numbers in layout and colour file |
-| Global `--gd-space-xs/md` half steps | ⏳ Snap to the 4pt grid once all widgets are migrated |
+| Global `--gd-space-xs/md` half steps | ✅ Snapped to the 4pt grid |
