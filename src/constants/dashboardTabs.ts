@@ -133,7 +133,7 @@ export const defaultDashboardTabs: DashboardTab[] = [
   },
 ];
 
-/** 기본 Diary 탭인지: 고유 id("life", 예전 저장본은 "diary")로만 판단한다.
+/** 기본 Diary 탭인지: 고유 id("life")로만 판단한다.
     탭 이름은 사용자가 바꿀 수 있어서 판단 기준으로 쓰지 않는다.
     사용처: src/components/grid/DashboardGrid.tsx, src/components/mobile/MobileDashboard.tsx */
-export const isDiaryTabId = (tabId: string) => tabId === "life" || tabId === "diary";
+export const isDiaryTabId = (tabId: string) => tabId === "life";

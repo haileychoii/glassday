@@ -183,7 +183,11 @@ export const WorkspaceTabsNav = ({
                 />
               </span>
 
-              {!collapsed && editMode && !tab.locked ? (
+              {/* Edit 모드에서는 모든 탭 이름을 바꿀 수 있다.
+                  tab.locked(Home·Career·Study·Memo 기본 탭, src/constants/dashboardTabs.ts)는
+                  "삭제 불가"라는 뜻으로만 쓴다(아래 휴지통 버튼 조건).
+                  예전에는 이 조건에도 !tab.locked 가 붙어 있어서 기본 탭은 이름 칸이 안 나왔다. */}
+              {!collapsed && editMode ? (
                 <input
                   value={tab.label}
                   onChange={(event) => onRenameTab(tab.id, event.target.value)}
@@ -260,7 +264,10 @@ export const WorkspaceTabsNav = ({
       {showAddButton && editMode && onAddTab && (
         <button
           type="button"
-          onClick={onAddTab}
+          /* onAddTab(=useDashboardTabs.addTab)은 첫 인자를 "아이콘"으로 받는다.
+             onClick={onAddTab} 로 직접 넘기면 클릭 이벤트 객체가 아이콘으로 들어가서
+             아이콘 처리(icon.match)에서 앱 전체가 멈췄다(흰 화면). 인자 없이 호출한다. */
+          onClick={() => onAddTab()}
           className={cn(
             "glass-button sidebar-add-button",
             collapsed && "sidebar-add-button-collapsed",

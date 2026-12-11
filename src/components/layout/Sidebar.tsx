@@ -89,7 +89,10 @@ export const Sidebar = ({
           {editMode && (
             <button
               type="button"
-              onClick={onAddTab}
+              /* onAddTab(=useDashboardTabs.addTab)은 첫 인자를 "아이콘"으로 받는다.
+                 onClick={onAddTab} 로 직접 넘기면 클릭 이벤트 객체가 아이콘으로 들어가서
+                 아이콘 처리(icon.match)에서 앱 전체가 멈췄다(흰 화면). 인자 없이 호출한다. */
+              onClick={() => onAddTab()}
               className="glass-button sidebar-add-button"
               title="Add workspace"
               aria-label="Add workspace"
