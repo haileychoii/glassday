@@ -123,6 +123,27 @@ Content spacing words (in `layout-tokens.css` §3):
 Every theme is rounded with these values. **Pixel Desk is the only exception:
 all of them are 0.** Text elements never get a radius (it clips glyphs).
 
+How `widget-frame/corner-radius.css` picks a step: by the end of the class name.
+`-card`, `-item`, `-row`, `-panel` … get the card step; buttons and fields get
+the control step; small colour markers ending in `-color`, `-dot`, `-mark` or
+`-progress` (span/div only) get the pill step. The widget frame itself
+(`.widget-frame`) and its wrapper (`.widget-instance-root`) are excluded from the
+card step, because their class names also contain `-card` / `-item`.
+
+## 1.2 App topbar
+
+One spec for every theme, from `foundation/layout-tokens.css`:
+72px tall with a 24px title in wide mode, 46px / 20px in laptop mode.
+Theme files may colour the bar but must not set its height, padding or title
+size. Draw edges with an inset shadow or a background line, not a border, so
+the edge doesn't add to the height. (Mac Core's titlebar strip and traffic
+lights follow `--gd-topbar-min-height`.)
+
+## 1.3 Minimum text size
+
+No text is smaller than 11px (HIG caption2), including the desktop app (Tauri)
+and phone settings. Pixel Desk's bitmap font sizes are the only exception.
+
 ## 2. Typography — widget text levels
 
 Widgets don't pick a font size themselves. They use one of nine **widget text
@@ -277,6 +298,8 @@ pattern); those places are commented.
 | Widget frame | ✅ One spec in `layout-tokens.css` for every theme (desktop, laptop, phone) |
 | Corner radius | ✅ One ladder; everything rounded except Pixel Desk |
 | Mac Core | ✅ Apple system colours, grouped panels, toolbar-style actions, flat push buttons and fields, tinted primary actions |
+| Topbar | ✅ One 72px / 24px spec for every theme |
+| Text size floor | ✅ Nothing below 11px |
 | Laptop mode | ✅ `laptop-density.css` holds only shared rules; Calendar's own rules live in `widgets/calendar.css` |
 | English UI | ✅ All widgets, settings, pickers, mobile |
 | All widget CSS files | ✅ Header + numbered sections, same numbers in layout and colour file |
