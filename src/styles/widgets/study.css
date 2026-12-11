@@ -1093,3 +1093,32 @@
     max-height: 180px;
   }
 }
+
+/* ============================================================
+   과목 버튼 좁은 폭 배치 (위젯 폭 720px 이하, 노트북 모드 포함)
+   ------------------------------------------------------------
+   짝 파일: src/components/widgets/StudyWidget.tsx 의 .study10-subject-tools
+   한 줄에 버튼 4개(약 125px)가 들어가면, 왼쪽 색 막대 자리 24px + "0 min" 칸 때문에
+   과목 이름 칸이 10~20px만 남아 "경…", "Subje…"처럼 한 글자만 보였다.
+   - 과목 버튼: 이름 위, 분(minutes) 아래로 두 줄 배치 → 이름이 버튼 폭 전체를 쓴다.
+     높이는 37px 그대로(11px 글자 두 줄 + 위아래 4px).
+   - "+ Subject" / "Eraser": 색 막대가 없으니 왼쪽 24px 여백을 8px로 줄이고 가운데 정렬.
+   ============================================================ */
+@container study-widget (max-width: 720px) {
+  .study10-subject-control .study10-subject-tool {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    row-gap: 0;
+    line-height: 1.2;
+  }
+
+  .study10-subject-control .study10-subject-tool small {
+    opacity: 0.8;
+  }
+
+  .study10-subject-tools :is(.study10-subject-add-tool, .study10-eraser-tool) {
+    padding-left: var(--gd-sp-2);
+    justify-content: center;
+    grid-template-columns: 14px auto;
+  }
+}
