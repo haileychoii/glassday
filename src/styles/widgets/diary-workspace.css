@@ -339,11 +339,19 @@
   gap: var(--gd-sp-half);
 }
 
+/* 헤더 오른쪽 날짜 선택 input: 글자 없이 달력 아이콘만 보이는 32px 버튼으로 쓴다.
+   font-size: 0 만으로는 부족하다 — 모바일(responsive/mobile-app.css)은 iOS 확대 방지를 위해
+   input 글자를 16px 로 강제하므로 "12" 같은 날짜 조각이 아이콘 옆에 잘려 보였다.
+   그래서 날짜 글자 영역(::-webkit-datetime-edit) 자체를 숨긴다. */
 .diary-page-actions input {
   width: 32px;
   font-size: 0;
 }
 
+.diary-page-actions input::-webkit-datetime-edit,
+.diary-page-actions input::-webkit-datetime-edit-fields-wrapper {
+  display: none;
+}
 
 .diary-page-actions input::-webkit-calendar-picker-indicator {
   width: 16px;
