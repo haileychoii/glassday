@@ -92,10 +92,11 @@
   gap: var(--study10-gap);
 }
 
-.study10-planner button,
-.study10-planner input,
-.study10-planner select,
-.study10-planner textarea {
+/* 폼 요소가 브라우저 기본 글꼴 대신 위젯 글꼴을 물려받게 하는 기본값.
+   :where() 로 선택자 우선순위를 0 으로 낮춘다. 예전에는 (.클래스 + 태그) 우선순위라
+   .study10-today-button, .study10-timer-button 처럼 클래스로 글자 크기를 정한 버튼도
+   이 규칙에 덮여 부모 글자 크기(16px)로 커져 있었다. 이제 클래스 쪽 크기 토큰이 이긴다. */
+:where(.study10-planner) :where(button, input, select, textarea) {
   font: inherit;
   letter-spacing: 0;
 }
