@@ -130,6 +130,8 @@ const normalizeComparableLabel = (value: string) =>
     .replace(/[\s_-]+/g, "")
     .replace(/[·.]/g, "");
 
+// 사용자가 한국어로 적은 가맹점 이름(쿠팡, 무신사 …)을 영어 표기로 묶어 주는 표.
+// 화면 문구가 아니라 "입력 해석"용이라 한글 키를 그대로 둔다 (앱 언어 영어 규칙의 예외).
 const moneyLabelAliases = new Map<string, string>(
   [
     ["쿠팡", "Coupang"],

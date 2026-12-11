@@ -115,15 +115,15 @@ export function ReactFlowDemo() {
       <header className="react-flow-demo__header">
         <div>
           <p className="react-flow-demo__eyebrow">GLASSDAY · PROJECT MAP</p>
-          <h1>실제 프로젝트 파일 구조</h1>
-          <p><code>src/</code> 아래 폴더와 소스 파일 {fileCount}개를 계층으로 표시하고 있어요.</p>
+          <h1>Project file structure</h1>
+          <p>Shows the {fileCount} folders and source files under <code>src/</code> as a tree.</p>
         </div>
-        <div className="react-flow-demo__legend" aria-label="범례">
-          <span>📁 폴더</span><span>📄 파일</span><span>선은 폴더 포함 관계</span>
+        <div className="react-flow-demo__legend" aria-label="Legend">
+          <span>📁 Folder</span><span>📄 File</span><span>Lines show folder contents</span>
         </div>
       </header>
 
-      <section className="react-flow-demo__canvas" aria-label="Glassday 실제 파일 트리">
+      <section className="react-flow-demo__canvas" aria-label="Glassday file tree">
         <ReactFlow
           nodes={nodes}
           edges={edges}
@@ -141,7 +141,7 @@ export function ReactFlowDemo() {
           <Controls />
         </ReactFlow>
       </section>
-      <p className="react-flow-demo__hint">휠로 확대/축소하고 캔버스를 끌어 이동하세요. 노드를 클릭하면 파일/폴더를 선택할 수 있어요.</p>
+      <p className="react-flow-demo__hint">Scroll to zoom and drag the canvas to move. Click a node to select a file or folder.</p>
     </main>
   );
 }

@@ -146,6 +146,8 @@ export const inferQuickCaptureKind = (text: string): QuickCaptureKind => {
   const trimmed = text.trim();
 
   if (/^https?:\/\//i.test(trimmed)) return "url";
+  // 금액 감지: "12,000원", "₩12,000", "$12" 같은 입력을 지출로 본다.
+  // '원' 은 화면 문구가 아니라 사용자가 한국어로 적은 금액을 알아보기 위한 패턴이라 남긴다.
   if (/(원|₩|\$)\s?\d|^\d{2,}([,.]\d{3})*\s?원?$/.test(trimmed)) {
     return "expense";
   }
