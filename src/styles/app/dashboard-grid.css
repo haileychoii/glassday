@@ -243,7 +243,7 @@
 
   padding: 5px 9px;
 
-  border-radius: 999px;
+  border-radius: var(--gd-radius-pill);
 
   pointer-events: none;
 
@@ -289,7 +289,7 @@
   align-items: center;
   justify-content: center;
 
-  border-radius: 999px;
+  border-radius: var(--gd-radius-pill);
 }
 
 .widget-top-button {
@@ -388,7 +388,7 @@
 
   height: 2px;
 
-  border-radius: 999px;
+  border-radius: var(--gd-radius-pill);
 
   background:
     hsl(var(--primary) / 0.72);
@@ -416,7 +416,7 @@
 
   height: 2px;
 
-  border-radius: 999px;
+  border-radius: var(--gd-radius-pill);
 
   background:
     hsl(var(--primary) / 0.72);
@@ -444,7 +444,7 @@
 
   width: 2px;
 
-  border-radius: 999px;
+  border-radius: var(--gd-radius-pill);
 
   background:
     hsl(var(--primary) / 0.72);
@@ -472,7 +472,7 @@
 
   width: 2px;
 
-  border-radius: 999px;
+  border-radius: var(--gd-radius-pill);
 
   background:
     hsl(var(--primary) / 0.72);
@@ -524,7 +524,7 @@
 .react-resizable-handle-se::after {
   inset: 5px;
 
-  border-radius: 4px;
+  border-radius: var(--gd-radius-control);
 
   background:
     hsl(var(--primary) / 0.78);
@@ -739,7 +739,7 @@
   left: 50% !important;
   width: 42px !important;
   height: 5px !important;
-  border-radius: 999px !important;
+  border-radius: var(--gd-radius-pill) !important;
   background: hsl(var(--primary) / 0.88) !important;
   transform: translate(-50%, -50%);
 }
@@ -767,7 +767,7 @@
   left: 50% !important;
   width: 5px !important;
   height: 42px !important;
-  border-radius: 999px !important;
+  border-radius: var(--gd-radius-pill) !important;
   background: hsl(var(--primary) / 0.88) !important;
   transform: translate(-50%, -50%);
 }
@@ -788,7 +788,7 @@
   width: 14px;
   height: 14px;
   border: 2px solid hsl(var(--background) / 0.94) !important;
-  border-radius: 50% !important;
+  border-radius: var(--gd-radius-circle) !important;
   background: hsl(var(--primary) / 0.92) !important;
   box-shadow: 0 1px 5px hsl(var(--foreground) / 0.22);
 }

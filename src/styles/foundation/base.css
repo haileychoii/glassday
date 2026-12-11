@@ -193,7 +193,7 @@ aside {
 .settings-modal-window *::-webkit-scrollbar-track,
 .floating-window *::-webkit-scrollbar-track {
   background: var(--gd-scrollbar-track);
-  border-radius: 999px;
+  border-radius: var(--gd-radius-pill);
 }
 
 .app-mode-stage *::-webkit-scrollbar-thumb,
@@ -201,7 +201,7 @@ aside {
 .floating-window *::-webkit-scrollbar-thumb {
   background: var(--gd-scrollbar-thumb);
   border: 2px solid var(--gd-scrollbar-border);
-  border-radius: 999px;
+  border-radius: var(--gd-radius-pill);
   transition: background 160ms ease;
 }
 

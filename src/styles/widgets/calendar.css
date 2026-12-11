@@ -518,7 +518,7 @@
   top: -3px;
   width: 9px;
   height: 9px;
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
 }
 
 .calendar-week-all-day {
@@ -832,14 +832,14 @@
 
 .calendar-month-range-layer .calendar-range-chip.is-start {
   margin-left: var(--gd-sp-2) !important;
-  border-top-left-radius: 999px !important;
-  border-bottom-left-radius: 999px !important;
+  border-top-left-radius: var(--gd-radius-pill) !important;
+  border-bottom-left-radius: var(--gd-radius-pill) !important;
 }
 
 .calendar-month-range-layer .calendar-range-chip.is-end {
   margin-right: var(--gd-sp-2) !important;
-  border-top-right-radius: 999px !important;
-  border-bottom-right-radius: 999px !important;
+  border-top-right-radius: var(--gd-radius-pill) !important;
+  border-bottom-right-radius: var(--gd-radius-pill) !important;
 }
 
 .calendar-month-range-layer .calendar-range-chip.is-start-end,
@@ -2097,7 +2097,7 @@ body.theme-pixel-desk .calendar-range-chip {
   .calendar-month-dot {
     width: 6px;
     height: 6px;
-    border-radius: 999px;
+    border-radius: var(--gd-radius-pill);
   }
 
   /* agenda 목록: Week compact 카드(.calendar-week-compact-event)와 같은 모양 */

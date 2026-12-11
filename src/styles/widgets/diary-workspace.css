@@ -71,7 +71,7 @@
   justify-content: center;
   gap: 6px;
   padding: 6px;
-  border-radius: 9px;
+  border-radius: var(--gd-radius-control);
   cursor: pointer;
 }
 
@@ -135,7 +135,7 @@
   position: relative;
   aspect-ratio: 1;
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
   font-size: var(--gd-widget-text-caption);
 }
 
@@ -145,7 +145,7 @@
   bottom: 2px;
   width: 3px;
   height: 3px;
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
 }
 
 .diary-mini-calendar button[data-pages]:not([data-pages="0"]):not([data-pages="1"])::before {
@@ -156,7 +156,7 @@
   min-width: 12px;
   height: 12px;
   padding-inline: 2px;
-  border-radius: 8px;
+  border-radius: var(--gd-radius-control);
   font-size: var(--gd-widget-text-caption);
   line-height: 12px;
 }
@@ -216,7 +216,7 @@
 
 .diary-month-habits article {
   padding: 14px;
-  border-radius: 20px;
+  border-radius: var(--gd-radius-widget);
 }
 
 .diary-month-habits article > header {
@@ -256,7 +256,7 @@
   place-items: center;
   width: clamp(24px, 3vw, 32px);
   aspect-ratio: 1;
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
   font-size: var(--gd-widget-text-caption);
   font-weight: 650;
 }
@@ -371,7 +371,7 @@
 .diary-page-strip button {
   min-width: 28px;
   min-height: 28px;
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
 }
 
 .diary-page-strip button:disabled {
@@ -395,7 +395,7 @@
 }
 
 .diary-page-strip select {
-  border-radius: 10px;
+  border-radius: var(--gd-radius-control);
   padding: 5px 8px;
 }
 
@@ -408,7 +408,7 @@
   width: min(100%, 1000px);
   margin: 0 auto 12px;
   padding: 8px;
-  border-radius: 14px;
+  border-radius: var(--gd-radius-card);
   font-size: var(--gd-widget-text-caption);
 }
 
@@ -425,7 +425,7 @@
 .diary-arrange-actions input[type="date"] {
   width: 130px;
   padding: 5px 7px;
-  border-radius: 8px;
+  border-radius: var(--gd-radius-control);
   font-size: var(--gd-widget-text-caption);
 }
 
@@ -438,7 +438,7 @@
   place-items: center;
   width: 22px;
   height: 22px;
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
 }
 
 .diary-selection-mark svg {
@@ -455,7 +455,7 @@
   position: relative;
   width: 100%;
   container-type: inline-size;
-  border-radius: 5px;
+  border-radius: var(--gd-radius-control);
   isolation: isolate;
   overflow: hidden;
 }
@@ -535,7 +535,7 @@
   bottom: -10px;
   width: 22px;
   height: 22px;
-  border-radius: 50% !important;
+  border-radius: var(--gd-radius-circle) !important;
   cursor: nwse-resize !important;
 }
 
@@ -607,7 +607,7 @@
 }
 
 .diary-piece--photo.style-circle {
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
 }
 
 .diary-piece--photo.style-cutout {
@@ -802,7 +802,7 @@
   width: 100%;
   max-height: 100px;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: var(--gd-radius-control);
 }
 
 .diary-day-overview strong {
@@ -813,7 +813,7 @@
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 9px;
+  border-radius: var(--gd-radius-control);
 }
 
 html body .diary-workspace .diary-paper .diary-piece {
@@ -862,7 +862,7 @@ html body .diary-workspace .diary-paper .diary-piece:is(
 }
 
 html body .diary-workspace .diary-paper .diary-piece--photo.style-circle {
-  border-radius: 50% !important;
+  border-radius: var(--gd-radius-circle) !important;
 }
 
 html body .diary-workspace .diary-paper .diary-piece--photo.style-polaroid {
@@ -897,7 +897,7 @@ html body .diary-workspace .diary-paper .diary-written {
   align-items: center;
 }
 
-.diary-habit-dot{width:6cqw;height:6cqw;border-radius:50%!important;font-size:3cqw!important}
+.diary-habit-dot{width:6cqw;height:6cqw;border-radius:var(--gd-radius-circle)!important;font-size:3cqw!important}
 
 /* ============================================================
    6. 그리기 도구줄
@@ -957,7 +957,7 @@ html body .diary-workspace .diary-paper .diary-written {
   width: fit-content;
   margin: 0;
   padding: 8px 12px;
-  border-radius: 18px;
+  border-radius: var(--gd-radius-widget);
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
@@ -1039,13 +1039,13 @@ html body .diary-workspace .diary-paper .diary-written {
   align-items: center;
   gap: 3px;
   padding: 3px;
-  border-radius: 15px;
+  border-radius: var(--gd-radius-card);
 }
 
 .diary-tools .diary-tool-modes button {
   width: 34px;
   height: 34px;
-  border-radius: 12px;
+  border-radius: var(--gd-radius-control);
 }
 
 .diary-tools .diary-tool-modes button svg {
@@ -1068,7 +1068,7 @@ html body .diary-workspace .diary-paper .diary-written {
   width: 26px;
   height: 26px;
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
   overflow: hidden;
   cursor: pointer;
 }
@@ -1112,7 +1112,7 @@ html body .diary-workspace .diary-paper .diary-written {
   min-width: 17px;
   min-height: 17px;
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
 }
 
 .diary-tool-mount--left.is-active .diary-tool-popover {
@@ -1137,7 +1137,7 @@ html body .diary-workspace .diary-paper .diary-written {
 .diary-tool-popover .diary-brush-options button {
   width: 34px;
   height: 34px;
-  border-radius: 10px;
+  border-radius: var(--gd-radius-control);
 }
 
 .diary-brush-colors > label,
@@ -1155,7 +1155,7 @@ html body .diary-workspace .diary-paper .diary-written {
   width: 30px;
   height: 30px;
   padding: 2px;
-  border-radius: 7px;
+  border-radius: var(--gd-radius-control);
 }
 
 .diary-brush-colors input[type="checkbox"] {
@@ -1182,7 +1182,7 @@ html body .diary-workspace .diary-paper .diary-written {
 
 .diary-brush-options button i {
   display: block;
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
 }
 
 .diary-tool-popover input[type="range"] {
@@ -1197,7 +1197,7 @@ html body .diary-workspace .diary-paper .diary-written {
 .diary-page-options select {
   max-width: 100px;
   padding: 7px 8px;
-  border-radius: 9px;
+  border-radius: var(--gd-radius-control);
   font-size: var(--gd-widget-text-caption);
 }
 
@@ -1220,7 +1220,7 @@ html body .diary-workspace .diary-paper .diary-written {
   width: 32px;
   height: 32px;
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
   overflow: hidden;
 }
 
@@ -1236,7 +1236,7 @@ html body .diary-workspace .diary-paper .diary-written {
   width: 30px;
   height: 30px;
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
 }
 
 /* ※ 이 규칙은 "2. 보기 전환과 기간 이동" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
@@ -1250,7 +1250,7 @@ html body .diary-workspace .diary-paper .diary-written {
   width: 32px;
   height: 32px;
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
 }
 
 /* ※ 이 규칙은 "1. 화면 뼈대와 왼쪽 목록" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
@@ -1346,7 +1346,7 @@ html body .diary-workspace .diary-paper .diary-written {
   place-items: center;
   padding: 0;
   overflow: hidden;
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
   cursor: pointer;
 }
 
@@ -1359,7 +1359,7 @@ html body .diary-workspace .diary-paper .diary-written {
   z-index: 2;
   width: 10px;
   height: 10px;
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
   pointer-events: none;
 }
 
@@ -1372,7 +1372,7 @@ html body .diary-workspace .diary-paper .diary-written {
   width: max-content;
   max-width: calc(100vw - 20px);
   padding: 10px 12px;
-  border-radius: 16px;
+  border-radius: var(--gd-radius-card);
   transform: translateX(-50%);
 }
 
@@ -1408,7 +1408,7 @@ html body .diary-workspace .diary-paper .diary-written {
   height: 26px;
   place-items: center;
   padding: 4px;
-  border-radius: 9px;
+  border-radius: var(--gd-radius-control);
   cursor: pointer;
 }
 
@@ -1427,7 +1427,7 @@ html body .diary-workspace .diary-paper .diary-written {
   width: 25px;
   height: 25px;
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
   cursor: pointer;
 }
 
@@ -1438,7 +1438,7 @@ html body .diary-workspace .diary-paper .diary-written {
   width: 100%;
   height: 112px;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: var(--gd-radius-control);
   touch-action: none;
   user-select: none;
   cursor: crosshair;
@@ -1448,7 +1448,7 @@ html body .diary-workspace .diary-paper .diary-written {
   position: absolute;
   width: 13px;
   height: 13px;
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
@@ -1459,7 +1459,7 @@ html body .diary-workspace .diary-paper .diary-written {
   gap: 2px;
   margin-top: 9px;
   overflow: hidden;
-  border-radius: 9px;
+  border-radius: var(--gd-radius-control);
 }
 
 .diary-color-grid button,
@@ -1492,7 +1492,7 @@ html body .diary-workspace .diary-paper .diary-written {
   gap: 3px 7px;
   min-width: 0;
   padding: 6px;
-  border-radius: 9px;
+  border-radius: var(--gd-radius-control);
 }
 
 .diary-color-compare-item > span {
@@ -1505,7 +1505,7 @@ html body .diary-workspace .diary-paper .diary-written {
   display: block;
   width: 36px;
   height: 24px;
-  border-radius: 5px;
+  border-radius: var(--gd-radius-control);
 }
 
 .diary-color-compare-item > code {
@@ -1533,7 +1533,7 @@ html body .diary-workspace .diary-paper .diary-written {
   min-width: 0;
   height: 32px;
   padding: 7px 9px;
-  border-radius: 9px;
+  border-radius: var(--gd-radius-control);
   font: 12px ui-monospace, monospace;
   text-transform: uppercase;
 }
@@ -1548,7 +1548,7 @@ html body .diary-workspace .diary-paper .diary-written {
 .diary-color-picker-actions button {
   min-width: 50px;
   padding: 6px 12px;
-  border-radius: 10px;
+  border-radius: var(--gd-radius-control);
   font-size: var(--gd-widget-text-meta);
   cursor: pointer;
 }
@@ -1569,7 +1569,7 @@ html body .diary-workspace .diary-paper .diary-written {
   width: max-content;
   max-width: min(96vw, 440px);
   padding: 10px;
-  border-radius: 17px;
+  border-radius: var(--gd-radius-card);
   transform: translateX(-50%);
 }
 
@@ -1647,14 +1647,14 @@ html body .diary-workspace .diary-paper .diary-written {
   width: 30px;
   height: 30px;
   padding: 3px;
-  border-radius: 7px;
+  border-radius: var(--gd-radius-control);
 }
 
 .diary-brush-color-chip > i {
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--gd-radius-control);
 }
 
 /* ※ 이 규칙은 "3. 일기 페이지(편집 화면)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
@@ -1678,7 +1678,7 @@ html body .diary-workspace .diary-paper .diary-written {
   height: 19px;
   min-width: 19px;
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
 }
 
 /* ※ 이 규칙은 "6. 그리기 도구줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
@@ -1710,7 +1710,7 @@ html body .diary-workspace .diary-paper .diary-written {
 .diary-colors input {
   width: 18px;
   height: 18px;
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
   padding: 0;
 }
 
@@ -1740,7 +1740,7 @@ html body .diary-workspace .diary-paper .diary-written {
 .diary-week-habit {
   min-width: 0;
   padding: 14px 16px 12px;
-  border-radius: 20px;
+  border-radius: var(--gd-radius-widget);
 }
 
 .diary-week-habit-days {
@@ -1768,7 +1768,7 @@ html body .diary-workspace .diary-paper .diary-written {
   flex-direction: column;
   justify-content: flex-start;
   min-height: 140px;
-  border-radius: 16px;
+  border-radius: var(--gd-radius-card);
   overflow: hidden;
 }
 
@@ -1787,7 +1787,7 @@ html body .diary-workspace .diary-paper .diary-written {
   gap: 6px;
   min-height: 150px;
   padding: 12px;
-  border-radius: 18px;
+  border-radius: var(--gd-radius-widget);
   text-align: left;
 }
 
@@ -1817,7 +1817,7 @@ html body .diary-workspace .diary-paper .diary-written {
   z-index: 45;
   max-width: 480px;
   padding: 18px;
-  border-radius: 20px;
+  border-radius: var(--gd-radius-widget);
 }
 
 /* ※ 이 규칙은 "5. 위젯 조각" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
@@ -1864,7 +1864,7 @@ html body .diary-workspace .diary-paper .diary-written {
   place-items: center;
   width: 48px;
   height: 48px;
-  border-radius: 14px;
+  border-radius: var(--gd-radius-card);
   font-size: var(--gd-widget-text-display);
 }
 
@@ -1890,7 +1890,7 @@ html body .diary-workspace .diary-paper .diary-written {
 .diary-view-nav > div {
   display: flex;
   justify-self: center;
-  border-radius: 22px;
+  border-radius: var(--gd-radius-app);
   padding: 4px;
 }
 
@@ -2004,7 +2004,7 @@ html body .diary-workspace .diary-paper .diary-written {
   z-index: 60;
   top: 110px;
   right: 26px;
-  border-radius: 16px;
+  border-radius: var(--gd-radius-card);
   width: 220px;
   flex: 0 0 220px;
   max-height: calc(100dvh - 110px);
@@ -2025,7 +2025,7 @@ html body .diary-workspace .diary-paper .diary-written {
 .diary-inspector :is(textarea, input:not([type="color"]), select) {
   width: 100%;
   min-width: 0;
-  border-radius: 8px;
+  border-radius: var(--gd-radius-control);
   padding: 7px;
   font-size: var(--gd-widget-text-meta);
 }
@@ -2095,7 +2095,7 @@ html body .diary-workspace .diary-paper .diary-written {
     right: 16px;
     max-height: 50dvh;
     width: min(280px, calc(100vw - 32px));
-    border-radius: 18px;
+    border-radius: var(--gd-radius-widget);
   }
   .diary-studio {
     padding: 8px 10px 100px;
@@ -2148,7 +2148,7 @@ html body .diary-workspace .diary-paper .diary-written {
    앞으로 옮기면 화면이 달라질 수 있다. */
 
 .diary-view-nav button[aria-pressed="true"] {
-  border-radius: 20px;
+  border-radius: var(--gd-radius-widget);
   padding-inline: 20px;
 }
 
@@ -2171,7 +2171,7 @@ html body .diary-workspace .diary-paper .diary-written {
 .diary-month-habits button {
   aspect-ratio: 1;
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
   font-size: var(--gd-widget-text-caption);
 }
 
@@ -2182,7 +2182,7 @@ html body .diary-workspace .diary-paper .diary-written {
 .diary-period-habit button {
   min-width: 22px;
   min-height: 22px;
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
   font-size: var(--gd-widget-text-caption);
 }
 
@@ -2221,7 +2221,7 @@ html body .diary-workspace .diary-paper .diary-written {
   max-height: 90dvh;
   overflow: auto;
   padding: 20px;
-  border-radius: 20px;
+  border-radius: var(--gd-radius-widget);
 }
 
 .diary-crop-panel header,
@@ -2387,7 +2387,7 @@ html body .diary-workspace .diary-paper .diary-written {
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 12px;
-    border-radius: 18px;
+    border-radius: var(--gd-radius-widget);
     transform: none;
   }
   .diary-custom-color-picker .diary-mobile-palette-swatches {
@@ -2409,13 +2409,13 @@ html body .diary-workspace .diary-paper .diary-written {
     height: 38px;
     place-items: center;
     padding: 4px;
-    border-radius: 8px;
+    border-radius: var(--gd-radius-control);
   }
   .diary-mobile-palette-swatches button > i {
     display: block;
     width: 26px;
     height: 26px;
-    border-radius: 5px;
+    border-radius: var(--gd-radius-control);
   }
   .diary-custom-color-picker .diary-color-field {
     height: clamp(96px, 15dvh, 132px);
@@ -2432,7 +2432,7 @@ html body .diary-workspace .diary-paper .diary-written {
   .diary-custom-color-picker .diary-color-grid button {
     min-height: 34px;
     aspect-ratio: 1;
-    border-radius: 4px;
+    border-radius: var(--gd-radius-control);
     touch-action: manipulation;
   }
   .diary-custom-color-picker .diary-color-compare-item > i {

@@ -81,6 +81,21 @@
   border-radius: var(--gd-radius-widget);
 }
 
+/* 위젯 제목줄: 테마가 제목줄에 배경을 칠하면(Mac Core·Retro·Pink Diary·모바일) 위쪽 두 모서리가
+   카드 모서리와 같아야 카드 밖으로 각진 모서리가 튀어나오지 않는다. 아래 두 모서리는 본문과
+   붙으므로 0. (예전에는 클래스 이름에 "-card"가 들어 있어 우연히 16px 이 붙었다.) */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.app-shell-surface, .mobile-layout) .widget-frame > .widget-frame__header {
+  border-radius: var(--gd-radius-widget) var(--gd-radius-widget) 0 0;
+}
+
+/* Diary 탭 전체 작업 공간(DiaryWorkspace.tsx)은 위젯 슬롯 밖에 있지만 위젯 카드와
+   같은 바깥 모서리를 쓴다. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .diary-workspace {
+  border-radius: var(--gd-radius-widget);
+}
+
 /* React Grid's selection outline and empty placement preview follow the same
    outer widget radius while keeping their borders/backgrounds in grid CSS. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
@@ -98,13 +113,34 @@
     .money-full-view-layer
   )
   :is(
-    [class*="-panel"], [class*="-card"], [class*="-section"],
-    [class*="-item"], [class*="-row"], [class*="-workspace"],
-    [class*="-timeline"], [class*="-board"], [class*="-cell"],
-    [class*="-preview"], [class*="-editor"], [class*="-bar"],
-    [class*="-hero"], [class*="-all-day"], [class*="-summary"],
-    [class*="-day-column"], [class*="-event"], [class*="-block"],
-    [class*="-task"], [class*="-note"], [class*="-list"], [class*="-group"]
+    [class$="-panel"], [class*="-panel "], [class$="__panel"], [class*="__panel "],
+    [class$="-card"], [class*="-card "], [class$="__card"], [class*="__card "],
+    [class$="-section"], [class*="-section "], [class$="__section"], [class*="__section "],
+    [class$="-item"], [class*="-item "], [class$="__item"], [class*="__item "],
+    [class$="-row"], [class*="-row "], [class$="__row"], [class*="__row "],
+    [class$="-workspace"], [class*="-workspace "],
+    [class$="__workspace"], [class*="__workspace "], [class$="-timeline"], [class*="-timeline "],
+    [class$="__timeline"], [class*="__timeline "], [class$="-board"], [class*="-board "],
+    [class$="__board"], [class*="__board "], [class$="-cell"], [class*="-cell "],
+    [class$="__cell"], [class*="__cell "], [class$="-preview"], [class*="-preview "],
+    [class$="__preview"], [class*="__preview "], [class$="-editor"], [class*="-editor "],
+    [class$="__editor"], [class*="__editor "], [class$="-bar"], [class*="-bar "],
+    [class$="__bar"], [class*="__bar "], [class$="-hero"], [class*="-hero "],
+    [class$="__hero"], [class*="__hero "], [class$="-all-day"], [class*="-all-day "],
+    [class$="__all-day"], [class*="__all-day "], [class$="-summary"], [class*="-summary "],
+    [class$="__summary"], [class*="__summary "], [class$="-day-column"], [class*="-day-column "],
+    [class$="__day-column"], [class*="__day-column "], [class$="-event"], [class*="-event "],
+    [class$="__event"], [class*="__event "], [class$="-block"], [class*="-block "],
+    [class$="__block"], [class*="__block "], [class$="-task"], [class*="-task "],
+    [class$="__task"], [class*="__task "], [class$="-note"], [class*="-note "],
+    [class$="__note"], [class*="__note "], [class$="-list"], [class*="-list "],
+    [class$="__list"], [class*="__list "], [class$="-group"], [class*="-group "],
+    [class$="__group"], [class*="__group "], [class$="-box"], [class*="-box "],
+    [class$="__box"], [class*="__box "], [class$="-empty"], [class*="-empty "],
+    [class$="__empty"], [class*="__empty "], [class$="-toolbar"], [class*="-toolbar "],
+    [class$="__toolbar"], [class*="__toolbar "], [class$="-tools"], [class*="-tools "],
+    [class$="__tools"], [class*="__tools "], [class$="-inline"], [class*="-inline "], [class$="-head"], [class*="-head "],
+    [class$="__inline"], [class*="__inline "]
   ) {
   border-radius: var(--gd-radius-card) !important;
 }
@@ -117,7 +153,9 @@
     .mobile-career-card, .settings-modal-window, .settings-panel, .calendar-full-view-layer,
     .money-full-view-layer
   )
-  :is(button, input, textarea, select, [role="button"], .glass-button) {
+  :is(button, input, textarea, select, [role="button"], .glass-button,
+    [class$="-input"], [class*="-input "], [class$="__input"], [class*="__input "],
+    [class$="-field"], [class*="-field "], [class$="__field"], [class*="__field "]) {
   border-radius: var(--gd-radius-control);
 }
 
@@ -136,7 +174,12 @@
     .dashboard-grid-item, .mobile-widget-slot, .floating-window, .career-floating-window, .mobile-calendar-card,
     .mobile-career-card, .settings-modal-window, .settings-panel, .calendar-full-view-layer
   )
-  :is([class*="-badge"], [class*="-chip"], [class*="-pill"], progress) {
+  :is(
+    [class$="-badge"], [class*="-badge "], [class$="__badge"], [class*="__badge "],
+    [class$="-chip"], [class*="-chip "], [class$="__chip"], [class*="__chip "],
+    [class$="-pill"], [class*="-pill "], [class$="__pill"], [class*="__pill "],
+    progress
+  ) {
   border-radius: var(--gd-radius-pill) !important;
 }
 
@@ -145,7 +188,11 @@
     .dashboard-grid-item, .mobile-widget-slot, .floating-window, .career-floating-window, .mobile-calendar-card,
     .mobile-career-card, .settings-modal-window, .settings-panel
   )
-  :is([class*="-avatar"], [class*="-dot"], [class*="-check"]:not(button)) {
+  :is(
+    [class$="-avatar"], [class*="-avatar "], [class$="__avatar"], [class*="__avatar "],
+    [class$="-dot"], [class*="-dot "], [class$="__dot"], [class*="__dot "],
+    :is([class$="-check"], [class*="-check "], [class$="__check"], [class*="__check "]):not(button)
+  ) {
   border-radius: var(--gd-radius-circle) !important;
 }
 
@@ -222,6 +269,37 @@
   :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window)
   .alert-center-title-row > span {
   border-radius: var(--gd-radius-pill) !important;
+}
+
+/* 이름 끝이 위 목록에 없는 실제 상자들 (모서리 감사에서 각진 채로 발견된 것):
+   - .today-focus-empty-memo  Today Focus "No pinned memo" 빈 상태 카드
+   - .journal-muted           Journal "No hashtags yet" 안내 칩
+   - input[type="range"]      Diary 확대/축소 슬라이더 막대 */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window, .diary-workspace)
+  .today-focus-empty-memo {
+  border-radius: var(--gd-radius-card) !important;
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window, .diary-workspace)
+  .journal-muted {
+  border-radius: var(--gd-radius-control) !important;
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  input[type="range"] {
+  border-radius: var(--gd-radius-pill);
+}
+
+/* Diary 탭 머리줄의 날짜 입력칸 같은 일반 입력칸. Diary 의 색 견본·체크박스·슬라이더는
+   각자 모양(원, 막대)이 있으므로 제외한다. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .diary-workspace :is(
+    input:not([type="range"]):not([type="color"]):not([type="checkbox"]):not([type="radio"]),
+    textarea, select
+  ) {
+  border-radius: var(--gd-radius-control);
 }
 
 /* Portal forms must use the same shape rules as forms inside dashboard slots. */
@@ -379,8 +457,13 @@
    Pixel Desk keeps square corners because its shared radius tokens are zero. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   .money-widget :is(
-    [class*="-panel"], [class*="-card"], [class*="-section"], [class*="-item"],
-    [class*="-row"], [class*="-list"], .money-section-tabs, .money-period-control
+    [class$="-panel"], [class*="-panel "], [class$="__panel"], [class*="__panel "],
+    [class$="-card"], [class*="-card "], [class$="__card"], [class*="__card "],
+    [class$="-section"], [class*="-section "], [class$="__section"], [class*="__section "],
+    [class$="-item"], [class*="-item "], [class$="__item"], [class*="__item "],
+    [class$="-row"], [class*="-row "], [class$="__row"], [class*="__row "],
+    [class$="-list"], [class*="-list "], [class$="__list"], [class*="__list "],
+    .money-section-tabs, .money-period-control
   ) {
   border-radius: var(--gd-radius-card) !important;
 }
