@@ -2240,8 +2240,8 @@ const DashboardCanvas = ({
                       <button
                         type="button"
                         className="widget-top-button"
-                        title="맨 위로 배치"
-                        aria-label={`${widget?.label ?? widgetId} 맨 위로 배치`}
+                        title="Move to top"
+                        aria-label={`Move ${widget?.label ?? widgetId} to top`}
                         onPointerDown={(event) => event.stopPropagation()}
                         onMouseDown={(event) => event.stopPropagation()}
                         onClick={(event) => {
@@ -2271,7 +2271,7 @@ const DashboardCanvas = ({
                         }}
                       >
                         <ArrowUpToLine size={15} aria-hidden="true" />
-                        <span>맨 위</span>
+                        <span>Top</span>
                       </button>
 
                       {/* Workspace에서 위젯 제거 */}

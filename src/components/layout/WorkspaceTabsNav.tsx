@@ -221,8 +221,8 @@ export const WorkspaceTabsNav = ({
                   }}
                   onClick={() => toggleIconPicker(tab.id)}
                   className="sidebar-tab-icon-edit"
-                  title={`${tab.label} 아이콘 변경`}
-                  aria-label={`${tab.label} 아이콘 변경`}
+                  title={`Change ${tab.label} icon`}
+                  aria-label={`Change ${tab.label} icon`}
                   aria-expanded={editingIconTabId === tab.id}
                 >
                   <Pencil className="w-3.5 h-3.5" />
@@ -231,7 +231,7 @@ export const WorkspaceTabsNav = ({
                   <WorkspaceIconPicker
                     value={tab.iconByTheme?.[theme] ?? tab.icon}
                     theme={theme}
-                    contextLabel={`${tab.label} 탭 아이콘 변경`}
+                    contextLabel={`Change ${tab.label} tab icon`}
                     showThemeScope
                     className="workspace-icon-picker-desktop"
                     style={{ top: pickerPosition.top, left: pickerPosition.left }}

@@ -59,7 +59,7 @@ export const loadWorkspaceIconCatalog = async (): Promise<WorkspaceIconCatalog> 
 export const saveWorkspaceIconCatalog = async (
   catalog: WorkspaceIconCatalog
 ): Promise<void> => {
-  if (!supabase) throw new Error("아이콘 공유 저장소에 연결할 수 없습니다.");
+  if (!supabase) throw new Error("Can't connect to the shared icon storage.");
 
   const { error } = await supabase.from("workspace_icon_catalog").upsert(
     {

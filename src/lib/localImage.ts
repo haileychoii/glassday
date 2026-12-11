@@ -32,7 +32,7 @@ const readFileAsDataUrl = (file: File) =>
     const reader = new FileReader();
 
     reader.onload = () => resolve(String(reader.result ?? ""));
-    reader.onerror = () => reject(new Error("사진 파일을 읽지 못했어."));
+    reader.onerror = () => reject(new Error("Couldn't read the photo file."));
     reader.readAsDataURL(file);
   });
 
@@ -41,7 +41,7 @@ const loadImage = (source: string) =>
     const image = new Image();
 
     image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error("사진 형식을 열 수 없어."));
+    image.onerror = () => reject(new Error("Can't open this photo format."));
     image.src = source;
   });
 
@@ -52,12 +52,12 @@ export const prepareLocalImageDataUrl = async (
   options: LocalImageOptions
 ) => {
   if (!file.type.startsWith("image/")) {
-    throw new Error(`${file.name}: 이미지 파일만 추가할 수 있어.`);
+    throw new Error(`${file.name}: only image files can be added.`);
   }
 
   if (file.size > options.maxInputBytes) {
     const maxMegabytes = Math.round(options.maxInputBytes / (1024 * 1024));
-    throw new Error(`${file.name}: 원본은 ${maxMegabytes}MB 이하만 추가할 수 있어.`);
+    throw new Error(`${file.name}: the original must be ${maxMegabytes} MB or less.`);
   }
 
   const source = await readFileAsDataUrl(file);
@@ -72,7 +72,7 @@ export const prepareLocalImageDataUrl = async (
   const context = canvas.getContext("2d");
 
   if (!context) {
-    throw new Error("브라우저에서 사진 변환을 시작하지 못했어.");
+    throw new Error("The browser couldn't start converting the photo.");
   }
 
   canvas.width = width;

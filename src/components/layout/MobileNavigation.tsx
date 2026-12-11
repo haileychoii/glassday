@@ -132,7 +132,7 @@ export const MobileNavigation = ({
                 "mobile-navigation-item",
                 activeTabId === tab.id && "is-active"
               )}
-              aria-label={editMode ? `${tab.label}${isEditingIcon ? ", 아이콘 선택 중" : " 아이콘 편집"}` : tab.label}
+              aria-label={editMode ? `${tab.label}${isEditingIcon ? ", choosing icon" : ", edit icon"}` : tab.label}
               aria-current={activeTabId === tab.id ? "page" : undefined}
               aria-pressed={editMode ? isEditingIcon : undefined}
               onClick={(event) => {
@@ -146,7 +146,7 @@ export const MobileNavigation = ({
                 onSelectTab(tab.id);
                 cancelPicker();
               }}
-              title={editMode ? `${tab.label} 아이콘 변경` : tab.label}
+              title={editMode ? `Change ${tab.label} icon` : tab.label}
             >
               <WorkspaceTabIcon
                 tabId={tab.id}
@@ -163,8 +163,8 @@ export const MobileNavigation = ({
           type="button"
           className="mobile-navigation-action"
           disabled={Boolean(pickerTarget)}
-          aria-label="새 워크스페이스 추가"
-          title="새 워크스페이스 추가"
+          aria-label="Add workspace"
+          title="Add workspace"
           onClick={() => onAddTab("✨")}
         >
           <Plus size={22} strokeWidth={2} aria-hidden="true" />
@@ -180,9 +180,9 @@ export const MobileNavigation = ({
           initialApplyToAllThemes={targetTab ? draftIcons[targetTab.id]?.applyToAllThemes : false}
           canApply={Object.keys(draftIcons).length > 0}
           theme={theme}
-          contextLabel={`${targetTab.label} 아이콘 변경`}
+          contextLabel={`Change ${targetTab.label} icon`}
           showThemeScope
-          saveLabel="적용"
+          saveLabel="Apply"
           onSave={saveIcon}
           onPreview={stageIcon}
           onCancel={cancelPicker}

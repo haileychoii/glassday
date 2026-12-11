@@ -321,7 +321,7 @@ const createMemoNote = (): MemoNote => {
 
   return {
     id: createId(),
-    title: "새 메모",
+    title: "New memo",
     html: "",
     fontFamily: getDefaultMemoFont(),
     fontSize: "14px",
@@ -377,20 +377,20 @@ const sanitizeFileName = (name: string) => {
 
 const normalizeTxtFileName = (name: string) => {
   const withoutExtension = name.replace(/\.txt$/i, "");
-  const cleaned = sanitizeFileName(withoutExtension) || "새 메모";
+  const cleaned = sanitizeFileName(withoutExtension) || "New memo";
 
   return `${cleaned}.txt`;
 };
 
 const getSuggestedFileName = (note: MemoNote) => {
   const firstLine = getFirstLineTitle(note.html);
-  const baseName = firstLine || note.title || "새 메모";
+  const baseName = firstLine || note.title || "New memo";
 
   return normalizeTxtFileName(baseName);
 };
 
 const getDisplayTitle = (note: MemoNote) => {
-  return note.title || getFirstLineTitle(note.html) || "새 메모";
+  return note.title || getFirstLineTitle(note.html) || "New memo";
 };
 
 const normalizeNote = (note: Partial<MemoNote>): MemoNote => {
@@ -398,7 +398,7 @@ const normalizeNote = (note: Partial<MemoNote>): MemoNote => {
 
   return {
     id: note.id || createId(),
-    title: note.title ?? "새 메모",
+    title: note.title ?? "New memo",
     html: note.html ?? "",
     fontFamily: note.fontFamily || getDefaultMemoFont(),
     fontSize: note.fontSize || "14px",
@@ -753,7 +753,7 @@ export const MemoWidget = () => {
         });
       } catch (error) {
         errors.push(
-          error instanceof Error ? error.message : `${file.name}: 사진 추가 실패`
+          error instanceof Error ? error.message : `${file.name}: couldn't add the photo`
         );
       }
     }
@@ -863,8 +863,8 @@ export const MemoWidget = () => {
       <table style="width: 100%; table-layout: fixed;">
         <tbody>
           <tr>
-            <td>항목</td>
-            <td>내용</td>
+            <td>Item</td>
+            <td>Details</td>
           </tr>
           <tr>
             <td></td>
@@ -1098,7 +1098,7 @@ export const MemoWidget = () => {
     console.log("Google Drive upload-ready file:", file);
 
     alert(
-      "Google Drive 저장은 Google OAuth 연결 후 활성화할 수 있어. 지금은 UI와 파일 준비 구조만 만들어둔 상태야."
+      "Saving to Google Drive will be available once Google OAuth is connected. For now only the UI and file preparation are in place."
     );
   };
 
@@ -1290,7 +1290,7 @@ export const MemoWidget = () => {
         className="memo-tool-button"
         disabled={!editing}
         title="Insert image"
-        aria-label="메모 본문에 사진 추가"
+        aria-label="Add photo to memo"
       >
         <ImagePlus className="w-3.5 h-3.5" />
       </button>
@@ -1301,7 +1301,7 @@ export const MemoWidget = () => {
         className="memo-image-input"
         onChange={(event) => void insertMemoImages(event)}
         disabled={!editing}
-        aria-label="메모 사진 파일 선택"
+        aria-label="Choose a photo file for the memo"
       />
 
       <button

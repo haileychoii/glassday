@@ -459,7 +459,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
 
   const handleResetLayout = () => {
     const ok = window.confirm(
-      "위젯 배치와 탭 레이아웃을 초기화할까? 메모/공부/저널 내용은 유지돼."
+      "Reset the widget layout and tabs? Memos, study and journal entries are kept."
     );
 
     if (!ok) return;
@@ -476,7 +476,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
   };
 
   const handleResetSection = (section: string, label: string) => {
-    const ok = window.confirm(`${label} 관련 저장 데이터를 초기화할까?`);
+    const ok = window.confirm(`Reset saved ${label} data?`);
 
     if (!ok) return;
 
@@ -491,7 +491,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
 
   const handleResetAll = () => {
     const ok = window.confirm(
-      "Glassday 전체 데이터를 초기화할까? 메모, 일정, 저널, 공부 기록까지 모두 삭제돼."
+      "Reset all Glassday data? Memos, events, journal and study records will all be deleted."
     );
 
     if (!ok) return;
@@ -705,8 +705,8 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
             </div>
 
             <div className="settings-font-helper">
-              `public/fonts`에 넣은 로컬 폰트와 메모 폰트 목록을 같이 묶어뒀고,
-              여기서 웹폰트 URL도 추가할 수 있어.
+              Local fonts in `public/fonts` and the memo font list are grouped here,
+              and you can add a web font URL too.
             </div>
 
             <div className="settings-webfont-grid">
@@ -897,7 +897,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
 
                 <div>
                   <strong>Export Backup</strong>
-                  <span>현재 Glassday 데이터를 JSON 파일로 저장</span>
+                  <span>Save current Glassday data as a JSON file</span>
                 </div>
               </button>
 
@@ -910,7 +910,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
 
                 <div>
                   <strong>Import Backup</strong>
-                  <span>저장해둔 백업 파일 불러오기</span>
+                  <span>Load a saved backup file</span>
                 </div>
               </button>
 
@@ -942,7 +942,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
 
                 <div>
                   <strong>Reset Layout</strong>
-                  <span>위젯 배치 / 탭 초기화</span>
+                  <span>Reset widget layout / tabs</span>
                 </div>
               </button>
 
@@ -955,7 +955,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
 
                 <div>
                   <strong>Reset Memo</strong>
-                  <span>메모 데이터 초기화</span>
+                  <span>Reset memo data</span>
                 </div>
               </button>
 
@@ -968,7 +968,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
 
                 <div>
                   <strong>Reset Study</strong>
-                  <span>공부 기록 초기화</span>
+                  <span>Reset study records</span>
                 </div>
               </button>
 
@@ -981,7 +981,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
 
                 <div>
                   <strong>Reset Journal</strong>
-                  <span>저널 기록 초기화</span>
+                  <span>Reset journal entries</span>
                 </div>
               </button>
 
@@ -994,7 +994,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
 
                 <div>
                   <strong>Reset Calendar</strong>
-                  <span>일정 데이터 초기화</span>
+                  <span>Reset calendar data</span>
                 </div>
               </button>
 
@@ -1007,7 +1007,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
 
                 <div>
                   <strong>Reset All</strong>
-                  <span>전체 데이터 삭제</span>
+                  <span>Delete all data</span>
                 </div>
               </button>
             </div>
@@ -1023,10 +1023,10 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
             </div>
 
             <div className="settings-sync-box hidden">
-              <strong>Google Sync 준비 중</strong>
+              <strong>Google Sync coming later</strong>
               <p>
-                Calendar, Gmail, Drive 연동은 나중에 OAuth 붙이면서 연결하면 돼.
-                지금은 localStorage 기반 개인용 저장 구조야.
+                Calendar, Gmail and Drive sync will connect once OAuth is added.
+                For now, data is stored locally in this browser (localStorage).
               </p>
             </div>
           </section>
