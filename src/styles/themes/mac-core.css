@@ -859,3 +859,263 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
     padding: 10px 12px !important;
   }
 }
+
+
+/* =========================================================
+   11. iPhone (모바일 레이아웃) 색
+   화면 폭이 좁아 .mobile-layout 으로 그려질 때 Mac Core 를 iOS 앱처럼 보이게 하는 색.
+   예전에는 responsive/mobile-app.css 안에 크기 선언과 섞여 있었다.
+   그 파일에는 크기·배치만 남기고, 색·그림자·테두리 색은 여기로 옮겼다.
+   (같은 선택자의 크기 규칙은 responsive/mobile-app.css 의 "2. MAC CORE / MOBILE" 에 있다.)
+========================================================= */:is(
+  html[data-theme="mac-core"], body[data-theme="mac-core"],
+  html.theme-mac-core, body.theme-mac-core
+) .mobile-layout {
+  color-scheme: light;
+  --ios-surface: #ffffff;
+  --gd-widget-header-bg: var(--ios-surface);
+  --gd-widget-header-color: var(--ios-label);
+  --ios-secondary-surface: #f7f7fa;
+  --ios-separator: rgb(60 60 67 / 0.13);
+  --ios-label: #1c1c1e;
+  --ios-secondary-label: #6e6e73;
+  --ios-tint: #007aff;
+  --ios-tint-soft: rgb(0 122 255 / 0.09);
+  --ios-shadow: 0 2px 12px rgb(22 24 32 / 0.035);
+  --gd-widget-panel-bg: var(--ios-secondary-surface);
+  --gd-widget-panel-border: var(--ios-separator);
+  --gd-widget-panel-shadow: none;
+  --gd-widget-control-bg: var(--ios-surface);
+  --gd-widget-control-border: var(--ios-separator);
+  --gd-widget-control-active-bg: var(--ios-tint-soft);
+  color: var(--ios-label);
+  background: transparent !important;
+  background-image: none !important;
+  & > .mobile-background {
+    background: var(--mac-desktop-bg) !important;
+    background-image: var(--mac-desktop-bg) !important;
+  }
+  /* iPhone의 네비게이션 바: 하단 구분선 / 옅은 블러 / 불필요한 외곽선 없음. */
+  & .mobile-header {
+    background: rgb(249 249 251 / 0.88) !important;
+    border: 0 !important;
+    border-bottom: 0.5px solid var(--ios-separator) !important;
+    box-shadow: none !important;
+    backdrop-filter: saturate(180%) blur(18px) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(18px) !important;
+  }
+  & .mobile-heading h1 {
+    color: var(--ios-label) !important;
+  }
+  & .mobile-heading > span { color: var(--ios-secondary-label) !important; }
+  & .mobile-header-actions button {
+    color: var(--ios-tint) !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  & .mobile-header-actions button:active { background: var(--ios-tint-soft) !important; }
+  /* 3. WIDGET CONTAINERS — 같은 GlassCard 외곽을 모바일 폭에 맞춰 배치.
+   * MobileDashboard → WidgetSlot → widget-instance-root → GlassCard
+   */
+  & :is(
+    .mobile-widget-slot .glass-card,
+    .mobile-calendar-card,
+    .mobile-career-card
+  ) {
+    color: var(--ios-label) !important;
+    border: 1px solid var(--ios-separator) !important;
+    box-shadow: var(--ios-shadow) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  /* Shared title background and frame color are owned by
+     themes/app/widget-header.css; this layer only styles Mac-specific icons. */
+  /* Widget geometry and type scale are owned by widget-frame/mobile-widget-frame.css. */
+  & .widget-frame__icon {
+    color: var(--ios-tint) !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  & :is(.widget-frame__title, .mobile-calendar-card__label,
+    .mobile-career-card__heading, .mobile-career-card__heading strong) {
+    color: var(--ios-label) !important;
+  }
+  & .widget-frame__subtitle {
+    color: var(--ios-secondary-label) !important;
+  }
+  /* 5. Native iOS actions — toolbar 버튼은 얇은 무채색 배경, 텍스트 액션은 파란색. */
+  & :is(
+    .widget-frame__actions button,
+    .mobile-calendar-card__open,
+    .mobile-career-card__open
+  ) {
+    color: var(--ios-tint) !important;
+    background: var(--ios-secondary-surface) !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  & :is(.widget-frame__actions button,
+      .mobile-calendar-card__open, .mobile-career-card__open):active {
+    background: var(--ios-tint-soft) !important;
+  }
+  & .widget-frame__body { background: var(--ios-surface) !important; }
+  /* 6. CONTENT — Settings의 grouped sections처럼 같은 중립 회색 + 1px 윤곽.
+   * 금융·경고·과목 등의 의미가 있는 색은 일괄 덮어쓰지 않는다. */
+  & :is(
+    .journal-summary-card:not(.journal-score-strip-card),
+    .journal-section,
+    .journal-score-inline,
+    .mobile-calendar-card__summary,
+    .mobile-career-metrics > div,
+    .mobile-career-next,
+    .money-summary-panel,
+    .money-budget-panel,
+    .money-visual-panel,
+    .money-recent-panel,
+    .timer-widget-main-card,
+    .timer-widget-settings-card,
+    .memo-list-panel,
+    .memo-workspace
+  ) {
+    border: 1px solid var(--ios-separator) !important;
+    background: var(--ios-secondary-surface) !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  /* Journal의 Condition 바깥은 빈 레이아웃 셀: 이중 카드 금지. */
+  & .journal-score-strip-card {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  & .daily-journal-widget .journal-date-nav :is(button, input) {
+    color: var(--ios-label) !important;
+    background: var(--ios-surface) !important;
+    border: 1px solid var(--ios-separator) !important;
+    box-shadow: none !important;
+  }
+  /* Memo: iOS Notes처럼 리스트는 그룹형, 실제 에디터는 흰 종이.
+   * 메모마다 저장된 paper surface / text color를 최우선으로 존중한다. */
+  & .mobile-widget-slot[data-widget-id="memo"] :is(.memo-workspace, .memo-list-panel) {
+    border: 0 !important;
+    background: var(--ios-surface) !important;
+  }
+  & .mobile-widget-slot[data-widget-id="memo"] .memo-editor {
+    border: 0 !important;
+    background: var(--memo-paper-surface, var(--ios-surface)) !important;
+    color: var(--memo-editor-color, var(--ios-label)) !important;
+    box-shadow: none !important;
+  }
+  /* Alert rows: 통일된 형태만 주고 tone별 경고색은 유지한다. */
+  & .alert-center-item {
+    box-shadow: none !important;
+  }
+  /* 7. PRIMARY CONTROLS — iOS Segmented Controls / inputs / focus ring. */
+  & :is(.money-pill, .money-section-tab, .timer-widget-mode-button,
+      .mobile-calendar-week-day, .journal-score-stepper button) {
+    border: 1px solid var(--ios-separator) !important;
+    box-shadow: none !important;
+  }
+  & :is(.money-pill.is-active, .money-section-tab.is-active,
+      .timer-widget-mode-button.is-active, .mobile-calendar-week-day.is-selected) {
+    color: var(--ios-tint) !important;
+    background: var(--ios-tint-soft) !important;
+    border-color: rgb(0 122 255 / 0.18) !important;
+  }
+  & .mobile-widget-slot :is(input, textarea, select):focus-visible,
+  & .mobile-widget-slot button:focus-visible {
+    outline: 2px solid var(--ios-tint) !important;
+  }
+  /* 8. Native iPhone tab bar: 밝은 blur, 상단 구분선, 선택된 항목만 시스템 블루. */
+  & .mobile-navigation {
+    border: 0 !important;
+    border-top: 0.5px solid var(--ios-separator) !important;
+    background: rgb(249 249 251 / 0.88) !important;
+    box-shadow: none !important;
+    backdrop-filter: saturate(180%) blur(24px) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(24px) !important;
+  }
+  & :is(.mobile-navigation-item, .mobile-navigation-action) {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--ios-secondary-label) !important;
+  }
+  & .mobile-navigation-item[aria-current="page"] {
+    color: var(--ios-tint) !important;
+    background: var(--ios-tint-soft) !important;
+  }
+  & .mobile-navigation-item[aria-current="page"] :is(span, svg) {
+    color: var(--ios-tint) !important;
+  }
+  /* Keep Mac Core's workspace glyphs as full-size native iOS emoji.
+   * The general tab-label span rule must not shrink the icon to caption size. */
+  & .mobile-navigation-action {
+    background: var(--ios-tint) !important;
+    color: #ffffff !important;
+  }
+}:is(
+  html[data-theme="mac-core"] body:has(.mobile-layout),
+  body[data-theme="mac-core"]:has(.mobile-layout),
+  html.theme-mac-core body:has(.mobile-layout),
+  body.theme-mac-core:has(.mobile-layout)
+) {
+  & .settings-modal-backdrop {
+    background: #f2f2f7 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  & .settings-modal-window {
+    border: 0 !important;
+    background: #f2f2f7 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  & .settings-modal-header {
+    background: #fbfbfd !important;
+    border: 0 !important;
+    border-bottom: 0.5px solid rgb(60 60 67 / 0.13) !important;
+  }
+  & .settings-modal-header::before,
+  & .settings-modal-header::after {
+    box-shadow: none !important;
+  }
+  & .settings-modal-icon {
+    color: #007aff !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  & .settings-modal-title-text h2 {
+    color: #1c1c1e !important;
+  }
+  & .settings-close-button {
+    color: #007aff !important;
+    border: 0 !important;
+    background: #e9e9ee !important;
+    box-shadow: none !important;
+  }
+  & .settings-modal-body {
+    background: #f2f2f7 !important;
+  }
+  & :is(.settings-section, .settings-card) {
+    border: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+  & :is(.settings-theme-card, .settings-action-card, .settings-reset-button) {
+    border: 1px solid rgb(60 60 67 / 0.12) !important;
+    background: #f8f8fa !important;
+    box-shadow: none !important;
+  }
+  & .settings-theme-card.is-active {
+    background: rgb(0 122 255 / 0.07) !important;
+    border-color: rgb(0 122 255 / 0.42) !important;
+    box-shadow: none !important;
+  }
+}
