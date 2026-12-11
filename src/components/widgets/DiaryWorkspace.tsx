@@ -269,7 +269,7 @@ const brushEngineImage = (piece: Piece, renderScale: number) => {
 };
 const makeDefaultLayer = (): DiaryLayer => ({
   id: DEFAULT_LAYER_ID,
-  name: "레이어 1",
+  name: "Layer 1",
   visible: true,
   locked: false,
 });
@@ -285,23 +285,23 @@ const dailyPageDates = (book: Book, date: string) =>
     });
 const uid = () => crypto.randomUUID();
 const labels: Record<Kind, string> = {
-  checklist: "할 일 / 체크리스트",
-  habit: "습관",
+  checklist: "To-do / checklist",
+  habit: "Habit",
   video: "YouTube",
-  schedule: "일정",
-  dday: "디데이",
-  study: "10분 공부",
-  text: "글",
-  photo: "사진",
-  music: "음악",
-  weather: "날씨",
-  date: "날짜",
-  rating: "별점",
-  mood: "기분",
-  place: "장소",
-  deco: "장식",
-  clock: "시간",
-  ink: "손그림",
+  schedule: "Event",
+  dday: "D-day",
+  study: "10-min study",
+  text: "Text",
+  photo: "Photo",
+  music: "Music",
+  weather: "Weather",
+  date: "Date",
+  rating: "Rating",
+  mood: "Mood",
+  place: "Place",
+  deco: "Decoration",
+  clock: "Time",
+  ink: "Drawing",
 };
 const defaultSwatches = [
   "#262626", "#ffffff", "#f5a9c9", "#ef7aa3", "#e8463a", "#f6a15b", "#f3d36b", "#e8dcc8",
@@ -422,7 +422,7 @@ const defaults: Partial<Record<Kind, Partial<Piece>>> = {
     style: "light",
   },
   clock: {
-    text: new Date().toLocaleTimeString("ko-KR", {
+    text: new Date().toLocaleTimeString("en-US", {
       hour: "2-digit",
       minute: "2-digit",
     }),
@@ -516,7 +516,7 @@ function createPiece(
     ...defaults[kind],
     ...(kind === "clock"
       ? {
-          text: new Date().toLocaleTimeString("ko-KR", {
+          text: new Date().toLocaleTimeString("en-US", {
             hour: "2-digit",
             minute: "2-digit",
           }),
@@ -715,10 +715,10 @@ export const DiaryWorkspace = () => {
     try {
       return Object.keys(book).length &&
         localStorage.getItem("glassday.diary.pages.v2") !== JSON.stringify(book)
-        ? "저장 공간이 부족해 이번 변경을 저장하지 못했어요. 사진 수를 줄이거나 브라우저 저장 공간을 확보해 주세요."
+        ? "Not enough storage to save this change. Remove some photos or free up browser storage."
         : "";
     } catch {
-      return "저장 공간을 사용할 수 없어 변경 내용을 저장하지 못했어요.";
+      return "Storage is unavailable, so your changes weren't saved.";
     }
   })();
   const gesture = useRef<{
@@ -886,7 +886,7 @@ export const DiaryWorkspace = () => {
   const addDiaryLayer = () => {
     const layer = {
       id: uid(),
-      name: `레이어 ${pageLayers.length + 1}`,
+      name: `Layer ${pageLayers.length + 1}`,
       visible: true,
       locked: false,
     };
@@ -1898,7 +1898,7 @@ export const DiaryWorkspace = () => {
             ? await new Promise<string>((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onload = () => resolve(String(reader.result));
-                reader.onerror = () => reject(new Error("GIF를 읽지 못했어요"));
+                reader.onerror = () => reject(new Error("Couldn't read the GIF."));
                 reader.readAsDataURL(file);
               })
             : await prepareLocalImageDataUrl(file, {
@@ -1925,7 +1925,7 @@ export const DiaryWorkspace = () => {
       setTool("select");
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "사진을 불러오지 못했어요.",
+        err instanceof Error ? err.message : "Couldn't load the photo.",
       );
     } finally {
       imageTarget.current = null;
@@ -1964,8 +1964,8 @@ export const DiaryWorkspace = () => {
   const weekEnd = new Date(`${weekDates[6]}T12:00:00`);
   const weekRangeLabel =
     weekStart.getMonth() === weekEnd.getMonth()
-      ? `${weekStart.getMonth() + 1}월 ${weekStart.getDate()}–${weekEnd.getDate()}일`
-      : `${weekStart.getMonth() + 1}월 ${weekStart.getDate()}일–${weekEnd.getMonth() + 1}월 ${weekEnd.getDate()}일`;
+      ? `${weekStart.toLocaleDateString("en-US", { month: "short" })} ${weekStart.getDate()}–${weekEnd.getDate()}`
+      : `${weekStart.toLocaleDateString("en-US", { month: "short", day: "numeric" })} – ${weekEnd.toLocaleDateString("en-US", { month: "short", day: "numeric" })}`;
   const renderPiece = (p: Piece) => {
     const patchPiece = (patch: Partial<Piece>) =>
       commit({
@@ -1977,7 +1977,7 @@ export const DiaryWorkspace = () => {
     if (p.kind === "checklist")
       return (
         <div className="diary-functional">
-          <strong>할 일</strong>
+          <strong>To-do</strong>
           {p.text.split("\n").filter((line) => line.trim()).map((line, i) => (
             <label key={i} onPointerDown={(e) => e.stopPropagation()}>
               <input
@@ -2011,7 +2011,7 @@ export const DiaryWorkspace = () => {
         return (
           <div className={`diary-functional diary-period-habit is-${view}`}>
             <strong>{p.text}</strong>
-            <small>{completed}/{periodDays.length}일 완료</small>
+            <small>{completed}/{periodDays.length} days done</small>
             <div>
               {periodDays.map((day) => {
                 const amount = habit.logs[day] ?? 0;
@@ -2026,7 +2026,7 @@ export const DiaryWorkspace = () => {
                     disabled={day < habit.startDate}
                     onPointerDown={(event) => event.stopPropagation()}
                     onClick={() => toggleHabitDate(habit.id, day)}
-                  >{view === "week" ? new Date(`${day}T12:00:00`).toLocaleDateString("ko-KR", { weekday: "short" }) : day.slice(-2)}</button>
+                  >{view === "week" ? new Date(`${day}T12:00:00`).toLocaleDateString("en-US", { weekday: "short" }) : day.slice(-2)}</button>
                 );
               })}
             </div>
@@ -2045,14 +2045,14 @@ export const DiaryWorkspace = () => {
             className={`diary-habit-dot ${isComplete ? "is-complete" : ""}`}
             style={{ "--habit-accent": habit?.color ?? "#e8759b" } as CSSProperties}
             aria-pressed={isComplete}
-            aria-label={`${date} 습관 ${count}/${habit?.dailyGoal ?? 1}`}
+            aria-label={`${date} habit ${count}/${habit?.dailyGoal ?? 1}`}
             disabled={!!habit && date < habit.startDate}
             onPointerDown={(e) => e.stopPropagation()}
             onClick={() => toggleHabitDate(p.id, date)}
           >
             {isComplete ? "✓" : habit && habit.dailyGoal > 1 ? count : ""}
           </button>
-          <small>{habit?.progressRule === "once" ? "1회 완료" : `${count}/${habit?.dailyGoal ?? 1}회`}</small>
+          <small>{habit?.progressRule === "once" ? "Done once" : `${count}/${habit?.dailyGoal ?? 1} times`}</small>
         </>
       );
     }
@@ -2085,7 +2085,7 @@ export const DiaryWorkspace = () => {
                 : delta > 0
                   ? `D-${delta}`
                   : `D+${-delta}`
-              : "날짜 미정"}
+              : "No date"}
           </strong>
         </>
       );
@@ -2115,7 +2115,7 @@ export const DiaryWorkspace = () => {
           <img
             style={{ width: "100%", borderRadius: "inherit" }}
             src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
-            alt="YouTube 미리보기"
+            alt="YouTube preview"
           />
           {p.text}
         </a>
@@ -2127,12 +2127,12 @@ export const DiaryWorkspace = () => {
       return (
         <div className="diary-functional">
           <strong>{p.text}</strong>
-          <small>{p.detail.split(",").filter(Boolean).length * 10}분</small>
+          <small>{p.detail.split(",").filter(Boolean).length * 10} min</small>
           <div className="diary-study-cells">
             {Array.from({ length: 48 }, (_, i) => (
               <button
                 key={i}
-                aria-label={`${i + 1}번째 10분`}
+                aria-label={`10-minute block ${i + 1}`}
                 aria-pressed={p.detail.split(",").includes(String(i))}
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={() => {
@@ -2152,7 +2152,7 @@ export const DiaryWorkspace = () => {
     if (p.kind === "photo")
       return (
         <>
-          {p.src && <img src={p.src} alt={p.text || "다이어리 사진"} draggable={false} />}
+          {p.src && <img src={p.src} alt={p.text || "Diary photo"} draggable={false} />}
           {p.text && <span className="diary-photo-caption">{p.text}</span>}
         </>
       );
@@ -2162,7 +2162,7 @@ export const DiaryWorkspace = () => {
       return (
         <>
           <div className="diary-album">
-            {p.src ? <img src={p.src} alt="앨범 이미지" /> : <Music2 />}
+            {p.src ? <img src={p.src} alt="Album art" /> : <Music2 />}
           </div>
           <div className="diary-song">
             {p.text && <strong>{p.text}</strong>}
@@ -2190,11 +2190,11 @@ export const DiaryWorkspace = () => {
       return (
         <>
           <small>
-            {dateObject.toLocaleDateString("ko-KR", { month: "long" })}
+            {dateObject.toLocaleDateString("en-US", { month: "long" })}
           </small>
           <strong className="diary-date-number">{dateObject.getDate()}</strong>
           <span>
-            {dateObject.toLocaleDateString("ko-KR", { weekday: "long" })}
+            {dateObject.toLocaleDateString("en-US", { weekday: "long" })}
           </span>
         </>
       );
@@ -2206,7 +2206,7 @@ export const DiaryWorkspace = () => {
             {[1, 2, 3, 4, 5].map((n) => (
               <button
                 key={n}
-                aria-label={`${n}점`}
+                aria-label={`${n} stars`}
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={() => {
                   setSelected(p.id);
@@ -2244,7 +2244,7 @@ export const DiaryWorkspace = () => {
               rel="noreferrer"
               onPointerDown={(e) => e.stopPropagation()}
             >
-              지도에서 보기 ↗
+              View on map ↗
             </a>
           )}
         </>
@@ -2254,7 +2254,7 @@ export const DiaryWorkspace = () => {
   return (
     <section
       className={`diary-workspace diary-local-${page.dark ? "dark" : "light"} ${!calendarOpen ? "is-calendar-collapsed" : ""} ${arrangeMode ? "diary-is-arranging" : ""}`}
-      aria-label="날짜별 다이어리"
+      aria-label="Diary by date"
     >
       {cropOpen && active?.src && (
         <DiaryImageEditor
@@ -2271,22 +2271,23 @@ export const DiaryWorkspace = () => {
           <span>My diary</span>
         </div>
         <div className="diary-month-nav">
-          <button onClick={() => monthOffset(-1)} aria-label="이전 달">
+          <button onClick={() => monthOffset(-1)} aria-label="Previous month">
             <ChevronLeft />
           </button>
           <strong>
-            {monthDate.toLocaleDateString("ko-KR", {
+            {monthDate.toLocaleDateString("en-US", {
               year: "numeric",
               month: "long",
             })}
           </strong>
-          <button onClick={() => monthOffset(1)} aria-label="다음 달">
+          <button onClick={() => monthOffset(1)} aria-label="Next month">
             <ChevronRight />
           </button>
         </div>
         <div className="diary-mini-calendar">
-          {"일월화수목금토".split("").map((d) => (
-            <small key={d}>{d}</small>
+          {/* 일요일부터 시작하는 요일 머리글. 같은 글자(S, T)가 두 번 나오므로 key 는 순서 번호를 쓴다. */}
+          {["S", "M", "T", "W", "T", "F", "S"].map((d, index) => (
+            <small key={index}>{d}</small>
           ))}
           {Array.from({ length: monthDate.getDay() }, (_, i) => (
             <span key={`empty-${i}`} />
@@ -2313,10 +2314,10 @@ export const DiaryWorkspace = () => {
           className="diary-today"
           onClick={() => chooseDate(todayString())}
         >
-          오늘의 페이지
+          Today's page
         </button>
         <div className="diary-recent">
-          <small>기록한 날</small>
+          <small>Days with entries</small>
           {[...new Set(Object.keys(book)
             .filter((d) => /^\d{4}-\d{2}-\d{2}/.test(d) && book[d].pieces.length)
             .map((d) => d.slice(0, 10)))]
@@ -2339,12 +2340,12 @@ export const DiaryWorkspace = () => {
         </div>
       </div>
       <div className={`diary-studio ${toolDock === "left" ? "diary-studio--tools-left" : toolDock === "right" ? "diary-studio--tools-right" : ""}`} ref={studioRef}>
-        <nav className="diary-view-nav" aria-label="다이어리 보기">
+        <nav className="diary-view-nav" aria-label="Diary view">
           <button
             className="diary-calendar-toggle"
             onClick={() => setCalendarOpen(!calendarOpen)}
             aria-expanded={calendarOpen}
-            aria-label={calendarOpen ? "달력 접기" : "달력 펼치기"}
+            aria-label={calendarOpen ? "Hide calendar" : "Show calendar"}
           >
             <Menu />
           </button>
@@ -2361,7 +2362,7 @@ export const DiaryWorkspace = () => {
                   setMultiSelected([]);
                 }}
               >
-                {v === "day" ? "일간" : v === "week" ? "주간" : "월간"}
+                {v === "day" ? "Day" : v === "week" ? "Week" : "Month"}
               </button>
             ))}
           </div>
@@ -2369,8 +2370,8 @@ export const DiaryWorkspace = () => {
             className="diary-nav-add-widget"
             aria-expanded={tray}
             onClick={() => setTray(!tray)}
-            aria-label="위젯 추가"
-            title="위젯 추가"
+            aria-label="Add widget"
+            title="Add widget"
           ><Plus /></button>
         </nav>
         {(["top", "left", "right"] as const).map((dock) => (
@@ -2387,22 +2388,22 @@ export const DiaryWorkspace = () => {
           <button
             className="diary-page-previous"
             onClick={() => chooseDate(shiftDate(view === "day" ? -1 : view === "week" ? -7 : -1))}
-            aria-label={view === "day" ? "이전 날" : "이전 기간"}
+            aria-label={view === "day" ? "Previous day" : "Previous period"}
           ><ChevronLeft /></button>
           <div>
             <small>
               {view === "week"
-                ? "주간"
+                ? "Week"
                 : view === "month"
-                  ? `${monthDate.getFullYear()}년`
-                  : `${dateObject.getMonth() + 1}월 ${dateObject.getDate()}일${date === todayString() ? " · 오늘" : ""}`}
+                  ? `${monthDate.getFullYear()}`
+                  : `${dateObject.toLocaleDateString("en-US", { month: "short", day: "numeric" })}${date === todayString() ? " · Today" : ""}`}
             </small>
             <h2>
               {view === "week"
                 ? weekRangeLabel
                 : view === "month"
-                  ? monthDate.toLocaleDateString("ko-KR", { month: "long" })
-                  : dateObject.toLocaleDateString("ko-KR", { weekday: "long" })}
+                  ? monthDate.toLocaleDateString("en-US", { month: "long" })
+                  : dateObject.toLocaleDateString("en-US", { weekday: "long" })}
             </h2>
           </div>
           <div className="diary-page-actions">
@@ -2410,11 +2411,11 @@ export const DiaryWorkspace = () => {
               type="date"
               value={date}
               onChange={(e) => chooseDate(e.target.value)}
-              aria-label="다이어리 날짜"
+              aria-label="Diary date"
             />
             <button
               onClick={() => chooseDate(shiftDate(view === "day" ? 1 : view === "week" ? 7 : 1))}
-              aria-label={view === "day" ? "다음 날" : "다음 기간"}
+              aria-label={view === "day" ? "Next day" : "Next period"}
             >
               <ChevronRight />
             </button>
@@ -2422,8 +2423,8 @@ export const DiaryWorkspace = () => {
               <button
                 className="diary-page-add"
                 onClick={addDailyPage}
-                aria-label="오늘 페이지 추가"
-                title="오늘 페이지 추가"
+                aria-label="Add a page for today"
+                title="Add a page for today"
               >
                 <Plus />
               </button>
@@ -2433,12 +2434,12 @@ export const DiaryWorkspace = () => {
         {view === "day" && (
           <div className="diary-page-strip">
             <button onClick={() => setOverviewOpen(!overviewOpen)}>
-              {overviewOpen ? "페이지로 돌아가기" : "일별 모아보기"}
+              {overviewOpen ? "Back to page" : "All pages for this day"}
             </button>
             <div>
               <button
                 disabled={dailyPageIndex === 0}
-                aria-label="이전 페이지"
+                aria-label="Previous page"
                 onClick={() => setDailyPageIndex((index) => Math.max(0, index - 1))}
               >
                 {dailyPageFlow === "horizontal" ? <ChevronLeft /> : <ChevronUp />}
@@ -2446,20 +2447,20 @@ export const DiaryWorkspace = () => {
               <strong>{dailyPageIndex + 1} / {Math.max(1, dailyPageDates(book, date).length)}</strong>
               <button
                 disabled={dailyPageIndex >= dailyPageDates(book, date).length - 1}
-                aria-label="다음 페이지"
+                aria-label="Next page"
                 onClick={() => setDailyPageIndex((index) => Math.min(dailyPageDates(book, date).length - 1, index + 1))}
               >
                 {dailyPageFlow === "horizontal" ? <ChevronRight /> : <ChevronDown />}
               </button>
             </div>
             <label>
-              넘김 방향
+              Page turn
               <select
                 value={dailyPageFlow}
                 onChange={(event) => setDailyPageFlow(event.target.value as "horizontal" | "vertical")}
               >
-                <option value="horizontal">가로</option>
-                <option value="vertical">세로</option>
+                <option value="horizontal">Horizontal</option>
+                <option value="vertical">Vertical</option>
               </select>
             </label>
           </div>
@@ -2483,56 +2484,56 @@ export const DiaryWorkspace = () => {
                       setOverviewOpen(false);
                     }}
                   >
-                    <strong>{new Date(`${day}T12:00:00`).toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "short" })}</strong>
-                    <span>{dayPages.length}페이지 · 필기 {pieces.filter((piece) => piece.kind === "ink").length}개</span>
+                    <strong>{new Date(`${day}T12:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", weekday: "short" })}</strong>
+                    <span>{dayPages.length} pages · {pieces.filter((piece) => piece.kind === "ink").length} drawings</span>
                     <div>
                       {pieces.filter((piece) => piece.kind === "photo" && piece.src).slice(0, 4).map((piece) => (
-                        <img key={piece.id} src={piece.src} alt="기록 사진" />
+                        <img key={piece.id} src={piece.src} alt="Entry photo" />
                       ))}
                     </div>
-                    <small>{pieces.find((piece) => piece.kind === "text")?.text || `${pieces.length}개의 기록`}</small>
+                    <small>{pieces.find((piece) => piece.kind === "text")?.text || `${pieces.length} entries`}</small>
                   </button>
                 );
               })}
           </div>
         )}
         {arrangeMode && (
-          <div className="diary-arrange-actions" aria-label="위젯 일괄 편집">
+          <div className="diary-arrange-actions" aria-label="Edit widgets together">
             <button onClick={selectAllPieces}>
               {multiSelected.length > 0 &&
               multiSelected.length ===
                 page.pieces.filter(
                   (piece) => !piece.locked && piece.kind !== "ink",
                 ).length
-                ? "전체 선택 해제"
-                : "전체 선택"}
+                ? "Deselect all"
+                : "Select all"}
             </button>
-            <span>{selectedPieces.length}개 선택</span>
+            <span>{selectedPieces.length} selected</span>
             <button
               disabled={!selectedPieces.length}
               onClick={duplicateSelectedPieces}
             >
-              <Copy /> 복제
+              <Copy /> Duplicate
             </button>
             <label>
               <input
                 type="date"
                 value={moveToDate}
                 onChange={(event) => setMoveToDate(event.target.value)}
-                aria-label="옮길 날짜"
+                aria-label="Move to date"
               />
             </label>
             <button
               disabled={!selectedPieces.length || moveToDate === date}
               onClick={moveSelectedPieces}
             >
-              날짜 이동
+              Move date
             </button>
             <button
               disabled={!selectedPieces.length}
               onClick={deleteSelectedPieces}
             >
-              <Trash2 /> 삭제
+              <Trash2 /> Delete
             </button>
           </div>
         )}
@@ -2542,7 +2543,7 @@ export const DiaryWorkspace = () => {
           </p>
         )}
         {view === "week" && diaryHabits.length > 0 && (
-          <section className="diary-week-habits" aria-label="이번 주 습관">
+          <section className="diary-week-habits" aria-label="This week's habits">
             {diaryHabits.map((habit) => {
               const eligibleDays = weekDates.filter(
                 (day) => day >= habit.startDate,
@@ -2557,7 +2558,7 @@ export const DiaryWorkspace = () => {
                 <article className="diary-week-habit" key={habit.id}>
                   <header>
                     <strong>{habit.name}</strong>
-                    <span>{completedDays}/{eligibleDays}일 완료</span>
+                    <span>{completedDays}/{eligibleDays} days done</span>
                   </header>
                   <div className="diary-week-habit-days">
                     {weekDates.map((day) => {
@@ -2578,7 +2579,7 @@ export const DiaryWorkspace = () => {
                         >
                           <small>
                             {new Date(`${day}T12:00:00`).toLocaleDateString(
-                              "ko-KR",
+                              "en-US",
                               { weekday: "short" },
                             )}
                           </small>
@@ -2593,7 +2594,7 @@ export const DiaryWorkspace = () => {
           </section>
         )}
         {view === "month" && diaryHabits.length > 0 && (
-          <section className="diary-month-habits" aria-label="이번 달 습관 기록">
+          <section className="diary-month-habits" aria-label="This month's habits">
             {diaryHabits.map((habit) => (
               <article key={habit.id}>
                 <header>
@@ -2602,7 +2603,7 @@ export const DiaryWorkspace = () => {
                     const day = `${month}-${String(i + 1).padStart(2, "0")}`;
                     const count = habit.logs[day] ?? 0;
                     return habit.progressRule === "once" ? count > 0 : count >= habit.dailyGoal;
-                  }).filter(Boolean).length}/{days}일</small>
+                  }).filter(Boolean).length}/{days} days</small>
                 </header>
                 <div>
                   {Array.from({ length: days }, (_, i) => {
@@ -2650,14 +2651,14 @@ export const DiaryWorkspace = () => {
                       .filter((p) => p.kind === "photo")
                       .slice(0, 3)
                       .map((p) => (
-                        <img key={p.id} src={p.src} alt="기록 사진" />
+                        <img key={p.id} src={p.src} alt="Entry photo" />
                       ))}
                   </div>
                   <small>
                     {entryPieces.find((p) => p.kind === "text")?.text ||
                       (entryPieces.length
-                        ? `${dailyPageDates(book, day).length}페이지 · ${entryPieces.length}개의 기록`
-                        : "기록하기")}
+                        ? `${dailyPageDates(book, day).length} pages · ${entryPieces.length} entries`
+                        : "Write")}
                   </small>
                 </button>
               );
@@ -2875,7 +2876,7 @@ export const DiaryWorkspace = () => {
                   onPointerCancel={cancelPiecePress}
                   onContextMenu={(e) => e.preventDefault()}
                   tabIndex={0}
-                  aria-label={`${labels[p.kind]} 선택`}
+                  aria-label={`Select ${labels[p.kind]}`}
                   onFocus={(e) => {
                     if (e.target === e.currentTarget) setSelected(p.id);
                   }}
@@ -2932,7 +2933,7 @@ export const DiaryWorkspace = () => {
                   {selected === p.id && !p.locked && (
                     <button
                       className="diary-piece-resize"
-                      aria-label="크기 조절"
+                      aria-label="Resize"
                       onPointerDown={(e) => begin(e, p, "resize")}
                     />
                   )}
@@ -2944,9 +2945,9 @@ export const DiaryWorkspace = () => {
         {layersOpen && (
           <div className="diary-sticker-tray diary-layer-tray">
             <header>
-              <strong>레이어 · 위쪽이 앞</strong>
-              <button onClick={addDiaryLayer} aria-label="레이어 추가" title="레이어 추가"><Plus /></button>
-              <button onClick={() => setLayersOpen(false)}>닫기</button>
+              <strong>Layers · top is front</strong>
+              <button onClick={addDiaryLayer} aria-label="Add layer" title="Add layer"><Plus /></button>
+              <button onClick={() => setLayersOpen(false)}>Close</button>
             </header>
             <div className="diary-layer-list">
               {[...pageLayers].reverse().map((layer, reversedIndex) => {
@@ -2966,28 +2967,28 @@ export const DiaryWorkspace = () => {
                       <small>{pieceCount}</small>
                     </button>
                     <div className="diary-layer-actions">
-                      <button aria-label={layer.visible ? "레이어 숨기기" : "레이어 보이기"} title={layer.visible ? "숨기기" : "보이기"} onClick={() => updateDiaryLayer(layer.id, { visible: !layer.visible })}>
+                      <button aria-label={layer.visible ? "Hide layer" : "Show layer"} title={layer.visible ? "Hide" : "Show"} onClick={() => updateDiaryLayer(layer.id, { visible: !layer.visible })}>
                         {layer.visible ? <Eye /> : <EyeOff />}
                       </button>
-                      <button aria-label={layer.locked ? "레이어 잠금 해제" : "레이어 잠금"} title={layer.locked ? "잠금 해제" : "잠금"} onClick={() => updateDiaryLayer(layer.id, { locked: !layer.locked })}>
+                      <button aria-label={layer.locked ? "Unlock layer" : "Lock layer"} title={layer.locked ? "Unlock" : "Lock"} onClick={() => updateDiaryLayer(layer.id, { locked: !layer.locked })}>
                         {layer.locked ? <Lock /> : <Unlock />}
                       </button>
-                      <button aria-label="앞으로 이동" title="앞으로" disabled={index === pageLayers.length - 1} onClick={() => moveDiaryLayer(layer.id, 1)}><ArrowUp /></button>
-                      <button aria-label="뒤로 이동" title="뒤로" disabled={index === 0} onClick={() => moveDiaryLayer(layer.id, -1)}><ArrowDown /></button>
-                      <button aria-label="레이어 삭제" title="삭제" disabled={pageLayers.length <= 1} onClick={() => deleteDiaryLayer(layer.id)}><Trash2 /></button>
+                      <button aria-label="Bring forward" title="Forward" disabled={index === pageLayers.length - 1} onClick={() => moveDiaryLayer(layer.id, 1)}><ArrowUp /></button>
+                      <button aria-label="Send backward" title="Backward" disabled={index === 0} onClick={() => moveDiaryLayer(layer.id, -1)}><ArrowDown /></button>
+                      <button aria-label="Delete layer" title="Delete" disabled={pageLayers.length <= 1} onClick={() => deleteDiaryLayer(layer.id)}><Trash2 /></button>
                     </div>
                   </div>
                 );
               })}
             </div>
-            <small>선택한 레이어에 새로 그리거나 위젯을 추가해요.</small>
+            <small>New drawings and widgets go on the selected layer.</small>
           </div>
         )}
         {stickerShelf && (
           <div className="diary-sticker-tray">
             <header>
-              <strong>내 스티커</strong>
-              <button onClick={() => setStickerShelf(false)}>닫기</button>
+              <strong>My stickers</strong>
+              <button onClick={() => setStickerShelf(false)}>Close</button>
             </header>
             <div>
               {[...stickers]
@@ -3004,7 +3005,7 @@ export const DiaryWorkspace = () => {
                       <img src={p.src} alt={p.text} />
                     </button>
                     <button
-                      aria-label="즐겨찾기"
+                      aria-label="Favorite"
                       onClick={() =>
                         setStickers((items) =>
                           items.map((item) =>
@@ -3018,14 +3019,14 @@ export const DiaryWorkspace = () => {
                       {p.favorite ? "★" : "☆"}
                     </button>
                     <button
-                      aria-label="스티커 삭제"
+                      aria-label="Delete sticker"
                       onClick={() =>
                         setStickers((items) =>
                           items.filter((item) => item.id !== p.id),
                         )
                       }
                     >
-                      삭제
+                      Delete
                     </button>
                   </div>
                 ))}
@@ -3035,8 +3036,8 @@ export const DiaryWorkspace = () => {
         {tray && (
           <div className="diary-sticker-tray diary-widget-tray">
             <header>
-              <strong>위젯 모음</strong>
-              <button onClick={() => setTray(false)} aria-label="스티커 닫기">
+              <strong>Widgets</strong>
+              <button onClick={() => setTray(false)} aria-label="Close stickers">
                 <X />
               </button>
             </header>
@@ -3091,23 +3092,23 @@ export const DiaryWorkspace = () => {
         />
         {toolMounts[toolDock] && createPortal(<div className="diary-tools-shell">
           {toolPopover && (
-            <div className={`diary-tool-popover diary-${toolPopover}-popover`} role="group" aria-label={`${toolPopover} 설정`}>
+            <div className={`diary-tool-popover diary-${toolPopover}-popover`} role="group" aria-label={`${toolPopover} settings`}>
               <div className="diary-popover-head">
                 <strong aria-hidden="true">
                   {toolPopover === "pen" ? <Pencil /> : toolPopover === "highlighter" ? <Highlighter /> : toolPopover === "brush" ? <Brush /> : toolPopover === "effects" ? <WandSparkles /> : toolPopover === "eraser" ? <Eraser /> : <SlidersHorizontal />}
                 </strong>
-                <button aria-label="설정 닫기" onClick={() => setToolPopover(null)}><X /></button>
+                <button aria-label="Close settings" onClick={() => setToolPopover(null)}><X /></button>
               </div>
               {(["pen", "highlighter", "brush", "effects"] as const).includes(toolPopover as "pen" | "highlighter" | "brush" | "effects") && (
                 <>
                   <div className="diary-brush-types">
                     {(toolPopover === "pen"
-                      ? [["pen", PenTool, "펜"], ["pencil", Pencil, "연필"]] as const
+                      ? [["pen", PenTool, "Pen"], ["pencil", Pencil, "Pencil"]] as const
                       : toolPopover === "highlighter"
-                      ? [["highlighter", Highlighter, "자유형 형광펜"], ["straight", Minus, "직선 형광펜"]] as const
+                      ? [["highlighter", Highlighter, "Freehand highlighter"], ["straight", Minus, "Straight highlighter"]] as const
                         : toolPopover === "brush"
-                          ? [["crayon", Brush, "크레용"], ["watercolor", Droplets, "워터컬러 브러시"]] as const
-                          : [["fluff", Cloud, "구름 브러시"], ["fluffy", Brush, "fluffy"], ["puffy", Cloud, "몽글 그림자"], ["outline", PencilLine, "외곽선 마커"]] as const
+                          ? [["crayon", Brush, "Crayon"], ["watercolor", Droplets, "Watercolor brush"]] as const
+                          : [["fluff", Cloud, "Cloud brush"], ["fluffy", Brush, "fluffy"], ["puffy", Cloud, "Puffy shadow"], ["outline", PencilLine, "Outline marker"]] as const
                     ).map(([type, Icon, label]) => (
                       <button
                         key={type}
@@ -3124,35 +3125,35 @@ export const DiaryWorkspace = () => {
                   {toolPopover === "effects" && (brushType === "fluff" || brushType === "fluffy" || brushType === "outline") && (
                     <div className="diary-brush-colors">
                       <div className="diary-brush-color-control">
-                        <span>테두리색</span>
-                        <button type="button" className="diary-brush-color-chip" aria-label="테두리색 팔레트 열기" title="테두리색 선택" onClick={() => openBrushColorPicker("border")}><i style={{ backgroundColor: activeCustomBrushSettings.borderColor }} /></button>
+                        <span>Outline color</span>
+                        <button type="button" className="diary-brush-color-chip" aria-label="Open outline color palette" title="Choose outline color" onClick={() => openBrushColorPicker("border")}><i style={{ backgroundColor: activeCustomBrushSettings.borderColor }} /></button>
                       </div>
                       <div className="diary-brush-color-control">
-                        <span>안쪽색</span>
-                        <button type="button" className="diary-brush-color-chip" aria-label="안쪽색 팔레트 열기" title="안쪽색 선택" disabled={activeCustomBrushSettings.fillTransparent} onClick={() => openBrushColorPicker("fill")}><i style={{ backgroundColor: activeCustomBrushSettings.fillColor }} /></button>
+                        <span>Fill color</span>
+                        <button type="button" className="diary-brush-color-chip" aria-label="Open fill color palette" title="Choose fill color" disabled={activeCustomBrushSettings.fillTransparent} onClick={() => openBrushColorPicker("fill")}><i style={{ backgroundColor: activeCustomBrushSettings.fillColor }} /></button>
                       </div>
-                      <label className="diary-brush-transparent"><input type="checkbox" checked={activeCustomBrushSettings.fillTransparent} onChange={(event) => updateCustomBrushSettings(activeCustomBrushStyle, { fillTransparent: event.target.checked })} /> 안쪽 투명</label>
-                      <label className="diary-brush-border-width"><span>테두리 굵기</span><input type="range" min="0" max="24" step="0.5" value={activeCustomBrushSettings.borderWidth} onChange={(event) => updateCustomBrushSettings(activeCustomBrushStyle, { borderWidth: Number(event.target.value) })} /></label>
+                      <label className="diary-brush-transparent"><input type="checkbox" checked={activeCustomBrushSettings.fillTransparent} onChange={(event) => updateCustomBrushSettings(activeCustomBrushStyle, { fillTransparent: event.target.checked })} /> Transparent fill</label>
+                      <label className="diary-brush-border-width"><span>Outline width</span><input type="range" min="0" max="24" step="0.5" value={activeCustomBrushSettings.borderWidth} onChange={(event) => updateCustomBrushSettings(activeCustomBrushStyle, { borderWidth: Number(event.target.value) })} /></label>
                       <output>{activeCustomBrushSettings.borderWidth}px</output>
                     </div>
                   )}
                   <div className="diary-brush-options">
                     {([[4, 4], [16, 8], [48, 12]] as const).map(([size, dotSize]) => (
-                      <button key={size} aria-label={`굵기 ${size}`} aria-pressed={brush === size} onClick={() => changeBrushSize(size)}>
+                      <button key={size} aria-label={`Size ${size}`} aria-pressed={brush === size} onClick={() => changeBrushSize(size)}>
                         <i style={{ width: dotSize, height: dotSize }} />
                       </button>
                     ))}
-                    <input aria-label="펜 굵기" title="굵기" type="range" min="1" max="140" value={brush} onChange={(event) => changeBrushSize(Number(event.target.value))} />
+                    <input aria-label="Pen size" title="Size" type="range" min="1" max="140" value={brush} onChange={(event) => changeBrushSize(Number(event.target.value))} />
                     <output className="diary-brush-size-value">{brush}px</output>
                     {toolPopover !== "highlighter" && !(toolPopover === "brush" && brushType === "crayon") && (
-                      <button aria-label="필압" title="필압" aria-pressed={pressure} onClick={() => setPressure(!pressure)}><PencilLine /></button>
+                      <button aria-label="Pressure" title="Pressure" aria-pressed={pressure} onClick={() => setPressure(!pressure)}><PencilLine /></button>
                     )}
                     {toolPopover !== "brush" && toolPopover !== "effects" && <>
-                      <button aria-label="둥근 끝" title="둥근 끝" aria-pressed={cap === "round"} onClick={() => setCap("round")}><Circle /></button>
-                      <button aria-label="네모 끝" title="네모 끝" aria-pressed={cap === "butt"} onClick={() => setCap("butt")}><Square /></button>
+                      <button aria-label="Round cap" title="Round cap" aria-pressed={cap === "round"} onClick={() => setCap("round")}><Circle /></button>
+                      <button aria-label="Square cap" title="Square cap" aria-pressed={cap === "butt"} onClick={() => setCap("butt")}><Square /></button>
                     </>}
                     {toolPopover !== "pen" && (
-                      <input aria-label={toolPopover === "brush" ? "브러시 투명도" : toolPopover === "effects" ? "효과 투명도" : "형광펜 투명도"} title="투명도" type="range" min="0.05" max="1" step="0.05" value={toolPopover === "highlighter" ? highlighterOpacity : opacity} onChange={(event) => (toolPopover === "highlighter" ? setHighlighterOpacity : setOpacity)(Number(event.target.value))} />
+                      <input aria-label={toolPopover === "brush" ? "Brush opacity" : toolPopover === "effects" ? "Effect opacity" : "Highlighter opacity"} title="Opacity" type="range" min="0.05" max="1" step="0.05" value={toolPopover === "highlighter" ? highlighterOpacity : opacity} onChange={(event) => (toolPopover === "highlighter" ? setHighlighterOpacity : setOpacity)(Number(event.target.value))} />
                     )}
                   </div>
                 </>
@@ -3160,60 +3161,60 @@ export const DiaryWorkspace = () => {
               {toolPopover === "eraser" && (
                 <div className="diary-brush-options">
                   {([
-                    ["area", Circle, "면적 지우개"],
-                    ["stroke", Eraser, "획 전체 지우기"],
-                    ["highlight", Highlighter, "형광펜만 지우기"],
+                    ["area", Circle, "Area eraser"],
+                    ["stroke", Eraser, "Erase whole stroke"],
+                    ["highlight", Highlighter, "Erase highlighter only"],
                   ] as const).map(([mode, Icon, label]) => (
                     <button key={mode} aria-label={label} title={label} aria-pressed={eraserMode === mode} onClick={() => setEraserMode(mode)}><Icon /></button>
                   ))}
-                  <input aria-label="지우개 크기" title="크기" type="range" min="1" max="140" value={brush} onChange={(event) => setBrush(Number(event.target.value))} />
+                  <input aria-label="Eraser size" title="Size" type="range" min="1" max="140" value={brush} onChange={(event) => setBrush(Number(event.target.value))} />
                 </div>
               )}
               {toolPopover === "page" && (
                 <div className="diary-page-options">
-                  <div className="diary-paper-tones" role="group" aria-label="종이 밝기">
+                  <div className="diary-paper-tones" role="group" aria-label="Paper tone">
                     <button
-                      aria-label="밝은 종이"
+                      aria-label="Light paper"
                       aria-pressed={!page.dark}
                       style={{ background: "#fffefb" }}
                       onClick={() => commit({ ...page, dark: false, paperColor: undefined })}
                     />
                     <button
-                      aria-label="어두운 종이"
+                      aria-label="Dark paper"
                       aria-pressed={!!page.dark}
                       style={{ background: "#252627" }}
                       onClick={() => commit({ ...page, dark: true, paperColor: undefined })}
                     />
                   </div>
-                  <input aria-label="위젯 간격" title="위젯 간격" type="range" min="0" max="28" step="2" value={page.widgetGap ?? 8} onChange={(event) => commit({ ...page, widgetGap: Number(event.target.value) })} />
-                  <input aria-label="위젯 모서리" title="위젯 모서리" type="range" min="0" max="36" step="2" value={page.widgetRadius ?? 20} onChange={(event) => commit({ ...page, widgetRadius: Number(event.target.value) })} />
+                  <input aria-label="Widget spacing" title="Widget spacing" type="range" min="0" max="28" step="2" value={page.widgetGap ?? 8} onChange={(event) => commit({ ...page, widgetGap: Number(event.target.value) })} />
+                  <input aria-label="Widget corners" title="Widget corners" type="range" min="0" max="36" step="2" value={page.widgetRadius ?? 20} onChange={(event) => commit({ ...page, widgetRadius: Number(event.target.value) })} />
                 </div>
               )}
             </div>
           )}
-          <div className="diary-tools" role="toolbar" aria-label="다꾸 도구">
+          <div className="diary-tools" role="toolbar" aria-label="Diary tools">
           <div className="diary-tool-row diary-tool-row--actions">
           <button
             className="diary-toolbar-grip"
-            aria-label="도구막대 이동"
-            title="드래그해서 도구막대 이동"
+            aria-label="Move toolbar"
+            title="Drag to move the toolbar"
             onPointerDown={startToolDockDrag}
             onPointerMove={moveToolDockDrag}
             onPointerUp={finishToolDockDrag}
             onPointerCancel={() => { toolDragPointer.current = null; }}
           ><Grip /></button>
-          <button aria-label={arrangeMode ? "배치 완료" : "위젯 배치 편집"} aria-pressed={arrangeMode} title={arrangeMode ? "배치 완료" : "위젯 배치 편집"} onClick={() => {
+          <button aria-label={arrangeMode ? "Done arranging" : "Arrange widgets"} aria-pressed={arrangeMode} title={arrangeMode ? "Done arranging" : "Arrange widgets"} onClick={() => {
             setArrangeMode(!arrangeMode);
             if (arrangeMode) { setMultiSelected([]); setSelected(null); }
           }}>{arrangeMode ? <Check /> : <Layers />}</button>
-          <button onClick={undo} disabled={!history.length} aria-label="실행 취소" title="실행 취소"><Undo2 /></button>
-          <button onClick={redo} disabled={!future.length} aria-label="다시 실행" title="다시 실행"><Redo2 /></button>
+          <button onClick={undo} disabled={!history.length} aria-label="Undo" title="Undo"><Undo2 /></button>
+          <button onClick={redo} disabled={!future.length} aria-label="Redo" title="Redo"><Redo2 /></button>
           <i />
-          <button aria-pressed={tool === "select"} onClick={() => { setTool("select"); setHandwritingTarget(null); }} aria-label="선택 / 이동" title="선택 / 이동"><MousePointer2 /></button>
-          <button onClick={() => add("text")} aria-label="글 추가" title="글 추가"><Type /></button>
-          <button onClick={() => pickImage()} aria-label="사진 추가" title="사진 추가" disabled={uploading}><ImagePlus /></button>
+          <button aria-pressed={tool === "select"} onClick={() => { setTool("select"); setHandwritingTarget(null); }} aria-label="Select / move" title="Select / move"><MousePointer2 /></button>
+          <button onClick={() => add("text")} aria-label="Add text" title="Add text"><Type /></button>
+          <button onClick={() => pickImage()} aria-label="Add photo" title="Add photo" disabled={uploading}><ImagePlus /></button>
           <i />
-          <div className="diary-tool-modes" role="group" aria-label="필기 모드">
+          <div className="diary-tool-modes" role="group" aria-label="Drawing mode">
           <button aria-pressed={tool === "pen" && ["pen", "pencil"].includes(brushType)} aria-expanded={toolPopover === "pen"} onClick={() => {
             const active = tool === "pen" && ["pen", "pencil"].includes(brushType);
             setArrangeMode(false);
@@ -3221,7 +3222,7 @@ export const DiaryWorkspace = () => {
             setSelected(null);
             chooseBrushType(["pen", "pencil"].includes(brushType) ? brushType : "pen");
             setToolPopover(active ? (toolPopover === "pen" ? null : "pen") : null);
-          }} aria-label="펜" title="펜">
+          }} aria-label="Pen" title="Pen">
             <Pencil />
           </button>
           <button aria-pressed={tool === "pen" && ["highlighter", "straight"].includes(brushType)} aria-expanded={toolPopover === "highlighter"} onClick={() => {
@@ -3231,7 +3232,7 @@ export const DiaryWorkspace = () => {
             setSelected(null);
             chooseBrushType(["highlighter", "straight"].includes(brushType) ? brushType : "highlighter");
             setToolPopover(active ? (toolPopover === "highlighter" ? null : "highlighter") : null);
-          }} aria-label="형광펜" title="형광펜">
+          }} aria-label="Highlighter" title="Highlighter">
             <Highlighter />
           </button>
           <button aria-pressed={tool === "pen" && ["crayon", "watercolor", "pastel"].includes(brushType)} aria-expanded={toolPopover === "brush"} onClick={() => {
@@ -3241,7 +3242,7 @@ export const DiaryWorkspace = () => {
             setSelected(null);
             chooseBrushType(["crayon", "watercolor", "pastel"].includes(brushType) ? brushType : "crayon");
             setToolPopover(active ? (toolPopover === "brush" ? null : "brush") : null);
-          }} aria-label="붓" title="붓">
+          }} aria-label="Brush" title="Brush">
             <Brush />
           </button>
           <button aria-pressed={tool === "pen" && ["fluff", "fluffy", "puffy", "outline", "3dbrush"].includes(brushType)} aria-expanded={toolPopover === "effects"} onClick={() => {
@@ -3251,7 +3252,7 @@ export const DiaryWorkspace = () => {
             setSelected(null);
             chooseBrushType(["fluff", "fluffy", "puffy", "outline", "3dbrush"].includes(brushType) ? brushType : "fluff");
             setToolPopover(active ? (toolPopover === "effects" ? null : "effects") : "effects");
-          }} aria-label="효과 브러쉬" title="효과 브러쉬">
+          }} aria-label="Effect brush" title="Effect brush">
             <WandSparkles />
           </button>
           </div>
@@ -3260,60 +3261,60 @@ export const DiaryWorkspace = () => {
             setTool("eraser");
             setSelected(null);
             setToolPopover(toolPopover === "eraser" ? null : "eraser");
-          }} aria-label="지우개" title="지우개"><Eraser /></button>
+          }} aria-label="Eraser" title="Eraser"><Eraser /></button>
           </div>
           <div className="diary-tool-row diary-tool-row--colors">
-          <div className="diary-quick-colors" role="group" aria-label="빠른 색상">
-            {swatches.map((swatch, index) => <button key={index} aria-label={`색상 ${swatch}`} title="그리기 색상 선택" aria-pressed={selectedSwatchIndex === index} style={{ backgroundColor: swatch, "--diary-swatch-color": swatch } as CSSProperties} onClick={() => {
+          <div className="diary-quick-colors" role="group" aria-label="Quick colors">
+            {swatches.map((swatch, index) => <button key={index} aria-label={`Color ${swatch}`} title="Choose drawing color" aria-pressed={selectedSwatchIndex === index} style={{ backgroundColor: swatch, "--diary-swatch-color": swatch } as CSSProperties} onClick={() => {
               setSelectedSwatchIndex(index);
               setActiveBrushColor(swatch);
             }} />)}
           </div>
-          <button aria-label="선택한 색상칩 편집" title="선택한 색상칩 편집" aria-expanded={pickerTarget === selectedSwatchIndex} onClick={() => {
+          <button aria-label="Edit selected swatch" title="Edit selected swatch" aria-expanded={pickerTarget === selectedSwatchIndex} onClick={() => {
             setColorBeforeEdit(swatches[selectedSwatchIndex] ?? color);
             setColorDraft(swatches[selectedSwatchIndex] ?? color);
             setPickerTarget(selectedSwatchIndex);
           }}><Palette /></button>
-          <button className="diary-current-color-picker" aria-label="색상 직접 선택" title="색상 직접 선택" onClick={() => {
+          <button className="diary-current-color-picker" aria-label="Pick a color" title="Pick a color" onClick={() => {
             setColorBeforeEdit(color);
             setColorDraft(color);
             setPickerTarget("current");
           }}><Palette /><i style={{ backgroundColor: color }} /></button>
-          <button aria-expanded={toolPopover === "page"} onClick={() => setToolPopover(toolPopover === "page" ? null : "page")} aria-label="종이와 위젯 설정" title="종이와 위젯 설정"><SlidersHorizontal /></button>
-          <button onClick={() => setStickerShelf(!stickerShelf)} aria-label="저장한 스티커" title="저장한 스티커"><Star /></button>
-          <button onClick={() => setLayersOpen(!layersOpen)} aria-label="레이어" title="레이어"><Layers /></button>
+          <button aria-expanded={toolPopover === "page"} onClick={() => setToolPopover(toolPopover === "page" ? null : "page")} aria-label="Paper and widget settings" title="Paper and widget settings"><SlidersHorizontal /></button>
+          <button onClick={() => setStickerShelf(!stickerShelf)} aria-label="Saved stickers" title="Saved stickers"><Star /></button>
+          <button onClick={() => setLayersOpen(!layersOpen)} aria-label="Layers" title="Layers"><Layers /></button>
           <button
             aria-pressed={zoomLocked}
-            aria-label={zoomLocked ? "배율 잠금 해제" : "배율 고정"}
-            title={zoomLocked ? "배율 잠금 해제" : "배율 고정"}
+            aria-label={zoomLocked ? "Unlock zoom" : "Lock zoom"}
+            title={zoomLocked ? "Unlock zoom" : "Lock zoom"}
             onClick={() => setZoomLocked((locked) => !locked)}
           >{zoomLocked ? <Lock /> : <Unlock />}</button>
           <label className="diary-zoom-control">
             <span>{zoom}%</span>
-            <input aria-label="캔버스 확대" type="range" min="40" max="300" step="1" value={zoom} disabled={zoomIsLocked} onChange={(event) => setZoom(Number(event.target.value))} />
+            <input aria-label="Canvas zoom" type="range" min="40" max="300" step="1" value={zoom} disabled={zoomIsLocked} onChange={(event) => setZoom(Number(event.target.value))} />
           </label>
           </div>
           </div>
-          {pickerTarget !== null && <div className="diary-palette-editor diary-custom-color-picker" role="group" aria-label="색상 선택">
-            <div className="diary-palette-editor-head"><strong>{pickerTarget === "current" ? "색상 선택" : pickerTarget === "border" ? "테두리색 편집" : pickerTarget === "fill" ? "안쪽색 편집" : `색상칩 ${pickerTarget + 1} 편집`}</strong>{typeof pickerTarget === "number" && <button aria-label="기본 팔레트 복원" title="기본 팔레트 복원" onClick={() => {
+          {pickerTarget !== null && <div className="diary-palette-editor diary-custom-color-picker" role="group" aria-label="Choose color">
+            <div className="diary-palette-editor-head"><strong>{pickerTarget === "current" ? "Choose color" : pickerTarget === "border" ? "Edit outline color" : pickerTarget === "fill" ? "Edit fill color" : `Edit swatch ${pickerTarget + 1}`}</strong>{typeof pickerTarget === "number" && <button aria-label="Restore default palette" title="Restore default palette" onClick={() => {
               setSwatches(defaultSwatches);
               setColorDraft(defaultSwatches[pickerTarget]);
               setColor(defaultSwatches[selectedSwatchIndex]);
-            }}><Undo2 /></button>}<button aria-label="닫기" onClick={() => setPickerTarget(null)}><X /></button></div>
-            <div className="diary-color-compare" aria-label="이전 색과 선택 색 비교">
+            }}><Undo2 /></button>}<button aria-label="Close" onClick={() => setPickerTarget(null)}><X /></button></div>
+            <div className="diary-color-compare" aria-label="Previous vs. selected color">
               <div className="diary-color-compare-item">
-                <span>이전 색</span>
+                <span>Previous</span>
                 <i style={{ backgroundColor: colorBeforeEdit }} />
                 <code>{colorBeforeEdit.toUpperCase()}</code>
               </div>
               <div className="diary-color-compare-item">
-                <span>선택 색</span>
+                <span>Selected</span>
                 <i style={{ backgroundColor: /^#[\da-f]{6}$/i.test(colorDraft) ? colorDraft : "transparent" }} />
-                <code>{/^#[\da-f]{6}$/i.test(colorDraft) ? colorDraft.toUpperCase() : "HEX 확인"}</code>
+                <code>{/^#[\da-f]{6}$/i.test(colorDraft) ? colorDraft.toUpperCase() : "Check HEX"}</code>
               </div>
             </div>
-            <div className="diary-mobile-palette-swatches" role="group" aria-label="빠른 색상">
-              {swatches.map((swatch, index) => <button type="button" key={index} aria-label={`빠른 색상 ${swatch}`} title={swatch} onClick={() => setColorDraft(swatch)}><i style={{ backgroundColor: swatch }} /></button>)}
+            <div className="diary-mobile-palette-swatches" role="group" aria-label="Quick colors">
+              {swatches.map((swatch, index) => <button type="button" key={index} aria-label={`Quick color ${swatch}`} title={swatch} onClick={() => setColorDraft(swatch)}><i style={{ backgroundColor: swatch }} /></button>)}
             </div>
             {(() => {
               const { h, s, v } = hexToHsv(/^#[\da-f]{6}$/i.test(colorDraft) ? colorDraft : "#ec768f");
@@ -3334,14 +3335,14 @@ export const DiaryWorkspace = () => {
                   event.currentTarget.setPointerCapture(event.pointerId);
                   pickAt(event);
                 }} onPointerMove={(event) => { if (event.buttons !== 0) pickAt(event); }}><i style={{ left: `${s * 100}%`, top: `${(1 - v) * 100}%` }} /></div>
-                <div className="diary-color-grid" role="group" aria-label="색상 팔레트">
-                  {gridColors.map((gridColor, index) => <button key={index} aria-label={`색상 ${gridColor}`} aria-pressed={colorDraft.toLowerCase() === gridColor.toLowerCase()} style={{ "--diary-picker-color": gridColor } as CSSProperties} onClick={() => setColorDraft(gridColor)} />)}
+                <div className="diary-color-grid" role="group" aria-label="Color palette">
+                  {gridColors.map((gridColor, index) => <button key={index} aria-label={`Color ${gridColor}`} aria-pressed={colorDraft.toLowerCase() === gridColor.toLowerCase()} style={{ "--diary-picker-color": gridColor } as CSSProperties} onClick={() => setColorDraft(gridColor)} />)}
                 </div>
-                <label className="diary-color-hue"><span>색상 계열</span><input aria-label="색상 계열" type="range" min="0" max="360" value={Math.round(h)} onChange={(event) => setColorDraft(hsvToHex(Number(event.target.value), s, v))} /></label>
+                <label className="diary-color-hue"><span>Hue</span><input aria-label="Hue" type="range" min="0" max="360" value={Math.round(h)} onChange={(event) => setColorDraft(hsvToHex(Number(event.target.value), s, v))} /></label>
               </>;
             })()}
-            <label className="diary-color-hex"><span>HEX</span><input value={colorDraft} aria-label="HEX 색상 코드" maxLength={7} onChange={(event) => setColorDraft(event.target.value)} /></label>
-            <div className="diary-color-picker-actions"><button onClick={() => setPickerTarget(null)}>취소</button><button disabled={!/^#[\da-f]{6}$/i.test(colorDraft)} onClick={() => {
+            <label className="diary-color-hex"><span>HEX</span><input value={colorDraft} aria-label="HEX color code" maxLength={7} onChange={(event) => setColorDraft(event.target.value)} /></label>
+            <div className="diary-color-picker-actions"><button onClick={() => setPickerTarget(null)}>Cancel</button><button disabled={!/^#[\da-f]{6}$/i.test(colorDraft)} onClick={() => {
               if (!/^#[\da-f]{6}$/i.test(colorDraft)) return;
               if (pickerTarget === "current") {
                 setActiveBrushColor(colorDraft);
@@ -3355,7 +3356,7 @@ export const DiaryWorkspace = () => {
                 setActiveBrushColor(colorDraft);
               }
               setPickerTarget(null);
-            }}>적용</button></div>
+            }}>Apply</button></div>
           </div>}
         </div>, toolMounts[toolDock])}
         <input

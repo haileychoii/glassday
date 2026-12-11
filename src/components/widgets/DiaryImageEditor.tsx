@@ -114,7 +114,7 @@ export function DiaryImageEditor({
             maxY = Math.max(maxY, y);
           }
       if (maxX < minX)
-        throw new Error("남은 이미지가 없어요. 선택 영역을 다시 그려 주세요.");
+        throw new Error("Nothing is left of the image. Draw the selection again.");
       const out = document.createElement("canvas");
       out.width = maxX - minX + 1;
       out.height = maxY - minY + 1;
@@ -133,7 +133,7 @@ export function DiaryImageEditor({
         );
       onApply(out.toDataURL("image/png"));
     } catch (e) {
-      setError(e instanceof Error ? e.message : "사진을 처리하지 못했어요");
+      setError(e instanceof Error ? e.message : "Couldn't process the photo");
     } finally {
       setBusy(false);
     }
@@ -142,12 +142,12 @@ export function DiaryImageEditor({
     <div
       className="diary-crop-overlay"
       role="dialog"
-      aria-label="사진으로 스티커 만들기"
+      aria-label="Make a sticker from a photo"
     >
       <div className="diary-crop-panel">
         <header>
-          <strong>사진 자르기</strong>
-          <button onClick={onClose}>닫기</button>
+          <strong>Crop photo</strong>
+          <button onClick={onClose}>Close</button>
         </header>
         <select
           value={mode}
@@ -156,11 +156,11 @@ export function DiaryImageEditor({
             setPoints([]);
           }}
         >
-          <option value="rectangle">사각형 크롭</option>
-          <option value="circle">원형 크롭</option>
-          <option value="free">자유형 올가미</option>
+          <option value="rectangle">Rectangle crop</option>
+          <option value="circle">Circle crop</option>
+          <option value="free">Freehand lasso</option>
         </select>
-        <p>사진 위에 영역을 그린 후 적용하세요.</p>
+        <p>Draw an area on the photo, then apply.</p>
         <div
           ref={ref}
           className="diary-crop-stage"
@@ -179,7 +179,7 @@ export function DiaryImageEditor({
             dragging.current = false;
           }}
         >
-          <img src={src} alt="자르기 원본" draggable={false} />
+          <img src={src} alt="Photo to crop" draggable={false} />
           <svg viewBox="0 0 100 100" preserveAspectRatio="none">
             {points.length > 1 &&
               (mode === "free" ? (
@@ -211,15 +211,15 @@ export function DiaryImageEditor({
             disabled={busy || points.length < 2}
             onClick={() => void apply()}
           >
-            선택 영역 적용
+            Apply selection
           </button>
           <button disabled={busy} onClick={() => void apply(true)}>
-            단색 배경 제거
+            Remove solid background
           </button>
         </footer>
         <small>
-          단색 배경 제거는 가장자리 배경색을 기준으로 처리해요. 복잡한 배경에는
-          자유형 자르기를 사용하세요. GIF를 자르면 정지 이미지가 됩니다.
+          Background removal uses the color at the edges. For busy backgrounds,
+          use freehand crop. Cropping a GIF makes it a still image.
         </small>
       </div>
     </div>
