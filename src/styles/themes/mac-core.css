@@ -1642,3 +1642,50 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
   :is(.today-focus-task, .today-focus-mini-item, .today-focus-empty):last-child:not(#gd-mac-list) {
   box-shadow: none !important;
 }
+
+/* ★ Mac Core 전용 예외(위 묶음 목록 규칙 확장)
+   캘린더 일정 줄(.calendar-event-item), 커리어 목록 줄(.career-list-item)도
+   macOS 목록처럼 개별 상자 대신 구분선만 쓴다. 이유·방식은 바로 위 블록과 같다.
+   짝 파일: CalendarWidget.tsx, CareerWidget.tsx */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :is(.calendar-event-item, .career-list-item):not(#gd-mac-list) {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 -1px 0 var(--mac-window-separator) !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :is(.calendar-event-item, .career-list-item):last-child:not(#gd-mac-list) {
+  box-shadow: none !important;
+}
+
+/* ================================================================
+   ★ Mac Core 전용 예외: 날짜 입력 = macOS 날짜 선택기(NSDatePicker) 모양
+   ----------------------------------------------------------------
+   다른 테마: 공통 컨트롤 반경(12px) + 테마 배경의 둥근 입력칸.
+   macOS 의 날짜 칸은 흰 바탕, 0.5px 수준의 옅은 테두리, 6px 작은 모서리,
+   포커스 때 파란 링(accent 3px)이다. 그래서 Mac Core 에서만:
+   - 모서리 min(6px, 컨트롤 반경), 흰 바탕, 옅은 회색 테두리 대신 inset 그림자(높이 불변)
+   - 포커스 시 macOS 파란 포커스 링
+   - 달력 아이콘은 macOS 액센트(파랑)에 가깝게 보이도록 투명도만 조정
+   - color-scheme: light 로 브라우저 기본 달력 팝업도 밝은 macOS 톤
+   크기(높이·여백·글자 크기)는 공통 규격을 그대로 쓴다.
+   대상: 모든 위젯의 input[type="date"] (CalendarWidget, CareerWidget,
+   DiaryWorkspace, DailyJournalWidget 에서 쓰는 날짜 칸)
+   ================================================================ */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) input[type="date"]:not(#gd-mac-date) {
+  color-scheme: light;
+  background: #fff !important;
+  border: 0 !important;
+  border-radius: min(6px, var(--gd-radius-control)) !important;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12), 0 0.5px 1px rgb(0 0 0 / 0.06) !important;
+  color: var(--mac-text) !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) input[type="date"]:focus-visible:not(#gd-mac-date) {
+  outline: none !important;
+  box-shadow: inset 0 0 0 1px var(--mac-blue), 0 0 0 3px color-mix(in srgb, var(--mac-blue) 35%, transparent) !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+}
