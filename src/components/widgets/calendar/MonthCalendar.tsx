@@ -79,8 +79,17 @@ type HoverPreview = {
 
 /* 요일 머리줄. 앱 전체 언어를 영어로 통일하므로 영어 약어를 쓴다(월요일 시작). */
 const weekdayLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+/* 넓은 화면 한 칸의 "일정 줄" 예산 (iOS 캘린더 월 보기 Details 방식).
+   한 칸 = 날짜 숫자 + 일정 줄 최대 MAX_EVENT_LINES개. 줄 하나의 높이/간격은
+   src/styles/widgets/calendar.css "6-A. 월 보기 배치" 블록의
+   --gd-calendar-month-line / --gd-calendar-month-line-gap 이 정한다.
+   - 기간 막대(여러 날 일정)는 주 전체가 같은 줄(lane)을 쓰므로 위쪽 줄부터 차지한다.
+     최대 MAX_RANGE_LANES 줄까지만 그린다.
+   - 남은 줄에 그날 하루 일정 칩을 넣는다.
+   - 못 그린 일정이 있으면 마지막 줄을 "+N" 버튼에 양보한다.
+   이렇게 줄 수를 숫자로 제한해서, 예전처럼 칩이 칸 아래에서 반쯤 잘려 보이지 않는다. */
+const MAX_EVENT_LINES = 3;
 const MAX_RANGE_LANES = 2;
-const MAX_SINGLE_EVENTS = 2;
 /* 좁은 화면 모드에서 한 칸에 보여 줄 색 점 최대 개수. 나머지는 agenda 목록에서 본다. */
 const MAX_DAY_DOTS = 3;
 
@@ -333,9 +342,26 @@ export const MonthCalendar = ({
                 const daySingleEvents = singleDayEvents.filter(
                   (event) => event.startDate === day.date
                 );
+                /* 이 주에서 실제로 그려지는 기간 막대 줄 수(0~MAX_RANGE_LANES).
+                   막대가 없는 칸이라도 같은 주의 다른 칸에 막대가 있으면 그 줄은
+                   비워 둔다 → 하루 일정 칩이 막대와 같은 높이에서 겹치지 않는다. */
+                const visibleLaneCount = Math.min(
+                  rangeLaneCount,
+                  MAX_RANGE_LANES
+                );
+                const hiddenRangeCount = weekRangeSegments.filter(
+                  (segment) =>
+                    segment.laneIndex >= MAX_RANGE_LANES &&
+                    doesSegmentTouchColumn(segment, dayColumn)
+                ).length;
+                const freeLines = MAX_EVENT_LINES - visibleLaneCount;
+                /* 다 못 그리면 마지막 줄 하나는 "+N" 자리로 남긴다. */
+                const needsMore =
+                  hiddenRangeCount > 0 || daySingleEvents.length > freeLines;
+                const singleLimit = needsMore ? freeLines - 1 : freeLines;
                 const visibleSingleEvents = daySingleEvents.slice(
                   0,
-                  MAX_SINGLE_EVENTS
+                  Math.max(0, singleLimit)
                 );
 
                 const dayRangeCount = weekRangeSegments.filter((segment) =>
@@ -344,7 +370,7 @@ export const MonthCalendar = ({
 
                 const dayEventCount = daySingleEvents.length + dayRangeCount;
                 const hiddenEvents = [
-                  ...daySingleEvents.slice(MAX_SINGLE_EVENTS),
+                  ...daySingleEvents.slice(visibleSingleEvents.length),
                   ...weekRangeSegments.filter(
                     (segment) =>
                       segment.laneIndex >= MAX_RANGE_LANES &&
@@ -418,11 +444,12 @@ export const MonthCalendar = ({
                           ]
                             .filter(Boolean)
                             .join(" ")}
+                          /* 색은 --event-color 하나로만 넘긴다. 실제 칠하기는
+                             src/styles/themes/widgets/calendar.css 6번 섹션이 담당. */
                           style={
                             {
                               "--event-color": getEventColor(event),
-                              background: getEventColor(event),
-                            } as React.CSSProperties
+                            } as CSSProperties
                           }
                           onMouseEnter={(mouseEvent) =>
                             showPreview(event, mouseEvent)
@@ -506,7 +533,6 @@ export const MonthCalendar = ({
     gridColumn: `${event.startColumn} / ${event.endColumn}`,
     gridRow: `${event.laneIndex + 1}`,
     "--event-color": getEventColor(event),
-    background: getEventColor(event),
   } as CSSProperties
 }
                       onMouseEnter={(mouseEvent) =>

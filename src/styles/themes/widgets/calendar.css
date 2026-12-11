@@ -830,31 +830,7 @@ body.theme-pixel-desk .calendar-month-single-chip {
     inset 0 1px 0 rgb(255 255 255 / 0.72) !important;
 }
 
-.calendar-month-day-cell.is-today:not(#gd-month-guard) .calendar-month-day-number {
-  background: hsl(var(--primary));
-  color: hsl(var(--primary-foreground, 0 0% 100%));
-}
-
-.calendar-month-day-cell.is-selected:not(#gd-month-guard) {
-  outline: 2px solid hsl(var(--primary) / 0.85);
-  outline-offset: -3px;
-}
-
-/* — Pixel Desk 테마 전용 — */
-
-:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"])
-  .calendar-month-day-cell.is-today:not(#gd-month-guard) .calendar-month-day-number {
-  background: #000080;
-  color: #ffffff;
-}
-
-:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"])
-  .calendar-month-day-cell.is-selected:not(#gd-month-guard) {
-  outline: 2px dotted #000000;
-  outline-offset: -4px;
-}
-
-/* — 모든 테마 공통 — */
+/* (옮김) 오늘/선택한 날 강조는 아래 "6-A. 월 보기 색" 블록이 담당한다. */
 
 @container calendar-widget (max-width: 520px) {
 
@@ -884,6 +860,103 @@ body.theme-pixel-desk .calendar-month-single-chip {
 :is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"]) .calendar-month-dot {
   box-shadow: 0 0 0 1px #000000;
 }
+
+/* ============================================================
+   6-A. 월 보기 색 — iOS 캘린더 "Details" 방식
+   ------------------------------------------------------------
+   배치(크기·간격): src/styles/widgets/calendar.css "6-A. 월 보기 배치"
+   짝 파일: src/components/widgets/calendar/MonthCalendar.tsx
+
+   - 날짜 칸: 카드 배경/테두리/그림자/블러를 모두 지워 평평하게 둔다.
+     위 6번 섹션의 칸 배경 규칙(유리 그라데이션, Pastel 전용 배경)은
+     이 블록이 덮어쓴다.
+   - 주 구분선: 주 행 위쪽에 1px 선(inset box-shadow라 높이를 늘리지 않음).
+   - 날짜 숫자 원 (Apple 캘린더와 같은 규칙):
+       오늘          → 숫자만 강조색(primary), 원 없음
+       선택한 날      → 글자색으로 채운 원 + 배경색 숫자
+       오늘 + 선택    → 강조색으로 채운 원 + 흰 숫자
+     예전의 "칸 안쪽 2px 윤곽선(outline)"은 칸이 평평해지면서 필요 없어 지운다.
+   - 일정 칩/막대: 일정 색(--event-color)으로 평평하게 칠한다. 두꺼운 그림자와
+     filter(saturate/brightness)를 빼서 글자가 또렷하게 읽히도록 한다.
+   - "+N": 칩 배경 없이 보조 글자색만.
+   :not(#gd-month-v2)는 우선순위 보정(ID 1개)이며 실제 id와 무관하다.
+   숫자 색에 !important를 쓰는 이유: Mac Core는 위젯 안 모든 span 글자색을
+   !important로 정한다(themes/mac-core.css ".glass-card :where(p, span …)").
+   ============================================================ */
+
+.calendar-month-week-row > .calendar-month-day-cell:not(#gd-month-v2) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.calendar-month-week-row:not(#gd-month-v2) {
+  box-shadow: inset 0 1px 0 hsl(var(--foreground) / 0.1);
+}
+
+.calendar-month-day-cell .calendar-month-day-number:not(#gd-month-v2) {
+  background: transparent !important;
+  color: hsl(var(--foreground) / var(--gd-label-primary)) !important;
+}
+
+.calendar-month-day-cell.is-today .calendar-month-day-number:not(#gd-month-v2) {
+  color: hsl(var(--primary)) !important;
+  font-weight: 800;
+}
+
+.calendar-month-day-cell.is-selected .calendar-month-day-number:not(#gd-month-v2) {
+  background: hsl(var(--foreground) / 0.88) !important;
+  color: hsl(var(--background)) !important;
+}
+
+.calendar-month-day-cell.is-today.is-selected .calendar-month-day-number:not(#gd-month-v2) {
+  background: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground, 0 0% 100%)) !important;
+}
+
+.calendar-month-week-row :is(.calendar-month-single-chip, .calendar-range-chip):not(#gd-month-v2) {
+  background: var(--event-color, #bfd8ff) !important;
+  color: hsl(230 28% 18% / 0.9) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+.calendar-month-week-row :is(.calendar-month-single-chip, .calendar-range-chip):not(#gd-month-v2):hover {
+  background: color-mix(in srgb, var(--event-color, #bfd8ff) 84%, #000 16%) !important;
+}
+
+.calendar-month-single-events .calendar-month-more-chip:not(#gd-month-v2) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: hsl(var(--foreground) / var(--gd-label-secondary)) !important;
+}
+
+/* — Pixel Desk 테마 전용 — */
+
+/* Pixel Desk: 구분선은 Win95 회색, 오늘은 남색 글자, 선택은 남색 사각(모서리 0) */
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"])
+  .calendar-month-week-row:not(#gd-month-v2) {
+  box-shadow: inset 0 1px 0 #808080;
+}
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"])
+  .calendar-month-day-cell.is-today .calendar-month-day-number:not(#gd-month-v2) {
+  color: #000080 !important;
+}
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"])
+  .calendar-month-day-cell.is-selected .calendar-month-day-number:not(#gd-month-v2) {
+  background: #000080 !important;
+  color: #ffffff !important;
+}
+
+/* — 모든 테마 공통 — */
+
 
 /* ============================================================
    7. "+N개 더" 목록

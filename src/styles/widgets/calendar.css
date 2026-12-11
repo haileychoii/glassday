@@ -1646,41 +1646,14 @@ body.theme-pixel-desk .calendar-range-chip {
    Month view — today / selected / narrow mode / agenda
    짝 파일: src/components/widgets/calendar/MonthCalendar.tsx
    (파일 상단 주석의 "좁은 화면 모드" 설명과 같은 구조)
-   1) 오늘 / 선택한 날 강조 (모든 폭, 모든 테마)
-   예전 규칙은 border-color만 살짝 바꿔서, 테마의 두꺼운 3D 테두리나 유리 테두리에
-   묻혀 12/10(오늘)이 전혀 구분되지 않았다.
-   - 오늘   : 날짜 숫자(.calendar-month-day-number)를 primary 색으로 채운 작은 사각형.
-   모서리는 --gd-radius-control을 따르므로 Pixel Desk는 0(각진 사각),
-   나머지 테마는 둥글게 나온다.
-   - 선택일 : 칸 안쪽에 2px primary 윤곽선(outline). box-shadow를 쓰는 테마 효과와
-   겹치지 않도록 outline을 쓴다.
-   :not(#gd-month-guard)는 위쪽 여러 겹의 !important 규칙을 이기기 위한
-   우선순위 보정(ID 1개)이며 실제 id와 무관하다.
+   1) 날짜 숫자 원의 기본 모양(가운데 정렬). 크기·모서리는 "6-A. 월 보기 배치"가,
+      오늘/선택한 날 색은 themes/widgets/calendar.css "6-A. 월 보기 색"이 정한다.
  */
 
 .calendar-month-day-cell .calendar-month-day-number {
-  min-width: 1.6em;
-  height: 1.6em;
   display: inline-grid;
   place-items: center;
-  border-radius: var(--gd-radius-control);
 }
-
-.calendar-month-day-cell.is-today:not(#gd-month-guard) .calendar-month-day-number {
-  font-weight: 800;
-}
-
-/* — Pixel Desk 테마 전용 — */
-
-/* Pixel Desk는 primary 대신 Win95 타이틀바 남색(#000080)과 흰 글자를 쓴다.
-   (themes/pixel.css의 위젯 타이틀바와 같은 색) */
-
-:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"])
-  .calendar-month-day-cell.is-today:not(#gd-month-guard) .calendar-month-day-number {
-  border-radius: 0;
-}
-
-/* — 모든 테마 공통 — */
 
 /* 2) 넓은 화면 기본값: 색 점과 agenda 목록은 숨긴다(칩/막대 그리드를 그대로 사용). */
 
@@ -2020,6 +1993,184 @@ body.theme-pixel-desk .calendar-range-chip {
    적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
    앞으로 옮기면 화면이 달라질 수 있다. */
 
+/* ============================================================
+   6-A. 월 보기 배치 — iOS 캘린더 "Details" 방식 (넓은 화면)
+   ------------------------------------------------------------
+   짝 파일: src/components/widgets/calendar/MonthCalendar.tsx
+            (MAX_EVENT_LINES / MAX_RANGE_LANES 줄 예산과 같은 숫자를 쓴다)
+   색:     src/styles/themes/widgets/calendar.css "6-A" 섹션
+           (주 구분선, 오늘/선택일 숫자 원, 일정 칩 색)
+
+   예전 구조의 문제:
+   - 칸마다 카드(배경+테두리+간격)를 둬서 화면이 바둑판처럼 복잡했다.
+   - 기간 막대 층(.calendar-month-range-layer)의 top을 clamp(19px, 4.2cqw, 24px)
+     같은 "어림값"으로 정해서, 날짜 숫자 높이·칸 여백과 맞지 않았다.
+     그래서 막대가 날짜 숫자 바로 옆/위로 올라가 보였다.
+   - 하루 일정 칩의 margin-top도 다른 어림값(lane 높이 + 2px)이라 막대와 어긋났다.
+
+   새 구조 (Apple 캘린더 월 보기와 같은 원리):
+   - 칸은 배경 없이 평평하게 두고, 주(행) 위쪽에만 얇은 구분선을 긋는다.
+   - 한 칸 = [날짜 숫자 원] + [일정 줄 × 최대 3].
+   - 막대 층의 top과 칩의 시작 위치를 "같은 토큰"으로 계산한다:
+       막대 top      = 칸 위 여백 + 숫자 높이 + 숫자 아래 간격
+       칩 margin-top = (그 주의 막대 줄 수) × (줄 높이 + 줄 간격)
+     → 막대와 칩이 항상 같은 줄 격자 위에 놓인다.
+   - 막대에도 제목을 보여 준다(시작 칸 또는 주의 첫 칸에서만).
+
+   :not(#gd-month-v2)는 위쪽에 쌓여 있는 옛 !important 규칙을 이기기 위한
+   우선순위 보정(ID 1개)이며 실제 id와 무관하다. 바로 아래 "좁은 화면 모드"
+   블록(:not(#gd-month-guard), 더 뒤에 있음)이 520px 이하에서 이 블록을 이긴다.
+   ============================================================ */
+
+.calendar-widget-card {
+  /* 월 보기 줄 격자 토큰 (모두 4pt 격자; 줄 간격만 2px 반 칸) */
+  --gd-calendar-month-pad: var(--gd-sp-1);          /* 칸 안쪽 위/좌우 여백 4px */
+  --gd-calendar-month-number: 24px;                  /* 날짜 숫자 원 지름 */
+  --gd-calendar-month-number-gap: var(--gd-sp-1);   /* 숫자 원 ↔ 첫 일정 줄 4px */
+  --gd-calendar-month-line: 16px;                    /* 일정 줄 하나(막대/칩) 높이 */
+  --gd-calendar-month-line-gap: var(--gd-sp-half);  /* 일정 줄 사이 2px */
+  --gd-calendar-event-radius: 4px;                   /* 막대/칩 모서리 (Pixel Desk는 0) */
+}
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"]) .calendar-widget-card {
+  --gd-calendar-event-radius: 0px;
+}
+
+/* 요일 머리줄: 칸 사이 간격 없음(아래 주 행과 같은 7열 격자). */
+.calendar-month-weekdays:not(#gd-month-v2) {
+  gap: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* 주 목록: 행 사이 간격 0 — 구분선(테마 파일)이 행을 나눈다. */
+.calendar-month-weeks:not(#gd-month-v2) {
+  gap: 0 !important;
+}
+
+/* 주 행: 열 간격 0, 높이 = 숫자 + 일정 3줄이 딱 들어가는 최소 높이.
+   남는 높이는 flex로 나눠 가진다(행이 많아도 위젯이 짧으면 스크롤). */
+.calendar-month-week-row:not(#gd-month-v2) {
+  gap: 0 !important;
+  /* 구분선이 직선으로 보이도록 공통 inset-card 모서리 규칙(corner-radius.css)을 끈다. */
+  border-radius: 0 !important;
+  --gd-calendar-month-row-fit: calc(
+    var(--gd-calendar-month-pad) * 2 + var(--gd-calendar-month-number) +
+      var(--gd-calendar-month-number-gap) +
+      3 * (var(--gd-calendar-month-line) + var(--gd-calendar-month-line-gap))
+  );
+  flex: 1 0 var(--gd-calendar-month-row-fit) !important;
+  min-height: var(--gd-calendar-month-row-fit) !important;
+}
+
+/* 날짜 칸: 카드가 아니라 평평한 클릭 영역. 배경/테두리는 테마 파일에서 지운다. */
+.calendar-month-week-row > .calendar-month-day-cell:not(#gd-month-v2) {
+  min-height: 0 !important;
+  height: 100% !important;
+  padding: var(--gd-calendar-month-pad) var(--gd-sp-half) !important;
+  border-radius: 0 !important;
+}
+
+/* 날짜 숫자 줄: 가운데 정렬(iOS 월 보기와 같음). */
+.calendar-month-day-cell .calendar-month-day-top:not(#gd-month-v2) {
+  height: var(--gd-calendar-month-number) !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  font-size: var(--gd-widget-text-caption) !important;
+}
+
+/* 날짜 숫자 원: 오늘/선택일이면 테마 파일이 원을 칠한다. */
+.calendar-month-day-cell .calendar-month-day-number:not(#gd-month-v2) {
+  width: var(--gd-calendar-month-number);
+  min-width: var(--gd-calendar-month-number);
+  height: var(--gd-calendar-month-number);
+  margin: 0;
+  border-radius: var(--gd-radius-circle);
+  font-size: var(--gd-widget-text-meta);
+  font-weight: var(--gd-weight-semibold, 600);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 기간 막대 층: 숫자 원 바로 아래, 하루 칩과 같은 줄 격자에서 시작한다. */
+.calendar-month-week-row > .calendar-month-range-layer:not(#gd-month-v2) {
+  top: calc(
+    var(--gd-calendar-month-pad) + var(--gd-calendar-month-number) +
+      var(--gd-calendar-month-number-gap)
+  ) !important;
+  grid-auto-rows: var(--gd-calendar-month-line) !important;
+  gap: var(--gd-calendar-month-line-gap) 0 !important;
+}
+
+/* 기간 막대: 하루 칩과 같은 높이·글자 크기, 제목이 보인다.
+   이어지는 칸 사이에는 끊김이 없고, 시작/끝 칸에서만 2px 들여 쓰고 둥글린다. */
+.calendar-month-range-layer .calendar-range-chip:not(#gd-month-v2) {
+  height: var(--gd-calendar-month-line) !important;
+  min-height: var(--gd-calendar-month-line) !important;
+  max-height: var(--gd-calendar-month-line) !important;
+  margin: 0 !important;
+  padding: 0 var(--gd-sp-1) !important;
+  font-size: var(--gd-widget-text-caption) !important;
+  font-weight: var(--gd-weight-semibold, 600) !important;
+  line-height: var(--gd-calendar-month-line) !important;
+  text-align: left !important;
+  opacity: 1 !important;
+  transform: none !important;
+  border-radius: 0 !important;
+}
+
+.calendar-month-range-layer .calendar-range-chip.is-start:not(#gd-month-v2) {
+  margin-left: var(--gd-sp-half) !important;
+  border-top-left-radius: var(--gd-calendar-event-radius) !important;
+  border-bottom-left-radius: var(--gd-calendar-event-radius) !important;
+}
+
+.calendar-month-range-layer .calendar-range-chip.is-end:not(#gd-month-v2) {
+  margin-right: var(--gd-sp-half) !important;
+  border-top-right-radius: var(--gd-calendar-event-radius) !important;
+  border-bottom-right-radius: var(--gd-calendar-event-radius) !important;
+}
+
+/* hover 때 막대가 커지던 옛 동작(높이 9→15px)은 줄 격자를 흔들어서 끈다. */
+.calendar-month-range-layer .calendar-range-chip:not(#gd-month-v2):hover {
+  height: var(--gd-calendar-month-line) !important;
+  min-height: var(--gd-calendar-month-line) !important;
+  max-height: var(--gd-calendar-month-line) !important;
+  font-size: var(--gd-widget-text-caption) !important;
+  line-height: var(--gd-calendar-month-line) !important;
+}
+
+/* 하루 일정 칩 목록: 그 주 막대 줄 수만큼 아래에서 시작한다
+   (--range-lanes는 MonthCalendar.tsx가 주 행 style로 넘겨 준다). */
+.calendar-month-day-cell .calendar-month-single-events:not(#gd-month-v2) {
+  margin-top: calc(
+    var(--gd-calendar-month-number-gap) +
+      var(--range-lanes, 0) *
+      (var(--gd-calendar-month-line) + var(--gd-calendar-month-line-gap))
+  ) !important;
+  display: grid !important;
+  grid-auto-rows: var(--gd-calendar-month-line) !important;
+  gap: var(--gd-calendar-month-line-gap) !important;
+}
+
+/* 하루 일정 칩 / "+N" 버튼: 한 줄, 넘치면 말줄임(…). */
+.calendar-month-single-events :is(.calendar-month-single-chip, .calendar-month-more-chip):not(#gd-month-v2) {
+  height: var(--gd-calendar-month-line) !important;
+  min-height: var(--gd-calendar-month-line) !important;
+  line-height: var(--gd-calendar-month-line) !important;
+  padding: 0 var(--gd-sp-1) !important;
+  font-size: var(--gd-widget-text-caption) !important;
+  font-weight: var(--gd-weight-semibold, 600) !important;
+  border-radius: var(--gd-calendar-event-radius) !important;
+  transform: none !important;
+}
+
+/* "+N"은 칩이 아니라 보조 글자(iOS의 "2 more"와 같은 역할). */
+.calendar-month-single-events .calendar-month-more-chip:not(#gd-month-v2) {
+  width: fit-content !important;
+  padding: 0 var(--gd-sp-1) !important;
+}
+
+/* ※ 이 블록 아래부터는 기존 "좁은 화면 모드"(520px 이하) 규칙이 이어진다. */
+
 /* 3) 좁은 화면 모드 (위젯 폭 520px 이하 = 모바일 홈, 모바일 전체 화면, 좁은 노트북 위젯)
       - 칸 안의 칩(.calendar-month-single-events)과 기간 막대 층(.calendar-month-range-layer)을
         숨기고 색 점만 보여 준다 → 칸 아래에서 칩/+N이 잘리던 문제 해소.
@@ -2056,6 +2207,9 @@ body.theme-pixel-desk .calendar-range-chip {
   }
 
   .calendar-view-body.is-month-view .calendar-month-week-row:not(#gd-month-guard) {
+    /* 넓은 화면용 "숫자 + 일정 3줄" 최소 높이(6-A 블록의 flex-basis)를 풀어서
+       좁은 화면에서는 숫자 + 색 점 높이만큼만 차지하게 한다. */
+    flex: 0 0 auto !important;
     min-height: 0 !important;
     height: auto !important;
     grid-template-rows: auto !important;
