@@ -46,48 +46,5 @@
   font-size: var(--gd-widget-text-caption) !important;
 }
 
-/* CalendarWidget.tsx day list: keep the company/action title readable in one
-   line, with its time below. The list owns overflow, not the event button. */
-.app-shell-surface.is-laptop .calendar-widget-card .calendar-current-label {
-  font-size: var(--gd-widget-text-caption) !important;
-  margin-top: 0 !important;
-}
-
-.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-list {
-  gap: var(--gd-sp-1);
-}
-
-.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-item {
-  padding: var(--gd-sp-1) var(--gd-sp-2) !important;
-  min-height: 40px !important;
-  overflow: hidden;
-}
-
-.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-item > div,
-.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-item > div > div:first-child {
-  min-width: 0;
-}
-
-.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-title {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: var(--gd-widget-text-caption) !important;
-  line-height: 1.2;
-  font-weight: 700 !important;
-}
-
-.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-time,
-.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-location {
-  margin-top: 1px;
-  font-size: var(--gd-widget-text-caption) !important;
-  line-height: 1.2;
-  font-weight: 500 !important;
-}
-
-.app-shell-surface.is-laptop .calendar-widget-card .calendar-career-badge {
-  flex: 0 0 auto;
-  padding: 1px var(--gd-sp-1);
-  font-size: var(--gd-widget-text-caption) !important;
-}
+/* Calendar 위젯의 노트북 모드 규칙은 widgets/calendar.css 끝 "노트북 모드" 절로 옮겼다
+   (위젯 고유 클래스는 그 위젯 파일에 둔다는 규칙). */

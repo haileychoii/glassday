@@ -2426,3 +2426,59 @@ body.theme-pixel-desk .calendar-range-chip {
     font-size: var(--gd-widget-text-caption);
   }
 }
+
+/* ---------------------------------------------------------
+   노트북 모드 (.app-shell-surface.is-laptop) — 일(Day) 목록을 촘촘하게
+   ---------------------------------------------------------
+   예전에는 widget-frame/laptop-density.css 에 있었다. 그 파일은 모든 위젯 공통 규칙
+   (본문 버튼·입력칸 크기)만 두고, Calendar 고유 클래스는 여기로 옮겼다.
+   연결: 노트북 모드 전환 = app/layout-modes.css 와 DashboardGrid.tsx,
+         글자 크기 토큰 = foundation/layout-tokens.css "9-1. 노트북 모드",
+         화면 = components/widgets/calendar/CalendarWidget.tsx.
+   선택자 우선순위가 높고(.app-shell-surface.is-laptop .calendar-widget-card …) 대부분 !important
+   라서, 파일을 앞으로 옮겨도 결과는 같다 (노트북 모드 computed style 비교로 확인). */
+/* CalendarWidget.tsx day list: keep the company/action title readable in one
+   line, with its time below. The list owns overflow, not the event button. */
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-current-label {
+  font-size: var(--gd-widget-text-caption) !important;
+  margin-top: 0 !important;
+}
+
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-list {
+  gap: var(--gd-sp-1);
+}
+
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-item {
+  padding: var(--gd-sp-1) var(--gd-sp-2) !important;
+  min-height: 40px !important;
+  overflow: hidden;
+}
+
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-item > div,
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-item > div > div:first-child {
+  min-width: 0;
+}
+
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--gd-widget-text-caption) !important;
+  line-height: 1.2;
+  font-weight: 700 !important;
+}
+
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-time,
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-location {
+  margin-top: 1px;
+  font-size: var(--gd-widget-text-caption) !important;
+  line-height: 1.2;
+  font-weight: 500 !important;
+}
+
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-career-badge {
+  flex: 0 0 auto;
+  padding: 1px var(--gd-sp-1);
+  font-size: var(--gd-widget-text-caption) !important;
+}
