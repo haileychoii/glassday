@@ -161,20 +161,27 @@
   border-radius: var(--gd-radius-card) !important;
 }
 
-/* 작은 색 표시: 일정 색 막대(.today-focus-color), 과목 색 점, 진행 막대(.study10-progress) 처럼
-   글자 대신 "색"으로 정보를 주는 작은 요소. 반지름 단계에서 pill(양 끝 완전히 둥금)을 쓴다.
-   - 클래스 이름 끝이 -color, -dot, -mark, -progress 인 span/div/i 에만 적용한다
-     (버튼·입력칸은 아래 컨트롤 규칙 12px 이 맡는다).
-   - 정사각형 점은 pill 값이면 원이 되고, 가는 막대는 양 끝이 둥근 캡슐이 된다.
-   - Pixel Desk 는 pill 토큰이 0 이라 그대로 각진다.
-   예전에는 이 이름들이 어느 단계에도 속하지 않아 radius 0 으로 남아 있었다. */
+/* 작은 색 표시: 글자 대신 "색"으로 정보를 주는 작은 요소.
+   예전에는 이 이름들이 어느 반지름 단계에도 속하지 않아 radius 0(각진 사각)으로 남았다.
+   - 점·표시·진행 막대(-dot, -mark, -progress): pill(양 끝 완전히 둥금).
+     정사각형 점은 원이 되고, 가로 진행 막대는 양 끝이 둥근 캡슐이 된다.
+   - 세로 색 막대(-color: .memo-note-color-dot 처럼 이름은 dot이어도 9×34px 막대인 것 포함,
+     .today-focus-color): pill로 두면 가는 타원(캡슐)처럼 보여서, 모서리만 살짝 둥근
+     사각형(4px)으로 둔다. min(4px, control 반경)이라 Pixel Desk(control=0)는 각진 채 유지.
+   - span/div/i 에만 적용한다(버튼·입력칸은 아래 컨트롤 규칙 12px 이 맡는다). */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window, .diary-workspace)
   :is(
-    [class$="-color"], [class*="-color "], [class$="-dot"], [class*="-dot "],
+    [class$="-dot"], [class*="-dot "],
     [class$="-mark"], [class*="-mark "], [class$="-progress"], [class*="-progress "]
   ):is(span, div, i) {
   border-radius: var(--gd-radius-pill);
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window, .diary-workspace)
+  :is([class$="-color"], [class*="-color "], .memo-note-color-dot):is(span, div, i) {
+  border-radius: min(4px, var(--gd-radius-control));
 }
 
 /* Controls inside any widget share one radius, including Calendar's date
@@ -340,6 +347,28 @@
   :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
     textarea, select, button, .career-job-image-add) {
   border-radius: var(--gd-radius-control) !important;
+}
+
+/* 캘린더 시간표 칸은 "컨트롤"이 아니라 격자다.
+   주간 보기의 날짜 머리칸(.calendar-week-day-header)과 날짜 열(.calendar-week-day-column)은
+   클릭할 수 있게 <button>으로 만들어져 있어서 바로 위 컨트롤 규칙(12px)을 받았고,
+   그래서 열 위아래가 카드처럼 둥글게 보였다. 격자 칸은 모서리 0.
+   일정 블록(시간 일정, 기간 막대, +N 막대)은 Apple 캘린더처럼 살짝만 둥글린다:
+   min(6px, control 반경) — Pixel Desk(control=0)는 각진 채 유지.
+   바로 위 "Portal forms" 규칙(모든 button 에 control 반경 !important)과 inset-card 규칙
+   (-header/-column 이름에 card 반경 !important)을 이겨야 해서 :not(#gd-cal-grid)로
+   우선순위를 올린다(ID 1개 보정, 실제 id와 무관).
+   짝 파일: src/components/widgets/calendar/WeekTimeline.tsx */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window, .calendar-full-view-layer)
+  :is(.calendar-week-day-header, .calendar-week-day-column):not(#gd-cal-grid) {
+  border-radius: 0 !important;
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window, .calendar-full-view-layer)
+  :is(.calendar-week-event, .calendar-week-range-bar, .calendar-week-more-bar):not(#gd-cal-grid) {
+  border-radius: min(6px, var(--gd-radius-control)) !important;
 }
 
 /* Settings surfaces use these shared roles instead of local/theme radii.
