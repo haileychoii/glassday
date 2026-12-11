@@ -118,7 +118,7 @@ export const DailyJournalWidget = () => {
 
   /** 클립 입력 */
   const [clipText, setClipText] = useState("");
-  const [clipTag, setClipTag] = useState("#자소서소재");
+  const [clipTag, setClipTag] = useState("#cover-letter");
 
   /** 삭제 확인 중인 체크리스트 항목 */
   const [pendingDeleteTaskId, setPendingDeleteTaskId] =
@@ -324,7 +324,7 @@ export const DailyJournalWidget = () => {
     <div className="journal-task-list">
       {tasks.length === 0 ? (
         <div className="journal-empty-box">
-          아직 체크리스트가 비어 있어.
+          The checklist is empty.
         </div>
       ) : (
         tasks.map((task) => {
@@ -476,7 +476,7 @@ export const DailyJournalWidget = () => {
             {progress}% · Tasks{" "}
             {doneTaskCount}/{entry.todayTasks.length}
             {" · "}
-            {summaryOpen ? "접기 −" : "펼치기 +"}
+            {summaryOpen ? "Collapse −" : "Expand +"}
           </span>
         </button>
 
@@ -590,7 +590,7 @@ export const DailyJournalWidget = () => {
             <div className="journal-add-row">
               <input
                 value={newTaskText}
-                placeholder="오늘 할 일"
+                placeholder="Today's tasks"
                 onChange={(event) =>
                   setNewTaskText(event.target.value)
                 }
@@ -633,7 +633,7 @@ export const DailyJournalWidget = () => {
             <div className="journal-add-row">
               <input
                 value={newTomorrowTaskText}
-                placeholder="내일 할 일"
+                placeholder="Tomorrow's tasks"
                 onChange={(event) =>
                   setNewTomorrowTaskText(event.target.value)
                 }
@@ -711,7 +711,7 @@ export const DailyJournalWidget = () => {
 
             <textarea
               value={entry.workLog}
-              placeholder="오늘 한 업무 / 회사에서 처리한 일"
+              placeholder="What you worked on today"
               onChange={(event) =>
                 updateEntry({
                   workLog: event.target.value,
@@ -723,19 +723,19 @@ export const DailyJournalWidget = () => {
               <button
                 type="button"
                 onClick={() =>
-                  applyTagToField("workLog", "#업무")
+                  applyTagToField("workLog", "#work")
                 }
               >
-                #업무
+                #work
               </button>
 
               <button
                 type="button"
                 onClick={() =>
-                  applyTagToField("workLog", "#성과")
+                  applyTagToField("workLog", "#result")
                 }
               >
-                #성과
+                #result
               </button>
             </div>
           </section>
@@ -753,7 +753,7 @@ export const DailyJournalWidget = () => {
 
             <textarea
               value={entry.learned}
-              placeholder="오늘 배운 것 / 공부하면서 알게 된 것"
+              placeholder="What you learned today"
               onChange={(event) =>
                 updateEntry({
                   learned: event.target.value,
@@ -765,19 +765,19 @@ export const DailyJournalWidget = () => {
               <button
                 type="button"
                 onClick={() =>
-                  applyTagToField("learned", "#공부")
+                  applyTagToField("learned", "#study")
                 }
               >
-                #공부
+                #study
               </button>
 
               <button
                 type="button"
                 onClick={() =>
-                  applyTagToField("learned", "#개념")
+                  applyTagToField("learned", "#concept")
                 }
               >
-                #개념
+                #concept
               </button>
             </div>
           </section>
@@ -795,7 +795,7 @@ export const DailyJournalWidget = () => {
 
             <textarea
               value={entry.careerMaterial}
-              placeholder="자소서 소재 / 면접 답변으로 쓸 만한 경험"
+              placeholder="Experiences worth using in a cover letter or interview"
               onChange={(event) =>
                 updateEntry({
                   careerMaterial: event.target.value,
@@ -809,11 +809,11 @@ export const DailyJournalWidget = () => {
                 onClick={() =>
                   applyTagToField(
                     "careerMaterial",
-                    "#자소서소재"
+                    "#cover-letter"
                   )
                 }
               >
-                #자소서소재
+                #cover-letter
               </button>
 
               <button
@@ -821,11 +821,11 @@ export const DailyJournalWidget = () => {
                 onClick={() =>
                   applyTagToField(
                     "careerMaterial",
-                    "#면접소재"
+                    "#interview"
                   )
                 }
               >
-                #면접소재
+                #interview
               </button>
             </div>
           </section>
@@ -844,7 +844,7 @@ export const DailyJournalWidget = () => {
             <div className="journal-clip-row">
               <input
                 value={clipTag}
-                placeholder="#자소서소재"
+                placeholder="#cover-letter"
                 onChange={(event) =>
                   setClipTag(event.target.value)
                 }
@@ -860,7 +860,7 @@ export const DailyJournalWidget = () => {
 
             <textarea
               value={clipText}
-              placeholder="모아둘 문장이나 소재를 적고 태그로 저장"
+              placeholder="Write a sentence or idea to keep and save it with a tag"
               onChange={(event) =>
                 setClipText(event.target.value)
               }
@@ -869,7 +869,7 @@ export const DailyJournalWidget = () => {
             <div className="journal-clip-list">
               {entry.clips.length === 0 ? (
                 <div className="journal-empty-box">
-                  아직 저장한 클립이 없어.
+                  No saved clips yet.
                 </div>
               ) : (
                 entry.clips.map(
@@ -912,7 +912,7 @@ export const DailyJournalWidget = () => {
 
             <textarea
               value={entry.reflection}
-              placeholder="오늘의 한 줄 회고"
+              placeholder="One line about today"
               onChange={(event) =>
                 updateEntry({
                   reflection: event.target.value,
@@ -926,11 +926,11 @@ export const DailyJournalWidget = () => {
                 onClick={() =>
                   applyTagToField(
                     "reflection",
-                    "#회고"
+                    "#reflection"
                   )
                 }
               >
-                #회고
+                #reflection
               </button>
             </div>
           </section>

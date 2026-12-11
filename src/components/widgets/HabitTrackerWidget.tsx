@@ -159,14 +159,14 @@ export const HabitTrackerWidget = () => {
   return (
     <GlassCard
       title="Habit Tracker"
-      subtitle={habits.length ? `오늘 ${completedCount}/${habits.length} 완료` : "오늘의 습관"}
+      subtitle={habits.length ? `Today ${completedCount}/${habits.length} done` : "Today's habits"}
       icon={<ListChecks className="h-4 w-4" />}
       className="habit-tracker-widget"
       actions={(
         <button
           type="button"
           className="habit-tracker__add-toggle widget-header-add-action"
-          aria-label={showForm ? "습관 추가 닫기" : "습관 추가"}
+          aria-label={showForm ? "Close add habit" : "Add habit"}
           aria-expanded={showForm}
           onClick={() => setShowForm((open) => !open)}
         >
@@ -177,13 +177,13 @@ export const HabitTrackerWidget = () => {
       <div className="habit-tracker__content">
         <div className="habit-tracker__progress">
           <div className="habit-tracker__progress-copy">
-            <span>오늘의 진행률</span>
+            <span>Today's progress</span>
             <strong>{progress}%</strong>
           </div>
           <div
             className="habit-tracker__progress-track"
             role="progressbar"
-            aria-label="오늘의 습관 진행률"
+            aria-label="Today's habit progress"
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={progress}
@@ -195,17 +195,17 @@ export const HabitTrackerWidget = () => {
         {showForm && (
           <form className="habit-tracker__form" onSubmit={addHabit}>
             <label className="sr-only" htmlFor="habit-tracker-new-name">
-              새 습관 이름
+              New habit name
             </label>
             <input
               id="habit-tracker-new-name"
               maxLength={24}
-              placeholder="예: 10분 산책하기"
+              placeholder="e.g. Walk for 10 minutes"
               value={name}
               onChange={(event) => setName(event.target.value)}
             />
             <button type="submit" disabled={!name.trim()}>
-              추가
+              Add
             </button>
           </form>
         )}
@@ -221,7 +221,7 @@ export const HabitTrackerWidget = () => {
                   <button
                     type="button"
                     className={`habit-tracker__check${isComplete ? " is-complete" : ""}`}
-                    aria-label={`${habit.name} ${isComplete ? "완료 취소" : "완료"}`}
+                    aria-label={`${habit.name} ${isComplete ? "mark not done" : "mark done"}`}
                     aria-pressed={isComplete}
                     onClick={() => toggleHabitDate(habit.id, today)}
                   >
@@ -230,14 +230,14 @@ export const HabitTrackerWidget = () => {
                   <span className={`habit-tracker__name${isComplete ? " is-complete" : ""}`}>
                     {habit.name}
                   </span>
-                  <span className="habit-tracker__streak" aria-label={`연속 ${streak}일`}>
+                  <span className="habit-tracker__streak" aria-label={`${streak}-day streak`}>
                     <Flame size={14} aria-hidden="true" />
                     {streak}
                   </span>
                   <button
                     type="button"
                     className="habit-tracker__remove"
-                    aria-label={`${habit.name} 삭제`}
+                    aria-label={`Delete ${habit.name}`}
                     onClick={() => removeHabit(habit.id)}
                   >
                     <Trash2 size={15} aria-hidden="true" />
@@ -248,18 +248,18 @@ export const HabitTrackerWidget = () => {
           </ul>
         ) : (
           <div className="habit-tracker__empty">
-            <span>작은 습관부터 꾸준히 쌓아봐요.</span>
+            <span>Build up small habits, one day at a time.</span>
             <button type="button" onClick={() => setShowForm(true)}>
-              <Plus size={15} aria-hidden="true" /> 첫 습관 추가
+              <Plus size={15} aria-hidden="true" /> Add your first habit
             </button>
           </div>
         )}
       </div>
 
-      <div className="habit-tracker__mobile" role="region" aria-label="주간 습관 기록">
+      <div className="habit-tracker__mobile" role="region" aria-label="Weekly habit log">
         <div className="habit-tracker__mobile-summary">
           <div>
-            <span>오늘의 달성</span>
+            <span>Done today</span>
             <strong>{completedCount}<small> / {habits.length}</small></strong>
           </div>
           <strong className="habit-tracker__mobile-percent">{progress}%</strong>
@@ -271,29 +271,29 @@ export const HabitTrackerWidget = () => {
         {showForm && (
           <form className="habit-tracker__form habit-tracker__mobile-form" onSubmit={addHabit}>
             <label className="sr-only" htmlFor="habit-tracker-mobile-new-name">
-              새 습관 이름
+              New habit name
             </label>
             <input
               id="habit-tracker-mobile-new-name"
               maxLength={24}
-              placeholder="새 습관 이름"
+              placeholder="New habit name"
               value={name}
               onChange={(event) => setName(event.target.value)}
             />
-            <button type="submit" disabled={!name.trim()}>추가</button>
+            <button type="submit" disabled={!name.trim()}>Add</button>
           </form>
         )}
 
         {habits.length ? (
           <>
             <div className="habit-tracker__week-heading">
-              <span>이번 주</span>
+              <span>This week</span>
               <span>{weekDates[0].getMonth() + 1}.{weekDates[0].getDate()} – {weekDates[6].getMonth() + 1}.{weekDates[6].getDate()}</span>
             </div>
             <div className="habit-tracker__week-labels" aria-hidden="true">
               {weekDates.map((day) => (
                 <span key={getDateKey(day)}>
-                  {new Intl.DateTimeFormat("ko-KR", { weekday: "short" }).format(day)}
+                  {new Intl.DateTimeFormat("en-US", { weekday: "short" }).format(day)}
                 </span>
               ))}
             </div>
@@ -319,12 +319,12 @@ export const HabitTrackerWidget = () => {
                       </span>
                       <strong className="habit-tracker__mobile-name">{habit.name}</strong>
                       <span className="habit-tracker__mobile-streak">
-                        <Flame size={13} aria-hidden="true" /> {streak}일
+                        <Flame size={13} aria-hidden="true" /> {streak}d
                       </span>
                       <button
                         type="button"
                         className="habit-tracker__edit-toggle"
-                        aria-label={`${habit.name} 이름 편집`}
+                        aria-label={`Edit ${habit.name}`}
                         onClick={() => startEditingHabit(habit)}
                       >
                         <Pencil size={14} aria-hidden="true" />
@@ -333,16 +333,16 @@ export const HabitTrackerWidget = () => {
                         type="button"
                         className="habit-tracker__history-toggle"
                         aria-expanded={expanded}
-                        aria-label={`${habit.name} ${expanded ? "28일 기록 접기" : "28일 기록 보기"}`}
+                        aria-label={`${habit.name} ${expanded ? "hide 28-day history" : "show 28-day history"}`}
                         onClick={() => setExpandedHabitId(expanded ? null : habit.id)}
                       >
-                        {expanded ? "주간" : "기록"}
+                        {expanded ? "Week" : "History"}
                       </button>
                     </div>
                     {editing && (
                       <div className="habit-tracker__edit-form">
                         <label className="sr-only" htmlFor={`habit-tracker-edit-${habit.id}`}>
-                          {habit.name} 이름 수정
+                          Rename {habit.name}
                         </label>
                         <input
                           id={`habit-tracker-edit-${habit.id}`}
@@ -355,15 +355,15 @@ export const HabitTrackerWidget = () => {
                           }}
                         />
                         <div className="habit-tracker__edit-color-row">
-                          <span className="habit-tracker__edit-color-label">색상</span>
-                          <div className="habit-tracker__edit-colors" role="group" aria-label="습관 색상 예시">
+                          <span className="habit-tracker__edit-color-label">Color</span>
+                          <div className="habit-tracker__edit-colors" role="group" aria-label="Habit color presets">
                             {HABIT_ACCENTS.map((color, colorIndex) => (
                               <button
                                 key={color}
                                 type="button"
                                 className={editColor === color ? "is-selected" : ""}
                                 style={{ "--habit-swatch": color } as CSSProperties}
-                                aria-label={`색상 예시 ${colorIndex + 1}`}
+                                aria-label={`Color preset ${colorIndex + 1}`}
                                 aria-pressed={editColor === color}
                                 onClick={() => {
                                   setEditColor(color);
@@ -375,19 +375,19 @@ export const HabitTrackerWidget = () => {
                               <input
                                 type="color"
                                 value={editColor}
-                                aria-label="직접 색상 선택"
+                                aria-label="Pick a custom color"
                                 onChange={(event) => {
                                   setEditColor(event.target.value);
                                   updateEditingHabit({ color: event.target.value });
                                 }}
                               />
-                              <span>직접</span>
+                              <span>Custom</span>
                             </label>
                           </div>
                           <button
                             type="button"
                             className="habit-tracker__edit-close"
-                            aria-label="편집 닫기"
+                            aria-label="Close editing"
                             onClick={closeEditingHabit}
                           >
                             <X size={15} aria-hidden="true" />
@@ -400,7 +400,7 @@ export const HabitTrackerWidget = () => {
                         const date = getDateKey(day);
                         const complete = habit.completedDates.includes(date);
                         const future = date > today;
-                        const label = new Intl.DateTimeFormat("ko-KR", {
+                        const label = new Intl.DateTimeFormat("en-US", {
                           month: "long", day: "numeric", weekday: "long",
                         }).format(day);
                         return (
@@ -409,7 +409,7 @@ export const HabitTrackerWidget = () => {
                             type="button"
                             className={`habit-tracker__day${complete ? " is-complete" : ""}${date === today ? " is-today" : ""}`}
                             style={{ "--habit-accent": accent } as CSSProperties}
-                            aria-label={`${habit.name}, ${label}, ${complete ? "완료" : "미완료"}`}
+                            aria-label={`${habit.name}, ${label}, ${complete ? "done" : "not done"}`}
                             aria-pressed={complete}
                             disabled={future}
                             onClick={() => toggleHabitDate(habit.id, date)}
@@ -422,14 +422,14 @@ export const HabitTrackerWidget = () => {
                     {expanded && (
                       <div className="habit-tracker__heatmap-wrap">
                         <div className="habit-tracker__heatmap-caption">
-                          <span>최근 28일</span>
-                          <span>{monthCount}/28 완료</span>
+                          <span>Last 28 days</span>
+                          <span>{monthCount}/28 done</span>
                         </div>
                         <div className="habit-tracker__heatmap">
                           {heatmapDates.map((day) => {
                             const date = getDateKey(day);
                             const complete = habit.completedDates.includes(date);
-                            const label = new Intl.DateTimeFormat("ko-KR", {
+                            const label = new Intl.DateTimeFormat("en-US", {
                               month: "long", day: "numeric",
                             }).format(day);
                             return (
@@ -438,7 +438,7 @@ export const HabitTrackerWidget = () => {
                                 type="button"
                                 className={`habit-tracker__heatmap-cell${complete ? " is-complete" : ""}${date === today ? " is-today" : ""}`}
                                 style={{ "--habit-accent": accent } as CSSProperties}
-                                aria-label={`${habit.name}, ${label}, ${complete ? "완료" : "미완료"}`}
+                                aria-label={`${habit.name}, ${label}, ${complete ? "done" : "not done"}`}
                                 aria-pressed={complete}
                                 onClick={() => toggleHabitDate(habit.id, date)}
                               />
@@ -454,9 +454,9 @@ export const HabitTrackerWidget = () => {
           </>
         ) : (
           <div className="habit-tracker__mobile-empty">
-            <span>작은 습관을 하나씩 기록해 보세요.</span>
+            <span>Track small habits one at a time.</span>
             <button type="button" onClick={() => setShowForm(true)}>
-              <Plus size={16} aria-hidden="true" /> 습관 추가
+              <Plus size={16} aria-hidden="true" /> Add habit
             </button>
           </div>
         )}
