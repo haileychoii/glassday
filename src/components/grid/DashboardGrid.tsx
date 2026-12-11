@@ -89,6 +89,7 @@ import {
 
 import {
   defaultDashboardTabs,
+  isDiaryTabId,
 } from "../../constants/dashboardTabs";
 
 import "react-grid-layout/css/styles.css";
@@ -2356,8 +2357,12 @@ export const DashboardGrid = (
     onEditValidationChange,
   } = props;
 
-  const isDiaryWorkspace =
-    activeTab.id === "diary" || activeTab.label.trim().toLowerCase() === "diary";
+  /* Diary 화면(DiaryWorkspace)을 띄울지는 탭의 "고유 id"로만 판단한다.
+     기본 Diary 탭의 id는 저장 호환 때문에 "life"다(src/constants/dashboardTabs.ts).
+     예전에는 탭 이름이 "Diary"이기만 해도 일기장을 띄워서, 사용자가 새로 만든
+     6번째 탭(원래 빈 화면이 기본값, useDashboardTabs.ts createNewTab)도 이름에 따라
+     일기장이 되어 버렸다. 짝 코드: src/components/mobile/MobileDashboard.tsx */
+  const isDiaryWorkspace = isDiaryTabId(activeTab.id);
 
 
   useEffect(() => {

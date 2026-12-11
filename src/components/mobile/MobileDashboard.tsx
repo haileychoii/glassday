@@ -15,6 +15,7 @@ import { widgetRegistry } from "../../constants/widgets";
 
 import { WidgetSlot } from "../widgets/WidgetSlot";
 import { DiaryWorkspace } from "../widgets/DiaryWorkspace";
+import { isDiaryTabId } from "../../constants/dashboardTabs";
 
 export const MobileDashboard = ({
   activeTab,
@@ -94,7 +95,8 @@ export const MobileDashboard = ({
     setPreviewHeight(null);
   };
 
-  if (activeTab.id === "diary" || activeTab.label.trim().toLowerCase() === "diary") {
+  /* Diary 판단은 고유 id로만 (DashboardGrid.tsx 의 같은 설명 참고). */
+  if (isDiaryTabId(activeTab.id)) {
     return <DiaryWorkspace />;
   }
 
