@@ -3021,8 +3021,9 @@ body.theme-pixel-desk .career-cover-question-input {
   padding: 0 var(--gd-sp-6) 0 var(--gd-sp-2) !important;
   overflow: hidden;
   font-family: inherit;
-  /* Keep the visible label the same size as the transparent native select. */
-  font-size: 12px !important;
+  /* 보이는 상태 글자는 그 위에 투명하게 겹친 실제 <select> 와 같은 크기여야 한다.
+     위젯 글자 단계의 meta(12px, foundation/layout-tokens.css)를 쓴다. */
+  font-size: var(--gd-widget-text-meta) !important;
   font-weight: 500 !important;
   line-height: 1.2 !important;
   white-space: nowrap;
@@ -3030,17 +3031,7 @@ body.theme-pixel-desk .career-cover-question-input {
   -webkit-text-size-adjust: 100%;
 }
 
-@media (max-width: 767px) {
-  body:has(.mobile-layout)
-    .mobile-widget-slot[data-widget-id="career"]
-    .career-widget .career-status-control > .career-status-label {
-    height: auto !important;
-    min-height: 0 !important;
-    padding: 0 var(--gd-sp-6) 0 var(--gd-sp-2) !important;
-    font-size: var(--gd-widget-text-meta) !important;
-    line-height: 1.2 !important;
-  }
-}
+/* (휴대폰용으로 같은 값을 한 번 더 쓰던 규칙은 위 규칙과 값이 같아 지웠다.) */
 
 .career-widget .career-status-control > select.career-status-select {
   position: absolute;

@@ -1236,8 +1236,11 @@ body:has(.mobile-layout) .tab-action-toast {
     gap: var(--gd-sp-1) !important;
   }
 
+  /* 행 아래 보조 칩(CL 개수, 일정)만 대상. 직접 자식 span 으로 좁혀서, 상태 선택칸
+     (.career-status-control 안의 .career-status-label)은 widgets/career.css 의 규칙 하나만 따르게 한다.
+     예전에는 자손 span 전체에 걸려서, 같은 값을 휴대폰용으로 한 번 더 써서 되돌려야 했다. */
   body:has(.mobile-layout)
-    .mobile-widget-slot[data-widget-id="career"] .career-list-meta span,
+    .mobile-widget-slot[data-widget-id="career"] .career-list-meta > span,
   body:has(.mobile-layout)
     .mobile-widget-slot[data-widget-id="career"] .career-status-pill {
     min-height: 18px !important;
