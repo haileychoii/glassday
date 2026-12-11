@@ -871,11 +871,6 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
    macOS scrollbars are quiet and rounded.
 ========================================================= */
 
-:is(html, body):is([data-theme="mac-core"], .theme-mac-core) ::-webkit-scrollbar {
-  width: var(--gd-scrollbar-size);
-  height: var(--gd-scrollbar-size);
-}
-
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) ::-webkit-scrollbar-track {
   background: transparent;
 }
@@ -911,7 +906,6 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
     padding: 10px 12px !important;
   }
 }
-
 
 /* =========================================================
    11. iPhone (모바일 레이아웃) 색

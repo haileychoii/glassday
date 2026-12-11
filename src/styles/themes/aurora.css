@@ -126,10 +126,6 @@ body:is([data-theme="aurora"], .theme-aurora) {
 :is(html, body):is([data-theme="aurora"], .theme-aurora) {
   scrollbar-color: rgba(132, 153, 206, 0.56) rgba(8, 12, 24, 0.16);
 }
-:is(html, body):is([data-theme="aurora"], .theme-aurora) ::-webkit-scrollbar{
-  width: var(--gd-scrollbar-size);
-  height: var(--gd-scrollbar-size);
-}
 :is(html, body):is([data-theme="aurora"], .theme-aurora) ::-webkit-scrollbar-track{
   background: rgba(7, 11, 22, 0.18);
 }

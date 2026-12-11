@@ -413,13 +413,6 @@ body.theme-retro .career-modal-kicker {
 }
 
 /* Scrollbar */
-html[data-theme="retro"] ::-webkit-scrollbar,
-body[data-theme="retro"] ::-webkit-scrollbar,
-html.theme-retro ::-webkit-scrollbar,
-body.theme-retro ::-webkit-scrollbar {
-  width: 16px;
-  height: 16px;
-}
 
 html[data-theme="retro"] ::-webkit-scrollbar-track,
 body[data-theme="retro"] ::-webkit-scrollbar-track,

@@ -48,7 +48,6 @@
   --gd-theme-wallpaper: url("/glass-background/darkbackground1.jpg");
   --gd-dark-text: rgb(238 240 244 / 0.92);
 
-  --gd-scrollbar-size: 10px;
   --gd-scrollbar-track: rgb(15 17 22 / 0.2);
   --gd-scrollbar-thumb: rgb(190 200 216 / 0.38);
   --gd-scrollbar-thumb-hover: rgb(221 229 241 / 0.56);
@@ -122,14 +121,6 @@ html.desktop-transparent[data-theme="glass-dark"] body,
 body.desktop-transparent[data-theme="glass-dark"],
 html.desktop-transparent[data-theme="glass-dark"] .bg-glass-gradient,
 body.desktop-transparent[data-theme="glass-dark"] .bg-glass-gradient { background: transparent !important; }
-
-html[data-theme="glass-dark"] ::-webkit-scrollbar,
-body[data-theme="glass-dark"] ::-webkit-scrollbar,
-html.theme-glass-dark ::-webkit-scrollbar,
-body.theme-glass-dark ::-webkit-scrollbar {
-  width: var(--gd-scrollbar-size);
-  height: var(--gd-scrollbar-size);
-}
 
 html[data-theme="glass-dark"] ::-webkit-scrollbar-track,
 body[data-theme="glass-dark"] ::-webkit-scrollbar-track,
