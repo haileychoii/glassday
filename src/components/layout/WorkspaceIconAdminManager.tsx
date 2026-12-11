@@ -17,15 +17,15 @@ import type { CSSProperties } from "react";
 const UPLOAD_BUCKET = "workspace-icon-uploads";
 
 const categories: Array<{ id: WorkspaceIconCollectionId; label: string }> = [
-  { id: "pink-iphone", label: "일러스트" },
-  { id: "retro-pixel", label: "픽셀" },
-  { id: "folder-art", label: "폴더" },
-  { id: "emoji-expressions", label: "표정·손" },
-  { id: "emoji-people", label: "사람·동물" },
-  { id: "emoji-nature", label: "자연·음식" },
-  { id: "emoji-food-travel", label: "음식·이동" },
-  { id: "emoji-objects", label: "생활·기호" },
-  { id: "outline-icons", label: "기본 선" },
+  { id: "pink-iphone", label: "Illustration" },
+  { id: "retro-pixel", label: "Pixel" },
+  { id: "folder-art", label: "Folder" },
+  { id: "emoji-expressions", label: "Faces & hands" },
+  { id: "emoji-people", label: "People & animals" },
+  { id: "emoji-nature", label: "Nature & food" },
+  { id: "emoji-food-travel", label: "Food & travel" },
+  { id: "emoji-objects", label: "Objects & symbols" },
+  { id: "outline-icons", label: "Outline" },
   { id: "glassday-icons", label: "Glassday" },
 ];
 
@@ -426,13 +426,13 @@ export const WorkspaceIconAdminManager = ({ catalog, onCancel, onSaved, classNam
     const files = Array.from(event.target.files ?? []);
     const unsupported = files.find((file) => !file.type.startsWith("image/"));
     if (unsupported) {
-      setError("이미지 파일만 추가할 수 있어요.");
+      setError("Only image files can be added.");
       event.target.value = "";
       return;
     }
     const oversized = files.find((file) => file.size > 5 * 1024 * 1024);
     if (oversized) {
-      setError("이미지 한 장의 크기는 5MB 이하여야 해요.");
+      setError("Each image must be 5 MB or less.");
       event.target.value = "";
       return;
     }
@@ -515,7 +515,7 @@ export const WorkspaceIconAdminManager = ({ catalog, onCancel, onSaved, classNam
       if (uploadedPaths.length && supabase) {
         await supabase.storage.from(UPLOAD_BUCKET).remove(uploadedPaths);
       }
-      setError(saveError instanceof Error ? saveError.message : "아이콘 저장에 실패했어요.");
+      setError(saveError instanceof Error ? saveError.message : "Couldn't save the icons.");
     } finally {
       setSaving(false);
     }
@@ -558,7 +558,7 @@ export const WorkspaceIconAdminManager = ({ catalog, onCancel, onSaved, classNam
   const confirmCancel = () => {
     if (
       hasUnsavedChanges &&
-      !window.confirm("지금까지 편집한 내용이 취소됩니다. 취소하시겠습니까?")
+      !window.confirm("Your edits will be discarded. Cancel anyway?")
     ) return;
     onCancel();
   };
@@ -568,28 +568,28 @@ export const WorkspaceIconAdminManager = ({ catalog, onCancel, onSaved, classNam
       className={`mobile-tab-icon-picker workspace-icon-picker workspace-icon-admin${isFullscreen ? " is-fullscreen" : ""}${className ? ` ${className}` : ""}`}
       style={style}
       role="dialog"
-      aria-label="아이콘 관리"
+      aria-label="Manage icons"
     >
       <header className="workspace-icon-admin-header">
-        <button type="button" onClick={confirmCancel} aria-label="아이콘 선택으로 돌아가기">
+        <button type="button" onClick={confirmCancel} aria-label="Back to icon picker">
           <ArrowLeft size={18} />
         </button>
         <div>
-          <strong>아이콘 관리</strong>
-          <span>아이콘을 정리한 뒤 적용하면 모든 테마의 아이콘 목록에 반영돼요.</span>
+          <strong>Manage icons</strong>
+          <span>Changes you apply here update the icon list for every theme.</span>
         </div>
         <button
           type="button"
           onClick={() => setIsFullscreen((current) => !current)}
-          aria-label={isFullscreen ? "전체 화면 축소" : "아이콘 관리 전체 화면"}
+          aria-label={isFullscreen ? "Exit full screen" : "Manage icons in full screen"}
           aria-pressed={isFullscreen}
-          title={isFullscreen ? "전체 화면 축소" : "전체 화면으로 보기"}
+          title={isFullscreen ? "Exit full screen" : "View full screen"}
         >
           {isFullscreen ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
         </button>
       </header>
 
-      <div className="mobile-tab-icon-collections workspace-icon-admin-categories" role="group" aria-label="관리할 아이콘 분류">
+      <div className="mobile-tab-icon-collections workspace-icon-admin-categories" role="group" aria-label="Icon categories to manage">
         {categories.map((item) => (
           <button
             key={item.id}
@@ -609,7 +609,7 @@ export const WorkspaceIconAdminManager = ({ catalog, onCancel, onSaved, classNam
 
       <div className="workspace-icon-admin-tools">
         <button type="button" onClick={() => fileInputRef.current?.click()}>
-          <ImagePlus size={17} /> 아이콘 추가
+          <ImagePlus size={17} /> Add icon
         </button>
         <input
           ref={fileInputRef}
@@ -621,20 +621,20 @@ export const WorkspaceIconAdminManager = ({ catalog, onCancel, onSaved, classNam
         />
         {selectedChoice && (
           <select
-            aria-label="선택한 아이콘을 다른 분류로 이동"
+            aria-label="Move selected icons to another category"
             value=""
             onChange={(event) => moveSelected(event.target.value as WorkspaceIconCollectionId)}
           >
-            <option value="" disabled>이동…</option>
+            <option value="" disabled>Move…</option>
             {categories.filter((item) => item.id !== collection).map((item) => (
-              <option key={item.id} value={item.id}>{item.label}로 이동</option>
+              <option key={item.id} value={item.id}>Move to {item.label}</option>
             ))}
           </select>
         )}
-        <span>{draft[collection].length}개</span>
+        <span>{draft[collection].length}</span>
       </div>
 
-      <div className="workspace-icon-admin-grid" role="list" aria-label={`${currentCategory?.label} 아이콘 관리`}>
+      <div className="workspace-icon-admin-grid" role="list" aria-label={`Manage ${currentCategory?.label} icons`}>
         {gridEntries.map(({ key, choice }) => choice ? (
           <article
             key={key}
@@ -655,14 +655,14 @@ export const WorkspaceIconAdminManager = ({ catalog, onCancel, onSaved, classNam
             <button
               className="workspace-icon-admin-drag"
               type="button"
-              aria-label={`${choice.label} 순서 이동`}
+              aria-label={`Reorder ${choice.label}`}
             >
               <GripVertical size={16} />
             </button>
             <button
               className="workspace-icon-admin-preview"
               type="button"
-              aria-label={`${choice.label} 선택`}
+              aria-label={`Select ${choice.label}`}
               aria-pressed={selectedId === choice.id}
               onClick={() => setSelectedId(choice.id)}
             >
@@ -677,11 +677,11 @@ export const WorkspaceIconAdminManager = ({ catalog, onCancel, onSaved, classNam
             <button
               className="workspace-icon-admin-delete"
               type="button"
-              aria-label={`${choice.label} 선택 목록에서 삭제`}
-              title="선택 목록에서 삭제"
+              aria-label={`Remove ${choice.label} from the list`}
+              title="Remove from the list"
               onPointerDown={(event) => event.stopPropagation()}
               onClick={() => {
-                if (window.confirm("이 아이콘이 삭제됩니다. 삭제하시겠습니까?")) {
+                if (window.confirm("This icon will be deleted. Delete it?")) {
                   deleteChoice(choice.id);
                 }
               }}
@@ -697,10 +697,10 @@ export const WorkspaceIconAdminManager = ({ catalog, onCancel, onSaved, classNam
       {error && <p className="workspace-icon-admin-error" role="alert">{error}</p>}
 
       <footer className="workspace-icon-picker-actions">
-        <button type="button" onClick={confirmCancel} disabled={saving}>취소</button>
+        <button type="button" onClick={confirmCancel} disabled={saving}>Cancel</button>
         <span className="workspace-icon-picker-spacer" />
         <button className="workspace-icon-picker-save" type="button" onClick={() => void save()} disabled={saving}>
-          {saving ? "저장 중…" : "적용"}
+          {saving ? "Saving…" : "Apply"}
         </button>
       </footer>
       {dragPreview && createPortal(

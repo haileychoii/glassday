@@ -32,15 +32,15 @@ const collections: Array<{
   id: WorkspaceIconCollectionId;
   label: string;
 }> = [
-  { id: "pink-iphone", label: "일러스트" },
-  { id: "retro-pixel", label: "픽셀" },
-  { id: "folder-art", label: "폴더" },
-  { id: "emoji-expressions", label: "표정·손" },
-  { id: "emoji-people", label: "사람·동물" },
-  { id: "emoji-nature", label: "자연·음식" },
-  { id: "emoji-food-travel", label: "음식·이동" },
-  { id: "emoji-objects", label: "생활·기호" },
-  { id: "outline-icons", label: "기본 선" },
+  { id: "pink-iphone", label: "Illustration" },
+  { id: "retro-pixel", label: "Pixel" },
+  { id: "folder-art", label: "Folder" },
+  { id: "emoji-expressions", label: "Faces & hands" },
+  { id: "emoji-people", label: "People & animals" },
+  { id: "emoji-nature", label: "Nature & food" },
+  { id: "emoji-food-travel", label: "Food & travel" },
+  { id: "emoji-objects", label: "Objects & symbols" },
+  { id: "outline-icons", label: "Outline" },
   { id: "glassday-icons", label: "Glassday" },
 ];
 
@@ -73,7 +73,7 @@ export const WorkspaceIconPicker = ({
   onCancel,
   className,
   style,
-  saveLabel = "저장",
+  saveLabel = "Save",
   contextLabel,
   showThemeScope = false,
   draftValue,
@@ -147,25 +147,25 @@ export const WorkspaceIconPicker = ({
       className={cn("mobile-tab-icon-picker workspace-icon-picker", className)}
       style={style}
       role="dialog"
-      aria-label={contextLabel ?? "워크스페이스 아이콘 선택"}
+      aria-label={contextLabel ?? "Choose workspace icon"}
     >
       <div className="workspace-icon-picker-context" aria-live="polite">
         <div>
-          <strong>{contextLabel ?? "아이콘 선택"}</strong>
-          <span>아이콘을 누르면 탭에서 미리 볼 수 있어요.</span>
+          <strong>{contextLabel ?? "Choose icon"}</strong>
+          <span>Tap an icon to preview it on the tab.</span>
         </div>
         {isIconAdmin && (
           <button
             className="workspace-icon-admin-open"
             type="button"
             onClick={() => setAdminManagerOpen(true)}
-            aria-label="아이콘 관리 열기"
+            aria-label="Open icon manager"
           >
-            <Settings2 size={16} /> 관리
+            <Settings2 size={16} /> Manage
           </button>
         )}
       </div>
-      <div className="mobile-tab-icon-collections" role="group" aria-label="아이콘 분류">
+      <div className="mobile-tab-icon-collections" role="group" aria-label="Icon categories">
         {collections.map((option) => (
           <button
             key={option.id}
@@ -182,17 +182,17 @@ export const WorkspaceIconPicker = ({
       <div
         className="mobile-tab-icon-grid"
         role="group"
-        aria-label={`${collections.find((item) => item.id === collection)?.label} 아이콘`}
+        aria-label={`${collections.find((item) => item.id === collection)?.label} icons`}
       >
         <button
           type="button"
           className="mobile-tab-icon-choice mobile-tab-icon-choice-none"
-          aria-label="아이콘 없음 선택"
+          aria-label="Choose no icon"
           aria-pressed={draftIcon === NO_WORKSPACE_ICON}
           onClick={() => chooseIcon(NO_WORKSPACE_ICON)}
         >
           <ImageOff aria-hidden="true" />
-          <span>없음</span>
+          <span>None</span>
           {draftIcon === NO_WORKSPACE_ICON && (
             <span className="mobile-tab-icon-choice-check" aria-hidden="true">
               <Check size={11} strokeWidth={3} />
@@ -208,7 +208,7 @@ export const WorkspaceIconPicker = ({
               key={choice.id}
               type="button"
               className="mobile-tab-icon-choice"
-              aria-label={`${choice.label} 선택`}
+              aria-label={`Select ${choice.label}`}
               aria-pressed={selectedIcon === choice.src}
               title={choice.label}
               onClick={() => chooseIcon(choice.src)}
@@ -239,16 +239,16 @@ export const WorkspaceIconPicker = ({
         <div
           className="workspace-icon-scope-control"
           role="group"
-          aria-label="아이콘 적용 범위"
+          aria-label="Where to apply the icon"
         >
-          <span className="workspace-icon-scope-heading">적용 범위</span>
+          <span className="workspace-icon-scope-heading">Apply to</span>
           <button
             type="button"
             aria-pressed={!applyToAllThemes}
             onClick={() => chooseScope(false)}
           >
             {!applyToAllThemes && <Check size={14} strokeWidth={3} aria-hidden="true" />}
-            <span>현재 테마만 · {themeLabel(theme)}</span>
+            <span>This theme only · {themeLabel(theme)}</span>
           </button>
           <button
             type="button"
@@ -256,7 +256,7 @@ export const WorkspaceIconPicker = ({
             onClick={() => chooseScope(true)}
           >
             {applyToAllThemes && <Check size={14} strokeWidth={3} aria-hidden="true" />}
-            <span>모든 테마</span>
+            <span>All themes</span>
           </button>
         </div>
       )}
@@ -266,11 +266,11 @@ export const WorkspaceIconPicker = ({
           onClick={() => chooseIcon(value)}
           disabled={draftIcon === value && !applyToAllThemes}
         >
-          되돌리기
+          Revert
         </button>
         <span className="workspace-icon-picker-spacer" />
         <button type="button" onClick={onCancel}>
-          취소
+          Cancel
         </button>
         <button
           type="button"
