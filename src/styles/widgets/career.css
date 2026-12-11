@@ -2997,3 +2997,92 @@ body.theme-pixel-desk .career-cover-question-input {
     grid-template-columns: minmax(0, 1fr) auto !important;
   }
 }
+
+
+/* ------------------------------------------------------------
+   Career 목록 행 상태 선택칸(.career-status-control)과 공고 링크 — 크기·배치
+   (예전에는 widget-frame/corner-radius.css 에 섞여 있었다. 모서리 값만 그 파일에 남겼다.)
+   ------------------------------------------------------------ */
+
+/* Render the status label separately so mobile browsers cannot enlarge the
+   native select text. The transparent select still handles taps and changes. */
+
+.career-widget .career-list-meta > .career-status-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 0 106px;
+  box-sizing: border-box !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  width: 106px !important;
+  min-width: 106px !important;
+  max-width: 106px !important;
+  overflow: hidden;
+}
+
+.career-widget .career-status-control > .career-status-label {
+  display: block !important;
+  min-width: 0;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 var(--gd-sp-6) 0 var(--gd-sp-2) !important;
+  overflow: hidden;
+  font-family: inherit;
+  /* Keep the visible label the same size as the transparent native select. */
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (max-width: 767px) {
+  body:has(.mobile-layout)
+    .mobile-widget-slot[data-widget-id="career"]
+    .career-widget .career-status-control > .career-status-label {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 var(--gd-sp-6) 0 var(--gd-sp-2) !important;
+    font-size: var(--gd-widget-text-meta) !important;
+    line-height: 1.2 !important;
+  }
+}
+
+.career-widget .career-status-control > select.career-status-select {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  box-sizing: border-box !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 var(--gd-sp-6) 0 var(--gd-sp-2) !important;
+  font-family: inherit !important;
+  font-size: var(--gd-widget-text-meta) !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+}
+
+.career-widget .career-status-control > svg {
+  position: absolute;
+  right: 8px;
+  width: 12px !important;
+  height: 12px !important;
+  pointer-events: none;
+}
+
+.career-widget .career-list-meta > :is(.career-posting-link, span) {
+  box-sizing: border-box;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 var(--gd-sp-2) !important;
+  font-size: var(--gd-widget-text-caption) !important;
+  line-height: 1.2 !important;
+}

@@ -11,6 +11,15 @@
  * This file is imported last by index.css. Theme files own color, border,
  * shadow, and glass material only. Widget styles own content/layout only.
  * Pixel Desk is the one shape exception and sets the same tokens to zero.
+ *
+ * KO: 이 파일에는 "모서리 둥글기(border-radius)" 만 둔다. 기본은 둥근 모서리이고,
+ * Pixel Desk 만 아래 토큰을 0 으로 바꿔 모든 모서리가 각진다.
+ *   --gd-radius-app 24 (앱 창·떠 있는 창) > widget 20 (위젯 카드) > card 16 (위젯 안 상자)
+ *   > control 12 (버튼·입력칸), pill 999 (칩·배지), circle 50% (점·체크)
+ * 상자 이름 끝(-card, -item, -row, __empty …)으로 모서리 단계를 정하므로, 새 위젯도
+ * 클래스 이름만 규칙대로 지으면 따로 radius 를 쓸 필요가 없다.
+ * 색·크기 규칙은 여기 두지 않는다 (예전에 섞여 있던 Career 상태 선택칸 배치, Pixel 색 규칙은
+ * widgets/career.css, themes/widgets/career.css, themes/pixel.css 로 옮겼다).
  */
 
 :root {
@@ -332,95 +341,13 @@
   :is(.timer-widget-mode-button, .timer-widget-primary, .timer-widget-secondary) {
   border-radius: var(--gd-radius-card) !important;
 }
-
-/* Render the status label separately so mobile browsers cannot enlarge the
-   native select text. The transparent select still handles taps and changes. */
 .career-widget .career-list-meta > .career-status-control {
-  position: relative;
-  display: flex;
-  align-items: center;
-  flex: 0 0 106px;
-  box-sizing: border-box !important;
-  height: 28px !important;
-  min-height: 28px !important;
-  width: 106px !important;
-  min-width: 106px !important;
-  max-width: 106px !important;
-  overflow: hidden;
-  background: var(--gd-control-bg);
-  border: 1px solid var(--gd-control-border);
   border-radius: var(--gd-radius-card) !important;
-}
-.career-widget .career-status-control > .career-status-label {
-  display: block !important;
-  min-width: 0;
-  height: auto !important;
-  min-height: 0 !important;
-  padding: 0 var(--gd-sp-6) 0 var(--gd-sp-2) !important;
-  overflow: hidden;
-  color: hsl(var(--foreground) / .86) !important;
-  font-family: inherit;
-  /* Keep the visible label the same size as the transparent native select. */
-  font-size: 12px !important;
-  font-weight: 500 !important;
-  line-height: 1.2 !important;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  background: transparent !important;
-  border: 0 !important;
-  -webkit-text-size-adjust: 100%;
-}
-@media (max-width: 767px) {
-  body:has(.mobile-layout)
-    .mobile-widget-slot[data-widget-id="career"]
-    .career-widget .career-status-control > .career-status-label {
-    height: auto !important;
-    min-height: 0 !important;
-    padding: 0 var(--gd-sp-6) 0 var(--gd-sp-2) !important;
-    font-size: var(--gd-widget-text-meta) !important;
-    line-height: 1.2 !important;
-  }
 }
 .career-widget .career-status-control > select.career-status-select {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  box-sizing: border-box !important;
-  appearance: none !important;
-  -webkit-appearance: none !important;
-  flex: 1 1 auto !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  height: 100% !important;
-  min-height: 0 !important;
-  padding: 0 var(--gd-sp-6) 0 var(--gd-sp-2) !important;
-  font-family: inherit !important;
-  font-size: var(--gd-widget-text-meta) !important;
-  font-weight: 600 !important;
-  line-height: 1.2 !important;
-  color: hsl(var(--foreground) / .86) !important;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
   border-radius: var(--gd-radius-card) !important;
-  opacity: 0 !important;
-}
-.career-widget .career-status-control > svg {
-  position: absolute;
-  right: 8px;
-  width: 12px !important;
-  height: 12px !important;
-  pointer-events: none;
-  color: hsl(var(--foreground) / .72);
 }
 .career-widget .career-list-meta > :is(.career-posting-link, span) {
-  box-sizing: border-box;
-  height: 28px !important;
-  min-height: 28px !important;
-  padding: 0 var(--gd-sp-2) !important;
-  font-size: var(--gd-widget-text-caption) !important;
-  line-height: 1.2 !important;
   border-radius: var(--gd-radius-card) !important;
 }
 
@@ -431,24 +358,6 @@
 }
 .money-widget :is(.money-store-track, .money-store-fill) {
   border-radius: var(--gd-radius-control) !important;
-}
-
-/* The top shell actions and bottom Add action share the mobile touch target. Keep them square and equal at every phone width. */
-@media (max-width: 767px) {
-  body:has(.mobile-layout) .mobile-layout :is(
-    .mobile-header-actions button,
-    .mobile-navigation-action
-  ) {
-    box-sizing: border-box !important;
-    flex: 0 0 var(--gd-mobile-widget-action-size) !important;
-    width: var(--gd-mobile-widget-action-size) !important;
-    min-width: var(--gd-mobile-widget-action-size) !important;
-    max-width: var(--gd-mobile-widget-action-size) !important;
-    height: var(--gd-mobile-widget-action-size) !important;
-    min-height: var(--gd-mobile-widget-action-size) !important;
-    max-height: var(--gd-mobile-widget-action-size) !important;
-    padding: 0 !important;
-  }
 }
 
 /* Money also renders as a standalone mobile/full-view card. Scope its inner
@@ -489,83 +398,6 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-picker-option {
   .study10-planner
   :is(.study10-subject-dot, .study10-task-color) {
   border-radius: min(2px, var(--gd-radius-control)) !important;
-}
-
-/* Pixel Desk keeps its raised gray controls, while user-picked colors remain
-   visible in diary tools and calendar event surfaces. This lives in the final
-   shared layer so generic Pixel control rules cannot flatten these colors. */
-:is(
-  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
-  html.theme-pixel-desk, body.theme-pixel-desk,
-  html.pixel-desk, body.pixel-desk,
-  html.theme-pixel, body.theme-pixel
-) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer)
-  .diary-tools .diary-quick-colors button {
-  background: var(--diary-swatch-color) !important;
-  background-image: none !important;
-  border: 1px solid color-mix(in srgb, var(--diary-swatch-color) 68%, #000 32%) !important;
-  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.62), inset -1px -1px 0 rgb(0 0 0 / 0.28) !important;
-}
-
-:is(
-  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
-  html.theme-pixel-desk, body.theme-pixel-desk,
-  html.pixel-desk, body.pixel-desk,
-  html.theme-pixel, body.theme-pixel
-) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer)
-  .diary-tools input.diary-quick-color-picker {
-  background: transparent !important;
-  background-image: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-
-:is(
-  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
-  html.theme-pixel-desk, body.theme-pixel-desk,
-  html.pixel-desk, body.pixel-desk,
-  html.theme-pixel, body.theme-pixel
-) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer)
-  .event-color-chip {
-  background: var(--calendar-swatch-color) !important;
-  background-image: none !important;
-  border: 2px solid #fff !important;
-  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.56), inset -1px -1px 0 rgb(0 0 0 / 0.22) !important;
-}
-
-:is(
-  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
-  html.theme-pixel-desk, body.theme-pixel-desk,
-  html.pixel-desk, body.pixel-desk,
-  html.theme-pixel, body.theme-pixel
-) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer)
-  :is(.calendar-event-item, .calendar-week-event, .calendar-week-range-bar,
-      .calendar-range-chip, .calendar-month-single-chip) {
-  background: color-mix(in srgb, var(--event-color, #f5c56b) 82%, #fff 18%) !important;
-  background-image: none !important;
-  color: #111 !important;
-  filter: saturate(1.28) !important;
-}
-
-:is(
-  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
-  html.theme-pixel-desk, body.theme-pixel-desk,
-  html.pixel-desk, body.pixel-desk,
-  html.theme-pixel, body.theme-pixel
-) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer)
-  .calendar-event-item {
-  border-left: 6px solid var(--event-color, #f5c56b) !important;
-}
-
-:is(
-  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
-  html.theme-pixel-desk, body.theme-pixel-desk,
-  html.pixel-desk, body.pixel-desk,
-  html.theme-pixel, body.theme-pixel
-) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer)
-  :is(.calendar-week-event, .calendar-week-range-bar, .calendar-range-chip,
-      .calendar-month-single-chip) {
-  border: 1px solid color-mix(in srgb, var(--event-color, #f5c56b) 76%, #333 24%) !important;
 }
 
 /* Diary workspace styles include literal 9px/50% radii for the default paper

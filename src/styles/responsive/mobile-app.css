@@ -4662,3 +4662,28 @@ body:has(.mobile-layout) .mobile-layout .calendar-event-list {
   gap: var(--gd-sp-1) !important;
   row-gap: var(--gd-sp-1) !important;
 }
+
+
+/* ------------------------------------------------------------
+   모바일 상단 버튼·하단 + 버튼: 같은 44px 정사각형 — 크기·배치
+   (예전에는 widget-frame/corner-radius.css 에 섞여 있었다. 모서리 값만 그 파일에 남겼다.)
+   ------------------------------------------------------------ */
+
+/* The top shell actions and bottom Add action share the mobile touch target. Keep them square and equal at every phone width. */
+
+@media (max-width: 767px) {
+  body:has(.mobile-layout) .mobile-layout :is(
+    .mobile-header-actions button,
+    .mobile-navigation-action
+  ) {
+    box-sizing: border-box !important;
+    flex: 0 0 var(--gd-mobile-widget-action-size) !important;
+    width: var(--gd-mobile-widget-action-size) !important;
+    min-width: var(--gd-mobile-widget-action-size) !important;
+    max-width: var(--gd-mobile-widget-action-size) !important;
+    height: var(--gd-mobile-widget-action-size) !important;
+    min-height: var(--gd-mobile-widget-action-size) !important;
+    max-height: var(--gd-mobile-widget-action-size) !important;
+    padding: 0 !important;
+  }
+}

@@ -2409,3 +2409,87 @@ html[data-theme="pixel-desk"] .app-shell-main {
     inset -1px -1px 0 #ffffff !important;
   color: #000000 !important;
 }
+
+
+/* ------------------------------------------------------------
+   Pixel Desk: 사용자가 고른 색(Diary 색 견본, Calendar 일정 색)을 회색 컨트롤 규칙보다 우선 — 색
+   (예전에는 widget-frame/corner-radius.css 에 섞여 있었다. 모서리 값만 그 파일에 남겼다.)
+   ------------------------------------------------------------ */
+
+/* Pixel Desk keeps its raised gray controls, while user-picked colors remain
+   visible in diary tools and calendar event surfaces. This lives in the final
+   shared layer so generic Pixel control rules cannot flatten these colors. */
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer)
+  .diary-tools .diary-quick-colors button {
+  background: var(--diary-swatch-color) !important;
+  background-image: none !important;
+  border: 1px solid color-mix(in srgb, var(--diary-swatch-color) 68%, #000 32%) !important;
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.62), inset -1px -1px 0 rgb(0 0 0 / 0.28) !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer)
+  .diary-tools input.diary-quick-color-picker {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer)
+  .event-color-chip {
+  background: var(--calendar-swatch-color) !important;
+  background-image: none !important;
+  border: 2px solid #fff !important;
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.56), inset -1px -1px 0 rgb(0 0 0 / 0.22) !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer)
+  :is(.calendar-event-item, .calendar-week-event, .calendar-week-range-bar,
+      .calendar-range-chip, .calendar-month-single-chip) {
+  background: color-mix(in srgb, var(--event-color, #f5c56b) 82%, #fff 18%) !important;
+  background-image: none !important;
+  color: #111 !important;
+  filter: saturate(1.28) !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer)
+  .calendar-event-item {
+  border-left: 6px solid var(--event-color, #f5c56b) !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer)
+  :is(.calendar-week-event, .calendar-week-range-bar, .calendar-range-chip,
+      .calendar-month-single-chip) {
+  border: 1px solid color-mix(in srgb, var(--event-color, #f5c56b) 76%, #333 24%) !important;
+}

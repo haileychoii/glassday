@@ -1288,3 +1288,36 @@ body.theme-retro .career-floating-window {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
+
+
+/* ------------------------------------------------------------
+   Career 목록 행 상태 선택칸(.career-status-control)과 공고 링크 — 색
+   (예전에는 widget-frame/corner-radius.css 에 섞여 있었다. 모서리 값만 그 파일에 남겼다.)
+   ------------------------------------------------------------ */
+
+/* Render the status label separately so mobile browsers cannot enlarge the
+   native select text. The transparent select still handles taps and changes. */
+
+.career-widget .career-list-meta > .career-status-control {
+  background: var(--gd-control-bg);
+  border: 1px solid var(--gd-control-border);
+}
+
+.career-widget .career-status-control > .career-status-label {
+  color: hsl(var(--foreground) / .86) !important;
+  /* Keep the visible label the same size as the transparent native select. */
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.career-widget .career-status-control > select.career-status-select {
+  color: hsl(var(--foreground) / .86) !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+}
+
+.career-widget .career-status-control > svg {
+  color: hsl(var(--foreground) / .72);
+}
