@@ -3369,9 +3369,9 @@ export const DiaryWorkspace = () => {
         />
         <span className="diary-save-status" role="status">
           {uploading ? (
-            "사진 불러오는 중…"
+            "Loading photo…"
           ) : error || storageError ? (
-            "저장 상태를 확인해 주세요"
+            "Check save status"
           ) : (
             <>
               <Check />
