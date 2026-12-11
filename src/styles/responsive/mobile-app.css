@@ -1508,19 +1508,6 @@ body:has(.mobile-layout) .tab-action-toast {
   margin-top: var(--gd-sp-1) !important;
   padding: var(--gd-sp-2) var(--gd-sp-2) !important;
 }
-/* Study Planner starts directly with its summary row. Use a smaller top inset
-   than the default mobile body padding so the title-to-content gap matches the
-   neighboring widgets; the planner keeps its normal spacing after that row. */
-body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="study"]
-  > .widget-instance-root > .glass-card.study-widget > .widget-frame__body {
-  padding-top: 4px !important;
-}
-
-body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="study"]
-  .study10-planner--widget {
-  margin-top: 0 !important;
-}
-
 /* Glass Dark does not replace the base --card token, which is white. The
    icon-picker portal uses that token directly, so give this dialog an explicit
    dark surface and readable secondary text without changing other cards. */

@@ -46,7 +46,7 @@ textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--gd-ratio-1);
+  gap: var(--gd-sp-1);
 
   color: hsl(var(--foreground) / 0.72);
   background: var(--gd-control-bg);
@@ -103,13 +103,13 @@ textarea {
 .theme-segmented-control,
 .theme-button-group {
   height: var(--gd-control-height-md);
-  padding: var(--gd-ratio-1);
+  padding: var(--gd-sp-1);
   border-radius: var(--gd-radius-button);
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--gd-ratio-1);
+  gap: var(--gd-sp-1);
 
   flex: 0 0 auto;
   min-width: max-content;
@@ -136,9 +136,9 @@ textarea {
 }
 
 .theme-segment-button {
-  height: calc(var(--gd-control-height-md) - var(--gd-ratio-2));
+  height: calc(var(--gd-control-height-md) - var(--gd-sp-2));
   min-width: calc(var(--gd-control-height-md) + var(--gd-control-height-sm));
-  padding: 0 var(--gd-ratio-3);
+  padding: 0 var(--gd-sp-3);
   border-radius: var(--gd-radius-button);
 
   display: inline-flex;
@@ -271,7 +271,7 @@ textarea {
 
 .topbar-action-button {
   height: var(--gd-control-height-md);
-  padding: 0 var(--gd-ratio-3);
+  padding: 0 var(--gd-sp-3);
   white-space: nowrap;
   flex: 0 0 auto;
   gap: 6px;
@@ -365,13 +365,13 @@ select option {
 
 .calendar-view-toggle {
   height: var(--gd-control-height-md);
-  padding: var(--gd-ratio-1);
+  padding: var(--gd-sp-1);
   border-radius: var(--gd-radius-button);
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--gd-ratio-1);
+  gap: var(--gd-sp-1);
 
   flex: 0 0 auto;
   white-space: nowrap;
@@ -388,9 +388,9 @@ select option {
 }
 
 .calendar-view-button {
-  height: calc(var(--gd-control-height-md) - var(--gd-ratio-2));
+  height: calc(var(--gd-control-height-md) - var(--gd-sp-2));
   min-width: calc(var(--gd-control-height-md) + var(--gd-control-height-sm));
-  padding: 0 var(--gd-ratio-3);
+  padding: 0 var(--gd-sp-3);
   border-radius: var(--gd-radius-button);
 
   border: 0;

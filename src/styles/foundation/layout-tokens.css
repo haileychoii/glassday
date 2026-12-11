@@ -1,103 +1,181 @@
 /* ============================================================
-   [Figma Variables] Shared Spacing + Widget Geometry Tokens
+   위젯·앱 크기 규격 (foundation/layout-tokens.css)
+   ============================================================
+   무엇을 담나
+     모든 위젯과 모든 테마가 똑같이 쓰는 "크기" 값의 단일 원본.
+     위젯 틀(바깥 여백, 제목줄 높이, 제목·부제·아이콘 크기, 콘텐츠 시작 위치),
+     위젯 안 간격 단어, 글자 크기 단계, 버튼 높이, 앱 셸 여백이 모두 여기 있다.
+     Figma Variables 의 "Widget / Frame", "Widget / Spacing", "Widget / Text"
+     컬렉션과 이름을 1:1 로 맞춘다.
 
-   이 파일이 Figma Variables와 공통 위젯 frame spacing의 단일 원본이다.
-   1) --gd-widget-outer-gap: DashboardGrid 카드 바깥 간격
-   2) 4px ratio scale: 모바일/데스크톱 공통 간격 단위
-   3) Widget Frame header/body/icon/title spacing
-   4) Shared control size
+   규칙
+     - 테마 파일(themes/*.css)은 여기 있는 크기를 바꾸지 않는다. 색·재질만 바꾼다.
+       예외는 두 가지뿐이다: Pixel Desk 의 12px 글자(비트맵 글꼴, design-tokens.css
+       맨 아래)와 Pixel Desk 의 모서리 0 (widget-frame/corner-radius.css).
+     - 위젯 CSS(widgets/*.css)는 px 숫자 대신 아래 이름을 쓴다.
+     - 값 하나에는 이름 하나만 있다. 다른 이름을 거쳐 가는 별칭 사슬을 만들지 않는다.
+       (CSS 변수는 선언된 요소에서 한 번 계산되므로, 사슬 중간을 바꾸면
+       :root 에서 이미 계산된 별칭에는 반영되지 않는다.)
+     - 화면 크기·표시 모드에 따라 달라지는 값은 맨 아래 "9. 크기 모드" 에서만
+       바꾼다. 다른 파일에서 이 변수들을 다시 선언하지 않는다.
 
-   여러 Widget의 여백을 통일할 때 개별 margin을 늘리기보다 이 token과
-   widget-system.css의 Widget Frame 연결을 확인한다. theme 색상/반응형 breakpoint와는 분리한다.
+   목차
+      1. 대시보드 바깥 배치 (카드 사이 간격, 좌우 여백)
+      2. 위젯 틀 규격 (모든 위젯 공통 제목줄·여백·콘텐츠 시작 위치)
+      3. 위젯 안 콘텐츠 간격 (위젯 CSS가 쓰는 간격 단어)
+      4. 위젯 글자 크기 단계
+      5. 버튼·입력칸 높이
+      6. 앱 셸 (상단바·사이드바·본문 여백)
+      7. 모바일 위젯 틀
+      8. 기본 스크롤바 색 (테마가 덮어씀)
+      9. 크기 모드 (노트북 모드, 좁은 화면, 모바일 레이아웃)
+
+   함께 보는 파일
+     - 4pt 간격 원본(--gd-sp-*), HIG 글자 크기(--gd-font-*), 강조 단계: foundation/design-tokens.css
+     - 이 값을 실제로 그리는 위젯 틀: widget-frame/widget-frame.css (데스크톱),
+       widget-frame/mobile-widget-frame.css (모바일)
+     - 모서리 둥글기: widget-frame/corner-radius.css
    ============================================================ */
 
 :root {
-  /* 1. Primitive spacing scale */
-  --gd-space-2xs: 4px;
-  --gd-space-xs: 6px;
-  --gd-space-sm: 8px;
-  --gd-space-md: 10px;
-  --gd-space-lg: 12px;
-  --gd-space-xl: 16px;
-  --gd-space-2xl: 20px;
-
-  /* Figma's shared 4px rhythm. DashboardGrid reads the outer gap below from
-     this stylesheet because React Grid Layout requires a numeric margin. */
-  --gd-ratio-unit: 4px;
-  --gd-ratio-1: calc(var(--gd-ratio-unit) * 1);
-  --gd-ratio-2: calc(var(--gd-ratio-unit) * 2);
-  --gd-ratio-3: calc(var(--gd-ratio-unit) * 3);
+  /* ==========================================================
+     1. 대시보드 바깥 배치
+     ----------------------------------------------------------
+     --gd-widget-outer-gap: 위젯 카드와 카드 사이 간격(세로).
+       DashboardGrid.tsx 가 React Grid Layout 에 숫자로 넘기기 위해 이 값을 읽는다.
+     --gd-dashboard-gutter-x-*: 12열 그리드의 가로 간격. 화면이 넓을수록
+       min~max 사이에서 비율(ratio)로 커진다.
+     ========================================================== */
   --gd-widget-outer-gap: 12px;
-  /* Desktop 12-column column gap: grows with the canvas to echo the Figma
-     margin/gutter proportions. The row gap above remains the same 12px. */
   --gd-dashboard-gutter-x-min: 12px;
   --gd-dashboard-gutter-x-ratio: 0.0167;
   --gd-dashboard-gutter-x-max: 24px;
 
-  /* 2. Widget shell spacing
-     Change these first to tighten or loosen most widgets at once.
-     These are the main Figma-facing widget spacing knobs.
+  /* ==========================================================
+     2. 위젯 틀 규격 — 모든 위젯·모든 테마 공통 (Figma: Widget / Frame)
+     ----------------------------------------------------------
+     ┌──────────────────────── 위젯 카드 ────────────────────────┐
+     │  ↕ header-pad-top                                         │
+     │  [아이콘] 제목                         [액션] [액션]      │ ← 제목줄
+     │           부제   (제목과 부제 사이 = copy-gap)             │
+     │  ↕ header-pad-bottom                                      │
+     │  ↕ content-gap-top   ← 콘텐츠 영역이 시작하는 위치         │
+     │ ←pad-x→         콘텐츠 영역 (위젯 CSS 담당)       ←pad-x→ │
+     │  ↕ pad-y                                                  │
+     └───────────────────────────────────────────────────────────┘
+     제목줄 최소 높이 = header-icon-size + header-pad-top + header-pad-bottom
+     (widget-frame.css 가 이 식으로 직접 계산한다)
 
-     Reading order:
-     1) widget-frame-* = human-friendly source tokens for Figma matching
-     2) gd-widget-*     = compatibility aliases used by existing component CSS */
-  --gd-widget-gap-tight: var(--gd-space-sm);
-  --gd-widget-gap: var(--gd-space-md);
-  /* One responsive desktop widget frame scale for every dashboard theme. */
-  --gd-widget-desktop-pad-x: clamp(12px, 0.85vw, 16px);
-  --gd-widget-desktop-pad-y: var(--gd-widget-desktop-pad-x);
-  --gd-widget-desktop-header-top: clamp(8px, 0.55vw, 12px);
-  --gd-widget-desktop-header-bottom: var(--gd-widget-desktop-header-top);
-  --gd-widget-desktop-content-top: var(--gd-ratio-1);
-  --gd-widget-desktop-title-size: clamp(14px, 0.88vw, 16px);
-  --gd-widget-desktop-subtitle-size: clamp(12px, 0.68vw, 13px);
-  --gd-widget-desktop-icon-size: clamp(24px, 1.4vw, 28px);
-  --gd-widget-desktop-panel-pad: var(--gd-ratio-2);
-  --gd-widget-frame-pad-x: var(--gd-widget-desktop-pad-x);
-  --gd-widget-frame-pad-bottom: var(--gd-widget-desktop-pad-y);
-  --gd-widget-frame-header-y: var(--gd-widget-desktop-header-top);
-  --gd-widget-frame-content-gap-top: var(--gd-widget-desktop-content-top);
-  --gd-widget-shell-pad-x: var(--gd-widget-frame-pad-x);
-  --gd-widget-shell-pad-bottom: var(--gd-widget-frame-pad-bottom);
-  --gd-widget-header-anchor-y: var(--gd-widget-frame-header-y);
-  --gd-widget-content-gap-top: var(--gd-widget-frame-content-gap-top);
-  --gd-widget-pad-x: var(--gd-widget-shell-pad-x);
-  --gd-widget-pad-y: var(--gd-widget-shell-pad-bottom);
-  --gd-widget-header-pad-top: var(--gd-widget-header-anchor-y);
-  --gd-widget-header-pad-bottom: var(--gd-widget-desktop-header-bottom);
-  --gd-widget-stack-gap: var(--gd-space-md);
-  --gd-widget-panel-pad: var(--gd-widget-desktop-panel-pad);
-  --gd-widget-inline-gap: var(--gd-space-xs);
-  --gd-widget-section-gap-tight: var(--gd-space-xs);
-  --gd-widget-section-gap: var(--gd-space-sm);
+     이름                          기본값(데스크톱)        뜻
+     --gd-widget-pad-x             16px                     카드 좌우 안쪽 여백 (제목줄·콘텐츠 공통)
+     --gd-widget-pad-y             16px                     콘텐츠 아래 여백
+     --gd-widget-header-pad-top    12px                     카드 위 ~ 제목줄
+     --gd-widget-header-pad-bottom 8px                      제목줄 ~ 제목줄 아래 끝
+     --gd-widget-content-gap-top   4px                      제목줄 아래 ~ 콘텐츠 시작
+     --gd-widget-header-icon-size  28px                     제목 왼쪽 위젯 아이콘 칸
+     --gd-widget-header-gap        8px                      아이콘 ~ 제목, 제목 ~ 액션
+     --gd-widget-title-group-gap   4px                      제목 묶음 안 간격
+     --gd-widget-copy-gap          4px                      제목 ~ 부제
+     --gd-widget-title-size        15px (HIG subheadline)   위젯 제목 글자
+     --gd-widget-subtitle-size     12px (HIG caption)       위젯 부제 글자
+     모든 값은 고정 숫자다(화면 폭에 따라 늘어나지 않음). Figma 에 그대로 옮길 수 있다.
+     --gd-widget-action-size       32px                     제목줄 오른쪽 아이콘 버튼 한 변
+     --gd-widget-action-glyph      16px                     그 버튼 안 아이콘
+     --gd-widget-action-gap        8px                      액션 버튼 사이
+     ========================================================== */
+  --gd-widget-pad-x: 16px;
+  --gd-widget-pad-y: 16px;
+  --gd-widget-header-pad-top: 12px;
+  --gd-widget-header-pad-bottom: 8px;
+  --gd-widget-content-gap-top: 4px;
+  --gd-widget-header-icon-size: 28px;
+  --gd-widget-header-gap: 8px;
+  --gd-widget-title-group-gap: 4px;
+  --gd-widget-copy-gap: 4px;
+  --gd-widget-title-size: 15px;
+  --gd-widget-title-weight: 700;
+  --gd-widget-title-tracking: -0.015em;
+  --gd-widget-title-line-height: 1.25;
+  --gd-widget-subtitle-size: 12px;
+  --gd-widget-subtitle-weight: 550;
+  --gd-widget-subtitle-tracking: 0;
+  --gd-widget-subtitle-line-height: 1.35;
+  --gd-widget-action-size: 32px;
+  --gd-widget-action-glyph: 16px;
+  --gd-widget-action-gap: 8px;
 
-  /* ----------------------------------------------------------
-     Widget text levels — 모든 위젯 본문의 글자 크기 단계 (단일 원본)
+  /* ==========================================================
+     3. 위젯 안 콘텐츠 간격 (Figma: Widget / Spacing)
+     ----------------------------------------------------------
+     위젯 CSS(widgets/*.css)는 간격을 쓸 때 px 대신 아래 "간격 단어" 중 하나를
+     고른다. 모두 4pt 격자(4·8·12·16) 위에 있다. 원본 숫자는 design-tokens.css 의
+     --gd-sp-1(4) / --gd-sp-2(8) / --gd-sp-3(12) / --gd-sp-4(16).
+
+     간격 하나에는 속성 하나만 쓴다: 형제 요소 사이 간격은 부모의 gap 으로,
+     요소 안쪽 여백은 padding 으로. 같은 간격을 margin + padding + top 으로
+     나눠 쓰지 않는다.
+
+     이름                            값    어디에 쓰나
+     --gd-widget-inline-gap          8px   한 줄 안: 아이콘 ~ 글자, 칩 ~ 칩
+     --gd-widget-section-gap-tight   4px   붙어 있어야 하는 두 줄: 제목 ~ 보조 줄
+     --gd-widget-section-gap         8px   목록 행 사이, 작은 묶음 사이
+     --gd-widget-stack-gap           8px   위젯 안 큰 덩어리 사이 (요약 ~ 목록)
+     --gd-widget-section-margin-y    8px   섹션 위아래 간격 (예전 margin 방식 섹션용)
+     --gd-widget-panel-pad           8px   위젯 안 작은 카드(패널)의 안쪽 여백
+     --gd-widget-gap-tight           8px   (예전 이름) section-gap 과 같음
+     --gd-widget-gap                 8px   (예전 이름) stack-gap 과 같음
+     --gd-widget-item-copy-gap       4px   목록 행의 제목 ~ 시간 줄
+     --gd-section-title-gap          4px   섹션 제목 안: 아이콘 ~ 제목 글자
+     --gd-section-title-margin-bottom 8px  섹션 제목 ~ 섹션 내용
+     ========================================================== */
+  --gd-widget-inline-gap: 8px;
+  --gd-widget-section-gap-tight: 4px;
+  --gd-widget-section-gap: 8px;
+  --gd-widget-stack-gap: 8px;
+  --gd-widget-section-margin-y: 8px;
+  --gd-widget-panel-pad: 8px;
+  --gd-widget-gap-tight: 8px;
+  --gd-widget-gap: 8px;
+  --gd-widget-item-copy-gap: 4px;
+  --gd-widget-item-line-height: 1.3;
+  --gd-widget-meta-line-height: 1.35;
+  --gd-section-title-gap: 4px;
+  --gd-section-title-margin-bottom: 8px;
+
+  /* 예전 간격 이름 (위젯 CSS 일부가 아직 쓴다). 새 코드는 --gd-sp-* 나 위 간격 단어를 쓴다.
+     예전에는 6px·10px 같은 반 칸 값이었지만 지금은 모두 4pt 격자 위 값이다. */
+  --gd-space-2xs: 4px;
+  --gd-space-xs: 8px;
+  --gd-space-sm: 8px;
+  --gd-space-md: 8px;
+  --gd-space-lg: 12px;
+  --gd-space-xl: 16px;
+  --gd-space-2xl: 20px;
+
+  /* ==========================================================
+     4. 위젯 글자 크기 단계 (Figma: Widget / Text) — 모든 위젯 공통
      ----------------------------------------------------------
      모든 위젯은 내용만 다르고 글자 단계는 같아야 한다.
-     그래서 위젯 CSS(src/styles/widgets/*.css, mobile.css의 위젯 규칙 등)는
-     font-size에 px 숫자나 --gd-font-*(HIG 원본 값)를 직접 쓰지 않고
-     아래 --gd-widget-text-* 단계 중 하나만 고른다.
-     크기를 바꾸고 싶으면 위젯 파일이 아니라 여기 값 하나를 바꾸면
-     모든 위젯이 함께 바뀐다.
+     위젯 CSS 는 font-size 에 px 숫자나 --gd-font-*(HIG 원본 값)를 직접 쓰지 않고
+     아래 --gd-widget-text-* 중 하나만 고른다. 크기를 바꾸려면 여기 한 줄을 바꾼다.
 
      값은 foundation/design-tokens.css 의 HIG 텍스트 스타일을 가리킨다.
-     Pixel Desk 테마는 foundation/design-tokens.css 맨 아래에서 11/12/13px 단계를
-     12px로 모으므로, 여기 단계도 자동으로 따라간다.
+     Pixel Desk 는 design-tokens.css 맨 아래에서 11/12/13px 단계를 12px 로 모은다.
 
-     단계        값(px)  HIG 원본      어디에 쓰나 (모든 위젯 공통)
+     단계        값(px)  HIG 원본      어디에 쓰나
      caption     11      caption2      eyebrow("SELECTED PERIOD"), 배지, 아주 작은 라벨
      meta        12      caption       보조 정보: 시간, 날짜, 카테고리, 개수
      item        13      footnote      목록 한 줄의 제목, 버튼·칩 글자
-     heading     13      footnote      위젯 안 섹션 제목 (굵기로 item과 구분, 아래 --gd-section-title-*)
+     heading     13      footnote      위젯 안 섹션 제목 (굵기로 item 과 구분)
      copy        15      subheadline   긴 본문, 메모 내용, 카드 부제
      input       16      callout       입력칸·선택칸 (모바일 Safari 자동 확대 방지 최소 16px)
      title       17      headline      카드 안에서 가장 강조되는 한 줄
      hero        20      title3        위젯의 핵심 문장·핵심 숫자 (Today 문장, Money 합계)
-     display     28      title1        화면에서 가장 큰 숫자 (넓은 화면의 Money 합계)
+     display     28      title1        화면에서 가장 큰 숫자
 
-     위젯 프레임 자체(제목·부제)는 이 단계가 아니라 아래
-     --gd-widget-title-size / --gd-widget-subtitle-size 를 쓴다. */
+     위젯 틀의 제목·부제는 이 단계가 아니라 2번의 --gd-widget-title-size /
+     --gd-widget-subtitle-size 를 쓴다.
+     ========================================================== */
   --gd-widget-text-caption: var(--gd-font-caption2);
   --gd-widget-text-meta: var(--gd-font-caption);
   --gd-widget-text-item: var(--gd-font-footnote);
@@ -108,150 +186,147 @@
   --gd-widget-text-hero: var(--gd-font-title3);
   --gd-widget-text-display: var(--gd-font-title1);
 
-  /* 반복되는 목록 행(Calendar 일정, Money 거래, Today Focus 요약, Career 지원 건)의
-     두 줄. 예전에는 12px / 11px 로 단계 표와 따로 놀았다.
-     이제 위 단계의 item / meta 를 그대로 가리킨다(이름은 기존 CSS 호환용). */
-  --gd-widget-item-font-size: var(--gd-widget-text-item);
-  --gd-widget-meta-font-size: var(--gd-widget-text-meta);
-  --gd-widget-item-copy-gap: 3px;
-  --gd-widget-item-line-height: 1.3;
-  --gd-widget-meta-line-height: 1.35;
+  /* 목록 행 두 줄(제목 / 보조 줄)의 예전 이름. 위 item / meta 와 같다. */
+  --gd-widget-item-font-size: var(--gd-font-footnote);
+  --gd-widget-meta-font-size: var(--gd-font-caption);
 
-  /*
-   * Widget Frame contract / 위젯 프레임 계약
-   *
-   * EN: These values are the single geometry source for ordinary widget
-   * headers. Theme files may change color/material, while every widget uses
-   * the same title size and header padding. Widget-specific frame exceptions
-   * belong here only if the product requirements explicitly change.
-   * KO: 모든 위젯 제목과 header의 기준값은 여기서만 정한다. 테마는 색과
-   * 재질을 담당하며, 위젯 파일에서는 공통 frame 크기나 간격을 바꾸지 않는다.
-   */
-  --gd-widget-title-size: var(--gd-widget-desktop-title-size);
-  --gd-widget-title-weight: 700;
-  --gd-widget-title-tracking: -0.015em;
-  --gd-widget-subtitle-size: var(--gd-widget-desktop-subtitle-size);
-  --gd-widget-subtitle-weight: 550;
-  --gd-widget-subtitle-tracking: 0;
-  --gd-widget-title-line-height: 1.25;
-  --gd-widget-subtitle-line-height: 1.35;
-  --gd-widget-header-icon-size: var(--gd-widget-desktop-icon-size);
-  --gd-widget-header-gap: var(--gd-ratio-2);
-  --gd-widget-title-group-gap: var(--gd-ratio-1);
-  --gd-widget-copy-gap: var(--gd-ratio-1);
-  --gd-widget-header-min-height: calc(
-    var(--gd-widget-header-icon-size) +
-    var(--gd-widget-header-pad-top) +
-    var(--gd-widget-header-pad-bottom)
-  );
-  /* Shared vertical rhythm
-     Use this as the margin between sibling content sections. Horizontal item
-     groups may keep their local `gap`, but top-level panels should not invent
-     separate vertical spacing values. / 위젯의 위아래 섹션 간격은 이 margin
-     token 하나로 조절합니다. */
-  --gd-widget-section-margin-y: var(--gd-space-sm);
-  --gd-widget-content-start-margin: var(--gd-space-lg);
-  --gd-widget-section-title-bottom: var(--gd-space-sm);
-  --gd-section-title-size: var(--gd-widget-text-heading); /* 섹션 제목 = heading 단계 (위 표) */
+  /* 위젯 안 섹션 제목 (Today Focus "Top 3", Journal 질문 제목 등) */
+  --gd-section-title-size: var(--gd-font-footnote);
   --gd-section-title-weight: 700;
   --gd-section-title-line-height: 1.3;
   --gd-section-title-tracking: -0.01em;
-  --gd-widget-section-title-gap: var(--gd-space-xs);
-  --gd-section-title-gap: var(--gd-widget-section-title-gap);
-  --gd-section-title-margin-bottom: var(--gd-widget-section-title-bottom);
 
-  /* 2c. Scrollbar skin
-     Keep widget/body scrollbars on the same visual system unless a theme
-     explicitly overrides these values. */
+  /* ==========================================================
+     5. 버튼·입력칸 높이
+     ----------------------------------------------------------
+     --gd-control-height-sm: 위젯 안 작은 버튼·칩·선택칸 높이
+     --gd-control-height-md: 일반 버튼·입력칸 높이
+     (제목줄 액션 버튼은 2번의 --gd-widget-action-size 를 따로 쓴다)
+     터치 기기에서는 .gd-hit-target 이 보이지 않는 44px 누름 영역을 더한다.
+     ========================================================== */
+  --gd-control-height-sm: 32px;
+  --gd-control-height-md: 32px;
+
+  /* ==========================================================
+     6. 앱 셸 (Figma: App / Shell)
+     ----------------------------------------------------------
+     위젯 영역이 화면 가장자리에서 떨어진 거리 = shell pad + main pad.
+     상단바·사이드바 크기도 여기서만 정한다.
+     ========================================================== */
+  --gd-shell-pad-x: clamp(16px, 2.4vw, 36px);
+  --gd-shell-pad-top: 12px;
+  --gd-shell-pad-bottom: 24px;
+  --gd-main-pad-x: 4px;
+  --gd-main-pad-y: 4px;
+  --gd-topbar-min-height: 72px;
+  --gd-topbar-pad-x: 20px;
+  --gd-topbar-gap: 12px;
+  --gd-sidebar-width-expanded: 200px;
+  --gd-sidebar-width-collapsed: 60px;
+  --gd-sidebar-brand-height: 88px;
+  --gd-sidebar-body-pad: 12px;
+  --gd-sidebar-section-gap: 8px;
+  --gd-sidebar-tab-icon-gap: 8px;
+
+  /* ==========================================================
+     7. 모바일 위젯 틀 (Figma: Mobile / Widget Frame)
+     ----------------------------------------------------------
+     widget-frame/mobile-widget-frame.css 가 이 값을 읽는다.
+     이름                              값            뜻
+     --gd-mobile-page-gutter           16px          화면 좌우 끝 ~ 위젯 카드
+     --gd-mobile-widget-gap            8px           위젯 카드 사이
+     --gd-mobile-widget-inset          16px          카드 좌우 안쪽 여백
+     --gd-mobile-widget-header-pad-y   8px           제목줄 위아래 여백
+     --gd-mobile-widget-content-gap-top 4px          제목줄 아래 ~ 콘텐츠 시작 (데스크톱과 같음)
+     --gd-mobile-widget-icon-size      24px          제목 왼쪽 아이콘 칸
+     --gd-mobile-widget-title-size     16px          위젯 제목
+     --gd-mobile-widget-subtitle-size  12px          위젯 부제
+     --gd-mobile-action-size           44px          제목줄 버튼 (HIG 최소 누름 크기)
+     --gd-mobile-row-pad-y / -x        8px / 8px     목록 행 안쪽 여백
+     ========================================================== */
+  --gd-mobile-space-1: 4px;
+  --gd-mobile-space-2: 8px;
+  --gd-mobile-space-3: 12px;
+  --gd-mobile-space-4: 16px;
+  --gd-mobile-page-gutter: 16px;
+  --gd-mobile-widget-gap: 8px;
+  --gd-mobile-widget-inset: 16px;
+  --gd-mobile-content-gap: 8px;
+  --gd-mobile-tight-gap: 4px;
+  --gd-mobile-control-gap: 8px;
+  --gd-mobile-row-pad-y: 8px;
+  --gd-mobile-row-pad-x: 8px;
+  --gd-mobile-action-size: 44px;
+  --gd-mobile-widget-action-size: 44px;
+  --gd-mobile-widget-title-size: 16px;
+  --gd-mobile-widget-subtitle-size: 12px;
+  --gd-mobile-widget-icon-size: 24px;
+  --gd-mobile-widget-icon-glyph-size: 16px;
+  --gd-mobile-widget-header-pad-y: 8px;
+  --gd-mobile-widget-content-gap-top: 4px;
+  /* 제목줄 높이 = max(아이콘, 버튼) + 위아래 여백 = 44 + 8 + 8 */
+  --gd-mobile-widget-header-height: 60px;
+  --gd-mobile-widget-min-body-height: 120px;
+  --gd-mobile-widget-long-height: clamp(320px, 52svh, 460px);
+  --gd-mobile-widget-timer-height: clamp(260px, 38svh, 336px);
+
+  /* ==========================================================
+     8. 기본 스크롤바 (크기 + 테마가 덮어쓰기 전 기본 색)
+     ========================================================== */
   --gd-scrollbar-size: 10px;
   --gd-scrollbar-track: hsl(0 0% 100% / 0.18);
   --gd-scrollbar-thumb: hsl(var(--foreground) / 0.24);
   --gd-scrollbar-thumb-hover: hsl(var(--foreground) / 0.34);
   --gd-scrollbar-border: hsl(0 0% 100% / 0.18);
-
-  /* Mobile rhythm uses a dedicated 4-point scale. The page gutter and inner
-   * widget inset are larger than the 8px gap between widget cards; compact
-   * controls use the smaller steps. / 모바일 간격은 4px 단위로 관리합니다. */
-  --gd-mobile-space-1: 4px;
-  --gd-mobile-space-2: 8px;
-  --gd-mobile-space-3: 12px;
-  --gd-mobile-space-4: 16px;
-  --gd-mobile-widget-gap: var(--gd-mobile-space-2);
-  --gd-mobile-widget-inset: clamp(12px, 3vw, 16px);
-  /* These are the shared aliases consumed by widget-frame/mobile-widget-frame.css. Keep their
-     source values here so the final mobile frame never points at an undefined
-     custom property. */
-  --gd-mobile-content-gap: var(--gd-mobile-space-2);
-  --gd-mobile-tight-gap: var(--gd-mobile-space-1);
-  --gd-mobile-control-gap: 6px;
-  --gd-mobile-page-gutter: clamp(12px, 4.25vw, 16px);
-  /* Mobile list-row padding.
-     mobile.css의 행 규칙 4곳이 이 두 값을 쓴다:
-       - Today Focus Calendar/Career/Memo 미니 행 (.today-focus-mini-item 등)
-       - Mobile Career 목록 행, Career detail 헤더 행, Career detail 스크롤 영역
-     예전에는 이 토큰이 어디에도 정의되지 않아서 "padding: var(undefined) …"
-     선언 전체가 무효(= padding 0)가 되었다. 그 결과 둥근 모서리 테마(Pastel,
-     Mac Core 등)에서 행의 첫 글자가 모서리에 잘려 "에프앤…"이 "세프앤…"처럼 보였다.
-     값은 데스크톱 .today-focus-* 행 padding(8px 10px, today-focus.css)과 맞췄다. */
-  --gd-mobile-row-pad-y: var(--gd-mobile-space-2);
-  --gd-mobile-row-pad-x: 10px;
-  --gd-mobile-action-size: clamp(40px, 10vw, 44px);
-  --gd-mobile-widget-title-size: clamp(14px, 3.7vw, 16px);
-  --gd-mobile-widget-subtitle-size: clamp(11px, 3vw, 12px);
-  --gd-mobile-widget-icon-size: clamp(22px, 6vw, 26px);
-  --gd-mobile-widget-icon-glyph-size: clamp(16px, 4.5vw, 18px);
-  --gd-mobile-widget-min-body-height: 120px;
-  --gd-mobile-widget-action-size: var(--gd-mobile-action-size);
-  --gd-mobile-widget-header-pad-y: clamp(8px, 2.1vw, 10px);
-  --gd-mobile-widget-header-height: calc(
-    max(var(--gd-mobile-widget-icon-size), var(--gd-mobile-widget-action-size)) +
-    var(--gd-mobile-widget-header-pad-y) +
-    var(--gd-mobile-widget-header-pad-y)
-  );
-  --gd-mobile-widget-long-height: clamp(320px, 52svh, 460px);
-  --gd-mobile-widget-timer-height: clamp(260px, 38svh, 336px);
-
-  /* 2b. Shell spacing
-     These map directly to Figma frame paddings and widths.
-     특히 laptop 모드 정리할 때는 아래 순서로 보면 편하다:
-     1) shell pad = 앱 전체 프레임 여백
-     2) main pad = 위젯 영역 시작 여백
-     3) topbar/sidebar = 상단/좌측 프레임 크기 */
-  /* Wide dashboard canvas
-     main pad + shell pad is the actual distance from topbar/sidebar to widgets.
-     Wide 여백은 아래 다섯 값만 조절하면 되고 위젯 개별 margin은 건드리지 않는다. */
-  /* Keep the 12-column dashboard close to the available window edges.
-     The old 5.8vw/112px cap left large empty gutters beside the grid on wide
-     screens. Mobile and Laptop modes may still override this shell token. */
-  --gd-shell-pad-x: clamp(16px, 2.4vw, 36px);
-  --gd-shell-pad-top: 10px;
-  --gd-shell-pad-bottom: 24px;
-  --gd-main-pad-x: 4px;
-  --gd-main-pad-y: 4px;
-  --gd-topbar-min-height: 70px;
-  --gd-topbar-pad-x: 20px;
-  --gd-topbar-gap: 12px;
-  --gd-sidebar-width-expanded: clamp(198px, 17vw, 200px);
-  --gd-sidebar-width-collapsed: 60px;
-  --gd-sidebar-brand-height: 86px;
-  --gd-sidebar-body-pad: 12px;
-  --gd-sidebar-section-gap: 8px;
-  --gd-sidebar-tab-icon-gap: 10px;
-
-  /* 3. Shared control sizing */
-  --gd-control-height-sm: 32px;
-  --gd-control-height-md: 32px;
-  /* Figma: Widget/Frame → Actions. The header consumes these independently
-     from fields and buttons inside a widget. / 제목줄 액션 전용 규격입니다. */
-  --gd-widget-action-size: var(--gd-control-height-sm);
-  --gd-widget-action-gap: var(--gd-space-xs);
-  --gd-widget-action-glyph: 16px;
 }
 
-/* The mobile shell can also be forced on a wide browser. Use the rendered
-   layout, including portaled full views, to select the mobile measurements.
-   화면 너비 대신 실제 모바일 레이아웃을 기준으로 전체 보기까지 맞춥니다. */
+/* ============================================================
+   9. 크기 모드
+   ------------------------------------------------------------
+   같은 이름의 값을 화면 상황에 따라 바꾸는 곳. 값만 바꾸고 규칙은 쓰지 않는다.
+   여기 말고 다른 파일에서 위 변수들을 다시 선언하지 않는다.
+   ============================================================ */
+
+/* 9-1. 노트북 모드 (.app-shell-surface.is-laptop)
+   720×540 브라우저 미리보기와 Tauri/WinUI 창에서 쓰는 촘촘한 밀도.
+   위젯 틀을 한 단계 작게 해서 본문이 더 많이 보이게 한다.
+   (이 모드에서 위젯 본문 버튼·입력칸을 줄이는 규칙은 widget-frame/laptop-density.css) */
+.app-shell-surface.is-laptop {
+  --gd-widget-pad-x: 8px;
+  --gd-widget-pad-y: 8px;
+  --gd-widget-header-pad-top: 4px;
+  --gd-widget-header-pad-bottom: 4px;
+  --gd-widget-content-gap-top: 2px;
+  --gd-widget-header-icon-size: 20px;
+  --gd-widget-header-gap: 4px;
+  --gd-widget-title-group-gap: 4px;
+  --gd-widget-copy-gap: 2px;
+  --gd-widget-title-size: 13px;
+  --gd-widget-title-line-height: 1.2;
+  --gd-widget-subtitle-size: 11px;
+  --gd-widget-subtitle-line-height: 1.25;
+  --gd-widget-action-size: 24px;
+
+  --gd-widget-inline-gap: 4px;
+  --gd-widget-section-gap-tight: 4px;
+  --gd-widget-section-gap: 4px;
+  --gd-widget-stack-gap: 8px;
+  --gd-widget-section-margin-y: 8px;
+  --gd-widget-panel-pad: 8px;
+  --gd-widget-gap-tight: 4px;
+  --gd-widget-gap: 8px;
+  --gd-section-title-size: var(--gd-font-caption2);
+  --gd-section-title-margin-bottom: 4px;
+
+  --gd-control-height-sm: 24px;
+  --gd-control-height-md: 28px;
+
+  font-size: 12px;
+}
+
+/* 9-2. 모바일 레이아웃 (넓은 브라우저에서 모바일 셸을 강제로 켠 경우 포함)
+   화면 폭이 아니라 실제로 그려진 .mobile-layout 을 기준으로 제목줄 버튼 크기를 맞춘다. */
 body:has(.mobile-layout) {
-  --gd-widget-action-size: var(--gd-mobile-widget-action-size);
+  --gd-widget-action-size: 44px;
   --gd-widget-action-glyph: 18px;
 }

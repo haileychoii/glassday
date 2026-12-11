@@ -12,49 +12,15 @@
    user's saved widget order and positions.
    ============================================================ */
 
-.app-shell-surface.is-laptop {
-  --gd-widget-gap-tight: 4px;
-  --gd-widget-gap: 6px;
-  --gd-widget-shell-pad-x: 8px;
-  --gd-widget-shell-pad-bottom: 7px;
-  --gd-widget-header-anchor-y: 4px;
-  --gd-widget-content-gap-top: 2px;
-  --gd-widget-pad-x: 8px;
-  --gd-widget-pad-y: 7px;
-  --gd-widget-header-pad-top: 4px;
-  --gd-widget-header-pad-bottom: 4px;
-  --gd-widget-header-gap: 6px;
-  --gd-widget-title-group-gap: 4px;
-  --gd-widget-copy-gap: 2px;
-  --gd-widget-stack-gap: 6px;
-  --gd-widget-panel-pad: 7px;
-  --gd-widget-inline-gap: 4px;
-  --gd-widget-section-gap-tight: 4px;
-  --gd-widget-section-gap: 6px;
-  --gd-widget-section-margin-y: 6px;
-  --gd-widget-content-start-margin: 8px;
-  --gd-widget-section-title-bottom: 4px;
-
-  --gd-widget-title-size: 13px;
-  --gd-widget-subtitle-size: 10.5px;
-  --gd-widget-header-icon-size: 21px;
-  --gd-widget-header-min-height: 29px;
-  --gd-widget-title-line-height: 1.2;
-  --gd-widget-subtitle-line-height: 1.25;
-  --gd-section-title-size: 11px;
-
-  --gd-control-height-sm: 25px;
-  --gd-control-height-md: 28px;
-  --gd-widget-action-size: var(--gd-control-height-sm);
-
-  font-size: 12px;
-}
+/* 노트북 모드의 위젯 틀·간격 값(제목 13px, 여백 8px 등)은
+   foundation/layout-tokens.css 의 "9-1. 노트북 모드" 에 있다.
+   이 파일에는 그 모드에서 위젯 본문 버튼·입력칸을 촘촘하게 만드는 규칙만 둔다. */
 
 /* Buttons and fields are the densest repeated controls inside widget bodies.
    Keep them readable while removing a few pixels from their standard size. */
 .app-shell-surface.is-laptop .dashboard-grid-item .widget-frame__body
   :is(button, input, select, textarea, .glass-button, .icon-button) {
-  font-size: 11px !important;
+  font-size: var(--gd-widget-text-caption) !important;
   line-height: 1.2;
 }
 
@@ -64,13 +30,13 @@
      EN: Keep a compact minimum, but let content-bearing buttons grow. */
   height: auto !important;
   min-height: var(--gd-control-height-sm) !important;
-  padding-block: 3px !important;
+  padding-block: var(--gd-sp-1) !important;
 }
 
 .app-shell-surface.is-laptop .dashboard-grid-item .widget-frame__body
   :is(input, select, textarea) {
   min-height: var(--gd-control-height-sm) !important;
-  padding-block: 4px !important;
+  padding-block: var(--gd-sp-1) !important;
 }
 
 .app-shell-surface.is-laptop .dashboard-grid-item

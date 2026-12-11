@@ -101,7 +101,7 @@
     > .glass-card.widget-frame {
     position: relative !important;
     display: grid !important;
-    grid-template-rows: minmax(var(--gd-widget-header-min-height), auto)
+    grid-template-rows: minmax(calc(var(--gd-widget-header-icon-size) + var(--gd-widget-header-pad-top) + var(--gd-widget-header-pad-bottom)), auto)
       minmax(0, 1fr) !important;
   }
 
@@ -112,7 +112,7 @@
     box-sizing: border-box !important;
     width: 100% !important;
     height: auto !important;
-    min-height: var(--gd-widget-header-min-height) !important;
+    min-height: calc(var(--gd-widget-header-icon-size) + var(--gd-widget-header-pad-top) + var(--gd-widget-header-pad-bottom)) !important;
     max-height: none !important;
     display: flex !important;
     flex: 0 0 auto !important;

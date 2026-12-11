@@ -408,7 +408,10 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id]
 body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id]
   > .widget-instance-root > .glass-card > .widget-frame__body {
   margin: 0 !important;
-  padding: var(--mobile-widget-inset) !important;
+  /* 위: 제목줄 아래 ~ 콘텐츠 시작 (데스크톱과 같은 4px), 좌우·아래: 카드 안쪽 여백.
+     값은 foundation/layout-tokens.css "7. 모바일 위젯 틀". */
+  padding: var(--gd-mobile-widget-content-gap-top) var(--mobile-widget-inset)
+    var(--mobile-widget-inset) !important;
 }
 
 /* The shared card owns the only visible surface around widget content. */
@@ -621,6 +624,8 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id]
   width: var(--mobile-widget-icon-size) !important;
   min-width: var(--mobile-widget-icon-size) !important;
   height: var(--mobile-widget-icon-size) !important;
+  /* 데스크톱 틀(widget-frame.css)의 min-height(28px)를 모바일 아이콘 크기로 되돌린다. */
+  min-height: var(--mobile-widget-icon-size) !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
