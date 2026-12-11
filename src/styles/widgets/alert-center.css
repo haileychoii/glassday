@@ -108,7 +108,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--gd-sp-2);
 }
 
 .alert-center-title-row strong {
@@ -123,7 +123,7 @@
 .alert-center-title-row span {
   flex-shrink: 0;
   height: 22px;
-  padding: 0 7px;
+  padding: 0 var(--gd-sp-2);
   display: inline-flex;
   align-items: center;
   font-size: var(--gd-widget-text-caption);
@@ -131,7 +131,7 @@
 }
 
 .alert-center-content p {
-  margin-top: 4px;
+  margin-top: var(--gd-sp-1);
   font-size: var(--gd-widget-text-caption);
   line-height: 1.35;
 }
@@ -142,14 +142,14 @@
 
 @container alert-center-widget (max-width: 420px) {
   .alert-center-list {
-    gap: 7px;
+    gap: var(--gd-sp-2);
   }
 
   .alert-center-item {
     min-height: 54px;
     grid-template-columns: 30px minmax(0, 1fr) 14px;
-    gap: 8px;
-    padding: 9px 10px;
+    gap: var(--gd-sp-2);
+    padding: var(--gd-sp-2) var(--gd-sp-2);
   }
 
   .alert-center-icon {
@@ -175,11 +175,11 @@
 @container alert-center-widget (max-height: 300px) {
   .alert-center-item {
     min-height: 48px;
-    padding-block: 7px;
+    padding-block: var(--gd-sp-2);
   }
 
   .alert-center-content p {
-    margin-top: 2px;
+    margin-top: var(--gd-sp-half);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

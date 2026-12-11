@@ -135,7 +135,7 @@
   max-height: none !important;
   min-width: 0 !important;
   min-height: 0 !important;
-  border-radius: var(--gd-radius-panel, 16px);
+  border-radius: var(--gd-radius-panel);
 }
 
 /* A portal has no dashboard slot to provide a definite content height. */
@@ -1663,7 +1663,7 @@ body.theme-pixel-desk .calendar-range-chip {
   height: 1.6em;
   display: inline-grid;
   place-items: center;
-  border-radius: var(--gd-radius-control, 6px);
+  border-radius: var(--gd-radius-control);
 }
 
 .calendar-month-day-cell.is-today:not(#gd-month-guard) .calendar-month-day-number {

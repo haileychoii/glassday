@@ -48,7 +48,7 @@
 
 .habit-tracker__content {
   display: grid;
-  gap: 14px;
+  gap: var(--gd-sp-4);
   min-width: 0;
 }
 
@@ -70,14 +70,14 @@
 
 .habit-tracker__progress {
   display: grid;
-  gap: 8px;
+  gap: var(--gd-sp-2);
 }
 
 .habit-tracker__progress-copy {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--gd-sp-3);
   font-size: var(--gd-widget-text-meta);
 }
 
@@ -106,7 +106,7 @@
 
 .habit-tracker__list {
   display: grid;
-  gap: 8px;
+  gap: var(--gd-sp-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -115,10 +115,10 @@
 .habit-tracker__item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--gd-sp-2);
   min-width: 0;
   min-height: 52px;
-  padding: 7px 8px;
+  padding: var(--gd-sp-2) var(--gd-sp-2);
 }
 
 .habit-tracker__check {
@@ -150,7 +150,7 @@
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 3px;
+  gap: var(--gd-sp-1);
   font-size: var(--gd-widget-text-meta);
   font-variant-numeric: tabular-nums;
 }
@@ -170,8 +170,8 @@
 .habit-tracker__empty {
   display: grid;
   justify-items: center;
-  gap: 12px;
-  padding: 20px 12px;
+  gap: var(--gd-sp-3);
+  padding: var(--gd-sp-5) var(--gd-sp-3);
   text-align: center;
   font-size: var(--gd-widget-text-item);
 }
@@ -181,9 +181,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--gd-sp-2);
   min-height: 38px;
-  padding: 0 12px;
+  padding: 0 var(--gd-sp-3);
   font-size: var(--gd-widget-text-meta);
   font-weight: 650;
   cursor: pointer;
@@ -191,8 +191,8 @@
 
 @container habit-tracker (max-width: 340px) {
   .habit-tracker__item {
-    gap: 7px;
-    padding-inline: 6px;
+    gap: var(--gd-sp-2);
+    padding-inline: var(--gd-sp-2);
   }
 
   .habit-tracker__name {
@@ -214,7 +214,7 @@
 
 .habit-tracker__form {
   display: flex;
-  gap: 8px;
+  gap: var(--gd-sp-2);
   min-width: 0;
 }
 
@@ -223,7 +223,7 @@
   width: 100%;
   min-width: 0;
   min-height: 40px;
-  padding: 0 12px;
+  padding: 0 var(--gd-sp-3);
 }
 
 .habit-tracker__form button:disabled {
@@ -234,7 +234,7 @@
 .habit-tracker__edit-form {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
+  gap: var(--gd-sp-2);
   min-width: 0;
   margin: 0;
 }
@@ -242,7 +242,7 @@
 .habit-tracker__edit-color-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gd-sp-2);
   min-width: 0;
 }
 
@@ -257,9 +257,9 @@
   flex: 1 1 auto;
   align-items: center;
   flex-wrap: nowrap;
-  gap: 6px;
+  gap: var(--gd-sp-2);
   min-width: 0;
-  padding: 2px 0;
+  padding: var(--gd-sp-half) 0;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -289,9 +289,9 @@
 .habit-tracker__custom-color {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--gd-sp-1);
   min-height: 32px;
-  padding: 2px 7px 2px 2px;
+  padding: var(--gd-sp-half) var(--gd-sp-2) var(--gd-sp-half) var(--gd-sp-half);
   font-size: var(--gd-widget-text-caption);
   font-weight: 650;
   cursor: pointer;
@@ -305,7 +305,7 @@
   min-width: 24px;
   height: 24px;
   min-height: 24px;
-  padding: 2px;
+  padding: var(--gd-sp-half);
   cursor: pointer;
 }
 
@@ -329,8 +329,8 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
-  padding: 0 2px;
+  gap: var(--gd-sp-2);
+  padding: 0 var(--gd-sp-half);
   font-size: var(--gd-widget-text-meta);
   font-weight: 700;
 }
@@ -350,7 +350,7 @@
 }
 
 .habit-tracker__week-labels {
-  margin-top: -5px;
+  margin-top: calc(var(--gd-sp-1) * -1);
   font-size: var(--gd-widget-text-caption);
   font-weight: 600;
 }
@@ -359,7 +359,7 @@
   flex: none;
   min-width: 38px;
   min-height: 32px;
-  padding: 0 5px;
+  padding: 0 var(--gd-sp-1);
   font-size: var(--gd-widget-text-caption);
   font-weight: 700;
   cursor: pointer;
@@ -381,8 +381,8 @@
 
 .habit-tracker__heatmap-wrap {
   display: grid;
-  gap: 7px;
-  padding: 8px 2px 2px;
+  gap: var(--gd-sp-2);
+  padding: var(--gd-sp-2) var(--gd-sp-half) var(--gd-sp-half);
 }
 
 .habit-tracker__heatmap-caption {
@@ -396,7 +396,7 @@
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   justify-items: center;
-  gap: 4px;
+  gap: var(--gd-sp-1);
 }
 
 .habit-tracker__heatmap-cell {
@@ -422,7 +422,7 @@
 
 .mobile-layout .habit-tracker__mobile {
   display: grid;
-  gap: 10px;
+  gap: var(--gd-sp-2);
   min-width: 0;
 }
 
@@ -430,13 +430,13 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 3px 8px;
-  padding: 10px 12px;
+  gap: var(--gd-sp-1) var(--gd-sp-2);
+  padding: var(--gd-sp-2) var(--gd-sp-3);
 }
 
 .habit-tracker__mobile-summary > div:first-child {
   display: grid;
-  gap: 2px;
+  gap: var(--gd-sp-half);
 }
 
 .habit-tracker__mobile-summary > div:first-child > span {
@@ -473,13 +473,13 @@
 
 .habit-tracker__mobile-form {
   margin: 0;
-  gap: 6px;
+  gap: var(--gd-sp-2);
 }
 
 .habit-tracker__mobile-form input {
   height: 36px;
   min-height: 36px;
-  padding: 0 9px;
+  padding: 0 var(--gd-sp-2);
   font-size: var(--gd-widget-text-item);
   line-height: 18px;
 }
@@ -488,29 +488,29 @@
   flex: 0 0 auto;
   min-height: 36px;
   height: 36px;
-  padding-inline: 10px;
+  padding-inline: var(--gd-sp-2);
   font-size: var(--gd-widget-text-caption);
 }
 
 .habit-tracker__mobile-list {
   display: grid;
-  gap: 8px;
-  margin: -7px 0 0;
+  gap: var(--gd-sp-2);
+  margin: calc(var(--gd-sp-2) * -1) 0 0;
   padding: 0;
   list-style: none;
 }
 
 .habit-tracker__mobile-card {
   display: grid;
-  gap: 7px;
+  gap: var(--gd-sp-2);
   min-width: 0;
-  padding: 9px 9px 7px;
+  padding: var(--gd-sp-2) var(--gd-sp-2) var(--gd-sp-2);
 }
 
 .habit-tracker__mobile-card-head {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--gd-sp-2);
   min-width: 0;
 }
 
@@ -535,7 +535,7 @@
 .habit-tracker__mobile-streak {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: var(--gd-sp-half);
   flex: none;
   font-size: var(--gd-widget-text-caption);
   font-variant-numeric: tabular-nums;
@@ -562,7 +562,7 @@
   width: 100%;
   min-width: 0;
   height: 36px;
-  padding: 0 9px;
+  padding: 0 var(--gd-sp-2);
   font-size: var(--gd-widget-text-item);
   line-height: 18px;
 }
@@ -585,8 +585,8 @@
 .habit-tracker__mobile-empty {
   display: grid;
   justify-items: center;
-  gap: 8px;
-  padding: 18px 10px;
+  gap: var(--gd-sp-2);
+  padding: var(--gd-sp-4) var(--gd-sp-2);
   text-align: center;
   font-size: var(--gd-widget-text-meta);
 }
@@ -595,19 +595,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: var(--gd-sp-1);
   min-height: 40px;
-  padding: 0 12px;
+  padding: 0 var(--gd-sp-3);
   font-size: var(--gd-widget-text-meta);
   font-weight: 700;
   cursor: pointer;
 }
 
 @media (max-width: 360px) {
-  .habit-tracker__mobile-card { padding-inline: 6px; }
-  .habit-tracker__mobile-card-head { gap: 5px; }
+  .habit-tracker__mobile-card { padding-inline: var(--gd-sp-2); }
+  .habit-tracker__mobile-card-head { gap: var(--gd-sp-1); }
   .habit-tracker__mobile-streak { font-size: var(--gd-widget-text-caption); }
-  .habit-tracker__history-toggle { min-width: 34px; padding-inline: 3px; }
+  .habit-tracker__history-toggle { min-width: 34px; padding-inline: var(--gd-sp-1); }
 }
 
 /* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
@@ -626,7 +626,7 @@
 
   .habit-tracker__mobile {
     display: grid;
-    gap: 10px;
+    gap: var(--gd-sp-2);
     min-width: 0;
   }
 }

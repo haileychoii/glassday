@@ -45,7 +45,7 @@
 .mood-list {
   min-width: 0;
   display: grid;
-  gap: var(--gd-widget-stack-gap, 8px);
+  gap: var(--gd-widget-stack-gap);
 }
 
 /* Wide variant: use the available width for parallel metric rows instead of
@@ -71,11 +71,11 @@
 .mood-row {
   min-width: 0;
   min-height: 64px;
-  padding: var(--gd-widget-panel-pad, 10px);
+  padding: var(--gd-widget-panel-pad);
   display: grid;
   grid-template-rows: auto auto;
   align-content: center;
-  gap: 8px;
+  gap: var(--gd-sp-2);
 }
 
 .mood-row-heading {
@@ -83,14 +83,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--gd-sp-2);
 }
 
 .mood-label {
   min-width: 0;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--gd-sp-2);
   font-size: var(--gd-widget-text-caption);
   font-weight: 750;
   line-height: 1.1;
@@ -110,7 +110,7 @@
   display: inline-flex;
   align-items: baseline;
   justify-content: flex-end;
-  gap: 6px;
+  gap: var(--gd-sp-2);
   text-align: right;
   font-size: var(--gd-widget-text-caption);
   font-weight: 750;
@@ -136,7 +136,7 @@ html.theme-pixel-desk .mood-row,
 body.theme-pixel-desk .mood-row,
 html.theme-pixel .mood-row,
 body.theme-pixel .mood-row {
-  padding: 5px 7px;
+  padding: var(--gd-sp-1) var(--gd-sp-2);
   /* Pixel Desk mood rows use Win98 raised panels while keeping the metric
      color visible. / 회색 평면 패널이 아니라 지표색이 보이는 입체 패널로 둔다. */
 }
@@ -152,7 +152,7 @@ body.theme-pixel .mood-row {
   min-width: 0;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 5px;
+  gap: var(--gd-sp-1);
 }
 
 .mood-dot {
@@ -179,10 +179,10 @@ body.theme-pixel .mood-row {
 
 .mood-reset-button {
   min-width: 0;
-  padding-top: 2px;
+  padding-top: var(--gd-sp-half);
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--gd-sp-2);
   font-size: var(--gd-widget-text-caption);
   font-weight: 750;
   transition: color 140ms ease;
@@ -194,13 +194,13 @@ body.theme-pixel .mood-row {
 
 @container mood-widget (max-width: 360px) {
   .mood-list {
-    gap: 6px;
+    gap: var(--gd-sp-2);
   }
 
   .mood-row {
     min-height: 58px;
-    gap: 6px;
-    padding: 7px;
+    gap: var(--gd-sp-2);
+    padding: var(--gd-sp-2);
   }
 
   .mood-label {
@@ -208,7 +208,7 @@ body.theme-pixel .mood-row {
   }
 
   .mood-value {
-    gap: 4px;
+    gap: var(--gd-sp-1);
     font-size: var(--gd-widget-text-caption);
   }
 

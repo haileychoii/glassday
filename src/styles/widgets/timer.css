@@ -80,7 +80,7 @@
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 0.75fr);
 
-  gap: var(--gd-widget-stack-gap, 12px);
+  gap: var(--gd-widget-stack-gap);
  
   overflow: hidden;
 }
@@ -98,7 +98,7 @@
   min-width: 0;
   min-height: 0;
 
-  padding: var(--gd-widget-panel-pad, 14px);
+  padding: var(--gd-widget-panel-pad);
 }
 
 /* Keep the phone timer composition when this widget is resized narrow inside
@@ -116,7 +116,7 @@
     align-items: stretch;
     justify-items: stretch;
     align-content: stretch;
-    gap: var(--gd-space-sm, 8px);
+    gap: var(--gd-space-sm);
     padding: 0 0 52px;
   }
 
@@ -131,7 +131,7 @@
     align-self: stretch;
     width: 100%;
     min-width: 0;
-    gap: var(--gd-space-sm, 8px);
+    gap: var(--gd-space-sm);
   }
 
   .timer-widget-mode-button {
@@ -139,7 +139,7 @@
     min-width: 0;
     height: 40px;
     min-height: 40px;
-    padding-inline: 4px;
+    padding-inline: var(--gd-sp-1);
     font-size: var(--gd-widget-text-caption);
     white-space: nowrap;
   }
@@ -178,7 +178,7 @@
   .timer-widget-layout:not(.is-settings-visible) .timer-widget-clock-stack {
     width: max-content;
     max-width: 100%;
-    gap: 2px;
+    gap: var(--gd-sp-half);
     white-space: nowrap;
     text-align: center;
   }
@@ -206,7 +206,7 @@
     width: 100%;
     height: 44px;
     min-height: 44px;
-    gap: var(--gd-space-sm, 8px);
+    gap: var(--gd-space-sm);
   }
 
   .timer-widget-layout:not(.is-settings-visible) .timer-widget-prompt {
@@ -226,7 +226,7 @@
     min-width: 0;
     height: 44px;
     min-height: 44px;
-    padding-inline: var(--gd-space-sm, 8px);
+    padding-inline: var(--gd-space-sm);
     font-size: var(--gd-widget-text-meta);
   }
 }
@@ -238,7 +238,7 @@
   align-content: center;
   justify-items: center;
 
-  gap: var(--gd-widget-section-gap, 10px);
+  gap: var(--gd-widget-section-gap);
 
   overflow: hidden;
 }
@@ -247,7 +247,7 @@
   display: grid;
   align-content: start;
 
-  gap: var(--gd-widget-section-gap, 10px);
+  gap: var(--gd-widget-section-gap);
 
   overflow-x: hidden;
   overflow-y: auto;
@@ -260,7 +260,7 @@
   flex-wrap: nowrap;
   align-items: center;
 
-  gap: var(--gd-widget-inline-gap, 7px);
+  gap: var(--gd-widget-inline-gap);
 }
 
 .timer-widget-mode-row {
@@ -348,7 +348,7 @@
   display: grid;
   justify-items: center;
 
-  gap: 4px;
+  gap: var(--gd-sp-1);
 
   text-align: center;
 }
@@ -384,13 +384,13 @@
 .timer-widget-secondary {
   min-height: 32px;
 
-  padding: 0 12px;
+  padding: 0 var(--gd-sp-3);
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  gap: 6px;
+  gap: var(--gd-sp-2);
 
   font-size: var(--gd-widget-text-caption);
   font-weight: 800;
@@ -405,12 +405,12 @@
 
 .timer-widget-stepper-grid {
   display: grid;
-  gap: var(--gd-widget-section-gap, 10px);
+  gap: var(--gd-widget-section-gap);
 }
 
 .timer-widget-stepper-grid label {
   display: grid;
-  gap: var(--gd-widget-section-gap-tight, 6px);
+  gap: var(--gd-widget-section-gap-tight);
 }
 
 .timer-widget-stepper-grid span {
@@ -427,7 +427,7 @@
 
   align-items: center;
 
-  gap: var(--gd-widget-inline-gap, 7px);
+  gap: var(--gd-widget-inline-gap);
 }
 
 .timer-widget-stepper button {
@@ -456,10 +456,10 @@
   width: min(184px, calc(100cqi - 18px));
   max-width: calc(100cqi - 18px);
 
-  padding: 10px;
+  padding: var(--gd-sp-2);
 
   display: grid;
-  gap: 8px;
+  gap: var(--gd-sp-2);
 
   transform: translate(-50%, -50%);
 }
@@ -481,7 +481,7 @@
 
   align-items: center;
 
-  gap: 7px;
+  gap: var(--gd-sp-2);
 }
 
 .timer-widget-time-edit-row button,
@@ -509,10 +509,10 @@
 }
 
 .timer-widget-prompt {
-  padding: 12px;
+  padding: var(--gd-sp-3);
 
   display: grid;
-  gap: 10px;
+  gap: var(--gd-sp-2);
 }
 
 .timer-widget-layout.is-floating-mode .timer-widget-clock {
@@ -535,7 +535,7 @@
   .timer-floating-window .floating-window-titlebar {
     height: 42px;
     min-height: 42px;
-    padding-inline: 12px;
+    padding-inline: var(--gd-sp-3);
   }
 
   .timer-floating-window .floating-window-subtitle,
@@ -546,7 +546,7 @@
   }
 
   .timer-floating-window .timer-floating-body {
-    padding: 4px;
+    padding: var(--gd-sp-1);
   }
 
   .timer-floating-window .timer-widget-main-card {
@@ -589,7 +589,7 @@
   min-width: 0;
   min-height: 0;
 
-  padding: 12px;
+  padding: var(--gd-sp-3);
 
   overflow: hidden;
 }

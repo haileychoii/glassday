@@ -1374,8 +1374,8 @@ body:has(.mobile-layout) .tab-action-toast {
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-grid {
     display: flex !important;
     flex-direction: column;
-    column-gap: var(--gd-mobile-widget-gap, 8px) !important;
-    row-gap: var(--gd-mobile-widget-gap, 8px) !important;
+    column-gap: var(--gd-mobile-widget-gap) !important;
+    row-gap: var(--gd-mobile-widget-gap) !important;
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="today"] .today-focus-grid > .today-focus-section {
@@ -1418,14 +1418,14 @@ body:has(.mobile-layout) .tab-action-toast {
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="alerts"] .alert-center-list {
-    gap: 6px !important;
+    gap: var(--gd-sp-2) !important;
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="alerts"] .alert-center-item {
     min-height: 48px !important;
-    padding: 7px 8px !important;
+    padding: var(--gd-sp-2) var(--gd-sp-2) !important;
     grid-template-columns: 28px minmax(0, 1fr) 14px !important;
-    gap: 7px !important;
+    gap: var(--gd-sp-2) !important;
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="alerts"] .alert-center-icon {
@@ -1440,12 +1440,12 @@ body:has(.mobile-layout) .tab-action-toast {
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="alerts"] .alert-center-title-row span {
     height: 18px !important;
     max-width: 64px !important;
-    padding-inline: 5px !important;
+    padding-inline: var(--gd-sp-1) !important;
     font-size: var(--gd-widget-text-caption) !important;
   }
 
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="alerts"] .alert-center-content p {
-    margin-top: 2px !important;
+    margin-top: var(--gd-sp-half) !important;
     font-size: var(--gd-widget-text-caption) !important;
     line-height: 1.25 !important;
     display: -webkit-box;
@@ -3054,7 +3054,7 @@ body:has(.mobile-layout)
   ) .timer-widget-layout:not(.is-settings-visible) .timer-widget-clock-stack {
     width: max-content !important;
     max-width: 100% !important;
-    gap: 2px !important;
+    gap: var(--gd-sp-half) !important;
     white-space: nowrap !important;
     text-align: center !important;
   }
@@ -3140,7 +3140,7 @@ body:has(.mobile-layout)
   max-width: calc(100cqi - 18px);
   max-height: 218px;
 
-  padding: 10px;
+  padding: var(--gd-sp-2);
   overflow-y: auto;
 }
 
@@ -3170,8 +3170,8 @@ body:has(.mobile-layout)
   right: 6px;
   bottom: 52px;
 
-  padding: 10px;
-  gap: 8px;
+  padding: var(--gd-sp-2);
+  gap: var(--gd-sp-2);
 
   background: hsl(var(--card) / 0.98);
 }
@@ -3222,7 +3222,7 @@ body:has(.mobile-layout) .daily-journal-floating-window .floating-window-resize-
 }
 
 body:has(.mobile-layout) .daily-journal-floating-window .journal-date-nav {
-  gap: 4px;
+  gap: var(--gd-sp-1);
   flex-wrap: nowrap;
   max-width: min(62vw, 250px);
   overflow-x: auto;
@@ -3240,8 +3240,8 @@ body:has(.mobile-layout) :is(.calendar-floating-window, .memo-floating-window, .
 
 body:has(.mobile-layout)
 .timer-floating-window .floating-window-titlebar {
-  padding-inline: 10px;
-  gap: 8px;
+  padding-inline: var(--gd-sp-2);
+  gap: var(--gd-sp-2);
 }
 
 body:has(.mobile-layout)
@@ -3251,7 +3251,7 @@ body:has(.mobile-layout)
 
 body:has(.mobile-layout)
 .timer-floating-body {
-  padding: 6px;
+  padding: var(--gd-sp-2);
 }
 
 /* Mobile timer dialog / 모바일 타이머 창은 데스크톱 저장 좌표 대신 화면 중앙에 표시한다.
@@ -3284,7 +3284,7 @@ body:has(.mobile-layout)
   .timer-floating-window .floating-window-titlebar {
     height: 44px;
     min-height: 44px;
-    padding-inline: 12px;
+    padding-inline: var(--gd-sp-3);
   }
 
   body:has(.mobile-layout)
@@ -3345,7 +3345,7 @@ body:has(.mobile-layout)
 .mobile-layout .daily-journal-widget .journal-section-title {
   display: flex !important;
   align-items: center !important;
-  gap: 6px !important;
+  gap: var(--gd-sp-2) !important;
   font-weight: 750 !important;
   font-size: var(--gd-widget-text-meta) !important;
   line-height: 1.3 !important;
@@ -3356,12 +3356,12 @@ body:has(.mobile-layout)
   height: 12px !important;
 }
 .mobile-layout .daily-journal-widget :is(.journal-add-row, .journal-clip-row) {
-  gap: 6px !important;
-  margin-bottom: 6px !important;
+  gap: var(--gd-sp-2) !important;
+  margin-bottom: var(--gd-sp-2) !important;
 }
 .mobile-layout .daily-journal-widget :is(.journal-task-item, .journal-clip-item) {
   min-width: 0;
-  padding: 7px 8px;
+  padding: var(--gd-sp-2) var(--gd-sp-2);
 }
 
 /* ============================================================================
@@ -3396,7 +3396,7 @@ body:has(.mobile-layout)
 }
 .mobile-layout .daily-journal-widget .journal-date-nav--body {
   display: grid !important;
-  margin-bottom: 7px !important;
+  margin-bottom: var(--gd-sp-2) !important;
 }
 
 /* The native date input keeps its onChange and picker behavior. */
@@ -3408,7 +3408,7 @@ body:has(.mobile-layout)
   min-width: 0 !important;
   margin-inline: auto !important;
   justify-self: center !important;
-  gap: 8px !important;
+  gap: var(--gd-sp-2) !important;
 }
 .mobile-layout .daily-journal-widget .journal-date-nav :is(button, input) {
   flex: none !important;
@@ -3422,7 +3422,7 @@ body:has(.mobile-layout)
   box-sizing: border-box !important;
 }
 .mobile-layout .daily-journal-widget .journal-date-nav input {
-  padding-inline: 3px !important;
+  padding-inline: var(--gd-sp-1) !important;
   font-size: var(--gd-widget-text-copy);
   text-align: center !important;
 }
@@ -3456,8 +3456,8 @@ body:has(.mobile-layout)
   z-index: 1 !important;
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) !important;
-  gap: 10px !important;
-  padding: 8px 0 4px !important;
+  gap: var(--gd-sp-2) !important;
+  padding: var(--gd-sp-2) 0 var(--gd-sp-1) !important;
   margin: 0 !important;
   /* Let the shared widget surface show through; a solid card here creates a
    * second, theme-blind panel behind the pinned date and Summary row. */
@@ -3471,8 +3471,8 @@ body:has(.mobile-layout)
   min-width: 0 !important;
   min-height: 0 !important;
   height: auto !important;
-  padding: 0 0 12px !important;
-  gap: 10px !important;
+  padding: 0 0 var(--gd-sp-3) !important;
+  gap: var(--gd-sp-2) !important;
   overflow-x: hidden !important;
   overflow-y: auto !important;
   overscroll-behavior-y: contain;
@@ -3487,9 +3487,9 @@ body:has(.mobile-layout)
   width: 100% !important;
   min-height: 44px !important;
   min-width: 0 !important;
-  padding: 8px 10px !important;
+  padding: var(--gd-sp-2) var(--gd-sp-2) !important;
   margin: 0 !important;
-  gap: 8px !important;
+  gap: var(--gd-sp-2) !important;
   border: 1px solid var(--journal-panel-border) !important;
   background: var(--journal-panel) !important;
   color: var(--journal-text) !important;
@@ -3517,14 +3517,14 @@ body:has(.mobile-layout)
 .mobile-layout .daily-journal-widget .journal-summary-row[data-mobile-open="true"] {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 5px !important;
+  gap: var(--gd-sp-1) !important;
   min-width: 0 !important;
-  margin: 0 0 7px !important;
+  margin: 0 0 var(--gd-sp-2) !important;
 }
 .mobile-layout .daily-journal-widget
   .journal-summary-card:not(.journal-score-strip-card) {
   min-height: 36px !important;
-  padding: 5px 7px !important;
+  padding: var(--gd-sp-1) var(--gd-sp-2) !important;
 }
 .mobile-layout .daily-journal-widget .journal-score-strip-card {
   grid-column: 1 / -1 !important;
@@ -3539,16 +3539,16 @@ body:has(.mobile-layout)
 .mobile-layout .daily-journal-widget .journal-score-strip {
   display: grid !important;
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  gap: 4px !important;
+  gap: var(--gd-sp-1) !important;
 }
 .mobile-layout .daily-journal-widget .journal-score-inline {
   min-width: 0 !important;
   min-height: 50px !important;
-  padding: 5px 2px !important;
-  gap: 3px !important;
+  padding: var(--gd-sp-1) var(--gd-sp-half) !important;
+  gap: var(--gd-sp-1) !important;
 }
 .mobile-layout .daily-journal-widget .journal-score-stepper {
-  gap: 3px !important;
+  gap: var(--gd-sp-1) !important;
 }
 .mobile-layout .daily-journal-widget .journal-score-stepper button {
   flex: 0 0 24px !important;
@@ -3560,10 +3560,10 @@ body:has(.mobile-layout)
 /* E. Writing inputs remain legible after reducing panel spacing. */
 .mobile-layout .daily-journal-widget .journal-section {
   min-width: 0 !important;
-  padding: 12px 10px !important;
+  padding: var(--gd-sp-3) var(--gd-sp-2) !important;
 }
 .mobile-layout .daily-journal-widget .journal-section-title {
-  margin-bottom: 7px !important;
+  margin-bottom: var(--gd-sp-2) !important;
 }
 .mobile-layout .daily-journal-widget .journal-task-item > input {
   width: 100% !important;
@@ -3584,7 +3584,7 @@ body:has(.mobile-layout)
 }
 .mobile-layout .daily-journal-widget .journal-section textarea {
   min-height: 76px !important;
-  padding: 9px !important;
+  padding: var(--gd-sp-2) !important;
   font-size: var(--gd-widget-text-item);
   line-height: 1.5 !important;
 }
@@ -4621,7 +4621,7 @@ body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .mo
   body:has(.mobile-layout) .study10-floating-window .floating-window-titlebar {
     height: 48px !important;
     min-height: 48px !important;
-    padding: 6px 10px !important;
+    padding: var(--gd-sp-2) var(--gd-sp-2) !important;
   }
 
   body:has(.mobile-layout) .study10-floating-window .floating-window-title {
@@ -4641,7 +4641,7 @@ body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .mo
 
   body:has(.mobile-layout) .study10-floating-window .study10-note-panel textarea {
     min-height: 72px !important;
-    padding: 7px !important;
+    padding: var(--gd-sp-2) !important;
   }
 
   body:has(.mobile-layout) .study10-floating-window .floating-window-body,

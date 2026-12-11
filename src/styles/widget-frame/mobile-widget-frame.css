@@ -383,8 +383,8 @@ body:has(.mobile-layout) .settings-section-tab {
   min-width: var(--mobile-widget-action-size) !important;
   min-height: var(--mobile-widget-action-size) !important;
   height: var(--mobile-widget-action-size) !important;
-  padding: 0 8px !important;
-  gap: 6px !important;
+  padding: 0 var(--gd-sp-2) !important;
+  gap: var(--gd-sp-2) !important;
   font-size: var(--gd-widget-text-meta) !important;
   box-sizing: border-box !important;
 }

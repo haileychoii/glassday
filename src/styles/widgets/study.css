@@ -69,10 +69,10 @@
 
 .study-widget,
 .study10-detail-body {
-  --study10-gap: var(--gd-widget-section-gap, 8px);
-  --study10-gap-tight: var(--gd-widget-section-gap-tight, 6px);
-  --study10-panel-pad: var(--gd-widget-panel-pad, 12px);
-  --study10-control-height: var(--gd-control-height-md, 32px);
+  --study10-gap: var(--gd-widget-section-gap);
+  --study10-gap-tight: var(--gd-widget-section-gap-tight);
+  --study10-panel-pad: var(--gd-widget-panel-pad);
+  --study10-control-height: var(--gd-control-height-md);
 }
 
 .study-widget {
@@ -155,7 +155,7 @@
   flex: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--gd-sp-1);
 }
 
 /* Task and note column */
@@ -181,7 +181,7 @@
   height: 100%;
   min-width: 0;
   min-height: 0;
-  padding: var(--gd-space-md, 10px);
+  padding: var(--gd-space-md);
   overflow: auto;
   container-type: size;
   container-name: study-widget;
@@ -240,11 +240,11 @@
 .study10-summary-card {
   min-width: 0;
   min-height: 62px;
-  padding: 9px 11px;
+  padding: var(--gd-sp-2) var(--gd-sp-3);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 3px;
+  gap: var(--gd-sp-1);
 }
 
 .study10-summary-card > span,
@@ -273,7 +273,7 @@
   width: 66px;
   min-width: 0;
   height: 23px;
-  padding: 0 6px;
+  padding: 0 var(--gd-sp-2);
   font-size: var(--gd-widget-text-caption);
   font-weight: 700;
 }
@@ -328,7 +328,7 @@
 }
 
 .study10-today-button {
-  padding: 0 10px;
+  padding: 0 var(--gd-sp-2);
   font-size: var(--gd-widget-text-caption);
   font-weight: 700;
 }
@@ -336,7 +336,7 @@
 .study10-date-control {
   min-width: 0;
   height: var(--study10-control-height);
-  padding: 0 9px;
+  padding: 0 var(--gd-sp-2);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -379,7 +379,7 @@
   min-width: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 5px;
+  gap: var(--gd-sp-1);
 }
 
 /* Subject control
@@ -427,11 +427,11 @@
 .study10-subject-tool {
   min-width: 0;
   min-height: 37px;
-  padding: 5px 7px 5px 23px;
+  padding: var(--gd-sp-1) var(--gd-sp-2) var(--gd-sp-1) var(--gd-sp-6);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 5px;
+  gap: var(--gd-sp-1);
   text-align: left;
   transition: border-color 140ms ease, background-color 140ms ease,
     transform 140ms ease;
@@ -473,11 +473,11 @@
 .study10-timer-button,
 .study10-add-button {
   min-height: 30px;
-  padding: 0 10px;
+  padding: 0 var(--gd-sp-2);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: var(--gd-sp-1);
   font-size: var(--gd-widget-text-caption);
   font-weight: 750;
 }
@@ -503,7 +503,7 @@
   position: fixed;
   inset: 0;
   z-index: 100080;
-  padding: 16px;
+  padding: var(--gd-sp-4);
   display: grid;
   place-items: center;
 }
@@ -511,10 +511,10 @@
 .study10-subject-dialog {
   width: min(360px, calc(100vw - 32px));
   max-height: min(520px, calc(100vh - 32px));
-  padding: 14px;
+  padding: var(--gd-sp-4);
   overflow-y: auto;
   display: grid;
-  gap: 11px;
+  gap: var(--gd-sp-3);
 }
 
 .study10-subject-dialog-header,
@@ -523,13 +523,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--gd-sp-2);
 }
 
 .study10-subject-dialog-header > div {
   min-width: 0;
   display: grid;
-  gap: 2px;
+  gap: var(--gd-sp-half);
 }
 
 .study10-subject-dialog-close {
@@ -543,20 +543,20 @@
 .study10-subject-dialog-field {
   min-width: 0;
   display: grid;
-  gap: 5px;
+  gap: var(--gd-sp-1);
 }
 
 .study10-subject-dialog-field input:not([type="color"]) {
   height: 36px;
-  padding: 0 10px;
+  padding: 0 var(--gd-sp-2);
 }
 
 .study10-subject-color-field > div {
   min-height: 38px;
-  padding: 4px 8px 4px 5px;
+  padding: var(--gd-sp-1) var(--gd-sp-2) var(--gd-sp-1) var(--gd-sp-1);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gd-sp-2);
 }
 
 .study10-subject-color-field code {
@@ -586,7 +586,7 @@
 
 .study10-timer {
   min-width: 0;
-  padding: 7px 8px 7px 10px;
+  padding: var(--gd-sp-2) var(--gd-sp-2) var(--gd-sp-2) var(--gd-sp-2);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -642,14 +642,14 @@
   min-width: 290px;
   display: grid;
   grid-template-columns: 31px repeat(6, minmax(32px, 1fr));
-  gap: 3px;
+  gap: var(--gd-sp-1);
 }
 
 .study10-minute-head {
   position: sticky;
   top: 0;
   z-index: 2;
-  padding-bottom: 4px;
+  padding-bottom: var(--gd-sp-1);
 }
 
 .study10-minute-head span {
@@ -659,7 +659,7 @@
 
 .study10-timeline-grid {
   display: grid;
-  gap: 3px;
+  gap: var(--gd-sp-1);
 }
 
 .study10-hour-label {
@@ -716,21 +716,21 @@
   margin-top: var(--study10-gap-tight);
   display: grid;
   grid-template-columns: minmax(82px, 0.7fr) minmax(120px, 1.6fr) 70px auto;
-  gap: 5px;
+  gap: var(--gd-sp-1);
 }
 
 .study10-task-form select,
 .study10-task-form > input {
   min-width: 0;
   height: 30px;
-  padding: 0 8px;
+  padding: 0 var(--gd-sp-2);
   font-size: var(--gd-widget-text-caption);
 }
 
 .study10-estimate-input {
   min-width: 0;
   height: 30px;
-  padding: 0 6px;
+  padding: 0 var(--gd-sp-2);
   display: flex;
   align-items: center;
 }
@@ -757,17 +757,17 @@
   margin-top: var(--study10-gap-tight);
   overflow: auto;
   display: grid;
-  gap: 5px;
+  gap: var(--gd-sp-1);
 }
 
 .study10-task-row {
   min-width: 0;
   min-height: 39px;
-  padding: 5px 6px;
+  padding: var(--gd-sp-1) var(--gd-sp-2);
   display: grid;
   grid-template-columns: 23px 5px minmax(0, 1fr) 26px;
   align-items: center;
-  gap: 6px;
+  gap: var(--gd-sp-2);
 }
 
 .study10-task-row.is-done {
@@ -839,14 +839,14 @@
   width: 100%;
   min-height: 88px;
   margin-top: var(--study10-gap-tight);
-  padding: 9px;
+  padding: var(--gd-sp-2);
   resize: vertical;
   font-size: var(--gd-widget-text-caption);
   line-height: 1.5;
 }
 
 .study10-legacy-note {
-  padding: 8px 10px;
+  padding: var(--gd-sp-2) var(--gd-sp-2);
   line-height: 1.45;
 }
 
@@ -883,7 +883,7 @@
 
 .study10-subject-total {
   min-height: 50px;
-  padding: 9px 11px;
+  padding: var(--gd-sp-2) var(--gd-sp-3);
 }
 
 .study10-subject-total strong {
@@ -899,7 +899,7 @@
 
 .study10-subject-dialog-field textarea {
   min-height: 88px;
-  padding: 9px 10px;
+  padding: var(--gd-sp-2) var(--gd-sp-2);
   resize: vertical;
 }
 
@@ -923,7 +923,7 @@
 
   .study10-summary-card {
     min-height: 54px;
-    padding: 7px 8px;
+    padding: var(--gd-sp-2) var(--gd-sp-2);
   }
 
   .study10-summary-card > strong {
@@ -964,7 +964,7 @@
   }
 
   .study10-panel {
-    padding: 9px;
+    padding: var(--gd-sp-2);
   }
 }
 
@@ -974,12 +974,12 @@
 
 @container study-widget (max-width: 390px) {
   .study10-summary {
-    gap: 4px;
+    gap: var(--gd-sp-1);
   }
 
   .study10-summary-card {
     min-height: 50px;
-    padding: 6px;
+    padding: var(--gd-sp-2);
   }
 
   .study10-summary-card > span,
@@ -1004,13 +1004,13 @@
     grid-column: auto;
     grid-row: auto;
     height: 30px;
-    padding-inline: 4px;
+    padding-inline: var(--gd-sp-1);
     font-size: var(--gd-widget-text-caption);
   }
 
   .study10-subject-tool {
     min-height: 34px;
-    padding-inline: 5px;
+    padding-inline: var(--gd-sp-1);
     grid-template-columns: 6px minmax(0, 1fr);
   }
 
@@ -1019,7 +1019,7 @@
      its own space for the label instead of assigning it a 6px grid column. */
   .study10-subject-control .study10-subject-tool {
     grid-template-columns: minmax(0, 1fr) auto;
-    padding: 5px 5px 5px 23px;
+    padding: var(--gd-sp-1) var(--gd-sp-1) var(--gd-sp-1) var(--gd-sp-6);
   }
 
   .study10-subject-control .study10-subject-tool > span:not(.study10-subject-dot) {
