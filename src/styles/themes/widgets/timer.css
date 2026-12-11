@@ -45,7 +45,7 @@
 
 .timer-widget-main-card {
 
-  color: hsl(var(--foreground) / 0.92);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
 
   background:
     radial-gradient(
@@ -98,18 +98,18 @@
 
 .timer-widget-clock {
 
-  color: hsl(var(--foreground) / 0.94);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
 }
 
 .timer-widget-duration-label {
 
-  color: hsl(var(--muted-foreground) / 0.86);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .timer-widget-meta,
 .timer-widget-prompt-copy {
 
-  color: hsl(var(--muted-foreground) / 0.72);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 /* Mode buttons distinguish the selected mode with the active theme color. */
@@ -122,7 +122,7 @@
 
 .timer-widget-mode-button,
 .timer-widget-secondary {
-  color: hsl(var(--foreground) / 0.68);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
   background: hsl(var(--card) / 0.42);
 }
 
@@ -136,24 +136,24 @@
 
 .timer-widget-settings-title {
 
-  color: hsl(var(--foreground) / 0.48);
+  color: hsl(var(--foreground) / var(--gd-label-tertiary));
 }
 
 .timer-widget-stepper-grid span {
 
-  color: hsl(var(--foreground) / 0.44);
+  color: hsl(var(--foreground) / var(--gd-label-tertiary));
 }
 
 .timer-widget-stepper button {
   border: 1px solid hsl(var(--border) / 0.34);
 
-  color: hsl(var(--foreground) / 0.62);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
   background: hsl(var(--card) / 0.48);
 }
 
 .timer-widget-stepper strong {
 
-  color: hsl(var(--foreground) / 0.78);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 /* Time editing popover and controls reuse the shared theme surface tokens. */
@@ -161,7 +161,7 @@
 .timer-widget-time-popover {
   border: 1px solid hsl(var(--border) / 0.52);
 
-  color: hsl(var(--foreground) / 0.9);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
 
   background:
     linear-gradient(
@@ -180,21 +180,21 @@
 
 .timer-widget-time-popover-title {
 
-  color: hsl(var(--muted-foreground) / 0.78);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .timer-widget-time-edit-row button,
 .timer-widget-time-apply {
   border: 1px solid hsl(var(--border) / 0.42);
 
-  color: hsl(var(--foreground) / 0.8);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
   background: hsl(var(--card) / 0.55);
 }
 
 .timer-widget-time-edit-row input {
   border: 1px solid hsl(var(--primary) / 0.28);
 
-  color: hsl(var(--foreground) / 0.9);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
   background: hsl(var(--background) / 0.42);
 }
 

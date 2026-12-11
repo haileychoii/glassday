@@ -57,7 +57,7 @@
 }
 
 .study10-planner {
-  color: hsl(var(--foreground) / 0.94);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
 }
 
 .study10-planner button,
@@ -106,7 +106,7 @@
 
 .study10-summary-card > span,
 .study10-summary-card > label {
-  color: hsl(var(--muted-foreground) / 0.86);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .study10-goal-line input {
@@ -136,7 +136,7 @@
 }
 
 .study10-today-button {
-  color: hsl(var(--foreground) / 0.72);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .study10-date-control {
@@ -191,23 +191,23 @@
 }
 
 .study10-subject-tool small {
-  color: hsl(var(--muted-foreground) / 0.84);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .study10-eraser-tool {
-  color: hsl(var(--muted-foreground) / 0.9);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .study10-subject-add-tool {
   border-style: dashed;
-  color: hsl(var(--foreground) / 0.72);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .study10-timer-button,
 .study10-add-button {
   border: 1px solid hsl(var(--primary) / 0.4);
   background: hsl(var(--primary) / 0.13);
-  color: hsl(var(--foreground) / 0.9);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
 }
 
 /* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
@@ -215,7 +215,7 @@
    앞으로 옮기면 화면이 달라질 수 있다. */
 
 .study10-panel-heading small {
-  color: hsl(var(--muted-foreground) / 0.82);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 /* — Mac Core 테마 전용 — */
@@ -278,7 +278,7 @@
       color-mix(in srgb, hsl(var(--card)) 94%, white 6%),
       color-mix(in srgb, hsl(var(--card)) 90%, var(--study-subject-color) 10%)
     );
-  color: hsl(var(--foreground) / 0.94);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
   box-shadow:
     0 24px 70px hsl(var(--foreground) / 0.22),
     inset 0 1px 0 hsl(0 0% 100% / 0.42);
@@ -302,13 +302,13 @@
 }
 
 .study10-subject-color-field code {
-  color: hsl(var(--muted-foreground) / 0.9);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .study10-subject-dialog-apply {
   border: 1px solid color-mix(in srgb, var(--study-subject-color) 46%, hsl(var(--border)));
   background: var(--study10-accent-gradient);
-  color: hsl(var(--foreground) / 0.92);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
 }
 
 /* — Pixel Desk 테마 전용 — */
@@ -380,7 +380,7 @@
 /* — 모든 테마 공통 — */
 
 .study10-eraser-tool.is-active {
-  --study-subject-color: hsl(var(--foreground) / 0.56);
+  --study-subject-color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 /* ============================================================
@@ -402,7 +402,7 @@
 }
 
 .study10-timer-copy span {
-  color: hsl(var(--muted-foreground) / 0.84);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .study10-timer-button {
@@ -419,7 +419,7 @@
    ============================================================ */
 
 .study10-lock-button.is-active {
-  color: hsl(var(--foreground) / 0.94);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
   border-color: color-mix(in srgb, #a3c4f3 62%, hsl(var(--border)));
   background: color-mix(in srgb, #c6def1 34%, var(--study10-control-bg));
 }
@@ -429,11 +429,11 @@
 }
 
 .study10-minute-head span {
-  color: hsl(var(--muted-foreground) / 0.7);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .study10-hour-label {
-  color: hsl(var(--muted-foreground) / 0.86);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .study10-slot {
@@ -442,7 +442,7 @@
 }
 
 .study10-slot:hover {
-  border-color: hsl(var(--foreground) / 0.38);
+  border-color: hsl(var(--foreground) / var(--gd-label-tertiary));
 }
 
 .study10-slot.is-filled {
@@ -629,7 +629,7 @@
 }
 
 .study10-estimate-input span {
-  color: hsl(var(--muted-foreground) / 0.76);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .study10-task-row {
@@ -645,13 +645,13 @@
 }
 
 .study10-task-delete {
-  color: hsl(var(--muted-foreground) / 0.78);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .study10-task-copy small,
 .study10-empty,
 .study10-legacy-note {
-  color: hsl(var(--muted-foreground) / 0.82);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .study10-task-form :is(input, select):focus,
@@ -673,14 +673,14 @@
 .study10-subject-dialog-header span,
 .study10-subject-dialog-field > span,
 .study10-subject-total span {
-  color: hsl(var(--muted-foreground) / 0.86);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .study10-subject-dialog-field input:not([type="color"]),
 .study10-subject-dialog-field textarea {
   border: 1px solid hsl(var(--border) / 0.66);
   background: hsl(var(--card) / 0.72);
-  color: hsl(var(--foreground) / 0.94);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
   outline: none;
 }
 

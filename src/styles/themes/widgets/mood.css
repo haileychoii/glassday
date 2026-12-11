@@ -51,7 +51,7 @@
 
 .mood-label,
 .mood-value {
-  color: hsl(var(--foreground) / 0.78);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .mood-row {
@@ -86,11 +86,11 @@
 }
 
 .mood-value strong {
-  color: hsl(var(--foreground) / 0.88);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
 }
 
 .mood-value > span {
-  color: hsl(var(--muted-foreground) / 0.84);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 /* — Glass Dark · Aurora 테마 전용 — */
@@ -187,15 +187,15 @@ body.theme-mac-core .mood-row {
 }
 
 .mood-reset-button {
-  color: hsl(var(--muted-foreground) / 0.78);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
 
 .mood-reset-button:hover {
-  color: hsl(var(--foreground) / 0.9);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
 }
 
 .mood-dot {
-  color: hsl(var(--foreground) / 0.62);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
   background: hsl(0 0% 100% / 0.26);
   border: 1px solid hsl(var(--foreground) / 0.1);
 }
@@ -219,7 +219,7 @@ body.theme-mac-core .mood-row {
 }
 
 .mood-reset-button:hover {
-  color: hsl(var(--foreground) / 0.9);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
 }
 
 /* — Pixel Desk 테마 전용 — */
