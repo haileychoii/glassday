@@ -122,6 +122,15 @@ export const WorkspaceTabIcon = ({
     return <Icon className={`${className} workspace-theme-icon-filled`} aria-hidden="true" />;
   }
 
+  /* Mac Core 데스크톱 사이드바: macOS Finder·메일 사이드바처럼 단색 선 아이콘(SF Symbols 대용으로
+     Lucide)을 쓴다. 색은 themes/mac-core.css 의 .workspace-theme-icon-mac-core 가 강조색(파랑)으로
+     칠한다. 예전에는 컬러 이모지(🏠💼📚)라 macOS 앱처럼 보이지 않았다.
+     휴대폰(mobile)은 아래 iOS 이모지 분기를 그대로 쓴다. */
+  if (theme === "mac-core" && !mobile) {
+    const Icon = lucideIcons[resolvedTabId] ?? House;
+    return <Icon className={className} aria-hidden="true" strokeWidth={1.75} />;
+  }
+
   if (theme === "mac-core") {
     const emoji = mobile ? macMobileEmoji[resolvedTabId] : macEmoji[resolvedTabId];
     return (

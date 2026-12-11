@@ -847,6 +847,12 @@ aside .sidebar-workspace-list {
   height: 16px;
 }
 
+/* Mac Core 사이드바 단색 아이콘: macOS 사이드바 기호 크기(중간 크기 행 ≈ 18px). */
+.sidebar-tab-icon svg.workspace-theme-icon-mac-core {
+  width: 18px;
+  height: 18px;
+}
+
 .sidebar-tab-item.is-collapsed .sidebar-tab-icon svg {
   width: 18px;
   height: 18px;
@@ -929,7 +935,9 @@ aside .sidebar-workspace-list {
     drop-shadow(0 0 14px rgb(199 126 255 / 0.16));
 }
 
-.workspace-theme-icon-mac-core {
+/* Mac Core 이모지 아이콘(휴대폰 화면 등 span)만 28px 상자. 데스크톱 사이드바는
+   WorkspaceTabIcon.tsx 가 단색 svg 아이콘을 넣으므로 아래 svg 규칙(18px)을 따른다. */
+span.workspace-theme-icon-mac-core {
   width: 28px;
   height: 28px;
 

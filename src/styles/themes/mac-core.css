@@ -355,19 +355,71 @@
   background: var(--mac-fill-quaternary) !important;
 }
 
-/* 선택된 사이드바 항목: macOS Finder·메일 사이드바(소스 목록)의 선택 행처럼
-   그라데이션·그림자·테두리 없이 systemBlue 단색 + 흰 글자. (크기·둥글기는 layout 파일 몫) */
+/* 선택된 사이드바 항목: macOS(Big Sur 이후) Finder·메일 사이드바의 선택 행.
+   파란 알약 + 흰 글자가 아니라, 옅은 회색 채움 위에 검은 글자 + 파란 아이콘이다.
+   (예전엔 systemBlue 단색 + 흰 글자였는데, 그건 iOS 버튼/목록 선택에 가깝다.)
+   크기·둥글기는 layout 파일(공통 사이드바 탭 규격)이 정한다. */
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)
   .sidebar-tab-item.is-active .sidebar-tab-main {
-  color: #ffffff !important;
-  background: var(--mac-blue) !important;
+  color: var(--mac-text) !important;
+  background: rgb(0 0 0 / 0.1) !important;
   border: 1px solid transparent !important;
   box-shadow: none !important;
 }
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)
-  .sidebar-tab-item.is-active :where(.sidebar-tab-label, .sidebar-tab-main, svg) {
-  color: #ffffff !important;
+  .sidebar-tab-item.is-active :where(.sidebar-tab-label, .sidebar-tab-main) {
+  color: var(--mac-text) !important;
+}
+
+/* 사이드바 아이콘: 강조색(systemBlue) 단색 선 아이콘. 선택 여부와 관계없이 파랑
+   (Finder 사이드바와 같음). 아이콘 컴포넌트: src/components/layout/WorkspaceTabIcon.tsx */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  .sidebar-tab-item .workspace-theme-icon-mac-core {
+  color: var(--mac-blue) !important;
+}
+
+/* 사이드바 맨 위 앱 이름("Glassday / Personal OS"): macOS 사이드바에는 앱 이름 제목이 없다
+   (앱 이름은 메뉴 막대·창 제목 몫). 글자는 숨기고, 그 줄(.sidebar-brand)을 창 제목줄
+   높이로 맞춰 맨 위로 올린다 → 접기 버튼이 macOS처럼 신호등 버튼과 같은 줄 오른쪽에 온다.
+   크기는 새 값이 아니라 공통 토큰(상단바 높이)을 재사용한다.
+   짝: src/components/layout/Sidebar.tsx (.sidebar-brand 안에 제목 + 접기 버튼) */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :is(.sidebar-brand-title, .sidebar-brand-subtitle) {
+  visibility: hidden !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) aside {
+  --gd-sidebar-brand-height: var(--gd-topbar-min-height);
+  padding-top: 0 !important;
+}
+
+/* 사이드바를 접으면 폭이 좁아 신호등 버튼과 접기 버튼이 같은 줄에 겹친다.
+   접힌 상태에서는 예전처럼 제목줄 아래에서 시작한다(접기 버튼이 신호등 아래에 온다). */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  aside:is([data-collapsed="true"], :has(.sidebar[data-collapsed="true"])) {
+  padding-top: var(--gd-topbar-min-height) !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :is(aside, .sidebar)[data-collapsed="true"] .sidebar-brand,
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  aside:has(.sidebar[data-collapsed="true"]) .sidebar-brand {
+  --gd-sidebar-brand-height: auto;
+}
+
+/* 접기 버튼: 제목줄 도구 버튼처럼 배경·테두리 없는 아이콘 버튼 */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .sidebar-collapse-button {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--mac-secondary-text) !important;
+}
+
+/* 선택되지 않은 사이드바 글자: macOS 사이드바 항목 이름은 기본 글자색(검정)이다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  .sidebar-tab-item:not(.is-active) .sidebar-tab-label {
+  color: var(--mac-text) !important;
 }
 
 /* =========================================================
