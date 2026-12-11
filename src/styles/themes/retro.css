@@ -106,7 +106,6 @@ html[data-theme="retro"] .topbar,
 body[data-theme="retro"] .topbar,
 html.theme-retro .topbar,
 body.theme-retro .topbar {
-  min-height: 92px !important;
   background: var(--retro-panel) !important;
   border-top: 2px solid var(--retro-white) !important;
   border-left: 2px solid var(--retro-white) !important;
@@ -452,13 +451,6 @@ body.theme-retro .calendar-event-time {
   html.theme-retro .theme-segmented-control,
   body.theme-retro .theme-segmented-control {
     display: none !important;
-  }
-
-  html[data-theme="retro"] .topbar,
-  body[data-theme="retro"] .topbar,
-  html.theme-retro .topbar,
-  body.theme-retro .topbar {
-    min-height: auto !important;
   }
 
 }
@@ -977,9 +969,6 @@ body.theme-retro {
 /* Main topbar is a menu strip, not another glossy titlebar. */
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   .topbar {
-  min-height: 58px !important;
-  height: auto !important;
-  padding-block: 10px !important;
   background: var(--retro-menu) !important;
   color: var(--retro-text) !important;
   border-top: 2px solid var(--retro-white) !important;
@@ -994,8 +983,6 @@ body.theme-retro {
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.topbar h1, .topbar-title h1) {
-  font-size: 18px !important;
-  line-height: 1.15 !important;
   text-shadow: 1px 1px 0 var(--retro-white) !important;
 }
 

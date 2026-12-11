@@ -161,22 +161,18 @@ html[data-theme="pixel-desk"] .app-shell-main {
 
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .topbar {
   position: relative !important;
-  width: 100% !important;
-  height: 56px !important;
-  min-height: 56px !important;
-  background: #c0c0c0 !important;
-  border-bottom: 2px solid #404040 !important;
+  /* 아래 2px 진회색 선은 border 대신 배경 맨 아래 2px 줄로 그린다.
+     border 는 상단바 높이를 72 → 74px 로 늘려 모든 테마 공통 규격과 어긋난다. */
+  background:
+    linear-gradient(to top, #404040 2px, transparent 2px),
+    #c0c0c0 !important;
+  border-bottom: 0 !important;
   box-shadow:
     0 1px 0 #ffffff inset,
-    0 -1px 0 #808080 inset !important;
+    0 -3px 0 -1px #808080 inset !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   overflow: visible !important;
-}
-
-:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .topbar-inner {
-  min-height: 56px !important;
-  padding: 0 14px !important;
 }
 
 :where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .topbar-actions {
@@ -589,19 +585,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
 ========================================================= */
 
 @media (max-width: 768px) {
-  :where(
-    html[data-theme="pixel-desk"],
-    body[data-theme="pixel-desk"],
-    html.theme-pixel-desk,
-    body.theme-pixel-desk,
-    html.pixel-desk,
-    body.pixel-desk,
-    html.theme-pixel,
-    body.theme-pixel
-  ) .topbar {
-    height: 56px !important;
-    min-height: 56px !important;
-  }
 
   :where(
     html[data-theme="pixel-desk"],
