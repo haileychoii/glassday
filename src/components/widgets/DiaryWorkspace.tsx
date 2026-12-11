@@ -3375,7 +3375,7 @@ export const DiaryWorkspace = () => {
           ) : (
             <>
               <Check />
-              자동 저장
+              Autosaved
             </>
           )}
         </span>

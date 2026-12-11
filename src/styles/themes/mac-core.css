@@ -1175,3 +1175,327 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
     box-shadow: none !important;
   }
 }
+
+/* =========================================================
+   12. 위젯별 안쪽 요소 (Career · Money · Memo · Journal · Study · Mood · Calendar)
+   ---------------------------------------------------------
+   무엇: 6장(묶음/행)과 7장(버튼/입력칸)의 공통 목록에 없는 "위젯 고유 클래스"의 색.
+         예전에는 fixes/shared-layout-and-theme-fixes.css 끝에 흩어져 있었고,
+         정의되지 않은 변수(--mac-material-*)를 써서 일부는 아예 적용되지 않았다.
+   규칙: 색·테두리 색·그림자만 둔다. 크기·간격은 widgets/*.css 와
+         foundation/layout-tokens.css 의 공통 규격을 따른다 (테두리 두께 1px 유지).
+   Apple 기준 (HIG):
+     - 묶음/행  : 테두리 없는 옅은 회색 채움(fill-quaternary). 카드 그림자 없음.
+     - 선택된 행: 옅은 systemBlue 바탕 (Finder 사이드바·메일 목록 선택과 같은 방식).
+     - 글자 버튼: 7장의 흰 Push button 재질.
+     - 아이콘 버튼(삭제·도구): 테두리 없는 글리프 버튼, 마우스를 올리면 회색 칸.
+     - 상태 배지: 테두리 없는 회색 캡슐 + 2단계(secondary) 글자.
+     - 켜진 필터: systemBlue 단색 (그라데이션·번지는 그림자 없음).
+   연결: 이 파일 1장 토큰(--mac-fill-*, --mac-control-*, --mac-field-*, --mac-blue)을 쓴다.
+========================================================= */
+
+/* 12-1. 묶음과 행 — 위젯 안의 반복 카드. Settings 앱의 grouped 목록처럼 회색 채움만. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(
+    .career-summary-card,
+    .career-list-item,
+    .career-board-column,
+    .career-board-card,
+    .career-detail-section,
+    .career-empty-box,
+    .money-overview-hero,
+    .money-summary-panel,
+    .money-budget-panel,
+    .money-visual-panel,
+    .money-recent-panel,
+    .money-detail-card,
+    .money-chart-card,
+    .money-list-card,
+    .money-wishlist-card,
+    .money-wishlist-add-card,
+    .money-recurring-row,
+    .money-category-row,
+    .money-transaction-row,
+    .journal-section,
+    .journal-summary-card,
+    .journal-score-strip-card,
+    .journal-clip-item,
+    .journal-library-item,
+    .memo-list-panel,
+    .memo-workspace,
+    .memo-note-item,
+    .alert-center-item,
+    .study10-summary-card,
+    .study10-date-control,
+    .study10-timer,
+    .study10-panel,
+    .study10-note-panel,
+    .study10-task-row,
+    .study10-empty
+  ) {
+  color: var(--mac-text) !important;
+  background: var(--mac-inner-bg) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 12-2. 선택된 행 — 돈 분류, 위시리스트, 메모 목록에서 지금 고른 항목. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(.money-category-row.is-selected, .money-wishlist-card.is-selected, .memo-note-item.is-active) {
+  background: var(--mac-blue-soft) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 12-3. 글자 버튼 — 7장과 같은 흰 Push button. 누르면 제자리에서 어두워진다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(
+    .career-small-button,
+    .career-filter-pill,
+    .career-danger-button,
+    .money-action-button,
+    .money-secondary-button,
+    .money-danger-button,
+    .money-submit-button,
+    .money-section-tab,
+    .journal-date-nav button,
+    .journal-score-stepper button,
+    .journal-task-check,
+    .journal-task-delete-confirm,
+    .memo-compact-toggle,
+    .mood-reset-button,
+    .study10-today-button,
+    .study10-add-button,
+    .study10-subject-tool,
+    .study10-subject-add-tool,
+    .study10-timer-button,
+    .study10-task-check
+  ) {
+  color: var(--mac-text) !important;
+  background: var(--mac-control-bg) !important;
+  border-color: var(--mac-control-border) !important;
+  box-shadow: var(--mac-control-shadow) !important;
+  transform: none !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(
+    .career-small-button,
+    .career-filter-pill,
+    .money-action-button,
+    .money-secondary-button,
+    .money-section-tab,
+    .study10-today-button,
+    .study10-subject-tool,
+    .study10-timer-button
+  ):not(.is-active):hover {
+  background: var(--mac-control-hover-bg) !important;
+}
+
+/* 12-4. 아이콘 버튼 — 삭제(휴지통)·닫기·메모 도구. Finder 툴바 글리프처럼 테두리 없이,
+   마우스를 올리면 옅은 회색 칸이 생긴다. 테두리 두께는 남기고 색만 투명이다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(
+    .career-icon-button,
+    .career-delete-button,
+    .money-icon-button,
+    .journal-task-delete-select,
+    .memo-tool-button,
+    .memo-mini-button,
+    .memo-list-close,
+    .memo-note-delete,
+    .study10-icon-button,
+    .study10-task-delete
+  ) {
+  color: var(--mac-secondary-text) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(
+    .career-icon-button,
+    .career-delete-button,
+    .money-icon-button,
+    .journal-task-delete-select,
+    .memo-tool-button,
+    .memo-mini-button,
+    .memo-list-close,
+    .memo-note-delete,
+    .study10-icon-button,
+    .study10-task-delete
+  ):hover {
+  background: var(--mac-fill-quaternary) !important;
+}
+
+/* 12-5. 켜진 필터·탭 — systemBlue 단색. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(.career-filter-pill.is-active, .money-section-tab.is-active, .money-pill.is-active) {
+  color: #ffffff !important;
+  background: var(--mac-blue) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 12-6. 상태 배지 — 지원 상태, D-day, 돈 분류 캡슐. 회색 캡슐 + 2단계 글자. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(.career-status-pill, .career-dday-pill, .money-pill:not(.is-active)) {
+  color: var(--mac-secondary-text) !important;
+  background: var(--mac-fill-tertiary) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 12-7. 버튼을 담는 트랙 — 돈 탭 줄, Career 필터 줄, 과목 도구 줄, 메모 도구막대.
+   7장 세그먼트 트랙과 같은 회색(fill-tertiary). 오목한 inset 그림자는 쓰지 않는다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(.money-section-tabs, .career-filter-row, .study10-subject-tools, .memo-toolbar, .memo-editor-toolbar) {
+  background: var(--mac-fill-tertiary) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 12-8. 입력칸 — 7장의 흰 Text field. focus 고리는 7장 :focus 규칙이 (선택자 우선순위가 더 높아) 이긴다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(
+    .career-field input,
+    .career-field select,
+    .career-textarea,
+    .career-auto-textarea,
+    .money-form input,
+    .money-form select,
+    .money-form textarea,
+    .money-budget-editor,
+    .journal-section textarea,
+    .journal-add-row input,
+    .journal-mood-select,
+    .memo-title-input,
+    .memo-select,
+    .memo-font-select,
+    .memo-size-select,
+    .study10-date-control input,
+    .study10-estimate-input,
+    .study10-note-panel textarea,
+    .study10-subject-control input:not([type="color"]),
+    .study10-subject-dialog-field input,
+    .study10-subject-dialog-field textarea
+  ) {
+  color: var(--mac-text) !important;
+  background: var(--mac-field-bg) !important;
+  border-color: var(--mac-field-border) !important;
+  box-shadow: none !important;
+}
+
+/* 메모 본문(.memo-editor)은 input 이 아니라 7장 :focus 규칙에 안 걸린다. 같은 고리를 따로 준다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .memo-editor:focus {
+  outline: none !important;
+  border-color: var(--mac-blue) !important;
+  box-shadow: var(--mac-focus-ring) !important;
+}
+
+/* 12-9. 돈 위젯 막대 그래프 — 트랙은 회색 채움, 채움은 강조색 단색. 번지는 그림자 없음. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(.money-budget-track, .money-store-track) {
+  background: var(--mac-fill-tertiary) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(.money-budget-fill, .money-store-fill) {
+  background: hsl(var(--primary)) !important;
+  box-shadow: none !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(.money-color-dot, .money-transaction-mark) {
+  box-shadow: none !important;
+}
+
+/* 12-10. Career 상세 창 닫기 버튼 — iOS 시트의 회색 원형 닫기(x.circle.fill)처럼
+   테두리·그림자 없는 회색 원 + 2단계 글리프. 위치·크기는 fixes 파일에 그대로 있다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(
+    .career-floating-titlebar .career-floating-close-button,
+    .career-modal-actions > .career-floating-close-button:last-child
+  ) {
+  color: var(--mac-secondary-text) !important;
+  background: var(--mac-fill-tertiary) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+
+/* 12-11. Calendar 주간 보기 — 시간 칸을 나누는 헤어라인. Calendar 앱처럼 얇은 separator 만. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .calendar-week-timeline {
+  border-color: var(--mac-separator) !important;
+  background: rgb(255 255 255 / 0.46) !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(
+    .calendar-week-header,
+    .calendar-week-all-day,
+    .calendar-week-time-spacer,
+    .calendar-week-day-header,
+    .calendar-week-day-column,
+    .calendar-week-times
+  ) {
+  border-color: var(--mac-window-separator) !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .calendar-week-hour-line {
+  border-bottom-color: rgb(60 60 67 / 0.1) !important;
+  background-image:
+    linear-gradient(to bottom, transparent 49%, rgb(60 60 67 / 0.06) 50%, transparent 51%) !important;
+}
+
+/* 12-12. 세그먼트처럼 쓰는 탭 줄 — Money 의 Overview/Spending/Wishlist/Recurring,
+   Career 의 List/Board. 7장 세그먼트 컨트롤과 같은 규칙: 회색 트랙 위에서
+   꺼진 칸은 투명, 켜진 칸만 흰색 + 작은 그림자. 파란 단색(12-5)보다 이 규칙이 뒤에 있어 이긴다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :is(.money-section-tabs, .career-filter-row) :where(.money-section-tab, .career-filter-pill) {
+  color: var(--mac-text) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :is(.money-section-tabs, .career-filter-row) :where(.money-section-tab, .career-filter-pill).is-active {
+  color: var(--mac-title-text) !important;
+  background: var(--mac-segment-active-bg) !important;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.12),
+    0 0 0 0.5px rgb(0 0 0 / 0.04) !important;
+}
+
+/* 켜진 칸 안의 글자(span)·아이콘은 5장의 ".glass-card span → 2단계 글자색" 규칙에 걸려
+   흐려진다. 버튼 글자색을 그대로 물려받게 한다 (선택자를 구체적으로 써서 5장 규칙을 이긴다). */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  .glass-card :is(.money-section-tab, .career-filter-pill, .money-pill) :is(span, svg) {
+  color: inherit !important;
+}
+
+/* 12-13. Career 행 아래쪽 보조 정보 (CL 개수, 일정 동기화 여부)와 "Add URL".
+   Apple 목록의 보조 줄처럼 칩 없이 3단계 글자만 쓰고, 동작 버튼(Add URL·Posting)은
+   테두리 없는 systemBlue 글자 버튼이다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-list-meta > span {
+  color: var(--mac-tertiary-text) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .glass-card .career-posting-link {
+  color: var(--mac-blue) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .glass-card .career-posting-link:hover {
+  background: var(--mac-blue-soft) !important;
+}
