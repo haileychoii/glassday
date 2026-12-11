@@ -155,9 +155,10 @@ html.desktop-transparent[data-theme]:not([data-theme="pixel-desk"])
 .tauri-app-window {
   --gd-tauri-type-root: 15px;
   --gd-tauri-type-topbar-title: 14px;
-  --gd-tauri-type-control: 10px;
-  --gd-tauri-type-body: 10.5px;
-  --gd-tauri-type-meta: 9px;
+  /* 글자 최소 11px (Apple HIG caption2). 예전 값 10 / 10.5 / 9px 은 그보다 작았다. */
+  --gd-tauri-type-control: 11px;
+  --gd-tauri-type-body: 12px;
+  --gd-tauri-type-meta: 11px;
 
   font-size: var(--gd-tauri-type-root);
 }

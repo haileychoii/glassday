@@ -64,7 +64,7 @@
 
 .detached-widget-window__toolbar > span {
   color: hsl(var(--muted-foreground));
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .detached-widget-window__content {

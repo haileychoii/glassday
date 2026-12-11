@@ -207,7 +207,7 @@
 
 .app-shell-surface.is-laptop .topbar-title p {
   margin-top: 1px;
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .app-shell-surface.is-laptop .topbar-sparkle {
@@ -230,7 +230,7 @@
 
 .app-shell-surface.is-laptop .layout-mode-button {
   padding: 0 8px;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .app-shell-surface.is-laptop .app-shell-main {
@@ -345,7 +345,7 @@
 }
 
 .laptop-preview-subtitle {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   color: hsl(var(--muted-foreground) / 0.78);
 }
@@ -357,7 +357,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   color: hsl(var(--foreground) / 0.76);
   background: hsl(0 0% 100% / 0.18);
