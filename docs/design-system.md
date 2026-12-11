@@ -235,8 +235,23 @@ the phone). Its colours are Apple's light-mode system values, as tokens in
   pressed = tertiary fill (macOS toolbar / iOS nav bar buttons).
 - Segmented controls: tertiary-fill track, white selected segment, small shadow.
 - Selected sidebar row and default buttons: flat systemBlue, white text, no glow.
+- Push buttons: one white layer, faint edge (`--mac-control-*`), 0.5px shadow.
+  No gradient, no inner highlight. Pressed = darker fill in place (no 1px drop).
+- Toolbar buttons (Edit, Settings): no border; hover = quaternary fill.
+- Text fields: white, faint edge, no inset shadow. Focus = systemBlue edge +
+  3px focus ring (`--mac-focus-ring`). Keyboard focus on buttons = 3px blue
+  outline, 1px away.
+- Icon-only buttons inside widgets (delete, tools): plain glyphs, grey on hover.
+- Status badges (D-3, application status): grey capsule, secondary text, no border.
+- Primary action (Start): tinted — light systemBlue fill, blue text.
+  Secondary actions: grey fill.
+- Filter pills: grey capsule; selected = flat systemBlue. Tab rows that act
+  as one control (Money sections, Career List/Board) use the segmented style.
 - Section 11 of the file holds the iPhone colours (iOS surfaces, nav bar,
   settings sheet); the matching sizes stay in `responsive/mobile-app.css`.
+- Section 12 holds the colours for widget-specific classes (Career, Money,
+  Memo, Journal, Study, Timer, Calendar week grid). Nothing Mac Core-specific
+  about colour lives in `fixes/` any more.
 
 ## 8. Language
 
@@ -258,10 +273,11 @@ pattern); those places are commented.
 | Career widget + detail window | ✅ Type, spacing, label levels, hit targets; colours in `themes/widgets/career.css` |
 | Money widget + pop-out | ✅ Type, spacing, label levels, hit targets; colours in `themes/widgets/money.css` |
 | Memo widget | ✅ Type, spacing, label levels; colours in `themes/widgets/memo.css` |
-| Study / Journal / Habit / Timer / Mood / Alert / Diary | ✅ Widget text levels, 4pt spacing, one value per gap; colours in `themes/widgets/<w>.css`. ⏳ label levels, hit targets |
+| Study / Journal / Habit / Timer / Mood / Alert / Diary | ✅ Widget text levels, 4pt spacing, one value per gap, label levels, hit targets; colours in `themes/widgets/<w>.css` |
 | Widget frame | ✅ One spec in `layout-tokens.css` for every theme (desktop, laptop, phone) |
 | Corner radius | ✅ One ladder; everything rounded except Pixel Desk |
-| Mac Core | ✅ Apple system colours, grouped panels, toolbar-style actions |
+| Mac Core | ✅ Apple system colours, grouped panels, toolbar-style actions, flat push buttons and fields, tinted primary actions |
+| Laptop mode | ✅ `laptop-density.css` holds only shared rules; Calendar's own rules live in `widgets/calendar.css` |
 | English UI | ✅ All widgets, settings, pickers, mobile |
 | All widget CSS files | ✅ Header + numbered sections, same numbers in layout and colour file |
 | Global `--gd-space-xs/md` half steps | ✅ Snapped to the 4pt grid |
