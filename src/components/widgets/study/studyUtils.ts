@@ -87,7 +87,7 @@ export const formatStudyDate = (value: string) => {
 
   if (Number.isNaN(date.getTime())) return value;
 
-  return new Intl.DateTimeFormat("ko-KR", {
+  return new Intl.DateTimeFormat("en-US", {
     month: "long",
     day: "numeric",
     weekday: "short",
@@ -107,9 +107,9 @@ export const formatStudyMinutes = (minutes: number) => {
   const hours = Math.floor(safeMinutes / 60);
   const rest = safeMinutes % 60;
 
-  if (hours === 0) return `${rest}분`;
-  if (rest === 0) return `${hours}시간`;
-  return `${hours}시간 ${rest}분`;
+  if (hours === 0) return `${rest} min`;
+  if (rest === 0) return `${hours} h`;
+  return `${hours} h ${rest} min`;
 };
 
 export const formatClockMinutes = (totalMinutes: number) => {
@@ -188,7 +188,7 @@ const normalizeCustomSubjects = (value: unknown): StudyPlannerSubject[] => {
     const label =
       typeof entry.label === "string" && entry.label.trim()
         ? entry.label.trim().slice(0, 24)
-        : "새 과목";
+        : "New subject";
     const color =
       typeof entry.color === "string" && HEX_COLOR_PATTERN.test(entry.color)
         ? entry.color.toUpperCase()
