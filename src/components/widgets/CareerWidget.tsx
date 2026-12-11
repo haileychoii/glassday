@@ -127,30 +127,30 @@ const careerStageOptions: {
   label: string;
   defaultTime: string;
 }[] = [
-  { kind: "document-submit", label: "서류 제출", defaultTime: "23:59" },
-  { kind: "document-result", label: "서류 발표", defaultTime: "10:00" },
-  { kind: "assessment", label: "인적성/온라인 검사", defaultTime: "09:00" },
-  { kind: "language-test", label: "영어 시험", defaultTime: "09:00" },
-  { kind: "written-exam", label: "필기 1차", defaultTime: "09:00" },
-  { kind: "written-exam-2", label: "필기 2차", defaultTime: "09:00" },
-  { kind: "written-result", label: "필기 발표", defaultTime: "10:00" },
-  { kind: "interview-1", label: "1차 면접", defaultTime: "10:00" },
-  { kind: "interview-result-1", label: "1차 면접 발표", defaultTime: "10:00" },
-  { kind: "interview-2", label: "2차 면접", defaultTime: "10:00" },
-  { kind: "interview-result-2", label: "2차 면접 발표", defaultTime: "10:00" },
-  { kind: "interview-3", label: "3차 면접", defaultTime: "10:00" },
-  { kind: "final-result", label: "최종 결과", defaultTime: "10:00" },
-  { kind: "other", label: "기타 일정", defaultTime: "10:00" },
+  { kind: "document-submit", label: "Application submitted", defaultTime: "23:59" },
+  { kind: "document-result", label: "Document screening result", defaultTime: "10:00" },
+  { kind: "assessment", label: "Aptitude / online test", defaultTime: "09:00" },
+  { kind: "language-test", label: "English test", defaultTime: "09:00" },
+  { kind: "written-exam", label: "Written exam 1", defaultTime: "09:00" },
+  { kind: "written-exam-2", label: "Written exam 2", defaultTime: "09:00" },
+  { kind: "written-result", label: "Written exam result", defaultTime: "10:00" },
+  { kind: "interview-1", label: "Interview 1", defaultTime: "10:00" },
+  { kind: "interview-result-1", label: "Interview 1 result", defaultTime: "10:00" },
+  { kind: "interview-2", label: "Interview 2", defaultTime: "10:00" },
+  { kind: "interview-result-2", label: "Interview 2 result", defaultTime: "10:00" },
+  { kind: "interview-3", label: "Interview 3", defaultTime: "10:00" },
+  { kind: "final-result", label: "Final result", defaultTime: "10:00" },
+  { kind: "other", label: "Other", defaultTime: "10:00" },
 ];
 
 const careerStageStatusOptions: {
   value: CareerStageStatus;
   label: string;
 }[] = [
-  { value: "todo", label: "예정" },
-  { value: "doing", label: "진행중" },
-  { value: "done", label: "완료/합격" },
-  { value: "skipped", label: "없음/생략" },
+  { value: "todo", label: "Planned" },
+  { value: "doing", label: "In progress" },
+  { value: "done", label: "Done / passed" },
+  { value: "skipped", label: "None / skipped" },
 ];
 
 const CAREER_IMAGE_LIMIT = 8;
@@ -174,9 +174,9 @@ const readCareerDocument = (file: File) =>
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === "string") resolve(reader.result);
-      else reject(new Error(`${file.name}: 파일을 읽지 못했어.`));
+      else reject(new Error(`${file.name}: couldn't read the file.`));
     };
-    reader.onerror = () => reject(new Error(`${file.name}: 파일을 읽지 못했어.`));
+    reader.onerror = () => reject(new Error(`${file.name}: couldn't read the file.`));
     reader.readAsDataURL(file);
   });
 
@@ -336,7 +336,7 @@ const getCareerScheduleCandidates = (item: CareerItem): CareerNextSchedule[] => 
   const stageSchedules = (item.stages ?? [])
     .filter((stage) => stage.status !== "skipped" && stage.date)
     .map((stage) => ({
-      label: stage.label || "전형 일정",
+      label: stage.label || "Stage",
       date: stage.date ?? "",
     }));
 
@@ -344,7 +344,7 @@ const getCareerScheduleCandidates = (item: CareerItem): CareerNextSchedule[] => 
     item.applicationEndDate || item.deadline
       ? [
           {
-            label: "서류 전형",
+            label: "Document screening",
             date: item.applicationEndDate || item.deadline,
           },
         ]
@@ -418,7 +418,7 @@ const normalizeCareer = (item: CareerItem): CareerItem => ({
       DashboardDataContext so it can sync across layouts/devices. */
 const formatApplicationWindow = (item: CareerItem) => {
   if (!item.applicationStartDate && !item.applicationEndDate) {
-    return "지원기간 미입력";
+    return "No application period";
   }
 
   const startDate = item.applicationStartDate || item.applicationEndDate;
@@ -694,7 +694,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
     if (availableSlots <= 0) {
       setImageErrors((current) => ({
         ...current,
-        [field]: `사진은 최대 ${CAREER_IMAGE_LIMIT}장까지 저장할 수 있어.`,
+        [field]: `You can save up to ${CAREER_IMAGE_LIMIT} photos.`,
       }));
       return;
     }
@@ -707,7 +707,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
         preparedImages.push(await prepareCareerImage(file));
       } catch (error) {
         errors.push(
-          error instanceof Error ? error.message : `${file.name}: 사진 추가 실패`
+          error instanceof Error ? error.message : `${file.name}: couldn't add the photo`
         );
       }
     }
@@ -719,7 +719,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
     }
 
     if (files.length > availableSlots) {
-      errors.push(`최대 ${CAREER_IMAGE_LIMIT}장까지만 저장했어.`);
+      errors.push(`Saved only the first ${CAREER_IMAGE_LIMIT} photos.`);
     }
 
     setImageErrors((current) => ({
@@ -783,19 +783,19 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
     for (const file of files) {
       const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
       if (!CAREER_DOCUMENT_EXTENSIONS.has(extension)) {
-        errors.push(`${file.name}: Word 또는 한글 문서만 첨부할 수 있어.`);
+        errors.push(`${file.name}: only Word or HWP documents can be attached.`);
         continue;
       }
       if (currentFiles.length + preparedFiles.length >= CAREER_DOCUMENT_LIMIT) {
-        errors.push(`지원 항목당 최대 ${CAREER_DOCUMENT_LIMIT}개까지 첨부할 수 있어.`);
+        errors.push(`Up to ${CAREER_DOCUMENT_LIMIT} files per application.`);
         break;
       }
       if (file.size > CAREER_DOCUMENT_MAX_FILE_BYTES) {
-        errors.push(`${file.name}: 파일당 최대 4MB까지 첨부할 수 있어.`);
+        errors.push(`${file.name}: each file must be 4 MB or less.`);
         continue;
       }
       if (totalBytes + file.size > CAREER_DOCUMENT_MAX_TOTAL_BYTES) {
-        errors.push("지원 항목의 첨부 파일은 합계 8MB까지 저장할 수 있어.");
+        errors.push("Attachments for one application can total 8 MB at most.");
         break;
       }
 
@@ -811,7 +811,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
         });
         totalBytes += file.size;
       } catch (error) {
-        errors.push(error instanceof Error ? error.message : `${file.name}: 첨부 실패`);
+        errors.push(error instanceof Error ? error.message : `${file.name}: couldn't attach`);
       }
     }
 
@@ -939,7 +939,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
           <div>
             <strong>{title}</strong>
             <span>
-              {images.length} / {CAREER_IMAGE_LIMIT}장 · 클릭하면 크게 보기
+              {images.length} / {CAREER_IMAGE_LIMIT} photos · click to enlarge
             </span>
           </div>
 
@@ -969,7 +969,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                   href={image.dataUrl}
                   target="_blank"
                   rel="noreferrer"
-                  title={`${image.name} 크게 보기`}
+                  title={`Enlarge ${image.name}`}
                 >
                   <img src={image.dataUrl} alt={image.name} />
                   <figcaption>{image.name}</figcaption>
@@ -980,7 +980,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                   onClick={() => removeCareerImage(field, image.id)}
                   className="career-job-image-delete"
                   title="Delete photo"
-                  aria-label={`${image.name} 삭제`}
+                  aria-label={`Delete ${image.name}`}
                 >
                   <Trash2 className="w-3 h-3" />
                 </button>
@@ -1394,7 +1394,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
             onChange={(event) =>
               setStatusFilter(event.target.value as CareerStatus | "All")
             }
-            aria-label="지원 상태 필터"
+            aria-label="Filter by status"
           >
             {(["All", ...statusOptions] as const).map((status) => (
               <option key={status} value={status}>
@@ -1408,7 +1408,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
         <div className={viewMode === "board" ? "career-list career-list-hidden" : "career-list"}>
           {filteredItems.length === 0 ? (
             <div className="career-empty-box">
-              아직 지원 회사가 없어. + 눌러서 추가해.
+              No applications yet. Press + to add one.
             </div>
           ) : (
             filteredItems.map((item) => renderCareerCard(item))
@@ -1609,13 +1609,13 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                         <div>
                           <strong>Application Documents</strong>
                           <span>
-                            Word / 한글 · {(selectedItem.applicationFiles ?? []).length}/{CAREER_DOCUMENT_LIMIT}개
-                            · 파일당 4MB, 합계 8MB
+                            Word / HWP · {(selectedItem.applicationFiles ?? []).length}/{CAREER_DOCUMENT_LIMIT} files
+                            · 4 MB each, 8 MB total
                           </span>
                         </div>
                         <label className="career-job-image-add">
                           <Paperclip className="w-3.5 h-3.5" aria-hidden="true" />
-                          파일 첨부
+                          Attach file
                           <input
                             type="file"
                             accept=".doc,.docx,.hwp,.hwpx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/x-hwp,application/haansofthwp,application/vnd.hancom.hwpx"
@@ -1639,7 +1639,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                                 href={file.dataUrl}
                                 download={file.name}
                                 className="career-document-download"
-                                title={`${file.name} 다운로드`}
+                                title={`Download ${file.name}`}
                               >
                                 <FileText size={16} aria-hidden="true" />
                                 <span>{file.name}</span>
@@ -1649,8 +1649,8 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                                 type="button"
                                 className="career-document-remove"
                                 onClick={() => removeCareerDocument(file.id)}
-                                aria-label={`${file.name} 삭제`}
-                                title="첨부 파일 삭제"
+                                aria-label={`Delete ${file.name}`}
+                                title="Delete attachment"
                               >
                                 <Trash2 size={14} aria-hidden="true" />
                               </button>
@@ -1661,7 +1661,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                     </div>
 
                     <label className="career-field career-field-wide">
-                      <span>Job Posting / 공고 주요 내용</span>
+                      <span>Job Posting</span>
                       <textarea
                         value={selectedItem.jobDescription}
                         onChange={(event) =>
@@ -1671,7 +1671,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                         }
                         onPaste={handleJobDescriptionPaste}
                         className="career-textarea"
-                        placeholder="공고 주요 내용, 우대사항, 필요 역량, 직무 키워드... (이미지는 붙여넣기 가능)"
+                        placeholder="Key points, preferred qualifications, required skills, keywords... (you can paste images)"
                       />
                     </label>
                   </div>
@@ -1680,26 +1680,26 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                   {renderCareerImageGallery(
                     "jobImages",
                     "Job Detail Photos",
-                    "직무 설명 캡처, 조직도, 참고 이미지를 추가해봐."
+                    "Add screenshots of the job description, org charts or reference images."
                   )}
                 </section>
 
                 <section className="career-detail-section">
                   <div className="career-section-title">
-                    지원서 접수 기간 · Calendar
+                    Application period · Calendar
                   </div>
 
                   <div className="career-sync-note">
-                    이 기간만 기본으로 Calendar에 표시돼. 일정이 불확실하면 날짜를 비워 둬도 돼.{" "}
+                    Only this period shows on the Calendar by default. Leave the dates empty if they aren't set yet. It appears as{" "}
                     <strong>
-                      {selectedItem.company || "Company"} · 서류 접수
+                      {selectedItem.company || "Company"} · Application period
                     </strong>
-                    일정으로 연결돼.
+                    .
                   </div>
 
                   <div className="career-detail-grid">
                     <label className="career-field">
-                      <span>접수 시작일</span>
+                      <span>Opens</span>
                       <input
                         type="date"
                         value={selectedItem.applicationStartDate}
@@ -1712,7 +1712,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                     </label>
 
                     <label className="career-field">
-                      <span>시작 시간</span>
+                      <span>Start time</span>
                       <input
                         type="time"
                         value={selectedItem.applicationStartTime}
@@ -1725,7 +1725,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                     </label>
 
                     <label className="career-field">
-                      <span>접수 마감일</span>
+                      <span>Closes</span>
                       <input
                         type="date"
                         value={selectedItem.applicationEndDate}
@@ -1739,7 +1739,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                     </label>
 
                     <label className="career-field">
-                      <span>마감 시간</span>
+                      <span>Deadline time</span>
                       <input
                         type="time"
                         value={selectedItem.applicationEndTime}
@@ -1773,7 +1773,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                             workType: event.target.value,
                           })
                         }
-                        placeholder="신입 / 인턴 / 정규직..."
+                        placeholder="New grad / intern / full-time..."
                       />
                     </label>
                   </div>
@@ -1793,7 +1793,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                         aria-expanded={stageToolsExpanded}
                         onClick={() => setStageToolsExpanded((expanded) => !expanded)}
                       >
-                        <span>이후 전형 일정 · Calendar 자동 연동</span>
+                        <span>Next stages · synced to Calendar</span>
                         <ChevronDown
                           aria-hidden="true"
                           className={stageToolsExpanded ? "is-expanded" : ""}
@@ -1801,8 +1801,8 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                       </button>
                       {stageToolsExpanded && (
                         <p className="career-section-subtitle">
-                          발표·검사·시험·면접 일정을 이 창에서 관리해. 날짜가 확정되면 Calendar에 표시되고,
-                          미정이면 예정 시기를 문장으로 적어둘 수 있어.
+                          Manage results, tests, exams and interviews here. Confirmed dates show on the Calendar;
+                          if a date isn't set, write the expected timing instead.
                         </p>
                       )}
                     </div>
@@ -1837,7 +1837,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                   <div className="career-stage-list">
                     {getCareerStages(selectedItem).length === 0 ? (
                       <div className="career-empty-box">
-                        아직 전형 일정이 없어. 필요한 단계만 추가해.
+                        No stages yet. Add only the ones you need.
                       </div>
                     ) : (
                       getCareerStages(selectedItem).map((stage, index) => (
@@ -1877,7 +1877,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                                   });
                                 }}
                                 className="career-stage-kind"
-                                aria-label="전형 종류"
+                                aria-label="Stage type"
                               >
                                 {careerStageOptions.map((option) => (
                                   <option
@@ -1897,7 +1897,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                                   })
                                 }
                                 className="career-stage-title-input"
-                                placeholder="전형 이름"
+                                placeholder="Stage name"
                               />
 
                               <select
@@ -1909,7 +1909,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                                   })
                                 }
                                 className="career-stage-status"
-                                aria-label="전형 상태"
+                                aria-label="Stage status"
                               >
                                 {careerStageStatusOptions.map((option) => (
                                   <option
@@ -1926,7 +1926,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                                 onClick={() => removeCareerStage(stage.id)}
                                 className="career-stage-delete"
                                 title="Delete selection schedule"
-                                aria-label={`${stage.label || "전형 일정"} 삭제`}
+                                aria-label={`Delete ${stage.label || "Stage"}`}
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -1953,10 +1953,10 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                                           : stage.endTime,
                                     });
                                   }}
-                                  aria-label="전형 일정 하루 또는 기간 선택"
+                                  aria-label="Single day or date range"
                                 >
-                                  <option value="single">하루</option>
-                                  <option value="range">기간</option>
+                                  <option value="single">Single day</option>
+                                  <option value="range">Range</option>
                                 </select>
                               </label>
 
@@ -2024,7 +2024,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                             </div>
 
                             <label className="career-field career-stage-estimate-field">
-                              <span>예정 시기 · 날짜 미확정</span>
+                              <span>Expected timing · date not set</span>
                               <input
                                 type="text"
                                 value={stage.dateText ?? ""}
@@ -2033,13 +2033,13 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                                     dateText: event.target.value,
                                   })
                                 }
-                                placeholder="예: 6월 둘째 주 발표 예정"
+                                placeholder="e.g. Results expected in the 2nd week of June"
                               />
                             </label>
 
                             <div className="career-stage-note-row">
                               <label className="career-field career-stage-note-field">
-                                <span>Notes / 기타</span>
+                                <span>Notes</span>
                                 <textarea
                                   value={stage.notes ?? ""}
                                   onChange={(event) =>
@@ -2048,18 +2048,18 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                                     })
                                   }
                                   className="career-stage-memo"
-                                  placeholder="시험 장소, 준비물, 링크, 발표 확인 방법..."
+                                  placeholder="Test location, what to bring, links, how results are announced..."
                                 />
                               </label>
 
                               <span className="career-stage-sync-note">
                                 {stage.status === "skipped"
-                                  ? "생략된 일정은 캘린더에 표시되지 않아"
+                                  ? "Skipped stages don't show on the Calendar"
                                   : stage.date
-                                    ? "Calendar에 연결됨"
+                                    ? "Linked to Calendar"
                                     : stage.dateText
-                                      ? "예정 시기 저장됨 · 날짜 확정 후 Calendar에 표시돼"
-                                      : "날짜를 입력하면 Calendar에 표시돼"}
+                                      ? "Expected timing saved · shows on the Calendar once the date is set"
+                                      : "Enter a date to show it on the Calendar"}
                               </span>
                             </div>
                           </div>
@@ -2076,8 +2076,8 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                         Cover Letter Questions
                       </div>
                       <p className="career-section-subtitle">
-                        질문을 누르면 바로 수정 가능 · 답변은 공백 포함
-                        글자수 기준
+                        Click a question to edit it · answer length counts
+                        spaces
                       </p>
                     </div>
 
@@ -2094,7 +2094,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                   <div className="career-cover-wide-list">
                     {getCoverLetterItems(selectedItem).length === 0 ? (
                       <div className="career-empty-box">
-                        아직 자소서 문항이 없어.
+                        No cover letter questions yet.
                       </div>
                     ) : (
                       getCoverLetterItems(selectedItem).map((item, index) => {
@@ -2136,7 +2136,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                                   })
                                 }
                                 className="career-cover-question-input career-auto-textarea"
-                                placeholder={`${index + 1}. 자소서 문항 입력`}
+                                placeholder={`${index + 1}. Enter the cover letter question`}
                               />
 
                               <button
@@ -2144,10 +2144,10 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                                 onClick={() => toggleCoverLetterItem(item.id)}
                                 className="career-cover-collapse-toggle"
                                 aria-expanded={!isCollapsed}
-                                title={isCollapsed ? "답변 펼치기" : "답변 접기"}
+                                title={isCollapsed ? "Expand answer" : "Collapse answer"}
                               >
                                 <ChevronDown className="w-3.5 h-3.5" />
-                                {isCollapsed ? "펼치기" : "접기"}
+                                {isCollapsed ? "Expand" : "Collapse"}
                               </button>
 
                               <button
@@ -2170,7 +2170,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                                     <Check className="w-3 h-3" />
                                   )}
                                 </span>
-                                완료
+                                Done
                               </button>
 
                               <label className="career-cover-limit-field">
@@ -2231,13 +2231,13 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                                       })
                                     }
                                     className="career-cover-answer-textarea career-auto-textarea"
-                                    placeholder="여기에 실제 답변 초안 작성"
+                                    placeholder="Write your answer draft here"
                                   />
 
                                   {isOverLimit && (
                                     <div className="career-cover-limit-warning">
-                                      공백 포함{" "}
-                                      {answerCount - (answerLimit ?? 0)}자 초과
+                                      Over by{" "}
+                                      {answerCount - (answerLimit ?? 0)} characters (incl. spaces)
                                     </div>
                                   )}
                                 </label>
@@ -2262,7 +2262,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                                       })
                                     }
                                     className="career-cover-strategy-textarea career-auto-textarea"
-                                    placeholder="키워드, 구조, 강조할 경험, 분량 전략"
+                                    placeholder="Keywords, structure, experiences to highlight, length plan"
                                   />
                                 </label>
                               </div>
@@ -2285,7 +2285,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                       })
                     }
                     className="career-textarea career-notes-textarea"
-                    placeholder="지원 전략, 자소서 방향, 면접 준비 메모..."
+                    placeholder="Strategy, cover letter direction, interview prep notes..."
                   />
 
                   {/* Notes photos belong to the same application snapshot as text.
@@ -2293,7 +2293,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                   {renderCareerImageGallery(
                     "noteImages",
                     "Notes Photos",
-                    "메모와 함께 볼 사진이나 캡처를 추가해봐."
+                    "Add photos or screenshots to keep with these notes."
                   )}
                 </section>
 
