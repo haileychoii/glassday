@@ -102,12 +102,12 @@
     0 1px 2px rgb(22 24 32 / 0.06),
     inset 0 1px 0 rgb(255 255 255 / 0.9);
 
-  --mac-inner-bg:
-    linear-gradient(180deg, rgb(255 255 255 / 0.86), rgb(250 251 253 / 0.68));
-  --mac-inner-border: rgb(60 60 67 / 0.1);
-  --mac-inner-shadow:
-    0 4px 12px -12px rgb(22 24 32 / 0.16),
-    inset 0 1px 0 rgb(255 255 255 / 0.9);
+  /* 위젯 안 묶음(패널)과 행: Apple 의 grouped 목록처럼 "테두리 없이 옅은 회색 채움"으로 구분한다.
+     흰 위젯 위에 흰 상자 + 테두리 + 그림자를 겹치던 방식은 웹 카드처럼 보였다.
+     테두리 색만 투명으로 바꾸고 두께(1px)는 남겨서 모든 테마의 크기 규격은 그대로다. */
+  --mac-inner-bg: var(--mac-fill-quaternary);
+  --mac-inner-border: transparent;
+  --mac-inner-shadow: none;
 
   --mac-control-bg:
     linear-gradient(180deg, rgb(255 255 255 / 0.96), rgb(241 242 246 / 0.88));
@@ -134,7 +134,7 @@
   --gd-widget-frame-bg: var(--gd-surface-bg);
   --gd-inner-bg: var(--mac-inner-bg);
   --gd-inner-border: var(--mac-inner-border);
-  --gd-widget-inner-filter: blur(14px) saturate(148%);
+  --gd-widget-inner-filter: none;
   --gd-control-bg: var(--mac-control-bg);
   --gd-control-border: var(--mac-control-border);
   --gd-control-active-bg: var(--mac-segment-active-bg);
@@ -882,9 +882,12 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
   --ios-tint: #007aff;
   --ios-tint-soft: rgb(0 122 255 / 0.09);
   --ios-shadow: 0 2px 12px rgb(22 24 32 / 0.035);
-  --gd-widget-panel-bg: var(--ios-secondary-surface);
-  --gd-widget-panel-border: var(--ios-separator);
+  /* 위젯 안 묶음: 데스크톱과 같은 grouped 규칙 (테두리 없이 옅은 회색 채움). */
+  --gd-widget-panel-bg: var(--mac-fill-quaternary);
+  --gd-widget-panel-border: transparent;
   --gd-widget-panel-shadow: none;
+  --gd-inner-bg: var(--mac-fill-quaternary);
+  --gd-inner-border: transparent;
   --gd-widget-control-bg: var(--ios-surface);
   --gd-widget-control-border: var(--ios-separator);
   --gd-widget-control-active-bg: var(--ios-tint-soft);
