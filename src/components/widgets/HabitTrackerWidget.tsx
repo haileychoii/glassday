@@ -236,7 +236,7 @@ export const HabitTrackerWidget = () => {
                   </span>
                   <button
                     type="button"
-                    className="habit-tracker__remove"
+                    className="habit-tracker__remove gd-hit-target"
                     aria-label={`Delete ${habit.name}`}
                     onClick={() => removeHabit(habit.id)}
                   >
@@ -386,7 +386,7 @@ export const HabitTrackerWidget = () => {
                           </div>
                           <button
                             type="button"
-                            className="habit-tracker__edit-close"
+                            className="habit-tracker__edit-close gd-hit-target"
                             aria-label="Close editing"
                             onClick={closeEditingHabit}
                           >

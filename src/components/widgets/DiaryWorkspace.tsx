@@ -3451,7 +3451,7 @@ export const DiaryWorkspace = () => {
                 />
               </label>
               <button
-                className="diary-habit-delete"
+                className="diary-habit-delete gd-hit-target"
                 onClick={() => deleteHabit(active.id)}
               >
                 습관 삭제

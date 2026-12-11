@@ -978,7 +978,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                 <button
                   type="button"
                   onClick={() => removeCareerImage(field, image.id)}
-                  className="career-job-image-delete"
+                  className="career-job-image-delete gd-hit-target"
                   title="Delete photo"
                   aria-label={`Delete ${image.name}`}
                 >
@@ -1647,7 +1647,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                               </a>
                               <button
                                 type="button"
-                                className="career-document-remove"
+                                className="career-document-remove gd-hit-target"
                                 onClick={() => removeCareerDocument(file.id)}
                                 aria-label={`Delete ${file.name}`}
                                 title="Delete attachment"
@@ -1924,7 +1924,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                               <button
                                 type="button"
                                 onClick={() => removeCareerStage(stage.id)}
-                                className="career-stage-delete"
+                                className="career-stage-delete gd-hit-target"
                                 title="Delete selection schedule"
                                 aria-label={`Delete ${stage.label || "Stage"}`}
                               >

@@ -1413,7 +1413,7 @@ const selectMemoFromList = (
                   setIsWidgetListOpen(false);
                 }
               }}
-              className="memo-mini-button memo-list-close"
+              className="memo-mini-button memo-list-close gd-hit-target"
               title="Hide memo list"
             >
               <X className="w-3.5 h-3.5" />
@@ -1501,7 +1501,7 @@ const selectMemoFromList = (
                     event.stopPropagation();
                     deleteMemo(note.id);
                   }}
-                  className="memo-note-delete"
+                  className="memo-note-delete gd-hit-target"
                   title="Delete memo"
                 >
                   <Trash2 className="w-3.5 h-3.5" />

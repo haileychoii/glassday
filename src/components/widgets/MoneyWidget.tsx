@@ -1430,7 +1430,7 @@ export const MoneyWidget = () => {
             <button
               type="button"
               onClick={() => setIsFullView((current) => !current)}
-              className="money-icon-button"
+              className="money-icon-button gd-hit-target"
               title={isFullView ? "Exit full view" : "Open full view"}
               aria-label={isFullView ? "Exit Money full view" : "Open Money full view"}
             >

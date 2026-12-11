@@ -648,7 +648,7 @@ export const StudyWidget = () => {
         <section className="study10-date-bar" aria-label="Study date">
           <button
             type="button"
-            className="study10-icon-button"
+            className="study10-icon-button gd-hit-target"
             onClick={() => setSelectedDate((date) => addDays(date, -1))}
             aria-label="Previous date"
           >
@@ -673,7 +673,7 @@ export const StudyWidget = () => {
           </button>
           <button
             type="button"
-            className="study10-icon-button"
+            className="study10-icon-button gd-hit-target"
             onClick={() => setSelectedDate((date) => addDays(date, 1))}
             aria-label="Next date"
           >
@@ -809,7 +809,7 @@ export const StudyWidget = () => {
               <div className="study10-panel-actions">
                 <button
                   type="button"
-                  className="study10-icon-button"
+                  className="study10-icon-button gd-hit-target"
                   onClick={undoTimeline}
                   disabled={isTimelineLocked || timelineHistory.length === 0}
                   aria-label="Undo last timeline edit"
@@ -834,7 +834,7 @@ export const StudyWidget = () => {
                 </button>
                 <button
                   type="button"
-                  className="study10-icon-button"
+                  className="study10-icon-button gd-hit-target"
                   onClick={clearTimeline}
                   disabled={isTimelineLocked}
                   aria-label="Clear this date's timeline"
@@ -992,7 +992,7 @@ export const StudyWidget = () => {
                         </div>
                         <button
                           type="button"
-                          className="study10-task-delete"
+                          className="study10-task-delete gd-hit-target"
                           onClick={() => removeTask(task.id)}
                           aria-label={`Delete ${task.text}`}
                         >
@@ -1069,7 +1069,7 @@ export const StudyWidget = () => {
                 </div>
                 <button
                   type="button"
-                  className="study10-subject-dialog-close"
+                  className="study10-subject-dialog-close gd-hit-target"
                   onClick={commitSubjectDraft}
                   aria-label="Save subject settings and close"
                   title="Save and close"

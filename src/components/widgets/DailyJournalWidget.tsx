@@ -397,7 +397,7 @@ export const DailyJournalWidget = () => {
               ) : (
                 <button
                   type="button"
-                  className="journal-task-delete-select"
+                  className="journal-task-delete-select gd-hit-target"
                   onClick={() =>
                     setPendingDeleteTaskId(task.id)
                   }
