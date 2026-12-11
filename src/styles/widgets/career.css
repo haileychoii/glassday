@@ -426,9 +426,35 @@ html body .mobile-layout .career-status-select {
 }
 
 .career-list-title span {
-  margin-top: var(--gd-widget-item-copy-gap);
   font-size: var(--gd-widget-meta-font-size);
   line-height: var(--gd-widget-meta-line-height);
+}
+
+/* 목록 보기(List): 회사 이름 오른쪽에 직무를 같은 줄로 붙인다 (예: "하나손해보험  장기보험").
+   - 글자 아랫선(baseline)을 맞춰서 크기가 다른 두 글자가 한 줄로 읽히게 한다.
+   - 둘 사이 간격은 gap 하나만 쓴다 (4pt 격자 --gd-sp-2 = 8px).
+   - 회사 이름은 다 보이게 두고(줄어들지 않음), 자리가 모자라면 직무 쪽이 "…" 로 잘린다.
+   화면: CareerWidget.tsx 의 .career-list-title (<strong>회사</strong><span>직무</span>).
+   색(직무 = 2단계 글자): themes/widgets/career.css. */
+.career-list-item .career-list-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--gd-sp-2);
+}
+
+.career-list-item .career-list-title strong {
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+.career-list-item .career-list-title span {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+/* 보드 보기(Board) 카드는 폭이 좁아 지금처럼 두 줄: 직무는 회사 이름 아래, 간격은 margin 하나. */
+.career-board-card .career-list-title span {
+  margin-top: var(--gd-widget-item-copy-gap);
 }
 
 .career-list-star {

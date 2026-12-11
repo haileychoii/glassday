@@ -1213,7 +1213,6 @@ body:has(.mobile-layout) .tab-action-toast {
 
   body:has(.mobile-layout)
     .mobile-widget-slot[data-widget-id="career"] .career-list-title span {
-    margin-top: 1px !important;
     font-size: var(--gd-widget-text-caption) !important;
   }
 
