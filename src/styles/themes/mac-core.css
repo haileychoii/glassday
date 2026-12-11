@@ -901,9 +901,10 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
   /* iPhone의 네비게이션 바: 하단 구분선 / 옅은 블러 / 불필요한 외곽선 없음. */
   & .mobile-header {
     background: rgb(249 249 251 / 0.88) !important;
+    /* iOS 내비게이션 바 아래 헤어라인. border 는 바 높이를 늘려 다른 테마와 규격이 달라지므로
+       공간을 차지하지 않는 inset 그림자로 그린다. */
     border: 0 !important;
-    border-bottom: 0.5px solid var(--ios-separator) !important;
-    box-shadow: none !important;
+    box-shadow: inset 0 -0.5px 0 var(--ios-separator) !important;
     backdrop-filter: saturate(180%) blur(18px) !important;
     -webkit-backdrop-filter: saturate(180%) blur(18px) !important;
   }

@@ -48,20 +48,19 @@
 .mobile-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: calc(8px + env(safe-area-inset-top))
-    max(12px, env(safe-area-inset-right))
-    8px
-    max(12px, env(safe-area-inset-left));
-  border-bottom: 1px solid hsl(var(--foreground) / 0.14);
+  /* 여백(padding)·간격(gap)은 widget-frame/mobile-widget-frame.css 한 곳에서만 정한다.
+     아래 구분선은 border 대신 inset 그림자: border 는 바 높이를 1px 늘려
+     규격(60px)과 달라진다. 색은 테마가 바꿀 수 있다 (Mac Core 는 iOS separator). */
+  box-shadow: inset 0 -1px 0 hsl(var(--foreground) / 0.14);
 }
 
 .mobile-heading { flex: 1; min-width: 0; }
 .mobile-heading > span { font-size: 12px; opacity: 0.7; }
 .mobile-heading h1 {
   margin: 0;
-  font-size: 18px;
-  line-height: 1.4;
+  /* 모바일 상단 제목 크기는 이 한 곳 (예전에는 18px 뒤에 미디어쿼리 두 곳에서 16px 로 다시 덮었다). */
+  font-size: 16px;
+  line-height: 1.25;
   overflow-wrap: anywhere;
 }
 
@@ -92,8 +91,9 @@
   padding: 0 0 2px;
   color: inherit;
   font: inherit;
-  font-size: 18px;
-  line-height: 1.4;
+  /* 이름 편집 input 은 바로 위 h1 과 같은 크기여야 편집 중에 글자가 튀지 않는다. */
+  font-size: 16px;
+  line-height: 1.25;
   background: transparent;
   border: 0;
   border-bottom: 1px solid var(--gd-surface-border, hsl(var(--border)));
@@ -934,16 +934,6 @@
 
 /* 좁은 휴대폰의 상단·하단 여백 */
 @media (max-width: 420px) {
-  .mobile-header {
-    padding-inline: max(8px, env(safe-area-inset-left))
-      max(8px, env(safe-area-inset-right));
-  }
-
-  .mobile-heading :is(h1, .mobile-heading-name-input) {
-    font-size: 16px;
-    line-height: 1.25;
-  }
-
   .mobile-header-actions button {
     width: 40px;
     height: 40px;
@@ -1034,27 +1024,8 @@ body:has(.mobile-layout) .tab-action-toast {
  * Mac Core의 공통 재질은 유지한다.
  * ============================================================================ */
 
-:is([data-theme="mac-core"], .theme-mac-core) .mobile-layout {
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-:is([data-theme="mac-core"], .theme-mac-core)
-  .mobile-layout .widget-frame__header h3 {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.4;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-:is([data-theme="mac-core"], .theme-mac-core)
-  .mobile-layout .widget-frame__header p {
-  font-size: 11px;
-  line-height: 1.4;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
+/* (예전 Mac Core 전용 모바일 글자 크기 14/13/11px 규칙은 지웠다.
+   모든 테마는 같은 크기 규격을 쓴다: foundation/layout-tokens.css 7. 모바일 프레임.) */
 
 /* ============================================================================
  * MOBILE SETTINGS SHEET
@@ -1171,14 +1142,6 @@ body:has(.mobile-layout) .tab-action-toast {
 
 /* 모바일 위젯 간격 및 폰트 밀도 */
 @media (max-width: 767px) {
-  .mobile-header {
-    padding-block: calc(6px + env(safe-area-inset-top)) 6px;
-  }
-
-  .mobile-heading :is(h1, .mobile-heading-name-input) {
-    font-size: 16px;
-    line-height: 1.25;
-  }
 
   .mobile-heading > span {
     font-size: 10px;
@@ -3673,21 +3636,12 @@ body:has(.mobile-layout)
   html.theme-mac-core, body.theme-mac-core
 ) .mobile-layout {
   font-family: var(--mac-font-stack, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif);
-  /* iPhone의 네비게이션 바: 하단 구분선 / 옅은 블러 / 불필요한 외곽선 없음. */
-  & .mobile-header {
-    min-height: 52px;
-    padding-inline: max(14px, env(safe-area-inset-left))
-      max(14px, env(safe-area-inset-right));
-  }
+  /* 상단 바 높이·여백·제목 크기·버튼 크기는 모든 테마 공통 값을 쓴다
+     (예전 Mac Core 전용 52px 바 / 21px 제목 / 38px 버튼은 지웠다).
+     여기서는 굵기·자간 같은 글자 "스타일"만 Mac Core 답게 준다. */
   & .mobile-heading h1 {
-    font-size: 21px !important;
     font-weight: 750 !important;
     letter-spacing: -0.035em;
-    line-height: 1.18;
-  }
-  & .mobile-header-actions button {
-    width: 38px;
-    height: 38px;
   }
   /* 3. WIDGET CONTAINERS — 같은 GlassCard 외곽을 모바일 폭에 맞춰 배치.
    * MobileDashboard → WidgetSlot → widget-instance-root → GlassCard
