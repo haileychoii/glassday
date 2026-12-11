@@ -58,7 +58,7 @@ behind an earlier rule for the cascade to give the same result.
 | `title-size` / `subtitle-size` | 15 / 12 | 13 / 11 | 16 / 12 |
 | `action-size` (header buttons) / glyph | 32 / 16 | 24 | 44 (touch) / 16 |
 | `content-gap-top` (where content starts) | 4 | 2 | 4 |
-| Header height | icon + pad-top + pad-bottom = 48 | 28 | 60 |
+| Header height | min = icon + pad-top + pad-bottom = 48; with title + subtitle ≈ 59 | min 28 | 60 |
 | Phone top bar | — | — | 60, page title 16 |
 
 - Separators under the widget header and the phone top bar are drawn with an
