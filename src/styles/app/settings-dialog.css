@@ -857,3 +857,63 @@
     flex: 1 1 0;
   }
 }
+
+/* ---------------------------------------------------------
+   휴대폰 설정창 크기 (모든 테마 공통)
+   ---------------------------------------------------------
+   예전에는 색 파일(themes/app/settings-dialog.css)에 섞여 있었다. 색은 그 파일에, 크기는 여기.
+   대상: 휴대폰 레이아웃(MobileLayout.tsx)에서 설정 버튼으로 여는 설정 시트
+         (SettingsDialog — 제목줄 / 섹션 탭 줄 / 본문 스크롤 영역 / 테마 카드 격자).
+   선택자 우선순위가 높고(html body:has(.mobile-layout) …) !important 라서 파일 위치가 바뀌어도
+   결과는 같다 (휴대폰 설정창 computed style 비교로 확인). */
+@media (max-width: 767px) {
+  html body:has(.mobile-layout) .settings-modal-window {
+    display: grid !important;
+    grid-template-rows: 58px auto minmax(0, 1fr) !important;
+  }
+  html body:has(.mobile-layout) .settings-section-tabs {
+    position: relative !important;
+    top: auto !important;
+    margin: 0 !important;
+    padding: 4px 8px !important;
+    gap: 3px !important;
+  }
+  html body:has(.mobile-layout) .settings-section-tab {
+    min-height: 32px !important;
+    padding: 2px 4px !important;
+    gap: 4px !important;
+    font-size: 10px !important;
+    line-height: 1.15 !important;
+  }
+  html body:has(.mobile-layout) .settings-section-tab svg {
+    width: 12px !important;
+    height: 12px !important;
+  }
+  html body:has(.mobile-layout) .settings-modal-body {
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    margin: 0 !important;
+    padding: 8px max(8px, env(safe-area-inset-right))
+      calc(12px + env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left)) !important;
+    gap: 8px !important;
+  }
+  html body:has(.mobile-layout) .settings-modal-body :is(input, select, textarea, .settings-input) {
+    min-height: 36px !important;
+    padding: 0 9px !important;
+    font-size: 13px !important;
+    line-height: 1.3 !important;
+  }
+  html body:has(.mobile-layout) .settings-font-helper {
+    margin-top: 6px !important;
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+  }
+  html body:has(.mobile-layout) .settings-theme-grid { gap: 10px !important; }
+  html body:has(.mobile-layout) .settings-theme-card {
+    padding: 10px !important;
+    min-height: 124px !important;
+    gap: 8px !important;
+  }
+}
