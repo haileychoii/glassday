@@ -76,6 +76,8 @@
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   :is(.app-shell-surface, .mobile-layout) :is(
     .dashboard-grid-item > .glass-card,
+    /* 틀을 감싸는 .widget-instance-root 도 overflow: hidden 으로 모서리를 자르므로 같은 반지름. */
+    .widget-instance-root,
     .dashboard-grid-item > .career-widget,
     .dashboard-grid-item > .widget-instance-root > .glass-card,
     .dashboard-grid-item > .widget-instance-root > .career-widget,
@@ -113,7 +115,12 @@
   border-radius: var(--gd-radius-widget);
 }
 
-/* Semantic inset surfaces use one step down from the widget frame. The class
+/* 위젯 틀 자신은 제외한다. 틀(section.glass-card.widget-frame)과 그 바로 위 감싸개
+     (.widget-instance-root, 클래스에 dashboard-grid-item 도 붙는다)는 이름에 "-card"·"-item" 이
+     들어 있어 이 "안쪽 상자 16px" 규칙에 걸렸고, !important 라서 위 "위젯 틀 20px" 규칙을 이겨
+     모든 테마의 위젯 모서리가 16px 이었다 (제목줄은 20px 이라 서로 어긋났다).
+   (:not 은 ")" 바로 뒤에 붙여야 한다. 사이에 공백이 있으면 '자손' 선택자로 바뀐다.)
+   Semantic inset surfaces use one step down from the widget frame. The class
    families cover current and future widgets without per-widget radius rules. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   :is(
@@ -150,8 +157,24 @@
     [class$="__toolbar"], [class*="__toolbar "], [class$="-tools"], [class*="-tools "],
     [class$="__tools"], [class*="__tools "], [class$="-inline"], [class*="-inline "], [class$="-head"], [class*="-head "],
     [class$="__inline"], [class*="__inline "]
-  ) {
+  ):not(.widget-frame, .widget-instance-root) {
   border-radius: var(--gd-radius-card) !important;
+}
+
+/* 작은 색 표시: 일정 색 막대(.today-focus-color), 과목 색 점, 진행 막대(.study10-progress) 처럼
+   글자 대신 "색"으로 정보를 주는 작은 요소. 반지름 단계에서 pill(양 끝 완전히 둥금)을 쓴다.
+   - 클래스 이름 끝이 -color, -dot, -mark, -progress 인 span/div/i 에만 적용한다
+     (버튼·입력칸은 아래 컨트롤 규칙 12px 이 맡는다).
+   - 정사각형 점은 pill 값이면 원이 되고, 가는 막대는 양 끝이 둥근 캡슐이 된다.
+   - Pixel Desk 는 pill 토큰이 0 이라 그대로 각진다.
+   예전에는 이 이름들이 어느 단계에도 속하지 않아 radius 0 으로 남아 있었다. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window, .diary-workspace)
+  :is(
+    [class$="-color"], [class*="-color "], [class$="-dot"], [class*="-dot "],
+    [class$="-mark"], [class*="-mark "], [class$="-progress"], [class*="-progress "]
+  ):is(span, div, i) {
+  border-radius: var(--gd-radius-pill);
 }
 
 /* Controls inside any widget share one radius, including Calendar's date

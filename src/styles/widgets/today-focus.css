@@ -618,12 +618,6 @@
   white-space: nowrap;
 }
 
-.today-focus-color {
-  width: 4px;
-  min-width: 4px;
-  align-self: stretch;
-}
-
 .today-focus-dday {
   flex: 0 0 auto;
   margin-left: auto;
@@ -672,6 +666,9 @@
   transform: translateY(-1px);
 }
 
+/* 일정 색 막대 (Calendar 묶음의 각 일정 왼쪽). 크기는 이 규칙 하나만 둔다.
+   예전에는 위쪽에 4px·stretch 규칙이 하나 더 있었지만 이 규칙에 덮여 쓰이지 않았다.
+   모서리(pill)는 widget-frame/corner-radius.css "작은 색 표시", 색은 themes/widgets/today-focus.css. */
 .today-focus-color {
   width: 8px;
   height: 28px;
