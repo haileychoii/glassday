@@ -1732,3 +1732,58 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .calendar-event-list .calendar-event-item:not(#gd-mac-list) {
   padding-left: var(--gd-sp-4) !important;
 }
+
+/* ================================================================
+   ★ Mac Core 전용 예외(iOS Core): 위젯 카드 = Finder 폴더 모양
+   ----------------------------------------------------------------
+   참고 이미지(iOS Core 트렌드)의 핵심 모티프인 macOS 폴더 아이콘을 위젯 틀에 입힌다.
+     - 뒤판(탭): 왼쪽 위로 솟은 탭, 앞판보다 한 단계 진한 회색, 오른쪽 끝은 비스듬히
+     - 앞판(몸통): 탭보다 10px 아래에서 시작하는 큰 둥근 사각형, 연회색(#F2F2F7)
+     - 앞판의 둥근 왼쪽 위 모서리 뒤로 진한 탭이 살짝 보여 "겹친 폴더"처럼 보인다
+   구현:
+     카드(.widget-frame)와 그 부모가 overflow:hidden 이라 탭을 카드 밖으로 낼 수 없다.
+     그래서 카드 자체 배경·테두리는 투명으로 두고, 카드 안 ::before(탭)·::after(앞판)로
+     폴더 실루엣을 그린다. isolation:isolate 로 z-index:-1 이 카드 안에서만 뒤로 간다.
+     카드 모서리 둥글림은 0 으로 꺼서(탭 모양을 자르지 않게) 실루엣이 둥근 모서리를 맡는다.
+   크기: 위젯 규격(layout-tokens.css)은 바꾸지 않는다. 탭 높이만큼 제목줄이 위로 10px
+     가려 보일 수 있어, 제목줄 위쪽 여백에 탭 높이를 더한다(이 테마에서만).
+   짝 파일: WidgetFrame 컴포넌트(.glass-card.widget-frame, .widget-frame__header)
+   ================================================================ */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .glass-card.widget-frame:not(#gd-mac-folder) {
+  --mac-folder-tab-h: 10px;
+  isolation: isolate;
+  background: transparent !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+/* 뒤판 탭: 왼쪽 위, 폭 40%, 오른쪽 끝 비스듬히(16px) */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .glass-card.widget-frame:not(#gd-mac-folder)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: calc(40% + 16px);
+  height: calc(var(--mac-folder-tab-h) + var(--gd-radius-widget));
+  border-top-left-radius: 12px;
+  background: #e3e4ea;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% var(--mac-folder-tab-h), 100% 100%, 0 100%);
+  pointer-events: none;
+}
+/* 앞판 몸통: 탭 높이만큼 내려온 큰 둥근 사각형 + 옅은 테두리 */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .glass-card.widget-frame:not(#gd-mac-folder)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--mac-folder-tab-h) 0 0 0;
+  border-radius: var(--gd-radius-widget);
+  background: var(--mac-widget-bg);
+  box-shadow: inset 0 0 0 1px rgb(60 60 67 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  pointer-events: none;
+}
+/* 제목줄: 배경 투명(앞판이 보이게) + 위쪽 여백에 탭 높이 추가 */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .glass-card.widget-frame > .widget-frame__header:not(#gd-mac-folder) {
+  background: transparent !important;
+  margin-top: var(--mac-folder-tab-h);
+}
