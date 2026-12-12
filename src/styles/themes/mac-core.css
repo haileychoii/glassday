@@ -1911,3 +1911,14 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
   box-shadow: 0 1px 2px rgb(0 122 255 / 0.25) !important;
 }
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .quick-capture-submit:hover:not(#gd-mac-apple) { background: #0a6fe0 !important; }
+
+/* 창 닫기 버튼(설정 ✕, 빠른 기록 ✕): iOS 시트의 닫기 버튼처럼 옅은 회색 원 + 회색 ✕.
+   이전엔 파란 옅은 사각 상자에 파란 ✕ 였는데, Apple 은 닫기를 강조색으로 칠하지 않는다.
+   짝 파일: SettingsModal(.settings-close-button), QuickCapture(.command-icon-button) */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) :is(.settings-close-button, .command-icon-button):not(#gd-mac-apple) {
+  color: var(--mac-secondary-text) !important;
+  background: var(--mac-fill-tertiary) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 50% !important;
+}
