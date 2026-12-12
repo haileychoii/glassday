@@ -1,0 +1,32 @@
+/* ============================================================
+   데스크톱 "위젯 추가" 목록 — 색만
+   ------------------------------------------------------------
+   배치(크기·간격): src/styles/app/widget-picker.css
+   연결: src/components/grid/DashboardGrid.tsx (.widget-picker-panel / .widget-picker-button)
+   각 테마가 이미 정해 둔 공통 토큰을 그대로 쓴다. 테마별 값을 새로 만들지 않는다.
+     패널 바탕 = 위젯 카드 바탕(--gd-surface-bg / --card)
+     카드 바탕 = 위젯 안 묶음 바탕(--gd-widget-panel-bg)
+     설명 글자 = 보조 글자색(--muted-foreground)
+   ============================================================ */
+
+.widget-picker-panel {
+  color: hsl(var(--foreground));
+  background: var(--gd-surface-bg, hsl(var(--card)));
+  border-color: var(--gd-surface-border, hsl(var(--border)));
+}
+
+.widget-picker-panel > div:first-child,
+.widget-picker-button span {
+  color: hsl(var(--muted-foreground));
+}
+
+.widget-picker-button {
+  color: inherit;
+  background: var(--gd-widget-panel-bg, hsl(var(--muted)));
+  border-color: var(--gd-widget-panel-border, transparent);
+  box-shadow: var(--gd-widget-panel-shadow, none);
+}
+
+.widget-picker-button:hover {
+  border-color: hsl(var(--primary) / 0.5);
+}

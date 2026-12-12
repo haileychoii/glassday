@@ -79,6 +79,8 @@
 @import "./app/layout-modes.css";
 @import "./app/controls.css";
 @import "./app/dashboard-grid.css";
+/* Edit 모드 "위젯 추가" 목록의 배치 */
+@import "./app/widget-picker.css";
 @import "./app/floating-windows.css";
 @import "./app/command-palette.css";
 
@@ -187,6 +189,8 @@
 @import "./themes/app/glass-blur.css";
 /* 설정 창의 색 — 설정 창 배치(04번) 뒤에서 색만 덮는다 */
 @import "./themes/app/settings-dialog.css";
+/* Edit 모드 "위젯 추가" 목록의 색 — 배치(app/widget-picker.css) 뒤에서 색만 */
+@import "./themes/app/widget-picker.css";
 /* 모서리 둥글기 — 모든 테마·위젯이 이 단계를 따르도록 거의 마지막에 둔다.
    Pixel Desk만 모서리 0 (이 파일 안에서 처리) */
 @import "./widget-frame/corner-radius.css";

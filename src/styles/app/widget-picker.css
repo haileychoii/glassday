@@ -1,0 +1,62 @@
+/* ============================================================
+   데스크톱 "위젯 추가" 목록 — 배치(크기·간격·글자)만
+   ------------------------------------------------------------
+   무엇: Edit 모드에서 그리드 위에 뜨는 "Add widgets" 패널.
+         현재 화면에 없는 위젯(Alert Center, Career …)을 카드로 늘어놓고,
+         누르면 그 위젯이 그리드에 추가된다.
+   연결: src/components/grid/DashboardGrid.tsx
+         .widget-picker-panel  (패널)
+         .widget-picker-button (위젯 카드 한 장: <strong>이름</strong><span>설명</span>)
+   색:   src/styles/themes/app/widget-picker.css (색은 여기서 정하지 않는다)
+   이전: 이 패널에는 스타일이 하나도 없어 "Alert CenterDeadlines…Career…"처럼
+         이름과 설명이 한 줄로 붙어 나왔다(모든 테마 공통).
+   규격: 4pt 단위, 카드 최소 높이 56px(누르기 쉬움), 글자는 위젯 공통 단계 토큰.
+   ============================================================ */
+
+.widget-picker-panel {
+  display: grid;
+  gap: var(--gd-sp-2);
+  margin-bottom: var(--gd-sp-4);
+  padding: var(--gd-sp-3) var(--gd-sp-4);
+  border: 1px solid transparent;
+  border-radius: var(--gd-radius-card);
+}
+
+/* 패널 제목 "Add widgets" (TSX 의 Tailwind text-xs 를 공통 단계로 맞춤) */
+.widget-picker-panel > div:first-child {
+  font-size: var(--gd-widget-text-caption, 12px);
+  font-weight: 600;
+}
+
+/* 카드 묶음: 폭에 맞춰 칸 수가 바뀌는 격자(한 칸 최소 180px) */
+.widget-picker-panel > div:last-child {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--gd-sp-2) !important;
+}
+
+.widget-picker-button {
+  display: grid;
+  align-content: center;
+  gap: var(--gd-sp-half);
+  min-width: 0;
+  min-height: 56px;
+  padding: var(--gd-sp-2) var(--gd-sp-3);
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: var(--gd-radius-control);
+  cursor: pointer;
+}
+
+.widget-picker-button strong {
+  font-size: var(--gd-widget-text-body, 13px);
+  font-weight: 600;
+}
+
+.widget-picker-button span {
+  overflow: hidden;
+  font-size: var(--gd-widget-text-caption, 12px);
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
