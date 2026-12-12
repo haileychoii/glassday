@@ -1831,3 +1831,7 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-summary-card strong:not(#gd-mac-apple) { font-weight: 600 !important; }
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-status-filter-select:not(#gd-mac-apple) { font-size: 13px !important; font-weight: 400 !important; }
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .career-status-filter-select:not(#gd-mac-apple) { font-size: 15px !important; }
+/* 모바일 Career 줄: 회사명이 11px 로 너무 작았다. 회사명·직무가 한 줄에 같이 있어 Body 17 은
+   길어지므로 iOS Subheadline 15(회사명) / Footnote 13(직무)로 맞춘다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .career-list-title strong:not(#gd-mac-apple) { font-size: 15px !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .career-list-title span:not(#gd-mac-apple) { font-size: 13px !important; }
