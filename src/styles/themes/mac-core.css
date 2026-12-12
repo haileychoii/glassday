@@ -1836,3 +1836,24 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
    길어지므로 iOS Subheadline 15(회사명) / Footnote 13(직무)로 맞춘다. */
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .career-list-title strong:not(#gd-mac-apple) { font-size: 15px !important; }
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .career-list-title span:not(#gd-mac-apple) { font-size: 13px !important; }
+
+/* ================================================================
+   ★ Mac Core 전용 예외(Apple 앱 재현) — Study 위젯 (StudyWidget.tsx)
+   ================================================================
+   요약 카드(Studied today / Tasks / Goal): Apple 위젯·건강 앱의 수치 카드처럼
+   "작은 보조색 라벨 + 큰 굵은 숫자" 위계로. 이전엔 라벨과 숫자 크기가 거의 같아 숫자가 묻혔다.
+     라벨 13(데스크톱)/15(모바일) 보통 굵기 보조색, 숫자 20/22 Semibold(600).
+   과목 선택 색(예: Economics 분홍)은 그 과목의 시간표 칸 색과 같은 "데이터 색"이라 파랑으로 바꾸지 않는다
+   (캘린더 일정 색과 같은 이유). */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .study10-summary-card > span:not(#gd-mac-apple) {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: var(--mac-secondary-text) !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .study10-summary-card > strong:not(#gd-mac-apple) {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .study10-summary-card > span:not(#gd-mac-apple) { font-size: 13px !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .study10-summary-card > strong:not(#gd-mac-apple) { font-size: 22px !important; }
