@@ -1805,3 +1805,20 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) :is(.today-focus-mini-item, .today-focus-career-item) strong:not(#gd-mac-apple) { font-size: 13px !important; font-weight: 400 !important; }
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout :is(.today-focus-mini-item, .today-focus-career-item) strong:not(#gd-mac-apple) { font-size: 17px !important; }
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout :is(.today-focus-mini-item, .today-focus-career-item) .min-w-0 > span:not(#gd-mac-apple) { font-size: 15px !important; }
+
+/* ================================================================
+   ★ Mac Core 전용 예외(Apple 앱 재현) — Career 위젯 (CareerWidget.tsx)
+   ================================================================ */
+
+/* 지원 목록 = 흰 카드 한 장(Apple inset grouped). 목록이 연회색 위젯 바탕에 바로 놓여 있어
+   Today Focus·캘린더와 달리 카드가 없었다. 줄은 위의 구분선 규칙(.career-list-item)을 그대로 쓴다.
+   비어 있으면(:empty) 카드를 그리지 않는다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-list:not(:empty):not(#gd-mac-apple) {
+  align-self: start !important;
+  height: auto !important;
+  max-height: 100%;
+  padding-inline: var(--gd-sp-2);
+  background: var(--mac-inner-bg) !important;
+  border-radius: var(--gd-radius-card) !important;
+  box-shadow: var(--mac-inner-shadow) !important;
+}
