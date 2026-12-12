@@ -1779,3 +1779,15 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .today-focus-main:not(#gd-mac-apple) { font-size: 22px !important; }
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .today-focus-section-title:not(#gd-mac-apple) { font-size: 15px !important; }
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .today-focus-task-input:not(#gd-mac-apple) { font-size: 17px !important; }
+
+/* ★ Mac Core 전용 예외(Apple 앱 재현) — 강조색은 시스템 블루 하나.
+   Apple 앱에서 글자로 된 버튼(텍스트 버튼, 예: "Open Memo", "Connect", "Today")은
+   검정이 아니라 강조색(systemBlue) 글자로 "누를 수 있음"을 알린다. 배경 상자는 없다.
+   짝 파일: TodayFocusWidget.tsx(.today-focus-empty-memo-action), CalendarWidget.tsx(.calendar-sync-button) */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) :is(.today-focus-empty-memo-action, .calendar-sync-button):not(#gd-mac-apple) {
+  color: var(--mac-blue) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  font-weight: 400 !important;
+}
