@@ -164,3 +164,34 @@ html:not([data-theme="pixel-desk"]) .mobile-layout :is(.calendar-event-list, .ca
 .mobile-layout .today-focus:not(#gd-ios) {
   gap: var(--gd-sp-2) !important;
 }
+
+
+/* ----------------------------------------------------------------
+   4. 하단 탭바 (HIG: Tab bars)
+   ----------------------------------------------------------------
+   HIG 의 탭바:
+     - 배경은 뒤 콘텐츠가 비치는 반투명 "재질(material)" — 흐림(blur) 처리
+     - 선택된 탭은 배경 칠(알약 모양) 없이 아이콘·글자를 강조색(tint)으로만 표시
+   이 앱의 탭바: MobileNavigation.tsx (.mobile-navigation, .mobile-navigation-item)
+
+   - 흐림: 모든 테마(Pixel Desk 제외 — 비트맵 레트로라 흐림이 어울리지 않음)에 같은 흐림 정도.
+     반투명 배경색 자체는 각 테마 파일이 정한다(여기서는 색을 정하지 않음).
+   - 선택 표시: 선 아이콘(svg)을 쓰는 탭만 알약 배경을 없애고 강조색(--primary)으로 칠한다.
+     ※ 이모지 아이콘은 색을 바꿀 수 없어서 강조색만으로는 선택이 안 보인다.
+       그래서 이모지 탭은 기존 알약 배경을 그대로 둔다(HIG 와 다른 부분, 사용자 결정 대기).
+   - 탭 이름은 사용자 설정대로 기본 숨김을 유지한다(HIG 는 표시 권장 — 사용자 결정).
+   ---------------------------------------------------------------- */
+html:not([data-theme="pixel-desk"]) .mobile-layout .mobile-navigation:not(#gd-ios) {
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+}
+
+html:not([data-theme="pixel-desk"]) .mobile-layout
+  .mobile-navigation-item[aria-current="page"]:has(> svg):not([aria-pressed="true"]):not(#gd-ios) {
+  background: transparent !important;
+  color: hsl(var(--primary)) !important;
+}
+html:not([data-theme="pixel-desk"]) .mobile-layout
+  .mobile-navigation-item[aria-current="page"]:has(> svg):not(#gd-ios) > :is(svg, span) {
+  color: hsl(var(--primary)) !important;
+}

@@ -117,7 +117,9 @@ html body .calendar-full-view-layer > .calendar-widget-card {
   background: transparent !important;
   box-shadow: none !important;
 
-  color: hsl(246 22% 28% / 0.68) !important;
+  /* 선택 안 된 보기 글자: 테마 전경색의 보조 단계(--gd-label-secondary)를 따른다.
+     예전 진한 남색 고정값은 다크 테마(glass-dark 등)에서 배경에 묻혀 거의 안 보였다. */
+  color: hsl(var(--foreground) / var(--gd-label-secondary, 0.68)) !important;
 }
 
 .calendar-view-button.is-active {
