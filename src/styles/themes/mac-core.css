@@ -1822,3 +1822,12 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
   border-radius: var(--gd-radius-card) !important;
   box-shadow: var(--mac-inner-shadow) !important;
 }
+
+/* Career 글자: Apple 굵기 단계. 회사명 600(Semibold), 직무는 보통 굵기 보조색.
+   요약 숫자(4 / 0 / 0)는 Apple 위젯 숫자처럼 600, 상태 필터(All statuses)는 다른 컨트롤과 같은
+   크기(데스크톱 13, 모바일 15)로 맞춘다 — 모바일에서 필터 글자만 17px 로 튀어 보였다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-list-title strong:not(#gd-mac-apple) { font-weight: 600 !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-list-title span:not(#gd-mac-apple) { font-weight: 400 !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-summary-card strong:not(#gd-mac-apple) { font-weight: 600 !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-status-filter-select:not(#gd-mac-apple) { font-size: 13px !important; font-weight: 400 !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .career-status-filter-select:not(#gd-mac-apple) { font-size: 15px !important; }
