@@ -242,7 +242,7 @@
      --gd-mobile-widget-header-pad-y   8px           제목줄 위아래 여백
      --gd-mobile-widget-content-gap-top 4px          제목줄 아래 ~ 콘텐츠 시작 (데스크톱과 같음)
      --gd-mobile-widget-icon-size      24px          제목 왼쪽 아이콘 칸
-     --gd-mobile-widget-title-size     16px          위젯 제목
+     --gd-mobile-widget-title-size     15px          위젯 제목 (iOS 목록 머리글·Subheadline 크기, 16px 은 크다는 피드백)
      --gd-mobile-widget-subtitle-size  12px          위젯 부제
      --gd-mobile-action-size           44px          제목줄 버튼 (HIG 최소 누름 크기)
      --gd-mobile-row-pad-y / -x        8px / 8px     목록 행 안쪽 여백
@@ -261,7 +261,7 @@
   --gd-mobile-row-pad-x: 8px;
   --gd-mobile-action-size: 44px;
   --gd-mobile-widget-action-size: 44px;
-  --gd-mobile-widget-title-size: 16px;
+  --gd-mobile-widget-title-size: 15px;
   --gd-mobile-widget-subtitle-size: 12px;
   --gd-mobile-widget-icon-size: 24px;
   --gd-mobile-widget-icon-glyph-size: 16px;

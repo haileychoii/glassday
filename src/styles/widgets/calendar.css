@@ -332,6 +332,22 @@
   transition: 160ms ease;
 }
 
+/* 일정 색 막대(Day 목록 줄 왼쪽): 줄 안쪽 왼쪽 4px 지점에 폭 4px, 위아래 8px 띄운 둥근 막대.
+   색은 themes/widgets/calendar.css 가 --event-color 로 칠한다(Pixel Desk 는 막대 없음).
+   줄 왼쪽 여백(12px 이상) 안에 들어가므로 글자 위치는 바뀌지 않는다. */
+.calendar-event-item {
+  position: relative;
+}
+html:not([data-theme="pixel-desk"]) .calendar-event-item::before {
+  content: "";
+  position: absolute;
+  left: var(--gd-sp-1);
+  top: var(--gd-sp-2);
+  bottom: var(--gd-sp-2);
+  width: 4px;
+  border-radius: var(--gd-radius-pill);
+}
+
 .calendar-event-item:hover {
   transform: translateY(-1px);
 }
