@@ -1869,3 +1869,16 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .diary-workspace:is(*, .diary-local-light, .diary-local-dark):not(#gd-mac-apple) {
   --diary-accent: var(--mac-blue);
 }
+
+/* ================================================================
+   ★ Mac Core 전용 예외(Apple 앱 재현) — 공통 창(설정·검색·빠른 기록)
+   ================================================================ */
+
+/* 검색 창(CommandPalette.tsx): macOS Spotlight 처럼 검색 입력칸에는 포커스 테두리를 그리지 않는다.
+   창 자체가 검색 전용이라 커서만으로 충분하다. 이전엔 모서리 없는 파란 사각 테두리가 그려져 어색했다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .command-search-row input:not(#gd-mac-apple) {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  background: transparent !important;
+}
