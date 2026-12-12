@@ -1901,3 +1901,13 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) :has(> .settings-section-tab):not(#gd-mac-apple) {
   background: var(--mac-segment-bg) !important;
 }
+
+/* 빠른 기록 "Capture" 버튼(quick-capture-submit): 창의 주 동작 버튼이라 Apple 기본 버튼(Default button)처럼
+   systemBlue 채움 + 흰 글자. Apple 은 한 창에 주 동작 하나만 파랑으로 칠한다. 짝 파일: QuickCapture 컴포넌트 */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .quick-capture-submit:not(#gd-mac-apple) {
+  color: #fff !important;
+  background: var(--mac-blue) !important;
+  border-color: transparent !important;
+  box-shadow: 0 1px 2px rgb(0 122 255 / 0.25) !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .quick-capture-submit:hover:not(#gd-mac-apple) { background: #0a6fe0 !important; }
