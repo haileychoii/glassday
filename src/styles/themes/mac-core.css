@@ -1857,3 +1857,15 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
 }
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .study10-summary-card > span:not(#gd-mac-apple) { font-size: 13px !important; }
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .study10-summary-card > strong:not(#gd-mac-apple) { font-size: 22px !important; }
+
+/* ================================================================
+   ★ Mac Core 전용 예외(Apple 앱 재현) — Diary 화면 (DiaryWorkspace.tsx)
+   ================================================================
+   Diary 는 자체 강조색 --diary-accent(분홍 #d7839e, themes/widgets/diary-workspace.css)를 쓴다.
+   Apple 앱은 강조색이 시스템 블루 하나라서, Mac Core 에서는 이 변수만 systemBlue 로 바꾼다.
+   → 오늘 날짜 동그라미, + 버튼, 선택된 도구 표시가 모두 파랑이 된다.
+   펜 색 팔레트(검정·분홍·빨강…)는 사용자가 고르는 "그리기 색"이라 바꾸지 않는다.
+   diary-local-light / -dark 클래스가 변수를 다시 정하므로 같은 우선순위 이상으로 함께 덮는다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .diary-workspace:is(*, .diary-local-light, .diary-local-dark):not(#gd-mac-apple) {
+  --diary-accent: var(--mac-blue);
+}
