@@ -1,0 +1,145 @@
+/* ================================================================
+   모바일 iOS 규격 (Apple Human Interface Guidelines 공식 항목만)
+   ----------------------------------------------------------------
+   이 파일이 하는 일:
+     모바일 화면(.mobile-layout, MobileLayout.tsx 가 그리는 웹 모바일 화면)에서
+     Apple HIG 에 "공식으로 적혀 있는" 규칙만 모든 테마에 똑같이 적용한다.
+     제 판단(취향)이 들어간 규칙은 넣지 않는다.
+
+   불러오는 곳: src/styles/index.css 의 "07. 모바일 앱" 바로 뒤.
+     responsive/mobile-app.css(모바일 배치) 보다 뒤에 와야 이 규격이 이긴다.
+
+   들어 있는 규칙
+     1. 누르는 영역 최소 44×44pt  (HIG: Layout › "hit target at least 44x44 pt")
+     2. Inset Grouped 목록       (HIG: Lists and tables › inset grouped style)
+
+   지키는 원칙
+     - 크기·배치만 다룬다. 색은 정하지 않는다(테마 파일 몫).
+       구분선만 예외로 글자색(currentColor)을 옅게 섞어 쓰는데, 이는 테마 색을
+       새로 정하는 게 아니라 각 테마의 글자색을 따라가게 하려는 것이다.
+     - Pixel Desk 는 비트맵 레트로 테마라 2번(목록 모양)은 적용하지 않는다.
+       1번(누르는 영역)은 눈에 보이지 않으므로 모든 테마에 적용한다.
+     - :not(#gd-ios) 는 앞선 !important 규칙을 이기기 위한 우선순위 보정(ID 1개)이며
+       실제 id 와 관계없다.
+   ================================================================ */
+
+
+/* ----------------------------------------------------------------
+   1. 누르는 영역 최소 44×44pt
+   ----------------------------------------------------------------
+   HIG 는 손가락으로 누르는 모든 컨트롤의 "누르는 영역"을 최소 44×44pt 로 권장한다.
+   보이는 크기를 44 로 키우면 화면이 부풀기 때문에, iOS 처럼 보이는 크기는 그대로 두고
+   버튼 둘레에 보이지 않는 영역(::after)을 덧대어 누르는 범위만 44 까지 넓힌다.
+
+   계산: 버튼 높이가 28 이면 위아래로 (28-44)/2 = -8px 씩 바깥으로 넓힌다.
+         이미 44 이상이면 min(0px, …) 이 0 이 되어 넓히지 않는다.
+         top/bottom 의 % 는 버튼 높이, left/right 의 % 는 버튼 너비 기준이다.
+
+   대상: 모바일에서 측정했을 때 44 보다 작았던 버튼들
+     (Today Focus 체크·삭제, 캘린더 이동·Today·Day/Week/Month·Edit·Sync,
+      커리어 필터·삭제·Posting, Study 아이콘·추가·Today, Diary 툴바 버튼 등)
+   측정에 쓴 버튼은 모두 position 이 static/relative 라 relative 를 줘도 배치가 바뀌지 않는다.
+   이 버튼들은 ::after 를 다른 용도로 쓰지 않는다(확인함).
+   ---------------------------------------------------------------- */
+.mobile-layout :is(
+  .today-focus-check,
+  .today-focus-delete,
+  .today-focus-empty-memo-action,
+  .calendar-nav-button,
+  .calendar-today-button,
+  .calendar-view-button,
+  .calendar-week-edit-toggle,
+  .calendar-sync-button,
+  .career-filter-pill,
+  .career-delete-button,
+  .career-posting-link,
+  .study10-icon-button,
+  .study10-today-button,
+  .study10-add-button,
+  .study10-timer-button,
+  .diary-calendar-toggle,
+  .diary-nav-add-widget,
+  .diary-page-previous,
+  .diary-page-add,
+  .diary-toolbar-grip
+):not(#gd-ios) {
+  position: relative;
+}
+
+.mobile-layout :is(
+  .today-focus-check,
+  .today-focus-delete,
+  .today-focus-empty-memo-action,
+  .calendar-nav-button,
+  .calendar-today-button,
+  .calendar-view-button,
+  .calendar-week-edit-toggle,
+  .calendar-sync-button,
+  .career-filter-pill,
+  .career-delete-button,
+  .career-posting-link,
+  .study10-icon-button,
+  .study10-today-button,
+  .study10-add-button,
+  .study10-timer-button,
+  .diary-calendar-toggle,
+  .diary-nav-add-widget,
+  .diary-page-previous,
+  .diary-page-add,
+  .diary-toolbar-grip
+)::after {
+  content: "";
+  position: absolute;
+  top: min(0px, calc((100% - 44px) / 2));
+  bottom: min(0px, calc((100% - 44px) / 2));
+  left: min(0px, calc((100% - 44px) / 2));
+  right: min(0px, calc((100% - 44px) / 2));
+  /* 보이지 않는 덧댄 영역: 배경·테두리 없음, 누르기만 받는다 */
+  background: none;
+  border: 0;
+}
+
+
+/* ----------------------------------------------------------------
+   2. Inset Grouped 목록
+   ----------------------------------------------------------------
+   HIG 의 inset grouped 목록(설정·미리 알림 앱 모양):
+     - 둥근 묶음 상자 하나 안에 줄들이 붙어 있고,
+     - 줄은 각각의 상자/배경이 없으며,
+     - 줄과 줄 사이는 얇은 구분선(hairline)으로만 나눈다. 마지막 줄 아래엔 선이 없다.
+   이 앱에서 "묶음 상자"는 이미 있는 섹션 상자(Today Focus 섹션, 위젯 본문)이고,
+   그 안의 줄이 또 상자로 그려지던 것(상자 안의 상자)을 줄 모양으로 바꾼다.
+
+   - 줄: 배경·테두리·모서리·그림자 제거, 아래쪽 1px 구분선(inset box-shadow 라 높이 불변)
+   - 줄 사이 틈: 0 (붙어 있는 목록)
+   - 크기(여백·글자)는 바꾸지 않는다 — 각 위젯 파일의 공통 규격을 그대로 쓴다.
+   대상 위젯: Today Focus(TodayFocusWidget.tsx), Calendar Day 목록(CalendarWidget.tsx),
+             Career 목록(CareerWidget.tsx)
+   Mac Core 는 themes/mac-core.css 에 같은 규칙이 데스크톱까지 있어 결과가 같다.
+   ---------------------------------------------------------------- */
+html:not([data-theme="pixel-desk"]) .mobile-layout :is(
+  .today-focus-task,
+  .today-focus-mini-item,
+  .calendar-event-item,
+  .career-list-item
+):not(#gd-ios) {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, currentColor 14%, transparent) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html:not([data-theme="pixel-desk"]) .mobile-layout :is(
+  .today-focus-task,
+  .today-focus-mini-item,
+  .calendar-event-item,
+  .career-list-item
+):last-child:not(#gd-ios) {
+  box-shadow: none !important;
+}
+
+html:not([data-theme="pixel-desk"]) .mobile-layout :is(.calendar-event-list, .career-list):not(#gd-ios) {
+  gap: 0 !important;
+}
