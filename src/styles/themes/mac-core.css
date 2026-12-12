@@ -1684,7 +1684,8 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
   border: 0 !important;
   border-radius: min(6px, var(--gd-radius-control)) !important;
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12), 0 0.5px 1px rgb(0 0 0 / 0.06) !important;
-  color: var(--mac-text) !important;
+  /* 글자색은 덮어쓰지 않는다: Study 날짜처럼 달력 아이콘만 보이게 글자를 투명 처리한 칸이 있어,
+     색을 강제하면 숨긴 날짜 글자("1")가 아이콘 옆에 삐져나왔다. */
 }
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) input[type="date"]:focus-visible:not(#gd-mac-date) {
   outline: none !important;
