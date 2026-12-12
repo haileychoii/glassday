@@ -1922,3 +1922,14 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
   box-shadow: none !important;
   border-radius: 50% !important;
 }
+
+/* 상단 "Done" 버튼(편집 중일 때 Edit 자리, .topbar-action-button.is-active):
+   흰 글자에 거의 흰 바탕이라 글자가 보이지 않았다. macOS 의 편집 완료 "Done"은 기본 버튼이라
+   systemBlue 채움 + 흰 글자로 칠한다. 짝 파일: Topbar 컴포넌트 */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .topbar-action-button.is-active:not(#gd-mac-apple) {
+  color: #fff !important;
+  background: var(--mac-blue) !important;
+  border-color: transparent !important;
+  box-shadow: 0 1px 2px rgb(0 122 255 / 0.25) !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .topbar-action-button.is-active svg:not(#gd-mac-apple) { color: #fff !important; }
