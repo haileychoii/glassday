@@ -1689,3 +1689,10 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
   opacity: 0.55;
   cursor: pointer;
 }
+
+/* ★ Mac Core 전용 예외: 커리어 목록 줄 사이 간격 0
+   다른 테마는 줄이 각각 상자라 4px 틈(widgets/career.css .career-list)이 필요하지만,
+   Mac Core 는 위 규칙대로 상자 없이 구분선으로 줄을 나누므로 macOS 목록처럼 틈을 없앤다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-list:not(#gd-mac-list) {
+  gap: 0 !important;
+}

@@ -210,7 +210,9 @@
   display: grid;
   grid-auto-rows: max-content;
   align-content: start;
-  gap: var(--gd-widget-gap-tight);
+  /* 목록 줄 사이 간격: 4px 하나로 통일(전에는 8px이라 줄 사이가 너무 벌어져 보였다).
+     Mac Core 는 줄 상자 대신 구분선을 쓰므로 themes/mac-core.css 에서 0으로 덮어쓴다. */
+  gap: var(--gd-sp-1);
   padding-inline: var(--gd-sp-half);
 }
 
@@ -400,9 +402,11 @@ html body .mobile-layout .career-status-select {
   width: 100%;
   min-height: 0;
   align-self: start;
-  padding: clamp(8px, 1.5cqw, var(--gd-widget-panel-pad));
+  /* 줄 안쪽 여백: 위아래 8px, 좌우 12px 고정(전에는 화면 폭 따라 최대 16px까지 커져 줄이 길어졌다).
+     줄 안 제목 줄 ↔ 상태·링크 줄 간격은 4px. 모바일(responsive/mobile-app.css)도 같은 값이다. */
+  padding: var(--gd-sp-2) var(--gd-sp-3);
   display: grid;
-  gap: var(--gd-widget-stack-gap);
+  gap: var(--gd-sp-1);
   cursor: pointer;
   transition: 160ms ease;
 }
@@ -2818,7 +2822,12 @@ body.theme-pixel-desk .career-cover-question-input {
    다시 더해져 카드 사이가 12px 이 됐다. 여기서 !important 로 한 번에 정하므로
    다른 곳(모바일·좁은 컨테이너)에서 이 간격을 다시 주지 않는다. */
 
-.career-list,
+/* 목록(List 보기) 줄 사이는 4px(--gd-sp-1): 8px 이면 줄이 너무 벌어져 보인다는 피드백으로 줄였다.
+   보드(Board 보기) 카드 사이는 카드가 따로 떠 있는 모양이라 8px 을 그대로 둔다.
+   Mac Core 는 themes/mac-core.css 에서 목록 간격을 0(구분선 방식)으로 덮어쓴다. */
+.career-list {
+  gap: var(--gd-sp-1) !important;
+}
 .career-board-column-body {
   gap: var(--gd-widget-section-gap) !important;
 }
