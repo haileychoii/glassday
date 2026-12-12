@@ -92,10 +92,11 @@
   --mac-content-bg:
     linear-gradient(180deg, rgb(246 247 250 / 0.9), rgb(236 239 245 / 0.84));
 
-  --mac-widget-bg:
-    linear-gradient(180deg, rgb(255 255 255 / 0.92), rgb(248 249 252 / 0.84));
-  --mac-widget-header-bg:
-    linear-gradient(180deg, rgb(255 255 255 / 0.7), rgb(242 243 247 / 0.48));
+  /* ★ iOS Core: 위젯 카드 = iOS "systemGroupedBackground"(#F2F2F7, 연회색) 바탕.
+     그 위에 흰 섹션 카드가 그림자와 함께 떠 있는 구조(아이폰 설정·스크린 타임 화면).
+     예전엔 흰 위젯 안에 옅은 회색 상자가 들어가 "상자 안의 상자"처럼 보였다. */
+  --mac-widget-bg: #f2f2f7;
+  --mac-widget-header-bg: #f2f2f7;
   --mac-widget-border: rgb(60 60 67 / 0.12);
   --mac-widget-shadow:
     0 10px 24px -20px rgb(22 24 32 / 0.2),
@@ -105,9 +106,11 @@
   /* 위젯 안 묶음(패널)과 행: Apple 의 grouped 목록처럼 "테두리 없이 옅은 회색 채움"으로 구분한다.
      흰 위젯 위에 흰 상자 + 테두리 + 그림자를 겹치던 방식은 웹 카드처럼 보였다.
      테두리 색만 투명으로 바꾸고 두께(1px)는 남겨서 모든 테마의 크기 규격은 그대로다. */
-  --mac-inner-bg: var(--mac-fill-quaternary);
+  /* ★ iOS Core: 위젯 안 섹션 = 흰 카드 + 부드러운 그림자(iOS Core 3원칙: 둥근 모서리·여백·그림자).
+     연회색 위젯 바탕(--mac-widget-bg) 위에서 흰 카드로 구분된다. 테두리는 투명(두께 1px 유지). */
+  --mac-inner-bg: #ffffff;
   --mac-inner-border: transparent;
-  --mac-inner-shadow: none;
+  --mac-inner-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 14px rgb(0 0 0 / 0.05);
 
   /* 버튼(Push button) 재질: macOS Sonoma 이후 버튼은 그라데이션·안쪽 하이라이트 없이
      "흰 단색 + 아주 옅은 테두리 + 0.5px 그림자" 한 겹이다.
@@ -1002,11 +1005,13 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
   --ios-tint: #007aff;
   --ios-tint-soft: rgb(0 122 255 / 0.09);
   --ios-shadow: 0 2px 12px rgb(22 24 32 / 0.035);
-  /* 위젯 안 묶음: 데스크톱과 같은 grouped 규칙 (테두리 없이 옅은 회색 채움). */
-  --gd-widget-panel-bg: var(--mac-fill-quaternary);
+  /* 위젯 안 묶음(모바일): 데스크톱과 같은 iOS Core 규칙 — 연회색 위젯 위의 흰 카드 + 그림자. */
+  --ios-surface: #f2f2f7;
+  --gd-widget-header-bg: #f2f2f7;
+  --gd-widget-panel-bg: var(--mac-inner-bg);
   --gd-widget-panel-border: transparent;
-  --gd-widget-panel-shadow: none;
-  --gd-inner-bg: var(--mac-fill-quaternary);
+  --gd-widget-panel-shadow: var(--mac-inner-shadow);
+  --gd-inner-bg: var(--mac-inner-bg);
   --gd-inner-border: transparent;
   --gd-widget-control-bg: var(--ios-surface);
   --gd-widget-control-border: var(--ios-separator);
@@ -1695,4 +1700,35 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
    Mac Core 는 위 규칙대로 상자 없이 구분선으로 줄을 나누므로 macOS 목록처럼 틈을 없앤다. */
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-list:not(#gd-mac-list) {
   gap: 0 !important;
+}
+
+/* ★ Mac Core 전용 예외(iOS Core): 흰 섹션 카드 안의 빈 메모 칸은 카드가 아니라 줄이다.
+   흰 카드 안에 흰 상자+그림자가 또 생기면 "상자 안의 상자"가 되므로 배경·그림자를 없앤다.
+   짝 파일: TodayFocusWidget.tsx (.today-focus-empty-memo) */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .today-focus-empty-memo:not(#gd-mac-list) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+
+/* ★ Mac Core 전용 예외(iOS Core): 캘린더 Day 목록 = 연회색 위젯 위의 흰 카드 한 장.
+   다른 위젯처럼 섹션이 흰 카드여야 하는데 캘린더 일정 목록에는 섹션 상자가 없어서
+   목록(.calendar-event-list) 자체를 흰 카드로 만든다. 줄은 위 규칙대로 구분선만 쓴다.
+   일정이 없으면 목록이 비어 카드가 보이지 않도록 :empty 는 제외.
+   짝 파일: CalendarWidget.tsx */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .calendar-event-list:not(:empty):not(#gd-mac-list) {
+  /* 목록 칸이 위젯 높이만큼 늘어나거나 좁아지지 않게: 폭은 꽉, 높이는 내용만큼 */
+  align-self: start !important;
+  justify-self: stretch !important;
+  width: 100% !important;
+  height: auto !important;
+  flex: 0 0 auto !important;
+  padding-inline: var(--gd-sp-3);
+  background: var(--mac-inner-bg) !important;
+  border-radius: var(--gd-radius-card) !important;
+  box-shadow: var(--mac-inner-shadow) !important;
+}
+/* 흰 목록 카드 안의 일정 줄: 색 막대(왼쪽 4px 지점, 폭 4px)와 글자가 붙지 않도록 왼쪽 여백 16px. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .calendar-event-list .calendar-event-item:not(#gd-mac-list) {
+  padding-left: var(--gd-sp-4) !important;
 }
