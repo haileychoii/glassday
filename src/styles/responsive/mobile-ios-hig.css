@@ -12,6 +12,7 @@
    들어 있는 규칙
      1. 누르는 영역 최소 44×44pt  (HIG: Layout › "hit target at least 44x44 pt")
      2. Inset Grouped 목록       (HIG: Lists and tables › inset grouped style)
+     3. 위젯 안 섹션 간격 8px    (사용자 요청 — HIG 수치가 아님을 명시)
 
    지키는 원칙
      - 크기·배치만 다룬다. 색은 정하지 않는다(테마 파일 몫).
@@ -120,6 +121,9 @@
 html:not([data-theme="pixel-desk"]) .mobile-layout :is(
   .today-focus-task,
   .today-focus-mini-item,
+  .today-focus-career-item,
+  .today-focus-memo,
+  .today-focus-empty-memo,
   .calendar-event-item,
   .career-list-item
 ):not(#gd-ios) {
@@ -134,12 +138,29 @@ html:not([data-theme="pixel-desk"]) .mobile-layout :is(
 html:not([data-theme="pixel-desk"]) .mobile-layout :is(
   .today-focus-task,
   .today-focus-mini-item,
+  .today-focus-career-item,
+  .today-focus-memo,
+  .today-focus-empty-memo,
   .calendar-event-item,
   .career-list-item
 ):last-child:not(#gd-ios) {
   box-shadow: none !important;
 }
 
-html:not([data-theme="pixel-desk"]) .mobile-layout :is(.calendar-event-list, .career-list):not(#gd-ios) {
+html:not([data-theme="pixel-desk"]) .mobile-layout :is(.calendar-event-list, .career-list, .today-focus-task-list, .today-focus-mini-list, .today-focus-memo-list):not(#gd-ios) {
   gap: 0 !important;
+}
+
+
+/* ----------------------------------------------------------------
+   3. 위젯 안 섹션 상자 사이 간격 (사용자 요청, HIG 수치 아님)
+   ----------------------------------------------------------------
+   Today Focus 위젯(TodayFocusWidget.tsx) 안의 섹션 상자들
+   (TODAY 요약 / Focus tasks / Calendar·Career 묶음 / Pinned Memo) 사이가
+   12px 이라 너무 벌어져 보인다는 피드백으로 8px 로 줄인다.
+   Calendar·Career 두 칸 묶음(.today-focus-grid) 안의 간격도 8px 이라 이제 한 값으로 같다.
+   참고: iOS 설정 앱의 그룹 간격은 이보다 넓지만, 위젯 안의 작은 화면이라 사용자 요청을 따른다.
+   ---------------------------------------------------------------- */
+.mobile-layout .today-focus:not(#gd-ios) {
+  gap: var(--gd-sp-2) !important;
 }
