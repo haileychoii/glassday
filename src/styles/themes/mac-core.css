@@ -1773,15 +1773,15 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
      작은 머리말   : Caption 11/600 (TODAY)
      할 일 글자    : macOS Body 13/400,     iOS 15/400
    ※ 모바일은 iOS 기본값(17/22)이 이 앱의 작은 위젯 안에서 너무 크다는 피드백으로
-     한 단계씩 낮췄다: 큰 제목 18, 섹션 제목 13, 할 일·줄 제목 15, 보조 설명 13.
+     두 단계 낮췄다: 큰 제목 16, 섹션 제목 12, 할 일·줄 제목 13, 보조 설명 12 (데스크톱과 거의 같은 크기).
    짝 파일: TodayFocusWidget.tsx */
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .today-focus-main:not(#gd-mac-apple) { font-size: 20px !important; font-weight: 700 !important; letter-spacing: -0.01em; }
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .today-focus-kicker:not(#gd-mac-apple) { font-weight: 600 !important; }
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .today-focus-section-title:not(#gd-mac-apple) { font-size: 13px !important; font-weight: 600 !important; }
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .today-focus-task-input:not(#gd-mac-apple) { font-size: 13px !important; font-weight: 400 !important; }
-:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .today-focus-main:not(#gd-mac-apple) { font-size: 18px !important; }
-:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .today-focus-section-title:not(#gd-mac-apple) { font-size: 13px !important; }
-:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .today-focus-task-input:not(#gd-mac-apple) { font-size: 15px !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .today-focus-main:not(#gd-mac-apple) { font-size: 16px !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .today-focus-section-title:not(#gd-mac-apple) { font-size: 12px !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .today-focus-task-input:not(#gd-mac-apple) { font-size: 13px !important; }
 
 /* ★ Mac Core 전용 예외(Apple 앱 재현) — 강조색은 시스템 블루 하나.
    Apple 앱에서 글자로 된 버튼(텍스트 버튼, 예: "Open Memo", "Connect", "Today")은
@@ -1806,8 +1806,8 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
      모바일  : 제목 17/400, 설명 15 (모바일에서 11px 은 할 일 줄 17px 과 너무 차이 났다)
    짝 파일: TodayFocusWidget.tsx (.today-focus-mini-item / .today-focus-career-item 의 strong, span) */
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) :is(.today-focus-mini-item, .today-focus-career-item) strong:not(#gd-mac-apple) { font-size: 13px !important; font-weight: 400 !important; }
-:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout :is(.today-focus-mini-item, .today-focus-career-item) strong:not(#gd-mac-apple) { font-size: 15px !important; }
-:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout :is(.today-focus-mini-item, .today-focus-career-item) .min-w-0 > span:not(#gd-mac-apple) { font-size: 13px !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout :is(.today-focus-mini-item, .today-focus-career-item) strong:not(#gd-mac-apple) { font-size: 13px !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout :is(.today-focus-mini-item, .today-focus-career-item) .min-w-0 > span:not(#gd-mac-apple) { font-size: 12px !important; }
 
 /* ================================================================
    ★ Mac Core 전용 예외(Apple 앱 재현) — Career 위젯 (CareerWidget.tsx)
@@ -1833,11 +1833,11 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-list-title span:not(#gd-mac-apple) { font-weight: 400 !important; }
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-summary-card strong:not(#gd-mac-apple) { font-weight: 600 !important; }
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-status-filter-select:not(#gd-mac-apple) { font-size: 13px !important; font-weight: 400 !important; }
-:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .career-status-filter-select:not(#gd-mac-apple) { font-size: 13px !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .career-status-filter-select:not(#gd-mac-apple) { font-size: 12px !important; }
 /* 모바일 Career 줄: 회사명이 11px 로 너무 작았다. 회사명·직무가 한 줄에 같이 있어 Body 17 은
    길어지므로 iOS Subheadline 15(회사명) / Footnote 13(직무)로 맞춘다. */
-:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .career-list-title strong:not(#gd-mac-apple) { font-size: 14px !important; }
-:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .career-list-title span:not(#gd-mac-apple) { font-size: 12px !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .career-list-title strong:not(#gd-mac-apple) { font-size: 13px !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .career-list-title span:not(#gd-mac-apple) { font-size: 11px !important; }
 
 /* ================================================================
    ★ Mac Core 전용 예외(Apple 앱 재현) — Study 위젯 (StudyWidget.tsx)
@@ -1858,7 +1858,7 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
   letter-spacing: -0.01em;
 }
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .study10-summary-card > span:not(#gd-mac-apple) { font-size: 13px !important; }
-:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .study10-summary-card > strong:not(#gd-mac-apple) { font-size: 18px !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .study10-summary-card > strong:not(#gd-mac-apple) { font-size: 16px !important; }
 
 /* ================================================================
    ★ Mac Core 전용 예외(Apple 앱 재현) — Diary 화면 (DiaryWorkspace.tsx)
