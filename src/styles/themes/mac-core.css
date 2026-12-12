@@ -1752,3 +1752,14 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) :is(.today-focus-delete, .career-delete-button):hover:not(#gd-mac-apple) {
   color: #ff3b30 !important;
 }
+
+/* ★ Mac Core 전용 예외(Apple 앱 재현) — 여백: Apple inset grouped 목록의 셀 안쪽 여백.
+   iOS/macOS 목록 셀은 좌우 16pt 여백이 기준이다(설정·미리 알림). 공통 규격은 8~12px 이라
+   카드 안이 빽빽해 보여서, Mac Core 섹션 카드만 위아래 12px · 좌우 16px 로 넓힌다.
+   TODAY 요약 카드(hero)는 이미 16px 이라 그대로. 짝 파일: TodayFocusWidget.tsx */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .today-focus-section:not(#gd-mac-apple) {
+  padding: var(--gd-sp-3) var(--gd-sp-4) !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .today-focus-hero:not(#gd-mac-apple) {
+  padding: var(--gd-sp-4) !important;
+}
