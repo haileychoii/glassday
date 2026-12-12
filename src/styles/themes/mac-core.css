@@ -1791,3 +1791,17 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
   box-shadow: none !important;
   font-weight: 400 !important;
 }
+
+/* ★ Mac Core 전용 예외(Apple 앱 재현) — 요약 큰 제목 들여쓰기 제거.
+   "TODAY" 머리말과 큰 제목의 왼쪽 시작선이 달라(공통 규격 좌우 12px) 어긋나 보였다.
+   Apple 화면은 머리말·제목·본문이 한 왼쪽 선에 맞춰진다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .today-focus-main:not(#gd-mac-apple) { padding-inline: 0 !important; }
+
+/* ★ Mac Core 전용 예외(Apple 앱 재현) — Calendar·Career 미니 줄 글자.
+   Apple 목록 셀은 "제목 + 아래 보조 설명" 2줄: 제목 Body, 설명 Subheadline 보조색.
+     데스크톱: 제목 13/400(이전 600→400, Apple 목록 제목은 보통 굵기), 설명 11
+     모바일  : 제목 17/400, 설명 15 (모바일에서 11px 은 할 일 줄 17px 과 너무 차이 났다)
+   짝 파일: TodayFocusWidget.tsx (.today-focus-mini-item / .today-focus-career-item 의 strong, span) */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) :is(.today-focus-mini-item, .today-focus-career-item) strong:not(#gd-mac-apple) { font-size: 13px !important; font-weight: 400 !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout :is(.today-focus-mini-item, .today-focus-career-item) strong:not(#gd-mac-apple) { font-size: 17px !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout :is(.today-focus-mini-item, .today-focus-career-item) .min-w-0 > span:not(#gd-mac-apple) { font-size: 15px !important; }
