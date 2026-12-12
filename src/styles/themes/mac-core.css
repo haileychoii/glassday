@@ -1882,3 +1882,22 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
   border-color: transparent !important;
   background: transparent !important;
 }
+
+/* 설정 창 구역 탭(Theme·Fonts·Display…, settings-section-tab): Apple 세그먼트 컨트롤 모양.
+   선택 탭 = 흰 바탕 + 아주 옅은 그림자 + 검정 글자, 나머지 = 회색 글자. 탭 묶음 바탕은 옅은 회색.
+   이전엔 선택 탭이 파란 옅은 칠이었는데, Apple 은 "구역 전환"에 파랑을 쓰지 않는다
+   (캘린더 Day/Week/Month 와 같은 세그먼트 규칙). 짝 파일: SettingsModal 의 .settings-section-tab */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .settings-section-tab:not(#gd-mac-apple) {
+  color: var(--mac-secondary-text) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .settings-section-tab.is-active:not(#gd-mac-apple) {
+  color: var(--mac-text) !important;
+  background: var(--mac-segment-active-bg) !important;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 0 0 0.5px rgb(0 0 0 / 0.06) !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) :has(> .settings-section-tab):not(#gd-mac-apple) {
+  background: var(--mac-segment-bg) !important;
+}
