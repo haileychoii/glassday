@@ -1740,3 +1740,15 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .today-focus-check:not(#gd-mac-apple) {
   color: #c7c7cc !important;
 }
+
+/* ★ Mac Core 전용 예외(Apple 앱 재현): 줄 끝 삭제(휴지통) 아이콘 = 옅은 회색.
+   Apple 앱은 삭제를 빨간 아이콘으로 늘 띄워두지 않는다(밀어서 삭제·편집 모드에서만 빨강).
+   항상 보이는 아이콘이라 눈에 띄지 않는 3단계 회색(tertiary label)으로 낮춘다.
+   마우스를 올리면 빨강(systemRed #FF3B30)으로 바뀌어 삭제임을 알린다.
+   짝 파일: TodayFocusWidget.tsx (.today-focus-delete), CareerWidget.tsx (.career-delete-button) */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) :is(.today-focus-delete, .career-delete-button):not(#gd-mac-apple) {
+  color: var(--mac-tertiary-text) !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) :is(.today-focus-delete, .career-delete-button):hover:not(#gd-mac-apple) {
+  color: #ff3b30 !important;
+}
