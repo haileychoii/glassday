@@ -4090,6 +4090,37 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
   -webkit-backdrop-filter: blur(36px) saturate(160%) !important;
 }
 
+/* Glass(밝은·어두운) 모바일: 위젯 안쪽 칸은 뒤를 다시 흐리지 않는다.
+   위 규칙은 안쪽 칸(Focus tasks·Calendar·Career 칸 등)마다 blur(36px) 를 또 걸어서,
+   이미 흐려진 위젯 카드(--gd-surface-filter 14px) 위에서 한 번 더 흐려져 화면이 우유빛으로
+   "너무 뿌옇게" 보였다(실기기 피드백). 안쪽 칸은 카드가 흐린 배경 위에 반투명 바탕(--gd-inner-bg)만
+   얹어 구분한다. 흐림 연산이 줄어 스크롤도 가벼워진다. Aurora 는 요청 범위 밖이라 그대로 둔다.
+   같은 선택자에 테마 범위만 좁힌 규칙이라, 파일에서 뒤에 있어 이긴다. */
+:is(html, body):is(
+  [data-theme="glass-light"], .theme-glass-light,
+  [data-theme="glass-dark"], .theme-glass-dark
+) .mobile-layout :is(
+  .today-focus-hero,
+  .today-focus-section,
+  .today-focus-block,
+  .calendar-event-item,
+  .calendar-event-card,
+  .calendar-mini-card,
+  .career-list-item,
+  .memo-note-item,
+  .alert-item,
+  .journal-section,
+  .study-card,
+  .mobile-calendar-card__summary,
+  .mobile-career-metrics > div,
+  .mobile-career-next,
+  .timer-widget-main-card,
+  .timer-widget-settings-card
+) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
 /* Timer's compact mobile layout clears its panel background so controls can
  * sit directly on wallpaper. Restore the shared inner-glass layer here; this
  * keeps the clock readable and gives it the same depth as Study's metric tiles.
