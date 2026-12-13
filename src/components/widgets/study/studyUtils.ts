@@ -87,11 +87,11 @@ export const formatStudyDate = (value: string) => {
 
   if (Number.isNaN(date.getTime())) return value;
 
-  return new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-    weekday: "short",
-  }).format(date);
+  /* "Sun, December 13" 처럼 요일·영어 월 이름을 쓰면 읽기 어렵다는 피드백으로
+     캘린더 위젯 부제(CalendarWidget.tsx "2026-12-13 · SUN")와 같은 숫자 형식으로 맞췄다.
+     Study 날짜 칸(StudyWidget.tsx .study10-date-control)과 위젯 부제에서 같이 쓴다. */
+  const weekday = new Intl.DateTimeFormat("en-US", { weekday: "short" }).format(date).toUpperCase();
+  return `${value} · ${weekday}`;
 };
 
 export const createId = (prefix: string) => {
