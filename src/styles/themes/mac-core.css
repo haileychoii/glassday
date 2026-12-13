@@ -1936,3 +1936,42 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
   box-shadow: 0 1px 2px rgb(0 122 255 / 0.25) !important;
 }
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .topbar-action-button.is-active svg:not(#gd-mac-apple) { color: #fff !important; }
+
+/* ================================================================
+   ★ Mac Core 전용 예외(Apple 앱 재현) — 캘린더 날짜 이동 줄 (CalendarWidget.tsx .calendar-widget-toolbar 첫 줄)
+   ================================================================
+   문제: [<] [2026. 12. 13. ⌄] [>] [Today] 가 각각 흰 상자 4개로 떨어져 있어 어색했다(실기기 피드백).
+   iOS 캘린더 앱은 이 자리를 상자 없이 "< 날짜 >" 한 덩어리로 보여 준다:
+     · 앞뒤 화살표 = 테두리 없는 systemBlue 글리프 버튼 (누르면 옅은 회색 동그라미)
+     · 날짜       = 상자 없는 굵은 글자(눌러서 날짜 고르기 기능은 그대로 input[type=date])
+     · Today      = 파란 글자 텍스트 버튼 (Apple 텍스트 버튼 규칙, 위 "강조색은 시스템 블루 하나" 블록과 같음)
+   크기·간격은 widgets/calendar.css 그대로 두고 색·테두리·그림자만 바꾼다(테마 파일 = 색 담당 규칙).
+   44pt 터치 영역은 responsive/mobile-ios-hig.css 의 ::after 가 계속 맡는다.
+   #gd-mac-date 가드: 위 input[type="date"] 공통 macOS 날짜칸 규칙(흰 바탕·테두리)보다 이기기 위해
+   같은 가드에 클래스 하나를 더해 특정도를 높였다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .calendar-widget-toolbar .calendar-nav-button:not(#gd-mac-date) {
+  color: var(--mac-blue) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .calendar-widget-toolbar .calendar-nav-button:not(#gd-mac-date):is(:hover, :active) {
+  background: var(--mac-fill-tertiary) !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .calendar-widget-toolbar input.calendar-date-input:not(#gd-mac-date) {
+  color: var(--mac-text) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .calendar-widget-toolbar input.calendar-date-input:not(#gd-mac-date):focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mac-blue) 30%, transparent) !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .calendar-widget-toolbar .calendar-today-button:not(#gd-mac-date) {
+  color: var(--mac-blue) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  font-weight: 400 !important;
+}
