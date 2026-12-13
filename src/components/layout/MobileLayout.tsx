@@ -65,7 +65,9 @@ export const MobileLayout = ({
       cancelLabelCommit.current = false;
       return;
     }
-    if (!activeTab || activeTab.locked) return;
+    /* 기본 탭(locked: Home·Career·Study·Memo)도 이름은 바꿀 수 있다. locked 는 "삭제 불가"만 뜻한다.
+       데스크톱 사이드바(WorkspaceTabsNav.tsx)와 같은 규칙 — 예전엔 여기서 막혀서 모바일 Home 이름이 안 바뀌었다. */
+    if (!activeTab) return;
     onRenameTab(activeTab.id, draftLabel.trim() || "New Tab");
   };
 
@@ -77,7 +79,7 @@ export const MobileLayout = ({
       <header className="mobile-header">
         <div className="mobile-heading">
           <span>Glassday</span>
-          {editMode && activeTab && !activeTab.locked ? (
+          {editMode && activeTab ? (
             <div className="mobile-heading-edit-row">
               {/* 모바일 상단 제목 편집 모드(연필 버튼 → editMode).
                   화면 읽기 프로그램/툴팁 문구는 앱 언어(영어)로 통일한다. */}
@@ -98,7 +100,8 @@ export const MobileLayout = ({
                   }
                 }}
               />
-              <button
+              {/* 휴지통은 기본 탭(locked)에서는 숨긴다 — 기본 탭은 지울 수 없다. */}
+              {!activeTab.locked && <button
                 type="button"
                 className="mobile-heading-delete"
                 title="Delete tab"
@@ -106,7 +109,7 @@ export const MobileLayout = ({
                 onClick={() => onRemoveTab(activeTab.id)}
               >
                 <Trash2 size={16} aria-hidden="true" />
-              </button>
+              </button>}
             </div>
           ) : (
             <h1>{label}</h1>
