@@ -2491,6 +2491,20 @@ html body .diary-workspace .diary-paper .diary-written {
   .diary-custom-color-picker .diary-color-picker-actions button {
     min-height: 40px;
   }
+  /* Cancel / Apply 줄은 색 창 맨 아래에 항상 붙어 보이게 한다.
+     색 창은 화면 높이의 74% 까지만 크고 안쪽이 스크롤되는데, Apply 가 스크롤 맨 끝에 있어서
+     휴대폰에서는 창 아래로 가려져 보이지 않았다. 색을 고른 뒤 X 로 닫으면 적용이 안 돼
+     "색상 변경이 적용 안 된다"는 피드백이 나왔다.
+     sticky bottom 으로 스크롤과 상관없이 창 아래쪽에 고정한다. 뒤 내용이 비치지 않게
+     바탕은 창과 같은 색(themes/widgets/diary-workspace.css 의 .diary-color-picker-actions 바탕 규칙)을 쓴다.
+     위 여백은 고정 줄과 내용 사이 간격, 아래 음수 여백은 창 안쪽 여백(--gd-sp-3)까지 바탕을 채우는 용도. */
+  .diary-custom-color-picker .diary-color-picker-actions {
+    position: sticky;
+    bottom: calc(var(--gd-sp-3) * -1);
+    z-index: 2;
+    margin-bottom: calc(var(--gd-sp-3) * -1);
+    padding: var(--gd-sp-2) 0 var(--gd-sp-3);
+  }
 }
 
 /* ※ 이 규칙은 "6. 그리기 도구줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게

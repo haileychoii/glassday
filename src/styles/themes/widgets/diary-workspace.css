@@ -552,6 +552,12 @@ html body .diary-workspace .diary-paper .diary-written {
   box-shadow: 0 10px 34px #17171c26;
 }
 
+/* 모바일 색 창의 고정된 Cancel/Apply 줄(widgets/diary-workspace.css)은 창과 같은 바탕이어야
+   스크롤된 색 격자가 그 뒤로 비치지 않는다. */
+.diary-custom-color-picker .diary-color-picker-actions {
+  background: hsl(var(--card));
+}
+
 .diary-palette-editor-head button {
   border: 0;
   background: transparent;
