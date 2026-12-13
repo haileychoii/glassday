@@ -1153,3 +1153,86 @@
   overflow: visible;
   text-overflow: clip;
 }
+
+/* ============================================================
+   과목 칩: [● 색 점][과목 이름][✎ 수정]  (모든 화면 공통 배치)
+   ------------------------------------------------------------
+   구조: components/widgets/StudyWidget.tsx 의 .study10-subject-control
+     ├ label.study10-subject-color-picker  왼쪽 색 점(누르면 기기 색 선택기 → 색만 바로 변경)
+     │   └ span.study10-subject-dot       과목 색 동그라미 (색: themes/widgets/study.css)
+     ├ button.study10-subject-tool         칩 본체(누르면 그 과목으로 칠하기)
+     └ button.study10-subject-edit         오른쪽 연필(누르면 과목 설정 창: 이름·색)
+   왜: 색 점이 inline span 이라 너비가 0 이 되어 안 보였고, 그 자리 왼쪽 여백(24px)만 남아
+       글자가 오른쪽으로 밀려 보였다("글씨 방향이 왜 저래" 피드백). 수정은 같은 칩을 두 번
+       눌러야만 열려서 찾기 어려웠다.
+   본체 버튼이 칩 전체(배경·테두리)를 맡고, 색 점과 연필은 그 위 양 끝에 겹쳐 놓는다.
+   그래서 테마별 칩 색 규칙은 그대로 쓴다. 높이 32px, 글자 12px(meta), 4pt 간격.
+   이 파일 위쪽·responsive 의 예전 칩 규칙을 이기려고 가짜 id(#gd-study-chip)를 썼다.
+   ============================================================ */
+.study10-subject-control:not(#gd-study-chip) {
+  position: relative !important;
+  display: grid !important;
+  min-width: 0 !important;
+}
+
+.study10-subject-control > .study10-subject-tool:not(#gd-study-chip) {
+  width: 100% !important;
+  height: var(--gd-control-height-sm) !important;
+  min-height: var(--gd-control-height-sm) !important;
+  /* 왼쪽: 점 자리(8 + 10 + 6 = 24px), 오른쪽: 연필 자리(28px) */
+  padding: 0 28px 0 var(--gd-sp-6) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: var(--gd-sp-1) !important;
+  text-align: left !important;
+}
+
+.study10-subject-control > .study10-subject-tool > span:not(#gd-study-chip) {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  font-size: var(--gd-widget-text-meta) !important;
+  text-align: left !important;
+}
+
+/* 색 점: 칩 왼쪽 8px, 지름 10px 동그라미. 투명 color input 이 점 둘레 20px 을 덮어 누르기 쉽다. */
+.study10-subject-control > .study10-subject-color-picker:not(#gd-study-chip) {
+  position: absolute !important;
+  z-index: 2 !important;
+  top: 50% !important;
+  left: 3px !important;
+  width: 20px !important;
+  height: 20px !important;
+  transform: translateY(-50%) !important;
+  display: grid !important;
+  place-items: center !important;
+}
+
+.study10-subject-color-picker > .study10-subject-dot:not(#gd-study-chip) {
+  display: block !important;
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: var(--gd-radius-circle) !important;
+}
+
+/* 연필: 칩 오른쪽 끝 24px 정사각, 바탕·테두리 없는 아이콘 버튼 */
+.study10-subject-control > .study10-subject-edit:not(#gd-study-chip) {
+  position: absolute !important;
+  z-index: 2 !important;
+  top: 50% !important;
+  right: 4px !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  padding: 0 !important;
+  transform: translateY(-50%) !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: calc(var(--gd-radius-control) - 4px) !important;
+}
+
+.study10-subject-edit > svg {
+  width: 14px;
+  height: 14px;
+}

@@ -45,6 +45,7 @@ import {
   Eraser,
   Lock,
   Maximize2,
+  Pencil,
   Play,
   Plus,
   RotateCcw,
@@ -751,6 +752,20 @@ export const StudyWidget = () => {
                   <small>
                     {formatStudyMinutes(subjectTotals[subject.id] ?? 0)}
                   </small>
+                </button>
+                {/* 과목 수정(이름·색) 버튼: 예전에는 이미 고른 과목을 한 번 더 눌러야 설정 창이
+                    열려서 아무도 몰랐다. 칩 오른쪽 끝에 연필로 바로 보이게 둔다.
+                    왼쪽 색 점을 누르면 색만 바로 바꿀 수 있다(위 color input).
+                    배치: widgets/study.css 맨 끝 "과목 칩" 섹션. */}
+                <button
+                  type="button"
+                  className="study10-subject-edit"
+                  onClick={() => openSubjectEditor(subject.id)}
+                  aria-label={`Edit ${subject.label}`}
+                  title={`Edit ${subject.label}`}
+                  disabled={isTimelineLocked}
+                >
+                  <Pencil aria-hidden="true" />
                 </button>
               </div>
             ))}
