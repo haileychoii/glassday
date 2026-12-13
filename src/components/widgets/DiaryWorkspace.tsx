@@ -3271,20 +3271,25 @@ export const DiaryWorkspace = () => {
           </div>
           <div className="diary-tool-row diary-tool-row--colors">
           <div className="diary-quick-colors" role="group" aria-label="Quick colors">
-            {swatches.map((swatch, index) => <button key={index} aria-label={`Color ${swatch}`} title="Choose drawing color" aria-pressed={selectedSwatchIndex === index} style={{ backgroundColor: swatch, "--diary-swatch-color": swatch } as CSSProperties} onClick={() => {
+            {swatches.map((swatch, index) => <button key={index} aria-label={`Color ${swatch}`} title="Choose drawing color" aria-pressed={swatch.toLowerCase() === color.toLowerCase()} style={{ backgroundColor: swatch, "--diary-swatch-color": swatch } as CSSProperties} onClick={() => {
               setSelectedSwatchIndex(index);
               setActiveBrushColor(swatch);
             }} />)}
+            {/* 칩 테두리 강조(aria-pressed)는 "지금 펜 색과 같은 칩"이다. 예전엔 마지막에 누른 칩
+                번호를 따라가서, 붓을 바꿔 펜 색이 달라져도 엉뚱한 칩이 강조돼 있었다. */}
           </div>
-          <button aria-label="Edit selected swatch" title="Edit selected swatch" aria-expanded={pickerTarget === selectedSwatchIndex} onClick={() => {
-            setColorBeforeEdit(swatches[selectedSwatchIndex] ?? color);
-            setColorDraft(swatches[selectedSwatchIndex] ?? color);
-            setPickerTarget(selectedSwatchIndex);
-          }}><Palette /></button>
-          <button className="diary-current-color-picker" aria-label="Pick a color" title="Pick a color" onClick={() => {
+          {/* 색 바꾸기 버튼은 하나만 둔다.
+              예전엔 팔레트 버튼이 둘이었다: "Edit selected swatch"(칩 색 바꿈)와
+              "Pick a color"(지금 펜 색만 바꿈, 칩 줄은 그대로). 둘 다 팔레트 아이콘이라
+              대부분 오른쪽(색 점 있는) 버튼을 눌렀고, 그러면 펜 색만 바뀌고 위 색 칩 줄은
+              그대로라 "색 바꿨는데 적용이 안 된다"로 보였다(실기기 피드백).
+              이제 이 버튼은 지금 고른 칩(selectedSwatchIndex)의 색을 바꾸고, 같은 색으로
+              펜 색도 바꾼다(Apply 처리: 아래 diary-color-picker-actions 의 숫자 pickerTarget 분기).
+              버튼 안 작은 점은 지금 펜 색. */}
+          <button className="diary-current-color-picker" aria-label="Change selected color" title="Change selected color" aria-expanded={pickerTarget === selectedSwatchIndex} onClick={() => {
             setColorBeforeEdit(color);
             setColorDraft(color);
-            setPickerTarget("current");
+            setPickerTarget(selectedSwatchIndex);
           }}><Palette /><i style={{ backgroundColor: color }} /></button>
           <button aria-expanded={toolPopover === "page"} onClick={() => setToolPopover(toolPopover === "page" ? null : "page")} aria-label="Paper and widget settings" title="Paper and widget settings"><SlidersHorizontal /></button>
           <button onClick={() => setStickerShelf(!stickerShelf)} aria-label="Saved stickers" title="Saved stickers"><Star /></button>
