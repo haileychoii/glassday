@@ -18,7 +18,11 @@
    윗변·왼변이 밝고 아랫변·오른변은 거의 안 보이는 얇은 테. 그래서
      border        : 아주 옅은 흰 선 1px (전체 윤곽만)
      inset 0 1px 0 : 윗변에만 얹는 밝은 빛 1px
-   두 개만 쓴다. 예전엔 왼쪽 위(1~1.5px)·오른쪽 아래 빛을 border 위에 또 겹쳐서
+   두 개만 쓴다. 단, 1px border 도 유리 위에선 두꺼워 보여("더 얇게" 피드백)
+   윤곽은 border 대신 box-shadow 의 inset 0 0 0 0.5px 로 그린다. Chrome 은 border-width
+   0.5px 를 1px 로 올려 버리지만 그림자 두께는 소수 그대로 그려서, 휴대폰(배율 2~3배)에서
+   실제 화소 1개 두께의 가장 얇은 선이 된다. 그래서 카드·안쪽 칸의 border 는 투명(맨 아래 규칙).
+   예전엔 왼쪽 위(1~1.5px)·오른쪽 아래 빛을 border 위에 또 겹쳐서
    한 변이 2~2.5px 로 두꺼워 보였다("테두리가 너무 두꺼워" 피드백). 안쪽 칸은
    border 하나만 쓰고 inset 빛(--gd-widget-panel-shadow)은 없앤다.
    바깥 그림자는 카드가 떠 보일 만큼만 아래로 퍼지게.
@@ -43,13 +47,14 @@
   --gd-surface-bg: linear-gradient(165deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.06) 60%, rgb(255 255 255 / 0.04));
   --gd-surface-border: rgb(255 255 255 / 0.24);
   --gd-surface-shadow:
+    inset 0 0 0 0.5px var(--gd-surface-border),
     0 24px 60px -28px rgb(48 36 96 / 0.30),
-    inset 0 1px 0 rgb(255 255 255 / 0.45);
+    inset 0 0.5px 0 rgb(255 255 255 / 0.45);
   --gd-surface-filter: blur(22px) saturate(140%);
   --gd-widget-inner-filter: blur(28px) saturate(150%);
   --gd-inner-bg: linear-gradient(165deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.06));
   --gd-inner-border: rgb(255 255 255 / 0.22);
-  --gd-widget-panel-shadow: none;
+  --gd-widget-panel-shadow: inset 0 0 0 0.5px var(--gd-inner-border);
   --gd-control-bg: rgb(255 255 255 / 0.20);
   --gd-control-border: rgb(255 255 255 / 0.40);
 }
@@ -62,8 +67,9 @@
   --gd-surface-bg: linear-gradient(165deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.02));
   --gd-surface-border: rgb(255 255 255 / 0.32);
   --gd-surface-shadow:
+    inset 0 0 0 0.5px var(--gd-surface-border),
     0 20px 44px -26px rgb(0 0 0 / 0.35),
-    inset 0 1px 0 rgb(255 255 255 / 0.60),
+    inset 0 0.5px 0 rgb(255 255 255 / 0.60),
     inset 0 0 14px rgb(255 255 255 / 0.12);
   --gd-surface-filter: blur(2px) saturate(120%);
   --gd-widget-inner-filter: blur(8px) saturate(130%);
@@ -81,8 +87,9 @@
   --gd-surface-bg: linear-gradient(165deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.04));
   --gd-surface-border: rgb(255 255 255 / 0.16);
   --gd-surface-shadow:
+    inset 0 0 0 0.5px var(--gd-surface-border),
     0 24px 60px -30px rgb(0 0 0 / 0.30),
-    inset 0 1px 0 rgb(255 255 255 / 0.28);
+    inset 0 0.5px 0 rgb(255 255 255 / 0.28);
   --gd-surface-filter: blur(48px) saturate(160%);
   --gd-widget-inner-filter: blur(64px) saturate(170%);
   --gd-inner-bg: rgb(255 255 255 / 0.08);
@@ -97,13 +104,14 @@
   --gd-surface-bg: linear-gradient(165deg, rgb(48 56 78 / 0.50), rgb(12 16 28 / 0.40));
   --gd-surface-border: rgb(255 255 255 / 0.12);
   --gd-surface-shadow:
+    inset 0 0 0 0.5px var(--gd-surface-border),
     0 24px 60px -28px rgb(0 0 0 / 0.55),
-    inset 0 1px 0 rgb(255 255 255 / 0.18);
+    inset 0 0.5px 0 rgb(255 255 255 / 0.18);
   --gd-surface-filter: blur(22px) saturate(140%);
   --gd-widget-inner-filter: blur(28px) saturate(150%);
   --gd-inner-bg: rgb(255 255 255 / 0.06);
   --gd-inner-border: rgb(255 255 255 / 0.10);
-  --gd-widget-panel-shadow: none;
+  --gd-widget-panel-shadow: inset 0 0 0 0.5px var(--gd-inner-border);
 }
 
 /* ── Glass-dark · Clear ── */
@@ -111,8 +119,9 @@
   --gd-surface-bg: linear-gradient(165deg, rgb(20 24 36 / 0.22), rgb(8 10 18 / 0.16));
   --gd-surface-border: rgb(255 255 255 / 0.18);
   --gd-surface-shadow:
+    inset 0 0 0 0.5px var(--gd-surface-border),
     0 20px 44px -26px rgb(0 0 0 / 0.55),
-    inset 0 1px 0 rgb(255 255 255 / 0.32),
+    inset 0 0.5px 0 rgb(255 255 255 / 0.32),
     inset 0 0 14px rgb(255 255 255 / 0.05);
   --gd-surface-filter: blur(2px) saturate(120%);
   --gd-widget-inner-filter: blur(8px) saturate(130%);
@@ -125,10 +134,43 @@
   --gd-surface-bg: linear-gradient(165deg, rgb(28 32 44 / 0.30), rgb(10 12 20 / 0.24));
   --gd-surface-border: rgb(255 255 255 / 0.10);
   --gd-surface-shadow:
+    inset 0 0 0 0.5px var(--gd-surface-border),
     0 24px 60px -30px rgb(0 0 0 / 0.55),
-    inset 0 1px 0 rgb(255 255 255 / 0.14);
+    inset 0 0.5px 0 rgb(255 255 255 / 0.14);
   --gd-surface-filter: blur(48px) saturate(160%);
   --gd-widget-inner-filter: blur(64px) saturate(170%);
   --gd-inner-bg: rgb(255 255 255 / 0.05);
   --gd-inner-border: rgb(255 255 255 / 0.08);
+}
+
+/* ── 0.5px 윤곽: 카드·안쪽 칸의 실제 border 는 투명 ─────────────
+   윤곽선은 위 토큰의 inset 0 0 0 0.5px 그림자가 그린다(위 머리말 "테두리" 설명).
+   border 를 없애지 않고 색만 투명으로 둬서 크기·배치(1px 자리)는 그대로다.
+   다른 파일(mobile-widget-frame.css 의 border: 1px solid … !important 등)을 이기려고
+   가짜 id(#gd-glass-hair)로 특정도를 올렸다. 버튼·입력칸은 손가락으로 누르는 경계라
+   기존 1px 선(--gd-control-border)을 그대로 둔다. */
+:is(html, body):is(
+  [data-theme="glass-light"], .theme-glass-light,
+  [data-theme="glass-dark"], .theme-glass-dark
+) :is(
+  .glass-card,
+  .widget-frame,
+  .today-focus-hero,
+  .today-focus-section,
+  .today-focus-block,
+  .calendar-event-item,
+  .calendar-event-card,
+  .calendar-mini-card,
+  .career-list-item,
+  .memo-note-item,
+  .alert-item,
+  .journal-section,
+  .study-card,
+  .mobile-calendar-card__summary,
+  .mobile-career-metrics > div,
+  .mobile-career-next,
+  .timer-widget-main-card,
+  .timer-widget-settings-card
+):not(#gd-glass-hair) {
+  border-color: transparent !important;
 }
