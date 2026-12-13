@@ -304,46 +304,21 @@
   -webkit-backdrop-filter: var(--gd-widget-inner-filter);
 }
 
+/* 저장 상태 칩 (GlobalSyncIndicator.tsx)
+   Settings → Account & Sync 탭의 "Sync" 카드 안에 놓이는 일반 칩이다.
+   예전엔 화면 오른쪽 아래에 fixed 로 떠서 아래쪽 버튼을 가렸고, 그래서 자동 숨김·호버 규칙이 있었는데
+   Settings 로 옮기면서 위치 고정과 숨김 규칙을 모두 지웠다. */
 .global-sync-indicator {
-  position: fixed;
-  right: 14px;
-  bottom: 14px;
-  z-index: 2147482500;
-  height: 30px;
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   gap: 7px;
+  height: 30px;
   padding: 0 11px;
   border-radius: var(--gd-radius-button);
   color: hsl(var(--foreground) / 0.76);
   font-size: 11px;
   font-weight: 850;
-  pointer-events: auto;
-}
-
-/* Auto-hide state (GlobalSyncIndicator.tsx가 정상 상태 2.4초 뒤에 붙이는 클래스).
-   fixed 칩이 아래쪽 내용(Career D-day, Calendar 카드 등)을 가리지 않도록
-   투명 + 클릭 통과 처리한다. display:none이 아니라서 aria-live 영역은 유지된다.
-   데스크톱에서는 구석에 마우스를 올리면 다시 보여 현재 상태를 확인할 수 있다. */
-.global-sync-indicator {
-  /* 모션 토큰(foundation/design-tokens.css): 작은 요소의 등장/퇴장 = quick(200ms).
-     사라질 때도 같은 곡선을 쓰며, "동작 줄이기" 설정 시 자동으로 0에 가깝게 줄어든다. */
-  transition:
-    opacity var(--gd-duration-quick) var(--gd-ease-standard),
-    transform var(--gd-duration-quick) var(--gd-ease-standard);
-}
-
-.global-sync-indicator.is-hidden {
-  opacity: 0;
-  transform: translateY(6px);
-  pointer-events: none;
-}
-
-@media (hover: hover) {
-  .global-sync-indicator.is-hidden:hover {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 .global-sync-indicator.is-syncing svg {

@@ -996,16 +996,10 @@ body:has(.mobile-layout) .quick-capture-submit {
 }
 
 body:has(.mobile-layout)
-  :is(.global-sync-indicator, .quick-capture-toast, .tab-action-toast) {
+  :is(.quick-capture-toast, .tab-action-toast) {
   bottom: calc(80px + env(safe-area-inset-bottom));
 }
 
-/* The floating save status must not cover icon picker buttons or its scroll area. */
-body:has(.mobile-layout .workspace-icon-picker) .global-sync-indicator {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
 
 /* Keep the undo action away from the right-aligned cloud-save indicator. */
 body:has(.mobile-layout) .tab-action-toast {
@@ -4340,15 +4334,6 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
 ) {
   backdrop-filter: var(--gd-surface-filter, blur(28px) saturate(160%)) !important;
   -webkit-backdrop-filter: var(--gd-surface-filter, blur(28px) saturate(160%)) !important;
-}
-
-/* Fixed save feedback is intentionally below modal portals, otherwise it can
-   cover list rows and controls in full-screen widget views. */
-body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .money-full-view-layer, .calendar-full-view-layer)
-  .global-sync-indicator {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
 }
 
 /* Study Planner detail window: fit the phone viewport and keep the dock clear.

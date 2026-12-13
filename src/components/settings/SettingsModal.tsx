@@ -87,6 +87,7 @@ import {
   resetGlassdaySection,
 } from "../../utils/backup";
 import { useCloudSync } from "../../context/CloudSyncContext";
+import { GlobalSyncIndicator } from "../sync/GlobalSyncIndicator";
 
 type SettingsModalProps = {
   /** App의 Settings button이 제어하는 open state. false면 portal을 만들지 않는다. */
@@ -1061,6 +1062,10 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
               <Cloud className="w-4 h-4" />
               <span>Sync</span>
             </div>
+
+            {/* 지금 저장 상태 칩 (Local / Syncing / Sync failed / Saved).
+                예전엔 화면 오른쪽 아래에 떠 있던 표시를 여기로 옮겼다 (GlobalSyncIndicator.tsx 머리 주석). */}
+            <GlobalSyncIndicator />
 
             <div className="settings-sync-box hidden">
               <strong>Google Sync coming later</strong>

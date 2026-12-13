@@ -68,7 +68,6 @@ import { DashboardGrid } from "./components/grid/DashboardGrid";
 import { CommandPalette } from "./components/command/CommandPalette";
 import { QuickCapture } from "./components/quick-capture/QuickCapture";
 import { SettingsModal } from "./components/settings/SettingsModal";
-import { GlobalSyncIndicator } from "./components/sync/GlobalSyncIndicator";
 
 /* 06. DATA PROVIDERS */
 
@@ -853,8 +852,6 @@ function GlassdayApp() {
               onClose={() => setQuickCaptureOpen(false)}
               onCaptured={setCaptureStatus}
             />
-
-            <GlobalSyncIndicator />
 
             {/* Quick Capture 저장 완료 알림 */}
 

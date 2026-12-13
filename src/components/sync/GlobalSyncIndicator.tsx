@@ -7,25 +7,19 @@
  * - Gives one quiet app-level signal for local/cloud save state.
  *
  * Connections:
- * - Host: src/App.tsx
+ * - Host: src/components/settings/SettingsModal.tsx (Account & Sync 탭의 "Sync" 카드)
  * - Data: src/context/CloudSyncContext.tsx
- * - Style: src/styles/app/command-palette.css
+ * - Style: src/styles/app/command-palette.css (.global-sync-indicator)
  *
  * UX:
- * - Avoids adding save labels inside every widget.
- * - Auto-hide: 화면 오른쪽 아래에 position: fixed로 떠 있어서(app/command-palette.css),
- *   항상 보이면 Today Focus의 Career D-day 배지나 Calendar 카드처럼
- *   그 자리에 있는 내용을 계속 가렸다. 그래서
- *     · "Saved" / "Ready" / "Local" 같은 정상 상태 → 상태가 바뀐 직후
- *       AUTO_HIDE_DELAY_MS 동안만 보이고 사라진다.
- *     · "Syncing" / "Sync failed" → 사용자가 알아야 하므로 계속 보인다.
- *   숨겨진 동안에도 마우스를 오른쪽 아래 구석에 올리면(데스크톱) 다시 보인다
- *   (command.css의 .global-sync-indicator.is-hidden:hover 규칙).
- * - Korean: 저장 상태는 화면 곳곳에 흩뿌리지 않고 작은 전역 표시 하나로만 보여줍니다.
+ * - 예전엔 App.tsx 에서 화면 오른쪽 아래에 position: fixed 로 떠 있었다.
+ *   자동 숨김을 넣어도 "Syncing" 동안은 계속 보여서, 휴대폰 다이어리 붓 설정창처럼
+ *   아래쪽 버튼을 가렸다 ("Synced 어쩌고 그냥 Settings 로 옮겨" 피드백).
+ * - 이제 Settings → Account & Sync 탭 안에 일반 칩으로만 보인다. 떠 있지 않으니
+ *   자동 숨김(타이머)도 없앴다. 상태 문구·아이콘(Local/Syncing/Sync failed/Saved/Ready)은 그대로다.
  * ============================================================
  */
 
-import { useEffect, useState } from "react";
 import { Cloud, CloudOff, Loader2, WifiOff } from "lucide-react";
 
 import { useCloudSync } from "../../context/CloudSyncContext";
@@ -75,12 +69,6 @@ const toIndicatorCopy = ({
   };
 };
 
-/** 정상 상태 표시가 화면에 머무는 시간(ms). 이후 .is-hidden 클래스로 사라진다. */
-const AUTO_HIDE_DELAY_MS = 2400;
-
-/** 계속 보여야 하는 상태. 여기에 없는 tone(synced, local)은 자동으로 숨긴다. */
-const PERSISTENT_TONES = new Set(["syncing", "error"]);
-
 export const GlobalSyncIndicator = () => {
   const { isConfigured, user, syncStatus, syncMessage, lastSyncedAt } =
     useCloudSync();
@@ -100,35 +88,11 @@ export const GlobalSyncIndicator = () => {
     .filter(Boolean)
     .join(" ");
 
-  /* 자동 숨김 상태 계산
-     - displayKey: 지금 보여 줄 상태의 "서명". tone/label/lastSyncedAt 중 하나라도
-       바뀌면 새 서명이 된다(예: Syncing → Saved, 또는 새로 저장되어 시각이 바뀜).
-     - hiddenKey : 타이머가 "이 서명은 충분히 보여 줬다"고 기록한 값.
-     - isHidden  : 두 값이 같고, 계속 보여야 하는 상태(PERSISTENT_TONES)가 아닐 때 true.
-     상태가 바뀌면 displayKey가 달라져 자동으로 다시 보이고,
-     AUTO_HIDE_DELAY_MS 뒤 타이머가 hiddenKey를 갱신해 숨긴다.
-     (effect 안에서 setState를 바로 부르지 않고 타이머 콜백에서만 부른다.) */
-  const displayKey = `${copy.tone}|${copy.label}|${lastSyncedAt ?? ""}`;
-  const [hiddenKey, setHiddenKey] = useState<string | null>(null);
-  const isHidden =
-    hiddenKey === displayKey && !PERSISTENT_TONES.has(copy.tone);
-
-  useEffect(() => {
-    if (PERSISTENT_TONES.has(copy.tone)) return;
-
-    const timer = window.setTimeout(
-      () => setHiddenKey(displayKey),
-      AUTO_HIDE_DELAY_MS
-    );
-    return () => window.clearTimeout(timer);
-  }, [copy.tone, displayKey]);
-
   return (
     <div
       className={cn(
         "global-sync-indicator",
-        `is-${copy.tone}`,
-        isHidden && "is-hidden"
+        `is-${copy.tone}`
       )}
       title={title}
       aria-live="polite"
