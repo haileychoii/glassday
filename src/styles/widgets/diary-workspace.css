@@ -1499,10 +1499,12 @@ html body .diary-workspace .diary-paper .diary-written {
   pointer-events: none;
 }
 
+/* 색 견본 격자: 한 줄 12색 (DiaryWorkspace.tsx 의 gridHues 개수와 같아야 줄이 맞는다).
+   칸 사이 간격은 1px — 색이 촘촘히 붙어 보여야 비교가 쉽다는 피드백("간격 줄여")에 맞췄다. */
 .diary-color-grid {
   display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: var(--gd-sp-half);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1px;
   margin-top: var(--gd-sp-2);
   overflow: hidden;
   border-radius: var(--gd-radius-control);
@@ -1556,32 +1558,68 @@ html body .diary-workspace .diary-paper .diary-written {
 
 .diary-color-compare-item > code {
   overflow: hidden;
-  font: 10px ui-monospace, monospace;
+  font: 11px ui-monospace, monospace;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.diary-color-hue, .diary-color-hex {
-  display: flex;
-  align-items: center;
-  gap: var(--gd-sp-2);
-  margin-top: var(--gd-sp-2);
-  font-size: var(--gd-widget-text-caption);
-}
-
-.diary-color-hue span, .diary-color-hex span { flex: 0 0 auto; font-weight: 600; }
-
-.diary-color-hue input { flex: 1; min-width: 80px; }
-
-.diary-color-hex input {
+/* Selected 쪽 HEX 입력칸 (DiaryWorkspace.tsx 의 .diary-color-hex-input).
+   Previous 의 <code> 와 같은 자리·글꼴로 보이되, 눌러서 바로 고칠 수 있다.
+   테두리·바탕 색은 themes/widgets/diary-workspace.css 의 같은 선택자. */
+.diary-color-compare-item > .diary-color-hex-input {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  height: 32px;
-  padding: var(--gd-sp-2) var(--gd-sp-2);
-  border-radius: var(--gd-radius-control);
+  height: 24px;
+  padding: 0 var(--gd-sp-1);
+  border-radius: calc(var(--gd-radius-control) - 4px);
   font: 12px ui-monospace, monospace;
   text-transform: uppercase;
+}
+
+/* 색 슬라이더(상태바) 세 줄: Hue / Sat / Light.
+   - 색상 칸(.diary-color-field) 바로 아래에 둬서 손가락으로 끌어 자유롭게 색을 고른다.
+   - 막대는 기본 range 모양을 지우고 16px 높이 둥근 막대 + 20px 동그란 손잡이로 다시 그린다.
+   - 막대 바탕 그라데이션·손잡이 색은 themes/widgets/diary-workspace.css 의 .diary-color-slider. */
+.diary-color-sliders {
+  display: grid;
+  gap: var(--gd-sp-2);
+  margin-top: var(--gd-sp-3);
+}
+
+.diary-color-slider {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--gd-sp-2);
+  font-size: var(--gd-widget-text-caption);
+}
+
+.diary-color-slider span { font-weight: 600; }
+
+.diary-color-slider input {
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  border-radius: var(--gd-radius-pill, 999px);
+  appearance: none;
+  -webkit-appearance: none;
+  touch-action: pan-y;
+  cursor: pointer;
+}
+
+.diary-color-slider input::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--gd-radius-circle);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.diary-color-slider input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--gd-radius-circle);
 }
 
 .diary-color-picker-actions {
@@ -2466,15 +2504,15 @@ html body .diary-workspace .diary-paper .diary-written {
     height: clamp(96px, 15dvh, 132px);
   }
   /* 색 견본 격자 (휴대폰)
-     - 색은 DiaryWorkspace.tsx 에서 한 줄 10개씩(맨 윗줄 흰→검정, 아래 7줄 색상별) 만든다.
-       예전엔 8칸으로 놓아 줄이 어긋났고 칸도 34px 로 커서, 10칸에 맞추고 칸을 줄였다
-       (화면 폭 390 기준 약 28~30px, "색 네모 사이즈 좀만 줄여" 피드백).
+     - 색은 DiaryWorkspace.tsx 에서 한 줄 12개씩(맨 윗줄 흰→검정, 아래 12줄 톤별) 만든다.
+       노랑을 넣으려고 10칸→12칸으로 늘렸고, 칸 사이는 1px 로 붙였다
+       (화면 폭 390 기준 칸 약 26px).
      - 격자 자체의 스크롤(최대 높이 25dvh)을 없앴다. 색 창도 스크롤되는데 격자가 따로
        스크롤되면, 격자 위에서 밀 때 격자만 움직여 창 끝(HEX·Apply)까지 못 내려갔다
        ("끝까지 스크롤이 안 된다" 피드백). 이제 창 하나만 스크롤된다. */
   .diary-custom-color-picker .diary-color-grid {
-    grid-template-columns: repeat(10, minmax(0, 1fr));
-    gap: var(--gd-sp-1);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1px;
     max-height: none;
     padding: var(--gd-sp-1);
     overflow: visible;
@@ -2493,7 +2531,12 @@ html body .diary-workspace .diary-paper .diary-written {
   .diary-custom-color-picker .diary-color-compare-item > code {
     font-size: var(--gd-widget-text-caption);
   }
-  .diary-custom-color-picker .diary-color-hex input,
+  /* 휴대폰 HEX 입력칸: iOS 는 16px 보다 작은 입력칸을 누르면 화면을 확대해 버려서 16px 로 둔다
+     (responsive/viewport-breakpoints.css 의 16px 입력 규칙과 같은 이유). 칸 높이도 손가락에 맞게 28px. */
+  .diary-custom-color-picker .diary-color-compare-item > .diary-color-hex-input {
+    height: 28px;
+    font-size: 16px;
+  }
   .diary-custom-color-picker .diary-color-picker-actions button {
     min-height: 40px;
   }

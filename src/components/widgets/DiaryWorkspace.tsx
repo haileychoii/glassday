@@ -3369,7 +3369,15 @@ export const DiaryWorkspace = () => {
               <div className="diary-color-compare-item">
                 <span>Selected</span>
                 <i style={{ backgroundColor: /^#[\da-f]{6}$/i.test(colorDraft) ? colorDraft : "transparent" }} />
-                <code>{/^#[\da-f]{6}$/i.test(colorDraft) ? colorDraft.toUpperCase() : "Check HEX"}</code>
+                {/* Selected 의 6자리 코드는 바로 고칠 수 있는 입력칸이다 ("6색 코드 누르면 바꿀 수 있게" 요청).
+                    - 예전엔 아래에 따로 HEX 줄이 있었는데 같은 값을 두 번 보여 줘서 이 칸으로 합쳤다.
+                    - # 없이 쳐도 앞에 붙여 주고, 7글자(#RRGGBB)까지만 받는다.
+                    - 6자리가 다 맞아야 미리보기 네모·Apply 가 반응한다 (위 <i>, 아래 Apply 의 정규식 검사).
+                    - 대문자 표시와 글자 크기는 widgets/diary-workspace.css 의 .diary-color-compare-item > input. */}
+                <input className="diary-color-hex-input" value={colorDraft} aria-label="HEX color code" maxLength={7} spellCheck={false} autoCapitalize="characters" autoComplete="off" onFocus={(event) => event.currentTarget.select()} onChange={(event) => {
+                  const typed = event.target.value.trim();
+                  setColorDraft((typed.startsWith("#") ? typed : `#${typed}`).slice(0, 7));
+                }} />
               </div>
             </div>
             <div className="diary-mobile-palette-swatches" role="group" aria-label="Quick colors">
@@ -3377,12 +3385,28 @@ export const DiaryWorkspace = () => {
             </div>
             {(() => {
               const { h, s, v } = hexToHsv(/^#[\da-f]{6}$/i.test(colorDraft) ? colorDraft : "#ec768f");
-              const gridColors = Array.from({ length: 80 }, (_, index) => {
-                const row = Math.floor(index / 10);
-                const column = index % 10;
-                if (row === 0) return hsvToHex(0, 0, 1 - column / 9);
-                return hsvToHex(column * 36, Math.min(1, 0.28 + (row - 1) * 0.12), Math.max(0.18, 0.98 - (row - 1) * 0.105));
-              });
+              /* 색 견본 격자: 한 줄 12칸 × 12줄 = 144색.
+                 - 열(가로) = 색상. 예전엔 36° 간격 10칸이라 순수 노랑(60° 근처)이 빠지고 연두빛 노랑만 있었다
+                   ("노랑이 없다" 피드백). 사람 눈에 구분이 잘 되도록 빨강~주황~노랑 쪽은 촘촘하게,
+                   초록~파랑 쪽은 넓게 골랐다 (빨강·주홍·주황·호박·노랑·연두·초록·청록·하늘·파랑·보라·분홍).
+                 - 행(세로) = 톤. 맨 윗줄은 흰색→검정 회색 12단계, 그 아래는
+                   아주 연한 파스텔 → 파스텔 → 밝은색 → 선명한 원색 → 진한색 → 어두운색 → 차분한(탁한) 색 순서.
+                 - 열 수(12)는 widgets/diary-workspace.css 의 .diary-color-grid grid-template-columns 와 맞춰야 한다. */
+              const gridHues = [0, 18, 32, 46, 57, 85, 130, 170, 200, 228, 268, 322];
+              const gridTones: Array<[number, number]> = [
+                [0.1, 1], [0.22, 1], [0.38, 1], [0.56, 1], [0.76, 1], [1, 1],
+                [1, 0.84], [0.95, 0.66], [0.9, 0.48], [0.85, 0.32], [0.32, 0.78], [0.38, 0.52],
+              ];
+              const gridColors = [
+                ...gridHues.map((_, column) => hsvToHex(0, 0, 1 - column / (gridHues.length - 1))),
+                ...gridTones.flatMap(([toneSaturation, toneValue]) => gridHues.map((gridHue) => hsvToHex(gridHue, toneSaturation, toneValue))),
+              ];
+              /* 슬라이더(상태바) 세 개: 색상(H)·채도(S)·밝기(V) 를 자유롭게 고른다.
+                 - 막대 바탕 그라데이션은 지금 고른 색에 따라 바뀌므로 여기서 계산해 --diary-slider-track 으로 넘기고,
+                   실제로 칠하는 규칙은 themes/widgets/diary-workspace.css 의 .diary-color-slider input 에 있다.
+                 - 색상 막대는 무지개 고정이라 테마 파일에서 직접 그린다 (.diary-color-slider[data-kind="hue"]). */
+              const saturationTrack = `linear-gradient(90deg, ${hsvToHex(h, 0, v)}, ${hsvToHex(h, 1, v)})`;
+              const valueTrack = `linear-gradient(90deg, #000000, ${hsvToHex(h, s, 1)})`;
               const pickAt = (event: ReactPointerEvent<HTMLDivElement>) => {
                 const bounds = event.currentTarget.getBoundingClientRect();
                 const saturation = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
@@ -3394,13 +3418,16 @@ export const DiaryWorkspace = () => {
                   event.currentTarget.setPointerCapture(event.pointerId);
                   pickAt(event);
                 }} onPointerMove={(event) => { if (event.buttons !== 0) pickAt(event); }}><i style={{ left: `${s * 100}%`, top: `${(1 - v) * 100}%` }} /></div>
+                <div className="diary-color-sliders">
+                  <label className="diary-color-slider" data-kind="hue"><span>Hue</span><input aria-label="Hue" type="range" min="0" max="359" value={Math.round(h)} onChange={(event) => setColorDraft(hsvToHex(Number(event.target.value), s, v))} /></label>
+                  <label className="diary-color-slider" data-kind="saturation" style={{ "--diary-slider-track": saturationTrack } as CSSProperties}><span>Sat</span><input aria-label="Saturation" type="range" min="0" max="100" value={Math.round(s * 100)} onChange={(event) => setColorDraft(hsvToHex(h, Number(event.target.value) / 100, v))} /></label>
+                  <label className="diary-color-slider" data-kind="value" style={{ "--diary-slider-track": valueTrack } as CSSProperties}><span>Light</span><input aria-label="Brightness" type="range" min="0" max="100" value={Math.round(v * 100)} onChange={(event) => setColorDraft(hsvToHex(h, s, Number(event.target.value) / 100))} /></label>
+                </div>
                 <div className="diary-color-grid" role="group" aria-label="Color palette">
                   {gridColors.map((gridColor, index) => <button key={index} aria-label={`Color ${gridColor}`} aria-pressed={colorDraft.toLowerCase() === gridColor.toLowerCase()} style={{ "--diary-picker-color": gridColor } as CSSProperties} onClick={() => setColorDraft(gridColor)} />)}
                 </div>
-                <label className="diary-color-hue"><span>Hue</span><input aria-label="Hue" type="range" min="0" max="360" value={Math.round(h)} onChange={(event) => setColorDraft(hsvToHex(Number(event.target.value), s, v))} /></label>
               </>;
             })()}
-            <label className="diary-color-hex"><span>HEX</span><input value={colorDraft} aria-label="HEX color code" maxLength={7} onChange={(event) => setColorDraft(event.target.value)} /></label>
             <div className="diary-color-picker-actions"><button onClick={() => setPickerTarget(null)}>Cancel</button><button disabled={!/^#[\da-f]{6}$/i.test(colorDraft)} onClick={() => {
               if (!/^#[\da-f]{6}$/i.test(colorDraft)) return;
               if (pickerTarget === "current") {
