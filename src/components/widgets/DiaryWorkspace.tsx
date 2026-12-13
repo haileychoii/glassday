@@ -718,10 +718,13 @@ export const DiaryWorkspace = () => {
     0,
   );
   const brush = sizePresets[sizePresetIndex] ?? sizePresets[0] ?? initialBrushSizes.pen;
-  /* 지우개 크기는 붓 크기와 따로 저장한다. 같이 쓰면 지우개 크기를 바꿀 때 붓 동그라미 값까지 바뀐다. */
+  /* 지우개 크기는 붓 크기와 따로 저장한다. 같이 쓰면 지우개 크기를 바꿀 때 붓 동그라미 값까지 바뀐다.
+     단위는 종이 좌표(종이 폭 900). 휴대폰에서 종이가 약 370px 로 보여서 60 ≈ 화면 25px.
+     예전 기본값 24(화면 약 10px)는 지우개 결과를 미리보기와 같은 폭으로 맞춘 뒤 너무 가늘어서
+     v2 키로 기본값을 60 으로 다시 시작한다. */
   const { value: eraserSize, setValue: setEraserSize } = useLocalStorage<number>(
-    "glassday.diary.eraser.size.v1",
-    24,
+    "glassday.diary.eraser.size.v2",
+    60,
   );
   const { value: brushSettings, setValue: setBrushSettings } = useLocalStorage(
     "glassday.diary.brush.custom.v1",
@@ -829,7 +832,7 @@ export const DiaryWorkspace = () => {
   } | null>(null);
   const pinchStart = useRef<{ distance: number; zoom: number } | null>(null);
   const multiTouchActive = useRef(false);
-  const areaEraseSession = useRef<{ id: string; before: Page; current: Page; points: number[][]; last: number[]; didErase: boolean; touched: Set<string> } | null>(null);
+  const areaEraseSession = useRef<{ id: string; before: Page; current: Page; points: number[][]; last: number[]; didErase: boolean; touched: Set<string>; previewColor: string } | null>(null);
   /* 획 점 배열 → 사각 범위 [minX, minY, maxX, maxY] 캐시 (영역 지우개 빠른 건너뛰기용, updateAreaErase).
      점 배열이 바뀌면 새 배열이라 자동으로 다시 계산되고, 안 쓰는 배열은 WeakMap 이라 저절로 사라진다. */
   const strokeBounds = useRef(new WeakMap<number[][], number[]>());
@@ -1413,7 +1416,10 @@ export const DiaryWorkspace = () => {
       }
       changed = true;
       const localPath = session.points.map(([x, y]) => [x - originX, y - originY]);
-      const erasure = { id: session.id, points: localPath, radius };
+      /* 실제로 지워지는 폭 = 지우개 크기 그대로 (미리보기와 같은 굵기).
+         예전엔 획 굵기 절반을 더해 지워서, 보이는 지우개보다 넓게 지워지거나 결과가 예상과 달랐다.
+         닿았는지 판정(radius)만 획 굵기를 더해 넉넉하게 본다. */
+      const erasure = { id: session.id, points: localPath, radius: eraserSize / 2 };
       return {
         ...piece,
         erasures: [...(piece.erasures ?? []).filter((item) => item.id !== session.id), erasure],
@@ -1421,19 +1427,66 @@ export const DiaryWorkspace = () => {
     });
     if (!changed) return;
     session.didErase = true;
-    const nextPage: Page = { ...session.current, pieces: nextPieces };
-    session.current = nextPage;
-    setDraftPage(nextPage);
+    /* 문지르는 동안에는 React 화면(SVG 마스크)을 다시 그리지 않고 session.current 에만 쌓는다.
+       예전엔 손가락이 움직일 때마다 지워진 모든 획의 마스크·질감 필터를 다시 그려 휴대폰이 멈췄다
+       ("지우개 모드에서 멈춤" 피드백). 화면에는 paintAreaErasePreview 가 캔버스에 미리보기만 그리고,
+       손을 떼면(end) 한 번에 페이지에 반영한다. */
+    session.current = { ...session.current, pieces: nextPieces };
+  };
+  /* 영역 지우개 미리보기: 미리보기 캔버스(liveInkRef)에 지금까지 문지른 경로를 종이 바탕색으로 칠한다.
+     굵기 = 지우개 크기(종이 좌표), 실제 마스크 폭과 같다. 손을 떼면 캔버스를 지우고 진짜 결과로 바뀐다.
+     종이 줄무늬(괘선)도 잠깐 가려지지만 손을 떼면 돌아온다. */
+  const paintAreaErasePreview = (session: NonNullable<typeof areaEraseSession.current>) => {
+    const canvas = liveInkRef.current;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context) return;
+    context.save();
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.restore();
+    context.strokeStyle = session.previewColor;
+    context.fillStyle = session.previewColor;
+    context.globalAlpha = 1;
+    context.lineCap = "round";
+    context.lineJoin = "round";
+    context.lineWidth = eraserSize;
+    const [first, ...rest] = session.points;
+    context.beginPath();
+    if (!rest.length) {
+      context.arc(first[0], first[1], eraserSize / 2, 0, Math.PI * 2);
+      context.fill();
+      return;
+    }
+    context.moveTo(first[0], first[1]);
+    rest.forEach(([x, y]) => context.lineTo(x, y));
+    context.stroke();
+  };
+  /* 미리보기 캔버스를 종이 크기에 맞추고 종이 좌표 → 캔버스 픽셀 변환을 건다 (펜 그리기·영역 지우개 공용). */
+  const prepareLiveInkCanvas = () => {
+    const canvas = liveInkRef.current;
+    if (!canvas) return;
+    const bounds = canvas.getBoundingClientRect();
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(bounds.width * pixelRatio));
+    canvas.height = Math.max(1, Math.round(bounds.height * pixelRatio));
+    const context = canvas.getContext("2d", { alpha: true });
+    if (context) {
+      const scale = Math.min(1, PAPER_WIDTH / page.height);
+      const offsetX = (PAPER_WIDTH - PAPER_WIDTH * scale) / 2;
+      context.setTransform(canvas.width * scale / PAPER_WIDTH, 0, 0, canvas.height / page.height, canvas.width * offsetX / PAPER_WIDTH, 0);
+    }
   };
   /* 영역 지우개 안전 실행: 계산 중 예외가 나도 다이어리 화면 전체가 깨지지 않게,
      이번 지우기만 취소하고(미리보기 원래대로) 콘솔에 경고만 남긴다. 실제 저장된 페이지는 그대로다. */
   const runAreaErase = (session: NonNullable<typeof areaEraseSession.current>) => {
     try {
       updateAreaErase(session);
+      paintAreaErasePreview(session);
     } catch (error) {
       console.warn("Diary eraser: cancelled this erase after an error", error);
       areaEraseSession.current = null;
       setDraftPage(null);
+      clearLiveInk();
     }
   };
   const startAreaErase = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -1447,8 +1500,10 @@ export const DiaryWorkspace = () => {
       last: [at.x, at.y],
       didErase: false,
       touched: new Set<string>(),
+      previewColor: (paperRef.current && getComputedStyle(paperRef.current).backgroundColor) || (page.dark ? "#252627" : "#ffffff"),
     };
     areaEraseSession.current = session;
+    prepareLiveInkCanvas();
     runAreaErase(session);
     try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* Some mobile browsers do not expose pointer capture for this surface. */ }
   };
@@ -1458,6 +1513,7 @@ export const DiaryWorkspace = () => {
       if (areaEraseSession.current) {
         areaEraseSession.current = null;
         setDraftPage(null);
+        clearLiveInk();
       }
       if (gesture.current?.mode === "draw") {
         gesture.current = null;
@@ -1696,16 +1752,7 @@ export const DiaryWorkspace = () => {
     };
     const canvas = liveInkRef.current;
     if (canvas) {
-      const bounds = canvas.getBoundingClientRect();
-      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.round(bounds.width * pixelRatio));
-      canvas.height = Math.max(1, Math.round(bounds.height * pixelRatio));
-      const context = canvas.getContext("2d", { alpha: true });
-      if (context) {
-        const scale = Math.min(1, PAPER_WIDTH / page.height);
-        const offsetX = (PAPER_WIDTH - PAPER_WIDTH * scale) / 2;
-        context.setTransform(canvas.width * scale / PAPER_WIDTH, 0, 0, canvas.height / page.height, canvas.width * offsetX / PAPER_WIDTH, 0);
-      }
+      prepareLiveInkCanvas();
       liveInkPoint.current = [absolute.x, absolute.y];
       liveInkRawPoint.current = [absolute.x, absolute.y];
       liveHighlightPoints.current = [[absolute.x, absolute.y]];
@@ -1813,6 +1860,7 @@ export const DiaryWorkspace = () => {
     const eraserSession = areaEraseSession.current;
     if (eraserSession) {
       areaEraseSession.current = null;
+      clearLiveInk();
       if (eraserSession.didErase) {
         setDraftPage(null);
         setBook((current) => ({ ...current, [currentPageKey]: eraserSession.current }));
@@ -2857,7 +2905,12 @@ export const DiaryWorkspace = () => {
             onPointerMove={move}
             onPointerUp={end}
             onPointerCancel={() => {
-          areaEraseSession.current = null;
+          /* 브라우저가 터치를 중간에 취소해도(손바닥 인식·제스처 등) 그때까지 문지른 지우개 결과는 남긴다.
+             예전엔 통째로 버려서 "지우개가 제대로 안 지워진다"처럼 보였다. */
+          if (areaEraseSession.current) {
+            end();
+            return;
+          }
           gesture.current = null;
           setDraftPage(null);
           clearLiveInk();
@@ -3336,6 +3389,7 @@ export const DiaryWorkspace = () => {
                     <button key={mode} aria-label={label} title={label} aria-pressed={eraserMode === mode} onClick={() => setEraserMode(mode)}><Icon /></button>
                   ))}
                   <input aria-label="Eraser size" title="Size" type="range" min="1" max="140" value={eraserSize} onChange={(event) => setEraserSize(Number(event.target.value))} />
+                  <output className="diary-brush-size-value">{eraserSize}px</output>
                 </div>
               )}
               {toolPopover === "page" && (
