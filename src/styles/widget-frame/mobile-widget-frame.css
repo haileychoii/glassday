@@ -640,6 +640,11 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id]
   flex: none !important;
   width: var(--mobile-widget-icon-glyph-size) !important;
   height: var(--mobile-widget-icon-glyph-size) !important;
+  /* 위젯 제목 옆 아이콘이 "작은 원에 잘린 것처럼" 가장자리가 깎여 보였다(실기기 피드백:
+     Study 책 아이콘 양옆, Today Focus 반짝이 왼쪽 끝). svg 기본값 overflow:hidden 이
+     굵은 선(lucide stroke)의 바깥쪽 절반을 svg 칸 경계에서 잘랐다.
+     선이 칸 밖으로 살짝 나가도 그대로 보이게 한다. 크기는 그대로. */
+  overflow: visible !important;
 }
 
 /* All bottom-tab glyphs share a fixed square icon box. This removes baseline

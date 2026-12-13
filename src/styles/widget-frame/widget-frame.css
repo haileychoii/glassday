@@ -239,6 +239,8 @@
     :where(.glass-icon-box, .glass-card-icon, .widget-card-icon, .widget-frame__icon) svg {
     width: clamp(14px, 0.75vw, 16px) !important;
     height: clamp(14px, 0.75vw, 16px) !important;
+    /* 굵은 선 아이콘의 바깥쪽이 svg 칸 경계에서 잘리지 않게 (모바일 mobile-widget-frame.css 와 같은 이유). */
+    overflow: visible !important;
   }
 
 /* GlassCard.tsx renders the action rail. Memo, Calendar and Money use the
