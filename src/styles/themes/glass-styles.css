@@ -16,10 +16,21 @@
    ── 테두리(가장자리 빛) 공통 원리 ──────────────────────────
    참고 이미지의 테두리는 "균일한 흰 선"이 아니라 빛이 왼쪽 위에서 들어와
    윗변·왼변이 밝고 아랫변·오른변은 거의 안 보이는 얇은 테. 그래서
-     border     : 아주 옅은 흰 선 (전체 윤곽만)
-     inset  1px  1px 0 : 왼쪽 위 밝은 빛
-     inset -1px -1px 0 : 오른쪽 아래 희미한 반사
-   를 겹친다. 바깥 그림자는 카드가 떠 보일 만큼만 아래로 퍼지게.
+     border        : 아주 옅은 흰 선 1px (전체 윤곽만)
+     inset 0 1px 0 : 윗변에만 얹는 밝은 빛 1px
+   두 개만 쓴다. 예전엔 왼쪽 위(1~1.5px)·오른쪽 아래 빛을 border 위에 또 겹쳐서
+   한 변이 2~2.5px 로 두꺼워 보였다("테두리가 너무 두꺼워" 피드백). 안쪽 칸은
+   border 하나만 쓰고 inset 빛(--gd-widget-panel-shadow)은 없앤다.
+   바깥 그림자는 카드가 떠 보일 만큼만 아래로 퍼지게.
+
+   ── 안쪽 칸 흐림 (--gd-widget-inner-filter) ─────────────────
+   카드가 흐린 유리면, 그 안의 칸(Focus tasks·Calendar 칸 등)은 한 겹 더 흐려야
+   "유리 위의 유리"로 깊이가 생긴다. 안쪽 칸의 backdrop-filter 는 카드가 이미
+   흐린 화면을 다시 흐리므로(카드가 backdrop root), 값은 카드보다 조금 크게 잡는다.
+   예전 우유빛 문제는 흐림이 아니라 안쪽 칸의 흰 바탕이 겹쳐서였으므로,
+   흐림을 늘리는 대신 --gd-inner-bg 는 옅게 유지한다.
+   쓰는 곳: responsive/mobile-app.css (모바일 안쪽 칸), app/command-palette.css,
+            themes/app/settings-dialog.css.
 
    특정도: html[data-theme][data-glass-style] (속성 2개)로 테마 파일의 토큰 블록
    (html[data-theme], 속성 1개)을 이긴다. Frosted 는 속성 없이도 적용되도록
@@ -30,53 +41,52 @@
 /* ── Glass-light · Frosted (기본) ─────────────────────────── */
 :is(html, body):is([data-theme="glass-light"], .theme-glass-light) {
   --gd-surface-bg: linear-gradient(165deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.06) 60%, rgb(255 255 255 / 0.04));
-  --gd-surface-border: rgb(255 255 255 / 0.30);
+  --gd-surface-border: rgb(255 255 255 / 0.24);
   --gd-surface-shadow:
     0 24px 60px -28px rgb(48 36 96 / 0.30),
-    inset 1px 1px 0 rgb(255 255 255 / 0.60),
-    inset -1px -1px 0 rgb(255 255 255 / 0.14);
+    inset 0 1px 0 rgb(255 255 255 / 0.45);
   --gd-surface-filter: blur(22px) saturate(140%);
-  --gd-widget-inner-filter: none;
+  --gd-widget-inner-filter: blur(28px) saturate(150%);
   --gd-inner-bg: linear-gradient(165deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.06));
-  --gd-inner-border: rgb(255 255 255 / 0.30);
-  --gd-widget-panel-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.45), inset -1px -1px 0 rgb(255 255 255 / 0.10);
+  --gd-inner-border: rgb(255 255 255 / 0.22);
+  --gd-widget-panel-shadow: none;
   --gd-control-bg: rgb(255 255 255 / 0.20);
   --gd-control-border: rgb(255 255 255 / 0.40);
 }
 
 /* ── Glass-light · Clear (iOS) ─────────────────────────────
    흐림 2px: 완전 0 이면 뒤 무늬와 글자가 섞여 읽기 어렵다. 살짝만 눌러 준다.
-   가장자리 빛을 가장 강하게(왼쪽 위 1.5px) + 안쪽 둘레 은은한 빛(굴절처럼 테두리 근처만 밝게). */
+   가장자리 빛은 세 재질 중 가장 밝게(윗변 1px) + 안쪽 둘레 은은한 빛(굴절처럼 테두리 근처만 밝게).
+   안쪽 칸 흐림 8px: 카드(2px)보다 조금 더 — 뒤 무늬가 칸 안에서만 살짝 뭉개진다. */
 :is(html, body):is([data-theme="glass-light"], .theme-glass-light)[data-glass-style="clear"] {
   --gd-surface-bg: linear-gradient(165deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.02));
-  --gd-surface-border: rgb(255 255 255 / 0.40);
+  --gd-surface-border: rgb(255 255 255 / 0.32);
   --gd-surface-shadow:
     0 20px 44px -26px rgb(0 0 0 / 0.35),
-    inset 1.5px 1.5px 0 rgb(255 255 255 / 0.75),
-    inset -1px -1px 0 rgb(255 255 255 / 0.30),
-    inset 0 0 18px rgb(255 255 255 / 0.20);
+    inset 0 1px 0 rgb(255 255 255 / 0.60),
+    inset 0 0 14px rgb(255 255 255 / 0.12);
   --gd-surface-filter: blur(2px) saturate(120%);
+  --gd-widget-inner-filter: blur(8px) saturate(130%);
   --gd-inner-bg: rgb(255 255 255 / 0.10);
-  --gd-inner-border: rgb(255 255 255 / 0.38);
-  --gd-widget-panel-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.55), inset -1px -1px 0 rgb(255 255 255 / 0.18);
+  --gd-inner-border: rgb(255 255 255 / 0.28);
   --gd-control-bg: rgb(255 255 255 / 0.18);
   --gd-control-border: rgb(255 255 255 / 0.50);
 }
 
 /* ── Glass-light · Blur (One UI) ───────────────────────────
    흐림 48px: 배경이 색 덩어리로만 남는다. 흰빛은 거의 없이(0.06) 배경 색이 그대로 비치고,
-   테두리도 옅게 — 참고 이미지처럼 가장자리가 부드럽게 사라지는 느낌. */
+   테두리도 옅게 — 참고 이미지처럼 가장자리가 부드럽게 사라지는 느낌.
+   안쪽 칸 흐림 64px: 카드(48px)보다 더 — 칸 안은 거의 단색으로 녹는다. */
 :is(html, body):is([data-theme="glass-light"], .theme-glass-light)[data-glass-style="blur"] {
   --gd-surface-bg: linear-gradient(165deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.04));
-  --gd-surface-border: rgb(255 255 255 / 0.20);
+  --gd-surface-border: rgb(255 255 255 / 0.16);
   --gd-surface-shadow:
     0 24px 60px -30px rgb(0 0 0 / 0.30),
-    inset 1px 1px 0 rgb(255 255 255 / 0.35),
-    inset -1px -1px 0 rgb(255 255 255 / 0.08);
+    inset 0 1px 0 rgb(255 255 255 / 0.28);
   --gd-surface-filter: blur(48px) saturate(160%);
+  --gd-widget-inner-filter: blur(64px) saturate(170%);
   --gd-inner-bg: rgb(255 255 255 / 0.08);
-  --gd-inner-border: rgb(255 255 255 / 0.22);
-  --gd-widget-panel-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.30);
+  --gd-inner-border: rgb(255 255 255 / 0.16);
   --gd-control-bg: rgb(255 255 255 / 0.16);
   --gd-control-border: rgb(255 255 255 / 0.30);
 }
@@ -85,40 +95,40 @@
    어두운 테마는 흰빛 대신 어두운 남색 바탕을 남겨 흰 글자 대비를 지킨다. */
 :is(html, body):is([data-theme="glass-dark"], .theme-glass-dark) {
   --gd-surface-bg: linear-gradient(165deg, rgb(48 56 78 / 0.50), rgb(12 16 28 / 0.40));
-  --gd-surface-border: rgb(255 255 255 / 0.16);
+  --gd-surface-border: rgb(255 255 255 / 0.12);
   --gd-surface-shadow:
     0 24px 60px -28px rgb(0 0 0 / 0.55),
-    inset 1px 1px 0 rgb(255 255 255 / 0.28),
-    inset -1px -1px 0 rgb(255 255 255 / 0.06);
+    inset 0 1px 0 rgb(255 255 255 / 0.18);
   --gd-surface-filter: blur(22px) saturate(140%);
-  --gd-widget-inner-filter: none;
+  --gd-widget-inner-filter: blur(28px) saturate(150%);
   --gd-inner-bg: rgb(255 255 255 / 0.06);
-  --gd-inner-border: rgb(255 255 255 / 0.14);
-  --gd-widget-panel-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.16);
+  --gd-inner-border: rgb(255 255 255 / 0.10);
+  --gd-widget-panel-shadow: none;
 }
 
 /* ── Glass-dark · Clear ── */
 :is(html, body):is([data-theme="glass-dark"], .theme-glass-dark)[data-glass-style="clear"] {
   --gd-surface-bg: linear-gradient(165deg, rgb(20 24 36 / 0.22), rgb(8 10 18 / 0.16));
-  --gd-surface-border: rgb(255 255 255 / 0.26);
+  --gd-surface-border: rgb(255 255 255 / 0.18);
   --gd-surface-shadow:
     0 20px 44px -26px rgb(0 0 0 / 0.55),
-    inset 1.5px 1.5px 0 rgb(255 255 255 / 0.45),
-    inset -1px -1px 0 rgb(255 255 255 / 0.16),
-    inset 0 0 18px rgb(255 255 255 / 0.08);
+    inset 0 1px 0 rgb(255 255 255 / 0.32),
+    inset 0 0 14px rgb(255 255 255 / 0.05);
   --gd-surface-filter: blur(2px) saturate(120%);
+  --gd-widget-inner-filter: blur(8px) saturate(130%);
   --gd-inner-bg: rgb(255 255 255 / 0.05);
-  --gd-inner-border: rgb(255 255 255 / 0.20);
+  --gd-inner-border: rgb(255 255 255 / 0.14);
 }
 
 /* ── Glass-dark · Blur ── */
 :is(html, body):is([data-theme="glass-dark"], .theme-glass-dark)[data-glass-style="blur"] {
   --gd-surface-bg: linear-gradient(165deg, rgb(28 32 44 / 0.30), rgb(10 12 20 / 0.24));
-  --gd-surface-border: rgb(255 255 255 / 0.12);
+  --gd-surface-border: rgb(255 255 255 / 0.10);
   --gd-surface-shadow:
     0 24px 60px -30px rgb(0 0 0 / 0.55),
-    inset 1px 1px 0 rgb(255 255 255 / 0.20);
+    inset 0 1px 0 rgb(255 255 255 / 0.14);
   --gd-surface-filter: blur(48px) saturate(160%);
+  --gd-widget-inner-filter: blur(64px) saturate(170%);
   --gd-inner-bg: rgb(255 255 255 / 0.05);
-  --gd-inner-border: rgb(255 255 255 / 0.12);
+  --gd-inner-border: rgb(255 255 255 / 0.08);
 }
