@@ -1,75 +1,141 @@
 /*
- * Pink Diary (legacy theme id: retro)
- * One restrained blush-and-paper system for the app shell, widgets and diary.
- * Keep icons unboxed; outer cards use a 16px radius and inner surfaces 10px.
- */
+ * ============================================================
+ * Pink Diary (테마 id: retro) — "Digi Cutie" 픽셀 스티커 스타일
+ * ============================================================
+ * 기준: 사용자가 보낸 참고 이미지 (DIGI CUTIE 스티커 시트, 핑크 픽셀 하트·START 버튼,
+ *       핑크 게임기 홈 화면, "The Stitch Keeper" 핑크 레트로 창).
+ * 참고 이미지 공통점 → 이 파일의 규칙:
+ *   1) 진한 장미-자두색 외곽선(--dc-ink)으로 모든 카드·버튼 윤곽을 또렷하게 그린다.
+ *   2) 그 아래 같은 계열의 "딱딱한 그림자"(번지지 않고 오른쪽 아래로 2~3px 밀린 면)로
+ *      스티커가 종이 위에 붙은 듯한 입체감.
+ *   3) 위젯 제목줄 = 레트로 창 제목 표시줄: 분홍 → 라벤더 가로 그라데이션 + 아래 외곽선.
+ *   4) 버튼 = 사탕 같은 분홍 알약: 위가 밝고 아래가 진한 그라데이션 + 아래쪽 안쪽 그림자.
+ *   5) 바탕 = 연분홍 위 흰 모눈(픽셀 격자), 안쪽 칸 = 크림/연분홍 종이.
+ *   6) 보조색 = 라벤더·페리윙클(폴더·CD 색), 포인트 = 버터 크림.
+ * 지키는 것:
+ *   - 크기·간격·글꼴은 바꾸지 않는다(테마 파일 = 색·재질). 외곽선은 border 대신
+ *     안쪽 그림자(inset 0 0 0 2px)로 그려 요소 크기가 다른 테마와 같다.
+ *   - Pixel Desk 만 각진 모서리. 이 테마는 기존처럼 둥근 모서리 유지.
+ *   - 사용자가 고른 색(메모 바탕·펜·캘린더 일정·과목 색)은 덮지 않는다.
+ * 이전 버전(차분한 블러시+종이 스타일)은 git 기록에 있다.
+ * ============================================================ */
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro) {
-  --pd-ink: #3d3038;
-  --pd-muted: #756873;
-  --pd-rose: #b94f78;
-  --pd-rose-soft: #f8eaf0;
-  --pd-border: #e7d8df;
-  --pd-surface: #fffdfd;
-  --pd-panel: #f8f3f5;
-  --pd-shadow: 0 4px 14px rgb(62 38 50 / 0.06);
+  /* ── Digi Cutie 팔레트 ── */
+  --dc-ink: #8e4466;          /* 외곽선·글자 강조: 진한 장미-자두 */
+  --dc-ink-soft: #d58aac;     /* 안쪽 칸 외곽선, 딱딱한 그림자 */
+  --dc-text: #4a2a3b;         /* 본문 글자 */
+  --dc-muted: #8a6377;        /* 보조 글자 */
+  --dc-pink: #f9c9dc;         /* 기본 분홍 */
+  --dc-pink-light: #fde6ef;   /* 연분홍 종이 */
+  --dc-pink-strong: #ef8fb6;  /* 사탕 버튼 */
+  --dc-pink-hot: #e0679a;     /* 켜진 상태·포인트 */
+  --dc-lavender: #c9c4f3;     /* 라벤더 */
+  --dc-periwinkle: #9a9be3;   /* 페리윙클 */
+  --dc-cream: #fff8ee;        /* 크림 종이(창 안쪽) */
+  --dc-butter: #fdeec4;       /* 버터 크림 포인트 */
+  --dc-white: #ffffff;
+  /* 외곽선 + 딱딱한 그림자 묶음 (크기에 영향 없는 그림자만 사용) */
+  --dc-outline: inset 0 0 0 2px var(--dc-ink);
+  --dc-outline-soft: inset 0 0 0 2px var(--dc-ink-soft);
+  --dc-drop: 3px 3px 0 var(--dc-ink-soft);
+  --dc-drop-small: 2px 2px 0 var(--dc-ink-soft);
 
-  --background: 330 20% 96%;
-  --card: 0 0% 100%;
-  --foreground: 326 12% 21%;
-  --muted-foreground: 320 7% 45%;
-  --primary: 337 68% 58%;
-  --primary-foreground: 330 35% 12%;
-  --border: 326 21% 88%;
-  --ring: 337 68% 58%;
+  /* 공통 표면 토큰 → 다른 공통 파일(widget-frame, mobile-app 등)이 읽는다 */
+  --gd-surface-bg: var(--dc-cream);
+  --gd-surface-border: var(--dc-ink);
+  --gd-surface-shadow: var(--dc-outline), var(--dc-drop);
+  --gd-surface-filter: none;
+  --gd-widget-frame-bg: var(--dc-cream);
+  --gd-inner-bg: var(--dc-white);
+  --gd-inner-border: var(--dc-ink-soft);
+  --gd-widget-panel-bg: var(--dc-white);
+  --gd-widget-panel-border: var(--dc-ink-soft);
+  --gd-widget-panel-shadow: var(--dc-outline-soft);
+  --gd-widget-inner-filter: none;
+  --gd-control-bg: var(--dc-pink-light);
+  --gd-control-border: var(--dc-ink);
+  --gd-control-active-bg: var(--dc-pink-hot);
+  --gd-widget-header-bg: linear-gradient(90deg, var(--dc-pink) 0%, var(--dc-lavender) 100%);
+
+  --background: 336 82% 93%;
+  --card: 36 100% 97%;
+  --foreground: 326 28% 23%;
+  --muted-foreground: 330 16% 46%;
+  --primary: 336 66% 64%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 336 66% 64%;
+  --border: 334 47% 69%;
+  --ring: 336 66% 64%;
 }
 
-:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro) body {
-  color: var(--pd-ink) !important;
-  background: linear-gradient(145deg, #f8f1f4, #f2edf1) !important;
+/* ── 바탕: 연분홍 + 흰 픽셀 모눈 (참고: Stitch Keeper 창 배경 격자) ── */
+:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro) body,
+body:is([data-theme="retro"], .theme-retro) {
+  color: var(--dc-text) !important;
+  background-color: var(--dc-pink-light) !important;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.7) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.7) 1px, transparent 1px),
+    linear-gradient(160deg, #fde3ee 0%, #f9d3e4 55%, #e9dcf8 100%) !important;
+  background-size: 24px 24px, 24px 24px, 100% 100% !important;
+  background-attachment: fixed !important;
 }
 
-/* Calm shell surfaces; no decorative stripes, stickers or text ornaments. */
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  :is(.app-shell-surface, .app-shell, .app-shell-main-column, .app-shell-main) {
+  :is(.app-shell-surface, .app-shell, .app-shell-main-column, .app-shell-main, .mobile-background) {
   background: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;
 }
 
+/* ── 사이드바·상단바: 분홍 창틀 ── */
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.sidebar, aside) {
-  color: var(--pd-ink) !important;
-  background: #f7f1f4 !important;
-  border-color: var(--pd-border) !important;
-  box-shadow: none !important;
+  color: var(--dc-text) !important;
+  background: var(--dc-pink-light) !important;
+  border-color: var(--dc-ink-soft) !important;
+  box-shadow: inset -2px 0 0 var(--dc-ink-soft) !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.topbar, .app-topbar) {
-  color: var(--pd-ink) !important;
-  background: var(--pd-surface) !important;
-  /* 테두리는 두께가 상단바 높이에 더해져(72 → 74px) 공통 규격과 달라진다.
-     같은 색 선을 안쪽 그림자로 그려 모양은 같고 크기는 다른 테마와 같게 한다. */
+  color: var(--dc-text) !important;
+  background: linear-gradient(90deg, var(--dc-pink) 0%, var(--dc-lavender) 100%) !important;
   border: 0 !important;
-  box-shadow: inset 0 0 0 1px var(--pd-border), var(--pd-shadow) !important;
+  box-shadow: var(--dc-outline), var(--dc-drop) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 모바일 상단(Glassday / Home): 레트로 창 제목 표시줄처럼 분홍→라벤더 띠 + 아래 외곽선 */
+:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
+  .mobile-header {
+  background: linear-gradient(90deg, var(--dc-pink) 0%, var(--dc-lavender) 100%) !important;
+  box-shadow: inset 0 -2px 0 var(--dc-ink) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
+  .mobile-heading h1 {
+  color: var(--dc-ink) !important;
+  text-shadow: 1px 1px 0 var(--dc-white) !important;
+}
+
+:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.sidebar-brand-title, .widget-frame__title, .glass-card-title, .widget-card-title) {
-  color: var(--pd-ink) !important;
+  color: var(--dc-ink) !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.sidebar-brand-subtitle, .glass-card-subtitle, .widget-card-subtitle, .widget-frame__subtitle) {
-  color: var(--pd-muted) !important;
+  color: var(--dc-muted) !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   .sidebar-tab-main {
-  color: #5f5058 !important;
+  color: var(--dc-text) !important;
   background: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;
@@ -77,26 +143,36 @@
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   .sidebar-tab-item.is-active .sidebar-tab-main {
-  color: var(--pd-rose) !important;
-  background: var(--pd-rose-soft) !important;
-  border-color: #efd7e1 !important;
-  box-shadow: none !important;
+  color: var(--dc-ink) !important;
+  background: var(--dc-pink) !important;
+  border-color: transparent !important;
+  box-shadow: var(--dc-outline), var(--dc-drop-small) !important;
 }
 
-/* One quiet card treatment shared by widgets and floating panels. */
+/* ── 위젯·떠 있는 창: 크림 종이 창 + 진한 외곽선 + 딱딱한 그림자 ── */
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card, .widget-frame, .floating-window, .settings-modal, .settings-modal-content) {
-  color: var(--pd-ink) !important;
-  background: var(--pd-surface) !important;
-  border: 1px solid var(--pd-border) !important;
-  box-shadow: var(--pd-shadow) !important;
+  color: var(--dc-text) !important;
+  background: var(--dc-cream) !important;
+  border-color: transparent !important;
+  box-shadow: var(--dc-outline), var(--dc-drop) !important;
+  backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-/* Widget glyphs remain plain icons: no tile, outline, or shadow around them. */
+/* 위젯 제목줄 = 레트로 창 제목 표시줄 (분홍→라벤더 + 아래 외곽선).
+   카드 외곽선(2px)이 가려지지 않게 제목줄은 안쪽 2px 을 비우고 그린다(background-clip 대신 inset 그림자로 경계선만). */
+:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
+  :is(.widget-frame__header, .glass-card-header, .widget-card-header, .floating-window-titlebar, .settings-modal-header) {
+  background: linear-gradient(90deg, var(--dc-pink) 0%, var(--dc-lavender) 100%) !important;
+  border-color: transparent !important;
+  box-shadow: inset 2px 2px 0 var(--dc-ink), inset -2px 0 0 var(--dc-ink), inset 0 -2px 0 var(--dc-ink) !important;
+}
+
+/* 위젯 아이콘: 상자 없이 진한 장미색 그림 */
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.widget-frame__icon, .glass-card-icon, .widget-card-icon, .sidebar-tab-icon) {
-  color: var(--pd-rose) !important;
+  color: var(--dc-ink) !important;
   background: transparent !important;
   background-image: none !important;
   border: 0 !important;
@@ -112,54 +188,103 @@
   content: none !important;
 }
 
-/* Controls use the same compact shape and a legible rose active state. */
+/* ── 버튼: 사탕 같은 분홍 알약 (참고: START / NEXT 버튼) ──
+   위 밝음 → 아래 진함 그라데이션, 진한 외곽선, 아래쪽 안쪽 그림자로 두께감, 작은 딱딱한 그림자. */
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(button, .glass-button, .calendar-nav-button, .calendar-view-button,
     .career-icon-button, .career-small-button, .theme-segment-button, .memo-tool-button, .memo-mini-button) {
-  color: var(--pd-ink) !important;
-  background: var(--pd-surface) !important;
-  border-color: var(--pd-border) !important;
-  box-shadow: none !important;
+  color: var(--dc-ink) !important;
+  background: linear-gradient(180deg, var(--dc-pink-light) 0%, var(--dc-pink) 100%) !important;
+  border-color: transparent !important;
+  box-shadow: var(--dc-outline), inset 0 -3px 0 rgb(142 68 102 / 0.18), var(--dc-drop-small) !important;
   text-shadow: none !important;
   transform: none !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(button:hover, .glass-button:hover, .calendar-nav-button:hover, .calendar-view-button:hover) {
-  background: var(--pd-rose-soft) !important;
-  border-color: #dcb9c8 !important;
+  background: linear-gradient(180deg, var(--dc-white) 0%, var(--dc-pink-light) 100%) !important;
 }
 
+/* 눌림: 딱딱한 그림자를 없애 버튼이 종이에 눌린 것처럼 */
+:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
+  :is(button:active, .glass-button:active) {
+  box-shadow: var(--dc-outline) !important;
+}
+
+/* 켜진 상태: 진한 분홍 사탕 + 흰 글자 */
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(button.is-active, .glass-button.is-active, .calendar-view-button.is-active,
-    .theme-segment-button.is-active, .money-section-tab.is-active) {
-  color: #fff !important;
-  background: var(--pd-rose) !important;
-  border-color: var(--pd-rose) !important;
+    .theme-segment-button.is-active, .money-section-tab.is-active, button[aria-pressed="true"]) {
+  color: var(--dc-white) !important;
+  background: linear-gradient(180deg, var(--dc-pink-strong) 0%, var(--dc-pink-hot) 100%) !important;
+  box-shadow: var(--dc-outline), inset 0 2px 0 rgb(255 255 255 / 0.35), var(--dc-drop-small) !important;
+}
+
+/* 아래 탭바 아이콘 버튼·제목 옆 아이콘 버튼처럼 "그림만" 있는 버튼은 사탕 껍질을 씌우지 않는다 */
+:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
+  :is(.mobile-navigation-item, .mobile-header-actions > button) {
+  background: transparent !important;
   box-shadow: none !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
+  .mobile-navigation-item:is(.is-active, [aria-current="page"]) {
+  background: var(--dc-white) !important;
+  box-shadow: var(--dc-outline), var(--dc-drop-small) !important;
+}
+
+/* 모바일 아래 탭바: 라벤더→분홍 띠 + 윗 외곽선 (게임기 하단 버튼판 느낌) */
+:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
+  .mobile-navigation {
+  background: linear-gradient(90deg, var(--dc-lavender) 0%, var(--dc-pink) 100%) !important;
+  box-shadow: inset 0 2px 0 var(--dc-ink) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ── 입력칸: 흰 종이 + 장미색 외곽선 (참고: Stitch Keeper 의 "170" 입력칸) ── */
+:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(input, select, textarea) {
-  color: var(--pd-ink) !important;
-  border-color: var(--pd-border) !important;
+  color: var(--dc-text) !important;
+  border-color: var(--dc-ink-soft) !important;
   box-shadow: none !important;
 }
 
-/* Inner surfaces use the smaller, consistent card step. */
+/* ── 안쪽 칸: 흰 종이 + 연한 외곽선 (스티커 안의 작은 카드) ── */
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.journal-summary-card, .journal-section, .alert-center-item, .mobile-career-metrics > div,
     .mobile-career-next, .mobile-calendar-card__summary,
-    .money-summary-panel, .money-budget-panel, .money-detail-card) {
-  color: var(--pd-ink) !important;
-  background: var(--pd-panel) !important;
-  border-color: var(--pd-border) !important;
-  box-shadow: none !important;
+    .money-summary-panel, .money-budget-panel, .money-detail-card,
+    .today-focus-hero, .today-focus-section, .study10-summary-card, .career-summary-card) {
+  color: var(--dc-text) !important;
+  background: var(--dc-white) !important;
+  border-color: transparent !important;
+  box-shadow: var(--dc-outline-soft) !important;
+}
+
+/* 요약 큰 칸(TODAY …)은 버터 크림으로 포인트 (참고: 스티커 시트의 크림색 창) */
+:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
+  .today-focus-hero {
+  background: var(--dc-butter) !important;
+  box-shadow: var(--dc-outline), var(--dc-drop-small) !important;
+}
+
+/* 진행률 고리/막대: 분홍 채움 + 진한 바탕 (참고: 픽셀 체력 막대) */
+:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
+  :is(.study10-progress, .money-progress, .career-progress) {
+  background: var(--dc-pink-light) !important;
+  box-shadow: var(--dc-outline) !important;
+}
+
+:is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
+  :is(.study10-progress, .money-progress, .career-progress) > span {
+  background: linear-gradient(180deg, var(--dc-pink-strong), var(--dc-pink-hot)) !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   .diary-workspace {
-  color: var(--pd-ink) !important;
+  color: var(--dc-text) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -167,4 +292,54 @@
     :is(button, .glass-button, .sidebar-tab-main) {
     transition: none !important;
   }
+}
+
+/* ── 모바일 ──────────────────────────────────────────────
+   (예전엔 widget-frame/mobile-widget-frame.css 에 이 테마 모바일 색이 따로 있었다 → 이 파일로 옮김)
+   모바일 본문 영역은 비워 두어 body 의 분홍 모눈이 보이게 한다.
+   아래 위젯 카드·제목줄 규칙은 데스크톱·모바일 공통인데, 옛 retro.css·모바일 공통 규칙이 더 강해서
+   #gd-digi 가드(가짜 id 로 특정도 +1)를 붙여 여기서 확실히 이기게 했다. */
+:is(html, body):is([data-theme="retro"], .theme-retro) .mobile-layout {
+  --gd-widget-header-bg: linear-gradient(90deg, var(--dc-pink) 0%, var(--dc-lavender) 100%);
+}
+
+:is(html, body):is([data-theme="retro"], .theme-retro) .mobile-layout .mobile-main {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+:is(html, body):is([data-theme="retro"], .theme-retro) :is(.glass-card, .widget-frame):not(#gd-digi) {
+  background: var(--dc-cream) !important;
+  border-color: transparent !important;
+  box-shadow: var(--dc-outline), var(--dc-drop) !important;
+}
+
+:is(html, body):is([data-theme="retro"], .theme-retro) :is(.widget-frame__header, .glass-card-header):not(#gd-digi) {
+  background: linear-gradient(90deg, var(--dc-pink) 0%, var(--dc-lavender) 100%) !important;
+  box-shadow: inset 2px 2px 0 var(--dc-ink), inset -2px 0 0 var(--dc-ink), inset 0 -2px 0 var(--dc-ink) !important;
+  border-color: transparent !important;
+}
+
+/* 작은 원형 체크·휴지통 버튼은 사탕 껍질 없이 글자색 그림만 (목록이 지저분해지지 않게) */
+:is(html, body):is([data-theme="retro"], .theme-retro)
+  :is(.today-focus-check, .today-focus-delete, .career-delete-button):not(#gd-digi) {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--dc-ink) !important;
+}
+
+/* 모바일 안쪽 칸: 공통 규칙(responsive/mobile-app.css)의 1px 테두리와 위의 2px 외곽선이 겹쳐
+   선이 두 겹으로 두꺼워 보였다 → 테두리는 투명, 외곽선 하나만. 요약 칸은 버터 크림 포인트. */
+:is(html, body):is([data-theme="retro"], .theme-retro) .mobile-layout
+  :is(.today-focus-hero, .today-focus-section, .study10-summary-card, .career-summary-card,
+      .journal-summary-card, .journal-section, .alert-center-item):not(#gd-digi) {
+  background: var(--dc-white) !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: var(--dc-outline-soft) !important;
+}
+
+:is(html, body):is([data-theme="retro"], .theme-retro) .mobile-layout .today-focus-hero:not(#gd-digi) {
+  background: var(--dc-butter) !important;
+  box-shadow: var(--dc-outline), var(--dc-drop-small) !important;
 }
