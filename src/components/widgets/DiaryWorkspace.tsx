@@ -17,6 +17,8 @@ import {
   Cloud,
   ChevronLeft,
   ChevronRight,
+  ArrowLeftRight,
+  ArrowUpDown,
   ChevronUp,
   ChevronDown,
   Circle,
@@ -2453,16 +2455,20 @@ export const DiaryWorkspace = () => {
                 {dailyPageFlow === "horizontal" ? <ChevronRight /> : <ChevronDown />}
               </button>
             </div>
-            <label>
-              Page turn
-              <select
-                value={dailyPageFlow}
-                onChange={(event) => setDailyPageFlow(event.target.value as "horizontal" | "vertical")}
-              >
-                <option value="horizontal">Horizontal</option>
-                <option value="vertical">Vertical</option>
-              </select>
-            </label>
+            {/* 쪽 넘김 방향: 예전엔 "Page turn [Horizontal ⌄]" 글자+선택상자가 한 줄을 따로 차지해서
+                모바일에서 일기 종이가 너무 아래로 밀렸다(실기기 피드백).
+                쪽 번호 옆 아이콘 버튼 하나로 바꿨다: ⇆ = 가로 넘김, ⇅ = 세로 넘김. 누를 때마다 바뀐다.
+                글자 설명은 aria-label·title 로 남겨 화면 읽기 프로그램과 마우스 툴팁에서 보인다.
+                모양: styles/widgets/diary-workspace.css 의 .diary-page-strip button (원형 아이콘 버튼). */}
+            <button
+              type="button"
+              className="diary-page-flow-toggle"
+              aria-label={`Page turn: ${dailyPageFlow === "horizontal" ? "Horizontal" : "Vertical"}`}
+              title={`Page turn: ${dailyPageFlow === "horizontal" ? "Horizontal" : "Vertical"}`}
+              onClick={() => setDailyPageFlow(dailyPageFlow === "horizontal" ? "vertical" : "horizontal")}
+            >
+              {dailyPageFlow === "horizontal" ? <ArrowLeftRight /> : <ArrowUpDown />}
+            </button>
           </div>
         )}
         {overviewOpen && view === "day" && (
