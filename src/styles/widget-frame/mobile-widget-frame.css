@@ -321,38 +321,7 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="aler
   overflow: visible !important;
 }
 
-/* Pink Diary is a mobile theme with one calm rose surface system. Older theme
- * layers contain repeated gradients; these mobile-only rules make widget chrome
- * and inner panels agree without changing desktop or saved note colors.
- * Pink Diary 모바일은 단색 장미빛 표면으로 통일하고 저장된 메모 색은 보존합니다. */
-:is(html, body):is([data-theme="retro"], .theme-retro) .mobile-layout {
-  --pd-mobile-surface: #fffafd;
-  --pd-mobile-panel: #fff4f8;
-  --pd-mobile-line: #ead7e0;
-  --gd-widget-header-bg: var(--pd-mobile-surface);
-}
-
-:is(html, body):is([data-theme="retro"], .theme-retro) .mobile-layout .mobile-main {
-  background: #fff5f8 !important;
-  background-image: none !important;
-}
-
-:is(html, body):is([data-theme="retro"], .theme-retro) .mobile-layout
-  .mobile-widget-slot .glass-card {
-  background: var(--pd-mobile-surface) !important;
-  border-color: var(--pd-mobile-line) !important;
-  box-shadow: 0 3px 10px rgb(137 88 111 / 0.06) !important;
-}
-
-:is(html, body):is([data-theme="retro"], .theme-retro) .mobile-layout
-  :is(.journal-summary-card, .journal-section, .alert-center-item,
-      .mobile-career-metrics > div, .mobile-career-next,
-      .mobile-calendar-card__summary) {
-  background: var(--pd-mobile-panel) !important;
-  background-image: none !important;
-  border: 1px solid var(--pd-mobile-line) !important;
-  box-shadow: none !important;
-}
+/* (Pink Diary 모바일 색 규칙은 테마 파일 themes/pink-diary.css 로 옮겼다 — 틀 파일에는 색을 두지 않는다.) */
 
 /* The Settings portal is outside MobileLayout in the DOM; scope it through the
  * body marker so all six sections fit without a sideways-scrolling tab strip.
