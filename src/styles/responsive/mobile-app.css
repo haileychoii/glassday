@@ -4090,11 +4090,12 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
   -webkit-backdrop-filter: blur(36px) saturate(160%) !important;
 }
 
-/* Glass(밝은·어두운) 모바일: 위젯 안쪽 칸은 뒤를 다시 흐리지 않는다.
-   위 규칙은 안쪽 칸(Focus tasks·Calendar·Career 칸 등)마다 blur(36px) 를 또 걸어서,
-   이미 흐려진 위젯 카드(--gd-surface-filter 14px) 위에서 한 번 더 흐려져 화면이 우유빛으로
-   "너무 뿌옇게" 보였다(실기기 피드백). 안쪽 칸은 카드가 흐린 배경 위에 반투명 바탕(--gd-inner-bg)만
-   얹어 구분한다. 흐림 연산이 줄어 스크롤도 가벼워진다. Aurora 는 요청 범위 밖이라 그대로 둔다.
+/* Glass(밝은·어두운) 모바일: 위젯 안쪽 칸의 흐림은 재질(Frosted/Clear/Blur)별 값을 쓴다.
+   위 규칙은 모든 재질에 blur(36px) 하나를 걸었다. Glass 는 카드보다 한 단계 더 흐린 값을
+   themes/glass-styles.css 의 --gd-widget-inner-filter 에서 재질마다 정한다
+   (Frosted 카드 22 → 칸 28, Clear 2 → 8, Blur 48 → 64).
+   예전 "너무 뿌얘" 문제는 흐림이 아니라 칸마다 흰 바탕이 겹쳐서였고, 그건
+   --gd-inner-bg 를 옅게 해서 막는다. Aurora 는 요청 범위 밖이라 위 규칙 그대로.
    같은 선택자에 테마 범위만 좁힌 규칙이라, 파일에서 뒤에 있어 이긴다. */
 :is(html, body):is(
   [data-theme="glass-light"], .theme-glass-light,
@@ -4117,8 +4118,8 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
   .timer-widget-main-card,
   .timer-widget-settings-card
 ) {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  backdrop-filter: var(--gd-widget-inner-filter) !important;
+  -webkit-backdrop-filter: var(--gd-widget-inner-filter) !important;
 }
 
 /* Timer's compact mobile layout clears its panel background so controls can
