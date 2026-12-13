@@ -103,8 +103,10 @@ import {
 } from "./constants/themes";
 
 import {
+  applyGlassStyle,
   applyMobileTabLabelsVisibility,
   applyScrollbarVisibility,
+  getSavedGlassStyle,
   getSavedMobileTabLabelsVisibility,
   getSavedScrollbarVisibility,
 } from "./constants/uiPreferences";
@@ -423,6 +425,8 @@ function GlassdayApp() {
     applyMobileTabLabelsVisibility(
       getSavedMobileTabLabelsVisibility()
     );
+    /* Glass 테마 유리 재질(Frosted / Clear / Blur). constants/uiPreferences.ts 참고. */
+    applyGlassStyle(getSavedGlassStyle());
   }, []);
 
 

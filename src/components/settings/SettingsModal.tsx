@@ -70,6 +70,10 @@ import {
   type ThemeId,
 } from "../../constants/themes";
 import {
+  getSavedGlassStyle,
+  glassStyleOptions,
+  saveGlassStyle,
+  type GlassStyle,
   getSavedMobileTabLabelsVisibility,
   getSavedScrollbarVisibility,
   saveMobileTabLabelsVisibility,
@@ -185,6 +189,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
   const [scrollbarsVisible, setScrollbarsVisible] = useState(() =>
     getSavedScrollbarVisibility()
   );
+  const [glassStyle, setGlassStyle] = useState<GlassStyle>(() => getSavedGlassStyle());
   const [mobileTabLabelsVisible, setMobileTabLabelsVisible] = useState(() =>
     getSavedMobileTabLabelsVisibility()
   );
@@ -236,6 +241,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
       setDefaultMemoFont(getSavedDefaultMemoFont());
       setScrollbarsVisible(getSavedScrollbarVisibility());
       setMobileTabLabelsVisible(getSavedMobileTabLabelsVisibility());
+      setGlassStyle(getSavedGlassStyle());
       setCustomFonts(getSavedCustomFonts());
     }, 0);
 
@@ -842,6 +848,40 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
                 </button>
               </div>
             </div>
+
+            {/* Glass 재질 선택: Glass-light / Glass-dark 테마에서만 보인다.
+                값 저장·적용: constants/uiPreferences.ts (saveGlassStyle → <html data-glass-style>).
+                재질 값: styles/themes/glass-styles.css. 버튼 모양은 위 Scrollbars·아래 Mobile tab labels 와 같은 토글 묶음. */}
+            {(theme === "glass-light" || theme === "glass-dark") && (
+              <div className="settings-toggle-row">
+                <div>
+                  <strong>Glass style</strong>
+                  <span>
+                    {glassStyleOptions.find((option) => option.id === glassStyle)?.hint}
+                  </span>
+                </div>
+
+                <div className="settings-toggle-group" role="group" aria-label="Glass style">
+                  {glassStyleOptions.map((option) => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      onClick={() => {
+                        setGlassStyle(option.id);
+                        saveGlassStyle(option.id);
+                      }}
+                      className={cn(
+                        "settings-toggle-button",
+                        glassStyle === option.id && "is-active"
+                      )}
+                      aria-pressed={glassStyle === option.id}
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="settings-toggle-row">
               <div>
