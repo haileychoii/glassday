@@ -4218,6 +4218,50 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
   color: hsl(var(--primary)) !important;
 }
 
+/* 선택한 탭 표시 (Glass·Aurora 하단 바)
+   위 규칙은 아이콘 "색"만 바꾸는데, 탭 아이콘을 그림(하트 등 img·이모지)으로 고르면 색이
+   안 바뀌어서 지금 어느 탭인지 전혀 안 보였다("무슨 탭 선택했는지 왜 표시가 안 되니" 피드백).
+   그림 아이콘이어도 보이도록 두 가지를 더한다.
+   1) 선택 안 된 탭 아이콘은 살짝 흐리게(0.45) → 선택한 탭만 또렷하다.
+   2) 선택한 탭 아이콘 아래 4px 점(테마 강조색 --primary). 라벨이 꺼져 있을 때만 —
+      라벨을 켜면(Settings → Mobile tab labels) 점이 라벨 글자와 겹치고, 라벨 글자가
+      위 규칙대로 강조색이 되어 이미 표시가 되므로 점을 뺀다.
+   탭 칸은 이 파일 위쪽 .mobile-navigation-item 에서 position: relative 라 점이 칸 기준으로 놓인다. */
+:is(html, body):is(
+  [data-theme="glass-light"], .theme-glass-light,
+  [data-theme="glass-dark"], .theme-glass-dark,
+  [data-theme="aurora"], .theme-aurora
+) .mobile-layout .mobile-navigation-item:not([aria-current="page"]) > :is(svg, img, .workspace-theme-icon) {
+  opacity: 0.45;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+:is(html, body):is(
+  [data-theme="glass-light"], .theme-glass-light,
+  [data-theme="glass-dark"], .theme-glass-dark,
+  [data-theme="aurora"], .theme-aurora
+) .mobile-layout .mobile-navigation-item[aria-current="page"] > :is(svg, img, .workspace-theme-icon) {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+:is(html, body):is(
+  [data-theme="glass-light"], .theme-glass-light,
+  [data-theme="glass-dark"], .theme-glass-dark,
+  [data-theme="aurora"], .theme-aurora
+):not(.glassday-mobile-tab-labels-visible) .mobile-layout .mobile-navigation-item[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: hsl(var(--primary));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
 :is(html, body):is(
   [data-theme="glass-light"], .theme-glass-light,
   [data-theme="glass-dark"], .theme-glass-dark,
