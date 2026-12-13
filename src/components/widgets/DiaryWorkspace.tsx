@@ -323,28 +323,76 @@ const initialBrushSizes: Record<string, number> = {
   outline: 22,
   "3dbrush": 22,
 };
+/* 붓마다 처음 색. 전부 위 색 칩 줄(defaultSwatches)에 있는 색만 쓴다.
+   색 칩 줄은 모든 붓이 같이 쓰고, 칩 강조는 "지금 붓 색과 같은 칩"이라
+   기본 색이 칩 줄에 없으면 아무 칩도 강조되지 않았다(펜 기본 #27292f 등).
+   예전 기본값을 이미 저장한 기기는 아래 migrateDiaryBrushColorsToSwatches 가 한 번 바꿔 준다. */
 const initialBrushColors: Record<string, string> = {
-  pen: "#27292f",
+  pen: "#262626",
   pencil: "#262626",
-  highlighter: "#27292f",
-  straight: "#27292f",
+  highlighter: "#262626",
+  straight: "#262626",
   crayon: "#ef7aa3",
   watercolor: "#e8463a",
   pastel: "#ef7aa3",
   fluff: "#f5a9c9",
-  fluffy: "#141414",
-  puffy: "#86d3f5",
-  outline: "#1b1b1f",
-  "3dbrush": "#1b1b1f",
+  fluffy: "#262626",
+  puffy: "#7bb6e8",
+  outline: "#262626",
+  "3dbrush": "#262626",
 };
 type CustomBrushConfig = { borderColor: string; fillColor: string; fillTransparent: boolean; borderWidth: number };
 type CustomBrushStyle = "fluff" | "fluffy" | "puffy" | "outline";
 const initialCustomBrushSettings: Record<CustomBrushStyle, CustomBrushConfig> = {
   fluff: { borderColor: "#f5a9c9", fillColor: "#ffffff", fillTransparent: false, borderWidth: 5 },
-  fluffy: { borderColor: "#141414", fillColor: "#ffffff", fillTransparent: false, borderWidth: 0 },
-  puffy: { borderColor: "#86d3f5", fillColor: "#ffffff", fillTransparent: false, borderWidth: 0 },
-  outline: { borderColor: "#1b1b1f", fillColor: "#a987c4", fillTransparent: false, borderWidth: 4.5 },
+  fluffy: { borderColor: "#262626", fillColor: "#ffffff", fillTransparent: false, borderWidth: 0 },
+  puffy: { borderColor: "#7bb6e8", fillColor: "#ffffff", fillTransparent: false, borderWidth: 0 },
+  outline: { borderColor: "#262626", fillColor: "#a987c4", fillTransparent: false, borderWidth: 4.5 },
 };
+/* 예전 기본 붓 색 → 색 칩 줄에 있는 가장 가까운 색 (한 번만 실행)
+   - 대상: 사용자가 직접 고른 적 없이 "예전 기본값 그대로" 저장된 값만. 직접 고른 색은 건드리지 않는다.
+   - 저장 위치: glassday.diary.brush.color.v1(지금 색), .colors.v1(붓별 색), .custom.v1(특수 붓 테두리색)
+   - 끝나면 glassday.diary.brush.swatch-migrated.v1 을 남겨 다시 돌지 않는다.
+   - 컴포넌트가 저장값을 읽기 전에 돌도록 모듈을 불러올 때 실행한다. */
+const LEGACY_BRUSH_COLOR_MAP: Record<string, string> = {
+  "#27292f": "#262626",
+  "#141414": "#262626",
+  "#1b1b1f": "#262626",
+  "#86d3f5": "#7bb6e8",
+};
+const migrateDiaryBrushColorsToSwatches = () => {
+  if (typeof window === "undefined") return;
+  const doneKey = "glassday.diary.brush.swatch-migrated.v1";
+  try {
+    const storage = window.localStorage;
+    if (storage.getItem(doneKey)) return;
+    const mapColor = (value: unknown) =>
+      typeof value === "string" ? LEGACY_BRUSH_COLOR_MAP[value.toLowerCase()] ?? value : value;
+    const current = storage.getItem("glassday.diary.brush.color.v1");
+    if (current) storage.setItem("glassday.diary.brush.color.v1", JSON.stringify(mapColor(JSON.parse(current))));
+    const perBrush = storage.getItem("glassday.diary.brush.colors.v1");
+    if (perBrush) {
+      const parsed = JSON.parse(perBrush) as Record<string, string>;
+      storage.setItem(
+        "glassday.diary.brush.colors.v1",
+        JSON.stringify(Object.fromEntries(Object.entries(parsed).map(([key, value]) => [key, mapColor(value)]))),
+      );
+    }
+    const custom = storage.getItem("glassday.diary.brush.custom.v1");
+    if (custom) {
+      const parsed = JSON.parse(custom) as Record<string, CustomBrushConfig>;
+      storage.setItem(
+        "glassday.diary.brush.custom.v1",
+        JSON.stringify(Object.fromEntries(Object.entries(parsed).map(([key, value]) => [key, { ...value, borderColor: mapColor(value?.borderColor) }]))),
+      );
+    }
+    storage.setItem(doneKey, "1");
+  } catch {
+    // 저장값이 깨져 있으면 바꾸지 않고 넘어간다(그 값은 useLocalStorage 가 기본값으로 대신 읽는다).
+  }
+};
+migrateDiaryBrushColorsToSwatches();
+
 const hexToHsv = (hex: string) => {
   const value = hex.replace("#", "");
   const r = parseInt(value.slice(0, 2), 16) / 255;
@@ -591,7 +639,7 @@ export const DiaryWorkspace = () => {
   const [handwritingTarget, setHandwritingTarget] = useState<string | null>(null);
   const [arrangeMode, setArrangeMode] = useState(false);
   const [tray, setTray] = useState(false);
-  const { value: color, setValue: setColor } = useLocalStorage("glassday.diary.brush.color.v1", "#27292f");
+  const { value: color, setValue: setColor } = useLocalStorage("glassday.diary.brush.color.v1", "#262626");
   const { value: brushColors, setValue: setBrushColors } = useLocalStorage<Record<string, string>>(
     "glassday.diary.brush.colors.v1",
     initialBrushColors,
