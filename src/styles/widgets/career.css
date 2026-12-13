@@ -2870,7 +2870,10 @@ body.theme-pixel-desk .career-cover-question-input {
     width: auto !important;
     min-width: 0 !important;
     min-height: 0 !important;
-    margin-inline: var(--gd-widget-pad-x) !important;
+    /* 좌우 여백은 위젯 본문(.career-widget__body)의 padding 이 이미 준다.
+       여기서 margin-inline 을 또 주면 보드만 양옆이 한 번 더 들어가 List 보기보다
+       좁아 보였다("양옆 여백 뭐임" 피드백) → 0. */
+    margin-inline: 0 !important;
     padding: 0 0 var(--gd-widget-pad-y) !important;
     display: grid !important;
     grid-auto-flow: row !important;
@@ -2890,8 +2893,17 @@ body.theme-pixel-desk .career-cover-question-input {
     min-width: 0 !important;
     max-width: none !important;
     min-height: 0 !important;
-    padding: clamp(6px, 2cqw, 10px) !important;
+    /* 4pt 격자: 예전 clamp(6px, 2cqw, 10px) 는 7.12px 같은 값이 나와 8px 로 고정.
+       모서리: 칸(16px) 안의 카드는 한 단계 작은 12px 라 겹친 둥글기가 자연스럽다.
+       토큰은 widget-frame/corner-radius.css — Pixel Desk 는 거기서 0 이 되어 각진 채 유지. */
+    padding: var(--gd-sp-2) !important;
     gap: var(--gd-widget-gap-tight) !important;
+    border-radius: var(--gd-radius-card) !important;
+  }
+
+  /* 칸 제목 옆 개수 배지: 네모 상자 대신 알약 모양 */
+  .career-board-column-header span {
+    border-radius: var(--gd-radius-pill) !important;
   }
 
   .career-board-column-body {
@@ -2902,8 +2914,9 @@ body.theme-pixel-desk .career-cover-question-input {
 
   .career-board-card {
     min-width: 0 !important;
-    padding: clamp(6px, 1.8cqw, 9px) !important;
+    padding: var(--gd-sp-2) !important;
     gap: var(--gd-sp-2) !important;
+    border-radius: var(--gd-radius-control) !important;
   }
 
   .career-board-card .career-list-top {
