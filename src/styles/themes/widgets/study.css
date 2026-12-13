@@ -786,3 +786,27 @@
     inset 1px 1px 0 color-mix(in srgb, var(--study-subject-color) 16%, #ffffff 84%),
     inset -1px -1px 0 color-mix(in srgb, var(--study-subject-color) 64%, #505050 36%) !important;
 }
+
+/* 과목 칩 오른쪽 연필 버튼 색 (배치: widgets/study.css 맨 끝 "과목 칩" 섹션).
+   칩 위에 얹는 아이콘이라 바탕·테두리 없이 보조 글자색, 누를 때만 옅은 바탕. */
+.study10-subject-edit:not(#gd-study-chip) {
+  color: hsl(var(--foreground) / var(--gd-label-secondary, 0.68)) !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.study10-subject-edit:not(#gd-study-chip):hover {
+  color: hsl(var(--foreground)) !important;
+  background: hsl(var(--foreground) / 0.08) !important;
+}
+
+.study10-subject-edit:disabled {
+  opacity: 0.4;
+}
+
+/* 과목 색 점 둘레의 아주 옅은 고리: 파스텔 색(연분홍·연노랑 등)이 유리 위에서 묻히지 않게.
+   점 안의 색은 사용자가 고른 색 그대로(테마가 바꾸지 않음). */
+.study10-subject-color-picker > .study10-subject-dot {
+  box-shadow: 0 0 0 1px hsl(var(--foreground) / 0.18);
+}
