@@ -691,41 +691,6 @@ export const StudyWidget = () => {
                 className="study10-subject-control"
                 style={getSubjectStyle(subject.color)}
               >
-                <label
-                  className="study10-subject-color-picker"
-                  title={`Choose ${subject.label} color`}
-                >
-                  <input
-                    type="color"
-                    value={subject.color}
-                    aria-label={`Choose ${subject.label} color`}
-                    disabled={isTimelineLocked}
-                    onChange={(event) => {
-                      const color = event.target.value.toUpperCase();
-                      setStoredPlanner((current) => {
-                        const normalized = normalizeStudyPlannerStorage(current);
-                        return {
-                          ...normalized,
-                          subjectColors: {
-                            ...normalized.subjectColors,
-                            [subject.id]: color,
-                          },
-                          subjectSettings: {
-                            ...normalized.subjectSettings,
-                            [subject.id]: {
-                              ...normalized.subjectSettings[subject.id],
-                              color,
-                            },
-                          },
-                          customSubjects: normalized.customSubjects.map((item) =>
-                            item.id === subject.id ? { ...item, color } : item
-                          ),
-                        };
-                      });
-                    }}
-                  />
-                  <span className="study10-subject-dot" aria-hidden="true" />
-                </label>
                 <button
                   type="button"
                   className={cn(
@@ -753,20 +718,23 @@ export const StudyWidget = () => {
                     {formatStudyMinutes(subjectTotals[subject.id] ?? 0)}
                   </small>
                 </button>
-                {/* 과목 수정(이름·색) 버튼: 예전에는 이미 고른 과목을 한 번 더 눌러야 설정 창이
-                    열려서 아무도 몰랐다. 칩 오른쪽 끝에 연필로 바로 보이게 둔다.
-                    왼쪽 색 점을 누르면 색만 바로 바꿀 수 있다(위 color input).
+                {/* 과목 수정(이름·색) 연필: 지금 고른 과목 칩에만 보인다.
+                    항상 모든 칩에 연필이 있으면 지저분하다는 피드백으로, 고른 칩에서만 꺼낸다.
+                    과목 색은 칩 바탕 자체로 보여 주고(themes/widgets/study.css),
+                    색·이름 변경은 이 연필로 여는 과목 설정 창에서 한다.
                     배치: widgets/study.css 맨 끝 "과목 칩" 섹션. */}
-                <button
-                  type="button"
-                  className="study10-subject-edit"
-                  onClick={() => openSubjectEditor(subject.id)}
-                  aria-label={`Edit ${subject.label}`}
-                  title={`Edit ${subject.label}`}
-                  disabled={isTimelineLocked}
-                >
-                  <Pencil aria-hidden="true" />
-                </button>
+                {selectedTool === subject.id && (
+                  <button
+                    type="button"
+                    className="study10-subject-edit"
+                    onClick={() => openSubjectEditor(subject.id)}
+                    aria-label={`Edit ${subject.label}`}
+                    title={`Edit ${subject.label}`}
+                    disabled={isTimelineLocked}
+                  >
+                    <Pencil aria-hidden="true" />
+                  </button>
+                )}
               </div>
             ))}
             <button
