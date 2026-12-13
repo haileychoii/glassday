@@ -3166,21 +3166,26 @@ body.theme-pixel-desk .career-cover-question-input {
 }
 
 /* ------------------------------------------------------------
-   모바일 목록 행 아래 줄(상태칸 · Posting · CL · 날짜) 높이 28 → 24px
+   모바일 목록 행 아래 줄(상태칸 · Posting · CL · 날짜) 높이 28 → 24 → 22px
    ------------------------------------------------------------
-   "글씨는 그대로, 위아래 여백만 아주 조금 줄여 세로 폭을 줄이자"는 피드백.
-   글자 크기(meta 12 / caption 11)와 줄높이 1.2(약 14px)는 그대로라 위아래 여백만 2px 씩 준다.
+   "글씨는 그대로, 위아래 여백만 아주 조금 줄여 세로 폭을 줄이자"는 피드백을 두 번 받아
+   24px 에서 2px 더 줄였다. 22px 는 4pt 격자 밖이지만 "아주 조금"이라는 요청이라
+   20px(한 칸)까지 내리지 않았다 — 휴대폰 글자 확대 설정(약 130%)에서 글자가 약 15px 로
+   커져도 22px 상자 안에 들어간다. 글자 크기(meta 12 / caption 11)는 그대로.
    누름 영역 44pt 는 responsive/mobile-ios-hig.css 의 ::after 가 따로 지킨다.
-   D-Day 알약도 같은 이유로 22 → 20px (글자는 이미 앱 최소 11px 이라 크기 대신 상자를 줄였다).
    데스크톱·노트북은 그대로 28px. 선택자 특정도는 위 기본 규칙(.career-widget .career-list-meta > …)보다
    .mobile-layout 하나만큼 높다. */
 .mobile-layout .career-widget .career-list-meta > .career-status-control,
 .mobile-layout .career-widget .career-list-meta > :is(.career-posting-link, span) {
-  height: 24px !important;
-  min-height: 24px !important;
+  height: 22px !important;
+  min-height: 22px !important;
 }
 
+/* D-Day 알약: 글자 11 → 10px, 상자 20 → 18px.
+   앱 최소 글자 11px 규칙의 예외 — 사용자가 직접 "D-Day 글씨 조금 더 줄여"를 두 번 요청했다.
+   D-Day 는 짧은 표식(D-Day, D-3 …)이라 10px 여도 알약 색으로 바로 읽힌다. 모바일만. */
 body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="career"] .career-list-item .career-dday-pill {
-  min-height: 20px !important;
+  min-height: 18px !important;
   padding-block: 2px !important;
+  font-size: 10px !important;
 }
