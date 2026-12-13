@@ -4377,11 +4377,19 @@ body:has(.mobile-layout):has(.mobile-career-detail, .mobile-calendar-detail, .mo
     gap: var(--gd-sp-2) !important;
   }
 
-  /* Keep every workspace and the add button in view in the compact dock.
-     Labels were making the tab rail overflow on phone widths. */
+  /* 하단 아이콘 바의 탭 이름 (Settings → Mobile tab labels: Show).
+     예전에는 여기서 라벨을 다시 display:none 으로 숨겨서 Show 를 골라도
+     이름이 안 나왔다. 이제는 숨기지 않고, 긴 이름이 탭 칸을 넘쳐
+     바를 밀어내지 않도록 한 줄 + 말줄임(…)으로만 자른다.
+     켜고 끄는 스위치는 이 파일 위쪽 .mobile-navigation-label 규칙과
+     constants/uiPreferences.ts 의 applyMobileTabLabelsVisibility 가 맡는다. */
   html body.glassday-mobile-tab-labels-visible .mobile-layout
     .mobile-navigation .mobile-navigation-item .mobile-navigation-label {
-    display: none !important;
+    display: block !important;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   /* Give event and application titles breathing room from their retro borders. */
