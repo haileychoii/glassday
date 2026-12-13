@@ -241,6 +241,9 @@
     height: clamp(14px, 0.75vw, 16px) !important;
     /* 굵은 선 아이콘의 바깥쪽이 svg 칸 경계에서 잘리지 않게 (모바일 mobile-widget-frame.css 와 같은 이유). */
     overflow: visible !important;
+    /* 모서리 둥글림이 svg 에 붙으면(공통 둥근 모서리 규칙 등) 그림이 작은 원 모양으로 깎인다. 아이콘 그림 자체는 모서리를 두지 않는다. */
+    border-radius: 0 !important;
+    clip-path: none !important;
   }
 
 /* GlassCard.tsx renders the action rail. Memo, Calendar and Money use the

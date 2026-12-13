@@ -645,6 +645,9 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id]
      굵은 선(lucide stroke)의 바깥쪽 절반을 svg 칸 경계에서 잘랐다.
      선이 칸 밖으로 살짝 나가도 그대로 보이게 한다. 크기는 그대로. */
   overflow: visible !important;
+  /* 모서리 둥글림이 svg 에 붙으면(공통 둥근 모서리 규칙 등) 그림이 작은 원 모양으로 깎인다. 아이콘 그림 자체는 모서리를 두지 않는다. */
+  border-radius: 0 !important;
+  clip-path: none !important;
 }
 
 /* All bottom-tab glyphs share a fixed square icon box. This removes baseline
