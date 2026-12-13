@@ -1173,6 +1173,15 @@ html body .diary-workspace .diary-paper .diary-written {
   transform: none;
 }
 
+/* 도구줄이 아래에 붙어 있을 때(휴대폰 기본) 펜·브러시 설정창은 도구줄 "위"로 띄운다.
+   예전엔 도구줄 아래로 열려서 화면 맨 아래(하단 탭 바 뒤)로 밀려났고,
+   페이지가 더 내려가지 않아 설정창 아래쪽을 볼 수 없었다 ("아래로 스크롤이 안 돼" 피드백).
+   위로 열면 종이 위에 떠서 스크롤 없이 다 보인다. 위·옆 도구줄은 위의 기존 규칙 그대로. */
+.diary-tool-mount--bottom.is-active .diary-tool-popover {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
 .diary-brush-types::-webkit-scrollbar,
 .diary-brush-options::-webkit-scrollbar,
 .diary-brush-colors::-webkit-scrollbar { display: none; }
