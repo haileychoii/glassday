@@ -3104,3 +3104,70 @@ body.theme-pixel-desk .career-cover-question-input {
   font-size: var(--gd-widget-text-caption) !important;
   line-height: 1.2 !important;
 }
+
+/* ------------------------------------------------------------
+   상태 필터 겹침 (CareerWidget.tsx label.career-status-filter)
+   ------------------------------------------------------------
+   바깥 label 이 예전 select 의 클래스(.career-status-filter-select)를 그대로 받아
+   크기·모서리·테마 색은 기존 규칙을 그대로 쓴다.
+   - span : 보이는 글자. 바깥 글자 크기(caption 11px)를 물려받고, 길면 말줄임.
+            오른쪽 24px 은 화살표 자리.
+   - select: 투명(opacity 0)하게 전체를 덮어 눌림·선택만 맡는다. 모바일 16px 규칙을 받아도
+            보이지 않으니 화면 글자 크기에 영향이 없다.
+   - svg  : 화살표(ChevronDown) 12px, 오른쪽 8px. */
+.career-status-filter {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.career-status-filter > .career-status-filter-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-right: var(--gd-sp-6);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.career-status-filter > select {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.career-status-filter > svg {
+  position: absolute;
+  right: 8px;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------
+   모바일 목록 행 아래 줄(상태칸 · Posting · CL · 날짜) 높이 28 → 24px
+   ------------------------------------------------------------
+   "글씨는 그대로, 위아래 여백만 아주 조금 줄여 세로 폭을 줄이자"는 피드백.
+   글자 크기(meta 12 / caption 11)와 줄높이 1.2(약 14px)는 그대로라 위아래 여백만 2px 씩 준다.
+   누름 영역 44pt 는 responsive/mobile-ios-hig.css 의 ::after 가 따로 지킨다.
+   D-Day 알약도 같은 이유로 22 → 20px (글자는 이미 앱 최소 11px 이라 크기 대신 상자를 줄였다).
+   데스크톱·노트북은 그대로 28px. 선택자 특정도는 위 기본 규칙(.career-widget .career-list-meta > …)보다
+   .mobile-layout 하나만큼 높다. */
+.mobile-layout .career-widget .career-list-meta > .career-status-control,
+.mobile-layout .career-widget .career-list-meta > :is(.career-posting-link, span) {
+  height: 24px !important;
+  min-height: 24px !important;
+}
+
+body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="career"] .career-list-item .career-dday-pill {
+  min-height: 20px !important;
+  padding-block: 2px !important;
+}

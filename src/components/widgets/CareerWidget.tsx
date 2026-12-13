@@ -1388,20 +1388,31 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
             </button>
           </div>
 
-          <select
-            className="career-status-filter-select"
-            value={statusFilter}
-            onChange={(event) =>
-              setStatusFilter(event.target.value as CareerStatus | "All")
-            }
-            aria-label="Filter by status"
-          >
-            {(["All", ...statusOptions] as const).map((status) => (
-              <option key={status} value={status}>
-                {status === "All" ? "All statuses" : status}
-              </option>
-            ))}
-          </select>
+          {/* 상태 필터: 보이는 글자(span)와 투명한 실제 <select> 를 겹친다.
+              모바일 공통 규칙(responsive/viewport-breakpoints.css: 모든 select 16px — iOS 확대 방지)이
+              필터 글자를 16px 로 키워 "All statuse…" 처럼 크고 잘려 보였다(실기기 피드백).
+              목록 행의 상태칸(.career-status-control)과 같은 방식: 글자는 span 이 위젯 글자 단계로 그리고,
+              select 는 투명하게 덮여 눌림·선택만 맡는다(16px 그대로라 iOS 확대도 생기지 않음).
+              모양: styles/widgets/career.css "상태 필터 겹침" 블록. */}
+          <label className="career-status-filter-select career-status-filter">
+            <span className="career-status-filter-label" aria-hidden="true">
+              {statusFilter === "All" ? "All statuses" : statusFilter}
+            </span>
+            <select
+              value={statusFilter}
+              onChange={(event) =>
+                setStatusFilter(event.target.value as CareerStatus | "All")
+              }
+              aria-label="Filter by status"
+            >
+              {(["All", ...statusOptions] as const).map((status) => (
+                <option key={status} value={status}>
+                  {status === "All" ? "All statuses" : status}
+                </option>
+              ))}
+            </select>
+            <ChevronDown aria-hidden="true" />
+          </label>
         </div>
 
         {/* Scroll Container: List View / Application Card instances */}
