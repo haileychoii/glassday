@@ -369,6 +369,18 @@ const getCareerScheduleCandidates = (item: CareerItem): CareerNextSchedule[] => 
     .sort((a, b) => a.dday - b.dday);
 };
 
+/* 목록·보드 카드의 "Synced / No date" 칩 표시 여부 (기본: 숨김)
+   - 칩 하나 때문에 카드가 한 줄 더 길어진다는 피드백으로 기본값을 숨김으로 바꿨다.
+   - 다시 보고 싶으면 상세 창 "Application period · Calendar" 칸 아래 체크박스로 켠다.
+   - 앱 전체 설정 하나(지원서마다 따로가 아님). 같은 화면에 Career 가 둘(위젯 + 상세 전용)
+     떠 있을 수 있어서, 바꾸면 CAREER_SYNC_CHIP_EVENT 로 다른 인스턴스에도 알린다. */
+const CAREER_SYNC_CHIP_STORAGE_KEY = "glassday.career.showCalendarChip.v1";
+const CAREER_SYNC_CHIP_EVENT = "glassday:career-sync-chip";
+const getSavedSyncChipVisible = () => {
+  if (typeof window === "undefined") return false;
+  return window.localStorage.getItem(CAREER_SYNC_CHIP_STORAGE_KEY) === "true";
+};
+
 const getNextCareerSchedule = (item: CareerItem) =>
   getCareerScheduleCandidates(item)[0] ?? null;
 
@@ -448,6 +460,24 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
   const [optimisticSelectedItem, setOptimisticSelectedItem] =
     useState<CareerItem | null>(null);
   const [viewMode, setViewMode] = useState<CareerViewMode>("list");
+  const [syncChipVisible, setSyncChipVisible] = useState(getSavedSyncChipVisible);
+
+  // 다른 Career 인스턴스(상세 전용 창 등)에서 체크박스를 바꾸면 여기도 따라 바뀐다.
+  useEffect(() => {
+    const sync = () => setSyncChipVisible(getSavedSyncChipVisible());
+    window.addEventListener(CAREER_SYNC_CHIP_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(CAREER_SYNC_CHIP_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+
+  const changeSyncChipVisible = (visible: boolean) => {
+    window.localStorage.setItem(CAREER_SYNC_CHIP_STORAGE_KEY, String(visible));
+    setSyncChipVisible(visible);
+    window.dispatchEvent(new Event(CAREER_SYNC_CHIP_EVENT));
+  };
   const [statusFilter, setStatusFilter] = useState<CareerStatus | "All">("All");
   // Keep the milestone heading available while letting phone users fold its
   // guidance and quick-add buttons out of the way. / 모바일에서 안내와 추가
@@ -1272,10 +1302,12 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
             CL {coverLetterCount}
           </span>
 
-          <span>
-            <CalendarDays className="w-3 h-3" />
-            {nextSchedule ? "Synced" : "No date"}
-          </span>
+          {syncChipVisible && (
+            <span>
+              <CalendarDays className="w-3 h-3" />
+              {nextSchedule ? "Synced" : "No date"}
+            </span>
+          )}
         </div>
       </article>
     );
@@ -1793,6 +1825,17 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
                     <CalendarDays className="w-4 h-4" />
                     {formatApplicationWindow(selectedItem)}
                   </div>
+
+                  {/* 목록·보드 카드에 Synced / No date 칩을 보일지 (앱 전체 설정, 기본 숨김).
+                      배치: widgets/career.css "칩 표시 체크" 섹션 */}
+                  <label className="career-sync-chip-toggle">
+                    <input
+                      type="checkbox"
+                      checked={syncChipVisible}
+                      onChange={(event) => changeSyncChipVisible(event.target.checked)}
+                    />
+                    <span>Show calendar status (Synced / No date) in the list</span>
+                  </label>
                 </section>
 
                 <section className="career-detail-section career-stage-section">

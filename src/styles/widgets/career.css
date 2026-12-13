@@ -3189,3 +3189,27 @@ body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="career"] .career-li
   padding-block: 2px !important;
   font-size: 10px !important;
 }
+
+/* ------------------------------------------------------------
+   칩 표시 체크 (상세 창 "Application period · Calendar" 칸 맨 아래)
+   ------------------------------------------------------------
+   목록·보드 카드의 Synced / No date 칩을 켜고 끄는 체크박스. 기본은 꺼짐(칩 숨김).
+   로직: components/widgets/CareerWidget.tsx 의 CAREER_SYNC_CHIP_STORAGE_KEY.
+   체크박스 색은 브라우저 기본 + 테마 강조색(accent-color). */
+.career-sync-chip-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--gd-sp-2);
+  min-height: var(--gd-control-height-sm);
+  margin-top: var(--gd-sp-2);
+  font-size: var(--gd-widget-text-meta);
+  cursor: pointer;
+}
+
+.career-sync-chip-toggle > input {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: hsl(var(--primary));
+}
