@@ -87,8 +87,10 @@
    배치(크기·간격): src/styles/widgets/career.css 의 같은 이름 섹션
    ============================================================ */
 
+/* 칸 제목(Saved·Preparing…)은 칸을 구분하는 이름이라 흐린 2단계 색이면 회색 칸 위에서
+   잘 안 읽혔다 → 본문과 같은 1단계 색. */
 .career-board-column-header strong {
-  color: hsl(var(--foreground) / var(--gd-label-secondary));
+  color: hsl(var(--foreground));
 }
 
 .career-board-column-header span {
