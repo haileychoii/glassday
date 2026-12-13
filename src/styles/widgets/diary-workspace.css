@@ -2465,19 +2465,25 @@ html body .diary-workspace .diary-paper .diary-written {
   .diary-custom-color-picker .diary-color-field {
     height: clamp(96px, 15dvh, 132px);
   }
+  /* 색 견본 격자 (휴대폰)
+     - 색은 DiaryWorkspace.tsx 에서 한 줄 10개씩(맨 윗줄 흰→검정, 아래 7줄 색상별) 만든다.
+       예전엔 8칸으로 놓아 줄이 어긋났고 칸도 34px 로 커서, 10칸에 맞추고 칸을 줄였다
+       (화면 폭 390 기준 약 28~30px, "색 네모 사이즈 좀만 줄여" 피드백).
+     - 격자 자체의 스크롤(최대 높이 25dvh)을 없앴다. 색 창도 스크롤되는데 격자가 따로
+       스크롤되면, 격자 위에서 밀 때 격자만 움직여 창 끝(HEX·Apply)까지 못 내려갔다
+       ("끝까지 스크롤이 안 된다" 피드백). 이제 창 하나만 스크롤된다. */
   .diary-custom-color-picker .diary-color-grid {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(10, minmax(0, 1fr));
     gap: var(--gd-sp-1);
-    max-height: min(25dvh, 230px);
+    max-height: none;
     padding: var(--gd-sp-1);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    touch-action: pan-y;
+    overflow: visible;
+    touch-action: auto;
   }
   .diary-custom-color-picker .diary-color-grid button {
-    min-height: 34px;
+    min-height: 0;
     aspect-ratio: 1;
-    border-radius: var(--gd-radius-control);
+    border-radius: calc(var(--gd-radius-control) - 4px);
     touch-action: manipulation;
   }
   .diary-custom-color-picker .diary-color-compare-item > i {
