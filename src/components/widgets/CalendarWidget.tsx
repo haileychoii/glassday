@@ -121,6 +121,18 @@ type DashboardDataWithCareerDetail = ReturnType<typeof useDashboardData> & {
    - career application windows mirrored into calendar view
    The wide/laptop modes only change presentation, not this data flow. */
 /** Calendar view state와 선택된 event detail state를 함께 관리한다. */
+
+/* 날짜 이동 줄 가운데 글자: "2026-12-13" → "Dec 13, 2026"
+   - 달 이름은 3글자 약어(Dec)라 "December" 처럼 길게 늘어지지 않는다.
+   - 요일은 바로 위 위젯 제목 아래 줄("2026-12-13 · SUN")에 이미 있으므로 뺐다.
+   - 날짜 문자열을 그대로 쪼개 만들어 시간대 때문에 하루가 밀리는 일이 없다. */
+const TOOLBAR_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const formatToolbarDate = (value: string) => {
+  const [year, month, day] = value.split("-").map(Number);
+  if (!year || !month || !day) return value;
+  return `${TOOLBAR_MONTHS[month - 1]} ${day}, ${year}`;
+};
+
 export const CalendarWidget = () => {
   const dashboardData = useDashboardData() as DashboardDataWithCareerDetail;
 
@@ -371,40 +383,53 @@ export const CalendarWidget = () => {
         <div ref={calendarFrameRef} className="calendar-widget-frame">
           {/* Figma Frame: Date Toolbar / View Segmented Control */}
           <div className="calendar-widget-toolbar">
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={goPrev}
-                className="calendar-nav-button gd-hit-target"
-                aria-label={`Previous ${view}`}
-                title={`Previous ${view}`}
-              >
-                <ChevronLeft className="w-3.5 h-3.5" />
-              </button>
+            {/* 날짜 이동 줄: [‹  Dec 13  ›] 한 덩어리 + Today 글자 버튼
+                - 예전에는 ‹ / 날짜 input / › / Today 가 각각 따로 된 상자라 높이·모양이 제각각이었고,
+                  휴대폰에서는 날짜 input 글자가 iOS 확대 방지 규칙(입력칸 16px,
+                  responsive/viewport-breakpoints.css)에 걸려 혼자 커 보였다("너무 어색" 피드백).
+                - 이제 날짜는 일반 글자(span)로 보여 주고, 진짜 date input 은 그 위에 투명하게 덮어
+                  눌렀을 때 기기 날짜 선택기만 열리게 한다(Career 상태칸과 같은 방식).
+                - 배치: widgets/calendar.css 맨 끝 "날짜 이동 줄" 섹션, 색: themes/widgets/calendar.css.
+                - 앞뒤 버튼은 gd-hit-target 으로 터치 영역 44px 을 지킨다(foundation/design-tokens.css).
+                - 날짜 칸은 Day / Week / Month 모든 보기에서 같은 자리. Week 범위 글자는 아래
+                  calendar-current-label 이 보여 준다. */}
+            <div className="calendar-date-row">
+              <div className="calendar-date-stepper">
+                <button
+                  type="button"
+                  onClick={goPrev}
+                  className="calendar-nav-button gd-hit-target"
+                  aria-label={`Previous ${view}`}
+                  title={`Previous ${view}`}
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                </button>
 
-              {/* 앞뒤 이동 버튼(calendar-nav-button)은 32px이라 gd-hit-target으로
-                  터치 기기에서 44px 터치 영역을 확보한다(foundation/design-tokens.css). */}
-              {/* 날짜 선택 input은 Day / Week / Month 모든 보기에서 같은 자리에 둔다.
-                  예전에는 Week 보기에서만 이 자리가 "Dec 7 – Dec 13, 2026" 텍스트로
-                  바뀌어서 보기 전환 때마다 툴바 폭과 모양이 흔들렸다.
-                  Week 범위 텍스트는 아래 calendar-current-label로 옮겼다. */}
-              <input
-                type="date"
-                value={selectedDate}
-                onChange={(event) => setSelectedDate(event.target.value)}
-                className="calendar-date-input"
-                aria-label="Selected date"
-              />
+                <label className="calendar-date-picker">
+                  <span className="calendar-date-picker-label" aria-hidden="true">
+                    {formatToolbarDate(selectedDate)}
+                  </span>
+                  <input
+                    type="date"
+                    value={selectedDate}
+                    onChange={(event) => {
+                      if (event.target.value) setSelectedDate(event.target.value);
+                    }}
+                    className="calendar-date-input"
+                    aria-label="Selected date"
+                  />
+                </label>
 
-              <button
-                type="button"
-                onClick={goNext}
-                className="calendar-nav-button gd-hit-target"
-                aria-label={`Next ${view}`}
-                title={`Next ${view}`}
-              >
-                <ChevronRight className="w-3.5 h-3.5" />
-              </button>
+                <button
+                  type="button"
+                  onClick={goNext}
+                  className="calendar-nav-button gd-hit-target"
+                  aria-label={`Next ${view}`}
+                  title={`Next ${view}`}
+                >
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
               <button
                 type="button"
                 onClick={() => setSelectedDate(toLocalDateInput())}

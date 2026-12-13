@@ -2652,3 +2652,166 @@ body.theme-pixel-desk .calendar-range-chip {
   padding: 1px var(--gd-sp-1);
   font-size: var(--gd-widget-text-caption) !important;
 }
+
+/* ============================================================
+   날짜 이동 줄 + 보기 전환 줄 (모든 테마 · 모든 화면 공통 배치)
+   ------------------------------------------------------------
+   구조: components/widgets/CalendarWidget.tsx
+     .calendar-widget-toolbar
+       ├ .calendar-date-row      [‹  Dec 13, 2026  ›] [Today]
+       │   ├ .calendar-date-stepper  (‹ · 날짜 · › 를 한 덩어리 캡슐로)
+       │   │   └ .calendar-date-picker > span 글자 + 투명 date input
+       │   └ .calendar-today-button  (테두리 없는 글자 버튼)
+       └ .calendar-view-tools    [Day | Week | Month] [✎ Edit]
+   왜: 예전엔 네 개가 따로 된 상자라 높이(32/36/40)·모양이 제각각이었고, 휴대폰에서 date input
+       글자만 16px(iOS 확대 방지)로 커져 "너무 어색"하다는 피드백을 여러 번 받았다.
+       두 줄 모두 높이 32px(--gd-control-height-sm), 안쪽 버튼 28px, 글자 13px(item) 로 통일.
+   이 파일은 크기·배치만. 색·테두리는 themes/widgets/calendar.css 같은 이름 섹션.
+   모서리는 widget-frame/corner-radius.css 토큰 → Pixel Desk 는 자동으로 0.
+   예전 규칙이 여러 파일(app/controls.css, responsive/*, 이 파일 위쪽)에 흩어져 있어
+   가짜 id(#gd-cal-bar)로 특정도를 올려 이 섹션 하나가 최종 배치를 정하게 했다.
+   ============================================================ */
+.calendar-widget-toolbar:not(#gd-cal-bar) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: var(--gd-sp-2) !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* ── 1줄: 날짜 이동 ── */
+.calendar-widget-toolbar > .calendar-date-row:not(#gd-cal-bar) {
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--gd-sp-2) !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.calendar-date-row > .calendar-date-stepper:not(#gd-cal-bar) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: var(--gd-control-height-sm) !important;
+  padding: 2px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0 !important;
+  border-radius: var(--gd-radius-control) !important;
+}
+
+/* 캡슐 안의 ‹ › : 28px 정사각, 캡슐보다 한 단계 작은 모서리 */
+.calendar-date-stepper > .calendar-nav-button:not(#gd-cal-bar) {
+  flex: 0 0 28px !important;
+  width: 28px !important;
+  min-width: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: calc(var(--gd-radius-control) - 2px) !important;
+}
+
+/* 가운데 날짜: 글자(span)는 보이기만, 투명 input 이 위를 덮어 눌림을 받는다 */
+.calendar-date-stepper > .calendar-date-picker:not(#gd-cal-bar) {
+  position: relative !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer;
+}
+
+.calendar-date-picker > .calendar-date-picker-label:not(#gd-cal-bar) {
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+  font-size: var(--gd-widget-text-item) !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.calendar-date-picker > .calendar-date-input:not(#gd-cal-bar) {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+  border: 0 !important;
+  cursor: pointer;
+}
+
+/* 데스크톱 브라우저는 input 아무 곳이나 눌러도 달력이 열리도록 표시 아이콘을 칸 전체로 늘린다 */
+.calendar-date-picker > .calendar-date-input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.calendar-date-row > .calendar-today-button:not(#gd-cal-bar) {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: var(--gd-control-height-sm) !important;
+  min-height: var(--gd-control-height-sm) !important;
+  padding: 0 var(--gd-sp-3) !important;
+  font-size: var(--gd-widget-text-item) !important;
+  font-weight: 600 !important;
+  border-radius: var(--gd-radius-control) !important;
+}
+
+/* ── 2줄: 보기 전환 + Edit ── */
+.calendar-widget-toolbar > .calendar-view-tools:not(#gd-cal-bar) {
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--gd-sp-2) !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+.calendar-view-tools > .calendar-view-toggle:not(#gd-cal-bar) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  height: var(--gd-control-height-sm) !important;
+  min-height: var(--gd-control-height-sm) !important;
+  padding: 2px !important;
+  display: flex !important;
+  gap: 2px !important;
+  border-radius: var(--gd-radius-control) !important;
+}
+
+.calendar-view-toggle > .calendar-view-button:not(#gd-cal-bar) {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 var(--gd-sp-2) !important;
+  font-size: var(--gd-widget-text-item) !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  border-radius: calc(var(--gd-radius-control) - 2px) !important;
+}
+
+.calendar-view-tools > .calendar-week-edit-toggle:not(#gd-cal-bar) {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: var(--gd-control-height-sm) !important;
+  min-height: var(--gd-control-height-sm) !important;
+  padding: 0 var(--gd-sp-3) !important;
+  gap: var(--gd-sp-1) !important;
+  font-size: var(--gd-widget-text-item) !important;
+  font-weight: 600 !important;
+  border-radius: var(--gd-radius-control) !important;
+}
