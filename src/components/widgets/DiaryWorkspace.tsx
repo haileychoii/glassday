@@ -829,7 +829,10 @@ export const DiaryWorkspace = () => {
   } | null>(null);
   const pinchStart = useRef<{ distance: number; zoom: number } | null>(null);
   const multiTouchActive = useRef(false);
-  const areaEraseSession = useRef<{ id: string; before: Page; current: Page; points: number[][]; last: number[]; didErase: boolean } | null>(null);
+  const areaEraseSession = useRef<{ id: string; before: Page; current: Page; points: number[][]; last: number[]; didErase: boolean; touched: Set<string> } | null>(null);
+  /* 획 점 배열 → 사각 범위 [minX, minY, maxX, maxY] 캐시 (영역 지우개 빠른 건너뛰기용, updateAreaErase).
+     점 배열이 바뀌면 새 배열이라 자동으로 다시 계산되고, 안 쓰는 배열은 WeakMap 이라 저절로 사라진다. */
+  const strokeBounds = useRef(new WeakMap<number[][], number[]>());
   const piecePress = useRef<{
     timer: number;
     pointerId: number;
@@ -1360,42 +1363,78 @@ export const DiaryWorkspace = () => {
         (Math.abs(o3) < 0.001 && distanceToSegment(a, c, d) < 0.001) ||
         (Math.abs(o4) < 0.001 && distanceToSegment(b, c, d) < 0.001);
     };
-    const nextPage: Page = {
-      ...session.current,
-      pieces: session.current.pieces.map((piece) => {
-        if (
-          piece.kind !== "ink" || piece.locked ||
-          pageLayers.find((layer) => layer.id === (piece.layerId ?? DEFAULT_LAYER_ID))?.locked ||
-          (eraserMode === "highlight" && !["highlighter", "straight"].includes(piece.style))
-        ) return piece;
-        const originX = piece.targetId ? piece.x : 0;
-        const originY = piece.targetId ? piece.y : 0;
-        const localPath = session.points.map(([x, y]) => [x - originX, y - originY]);
-        const radius = eraserSize / 2 + piece.size * 0.5;
+    /* 영역 지우개 계산 (손가락이 움직일 때마다 실행)
+       예전 방식: 매번 "지금까지 문지른 경로 전체" × "모든 획의 모든 점"을 비교했다.
+       오래 문지를수록 계산이 제곱으로 늘어 휴대폰이 멈추거나 페이지가 죽었다 ("지우개 자꾸 에러" 피드백).
+       지금 방식:
+       1) 새로 추가된 마지막 구간(직전 점 → 지금 점)만 각 획과 비교한다. 이미 닿은 획은 session.touched 에 기억.
+       2) 획마다 사각 범위(bbox)를 먼저 보고, 지우개 구간이 범위 밖이면 점 비교를 건너뛴다.
+       3) 이미 닿은 획은 비교 없이 지운 경로(마스크)만 늘려 준다.
+       지운 모양 자체(획별 erasures 마스크, 아래 SVG <mask>)는 예전과 같다. */
+    const lastIndex = session.points.length - 1;
+    const segmentStart = session.points[Math.max(0, lastIndex - 1)];
+    const segmentEnd = session.points[lastIndex];
+    let changed = false;
+    const nextPieces = session.current.pieces.map((piece) => {
+      if (
+        piece.kind !== "ink" || piece.locked ||
+        pageLayers.find((layer) => layer.id === (piece.layerId ?? DEFAULT_LAYER_ID))?.locked ||
+        (eraserMode === "highlight" && !["highlighter", "straight"].includes(piece.style))
+      ) return piece;
+      const originX = piece.targetId ? piece.x : 0;
+      const originY = piece.targetId ? piece.y : 0;
+      const radius = eraserSize / 2 + piece.size * 0.5;
+      const alreadyTouched = session.touched.has(piece.id);
+      if (!alreadyTouched) {
         const strokePoints = piece.points ?? [];
+        if (!strokePoints.length) return piece;
+        const start = [segmentStart[0] - originX, segmentStart[1] - originY];
+        const end = [segmentEnd[0] - originX, segmentEnd[1] - originY];
+        let bounds = strokeBounds.current.get(strokePoints);
+        if (!bounds) {
+          bounds = strokePoints.reduce((box, [x, y]) => [Math.min(box[0], x), Math.min(box[1], y), Math.max(box[2], x), Math.max(box[3], y)], [Infinity, Infinity, -Infinity, -Infinity]);
+          strokeBounds.current.set(strokePoints, bounds);
+        }
+        if (
+          Math.max(start[0], end[0]) < bounds[0] - radius || Math.min(start[0], end[0]) > bounds[2] + radius ||
+          Math.max(start[1], end[1]) < bounds[1] - radius || Math.min(start[1], end[1]) > bounds[3] + radius
+        ) return piece;
         const touchesStroke = strokePoints.some((strokePoint, index) => {
           const nextStrokePoint = strokePoints[index + 1] ?? strokePoint;
-          return localPath.some((erasePoint, eraseIndex) => {
-            const nextErasePoint = localPath[eraseIndex + 1] ?? erasePoint;
-            return intersects(strokePoint, nextStrokePoint, erasePoint, nextErasePoint) || Math.min(
-              distanceToSegment(strokePoint, erasePoint, nextErasePoint),
-              distanceToSegment(nextStrokePoint, erasePoint, nextErasePoint),
-              distanceToSegment(erasePoint, strokePoint, nextStrokePoint),
-              distanceToSegment(nextErasePoint, strokePoint, nextStrokePoint),
-            ) <= radius;
-          });
+          return intersects(strokePoint, nextStrokePoint, start, end) || Math.min(
+            distanceToSegment(strokePoint, start, end),
+            distanceToSegment(nextStrokePoint, start, end),
+            distanceToSegment(start, strokePoint, nextStrokePoint),
+            distanceToSegment(end, strokePoint, nextStrokePoint),
+          ) <= radius;
         });
         if (!touchesStroke) return piece;
-        session.didErase = true;
-        const erasure = { id: session.id, points: localPath, radius };
-        return {
-          ...piece,
-          erasures: [...(piece.erasures ?? []).filter((item) => item.id !== session.id), erasure],
-        };
-      }),
-    };
+        session.touched.add(piece.id);
+      }
+      changed = true;
+      const localPath = session.points.map(([x, y]) => [x - originX, y - originY]);
+      const erasure = { id: session.id, points: localPath, radius };
+      return {
+        ...piece,
+        erasures: [...(piece.erasures ?? []).filter((item) => item.id !== session.id), erasure],
+      };
+    });
+    if (!changed) return;
+    session.didErase = true;
+    const nextPage: Page = { ...session.current, pieces: nextPieces };
     session.current = nextPage;
     setDraftPage(nextPage);
+  };
+  /* 영역 지우개 안전 실행: 계산 중 예외가 나도 다이어리 화면 전체가 깨지지 않게,
+     이번 지우기만 취소하고(미리보기 원래대로) 콘솔에 경고만 남긴다. 실제 저장된 페이지는 그대로다. */
+  const runAreaErase = (session: NonNullable<typeof areaEraseSession.current>) => {
+    try {
+      updateAreaErase(session);
+    } catch (error) {
+      console.warn("Diary eraser: cancelled this erase after an error", error);
+      areaEraseSession.current = null;
+      setDraftPage(null);
+    }
   };
   const startAreaErase = (event: ReactPointerEvent<HTMLDivElement>) => {
     event.preventDefault();
@@ -1407,9 +1446,10 @@ export const DiaryWorkspace = () => {
       points: [[at.x, at.y]],
       last: [at.x, at.y],
       didErase: false,
+      touched: new Set<string>(),
     };
     areaEraseSession.current = session;
-    updateAreaErase(session);
+    runAreaErase(session);
     try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* Some mobile browsers do not expose pointer capture for this surface. */ }
   };
   const handlePinchStart = (event: ReactTouchEvent<HTMLDivElement>) => {
@@ -1680,10 +1720,13 @@ export const DiaryWorkspace = () => {
       const samples = event.nativeEvent.getCoalescedEvents?.() ?? [event.nativeEvent];
       for (const sample of samples) {
         const { x, y } = point(sample as unknown as ReactPointerEvent);
-        if (Math.hypot(x - eraserSession.last[0], y - eraserSession.last[1]) < 0.5) continue;
+        /* 지우개 경로 점은 지우개 굵기의 1/6(최소 2) 이상 움직였을 때만 추가한다.
+           예전엔 0.5 단위마다 점이 쌓여 마스크·저장 데이터가 커지고 느려졌다. 둥근 끝·이음이라 모양 차이는 없다. */
+        if (Math.hypot(x - eraserSession.last[0], y - eraserSession.last[1]) < Math.max(2, eraserSize / 6)) continue;
         eraserSession.last = [x, y];
         eraserSession.points.push([x, y]);
-        updateAreaErase(eraserSession);
+        runAreaErase(eraserSession);
+        if (!areaEraseSession.current) break;
       }
       return;
     }
@@ -2883,7 +2926,7 @@ export const DiaryWorkspace = () => {
                   {(p.erasures?.length || p.style === "pastel" || (isWash && !customBrush)) && <defs>
                     {!!p.erasures?.length && <mask id={`diary-erase-mask-${p.id}`} maskUnits="userSpaceOnUse" x="0" y="0" width={p.targetId ? p.w : PAPER_WIDTH} height={p.targetId ? p.h : page.height}>
                       <rect x="0" y="0" width={p.targetId ? p.w : PAPER_WIDTH} height={p.targetId ? p.h : page.height} fill="white" />
-                      {p.erasures.map((erasure) => erasure.points.length === 1
+                      {p.erasures.filter((erasure) => erasure.points?.length).map((erasure) => erasure.points.length === 1
                         ? <circle key={erasure.id} cx={erasure.points[0][0]} cy={erasure.points[0][1]} r={erasure.radius} fill="black" />
                         : <polyline key={erasure.id} points={erasure.points.map(([x, y]) => `${x},${y}`).join(" ")} fill="none" stroke="black" strokeWidth={erasure.radius * 2} strokeLinecap="round" strokeLinejoin="round" />)}
                     </mask>}
