@@ -143,6 +143,36 @@ const makeSmoothCenterlinePath = (points: number[][]) => {
   return commands.join(" ");
 };
 
+/* 형광펜(자유선) 전용 선 경로.
+   - 쓰는 곳: 그리는 중 미리보기(paintLiveInkTo, Path2D 로 한 번에 다시 그림)와 저장된 획(SVG <path>) 둘 다.
+     두 곳이 같은 경로를 써야 손을 뗄 때 모양이 바뀌지 않는다.
+   - 끝 모양이 네모(cap = "butt")일 때 끝 방향은 마지막 아주 짧은 구간의 방향을 따른다.
+     손가락 떨림으로 마지막 1~2px 이 옆으로 꺾이면 네모 끝이 비뚤어진 평행사변형이 됐다
+     ("네모난 거 이상해" 피드백). 그래서 시작·끝에서 선 굵기 절반 안쪽에 있는 점은 빼고,
+     끝 방향을 충분히 긴 구간으로 정한다.
+   - makeSmoothCenterlinePath 는 마지막에 길이 0인 곡선(Q last last last)을 붙여 끝 방향이 불안정해서
+     형광펜에는 쓰지 않고, 마지막은 직선(L)으로 끝낸다. */
+const makeHighlighterPath = (points: number[][], strokeWidth: number) => {
+  if (!points.length) return "";
+  if (points.length === 1) return `M ${points[0][0]} ${points[0][1]} L ${points[0][0] + 0.01} ${points[0][1]}`;
+  const first = points[0];
+  const last = points[points.length - 1];
+  const settle = strokeWidth * 0.5;
+  const inner = points.slice(1, -1).filter((point) =>
+    Math.hypot(point[0] - first[0], point[1] - first[1]) > settle &&
+    Math.hypot(point[0] - last[0], point[1] - last[1]) > settle);
+  const kept = [first, ...inner, last];
+  if (kept.length === 2) return `M ${first[0]} ${first[1]} L ${last[0]} ${last[1]}`;
+  const commands = [`M ${first[0]} ${first[1]}`];
+  for (let index = 1; index < kept.length - 1; index += 1) {
+    const point = kept[index];
+    const next = kept[index + 1];
+    const end = index === kept.length - 2 ? next : [(point[0] + next[0]) / 2, (point[1] + next[1]) / 2];
+    commands.push(`Q ${point[0]} ${point[1]} ${end[0]} ${end[1]}`);
+  }
+  return commands.join(" ");
+};
+
 type Page = {
   pieces: Piece[];
   layers?: DiaryLayer[];
@@ -706,6 +736,10 @@ export const DiaryWorkspace = () => {
   const liveInkRef = useRef<HTMLCanvasElement>(null);
   const liveInkPoint = useRef<[number, number] | null>(null);
   const liveInkRawPoint = useRef<[number, number] | null>(null);
+  /* 형광펜 미리보기용 점 목록(종이 절대 좌표). 형광펜은 반투명이라 구간마다 따로 칠하면
+     구간 끝이 겹친 곳마다 색이 진해져 얼룩·네모 자국이 생겼다. 그래서 점을 모아 두고
+     움직일 때마다 캔버스를 지우고 획 전체를 한 번에 다시 칠한다 (paintLiveInkTo). */
+  const liveHighlightPoints = useRef<number[][]>([]);
   const fileRef = useRef<HTMLInputElement>(null);
   const imageTarget = useRef<string | null>(null);
   const [zoom, setZoom] = useState(100);
@@ -1147,6 +1181,21 @@ export const DiaryWorkspace = () => {
       y: ((event.clientY - bounds.top) * page.height) / bounds.height,
     };
   };
+  /* 미리보기 캔버스 전체 지우기.
+     캔버스에는 종이 좌표 → 화면 픽셀 변환(setTransform, 보통 1보다 작은 배율)이 걸려 있어서
+     clearRect(0, 0, canvas.width, canvas.height) 를 그대로 부르면 왼쪽 위 일부만 지워졌다.
+     그래서 종이 오른쪽·아래쪽에서 끝난 획은 손을 뗀 뒤에도 미리보기 조각이 남아
+     저장된 획 위에 진한 자국(형광펜 끝의 짙은 쐐기)으로 겹쳐 보였다.
+     변환을 잠시 기본값으로 돌려 캔버스 픽셀 전체를 지운다. */
+  const clearLiveInk = () => {
+    const canvas = liveInkRef.current;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context) return;
+    context.save();
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.restore();
+  };
   const paintLiveInkTo = (piece: Piece, x: number, y: number, force: number) => {
     if (customBrushType(piece.style)) return;
     const canvas = liveInkRef.current;
@@ -1175,11 +1224,20 @@ export const DiaryWorkspace = () => {
     const control = liveInkRawPoint.current ?? previous;
     const midX = (control[0] + x) / 2;
     const midY = (control[1] + y) / 2;
-    if (piece.style === "straight") {
+    if (piece.style === "straight" || piece.style === "highlighter") {
       context.save();
       context.setTransform(1, 0, 0, 1, 0, 0);
       context.clearRect(0, 0, canvas.width, canvas.height);
       context.restore();
+    }
+    if (piece.style === "highlighter") {
+      /* 자유 형광펜: 획 전체를 한 경로로 한 번에 칠한다 (저장 후 SVG 와 같은 makeHighlighterPath). */
+      liveHighlightPoints.current.push([x, y]);
+      context.stroke(new Path2D(makeHighlighterPath(liveHighlightPoints.current, context.lineWidth)));
+      context.globalAlpha = 1;
+      liveInkPoint.current = [x, y];
+      liveInkRawPoint.current = [x, y];
+      return;
     }
     context.beginPath();
     context.moveTo(previous[0], previous[1]);
@@ -1363,7 +1421,7 @@ export const DiaryWorkspace = () => {
       }
       if (gesture.current?.mode === "draw") {
         gesture.current = null;
-        liveInkRef.current?.getContext("2d")?.clearRect(0, 0, liveInkRef.current.width, liveInkRef.current.height);
+        clearLiveInk();
         liveInkPoint.current = null;
         liveInkRawPoint.current = null;
         setDraftPage(null);
@@ -1610,6 +1668,7 @@ export const DiaryWorkspace = () => {
       }
       liveInkPoint.current = [absolute.x, absolute.y];
       liveInkRawPoint.current = [absolute.x, absolute.y];
+      liveHighlightPoints.current = [[absolute.x, absolute.y]];
       if (customBrushType(piece.style)) paintLiveBrushEngine(piece);
     }
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -1729,12 +1788,7 @@ export const DiaryWorkspace = () => {
       gesture.current = null;
       const finishedPiece = finishedGesture.original;
       if ((finishedPiece.style === "pastel" || finishedPiece.style === "watercolor") && (finishedPiece.points?.length ?? 0) < 2) {
-        liveInkRef.current?.getContext("2d")?.clearRect(
-          0,
-          0,
-          liveInkRef.current.width,
-          liveInkRef.current.height,
-        );
+        clearLiveInk();
         liveInkPoint.current = null;
         liveInkRawPoint.current = null;
         return;
@@ -1748,12 +1802,7 @@ export const DiaryWorkspace = () => {
         liveContext.quadraticCurveTo(rawEnd[0], rawEnd[1], rawEnd[0], rawEnd[1]);
         liveContext.stroke();
       }
-      liveInkRef.current?.getContext("2d")?.clearRect(
-        0,
-        0,
-        liveInkRef.current.width,
-        liveInkRef.current.height,
-      );
+      clearLiveInk();
       liveInkPoint.current = null;
       liveInkRawPoint.current = null;
       const result = { ...page, pieces: [...page.pieces, finishedGesture.original] };
@@ -2768,7 +2817,7 @@ export const DiaryWorkspace = () => {
           areaEraseSession.current = null;
           gesture.current = null;
           setDraftPage(null);
-          liveInkRef.current?.getContext("2d")?.clearRect(0, 0, liveInkRef.current.width, liveInkRef.current.height);
+          clearLiveInk();
           liveInkPoint.current = null;
           liveInkRawPoint.current = null;
         }}
@@ -2883,7 +2932,7 @@ export const DiaryWorkspace = () => {
                       style={{ mixBlendMode: "multiply", pointerEvents: tool === "eraser" && eraserMode !== "area" ? "stroke" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
                       onPointerDown={(e) => eraseInkPointer(e, p)}
                     /> : <path
-                      d={smoothInkCenterline}
+                      d={makeHighlighterPath(inkPoints, p.size * 2.25)}
                       stroke={p.color}
                       strokeWidth={p.size * 2.25}
                       opacity={p.opacity ?? 1}
@@ -3188,6 +3237,14 @@ export const DiaryWorkspace = () => {
                         }}
                       ><Icon /></button>
                     ))}
+                    {/* 선 끝 모양(둥글게 O / 네모 ㅁ)은 펜·형광펜에서만 쓰며, 펜 종류 줄 오른쪽에 둔다.
+                        예전엔 아래 크기 줄 끝에 있어서 휴대폰에서 줄이 길어져 옆 버튼이 가려졌다.
+                        세로 구분선은 widgets/diary-workspace.css 의 .diary-brush-types-divider. */}
+                    {(toolPopover === "pen" || toolPopover === "highlighter") && <>
+                      <span className="diary-brush-types-divider" aria-hidden="true" />
+                      <button aria-label="Round cap" title="Round cap" aria-pressed={cap === "round"} onClick={() => setCap("round")}><Circle /></button>
+                      <button aria-label="Square cap" title="Square cap" aria-pressed={cap === "butt"} onClick={() => setCap("butt")}><Square /></button>
+                    </>}
                   </div>
                   {toolPopover === "effects" && (brushType === "fluff" || brushType === "fluffy" || brushType === "outline") && (
                     <div className="diary-brush-colors">
@@ -3220,10 +3277,6 @@ export const DiaryWorkspace = () => {
                     {toolPopover !== "highlighter" && !(toolPopover === "brush" && brushType === "crayon") && (
                       <button aria-label="Pressure" title="Pressure" aria-pressed={pressure} onClick={() => setPressure(!pressure)}><PencilLine /></button>
                     )}
-                    {toolPopover !== "brush" && toolPopover !== "effects" && <>
-                      <button aria-label="Round cap" title="Round cap" aria-pressed={cap === "round"} onClick={() => setCap("round")}><Circle /></button>
-                      <button aria-label="Square cap" title="Square cap" aria-pressed={cap === "butt"} onClick={() => setCap("butt")}><Square /></button>
-                    </>}
                     {toolPopover !== "pen" && (
                       <input aria-label={toolPopover === "brush" ? "Brush opacity" : toolPopover === "effects" ? "Effect opacity" : "Highlighter opacity"} title="Opacity" type="range" min="0.05" max="1" step="0.05" value={toolPopover === "highlighter" ? highlighterOpacity : opacity} onChange={(event) => (toolPopover === "highlighter" ? setHighlighterOpacity : setOpacity)(Number(event.target.value))} />
                     )}

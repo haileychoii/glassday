@@ -470,6 +470,11 @@ html body .diary-workspace .diary-paper .diary-written {
   border-bottom: 1px solid hsl(var(--border));
 }
 
+/* 펜 종류 / 선 끝 모양 사이 세로선 색 (레이아웃은 widgets/diary-workspace.css). */
+.diary-brush-types-divider {
+  background: hsl(var(--border));
+}
+
 .diary-brush-colors {
   border-bottom: 1px solid hsl(var(--border));
 }

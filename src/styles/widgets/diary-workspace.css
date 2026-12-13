@@ -1709,6 +1709,15 @@ html body .diary-workspace .diary-paper .diary-written {
   padding-bottom: var(--gd-sp-2);
 }
 
+/* 펜 종류 줄 안에서 "펜 종류"와 "선 끝 모양(O/ㅁ)" 버튼 묶음을 가르는 세로선.
+   DiaryWorkspace.tsx 에서 펜·형광펜 설정창일 때만 나온다. 색은 themes/widgets/diary-workspace.css. */
+.diary-brush-types-divider {
+  display: block;
+  width: 1px;
+  height: 20px;
+  margin: 0 var(--gd-sp-1);
+}
+
 .diary-brush-types svg,
 .diary-brush-options svg {
   width: 18px;
