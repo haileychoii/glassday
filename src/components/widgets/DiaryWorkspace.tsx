@@ -671,13 +671,27 @@ export const DiaryWorkspace = () => {
   const [pickerBrushStyle, setPickerBrushStyle] = useState<CustomBrushStyle>("fluff");
   const [colorDraft, setColorDraft] = useState(color);
   const [colorBeforeEdit, setColorBeforeEdit] = useState(color);
-  const { value: brush, setValue: setBrush } = useLocalStorage<number>(
-    "glassday.diary.brush.size.v1",
-    initialBrushSizes.pen,
+  /* 붓 크기 = 크기 동그라미 3개(작게·중간·크게) 중 고른 칸의 값.
+     - 동그라미를 누른 상태에서 크기 막대를 움직이면 그 동그라미 값 자체가 바뀌고 저장된다
+       (예: 가운데 칸을 70px 로 바꾸면 다시 바꾸기 전까지 가운데 칸 = 70px).
+     - 펜·연필·형광펜·크레용·특수 붓 어느 것으로 바꿔도 같은 3칸·같은 선택을 쓴다.
+       예전엔 붓 종류마다 크기를 따로 저장(glassday.diary.brush.sizes.v1)해서 붓을 바꾸면 크기가 튀었다
+       ("붓 크기는 안 바뀌는 거지" 피드백). 그 키는 이제 읽지 않는다.
+     - 저장: glassday.diary.brush.size-presets.v1(3칸 값), .size-preset-index.v1(고른 칸).
+     - 동그라미 그림 크기는 아래 sizePresetDot 으로 값에 비례해 커진다. */
+  const { value: sizePresets, setValue: setSizePresets } = useLocalStorage<number[]>(
+    "glassday.diary.brush.size-presets.v1",
+    [4, 16, 48],
   );
-  const { value: brushSizes, setValue: setBrushSizes } = useLocalStorage<Record<string, number>>(
-    "glassday.diary.brush.sizes.v1",
-    initialBrushSizes,
+  const { value: sizePresetIndex, setValue: setSizePresetIndex } = useLocalStorage<number>(
+    "glassday.diary.brush.size-preset-index.v1",
+    0,
+  );
+  const brush = sizePresets[sizePresetIndex] ?? sizePresets[0] ?? initialBrushSizes.pen;
+  /* 지우개 크기는 붓 크기와 따로 저장한다. 같이 쓰면 지우개 크기를 바꿀 때 붓 동그라미 값까지 바뀐다. */
+  const { value: eraserSize, setValue: setEraserSize } = useLocalStorage<number>(
+    "glassday.diary.eraser.size.v1",
+    24,
   );
   const { value: brushSettings, setValue: setBrushSettings } = useLocalStorage(
     "glassday.diary.brush.custom.v1",
@@ -723,12 +737,11 @@ export const DiaryWorkspace = () => {
   const { value: cap, setValue: setCap } = useLocalStorage<"round" | "butt">("glassday.diary.brush.cap.v1", "round");
   const chooseBrushType = (type: string) => {
     setBrushType(type);
-    setBrush(brushSizes[type] ?? initialBrushSizes[type] ?? 4);
     setColor(brushColors[type] ?? color);
   };
+  /* 크기 막대: 지금 고른 동그라미 칸의 값을 바꾼다 (모든 붓 공통). */
   const changeBrushSize = (size: number) => {
-    setBrush(size);
-    setBrushSizes((current) => ({ ...current, [brushType]: size }));
+    setSizePresets((current) => current.map((value, index) => index === sizePresetIndex ? size : value));
   };
   const updateCustomBrushSettings = (style: CustomBrushStyle, patch: Partial<CustomBrushConfig>) => {
     setBrushSettings((current) => ({ ...current, [style]: { ...current[style], ...patch } }));
@@ -1300,7 +1313,7 @@ export const DiaryWorkspace = () => {
         const originX = piece.targetId ? piece.x : 0;
         const originY = piece.targetId ? piece.y : 0;
         const localPath = session.points.map(([x, y]) => [x - originX, y - originY]);
-        const radius = brush / 2 + piece.size * 0.5;
+        const radius = eraserSize / 2 + piece.size * 0.5;
         const strokePoints = piece.points ?? [];
         const touchesStroke = strokePoints.some((strokePoint, index) => {
           const nextStrokePoint = strokePoints[index + 1] ?? strokePoint;
@@ -1513,7 +1526,7 @@ export const DiaryWorkspace = () => {
           : undefined;
         const local = target ? [at.x - target.x, at.y - target.y] : [at.x, at.y];
         const points = item.points ?? [];
-        const hitRadius = brush / 2 + (item.size * (item.style === "highlighter" ? 2.25 : item.style === "fluff" ? 1.8 : 1)) / 2;
+        const hitRadius = eraserSize / 2 + (item.size * (item.style === "highlighter" ? 2.25 : item.style === "fluff" ? 1.8 : 1)) / 2;
         return points.some((point, index) => distanceToSegment(local, point, points[index + 1] ?? point) <= hitRadius);
       });
       if (hit.length)
@@ -3192,11 +3205,16 @@ export const DiaryWorkspace = () => {
                     </div>
                   )}
                   <div className="diary-brush-options">
-                    {([[4, 4], [16, 8], [48, 12]] as const).map(([size, dotSize]) => (
-                      <button key={size} aria-label={`Size ${size}`} aria-pressed={brush === size} onClick={() => changeBrushSize(size)}>
-                        <i style={{ width: dotSize, height: dotSize }} />
-                      </button>
-                    ))}
+                    {/* 크기 동그라미 3칸. 누르면 그 칸이 선택되고, 그 칸에 저장된 크기로 그린다.
+                        점 크기는 값에 비례: 1px → 3px 점, 140px → 24px 점 (제곱근 비율이라 작은 값 차이도 보인다). */}
+                    {sizePresets.map((size, index) => {
+                      const sizePresetDot = Math.round(3 + 21 * Math.sqrt(Math.max(0, Math.min(139, size - 1)) / 139));
+                      return (
+                        <button key={index} aria-label={`Size ${size}px`} title={`${size}px`} aria-pressed={sizePresetIndex === index} onClick={() => setSizePresetIndex(index)}>
+                          <i style={{ width: sizePresetDot, height: sizePresetDot }} />
+                        </button>
+                      );
+                    })}
                     <input aria-label="Pen size" title="Size" type="range" min="1" max="140" value={brush} onChange={(event) => changeBrushSize(Number(event.target.value))} />
                     <output className="diary-brush-size-value">{brush}px</output>
                     {toolPopover !== "highlighter" && !(toolPopover === "brush" && brushType === "crayon") && (
@@ -3221,7 +3239,7 @@ export const DiaryWorkspace = () => {
                   ] as const).map(([mode, Icon, label]) => (
                     <button key={mode} aria-label={label} title={label} aria-pressed={eraserMode === mode} onClick={() => setEraserMode(mode)}><Icon /></button>
                   ))}
-                  <input aria-label="Eraser size" title="Size" type="range" min="1" max="140" value={brush} onChange={(event) => setBrush(Number(event.target.value))} />
+                  <input aria-label="Eraser size" title="Size" type="range" min="1" max="140" value={eraserSize} onChange={(event) => setEraserSize(Number(event.target.value))} />
                 </div>
               )}
               {toolPopover === "page" && (
