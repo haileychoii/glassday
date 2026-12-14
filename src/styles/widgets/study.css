@@ -650,15 +650,18 @@
 .study10-timeline-scroll {
   max-height: 430px;
   margin-top: var(--study10-gap-tight);
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   scrollbar-gutter: stable;
 }
 
 .study10-minute-head,
 .study10-hour-row {
-  min-width: 290px;
+  /* EN: Always fit the widget width (6 cells shrink) — no horizontal scroll.
+     KO: 위젯 너비에 항상 맞춘다(6칸이 줄어듦). 가로 스크롤 없음. */
+  min-width: 0;
   display: grid;
-  grid-template-columns: 31px repeat(6, minmax(32px, 1fr));
+  grid-template-columns: 31px repeat(6, minmax(0, 1fr));
   gap: var(--gd-sp-1);
 }
 
@@ -1069,8 +1072,8 @@
 
   .study10-minute-head,
   .study10-hour-row {
-    min-width: 280px;
-    grid-template-columns: 28px repeat(6, minmax(31px, 1fr));
+    min-width: 0;
+    grid-template-columns: 28px repeat(6, minmax(0, 1fr));
   }
 }
 
