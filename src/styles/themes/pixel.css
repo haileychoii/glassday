@@ -1,3 +1,6 @@
+/* 크기 규칙 점검(위젯 길이·여백은 widget-frame/ 담당): 이 파일에는 위젯 카드 크기 규칙이 없다.
+   남은 크기 값은 예외: 픽셀 아이콘(16/24/28/32/36px)은 도트가 깨지지 않게 정수 배율로 고정,
+   Win95 스크롤바 16px, 상단바·사이드바 버튼 높이는 위젯이 아닌 앱 크롬. */
 /* ============================================================================
  * GLASSDAY / PIXEL DESK — 공유 테마 (PC + 모바일 공통 기반)
  * 파일: src/styles/themes/pixel.css
@@ -2497,4 +2500,18 @@ html[data-theme="pixel-desk"] .app-shell-main {
 :is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk) .settings-theme-card.is-active,
 :is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk) .settings-theme-card.is-active :is(strong, small) {
   color: #fff !important;
+}
+
+/* Win95 사용 불가: 회색 글자 + 오른쪽 아래 흰 그림자(새긴 글자). 색만 바꿈. */
+:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk) :is(button, input, select, textarea, [role="button"]):disabled,
+:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk) [aria-disabled="true"] {
+  color: #808080 !important;
+  text-shadow: 1px 1px 0 #fff !important;
+  opacity: 1 !important;
+}
+
+/* Win95 포커스: 점선 사각형. outline 은 레이아웃에 영향 없음. */
+:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk) :is(button, [role="button"], a, input, select, textarea, .settings-theme-card):focus-visible {
+  outline: 1px dotted #000 !important;
+  outline-offset: -4px !important;
 }
