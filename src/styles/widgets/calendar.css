@@ -2815,3 +2815,42 @@ body.theme-pixel-desk .calendar-range-chip {
   font-weight: 600 !important;
   border-radius: var(--gd-radius-control) !important;
 }
+
+/* 3-B) 전체 보기(모바일): 좁아도 점 대신 칸 안에 일정 제목을 보여 준다(월간 달력 앱 형태).
+   좁은 모드(3) 다음에 둬야 덮어쓴다. 크기는 달력 내부 레이아웃이라 이 파일 담당. */
+@container calendar-widget (max-width: 520px) {
+  .calendar-widget.is-full-view .calendar-month-day-cell .calendar-month-single-events:not(#gd-month-guard) {
+    display: flex !important;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    overflow: hidden !important;
+  }
+  .calendar-widget.is-full-view .calendar-month-week-row > .calendar-month-range-layer:not(#gd-month-guard) {
+    display: grid !important;
+  }
+  .calendar-widget.is-full-view .calendar-month-dots:not(#gd-month-guard) {
+    display: none !important;
+  }
+  .calendar-widget.is-full-view .calendar-view-body.is-month-view .calendar-month-day-cell:not(#gd-month-guard) {
+    min-height: 96px !important;
+    align-items: stretch;
+    padding: var(--gd-sp-1) 2px !important;
+  }
+  .calendar-widget.is-full-view .calendar-month-day-cell .calendar-month-day-top:not(#gd-month-guard) {
+    justify-content: center !important;
+  }
+  .calendar-widget.is-full-view :is(.calendar-month-single-chip, .calendar-range-chip, .calendar-month-more-chip):not(#gd-month-guard) {
+    padding: 2px 3px !important;
+    font-size: 10px !important;
+    line-height: 1.25 !important;
+    border-radius: 4px !important;
+  }
+  .calendar-widget.is-full-view .calendar-month-single-chip:not(#gd-month-guard) {
+    white-space: normal !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    word-break: keep-all;
+  }
+}
