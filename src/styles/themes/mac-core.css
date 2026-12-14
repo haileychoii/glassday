@@ -551,17 +551,11 @@
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)
   :where(
-    .inner-card,
-    .soft-card,
-    .mini-card,
     .focus-card,
     .today-focus-hero,
     .today-focus-section,
-    .today-focus-block,
     .today-focus-task,
     .calendar-event-item,
-    .calendar-event-card,
-    .calendar-mini-card,
     .career-list-item,
     .memo-note-item,
     .memo-workspace,
@@ -569,14 +563,6 @@
     .alert-center-item,
     .journal-section,
     .journal-task-item,
-    .study-card,
-    .study-input-panel,
-    .study-week-panel,
-    .study-goal-panel,
-    .study-task-panel,
-    .study-record-list-panel,
-    .timer-panel,
-    .timer-card,
     .mood-row
   ) {
   color: var(--mac-text) !important;
@@ -591,7 +577,7 @@
    Apple 의 설정 앱·Finder 사이드바 아이콘처럼 "옅은 파랑으로 채운 둥근 사각형 + 파란 글리프"만 쓴다.
    테두리 고리와 위쪽 하이라이트는 웹 버튼처럼 보여서 없앤다 (테두리 두께는 유지해 크기는 그대로). */
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)
-  :where(.glass-icon-box, .alert-icon, .timer-mode-icon) {
+  :where(.glass-icon-box, .alert-icon) {
   color: var(--mac-blue) !important;
   background: var(--mac-blue-soft) !important;
   border: 1px solid transparent !important;
@@ -608,10 +594,8 @@
     .glass-button,
     .topbar-action-button,
     .icon-button,
-    .control-button,
     .calendar-nav-button,
-    .calendar-sync-button,
-    .timer-control-button
+    .calendar-sync-button
   ) {
   color: var(--mac-text) !important;
   background: var(--mac-control-bg) !important;
@@ -630,10 +614,8 @@
     .glass-button,
     .topbar-action-button,
     .icon-button,
-    .control-button,
     .calendar-nav-button,
-    .calendar-sync-button,
-    .timer-control-button
+    .calendar-sync-button
   ):hover {
   background: var(--mac-control-hover-bg) !important;
 }
@@ -645,10 +627,8 @@
     .glass-button,
     .topbar-action-button,
     .icon-button,
-    .control-button,
     .calendar-nav-button,
-    .calendar-sync-button,
-    .timer-control-button
+    .calendar-sync-button
   ):not(.is-active):active {
   transform: none !important;
   background: var(--mac-control-pressed-bg) !important;
@@ -1047,11 +1027,7 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
   /* 3. WIDGET CONTAINERS — 같은 GlassCard 외곽을 모바일 폭에 맞춰 배치.
    * MobileDashboard → WidgetSlot → widget-instance-root → GlassCard
    */
-  & :is(
-    .mobile-widget-slot .glass-card,
-    .mobile-calendar-card,
-    .mobile-career-card
-  ) {
+  & :is(.mobile-widget-slot .glass-card) {
     color: var(--ios-label) !important;
     border: 1px solid var(--ios-separator) !important;
     box-shadow: var(--ios-shadow) !important;
@@ -1067,27 +1043,21 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
     border: 0 !important;
     box-shadow: none !important;
   }
-  & :is(.widget-frame__title, .mobile-calendar-card__label,
-    .mobile-career-card__heading, .mobile-career-card__heading strong) {
+  & :is(.widget-frame__title) {
     color: var(--ios-label) !important;
   }
   & .widget-frame__subtitle {
     color: var(--ios-secondary-label) !important;
   }
   /* 5. Native iOS actions — toolbar 버튼은 얇은 무채색 배경, 텍스트 액션은 파란색. */
-  & :is(
-    .widget-frame__actions button,
-    .mobile-calendar-card__open,
-    .mobile-career-card__open
-  ) {
+  & :is(.widget-frame__actions button) {
     color: var(--ios-tint) !important;
     background: var(--ios-secondary-surface) !important;
     background-image: none !important;
     border: 0 !important;
     box-shadow: none !important;
   }
-  & :is(.widget-frame__actions button,
-      .mobile-calendar-card__open, .mobile-career-card__open):active {
+  & :is(.widget-frame__actions button):active {
     background: var(--ios-tint-soft) !important;
   }
   & .widget-frame__body { background: var(--ios-surface) !important; }
@@ -1097,13 +1067,6 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
     .journal-summary-card:not(.journal-score-strip-card),
     .journal-section,
     .journal-score-inline,
-    .mobile-calendar-card__summary,
-    .mobile-career-metrics > div,
-    .mobile-career-next,
-    .money-summary-panel,
-    .money-budget-panel,
-    .money-visual-panel,
-    .money-recent-panel,
     .timer-widget-main-card,
     .timer-widget-settings-card,
     .memo-list-panel,
@@ -1145,13 +1108,11 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
     box-shadow: none !important;
   }
   /* 7. PRIMARY CONTROLS — iOS Segmented Controls / inputs / focus ring. */
-  & :is(.money-pill, .money-section-tab, .timer-widget-mode-button,
-      .mobile-calendar-week-day, .journal-score-stepper button) {
+  & :is(.money-pill, .money-section-tab, .timer-widget-mode-button, .journal-score-stepper button) {
     border: 1px solid var(--ios-separator) !important;
     box-shadow: none !important;
   }
-  & :is(.money-pill.is-active, .money-section-tab.is-active,
-      .timer-widget-mode-button.is-active, .mobile-calendar-week-day.is-selected) {
+  & :is(.money-pill.is-active, .money-section-tab.is-active, .timer-widget-mode-button.is-active) {
     color: var(--ios-tint) !important;
     background: var(--ios-tint-soft) !important;
     border-color: rgb(0 122 255 / 0.18) !important;
@@ -1277,10 +1238,6 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
     .career-detail-section,
     .career-empty-box,
     .money-overview-hero,
-    .money-summary-panel,
-    .money-budget-panel,
-    .money-visual-panel,
-    .money-recent-panel,
     .money-detail-card,
     .money-chart-card,
     .money-list-card,
@@ -1472,14 +1429,14 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
 
 /* 12-9. 돈 위젯 막대 그래프 — 트랙은 회색 채움, 채움은 강조색 단색. 번지는 그림자 없음. */
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)
-  :where(.money-budget-track, .money-store-track) {
+  :where(.money-store-track) {
   background: var(--mac-fill-tertiary) !important;
   border: 0 !important;
   box-shadow: none !important;
 }
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)
-  :where(.money-budget-fill, .money-store-fill) {
+  :where(.money-store-fill) {
   background: hsl(var(--primary)) !important;
   box-shadow: none !important;
 }

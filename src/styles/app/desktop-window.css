@@ -203,12 +203,10 @@ html.desktop-transparent[data-theme]:not([data-theme="pixel-desk"])
   :is(
     .career-list-title strong,
     .calendar-event-title,
-    .money-transaction-title,
     .memo-note-title,
     .study10-task-title,
     .today-focus-task input,
-    .journal-task input,
-    .mood-row-title
+    .journal-task input
   ) {
   font-size: var(--gd-tauri-type-body) !important;
 }
@@ -218,11 +216,8 @@ html.desktop-transparent[data-theme]:not([data-theme="pixel-desk"])
     .career-list-title span,
     .career-list-meta span,
     .calendar-event-time,
-    .money-transaction-meta,
     .memo-note-preview,
-    .study10-task-meta,
-    .today-focus-mini-meta,
-    .mood-row-subtitle
+    .study10-task-meta
   ) {
   font-size: var(--gd-tauri-type-meta) !important;
   line-height: 1.2 !important;

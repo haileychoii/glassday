@@ -78,8 +78,7 @@
 }
 
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"], html.pixel-desk, body.pixel-desk)
-  :is(.widget-frame__header, .glass-card-header, .widget-card-header,
-      .mobile-calendar-card__header, .mobile-career-card__header) {
+  :is(.widget-frame__header, .glass-card-header, .widget-card-header) {
   color: var(--gd-widget-header-color) !important;
   background: var(--gd-widget-header-bg) !important;
   border: 0 !important;

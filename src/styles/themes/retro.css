@@ -523,10 +523,6 @@ body.theme-retro .calendar-event-time {
     .settings-section,
     .settings-theme-card,
     .today-focus-section,
-    .study-overview-panel,
-    .study-input-panel,
-    .study-week-panel,
-    .daily-journal-section,
     .mood-row
   ) {
   background: var(--retro-cream) !important;
@@ -668,7 +664,7 @@ body.theme-retro {
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  :is(.app-shell-surface, .glass-panel, .liquid-shell, .app-shell, .dashboard-shell, .dashboard-layout, .app-layout) {
+  :is(.app-shell-surface, .glass-panel, .liquid-shell, .app-shell) {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
@@ -724,10 +720,6 @@ body.theme-retro {
     .settings-section,
     .settings-theme-card,
     .today-focus-section,
-    .study-overview-panel,
-    .study-input-panel,
-    .study-week-panel,
-    .daily-journal-section,
     .mood-row
   ) {
   color: var(--retro-text) !important;
@@ -795,7 +787,7 @@ body.theme-retro {
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  :is(.app-shell-surface, .glass-panel, .liquid-shell, .app-shell, .dashboard-shell, .dashboard-layout, .app-layout) {
+  :is(.app-shell-surface, .glass-panel, .liquid-shell, .app-shell) {
   background: var(--retro-panel) !important;
   border-top-color: #ffffff !important;
   border-left-color: #ffffff !important;
@@ -858,10 +850,6 @@ body.theme-retro {
     .settings-section,
     .settings-theme-card,
     .today-focus-section,
-    .study-overview-panel,
-    .study-input-panel,
-    .study-week-panel,
-    .daily-journal-section,
     .mood-row
   ) {
   background: #ffffff !important;
@@ -955,7 +943,7 @@ body.theme-retro {
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  :is(.app-shell-surface, .glass-panel, .liquid-shell, .app-shell, .dashboard-shell, .dashboard-layout, .app-layout) {
+  :is(.app-shell-surface, .glass-panel, .liquid-shell, .app-shell) {
   border-top: 2px solid var(--retro-white) !important;
   border-left: 2px solid var(--retro-white) !important;
   border-right: 2px solid var(--retro-panel-darker) !important;
@@ -1063,10 +1051,6 @@ body.theme-retro {
     .settings-section,
     .settings-theme-card,
     .today-focus-section,
-    .study-overview-panel,
-    .study-input-panel,
-    .study-week-panel,
-    .daily-journal-section,
     .mood-row
   ) {
   background: var(--retro-cream) !important;
@@ -1214,16 +1198,13 @@ body.theme-retro {
    연결: WorkspaceTabsNav.tsx의 retro emoji + retro palette tokens above. */
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  :is(.app-shell, .dashboard-layout, .dashboard-shell, .glass-card, .widget-frame,
-    .sidebar, aside, .topbar, .floating-window, .settings-modal, .settings-modal-content) {
+  :is(.app-shell, .glass-card, .widget-frame, .sidebar, aside, .topbar, .floating-window, .settings-modal) {
   border: 1px solid rgb(181 112 139 / 0.28) !important;
   box-shadow: 0 8px 24px rgb(132 64 91 / 0.12) !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  :is(.app-shell, .dashboard-layout, .dashboard-shell, .glass-card, .widget-frame,
-    .sidebar, aside, .topbar, .floating-window, .settings-modal, .settings-modal-content,
-    button, .glass-button, input, select, textarea) {
+  :is(.app-shell, .glass-card, .widget-frame, .sidebar, aside, .topbar, .floating-window, .settings-modal, button, .glass-button, input, select, textarea) {
   image-rendering: auto !important;
 }
 
@@ -1274,14 +1255,14 @@ body.theme-retro {
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  :is(.app-shell, .dashboard-layout, .dashboard-shell, .sidebar, aside, .topbar) {
+  :is(.app-shell, .sidebar, aside, .topbar) {
   background: rgb(255 250 251 / 0.94) !important;
   border: 1px solid #e6d2da !important;
   box-shadow: 0 8px 24px rgb(89 54 70 / 0.07) !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  :is(.glass-card, .widget-frame, .floating-window, .settings-modal, .settings-modal-content) {
+  :is(.glass-card, .widget-frame, .floating-window, .settings-modal) {
   background: #fffafb !important;
   color: #493740 !important;
   border: 1px solid #e5ced8 !important;

@@ -99,7 +99,7 @@ body:is([data-theme="retro"], .theme-retro) {
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  :is(.topbar, .app-topbar) {
+  :is(.topbar) {
   color: var(--dc-text) !important;
   background: linear-gradient(90deg, var(--dc-pink) 0%, var(--dc-lavender) 100%) !important;
   border: 0 !important;
@@ -151,7 +151,7 @@ body:is([data-theme="retro"], .theme-retro) {
 
 /* ── 위젯·떠 있는 창: 크림 종이 창 + 진한 외곽선 + 딱딱한 그림자 ── */
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  :is(.glass-card, .widget-frame, .floating-window, .settings-modal, .settings-modal-content) {
+  :is(.glass-card, .widget-frame, .floating-window, .settings-modal) {
   color: var(--dc-text) !important;
   background: var(--dc-cream) !important;
   border-color: transparent !important;
@@ -253,10 +253,7 @@ body:is([data-theme="retro"], .theme-retro) {
 
 /* ── 안쪽 칸: 흰 종이 + 연한 외곽선 (스티커 안의 작은 카드) ── */
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  :is(.journal-summary-card, .journal-section, .alert-center-item, .mobile-career-metrics > div,
-    .mobile-career-next, .mobile-calendar-card__summary,
-    .money-summary-panel, .money-budget-panel, .money-detail-card,
-    .today-focus-hero, .today-focus-section, .study10-summary-card, .career-summary-card) {
+  :is(.journal-summary-card, .journal-section, .alert-center-item, .money-detail-card, .today-focus-hero, .today-focus-section, .study10-summary-card, .career-summary-card) {
   color: var(--dc-text) !important;
   background: var(--dc-white) !important;
   border-color: transparent !important;
@@ -272,13 +269,13 @@ body:is([data-theme="retro"], .theme-retro) {
 
 /* 진행률 고리/막대: 분홍 채움 + 진한 바탕 (참고: 픽셀 체력 막대) */
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  :is(.study10-progress, .money-progress, .career-progress) {
+  :is(.study10-progress, .career-progress) {
   background: var(--dc-pink-light) !important;
   box-shadow: var(--dc-outline) !important;
 }
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
-  :is(.study10-progress, .money-progress, .career-progress) > span {
+  :is(.study10-progress, .career-progress) > span {
   background: linear-gradient(180deg, var(--dc-pink-strong), var(--dc-pink-hot)) !important;
 }
 

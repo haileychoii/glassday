@@ -1474,8 +1474,6 @@ span.workspace-theme-icon-mac-core {
   .laptop-preview-frame,
   .laptop-preview-window,
   .laptop-preview-chrome,
-  .tauri-window-controls,
-  .tauri-window-control,
   .tauri-drag-region
 ) {
   display: none !important;

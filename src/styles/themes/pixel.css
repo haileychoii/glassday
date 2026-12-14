@@ -795,30 +795,22 @@ html[data-theme="pixel-desk"] .app-shell-main {
   .alert-summary-card,
   .today-focus-hero,
   .today-focus-section,
-  .today-focus-ring,
   .today-focus-task,
   .today-focus-mini-item,
   .today-focus-career-item,
   .today-focus-memo,
   .today-focus-alert,
   .calendar-event-item,
-  .calendar-mini-card,
   .calendar-month-day-cell,
   .career-card,
   .career-list-item,
   .career-summary-card,
-  .money-summary-panel,
-  .money-budget-panel,
-  .money-visual-panel,
-  .money-recent-panel,
   .money-detail-card,
   .money-transaction-row,
   .memo-list-panel,
   .memo-note-item,
   .mood-row,
-  .study-subject-card,
   .study-task,
-  .study-record-item,
   .timer-widget-main-card
 ) {
   background: var(--pixel-desktop-panel) !important;
@@ -958,7 +950,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   body.theme-pixel
 ) .app-shell-surface :is(
   .today-focus-widget .widget-frame__icon,
-  .today-widget .widget-frame__icon,
   .alert-center-widget .widget-frame__icon,
   .calendar-widget-card .widget-frame__icon,
   .career-widget .widget-frame__icon,
@@ -984,10 +975,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
   body.pixel-desk,
   html.theme-pixel,
   body.theme-pixel
-) .app-shell-surface :is(
-  .today-focus-widget .widget-frame__icon,
-  .today-widget .widget-frame__icon
-) {
+) .app-shell-surface :is(.today-focus-widget .widget-frame__icon) {
   background-image: url("/pixel-icons/today.png") !important;
 }
 
@@ -1124,7 +1112,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   body.theme-pixel
 ) .app-shell-surface :is(
   .today-focus-widget,
-  .today-widget,
   .alert-center-widget,
   .calendar-widget-card,
   .career-widget,
@@ -1148,16 +1135,30 @@ html[data-theme="pixel-desk"] .app-shell-main {
   html.pixel-desk, body.pixel-desk,
   html.theme-pixel, body.theme-pixel
 ) .app-shell-surface :is(
-  .journal-summary-card, .journal-section, .journal-task-item,
-  .journal-score-inline, .alert-item, .alert-summary-card,
-  .today-focus-hero, .today-focus-section, .today-focus-ring, .today-focus-task,
-  .today-focus-mini-item, .today-focus-career-item, .today-focus-memo,
-  .today-focus-alert, .calendar-event-item, .calendar-mini-card,
-  .calendar-month-day-cell, .career-card, .career-list-item,
-  .career-summary-card, .money-summary-panel, .money-budget-panel,
-  .money-visual-panel, .money-recent-panel, .money-detail-card,
-  .money-transaction-row, .memo-list-panel, .memo-note-item,
-  .mood-row, .study-subject-card, .study-task, .study-record-item,
+  .journal-summary-card,
+  .journal-section,
+  .journal-task-item,
+  .journal-score-inline,
+  .alert-item,
+  .alert-summary-card,
+  .today-focus-hero,
+  .today-focus-section,
+  .today-focus-task,
+  .today-focus-mini-item,
+  .today-focus-career-item,
+  .today-focus-memo,
+  .today-focus-alert,
+  .calendar-event-item,
+  .calendar-month-day-cell,
+  .career-card,
+  .career-list-item,
+  .career-summary-card,
+  .money-detail-card,
+  .money-transaction-row,
+  .memo-list-panel,
+  .memo-note-item,
+  .mood-row,
+  .study-task,
   .timer-widget-main-card
 ) {
   border-width: var(--pixel-desktop-flat-width, 1px) !important;
@@ -1209,9 +1210,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
 ) :is(
   .widget-frame__header,
   .glass-card-header,
-  .widget-card-header,
-  .mobile-calendar-card__header,
-  .mobile-career-card__header
+  .widget-card-header
 ) :is(
   .widget-frame__title,
   .widget-frame__subtitle,
@@ -1310,11 +1309,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
    * Calendar/Career도 다른 위젯과 같은 인스턴스 및 GlassCard를 사용한다.
    * ========================================================= */
 
-  & :is(
-    .mobile-widget-slot .glass-card,
-    .mobile-calendar-card,
-    .mobile-career-card
-  ) {
+  & :is(.mobile-widget-slot .glass-card) {
     min-width: 0;
 
     background: var(--w95-bg) !important;
@@ -1359,11 +1354,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
   /* Shared responsive/mobile-app.css shared geometry section owns title alignment and icon dimensions.
    * Pixel uses the exact same 26px artwork and no SVG glyph as laptop. */
 
-  & :is(
-    .widget-frame__icon,
-    .mobile-calendar-card__label > svg,
-    .mobile-career-card__heading > svg
-  ) {
+  & :is(.widget-frame__icon) {
     border: 0 !important;
     background: transparent !important;
 
@@ -1374,27 +1365,33 @@ html[data-theme="pixel-desk"] .app-shell-main {
   /* Laptop Pixel headers use the bundled Win95 artwork at 26px. Use that same
      asset in every mobile widget title, including standalone cards. */
   & :is(
-    .today-focus-widget, .today-widget, .alert-center-widget,
-    .calendar-widget-card, .career-widget, .daily-journal-widget,
-    .memo-widget, .study-widget, .timer-widget, .money-widget,
-    .habit-tracker-widget, .mood-widget, .mobile-calendar-card,
-    .mobile-career-card
+    .today-focus-widget,
+    .alert-center-widget,
+    .calendar-widget-card,
+    .career-widget,
+    .daily-journal-widget,
+    .memo-widget,
+    .study-widget,
+    .timer-widget,
+    .money-widget,
+    .habit-tracker-widget,
+    .mood-widget
   ) .widget-frame__icon {
     background-repeat: no-repeat !important;
     background-position: center !important;
     background-size: 26px 26px !important;
   }
 
-  & :is(.today-focus-widget, .today-widget) .widget-frame__icon {
+  & :is(.today-focus-widget) .widget-frame__icon {
     background-image: url("/pixel-icons/today.png") !important;
   }
   & .alert-center-widget .widget-frame__icon {
     background-image: url("/pixel-icons/alerts.png") !important;
   }
-  & :is(.calendar-widget-card, .mobile-calendar-card) .widget-frame__icon {
+  & :is(.calendar-widget-card) .widget-frame__icon {
     background-image: url("/pixel-icons/calendar.png") !important;
   }
-  & :is(.career-widget, .mobile-career-card) .widget-frame__icon {
+  & :is(.career-widget) .widget-frame__icon {
     background-image: url("/pixel-icons/career.png") !important;
   }
   & :is(.daily-journal-widget, .memo-widget) .widget-frame__icon {
@@ -1416,23 +1413,24 @@ html[data-theme="pixel-desk"] .app-shell-main {
     background-image: url("/pixel-icons/mood.png") !important;
   }
   & :is(
-    .today-focus-widget, .today-widget, .alert-center-widget,
-    .calendar-widget-card, .career-widget, .daily-journal-widget,
-    .memo-widget, .study-widget, .timer-widget, .money-widget,
-    .habit-tracker-widget, .mood-widget, .mobile-calendar-card,
-    .mobile-career-card
+    .today-focus-widget,
+    .alert-center-widget,
+    .calendar-widget-card,
+    .career-widget,
+    .daily-journal-widget,
+    .memo-widget,
+    .study-widget,
+    .timer-widget,
+    .money-widget,
+    .habit-tracker-widget,
+    .mood-widget
   ) .widget-frame__icon > svg {
     display: none !important;
   }
 
   /* 모든 제목 글씨 12px, 흰색 */
 
-  & :is(
-    .widget-frame__title,
-    .mobile-calendar-card__label,
-    .mobile-career-card__heading,
-    .mobile-career-card__heading strong
-  ) {
+  & :is(.widget-frame__title) {
     color: #ffffff !important;
   }
 
@@ -1453,11 +1451,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
    * 기존 버튼의 onClick 기능은 유지한다.
    * ========================================================= */
 
-  & :is(
-    .widget-frame__actions button,
-    .mobile-calendar-card__open,
-    .mobile-career-card__open
-  ) {
+  & :is(.widget-frame__actions button) {
     border: var(--w95-bevel-width) solid !important;
     border-color:
       var(--w95-light)
@@ -1587,8 +1581,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
    * ========================================================= */
 
   & :is(
-    .mobile-calendar-week-day,
-    .mobile-career-card__add,
     .money-pill,
     .money-section-tab,
     .timer-widget-mode-button,
@@ -1614,7 +1606,6 @@ html[data-theme="pixel-desk"] .app-shell-main {
   /* 선택된 상태는 남색 음각 버튼 */
 
   & :is(
-    .mobile-calendar-week-day.is-selected,
     .money-pill.is-active,
     .money-section-tab.is-active,
     .timer-widget-mode-button.is-active
@@ -1828,20 +1819,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
     box-shadow: var(--w95-shadow-raised) !important;
   }
 
-  & .mobile-widget-slot :is(
-    .study10-summary-card, .study10-timer, .study10-panel,
-    .study10-task-row, .study10-slot, .study10-empty,
-    .mobile-calendar-card__summary, .mobile-career-metrics > div,
-    .mobile-career-next, .mobile-career-row, .mobile-career-status,
-    .journal-summary-card, .journal-score-inline, .journal-section,
-    .journal-task-item, .journal-clip-item, .journal-library-item,
-    .journal-empty-box, .memo-note-item, .alert-center-item,
-    .money-summary-panel, .money-budget-panel, .money-visual-panel,
-    .money-recent-panel, .money-detail-card,
-    .today-focus-hero, .today-focus-section, .today-focus-ring,
-    .today-focus-block, .today-focus-task, .today-focus-mini-item,
-    .today-focus-career-item, .today-focus-memo, .today-focus-alert
-  ) {
+  & .mobile-widget-slot :is(.study10-summary-card, .study10-timer, .study10-panel, .study10-task-row, .study10-slot, .study10-empty, .journal-summary-card, .journal-score-inline, .journal-section, .journal-task-item, .journal-clip-item, .journal-library-item, .journal-empty-box, .memo-note-item, .alert-center-item, .money-detail-card, .today-focus-hero, .today-focus-section, .today-focus-task, .today-focus-mini-item, .today-focus-career-item, .today-focus-memo, .today-focus-alert) {
     border: var(--w95-flat-width) solid var(--w95-shadow) !important;
     box-shadow: none !important;
   }
@@ -1945,9 +1923,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
   html.theme-pixel, body.theme-pixel
 ) :is(.mobile-layout, .app-shell-surface) :is(
   .mobile-widget-slot .glass-card,
-  .glass-card,
-  .mobile-calendar-card,
-  .mobile-career-card
+  .glass-card
 ) {
   background-color: var(--w95-face);
   background-image: none;
@@ -1961,26 +1937,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
   html.theme-pixel-desk, body.theme-pixel-desk,
   html.pixel-desk, body.pixel-desk,
   html.theme-pixel, body.theme-pixel
-) :is(.mobile-layout, .app-shell-surface) :is(
-  .today-focus-hero, .today-focus-section,
-  .today-focus-block, .today-focus-task, .today-focus-mini-item,
-  .today-focus-career-item, .today-focus-memo, .today-focus-alert,
-  .alert-center-item, .alert-item, .alert-summary-card,
-  .calendar-event-item, .calendar-event-card, .calendar-mini-card,
-  .calendar-month-day-cell, .calendar-event-card,
-  .career-summary-card, .career-card, .career-list-item,
-  .mobile-career-row, .mobile-career-next, .mobile-career-metrics > div,
-  .journal-summary-card, .journal-score-inline, .journal-section,
-  .journal-task-item, .journal-clip-item, .journal-library-item,
-  .money-summary-panel, .money-budget-panel, .money-visual-panel,
-  .money-recent-panel, .money-detail-card, .money-transaction-row,
-  .memo-list-panel, .memo-note-item, .memo-workspace,
-  .mood-row, .study-card, .study-overview-panel, .study-input-panel,
-  .study-goal-panel, .study-week-panel, .study-task-panel,
-  .study-record-list-panel, .study10-summary-card, .study10-timer,
-  .study10-panel, .study10-task-row, .study10-subject-total,
-  .study10-empty, .timer-widget-main-card
-) {
+) :is(.mobile-layout, .app-shell-surface) :is(.today-focus-hero, .today-focus-section, .today-focus-task, .today-focus-mini-item, .today-focus-career-item, .today-focus-memo, .today-focus-alert, .alert-center-item, .alert-item, .alert-summary-card, .calendar-event-item, .calendar-month-day-cell, .career-summary-card, .career-card, .career-list-item, .journal-summary-card, .journal-score-inline, .journal-section, .journal-task-item, .journal-clip-item, .journal-library-item, .money-detail-card, .money-transaction-row, .memo-list-panel, .memo-note-item, .memo-workspace, .mood-row, .study10-summary-card, .study10-timer, .study10-panel, .study10-task-row, .study10-subject-total, .study10-empty, .timer-widget-main-card) {
   border: 1px solid var(--w95-inner-line) !important;
   background: var(--w95-inner-face) !important;
   background-image: none !important;
@@ -1995,11 +1952,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
   html.theme-pixel-desk, body.theme-pixel-desk,
   html.pixel-desk, body.pixel-desk,
   html.theme-pixel, body.theme-pixel
-) :is(.mobile-layout, .app-shell-surface) :is(
-  button:not(.mobile-career-row__main):not(.today-focus-memo),
-  [role="button"]:not(.mobile-career-row__main):not(.today-focus-memo), .glass-button, .career-icon-button,
-  .settings-theme-card, .mobile-career-status-rail button
-) {
+) :is(.mobile-layout, .app-shell-surface) :is(button:not(.mobile-career-row__main):not(.today-focus-memo), [role="button"]:not(.mobile-career-row__main):not(.today-focus-memo), .glass-button, .career-icon-button, .settings-theme-card) {
   border: 0;
   background-color: var(--w95-face);
   box-shadow: var(--w95-shadow-raised);
@@ -2026,10 +1979,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
   html.theme-pixel-desk, body.theme-pixel-desk,
   html.pixel-desk, body.pixel-desk,
   html.theme-pixel, body.theme-pixel
-) :is(.mobile-layout, .app-shell-surface) :is(
-  button:not(.mobile-career-row__main), [role="button"]:not(.mobile-career-row__main), .glass-button, .career-icon-button,
-  .settings-theme-card, .mobile-career-status-rail button
-):is(:active, .is-active, [aria-pressed="true"], [aria-selected="true"]) {
+) :is(.mobile-layout, .app-shell-surface) :is(button:not(.mobile-career-row__main), [role="button"]:not(.mobile-career-row__main), .glass-button, .career-icon-button, .settings-theme-card):is(:active, .is-active, [aria-pressed="true"], [aria-selected="true"]) {
   box-shadow: var(--w95-shadow-pressed);
 }
 
@@ -2054,10 +2004,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
   html.theme-pixel-desk, body.theme-pixel-desk,
   html.pixel-desk, body.pixel-desk,
   html.theme-pixel, body.theme-pixel
-) :is(.mobile-layout, .app-shell-surface) :is(
-  .widget-frame__header, .mobile-calendar-card__header,
-  .mobile-career-card__header
-) {
+) :is(.mobile-layout, .app-shell-surface) :is(.widget-frame__header) {
   background: var(--w95-navy);
   color: var(--w95-white);
   border: 0;
@@ -2071,7 +2018,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
   html.pixel-desk, body.pixel-desk,
   html.theme-pixel, body.theme-pixel
 ) :is(.mobile-layout, .app-shell-surface)
-  :is(.widget-frame__header, .mobile-calendar-card__header, .mobile-career-card__header)
+  :is(.widget-frame__header)
   button,
 :is(
   html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
@@ -2079,7 +2026,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
   html.pixel-desk, body.pixel-desk,
   html.theme-pixel, body.theme-pixel
 ) :is(.mobile-layout, .app-shell-surface)
-  :is(.widget-frame__header, .mobile-calendar-card__header, .mobile-career-card__header)
+  :is(.widget-frame__header)
   button svg {
   color: var(--w95-black) !important;
 }

@@ -15,7 +15,7 @@
   html.theme-glass-dark, body.theme-glass-dark,
   html[data-theme="aurora"], body[data-theme="aurora"],
   html.theme-aurora, body.theme-aurora
-) :is(.glass-card, .career-widget, .mobile-career-card, .mobile-calendar-card) {
+) :is(.glass-card, .career-widget) {
   background: var(--gd-surface-bg, rgb(255 255 255 / 0.16)) !important;
   backdrop-filter: var(--gd-surface-filter, blur(28px) saturate(160%)) !important;
   -webkit-backdrop-filter: var(--gd-surface-filter, blur(28px) saturate(160%)) !important;
@@ -36,7 +36,7 @@
     html.theme-glass-dark, body.theme-glass-dark,
     html[data-theme="aurora"], body[data-theme="aurora"],
     html.theme-aurora, body.theme-aurora
-  ) :is(.glass-card, .career-widget, .mobile-career-card, .mobile-calendar-card) {
+  ) :is(.glass-card, .career-widget) {
     background: var(--gd-surface-bg, rgb(255 255 255 / 0.16)) !important;
     backdrop-filter: var(--gd-surface-filter, blur(28px) saturate(160%)) !important;
   }

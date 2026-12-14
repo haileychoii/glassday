@@ -1255,7 +1255,7 @@ body:has(.mobile-layout) .tab-action-toast {
   }
 
   .mobile-layout
-    :is(.today-focus-main h2, .today-focus-hero h2, .today-focus-block h3) {
+    :is(.today-focus-main h2, .today-focus-hero h2) {
     font-size: clamp(15px, 4.6vw, 21px);
     line-height: 1.2;
   }
@@ -3019,7 +3019,7 @@ body:has(.mobile-layout)
     .mobile-layout [data-widget-id="timer"],
     body:has(.mobile-layout) .timer-floating-window
   ) .timer-widget-layout:not(.is-settings-visible)
-    :is(.timer-widget-duration-label, .timer-widget-remaining-label) {
+    :is(.timer-widget-duration-label) {
     font-size: var(--gd-widget-text-meta) !important;
     line-height: 1.2 !important;
   }
@@ -3642,11 +3642,7 @@ body:has(.mobile-layout)
   /* 3. WIDGET CONTAINERS — 같은 GlassCard 외곽을 모바일 폭에 맞춰 배치.
    * MobileDashboard → WidgetSlot → widget-instance-root → GlassCard
    */
-  & :is(
-    .mobile-widget-slot .glass-card,
-    .mobile-calendar-card,
-    .mobile-career-card
-  ) {
+  & :is(.mobile-widget-slot .glass-card) {
     min-width: 0;
     clip-path: none !important;
     overflow: hidden !important;
@@ -3655,16 +3651,11 @@ body:has(.mobile-layout)
   /* Shared title background and frame color are owned by
      themes/app/widget-header.css; this layer only styles Mac-specific icons. */
   /* Widget geometry and type scale are owned by widget-frame/mobile-widget-frame.css. */
-  & :is(.widget-frame__title, .mobile-calendar-card__label,
-    .mobile-career-card__heading, .mobile-career-card__heading strong) {
+  & :is(.widget-frame__title) {
     font-weight: 700 !important;
   }
   /* 5. Native iOS actions — toolbar 버튼은 얇은 무채색 배경, 텍스트 액션은 파란색. */
-  & :is(
-    .widget-frame__actions button,
-    .mobile-calendar-card__open,
-    .mobile-career-card__open
-  ) {
+  & :is(.widget-frame__actions button) {
     font-weight: 650 !important;
   }
   & .widget-frame__body { min-width: 0; }
@@ -4062,18 +4053,11 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
 ) .mobile-layout :is(
   .today-focus-hero,
   .today-focus-section,
-  .today-focus-block,
   .calendar-event-item,
-  .calendar-event-card,
-  .calendar-mini-card,
   .career-list-item,
   .memo-note-item,
   .alert-item,
   .journal-section,
-  .study-card,
-  .mobile-calendar-card__summary,
-  .mobile-career-metrics > div,
-  .mobile-career-next,
   .timer-widget-main-card,
   .timer-widget-settings-card
 ) {
@@ -4097,18 +4081,11 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
 ) .mobile-layout :is(
   .today-focus-hero,
   .today-focus-section,
-  .today-focus-block,
   .calendar-event-item,
-  .calendar-event-card,
-  .calendar-mini-card,
   .career-list-item,
   .memo-note-item,
   .alert-item,
   .journal-section,
-  .study-card,
-  .mobile-calendar-card__summary,
-  .mobile-career-metrics > div,
-  .mobile-career-next,
   .timer-widget-main-card,
   .timer-widget-settings-card
 ) {
@@ -4327,11 +4304,7 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
   [data-theme="glass-light"], .theme-glass-light,
   [data-theme="glass-dark"], .theme-glass-dark,
   [data-theme="aurora"], .theme-aurora
-) .mobile-layout :is(
-  .mobile-widget-slot .glass-card,
-  .mobile-calendar-card,
-  .mobile-career-card
-) {
+) .mobile-layout :is(.mobile-widget-slot .glass-card) {
   backdrop-filter: var(--gd-surface-filter, blur(28px) saturate(160%)) !important;
   -webkit-backdrop-filter: var(--gd-surface-filter, blur(28px) saturate(160%)) !important;
 }

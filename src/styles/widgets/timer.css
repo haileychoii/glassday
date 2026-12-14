@@ -191,7 +191,7 @@
   }
 
   .timer-widget-layout:not(.is-settings-visible)
-    :is(.timer-widget-duration-label, .timer-widget-remaining-label) {
+    :is(.timer-widget-duration-label) {
     font-size: var(--gd-widget-text-meta);
     line-height: 1.2;
   }

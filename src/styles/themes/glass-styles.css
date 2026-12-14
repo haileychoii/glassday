@@ -157,18 +157,11 @@
   .widget-frame,
   .today-focus-hero,
   .today-focus-section,
-  .today-focus-block,
   .calendar-event-item,
-  .calendar-event-card,
-  .calendar-mini-card,
   .career-list-item,
   .memo-note-item,
   .alert-item,
   .journal-section,
-  .study-card,
-  .mobile-calendar-card__summary,
-  .mobile-career-metrics > div,
-  .mobile-career-next,
   .timer-widget-main-card,
   .timer-widget-settings-card
 ):not(#gd-glass-hair) {

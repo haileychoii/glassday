@@ -76,7 +76,6 @@
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   :is(.app-shell-surface, .mobile-layout) :is(
     .dashboard-grid-item > .glass-card,
-    /* 틀을 감싸는 .widget-instance-root 도 overflow: hidden 으로 모서리를 자르므로 같은 반지름. */
     .widget-instance-root,
     .dashboard-grid-item > .career-widget,
     .dashboard-grid-item > .widget-instance-root > .glass-card,
@@ -85,9 +84,7 @@
     .dashboard-grid-item > .daily-journal-widget,
     .dashboard-grid-item > .timer-widget,
     .mobile-widget-slot > .glass-card,
-    .mobile-widget-slot > .widget-instance-root > .glass-card,
-    .mobile-calendar-card,
-    .mobile-career-card
+    .mobile-widget-slot > .widget-instance-root > .glass-card
   ) {
   border-radius: var(--gd-radius-widget);
 }
@@ -124,8 +121,13 @@
    families cover current and future widgets without per-widget radius rules. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   :is(
-    .dashboard-grid-item, .mobile-widget-slot, .floating-window, .career-floating-window, .mobile-calendar-card,
-    .mobile-career-card, .settings-modal-window, .settings-panel, .calendar-full-view-layer,
+    .dashboard-grid-item,
+    .mobile-widget-slot,
+    .floating-window,
+    .career-floating-window,
+    .settings-modal-window,
+    .settings-panel,
+    .calendar-full-view-layer,
     .money-full-view-layer
   )
   :is(
@@ -188,8 +190,13 @@
    navigation, segmented view selector, Edit, and event editor fields. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   :is(
-    .dashboard-grid-item, .mobile-widget-slot, .floating-window, .career-floating-window, .mobile-calendar-card,
-    .mobile-career-card, .settings-modal-window, .settings-panel, .calendar-full-view-layer,
+    .dashboard-grid-item,
+    .mobile-widget-slot,
+    .floating-window,
+    .career-floating-window,
+    .settings-modal-window,
+    .settings-panel,
+    .calendar-full-view-layer,
     .money-full-view-layer
   )
   :is(button, input, textarea, select, [role="button"], .glass-button,
@@ -209,10 +216,7 @@
 /* Preserve intentional silhouettes (chips and circular indicators) through
    common shape tokens rather than individual widget declarations. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-  :is(
-    .dashboard-grid-item, .mobile-widget-slot, .floating-window, .career-floating-window, .mobile-calendar-card,
-    .mobile-career-card, .settings-modal-window, .settings-panel, .calendar-full-view-layer
-  )
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window, .career-floating-window, .settings-modal-window, .settings-panel, .calendar-full-view-layer)
   :is(
     [class$="-badge"], [class*="-badge "], [class$="__badge"], [class*="__badge "],
     [class$="-chip"], [class*="-chip "], [class$="__chip"], [class*="__chip "],
@@ -223,10 +227,7 @@
 }
 
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-  :is(
-    .dashboard-grid-item, .mobile-widget-slot, .floating-window, .career-floating-window, .mobile-calendar-card,
-    .mobile-career-card, .settings-modal-window, .settings-panel
-  )
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window, .career-floating-window, .settings-modal-window, .settings-panel)
   :is(
     [class$="-avatar"], [class*="-avatar "], [class$="__avatar"], [class*="__avatar "],
     [class$="-dot"], [class*="-dot "], [class$="__dot"], [class*="__dot "],
@@ -267,17 +268,14 @@
 /* Shell actions sit outside widget slots and need their own shape contract.
    Pixel Desk consumes the same tokens with zero radius. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-  .mobile-layout :is(.mobile-header-actions button, .mobile-navigation-action,
-    .mobile-navigation-capture, .mobile-navigation-item) {
+  .mobile-layout :is(.mobile-header-actions button, .mobile-navigation-action, .mobile-navigation-item) {
   border-radius: var(--gd-radius-card) !important;
 }
 
 /* The primary Add action and Money's square header actions need a visibly
    softer corner than ordinary controls. Pixel Desk resolves this token to 0. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
-  :is(.mobile-layout .mobile-navigation-action,
-    .mobile-layout .money-widget .money-widget-actions > button,
-    .dashboard-grid-item .money-widget .money-widget-actions > button) {
+  :is(.mobile-layout .mobile-navigation-action) {
   border-radius: var(--gd-radius-app) !important;
 }
 

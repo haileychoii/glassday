@@ -345,10 +345,7 @@ body:has(.mobile-layout) .settings-section-tab {
   line-height: 1.3 !important;
 }
 
-.mobile-layout .mobile-widget-slot[data-widget-id] :is(
-  .widget-frame__actions button,
-  .mobile-career-card__open,
-  .mobile-calendar-card__open) {
+.mobile-layout .mobile-widget-slot[data-widget-id] :is(.widget-frame__actions button) {
   min-width: var(--mobile-widget-action-size) !important;
   min-height: var(--mobile-widget-action-size) !important;
   height: var(--mobile-widget-action-size) !important;
@@ -465,11 +462,7 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="memo
   [data-theme="glass-light"], .theme-glass-light,
   [data-theme="glass-dark"], .theme-glass-dark,
   [data-theme="aurora"], .theme-aurora
-) .mobile-layout :is(
-  .mobile-widget-slot .glass-card,
-  .mobile-calendar-card,
-  .mobile-career-card
-) {
+) .mobile-layout :is(.mobile-widget-slot .glass-card) {
   color: hsl(var(--foreground) / 0.92) !important;
   border: 1px solid var(--gd-surface-border) !important;
   background: var(--gd-surface-bg) !important;
@@ -488,13 +481,7 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="memo
   [data-theme="glass-light"], .theme-glass-light,
   [data-theme="glass-dark"], .theme-glass-dark,
   [data-theme="aurora"], .theme-aurora
-) .mobile-layout .mobile-widget-slot[data-widget-id="money"] :is(
-  .money-summary-panel,
-  .money-budget-panel,
-  .money-visual-panel,
-  .money-recent-panel,
-  .money-detail-card
-) {
+) .mobile-layout .mobile-widget-slot[data-widget-id="money"] :is(.money-detail-card) {
   background: var(--gd-inner-bg) !important;
   border-color: var(--gd-inner-border) !important;
   box-shadow: var(--gd-widget-panel-shadow) !important;
@@ -542,7 +529,7 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id]
  * gaps so each title row gets the same vertical padding and center line.
  * 모바일 위젯 안에서 한 단계 더 감싸진 헤더도 같은 높이와 세로 기준선을 씁니다. */
 body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id]
-  :is(.widget-frame__header, .mobile-career-card__header, .mobile-calendar-card__header) {
+  :is(.widget-frame__header) {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
