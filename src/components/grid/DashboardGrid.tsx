@@ -229,7 +229,7 @@ const FOCUSED_WIDGETS_BY_TAB: Record<
 
   career: ["career", "calendar"],
 
-  study: ["study", "timer", "calendar"],
+  study: ["study", "timer"],
 
   memo: ["memo", "journal"],
 

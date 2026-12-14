@@ -27,6 +27,13 @@
  * - Theme/font/storage key와 Supabase schema는 이 UI의 visual 변경과 별도 contract다.
  * ============================================================
  */
+import {
+  clearCustomWallpaper,
+  getCustomWallpaper,
+  isWallpaperTheme,
+  setCustomWallpaper,
+  type WallpaperTheme,
+} from "../../lib/customWallpaper";
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 import { createPortal } from "react-dom";
@@ -120,6 +127,69 @@ const SETTINGS_TABS: {
 ];
 
 const SETTINGS_WINDOW_POSITION_STORAGE_KEY = "glassday.settingsWindow.position.v1";
+
+const WallpaperSetting = ({ theme }: { theme: WallpaperTheme }) => {
+  const [preview, setPreview] = useState<string | null>(() => getCustomWallpaper(theme));
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setPreview(getCustomWallpaper(theme));
+    setError(null);
+  }, [theme]);
+
+  return (
+    <div className="settings-toggle-row settings-wallpaper-row">
+      <div>
+        <strong>Background</strong>
+        <span>
+          {theme === "glass-light" ? "Glass Light" : "Glass Dark"} 배경 이미지를 직접 고를 수 있어요.
+          {error ? ` ${error}` : ""}
+        </span>
+      </div>
+      <div className="settings-toggle-group" role="group">
+        {preview && (
+          <span
+            className="settings-wallpaper-thumb"
+            style={{ backgroundImage: `url("${preview}")` }}
+            aria-hidden="true"
+          />
+        )}
+        <label className="settings-toggle-button">
+          Choose image
+          <input
+            type="file"
+            accept="image/*"
+            hidden
+            onChange={async (event) => {
+              const file = event.target.files?.[0];
+              event.target.value = "";
+              if (!file) return;
+              try {
+                await setCustomWallpaper(theme, file);
+                setPreview(getCustomWallpaper(theme));
+                setError(null);
+              } catch {
+                setError("저장하지 못했어요(이미지가 너무 크거나 읽을 수 없음).");
+              }
+            }}
+          />
+        </label>
+        {preview && (
+          <button
+            type="button"
+            className="settings-toggle-button"
+            onClick={() => {
+              clearCustomWallpaper(theme);
+              setPreview(null);
+            }}
+          >
+            Default
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};
 
 const renderThemePreview = (themeId: ThemeId) => (
   <span
@@ -813,6 +883,8 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
               )}
               <span>Display</span>
             </div>
+
+            {isWallpaperTheme(theme) && <WallpaperSetting theme={theme} />}
 
             <div className="settings-toggle-row">
               <div>
