@@ -85,7 +85,7 @@ export const saveMobileTabLabelsVisibility = (visible: boolean) => {
  * Glass 재질 선택 (Glass-light / Glass-dark 테마 전용)
  * ------------------------------------------------------------
  * 사용자가 보낸 비교 이미지의 세 가지 유리 방식:
- *   - frosted : 서리 유리. 배경이 중간 정도로 흐리고 옅은 흰빛이 낀다 (기본값).
+ *   - frosted : 우유빛 서리 유리. 배경이 크게 흐리고 흰빛이 두껍게 낀다 (기본값).
  *   - clear   : iOS 투명 유리. 거의 흐리지 않아 뒤가 또렷이 비치고, 가장자리 빛만 강하다.
  *   - blur    : One UI 흐림. 아주 크게 흐려 색만 남고, 흰빛 없이 배경 색 그대로.
  * 적용: <html>/<body> 의 data-glass-style 속성.
@@ -96,7 +96,7 @@ export const saveMobileTabLabelsVisibility = (visible: boolean) => {
 export type GlassStyle = "frosted" | "clear" | "blur";
 export const GLASS_STYLE_STORAGE_KEY = "glassday.ui.glassStyle.v1";
 export const glassStyleOptions: { id: GlassStyle; label: string; hint: string }[] = [
-  { id: "frosted", label: "Frosted", hint: "Soft frosted glass" },
+  { id: "frosted", label: "Frosted", hint: "Milky frosted glass" },
   { id: "clear", label: "Clear", hint: "See-through, like iOS" },
   { id: "blur", label: "Blur", hint: "Heavy blur, like One UI" },
 ];
