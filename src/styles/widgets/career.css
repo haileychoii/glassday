@@ -10,7 +10,7 @@
    함께 보는 파일
      - 색·배경·테두리: src/styles/themes/widgets/career.css  ← 섹션 이름이 이 파일과 같다
      - 화면을 그리는 컴포넌트: src/components/widgets/CareerWidget.tsx
-     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-frame.css
+     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-size-and-spacing.css
      - 글자 크기 단계(--gd-widget-text-*) / 간격(--gd-sp-*): src/styles/foundation/layout-tokens.css,
        src/styles/foundation/design-tokens.css
 
@@ -58,12 +58,10 @@
    * Its direct children are `.career-widget-header` and `.career-widget__body`.
    * The root intentionally has no padding: outer card spacing is zero, while
    * header/body insets come from the shared Widget Frame rules in
-   * widget-frame/widget-frame.css. This token is only the vertical gap among Career's
+   * widget-frame/widget-size-and-spacing.css. This token is only the vertical gap among Career's
    * summary, filter rail, and list/board inside `.career-widget__body`.
    */
   --career-layout-gap: 4px;
-  height: 100%;
-  min-height: 0;
   /* This widget's default density is intentionally driven by the shared
      spacing tokens so you can tighten or loosen it without hunting through
      dozens of one-off numbers later. */
@@ -403,7 +401,7 @@ html body .mobile-layout .career-status-select {
   min-height: 0;
   align-self: start;
   /* 줄 안쪽 여백: 위아래 8px, 좌우 12px 고정(전에는 화면 폭 따라 최대 16px까지 커져 줄이 길어졌다).
-     줄 안 제목 줄 ↔ 상태·링크 줄 간격은 4px. 모바일(responsive/mobile-app.css)도 같은 값이다. */
+     줄 안 제목 줄 ↔ 상태·링크 줄 간격은 4px. 모바일(responsive/mobile-app-shell.css)도 같은 값이다. */
   padding: var(--gd-sp-2) var(--gd-sp-3);
   display: grid;
   gap: var(--gd-sp-1);
@@ -1386,7 +1384,7 @@ html body .mobile-layout .career-status-select {
    앞으로 옮기면 화면이 달라질 수 있다. */
 
 @container career-widget (max-width: 860px) {
-  /* 위젯 바깥 여백은 공통 프레임(widget-frame/widget-frame.css / widget-frame/mobile-widget-frame.css) 담당이라
+  /* 위젯 바깥 여백은 공통 프레임(widget-frame/widget-size-and-spacing.css / widget-frame/widget-size-mobile.css) 담당이라
      여기서 .career-widget padding을 바꾸던 규칙은 지웠다(컨테이너 자신에는 @container가 적용되지 않아 원래도 무효). */
 
   .career-summary-grid {
@@ -2657,7 +2655,7 @@ body.theme-pixel-desk .career-cover-question-input {
    앞으로 옮기면 화면이 달라질 수 있다. */
 
 @media (max-width: 370px) {
-  /* 좁은 화면의 위젯 바깥 여백도 공통 프레임 담당(widget-frame/mobile-widget-frame.css). 원래 규칙은 프레임 규칙에 밀려 적용되지 않았다. */
+  /* 좁은 화면의 위젯 바깥 여백도 공통 프레임 담당(widget-frame/widget-size-mobile.css). 원래 규칙은 프레임 규칙에 밀려 적용되지 않았다. */
 
   .career-summary-card {
     min-height: 54px !important;
@@ -2895,7 +2893,7 @@ body.theme-pixel-desk .career-cover-question-input {
     min-height: 0 !important;
     /* 4pt 격자: 예전 clamp(6px, 2cqw, 10px) 는 7.12px 같은 값이 나와 8px 로 고정.
        모서리: 칸(16px) 안의 카드는 한 단계 작은 12px 라 겹친 둥글기가 자연스럽다.
-       토큰은 widget-frame/corner-radius.css — Pixel Desk 는 거기서 0 이 되어 각진 채 유지. */
+       토큰은 widget-frame/widget-corner-radius.css — Pixel Desk 는 거기서 0 이 되어 각진 채 유지. */
     padding: var(--gd-sp-2) !important;
     gap: var(--gd-widget-gap-tight) !important;
     border-radius: var(--gd-radius-card) !important;
@@ -3041,7 +3039,7 @@ body.theme-pixel-desk .career-cover-question-input {
 
 /* ------------------------------------------------------------
    Career 목록 행 상태 선택칸(.career-status-control)과 공고 링크 — 크기·배치
-   (예전에는 widget-frame/corner-radius.css 에 섞여 있었다. 모서리 값만 그 파일에 남겼다.)
+   (예전에는 widget-frame/widget-corner-radius.css 에 섞여 있었다. 모서리 값만 그 파일에 남겼다.)
    ------------------------------------------------------------ */
 
 /* Render the status label separately so mobile browsers cannot enlarge the
@@ -3172,7 +3170,7 @@ body.theme-pixel-desk .career-cover-question-input {
    24px 에서 2px 더 줄였다. 22px 는 4pt 격자 밖이지만 "아주 조금"이라는 요청이라
    20px(한 칸)까지 내리지 않았다 — 휴대폰 글자 확대 설정(약 130%)에서 글자가 약 15px 로
    커져도 22px 상자 안에 들어간다. 글자 크기(meta 12 / caption 11)는 그대로.
-   누름 영역 44pt 는 responsive/mobile-ios-hig.css 의 ::after 가 따로 지킨다.
+   누름 영역 44pt 는 responsive/mobile-apple-hig-rules.css 의 ::after 가 따로 지킨다.
    데스크톱·노트북은 그대로 28px. 선택자 특정도는 위 기본 규칙(.career-widget .career-list-meta > …)보다
    .mobile-layout 하나만큼 높다. */
 .mobile-layout .career-widget .career-list-meta > .career-status-control,

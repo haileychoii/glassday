@@ -11,7 +11,7 @@
    규칙
      - 테마 파일(themes/*.css)은 여기 있는 크기를 바꾸지 않는다. 색·재질만 바꾼다.
        예외는 두 가지뿐이다: Pixel Desk 의 12px 글자(비트맵 글꼴, design-tokens.css
-       맨 아래)와 Pixel Desk 의 모서리 0 (widget-frame/corner-radius.css).
+       맨 아래)와 Pixel Desk 의 모서리 0 (widget-frame/widget-corner-radius.css).
      - 위젯 CSS(widgets/*.css)는 px 숫자 대신 아래 이름을 쓴다.
      - 값 하나에는 이름 하나만 있다. 다른 이름을 거쳐 가는 별칭 사슬을 만들지 않는다.
        (CSS 변수는 선언된 요소에서 한 번 계산되므로, 사슬 중간을 바꾸면
@@ -32,9 +32,9 @@
 
    함께 보는 파일
      - 4pt 간격 원본(--gd-sp-*), HIG 글자 크기(--gd-font-*), 강조 단계: foundation/design-tokens.css
-     - 이 값을 실제로 그리는 위젯 틀: widget-frame/widget-frame.css (데스크톱),
-       widget-frame/mobile-widget-frame.css (모바일)
-     - 모서리 둥글기: widget-frame/corner-radius.css
+     - 이 값을 실제로 그리는 위젯 틀: widget-frame/widget-size-and-spacing.css (데스크톱),
+       widget-frame/widget-size-mobile.css (모바일)
+     - 모서리 둥글기: widget-frame/widget-corner-radius.css
    ============================================================ */
 
 :root {
@@ -64,7 +64,7 @@
      │  ↕ pad-y                                                  │
      └───────────────────────────────────────────────────────────┘
      제목줄 최소 높이 = header-icon-size + header-pad-top + header-pad-bottom
-     (widget-frame.css 가 이 식으로 직접 계산한다)
+     (widget-size-and-spacing.css 가 이 식으로 직접 계산한다)
 
      이름                          기본값(데스크톱)        뜻
      --gd-widget-pad-x             16px                     카드 좌우 안쪽 여백 (제목줄·콘텐츠 공통)
@@ -234,7 +234,7 @@
   /* ==========================================================
      7. 모바일 위젯 틀 (Figma: Mobile / Widget Frame)
      ----------------------------------------------------------
-     widget-frame/mobile-widget-frame.css 가 이 값을 읽는다.
+     widget-frame/widget-size-mobile.css 가 이 값을 읽는다.
      이름                              값            뜻
      --gd-mobile-page-gutter           16px          화면 좌우 끝 ~ 위젯 카드
      --gd-mobile-widget-gap            8px           위젯 카드 사이
@@ -293,7 +293,7 @@
 /* 9-1. 노트북 모드 (.app-shell-surface.is-laptop)
    720×540 브라우저 미리보기와 Tauri/WinUI 창에서 쓰는 촘촘한 밀도.
    위젯 틀을 한 단계 작게 해서 본문이 더 많이 보이게 한다.
-   (이 모드에서 위젯 본문 버튼·입력칸을 줄이는 규칙은 widget-frame/laptop-density.css) */
+   (이 모드에서 위젯 본문 버튼·입력칸을 줄이는 규칙은 widget-frame/widget-size-compact-laptop.css) */
 .app-shell-surface.is-laptop {
   --gd-widget-pad-x: 8px;
   --gd-widget-pad-y: 8px;

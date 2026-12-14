@@ -39,25 +39,25 @@
      <위젯>.css            Today Focus, Calendar, Career, Memo, Money, Study, …
 
    widget-frame/   모든 위젯이 똑같이 쓰는 바깥 틀
-     widget-frame.css          데스크톱 위젯 틀: 제목줄·본문 여백, 제목 크기
-     mobile-widget-frame.css   모바일 위젯 틀: 간격, 제목줄, 터치 크기
-     mobile-widget-stacking.css 모바일에서 위젯을 한 줄로 쌓는 규칙
-     corner-radius.css         앱·위젯·카드·컨트롤의 모서리 둥글기 단계
-     laptop-density.css        Laptop 모드에서 틀을 촘촘하게 줄이는 값
+     widget-size-and-spacing.css          데스크톱 위젯 틀: 제목줄·본문 여백, 제목 크기
+     widget-size-mobile.css   모바일 위젯 틀: 간격, 제목줄, 터치 크기
+     widget-stacking-mobile.css 모바일에서 위젯을 한 줄로 쌓는 규칙
+     widget-corner-radius.css         앱·위젯·카드·컨트롤의 모서리 둥글기 단계
+     widget-size-compact-laptop.css        Laptop 모드에서 틀을 촘촘하게 줄이는 값
 
    responsive/     화면 크기에 따라 바뀌는 앱 구조
-     viewport-breakpoints.css  브라우저 폭에 따른 앱 셸 변화
-     mobile-app.css            모바일 앱 셸·하단 내비게이션·모바일 전용 위젯 화면
+     screen-size-breakpoints.css  브라우저 폭에 따른 앱 셸 변화
+     mobile-app-shell.css            모바일 앱 셸·하단 내비게이션·모바일 전용 위젯 화면
 
    fixes/          여러 화면에 걸친 마지막 보정 (새 규칙은 가능한 한 위 폴더에)
-     shared-layout-and-theme-fixes.css
+     late-fixes-layout-and-themes.css
 
    자주 찾는 것:
    - 위젯 카드 사이 간격 : src/components/grid/DashboardGrid.tsx 의 GRID_SETTINGS.gap
-   - 위젯 제목·여백       : foundation/layout-tokens.css → widget-frame/widget-frame.css
+   - 위젯 제목·여백       : foundation/layout-tokens.css → widget-frame/widget-size-and-spacing.css
    - 위젯 글자 크기 단계   : foundation/layout-tokens.css 의 --gd-widget-text-*
    - 위젯 색             : themes/widgets/<위젯>.css
-   - 모서리 둥글기        : widget-frame/corner-radius.css
+   - 모서리 둥글기        : widget-frame/widget-corner-radius.css
    ============================================================ */
 
 
@@ -92,11 +92,11 @@
 @import "./themes/pastel.css";
 @import "./themes/glass-light.css";
 @import "./themes/glass-dark.css";
-@import "./themes/glass-styles.css"; /* Glass 테마 유리 재질 3종 (Frosted / Clear / Blur), 두 Glass 테마 파일 뒤에 와야 이긴다 */
-@import "./themes/milky-frosted.css"; /* Glass Light 바탕 + 우유빛 재질, glass-styles.css 뒤 */
+@import "./themes/glass-materials-frosted-clear-blur.css"; /* Glass 테마 유리 재질 3종 (Frosted / Clear / Blur), 두 Glass 테마 파일 뒤에 와야 이긴다 */
+@import "./themes/milky-frosted.css"; /* Glass Light 바탕 + 우유빛 재질, glass-materials-frosted-clear-blur.css 뒤 */
 @import "./themes/aurora.css";
 @import "./themes/mac-core.css";
-@import "./themes/pixel.css";
+@import "./themes/pixel-desk.css";
 @import "./themes/retro.css";
 
 
@@ -146,17 +146,17 @@
 /* ============================================================
    06. 화면 크기별 구조와 공통 보정 (responsive, fixes)
    ============================================================ */
-@import "./responsive/viewport-breakpoints.css";
-@import "./fixes/shared-layout-and-theme-fixes.css";
+@import "./responsive/screen-size-breakpoints.css";
+@import "./fixes/late-fixes-layout-and-themes.css";
 
 
 /* ============================================================
-   07. 모바일 앱 (responsive/mobile-app.css)
+   07. 모바일 앱 (responsive/mobile-app-shell.css)
    모바일 전체 배치, 하단 내비게이션, 모바일 전용 위젯 화면
    ============================================================ */
-@import "./responsive/mobile-app.css";
-/* 모바일 iOS 공식 규격(누르는 영역 44pt, Inset Grouped 목록) — mobile-app.css 뒤에 와야 이긴다 */
-@import "./responsive/mobile-ios-hig.css";
+@import "./responsive/mobile-app-shell.css";
+/* 모바일 iOS 공식 규격(누르는 영역 44pt, Inset Grouped 목록) — mobile-app-shell.css 뒤에 와야 이긴다 */
+@import "./responsive/mobile-apple-hig-rules.css";
 
 
 /* ============================================================
@@ -178,23 +178,23 @@
    모든 위젯이 같은 틀을 쓰도록, 위젯 파일과 테마보다 뒤에서 덮는다.
    ============================================================ */
 /* 데스크톱 위젯 틀(제목줄·본문 여백·제목 크기) — 위젯 파일보다 뒤에 와야 통일된다 */
-@import "./widget-frame/widget-frame.css";
+@import "./widget-frame/widget-size-and-spacing.css";
 /* 모바일 위젯 틀(간격·제목줄·터치 크기) */
-@import "./widget-frame/mobile-widget-frame.css";
+@import "./widget-frame/widget-size-mobile.css";
 /* 전환 속도, 키보드 포커스, 동작 줄이기 */
 @import "./app/motion-and-focus.css";
-/* 위젯 제목줄의 색 (모양은 위 widget-frame.css, 색만 여기) */
+/* 위젯 제목줄의 색 (모양은 위 widget-size-and-spacing.css, 색만 여기) */
 @import "./themes/app/widget-header.css";
 /* 모바일에서 위젯을 한 줄로 쌓을 때 앞 위젯 내용이 겹치지 않게 하는 규칙 */
-@import "./widget-frame/mobile-widget-stacking.css";
+@import "./widget-frame/widget-stacking-mobile.css";
 /* 유리 테마의 blur — 앞 규칙들이 blur를 지우지 못하게 마지막에 다시 건다 */
-@import "./themes/app/glass-blur.css";
+@import "./themes/app/glass-blur-final-layer.css";
 /* 설정 창의 색 — 설정 창 배치(04번) 뒤에서 색만 덮는다 */
 @import "./themes/app/settings-dialog.css";
 /* Edit 모드 "위젯 추가" 목록의 색 — 배치(app/widget-picker.css) 뒤에서 색만 */
 @import "./themes/app/widget-picker.css";
 /* 모서리 둥글기 — 모든 테마·위젯이 이 단계를 따르도록 거의 마지막에 둔다.
    Pixel Desk만 모서리 0 (이 파일 안에서 처리) */
-@import "./widget-frame/corner-radius.css";
+@import "./widget-frame/widget-corner-radius.css";
 /* Laptop 모드의 촘촘한 틀 값 — 테마와 무관한 별도 층 */
-@import "./widget-frame/laptop-density.css";
+@import "./widget-frame/widget-size-compact-laptop.css";

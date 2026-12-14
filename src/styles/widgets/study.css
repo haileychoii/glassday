@@ -10,7 +10,7 @@
    함께 보는 파일
      - 색·배경·테두리: src/styles/themes/widgets/study.css  ← 섹션 이름이 이 파일과 같다
      - 화면을 그리는 컴포넌트: src/components/widgets/StudyWidget.tsx (상세 창: study/StudyDetailWindow.tsx)
-     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-frame.css
+     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-size-and-spacing.css
      - 글자 크기 단계(--gd-widget-text-*) / 간격(--gd-sp-*): src/styles/foundation/layout-tokens.css,
        src/styles/foundation/design-tokens.css
 
@@ -82,7 +82,6 @@
 
 .study-widget > .glass-card-body,
 .study-widget > .widget-frame__body {
-  min-height: 0;
   overflow: auto;
 }
 
@@ -428,7 +427,7 @@
 
 /* 과목 버튼은 색 선택기와 함께 .study10-subject-control 상자에 싸여 있다.
    예전에는 height: 100%로 상자를 채웠는데, 노트북 모드 공통 규칙
-   (widget-frame/laptop-density.css: 위젯 안 모든 button { height: auto !important })이
+   (widget-frame/widget-size-compact-laptop.css: 위젯 안 모든 button { height: auto !important })이
    이를 지워서 과목 버튼만 24px로 줄고 "+ Subject"/"Eraser"(상자 없이 격자에 바로 놓여
    줄 높이 37px로 늘어남)와 높이가 달라졌다.
    상자를 grid로 만들면 안의 버튼이 height 값과 상관없이 늘어나서(stretch) 모든 모드에서
@@ -1132,7 +1131,7 @@
 /* ============================================================
    모바일 과목 버튼: 이름 길이만큼 넓어지는 칩 줄바꿈 배치
    ------------------------------------------------------------
-   짝 파일: StudyWidget.tsx .study10-subject-tools / responsive/mobile-app.css(.mobile-layout)
+   짝 파일: StudyWidget.tsx .study10-subject-tools / responsive/mobile-app-shell.css(.mobile-layout)
    문제: 모바일 폭(약 340px)에서 4칸 같은 폭 격자는 칸이 76px 라, 왼쪽 색 막대 자리(24px)를
          빼면 "Econo…", "Actuari…", "+ Subj…" 처럼 이름이 잘렸다(실기기 피드백).
    해결: 같은 폭 격자 대신 flex 줄바꿈. 각 버튼은 자기 이름 길이 아래로는 줄어들지 않고
@@ -1239,4 +1238,21 @@
   height: var(--gd-control-height-sm) !important;
   min-height: var(--gd-control-height-sm) !important;
   margin: 0 !important;
+}
+
+/* Timeline heading: title on one line, range under it, never cut
+   타임라인 제목: 제목 한 줄 + 그 아래 시간 범위, 잘리지 않게 */
+.study10-timeline-panel .study10-panel-heading > div {
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.study10-timeline-panel .study10-panel-heading span,
+.study10-timeline-panel .study10-panel-heading small {
+  max-width: 100%;
+  overflow: visible;
+  white-space: nowrap;
+  text-overflow: clip;
 }

@@ -26,7 +26,7 @@ Figma Starter에서도 **Variable Collection과 Variable을 만들 수 있다.**
 
 | Figma 표시 이름       |        기준 크기 | 용도                                                                                                            | 코드 연결                                                                                  |
 | --------------------- | ---------------: | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `Compact Dashboard` |   `720 × 540` | 여러 위젯을 담는 원래 목표의 컴팩트 데스크톱 대시보드; 공통 위젯보다 글씨·컨트롤·간격을 한 단계 조밀하게 표시 | `AppShell` / `DashboardGrid`; layout key `laptop`; `widget-frame/laptop-density.css` |
+| `Compact Dashboard` |   `720 × 540` | 여러 위젯을 담는 원래 목표의 컴팩트 데스크톱 대시보드; 공통 위젯보다 글씨·컨트롤·간격을 한 단계 조밀하게 표시 | `AppShell` / `DashboardGrid`; layout key `laptop`; `widget-frame/widget-size-compact-laptop.css` |
 | `Wide Dashboard`    | `1440 × 1024` | 넓은 브라우저 화면에서 비교·편집                                                                               | `AppShell` / `DashboardGrid`                                                           |
 | `Mobile Dashboard`  |   `402 × 874` | iPhone 18 Pro / iPhone 17 크기의 세로 모바일 기준 화면                                                          | `MobileLayout` / `MobileDashboard`                                                     |
 
@@ -145,8 +145,8 @@ src/main.tsx
 WidgetRenderer.tsx → widget ID와 React 컴포넌트 연결
 WidgetSlot.tsx + widgetHostContext.ts → 화면 간 같은 위젯 인스턴스 이동
 GlassCard.tsx → 일반 위젯의 공통 Widget Frame
-foundation/layout-tokens.css + widget-frame/widget-frame.css → 공통 데스크톱 위젯 규격
-widget-frame/mobile-widget-frame.css → 모바일 전용 공통 간격/헤더 규격
+foundation/layout-tokens.css + widget-frame/widget-size-and-spacing.css → 공통 데스크톱 위젯 규격
+widget-frame/widget-size-mobile.css → 모바일 전용 공통 간격/헤더 규격
 themes/*.css + themes/widgets/*.css → 테마 표면/색/재질 및 일부 테마 예외
 styles/widgets/*.css → 각 위젯 내부 콘텐츠와 동작 상태
 ```
@@ -244,11 +244,11 @@ Figma 공식 안내: [Variables를 글꼴 속성에 적용](https://help.figma.c
 | Compact spacing | `space/compact/widget/row-gap` | `8` | `GRID_SETTINGS.laptop.widgetGap` / `DashboardGrid.tsx` | Compact 위젯 행 간격 |
 | Compact spacing | `space/compact/widget/column-gap` | `8` | `GRID_SETTINGS.laptop.columnGutter` / `DashboardGrid.tsx` | Compact 위젯 열 간격 |
 | Compact sizing | `size/compact/grid/row-height` | `40` | `GRID_SETTINGS.laptop.rowHeight` / `DashboardGrid.tsx` | Compact grid 한 행 높이 |
-| Compact spacing | `space/compact/widget/frame-inset-x` | `8` | `--gd-widget-shell-pad-x` / `widget-frame/laptop-density.css` | 위젯 body 좌우 inset |
-| Compact spacing | `space/compact/widget/header-pad-top` | `4` | `--gd-widget-header-pad-top` / `widget-frame/laptop-density.css` | 위젯 header 위쪽 |
-| Compact spacing | `space/compact/widget/header-pad-bottom` | `4` | `--gd-widget-header-pad-bottom` / `widget-frame/laptop-density.css` | 위젯 header 아래쪽 |
-| Compact spacing | `space/compact/widget/header-gap` | `6` | `--gd-widget-header-gap` / `widget-frame/laptop-density.css` | header icon과 제목 사이 |
-| Compact spacing | `space/compact/widget/copy-gap` | `2` | `--gd-widget-copy-gap` / `widget-frame/laptop-density.css` | 제목과 부제목 사이 |
+| Compact spacing | `space/compact/widget/frame-inset-x` | `8` | `--gd-widget-shell-pad-x` / `widget-frame/widget-size-compact-laptop.css` | 위젯 body 좌우 inset |
+| Compact spacing | `space/compact/widget/header-pad-top` | `4` | `--gd-widget-header-pad-top` / `widget-frame/widget-size-compact-laptop.css` | 위젯 header 위쪽 |
+| Compact spacing | `space/compact/widget/header-pad-bottom` | `4` | `--gd-widget-header-pad-bottom` / `widget-frame/widget-size-compact-laptop.css` | 위젯 header 아래쪽 |
+| Compact spacing | `space/compact/widget/header-gap` | `6` | `--gd-widget-header-gap` / `widget-frame/widget-size-compact-laptop.css` | header icon과 제목 사이 |
+| Compact spacing | `space/compact/widget/copy-gap` | `2` | `--gd-widget-copy-gap` / `widget-frame/widget-size-compact-laptop.css` | 제목과 부제목 사이 |
 | Wide spacing | `space/wide/widget/row-gap` | `12` | `--gd-widget-outer-gap` / `foundation/layout-tokens.css` | Wide 위젯 행 간격 |
 | Wide spacing | `space/wide/widget/column-gap` | `24` | `DashboardGrid.tsx` `columnGutter` fallback | Wide 위젯 열 간격, 1440px 기준 |
 | Wide spacing | `space/wide/widget/frame-inset-x` | `12.24` | `--gd-widget-desktop-pad-x` / `foundation/layout-tokens.css` | 위젯 body 좌우 inset, 1440px 기준 |
@@ -272,7 +272,7 @@ Figma 공식 안내: [Variables를 글꼴 속성에 적용](https://help.figma.c
 
 `clamp()` 수식은 CSS에서 반응형 값을 만드는 원본 설명이지 Figma 변수의 값이 아니다. 표에는 1440px/402px 기준으로 계산한 숫자 하나만 적었다. 다른 폭 시안은 그 폭에서 다시 계산해 별도 변수 이름(예: `space/wide-1024/widget/frame-inset-x`)으로 둔다. 변수는 Figma 시안 안의 값이며 CSS/React 코드를 자동으로 바꾸지는 않는다.
 
-Spacing primitive는 `--gd-space-*` 및 `--gd-ratio-*`이고, 모바일은 별도 `--gd-mobile-space-*` 축을 쓴다. Wide 기본값은 `src/styles/foundation/layout-tokens.css`, Compact 재정의는 `src/styles/widget-frame/laptop-density.css`, 모바일 공통값은 `src/styles/widget-frame/mobile-widget-frame.css`가 소비한다. 실제 그리드 간격은 `src/components/grid/DashboardGrid.tsx`의 `GRID_SETTINGS`에서 Compact에 `8px`을 지정하고, Wide는 CSS 토큰을 읽는다. CSS 토큰만 바꾸면 React Grid Layout의 숫자 간격이 자동으로 바뀌지 않는다.
+Spacing primitive는 `--gd-space-*` 및 `--gd-ratio-*`이고, 모바일은 별도 `--gd-mobile-space-*` 축을 쓴다. Wide 기본값은 `src/styles/foundation/layout-tokens.css`, Compact 재정의는 `src/styles/widget-frame/widget-size-compact-laptop.css`, 모바일 공통값은 `src/styles/widget-frame/widget-size-mobile.css`가 소비한다. 실제 그리드 간격은 `src/components/grid/DashboardGrid.tsx`의 `GRID_SETTINGS`에서 Compact에 `8px`을 지정하고, Wide는 CSS 토큰을 읽는다. CSS 토큰만 바꾸면 React Grid Layout의 숫자 간격이 자동으로 바뀌지 않는다.
 
 ### 공통 Text Style 입력값
 
@@ -280,15 +280,15 @@ Spacing primitive는 `--gd-space-*` 및 `--gd-ratio-*`이고, 모바일은 별�
 
 | Figma Text Style 이름 | 적용 화면 | 기본 폰트 | Size | Figma weight 이름 | Line height | 코드 출처 |
 |---|---|---|---:|---:|---:|---|
-| `compact/widget/title/bold` | Compact | 테마의 앱 폰트 | `13px` | `Bold` | `1.2` | `widget-frame/laptop-density.css` size/line-height; `foundation/layout-tokens.css` weight |
+| `compact/widget/title/bold` | Compact | 테마의 앱 폰트 | `13px` | `Bold` | `1.2` | `widget-frame/widget-size-compact-laptop.css` size/line-height; `foundation/layout-tokens.css` weight |
 | `compact/widget/subtitle/medium` | Compact | 테마의 앱 폰트 | `10.5px` | `Medium` | `1.25` | 같은 파일의 subtitle size; `foundation/layout-tokens.css` weight |
-| `compact/section/title/bold` | Compact | 테마의 앱 폰트 | `11px` | `Bold` | `1.2` | `widget-frame/laptop-density.css` section size; `foundation/layout-tokens.css` weight |
-| `compact/control/regular` | Compact 위젯 | 테마의 앱 폰트 | `11px` | `Regular` (기본 상속) | `1.2` | `widget-frame/laptop-density.css`의 위젯 button/input/select 규칙 |
-| `wide/widget/title/bold` | Wide | 테마의 앱 폰트 | `14px` | `Bold` | `1.25` | `foundation/layout-tokens.css` → `widget-frame/widget-frame.css`; 1440px 기준 |
-| `wide/widget/subtitle/medium` | Wide | 테마의 앱 폰트 | `12px` | `Medium` | `1.35` | `foundation/layout-tokens.css` → `widget-frame/widget-frame.css`; 1440px 기준 |
+| `compact/section/title/bold` | Compact | 테마의 앱 폰트 | `11px` | `Bold` | `1.2` | `widget-frame/widget-size-compact-laptop.css` section size; `foundation/layout-tokens.css` weight |
+| `compact/control/regular` | Compact 위젯 | 테마의 앱 폰트 | `11px` | `Regular` (기본 상속) | `1.2` | `widget-frame/widget-size-compact-laptop.css`의 위젯 button/input/select 규칙 |
+| `wide/widget/title/bold` | Wide | 테마의 앱 폰트 | `14px` | `Bold` | `1.25` | `foundation/layout-tokens.css` → `widget-frame/widget-size-and-spacing.css`; 1440px 기준 |
+| `wide/widget/subtitle/medium` | Wide | 테마의 앱 폰트 | `12px` | `Medium` | `1.35` | `foundation/layout-tokens.css` → `widget-frame/widget-size-and-spacing.css`; 1440px 기준 |
 | `wide/section/title/bold` | Wide | 테마의 앱 폰트 | `13px` | `Bold` | `1.3` | `foundation/layout-tokens.css`의 `--gd-section-title-*` |
-| `mobile/widget/title/bold` | Mobile | 테마의 앱 폰트 | `14.87px` | `Bold` | 아이콘 높이 | `foundation/layout-tokens.css` → `widget-frame/mobile-widget-frame.css`; 402px 기준 |
-| `mobile/widget/subtitle/regular` | Mobile | 테마의 앱 폰트 | `12px` | `Regular` (기본 상속) | `1.3` | `foundation/layout-tokens.css` → `widget-frame/mobile-widget-frame.css`; 402px 기준 |
+| `mobile/widget/title/bold` | Mobile | 테마의 앱 폰트 | `14.87px` | `Bold` | 아이콘 높이 | `foundation/layout-tokens.css` → `widget-frame/widget-size-mobile.css`; 402px 기준 |
+| `mobile/widget/subtitle/regular` | Mobile | 테마의 앱 폰트 | `12px` | `Regular` (기본 상속) | `1.3` | `foundation/layout-tokens.css` → `widget-frame/widget-size-mobile.css`; 402px 기준 |
 
 ### Theme Effect Styles: 현재 코드
 
@@ -313,8 +313,8 @@ Spacing primitive는 `--gd-space-*` 및 `--gd-ratio-*`이고, 모바일은 별�
 | `mac-core/inner-panel` | Drop `X 0, Y 4, Blur 12, Spread -12, Color #161820, Opacity 16%`; Inner `X 0, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 90%`; Background Blur `14` | `mac-core.css` `--mac-inner-shadow`, `--gd-widget-inner-filter` |
 | `mac-core/window/apple-drop-shadow` | Drop `X 1.25, Y 0, Blur 0, Spread -0.75, Color #D0D0D0, Opacity 100%` | 사용자 제공 Apple/Figma 캡처의 선택된 그림자 1개. 나머지 세 그림자는 설정값이 보이지 않아 미기재 |
 | `pink-diary/widget-soft-shadow` | Drop `X 0, Y 4, Blur 14, Spread 0, Color #3E2632, Opacity 6%`; no blur | `themes/pink-diary.css` `--pd-shadow`; 위젯/팝업의 부드러운 종이 그림자 |
-| `pixel-desk/surface-raised` | Inner 1 `X -2, Y -2, Blur 0, Spread 0, Color #000000, Opacity 100%`; Inner 2 `X 2, Y 2, Blur 0, Spread 0, Color #FFFFFF, Opacity 100%`; Inner 3 `X -4, Y -4, Blur 0, Spread 0, Color #808080, Opacity 100%`; Inner 4 `X 4, Y 4, Blur 0, Spread 0, Color #DEDEDE, Opacity 100%`; no blur | `themes/pixel.css` `--w95-shadow-raised`; square Windows bevel |
-| `pixel-desk/surface-pressed` | Inner 1 `X -2, Y -2, Blur 0, Spread 0, Color #FFFFFF, Opacity 100%`; Inner 2 `X 2, Y 2, Blur 0, Spread 0, Color #000000, Opacity 100%`; Inner 3 `X -4, Y -4, Blur 0, Spread 0, Color #DEDEDE, Opacity 100%`; Inner 4 `X 4, Y 4, Blur 0, Spread 0, Color #808080, Opacity 100%` | `pixel.css` `--w95-shadow-pressed`; pressed surface |
+| `pixel-desk/surface-raised` | Inner 1 `X -2, Y -2, Blur 0, Spread 0, Color #000000, Opacity 100%`; Inner 2 `X 2, Y 2, Blur 0, Spread 0, Color #FFFFFF, Opacity 100%`; Inner 3 `X -4, Y -4, Blur 0, Spread 0, Color #808080, Opacity 100%`; Inner 4 `X 4, Y 4, Blur 0, Spread 0, Color #DEDEDE, Opacity 100%`; no blur | `themes/pixel-desk.css` `--w95-shadow-raised`; square Windows bevel |
+| `pixel-desk/surface-pressed` | Inner 1 `X -2, Y -2, Blur 0, Spread 0, Color #FFFFFF, Opacity 100%`; Inner 2 `X 2, Y 2, Blur 0, Spread 0, Color #000000, Opacity 100%`; Inner 3 `X -4, Y -4, Blur 0, Spread 0, Color #DEDEDE, Opacity 100%`; Inner 4 `X 4, Y 4, Blur 0, Spread 0, Color #808080, Opacity 100%` | `pixel-desk.css` `--w95-shadow-pressed`; pressed surface |
 | `pink-diary/legacy/raised-bevel` | Inner `X 1, Y 1, Blur 0, Spread 0, Color #FFFFFF, Opacity 100%`; Inner `X -1, Y -1, Blur 0, Spread 0, Color #D29AAA, Opacity 100%`; no blur | `themes/retro.css` `--retro-raised-border`; legacy Retro relief. Pink Diary의 현재 widget soft shadow와 별도 |
 
 **Effect 색 입력은 모두 Figma 필드 기준이다.** 각 effect row의 색상칸에는 `#RRGGBB`, 바로 옆 Opacity 칸에는 `%`를 따로 입력한다. `rgba()`와 8자리 HEX는 CSS 원본 확인용일 뿐 Figma 입력값으로 쓰지 않는다. Effect Style을 만들 때 표에 적힌 Drop/Inner/Background Blur를 한 스타일 안에 각각 추가한다. `Layer Blur`는 배경이 아니라 도형과 내부 콘텐츠를 흐리므로 backdrop 효과 대신 쓰지 않는다. `saturate()`/`brightness()`는 Figma Effect에 대응 필드가 없으므로 Description에 원본 token으로 기록한다. 반투명 표면 Fill과 gradient는 Color Style에 저장한다.
@@ -338,13 +338,13 @@ Effect Style은 그림자/blur 같은 시각 효과를 저장하고, Layout Grid
 |---|---|---|
 | `base/dashboard/compact-12col` | Columns, `12`, `Stretch`, gutter `8px`; 행 측정 단위 `40px`는 Figma grid가 아닌 참고용 Number Variable | `Compact Dashboard 720×540`; `src/components/grid/DashboardGrid.tsx`의 `GRID_COLUMNS`, `GRID_SETTINGS.laptop` |
 | `base/dashboard/wide-12col` | Columns, `12`, `Stretch`, gutter `24px`; 행 간격 `12px`는 Figma grid가 아닌 참고용 Number Variable | `Wide Dashboard 1440×1024`; `DashboardGrid.tsx`의 `GRID_COLUMNS`와 column-gutter 계산, `src/styles/foundation/layout-tokens.css`의 `--gd-dashboard-gutter-x-*`, `--gd-widget-outer-gap` |
-| `base/dashboard/mobile` | 화면 프레임에서 필요한 정렬용 Columns grid를 직접 적용한다. 열 수·gutter는 현재 코드에서 공통 고정값으로 정의하지 않으므로 프로젝트의 실제 모바일 화면 배치에 맞춰 설정하고 Description에 기록한다. | `Mobile Dashboard 402×874`; `src/components/layout/MobileLayout.tsx`, `src/styles/widget-frame/mobile-widget-frame.css` |
+| `base/dashboard/mobile` | 화면 프레임에서 필요한 정렬용 Columns grid를 직접 적용한다. 열 수·gutter는 현재 코드에서 공통 고정값으로 정의하지 않으므로 프로젝트의 실제 모바일 화면 배치에 맞춰 설정하고 Description에 기록한다. | `Mobile Dashboard 402×874`; `src/components/layout/MobileLayout.tsx`, `src/styles/widget-frame/widget-size-mobile.css` |
 
 Figma에서 만드는 순서: 기준 Frame을 선택하고 오른쪽 `Layout grid`의 `+`를 누른다. grid 종류를 `Columns`로 바꾸고 위 표의 수와 `Stretch`를 입력한 다음, Layout grid 스타일 메뉴에서 `Create style`을 선택해 표의 이름으로 저장한다. 이름은 `base/dashboard/...`로 통일한다. 행 단위나 카드 사이 간격을 표시하고 싶다면 별도의 `Rows` grid를 추가하되, 이를 실제 CSS spacing으로 오해하지 않도록 스타일 설명에 `visual guide only`라고 적는다. 실제 여백·padding은 `Layout` Collection의 Number Variable과 위젯 Auto Layout에 적용한다.
 
 Weight는 숫자 대신 Figma Pretendard 폰트 메뉴에 표시되는 이름으로 선택한다. 코드 weight `700`은 `Bold`에 대응한다. 코드의 `550`은 정적 폰트에 정확한 명칭/굵기가 없을 수 있으므로 설치된 Pretendard에서 `Medium`을 우선 선택해 시각적으로 확인한다. 이때 Figma 스타일 이름과 선택값은 `Medium`으로 두고, 코드 출처는 Description의 CSS token으로 추적한다.
 
-기본 앱 폰트는 `src/styles/foundation/base.css`의 `Pretendard → Apple SD Gothic Neo → Noto Sans KR → Malgun Gothic → sans-serif`다. Mac Core는 `src/styles/themes/mac-core.css`의 Apple SD Gothic Neo/SF 계열 스택, Pixel Desk는 `src/styles/themes/pixel.css`의 `Mona12 → MonaS12 → RoundedFixedsys → NeoDunggeunmo → ...` 스택을 기본으로 쓴다. 설정에서 사용자가 앱 폰트를 바꾸면 해당 선택값이 우선할 수 있다. Figma에 해당 폰트가 설치되지 않았다면 대체 폰트임을 Description에 적는다.
+기본 앱 폰트는 `src/styles/foundation/base.css`의 `Pretendard → Apple SD Gothic Neo → Noto Sans KR → Malgun Gothic → sans-serif`다. Mac Core는 `src/styles/themes/mac-core.css`의 Apple SD Gothic Neo/SF 계열 스택, Pixel Desk는 `src/styles/themes/pixel-desk.css`의 `Mona12 → MonaS12 → RoundedFixedsys → NeoDunggeunmo → ...` 스택을 기본으로 쓴다. 설정에서 사용자가 앱 폰트를 바꾸면 해당 선택값이 우선할 수 있다. Figma에 해당 폰트가 설치되지 않았다면 대체 폰트임을 Description에 적는다.
 
 ### 이미 만든 Variables와 테마 비교
 
@@ -375,7 +375,7 @@ Color는 Collection에 넣지 말고 `Local styles → Color styles`에서 만�
 | Glass Dark | `glass-dark/` | `src/styles/themes/glass-dark.css`; `desktop-transparent` Tauri override는 `glass-dark/tauri/` suffix |
 | Aurora | `aurora/` | `src/styles/themes/aurora.css`; wallpaper URL은 Color Style이 아니라 Image Fill asset |
 | Mac Core | `mac-core/` | `src/styles/themes/mac-core.css`; `--mac-blue`는 Apple system blue로 유지 |
-| Pixel Desk | `pixel-desk/` | `src/styles/themes/pixel.css`; bevel `box-shadow`는 Effect Style |
+| Pixel Desk | `pixel-desk/` | `src/styles/themes/pixel-desk.css`; bevel `box-shadow`는 Effect Style |
 | Pink Diary | `pink-diary/` | theme id는 `retro`; `src/styles/themes/pink-diary.css`/`retro.css`; Diary-local accent는 `diary-workspace/` |
 
 ## 10. Theme color sets
@@ -389,7 +389,7 @@ Color는 Collection에 넣지 말고 `Local styles → Color styles`에서 만�
 | Glass Dark                          | `glass-dark/`  | `src/styles/themes/glass-dark.css`                                          | 어두운 유리와 스크롤바 대비, `glass-dark/gd-surface-bg` 등                         |
 | Aurora                              | `aurora/`      | `src/styles/themes/aurora.css`                                              | 몽환적 gradient와 유리 표면, `aurora/card-bg` 등                            |
 | Mac Core                            | `mac-core/`    | `src/styles/themes/mac-core.css`                                            | Apple system blue `--mac-blue`; Diary 핑크를 전역으로 적용하지 않음                |
-| Pixel Desk                          | `pixel-desk/`  | `src/styles/themes/pixel.css`                                               | 픽셀 팔레트와 각진 창; 공통 radius token은 `0px`                                   |
+| Pixel Desk                          | `pixel-desk/`  | `src/styles/themes/pixel-desk.css`                                               | 픽셀 팔레트와 각진 창; 공통 radius token은 `0px`                                   |
 | Pink Diary                          | `pink-diary/`  | `src/styles/themes/pink-diary.css` + legacy `src/styles/themes/retro.css` | 핑크 stationery/emoji; Diary canvas 전용 accent는 `diary-workspace.css`에서만 관리 |
 
 Pixel Desk만 radius 0인 테마 예외다. Pink Diary는 레트로라는 ID를 쓰지만 각진 Pixel 모드가 아니므로 사각형으로 그리지 않는다. 공통 radius는 앱 `20px`, 위젯 `16px`, 내부 카드 `10px`, 컨트롤 `8px`이며, 실제 테마 override가 있는 요소는 CSS를 확인한다.
@@ -457,18 +457,18 @@ Color: accent #EC699C; widget gradient #282F41 58% -> #0A0E19 48%
 Radius: widget 16px; Pixel Desk variant만 0px
 Scroll owner: 일정 목록이 넘칠 때 widget body
 Source / 출처: src/components/glass/GlassCard.tsx;
-  src/styles/widget-frame/laptop-density.css (--gd-widget-*);
+  src/styles/widget-frame/widget-size-compact-laptop.css (--gd-widget-*);
   src/components/grid/DashboardGrid.tsx (GRID_SETTINGS.laptop);
   src/styles/themes/glass-dark.css (--primary, --gd-surface-bg);
-  src/styles/widget-frame/corner-radius.css (--gd-radius-widget)
+  src/styles/widget-frame/widget-corner-radius.css (--gd-radius-widget)
 ```
 
 구현 전에 다음 순서로 코드를 확인한다.
 
 1. 셸과 Diary 분기 확인: `src/App.tsx`, `AppShell.tsx`, `MobileLayout.tsx`, `DashboardGrid.tsx`.
-2. 일반 frame 확인: `src/components/glass/GlassCard.tsx` 및 `src/styles/widget-frame/widget-frame.css`.
+2. 일반 frame 확인: `src/components/glass/GlassCard.tsx` 및 `src/styles/widget-frame/widget-size-and-spacing.css`.
 3. 위젯 ID/컴포넌트/기본 배치 확인: `src/constants/widgets.ts`, `WidgetRenderer.tsx`, `gridDefaults.ts`.
-4. 간격/타이포/모서리 확인: `foundation/layout-tokens.css`, `widget-frame/mobile-widget-frame.css`, `widget-frame/corner-radius.css`.
+4. 간격/타이포/모서리 확인: `foundation/layout-tokens.css`, `widget-frame/widget-size-mobile.css`, `widget-frame/widget-corner-radius.css`.
 5. 테마/전용 surface 및 콘텐츠 확인: `src/styles/themes/`, `src/styles/widgets/`, 해당 TSX.
 6. 시안에서 달라진 값이 공통 규격인지 예외인지 정한다. 공통 값은 token 소유 파일, 위젯 콘텐츠는 해당 위젯 CSS에 둔다.
 7. `npm.cmd run build`와 `npm.cmd run lint` 등 프로젝트 검증을 수행하고, 같은 viewport/theme/state의 화면으로 Figma와 비교한다.
@@ -493,10 +493,10 @@ CSS 적용 순서를 확인해야 할 때는 `src/styles/index.css`를 본다. �
 
 | 바꿀 것 / Figma | 값을 정하는 곳 / Source | 연결 / Consumer |
 | --- | --- | --- |
-| Dashboard → 컬럼, 카드 간격, 양옆 바깥 여백 | `foundation/layout-tokens.css`의 대시보드 gutter 변수와 `--gd-widget-outer-gap`, 모바일의 `--gd-mobile-page-gutter`와 `--gd-mobile-widget-gap` | 데스크톱은 `DashboardGrid.tsx`가 숫자 grid 값을 읽는다. 모바일은 `widget-frame/mobile-widget-frame.css`의 `.mobile-dashboard`가 그리드에 적용한다. / The dashboard owns spacing outside the cards. |
-| Widget/Frame → 크기와 스크롤 | 데스크톱은 `DashboardGrid.tsx`의 rowHeight와 저장된 span, 모바일은 `foundation/layout-tokens.css`의 min body 및 long/timer height와 `widget-frame/mobile-widget-frame.css`의 슬롯 규칙 | `WidgetSlot.tsx` → `.widget-instance-root` → `GlassCard.tsx`. 일반 모바일 카드는 내용에 맞춰 늘어나며 Memo·Journal·Timer는 내부 스크롤이나 고정 영역 때문에 별도 높이 정책을 쓴다. / Slot height controls when the frame grows or scrolls. |
-| Widget/Frame → 모서리 | `widget-frame/corner-radius.css`의 widget, card, control 토큰 | 외곽 Frame → 내부 Panel → Control 순서. Pixel Desk는 이 모서리 토큰들이 모두 0이다. / Keep Pixel Desk's radius at zero. |
-| Widget/Frame → 제목줄과 본문 시작 위치 | `foundation/layout-tokens.css`의 아이콘·제목·부제·패딩 토큰. 모바일 본문 시작값은 `--gd-mobile-widget-content-top` (8px) | `GlassCard.tsx`의 `widget-frame__*` 슬롯을 `widget-frame/widget-frame.css`와 `widget-frame/mobile-widget-frame.css`가 배치한다. Compact 값은 `widget-frame/laptop-density.css`에서 조절한다. / Put the inset on the body wrapper once. |
+| Dashboard → 컬럼, 카드 간격, 양옆 바깥 여백 | `foundation/layout-tokens.css`의 대시보드 gutter 변수와 `--gd-widget-outer-gap`, 모바일의 `--gd-mobile-page-gutter`와 `--gd-mobile-widget-gap` | 데스크톱은 `DashboardGrid.tsx`가 숫자 grid 값을 읽는다. 모바일은 `widget-frame/widget-size-mobile.css`의 `.mobile-dashboard`가 그리드에 적용한다. / The dashboard owns spacing outside the cards. |
+| Widget/Frame → 크기와 스크롤 | 데스크톱은 `DashboardGrid.tsx`의 rowHeight와 저장된 span, 모바일은 `foundation/layout-tokens.css`의 min body 및 long/timer height와 `widget-frame/widget-size-mobile.css`의 슬롯 규칙 | `WidgetSlot.tsx` → `.widget-instance-root` → `GlassCard.tsx`. 일반 모바일 카드는 내용에 맞춰 늘어나며 Memo·Journal·Timer는 내부 스크롤이나 고정 영역 때문에 별도 높이 정책을 쓴다. / Slot height controls when the frame grows or scrolls. |
+| Widget/Frame → 모서리 | `widget-frame/widget-corner-radius.css`의 widget, card, control 토큰 | 외곽 Frame → 내부 Panel → Control 순서. Pixel Desk는 이 모서리 토큰들이 모두 0이다. / Keep Pixel Desk's radius at zero. |
+| Widget/Frame → 제목줄과 본문 시작 위치 | `foundation/layout-tokens.css`의 아이콘·제목·부제·패딩 토큰. 모바일 본문 시작값은 `--gd-mobile-widget-content-top` (8px) | `GlassCard.tsx`의 `widget-frame__*` 슬롯을 `widget-frame/widget-size-and-spacing.css`와 `widget-frame/widget-size-mobile.css`가 배치한다. Compact 값은 `widget-frame/widget-size-compact-laptop.css`에서 조절한다. / Put the inset on the body wrapper once. |
 | Widget/Frame → Actions | `--gd-widget-action-size`, `--gd-widget-action-gap`, `--gd-widget-action-glyph` | Memo·Calendar·Money의 `.widget-frame__action-group`과 `GlassCard.tsx`의 액션 슬롯은 같은 규격을 쓴다. Figma에서 한 줄 Auto Layout으로 배치한다. 기본 32px, Compact 25px, 모바일 40–44px. / Change the button count in TSX and the dimensions in the shared tokens. |
 | Widget/Section, Widget/Item, Widget/Meta | `--gd-section-title-size`, `--gd-widget-item-font-size`, `--gd-widget-meta-font-size`와 대응 line-height | Calendar 일정, Career 회사/직무, Money 거래, Today Focus 요약이 Item/Meta를 쓴다. / Choose by the role of the text, such as item title or date. |
 | Theme → Frame, Panel, Control, text 및 효과 | `foundation/base.css`의 기본 의미 토큰과 `themes/*.css`의 테마 값. 헤더 재질은 `themes/app/widget-header.css` | Frame은 `--gd-widget-frame-bg`와 surface 효과, 내부 섹션은 `--gd-widget-panel-*`, 조작 요소는 `--gd-widget-control-*`. 텍스트는 item/meta ink. / Use theme roles for fill and effects. Category and status accents are data roles. |

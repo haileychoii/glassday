@@ -639,9 +639,9 @@ html body .diary-workspace .diary-paper .diary-written {
    - Sat / Light 막대: 지금 고른 색에 따라 바뀌어서 DiaryWorkspace.tsx 가 --diary-slider-track 으로 넘겨준다.
    - 손잡이: 흰 동그라미 + 그림자. 어떤 막대 색 위에서도 보이게 테두리 대신 어두운 바깥 그림자를 쓴다.
    - 테마와 무관하게 실제 색을 보여 줘야 하므로 !important 를 쓴다. Mac Core·Pixel Desk 는 모든 input 바탕을
-     !important 로 칠하는 규칙이 있어서(themes/mac-core.css, themes/pixel.css), 없으면 막대가 회색 입력칸이 된다.
+     !important 로 칠하는 규칙이 있어서(themes/mac-core.css, themes/pixel-desk.css), 없으면 막대가 회색 입력칸이 된다.
      위 .diary-color-grid button 견본 색과 같은 이유다.
-   - Pixel Desk 는 fixes/shared-layout-and-theme-fixes.css 의 입력칸 규칙(#fffef4 바탕 + 패인 테두리)이
+   - Pixel Desk 는 fixes/late-fixes-layout-and-themes.css 의 입력칸 규칙(#fffef4 바탕 + 패인 테두리)이
      선택자 점수가 더 높아서, 가짜 ID(:not(#gd-diary-slider))로 점수를 올려 이긴다. */
 .diary-color-slider {
   color: hsl(var(--muted-foreground));

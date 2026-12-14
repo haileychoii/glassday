@@ -793,7 +793,7 @@
    - 평소: 과목 색 48% + 같은 색 0.5px 윤곽 → 시간표 칸 색과 바로 짝이 보인다.
    - 고른 칩: 과목 색 88% + 1.5px 윤곽 → 지금 칠할 과목이 확실히 보인다.
    글자는 테마 글자색 그대로(파스텔 색 위에서도 읽히도록 진하게).
-   다른 테마 칩 규칙과 Glass 0.5px 선 규칙(themes/glass-styles.css)을 이기려고 #gd-study-chip. */
+   다른 테마 칩 규칙과 Glass 0.5px 선 규칙(themes/glass-materials-frosted-clear-blur.css)을 이기려고 #gd-study-chip. */
 .study10-subject-control > .study10-subject-tool:not(#gd-study-chip) {
   color: hsl(var(--foreground)) !important;
   background: color-mix(in srgb, var(--study-subject-color) 48%, transparent) !important;

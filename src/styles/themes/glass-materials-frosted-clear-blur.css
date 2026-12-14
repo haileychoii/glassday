@@ -33,7 +33,7 @@
    흐린 화면을 다시 흐리므로(카드가 backdrop root), 값은 카드보다 조금 크게 잡는다.
    예전 우유빛 문제는 흐림이 아니라 안쪽 칸의 흰 바탕이 겹쳐서였으므로,
    흐림을 늘리는 대신 --gd-inner-bg 는 옅게 유지한다.
-   쓰는 곳: responsive/mobile-app.css (모바일 안쪽 칸), app/command-palette.css,
+   쓰는 곳: responsive/mobile-app-shell.css (모바일 안쪽 칸), app/command-palette.css,
             themes/app/settings-dialog.css.
 
    특정도: html[data-theme][data-glass-style] (속성 2개)로 테마 파일의 토큰 블록
@@ -146,7 +146,7 @@
 /* ── 0.5px 윤곽: 카드·안쪽 칸의 실제 border 는 투명 ─────────────
    윤곽선은 위 토큰의 inset 0 0 0 0.5px 그림자가 그린다(위 머리말 "테두리" 설명).
    border 를 없애지 않고 색만 투명으로 둬서 크기·배치(1px 자리)는 그대로다.
-   다른 파일(mobile-widget-frame.css 의 border: 1px solid … !important 등)을 이기려고
+   다른 파일(widget-size-mobile.css 의 border: 1px solid … !important 등)을 이기려고
    가짜 id(#gd-glass-hair)로 특정도를 올렸다. 버튼·입력칸은 손가락으로 누르는 경계라
    기존 1px 선(--gd-control-border)을 그대로 둔다. */
 :is(html, body):is(
@@ -250,7 +250,7 @@
 
 /* ── 목록 줄은 윤곽선 없음 ─────────────────────────────────────
    Calendar 일정·Career 지원서·Memo·알림 줄은 상자가 아니라 "구분선으로 나뉜 목록 줄"이다.
-   모바일 안쪽 칸 공통 규칙(responsive/mobile-app.css)이 이 줄들에도 --gd-widget-panel-shadow 를
+   모바일 안쪽 칸 공통 규칙(responsive/mobile-app-shell.css)이 이 줄들에도 --gd-widget-panel-shadow 를
    거는데, 위에서 그 토큰을 0.5px 윤곽으로 바꾸자 목록 줄마다 각진 네모 테두리가 생겼다
    ("갑자기 각진 게 왜 등장" 피드백). 줄에는 윤곽을 그리지 않는다. 줄 사이 구분선은 각 위젯 파일 그대로. */
 :is(html, body):is(

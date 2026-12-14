@@ -386,7 +386,7 @@ export const CalendarWidget = () => {
             {/* 날짜 이동 줄: [‹  Dec 13  ›] 한 덩어리 + Today 글자 버튼
                 - 예전에는 ‹ / 날짜 input / › / Today 가 각각 따로 된 상자라 높이·모양이 제각각이었고,
                   휴대폰에서는 날짜 input 글자가 iOS 확대 방지 규칙(입력칸 16px,
-                  responsive/viewport-breakpoints.css)에 걸려 혼자 커 보였다("너무 어색" 피드백).
+                  responsive/screen-size-breakpoints.css)에 걸려 혼자 커 보였다("너무 어색" 피드백).
                 - 이제 날짜는 일반 글자(span)로 보여 주고, 진짜 date input 은 그 위에 투명하게 덮어
                   눌렀을 때 기기 날짜 선택기만 열리게 한다(Career 상태칸과 같은 방식).
                 - 배치: widgets/calendar.css 맨 끝 "날짜 이동 줄" 섹션, 색: themes/widgets/calendar.css.
@@ -485,7 +485,7 @@ export const CalendarWidget = () => {
                        세 번 반복되었다.
               - Week : "Dec 7 – Dec 13, 2026". date input은 선택한 하루만 보여 주므로
                        이번 주 범위는 여기서 알려 준다.
-              - Month: calendar.css / responsive/mobile-app.css 규칙이 원래 숨긴다(월 그리드가 범위 자체). */}
+              - Month: calendar.css / responsive/mobile-app-shell.css 규칙이 원래 숨긴다(월 그리드가 범위 자체). */}
           {view !== "day" && (
             <div className="calendar-current-label" aria-live="polite">
               {formatHeaderLabel(selectedDate, view)}

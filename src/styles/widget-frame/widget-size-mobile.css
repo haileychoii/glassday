@@ -580,7 +580,7 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id]
   width: var(--mobile-widget-icon-size) !important;
   min-width: var(--mobile-widget-icon-size) !important;
   height: var(--mobile-widget-icon-size) !important;
-  /* 데스크톱 틀(widget-frame.css)의 min-height(28px)를 모바일 아이콘 크기로 되돌린다. */
+  /* 데스크톱 틀(widget-size-and-spacing.css)의 min-height(28px)를 모바일 아이콘 크기로 되돌린다. */
   min-height: var(--mobile-widget-icon-size) !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -985,4 +985,13 @@ html[data-theme] body:has(.mobile-layout) :is(.settings-modal-body, .settings-bo
     gap: 10px !important;
   }
 
+}
+
+/* Settings inputs on mobile / 모바일 설정 창 입력칸
+   EN: Smaller text than the global 16px mobile input size.
+   KO: 전역 모바일 입력 글씨(16px)보다 작게. */
+@media (max-width: 767px) {
+  html body:has(.mobile-layout) .settings-modal-window :is(input, select, textarea, .settings-input):not(#gd-settings-input) {
+    font-size: 14px !important;
+  }
 }

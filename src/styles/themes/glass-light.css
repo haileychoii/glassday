@@ -32,7 +32,7 @@ body.theme-glass-light {
   --gd-app-border: rgb(255 255 255 / 0.32);
   --gd-app-shadow: 0 34px 110px -72px rgb(0 0 0 / 0.42), inset 0 1px 0 rgb(255 255 255 / 0.46);
   --gd-app-filter: blur(40px) saturate(158%);
-  /* 위젯 유리 재질(카드·안쪽 칸·버튼의 바탕, 흐림, 테두리 빛)은 themes/glass-styles.css 한 곳에서
+  /* 위젯 유리 재질(카드·안쪽 칸·버튼의 바탕, 흐림, 테두리 빛)은 themes/glass-materials-frosted-clear-blur.css 한 곳에서
      Frosted / Clear / Blur 세 가지로 정한다(설정 > Glass style). 여기 두면 값이 두 군데로 갈라진다. */
   --gd-widget-frame-bg: var(--gd-surface-bg);
   --gd-control-active-bg: rgb(255 255 255 / 0.5);

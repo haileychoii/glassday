@@ -21,7 +21,7 @@
                   (app/motion-and-focus.css 의 prefers-reduced-motion 블록).
 
    테마별 예외는 이 파일 맨 아래에서 토큰 값만 바꾼다(규칙을 새로 만들지 않는다).
-   - Pixel Desk: 모든 모서리 0(widget-frame/corner-radius.css / themes/pixel.css 가 담당),
+   - Pixel Desk: 모든 모서리 0(widget-frame/widget-corner-radius.css / themes/pixel-desk.css 가 담당),
                  Mona12 비트맵 폰트는 12px 격자에서 가장 선명하므로 작은 글자 단계를 12px로 맞춘다.
    ============================================================ */
 

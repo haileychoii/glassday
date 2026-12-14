@@ -24,8 +24,8 @@
  * [연결 CSS]
  * - app/app-shell.css
  * - app/layout-modes.css
- * - responsive/viewport-breakpoints.css
- * - fixes/shared-layout-and-theme-fixes.css
+ * - responsive/screen-size-breakpoints.css
+ * - fixes/late-fixes-layout-and-themes.css
  * - app/desktop-window.css
  *
  * [Figma Mapping]
@@ -533,7 +533,7 @@ export const AppShell = ({
      Glassday Surface가 Window 전체를 채운다.
 
      외곽 모서리: app/desktop-window.css / lib.rs
-     내부 레이아웃: app/app-shell.css / fixes/shared-layout-and-theme-fixes.css
+     내부 레이아웃: app/app-shell.css / fixes/late-fixes-layout-and-themes.css
      ========================================================== */
 
   if (isTauriApp) {

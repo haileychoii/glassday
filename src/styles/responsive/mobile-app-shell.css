@@ -48,7 +48,7 @@
 .mobile-header {
   display: flex;
   align-items: center;
-  /* 여백(padding)·간격(gap)은 widget-frame/mobile-widget-frame.css 한 곳에서만 정한다.
+  /* 여백(padding)·간격(gap)은 widget-frame/widget-size-mobile.css 한 곳에서만 정한다.
      아래 구분선은 border 대신 inset 그림자: border 는 바 높이를 1px 늘려
      규격(60px)과 달라진다. 색은 테마가 바꿀 수 있다 (Mac Core 는 iOS separator). */
   box-shadow: inset 0 -1px 0 hsl(var(--foreground) / 0.14);
@@ -1637,7 +1637,7 @@ body:has(.mobile-layout) .calendar-floating-window button:focus-visible {
 
 /* ============================================================================
  * GLASSDAY — MOBILE CAREER / FULL REPLACEMENT
- * File: src/styles/responsive/mobile-app.css
+ * File: src/styles/responsive/mobile-app-shell.css
  *
  * Components:
  *   MobileDashboard.tsx -> WidgetSlot.tsx -> CareerWidget.tsx
@@ -1770,7 +1770,7 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
  * ============================================================================
  *
  * 파일 위치:
- * src/styles/responsive/mobile-app.css
+ * src/styles/responsive/mobile-app-shell.css
  *
  * 연결 구조:
  *
@@ -1783,7 +1783,7 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
  * 관련 스타일:
  * - src/styles/widgets/memo.css : PC/모바일 공용 기본 디자인
  * - src/styles/app/floating-windows.css     : 공용 FloatingWindow
- * - src/styles/responsive/mobile-app.css       : 모바일 대시보드 레이아웃
+ * - src/styles/responsive/mobile-app-shell.css       : 모바일 대시보드 레이아웃
  *
  * 이 파일의 목적:
  * 1. 모바일 메모 위젯 높이와 좌우 여백 정리
@@ -1803,7 +1803,7 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
  * 1. 모바일 대시보드의 Memo 위젯
  * ============================================================================
  *
- * Memo uses the shared scroll-card height token from responsive/mobile-app.css shared geometry section.
+ * Memo uses the shared scroll-card height token from responsive/mobile-app-shell.css shared geometry section.
  * This file owns Memo internals; shared widget size stays in one place.
  * ============================================================================ */
 
@@ -2416,7 +2416,7 @@ body:has(.mobile-layout)
 
 /* ============================================================================
    GLASSDAY / MOBILE MONEY
-   파일: src/styles/responsive/mobile-app.css
+   파일: src/styles/responsive/mobile-app-shell.css
    ============================================================================
 
    [이 파일이 담당하는 화면]
@@ -2426,7 +2426,7 @@ body:has(.mobile-layout)
    [연결 구조]
    src/main.tsx
      └─ src/styles/index.css
-          └─ responsive/mobile-app.css (현재 파일)
+          └─ responsive/mobile-app-shell.css (현재 파일)
 
    src/App.tsx
      └─ src/components/mobile/MobileDashboard.tsx
@@ -2800,14 +2800,14 @@ body:has(.mobile-layout)
 
 /* ============================================================================
  * GLASSDAY — MOBILE TIMER / COMPACT v1
- * 파일: src/styles/responsive/mobile-app.css
+ * 파일: src/styles/responsive/mobile-app-shell.css
  * ============================================================================
  *
  * [파일 연결]
  *
  * src/styles/index.css
  *   ├─ widgets/timer.css       기존 공용 스타일
- *   └─ responsive/mobile-app.css        현재 파일: 모바일 전용 보정
+ *   └─ responsive/mobile-app-shell.css        현재 파일: 모바일 전용 보정
  *
  * src/components/mobile/MobileDashboard.tsx
  *   └─ WidgetSlot widgetId="timer"
@@ -3260,7 +3260,7 @@ body:has(.mobile-layout)
  * ============================================================================ */
 
 /* Mobile Daily Journal composition and Pixel Desk material overrides.
- * Shared frame/header geometry lives in responsive/mobile-app.css shared geometry section.
+ * Shared frame/header geometry lives in responsive/mobile-app-shell.css shared geometry section.
  */
 /* Journal content details that do not alter the shared frame or header. */
 .mobile-layout .daily-journal-widget .journal-summary-card > span {
@@ -3313,7 +3313,7 @@ body:has(.mobile-layout)
 /* ============================================================================
  * 10. COMPACT MOBILE JOURNAL — final geometry + collapsible Summary
  *
- * Layout is owned here; shared title/frame geometry remains in responsive/mobile-app.css shared geometry section.
+ * Layout is owned here; shared title/frame geometry remains in responsive/mobile-app-shell.css shared geometry section.
  *
  * DailyJournalWidget.tsx:
  *   .journal-summary-toggle (button with aria-expanded)
@@ -3558,9 +3558,9 @@ body:has(.mobile-layout)
 
 /* ============================================================================
  * GLASSDAY / MOBILE THEME SURFACES + SETTINGS
- * 파일: src/styles/responsive/mobile-app.css
+ * 파일: src/styles/responsive/mobile-app-shell.css
  *
- * 연결: index.css (theme surface layer; shared geometry is in widget-frame/mobile-widget-frame.css)
+ * 연결: index.css (theme surface layer; shared geometry is in widget-frame/widget-size-mobile.css)
  * - MobileLayout.tsx       : .mobile-header / .mobile-navigation surfaces
  * - GlassCard.tsx          : .widget-frame__header / __icon surfaces
  * - DailyJournalWidget.tsx: theme material only; layout is in this file
@@ -3587,7 +3587,7 @@ body:has(.mobile-layout)
   .theme-pastel, .theme-glass-light, .theme-glass-dark,
   .theme-aurora, .theme-mac-core, .theme-retro, .theme-pixel-desk
 ) .mobile-layout {
-  /* Memo's frame inset is owned by widget-frame/mobile-widget-frame.css. Keep only editor sizing. */
+  /* Memo's frame inset is owned by widget-frame/widget-size-mobile.css. Keep only editor sizing. */
   & .mobile-widget-slot[data-widget-id="memo"] .memo-editor-shell {
     width: 100% !important;
     max-width: none !important;
@@ -3623,7 +3623,7 @@ body:has(.mobile-layout)
     scrollbar-gutter: auto !important;
   }
 }
-/* Widget frame material and header rules live in widget-frame/mobile-widget-frame.css. This file
+/* Widget frame material and header rules live in widget-frame/widget-size-mobile.css. This file
  * keeps theme-specific materials and controls, with no second frame override. */
 /* 2. MAC CORE / MOBILE — iOS surfaces over the shared Mac Core wallpaper.
  * Keep the desktop theme background across widths; only app surfaces use iOS colors. */
@@ -3650,7 +3650,7 @@ body:has(.mobile-layout)
   }
   /* Shared title background and frame color are owned by
      themes/app/widget-header.css; this layer only styles Mac-specific icons. */
-  /* Widget geometry and type scale are owned by widget-frame/mobile-widget-frame.css. */
+  /* Widget geometry and type scale are owned by widget-frame/widget-size-mobile.css. */
   & :is(.widget-frame__title) {
     font-weight: 700 !important;
   }
@@ -3989,7 +3989,7 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
 
 /*
  * Mobile glass material and wallpaper tuning.
- * The shared widget geometry lives in widget-frame/mobile-widget-frame.css; these theme scoped
+ * The shared widget geometry lives in widget-frame/widget-size-mobile.css; these theme scoped
  * surface tokens give mobile glass cards enough tint and blur to read as glass.
  */
 
@@ -4031,7 +4031,7 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
 }
 
 /* Glass blur and material tokens are shared across portrait and landscape.
- * Corner geometry is owned by widget-frame/corner-radius.css. */
+ * Corner geometry is owned by widget-frame/widget-corner-radius.css. */
 
 :is(html, body):is(
   [data-theme="glass-light"], .theme-glass-light,
@@ -4070,7 +4070,7 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
 
 /* Glass(밝은·어두운) 모바일: 위젯 안쪽 칸의 흐림은 재질(Frosted/Clear/Blur)별 값을 쓴다.
    위 규칙은 모든 재질에 blur(36px) 하나를 걸었다. Glass 는 카드보다 한 단계 더 흐린 값을
-   themes/glass-styles.css 의 --gd-widget-inner-filter 에서 재질마다 정한다
+   themes/glass-materials-frosted-clear-blur.css 의 --gd-widget-inner-filter 에서 재질마다 정한다
    (Frosted 카드 22 → 칸 28, Clear 2 → 8, Blur 48 → 64).
    예전 "너무 뿌얘" 문제는 흐림이 아니라 칸마다 흰 바탕이 겹쳐서였고, 그건
    --gd-inner-bg 를 옅게 해서 막는다. Aurora 는 요청 범위 밖이라 위 규칙 그대로.
@@ -4467,7 +4467,7 @@ body:has(.mobile-layout) .mobile-layout .calendar-event-list {
 
 /* ------------------------------------------------------------
    모바일 상단 버튼·하단 + 버튼: 같은 44px 정사각형 — 크기·배치
-   (예전에는 widget-frame/corner-radius.css 에 섞여 있었다. 모서리 값만 그 파일에 남겼다.)
+   (예전에는 widget-frame/widget-corner-radius.css 에 섞여 있었다. 모서리 값만 그 파일에 남겼다.)
    ------------------------------------------------------------ */
 
 /* The top shell actions and bottom Add action share the mobile touch target. Keep them square and equal at every phone width. */

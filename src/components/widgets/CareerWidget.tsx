@@ -1366,7 +1366,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
         {/*
          * Shared Widget Frame body / 공통 위젯 본문:
          * This wrapper fills the space below Career's header. The two shared
-         * classes connect it to foundation/base.css and widget-frame/widget-frame.css, which provide
+         * classes connect it to foundation/base.css and widget-frame/widget-size-and-spacing.css, which provide
          * the same inner inset used by GlassCard.tsx widgets. The Career-only
          * class connects to widgets/career.css for the summary/filter/list
          * grid inside this inset. Keep per-section spacing inside that grid;
@@ -1421,7 +1421,7 @@ export const CareerWidget = ({ detailOnly = false }: CareerWidgetProps) => {
           </div>
 
           {/* 상태 필터: 보이는 글자(span)와 투명한 실제 <select> 를 겹친다.
-              모바일 공통 규칙(responsive/viewport-breakpoints.css: 모든 select 16px — iOS 확대 방지)이
+              모바일 공통 규칙(responsive/screen-size-breakpoints.css: 모든 select 16px — iOS 확대 방지)이
               필터 글자를 16px 로 키워 "All statuse…" 처럼 크고 잘려 보였다(실기기 피드백).
               목록 행의 상태칸(.career-status-control)과 같은 방식: 글자는 span 이 위젯 글자 단계로 그리고,
               select 는 투명하게 덮여 눌림·선택만 맡는다(16px 그대로라 iOS 확대도 생기지 않음).

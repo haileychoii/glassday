@@ -16,8 +16,8 @@ dashboard of widgets.
 | What | File |
 |---|---|
 | Colour, background, border, shadow, blur | `src/styles/themes/widgets/<widget>.css` (same file name as `widgets/<widget>.css`); theme palettes in `src/styles/themes/<theme>.css` |
-| Every size of the widget frame (padding, header, icon, title, actions, where content starts) and every text level | **One file:** `foundation/layout-tokens.css`. `widget-frame/widget-frame.css` (desktop) and `widget-frame/mobile-widget-frame.css` (phone) only *read* those tokens |
-| Corner radius | `widget-frame/corner-radius.css` (one ladder, Pixel Desk sets it to 0) |
+| Every size of the widget frame (padding, header, icon, title, actions, where content starts) and every text level | **One file:** `foundation/layout-tokens.css`. `widget-frame/widget-size-and-spacing.css` (desktop) and `widget-frame/widget-size-mobile.css` (phone) only *read* those tokens |
+| Corner radius | `widget-frame/widget-corner-radius.css` (one ladder, Pixel Desk sets it to 0) |
 | Widget contents: layout of what's inside the frame | `src/styles/widgets/<widget>.css` |
 
 A widget CSS file never sets a colour, a border colour, a shadow or its own
@@ -123,7 +123,7 @@ Content spacing words (in `layout-tokens.css` §3):
 Every theme is rounded with these values. **Pixel Desk is the only exception:
 all of them are 0.** Text elements never get a radius (it clips glyphs).
 
-How `widget-frame/corner-radius.css` picks a step: by the end of the class name.
+How `widget-frame/widget-corner-radius.css` picks a step: by the end of the class name.
 `-card`, `-item`, `-row`, `-panel` … get the card step; buttons and fields get
 the control step; small colour markers ending in `-color`, `-dot`, `-mark` or
 `-progress` (span/div only) get the pill step. The widget frame itself
@@ -269,7 +269,7 @@ the phone). Its colours are Apple's light-mode system values, as tokens in
 - Filter pills: grey capsule; selected = flat systemBlue. Tab rows that act
   as one control (Money sections, Career List/Board) use the segmented style.
 - Section 11 of the file holds the iPhone colours (iOS surfaces, nav bar,
-  settings sheet); the matching sizes stay in `responsive/mobile-app.css`.
+  settings sheet); the matching sizes stay in `responsive/mobile-app-shell.css`.
 - Section 12 holds the colours for widget-specific classes (Career, Money,
   Memo, Journal, Study, Timer, Calendar week grid). Nothing Mac Core-specific
   about colour lives in `fixes/` any more.
@@ -300,7 +300,7 @@ pattern); those places are commented.
 | Mac Core | ✅ Apple system colours, grouped panels, toolbar-style actions, flat push buttons and fields, tinted primary actions |
 | Topbar | ✅ One 72px / 24px spec for every theme |
 | Text size floor | ✅ Nothing below 11px |
-| Laptop mode | ✅ `laptop-density.css` holds only shared rules; Calendar's own rules live in `widgets/calendar.css` |
+| Laptop mode | ✅ `widget-size-compact-laptop.css` holds only shared rules; Calendar's own rules live in `widgets/calendar.css` |
 | English UI | ✅ All widgets, settings, pickers, mobile |
 | All widget CSS files | ✅ Header + numbered sections, same numbers in layout and colour file |
 | Global `--gd-space-xs/md` half steps | ✅ Snapped to the 4pt grid |

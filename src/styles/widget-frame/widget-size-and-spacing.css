@@ -76,7 +76,7 @@
      corner shape. Widget CSS still owns layout inside the body.
    ============================================================ */
 /* This frame contract applies to the desktop shell at every supported window
-   width. Portrait phone UI has no dashboard-grid-item and uses widget-frame/mobile-widget-frame.css. */
+   width. Portrait phone UI has no dashboard-grid-item and uses widget-frame/widget-size-mobile.css. */
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
     :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
     > :is(.glass-card, .widget-frame, .career-widget) {
@@ -239,7 +239,7 @@
     :where(.glass-icon-box, .glass-card-icon, .widget-card-icon, .widget-frame__icon) svg {
     width: clamp(14px, 0.75vw, 16px) !important;
     height: clamp(14px, 0.75vw, 16px) !important;
-    /* 굵은 선 아이콘의 바깥쪽이 svg 칸 경계에서 잘리지 않게 (모바일 mobile-widget-frame.css 와 같은 이유). */
+    /* 굵은 선 아이콘의 바깥쪽이 svg 칸 경계에서 잘리지 않게 (모바일 widget-size-mobile.css 와 같은 이유). */
     overflow: visible !important;
     /* 모서리 둥글림이 svg 에 붙으면(공통 둥근 모서리 규칙 등) 그림이 작은 원 모양으로 깎인다. 아이콘 그림 자체는 모서리를 두지 않는다. */
     border-radius: 0 !important;
@@ -296,4 +296,163 @@ html body .glass-card.widget-frame > .widget-frame__header
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   .floating-window .daily-journal-widget--floating > .widget-frame__header {
   display: none !important;
+}
+
+
+/* ============================================================
+   Per-widget size exceptions / 위젯별 크기 예외
+   ------------------------------------------------------------
+   EN: Theme and widget CSS must not set a widget's size or spacing.
+       The few unavoidable per-widget cases live here, at the bottom of
+       the widget size file, so there is still only one owner. Most of
+       them only make a widget's root element fill the frame it is given.
+   KO: 테마·위젯 CSS 는 위젯 크기·여백을 정하지 않는다. 어쩔 수 없는
+       위젯별 예외만 이 파일 맨 아래에 모은다(담당 파일은 하나).
+       대부분은 위젯 루트가 받은 칸을 꽉 채우게 하는 규칙이다.
+   ============================================================ */
+
+/* from widgets/calendar.css */
+.calendar-widget-frame {
+  height: 100%;
+  min-height: 0;
+}
+
+/* from widgets/calendar.css */
+.calendar-widget-frame {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding-top: 0 !important;
+  gap: var(--gd-sp-2) !important;
+}
+
+/* from widgets/calendar.css */
+.calendar-widget-frame:has(.calendar-view-body.is-month-view) {
+  gap: var(--gd-sp-2) !important;
+}
+
+/* from widgets/calendar.css */
+.calendar-full-view-layer > .calendar-widget-card {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+/* from widgets/calendar.css */
+.calendar-full-view-layer .calendar-widget-frame {
+  height: 100%;
+  min-height: 0;
+}
+
+@container gd-widget (max-width: 560px) {
+  /* from widgets/calendar.css */
+  .calendar-widget-frame {
+    padding-top: 0 !important;
+    gap: var(--gd-widget-section-gap) !important;
+  }
+}
+
+@container calendar-widget (max-height: 470px) {
+  /* from widgets/calendar.css */
+  .calendar-widget-frame {
+    gap: var(--gd-sp-2) !important;
+  }
+}
+
+/* from widgets/career.css */
+.career-widget {
+  height: 100%;
+  min-height: 0;
+}
+
+/* from widgets/diary-workspace.css */
+.diary-view-nav > .diary-nav-add-widget {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+/* from widgets/habit-tracker.css */
+.habit-tracker-widget > .widget-frame__body {
+  min-width: 0;
+}
+
+/* from widgets/journal.css */
+.daily-journal-widget {
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* from widgets/journal.css */
+.daily-journal-widget > .widget-frame__body {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* from widgets/memo.css */
+.memo-widget {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+/* from widgets/memo.css */
+.memo-widget > .widget-frame__body {
+  height: auto;
+  min-height: 0;
+}
+
+/* from widgets/memo.css */
+.memo-widget > .widget-frame__body,
+.memo-widget .memo-app,
+.memo-widget .memo-workspace {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* from widgets/money.css */
+.money-widget {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* from widgets/money.css */
+.money-full-view-layer > .money-widget {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+
+/* from widgets/study.css */
+.study-widget > .glass-card-body,
+.study-widget > .widget-frame__body {
+  min-height: 0;
+}
+
+/* from widgets/timer.css */
+.timer-widget {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* from widgets/today-focus.css */
+.today-focus-widget {
+  min-width: 0;
+}
+
+/* from widgets/today-focus.css */
+.today-focus-widget {
+  min-height: 0 !important;
 }

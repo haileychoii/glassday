@@ -234,7 +234,7 @@
      · aside padding-top / .sidebar-brand 높이 (사이드바 접기 버튼이 신호등 줄에 오도록)
    노트북 모드(46px, app/layout-modes.css)와 Tauri 창(46px, app/desktop-window.css)은
    더 안쪽 요소에서 토큰을 다시 정하므로 그 값이 그대로 우선한다.
-   html[data-theme] 선택자는 :root(viewport-breakpoints.css 의 74/80px 재정의)보다
+   html[data-theme] 선택자는 :root(screen-size-breakpoints.css 의 74/80px 재정의)보다
    우선순위가 높아 모든 화면 폭에서 52px 이 된다.
    ================================================================ */
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) {
@@ -967,9 +967,9 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
 /* =========================================================
    11. iPhone (모바일 레이아웃) 색
    화면 폭이 좁아 .mobile-layout 으로 그려질 때 Mac Core 를 iOS 앱처럼 보이게 하는 색.
-   예전에는 responsive/mobile-app.css 안에 크기 선언과 섞여 있었다.
+   예전에는 responsive/mobile-app-shell.css 안에 크기 선언과 섞여 있었다.
    그 파일에는 크기·배치만 남기고, 색·그림자·테두리 색은 여기로 옮겼다.
-   (같은 선택자의 크기 규칙은 responsive/mobile-app.css 의 "2. MAC CORE / MOBILE" 에 있다.)
+   (같은 선택자의 크기 규칙은 responsive/mobile-app-shell.css 의 "2. MAC CORE / MOBILE" 에 있다.)
 ========================================================= */:is(
   html[data-theme="mac-core"], body[data-theme="mac-core"],
   html.theme-mac-core, body.theme-mac-core
@@ -1036,7 +1036,7 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
   }
   /* Shared title background and frame color are owned by
      themes/app/widget-header.css; this layer only styles Mac-specific icons. */
-  /* Widget geometry and type scale are owned by widget-frame/mobile-widget-frame.css. */
+  /* Widget geometry and type scale are owned by widget-frame/widget-size-mobile.css. */
   & .widget-frame__icon {
     color: var(--ios-tint) !important;
     background: transparent !important;
@@ -1214,7 +1214,7 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
    12. 위젯별 안쪽 요소 (Career · Money · Memo · Journal · Study · Mood · Calendar)
    ---------------------------------------------------------
    무엇: 6장(묶음/행)과 7장(버튼/입력칸)의 공통 목록에 없는 "위젯 고유 클래스"의 색.
-         예전에는 fixes/shared-layout-and-theme-fixes.css 끝에 흩어져 있었고,
+         예전에는 fixes/late-fixes-layout-and-themes.css 끝에 흩어져 있었고,
          정의되지 않은 변수(--mac-material-*)를 써서 일부는 아예 적용되지 않았다.
    규칙: 색·테두리 색·그림자만 둔다. 크기·간격은 widgets/*.css 와
          foundation/layout-tokens.css 의 공통 규격을 따른다 (테두리 두께 1px 유지).
@@ -1585,7 +1585,7 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
    - 그 안의 줄(.today-focus-task / -mini-item / -empty)은 배경·테두리·그림자·모서리 제거
    - 마지막 줄을 뺀 각 줄 아래에 구분선(inset box-shadow 라 높이 변화 없음)
    크기(높이·여백)는 바꾸지 않는다 — 공통 위젯 규격(widgets/today-focus.css)을 그대로 쓴다.
-   :not(#gd-mac-list)는 corner-radius.css 의 card 반경 !important 를 이기기 위한
+   :not(#gd-mac-list)는 widget-corner-radius.css 의 card 반경 !important 를 이기기 위한
    우선순위 보정(ID 1개)이며 실제 id 와 무관하다.
    짝 파일: src/components/widgets/TodayFocusWidget.tsx (섹션·줄 구조)
    ================================================================ */
@@ -1903,7 +1903,7 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
      · 날짜       = 상자 없는 굵은 글자(눌러서 날짜 고르기 기능은 그대로 input[type=date])
      · Today      = 파란 글자 텍스트 버튼 (Apple 텍스트 버튼 규칙, 위 "강조색은 시스템 블루 하나" 블록과 같음)
    크기·간격은 widgets/calendar.css 그대로 두고 색·테두리·그림자만 바꾼다(테마 파일 = 색 담당 규칙).
-   44pt 터치 영역은 responsive/mobile-ios-hig.css 의 ::after 가 계속 맡는다.
+   44pt 터치 영역은 responsive/mobile-apple-hig-rules.css 의 ::after 가 계속 맡는다.
    #gd-mac-date 가드: 위 input[type="date"] 공통 macOS 날짜칸 규칙(흰 바탕·테두리)보다 이기기 위해
    같은 가드에 클래스 하나를 더해 특정도를 높였다. */
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .calendar-widget-toolbar .calendar-nav-button:not(#gd-mac-date) {

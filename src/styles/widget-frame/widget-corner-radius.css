@@ -19,7 +19,7 @@
  * 상자 이름 끝(-card, -item, -row, __empty …)으로 모서리 단계를 정하므로, 새 위젯도
  * 클래스 이름만 규칙대로 지으면 따로 radius 를 쓸 필요가 없다.
  * 색·크기 규칙은 여기 두지 않는다 (예전에 섞여 있던 Career 상태 선택칸 배치, Pixel 색 규칙은
- * widgets/career.css, themes/widgets/career.css, themes/pixel.css 로 옮겼다).
+ * widgets/career.css, themes/widgets/career.css, themes/pixel-desk.css 로 옮겼다).
  */
 
 :root {
@@ -484,4 +484,12 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-picker-option {
 :is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
   .mobile-layout .mobile-navigation-action {
   border-radius: 50% !important;
+}
+
+/* Study 10-minute timeline slots / 스터디 10분 시간표 칸
+   EN: Small grid cells read as squares; the control radius (12px) made them pills.
+   KO: 작은 칸이라 컨트롤 반경(12px)이면 알약 모양이 된다 → 작은 반경으로 네모답게.
+   Pixel Desk stays 0 via min(). / 픽셀 데스크는 0 유지. */
+html body .study10-slot {
+  border-radius: min(6px, var(--gd-radius-control)) !important;
 }

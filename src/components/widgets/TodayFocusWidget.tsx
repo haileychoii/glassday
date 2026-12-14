@@ -11,7 +11,7 @@
  * - Shared Context: src/context/DashboardDataContext.tsx
  * - Local tasks: useLocalStorage / glassday.todayFocus.tasks.v1
  * - Cross-widget action: src/constants/widgetNavigation.ts
- * - Style: src/styles/widgets/today-focus.css, responsive/viewport-breakpoints.css, theme overrides
+ * - Style: src/styles/widgets/today-focus.css, responsive/screen-size-breakpoints.css, theme overrides
  *
  * Figma 구조: Hero Summary, Top Tasks, Linked Mini Lists, Pinned Memo, Alert State
  * Variants: Default / Empty / Has Urgent Item / Compact

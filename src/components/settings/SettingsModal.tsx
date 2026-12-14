@@ -142,7 +142,7 @@ const WallpaperSetting = ({ theme }: { theme: WallpaperTheme }) => {
       <div>
         <strong>Background</strong>
         <span>
-          {theme === "glass-light" ? "Glass Light" : "Glass Dark"} 배경 이미지를 직접 고를 수 있어요.
+          {{ "glass-light": "Glass Light", "milky-frosted": "Milky Frosted", "glass-dark": "Glass Dark" }[theme]} 배경 이미지를 직접 고를 수 있어요.
           {error ? ` ${error}` : ""}
         </span>
       </div>
@@ -924,7 +924,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
 
             {/* Glass 재질 선택: Glass-light / Glass-dark 테마에서만 보인다.
                 값 저장·적용: constants/uiPreferences.ts (saveGlassStyle → <html data-glass-style>).
-                재질 값: styles/themes/glass-styles.css. 버튼 모양은 위 Scrollbars·아래 Mobile tab labels 와 같은 토글 묶음. */}
+                재질 값: styles/themes/glass-materials-frosted-clear-blur.css. 버튼 모양은 위 Scrollbars·아래 Mobile tab labels 와 같은 토글 묶음. */}
             {(theme === "glass-light" || theme === "glass-dark") && (
               <div className="settings-toggle-row">
                 <div>

@@ -3,7 +3,7 @@
    Win95 스크롤바 16px, 상단바·사이드바 버튼 높이는 위젯이 아닌 앱 크롬. */
 /* ============================================================================
  * GLASSDAY / PIXEL DESK — 공유 테마 (PC + 모바일 공통 기반)
- * 파일: src/styles/themes/pixel.css
+ * 파일: src/styles/themes/pixel-desk.css
  * ============================================================================
  *
  * [연결 파일]
@@ -772,9 +772,9 @@ html[data-theme="pixel-desk"] .app-shell-main {
 }
 
 /* Desktop widget shell size, header spacing, title typography, and body inset
-   are intentionally absent here. foundation/layout-tokens.css + widget-frame/widget-frame.css own
+   are intentionally absent here. foundation/layout-tokens.css + widget-frame/widget-size-and-spacing.css own
    those shared measurements; Pixel owns only its color, border, shadow, and
-   square-window appearance. Pixel mobile content sizing stays in responsive/mobile-app.css. */
+   square-window appearance. Pixel mobile content sizing stays in responsive/mobile-app-shell.css. */
 
 /* Shared inner panels: same light gray surface, no glossy gradients. */
 :is(
@@ -1256,7 +1256,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
  * [기존 오류의 원인]
  * 이전 CSS는 .mobile-widget-slot > .glass-card를 선택했다.
  * 실제 DOM에는 중간에 .widget-instance-root가 있으므로 불일치했다.
- * 그 결과 기존 pixel.css의 가짜 제목줄이 그대로 표시됐다.
+ * 그 결과 기존 pixel-desk.css의 가짜 제목줄이 그대로 표시됐다.
  *
  * [수정 원칙]
  * - React/JSX 요소 추가 없음
@@ -1333,7 +1333,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
   /* =========================================================
    * 4. GlassCard 가짜 제목줄 제거
    *
-   * 파일: src/styles/themes/pixel.css
+   * 파일: src/styles/themes/pixel-desk.css
    *
    * ::before → 남색 장식용 줄
    * ::after  → 클릭할 수 없는 _ □ × 모양
@@ -1351,7 +1351,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
   /* themes/app/widget-header.css supplies the common title surface; this file only
    * provides Pixel's navy and white theme tokens. */
 
-  /* Shared responsive/mobile-app.css shared geometry section owns title alignment and icon dimensions.
+  /* Shared responsive/mobile-app-shell.css shared geometry section owns title alignment and icon dimensions.
    * Pixel uses the exact same 26px artwork and no SVG glyph as laptop. */
 
   & :is(.widget-frame__icon) {
@@ -1563,7 +1563,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
    *
    * 파일: TimerWidget.tsx
    *       widgets/timer.css
-   *       responsive/mobile-app.css Timer section
+   *       responsive/mobile-app-shell.css Timer section
    *
    * Timer의 현재 베이지색은 기존 Pixel 테마에서 온다.
    * 바깥 창과 원형 시계의 배경을 통일한다.
@@ -2043,7 +2043,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
   box-shadow: var(--w95-shadow-input);
 }
 
-/* Pixel Desk shape tokens are centralized in widget-frame/corner-radius.css. */
+/* Pixel Desk shape tokens are centralized in widget-frame/widget-corner-radius.css. */
 
 /* =========================================================
    Pixel Desk final event color bridge
@@ -2160,7 +2160,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
 
 /* Pixel Desk small-web fallback
    This applies only to the pre-MobileLayout web shell at 768-920px. The
-   dedicated mobile shell has its matching surface in responsive/mobile-app.css. / 768~920px
+   dedicated mobile shell has its matching surface in responsive/mobile-app-shell.css. / 768~920px
    구간의 Pixel 탭도 투명한 바가 아니라 실제 윈도우 패널처럼 보이게 한다. */
 @media (max-width: 920px) {
   :is(
@@ -2362,7 +2362,7 @@ html[data-theme="pixel-desk"] .app-shell-main {
 
 /* ------------------------------------------------------------
    Pixel Desk: 사용자가 고른 색(Diary 색 견본, Calendar 일정 색)을 회색 컨트롤 규칙보다 우선 — 색
-   (예전에는 widget-frame/corner-radius.css 에 섞여 있었다. 모서리 값만 그 파일에 남겼다.)
+   (예전에는 widget-frame/widget-corner-radius.css 에 섞여 있었다. 모서리 값만 그 파일에 남겼다.)
    ------------------------------------------------------------ */
 
 /* Pixel Desk keeps its raised gray controls, while user-picked colors remain

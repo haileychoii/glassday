@@ -11,7 +11,7 @@
    font-family 이름은 constants/fonts.ts의 value 및 저장된 Memo fontFamily와 일치해야 한다.
    ============================================================ */
 /* Mona12/MonaS12 system fonts: Pixel Desk and Retro pick these in
-   themes/pixel.css, themes/retro.css, and constants/fonts.ts. Keep the
+   themes/pixel-desk.css, themes/retro.css, and constants/fonts.ts. Keep the
    theme's choice there; this import only registers the font files. */
 @import url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font/web/mona.css");
 

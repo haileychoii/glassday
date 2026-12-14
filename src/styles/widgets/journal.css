@@ -10,7 +10,7 @@
    함께 보는 파일
      - 색·배경·테두리: src/styles/themes/widgets/journal.css  ← 섹션 이름이 이 파일과 같다
      - 화면을 그리는 컴포넌트: src/components/widgets/DailyJournalWidget.tsx
-     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-frame.css
+     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-size-and-spacing.css
      - 글자 크기 단계(--gd-widget-text-*) / 간격(--gd-sp-*): src/styles/foundation/layout-tokens.css,
        src/styles/foundation/design-tokens.css
 
@@ -41,10 +41,6 @@
 .daily-journal-widget {
   --journal-gap: 8px;
   --journal-panel-shadow: var(--gd-widget-panel-shadow, none);
-
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
   overflow: hidden;
 
   /* dashboard 크기 변경에 따라 요약 행의 열 개수 결정 */
@@ -57,8 +53,6 @@
 .daily-journal-widget > .widget-frame__body {
   display: grid;
   grid-template-rows: minmax(0, 1fr);
-  min-width: 0;
-  min-height: 0;
   overflow: hidden;
 }
 

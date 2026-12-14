@@ -10,7 +10,7 @@
    함께 보는 파일
      - 색·배경·테두리: src/styles/themes/widgets/calendar.css  ← 섹션 이름이 이 파일과 같다
      - 화면을 그리는 컴포넌트: src/components/widgets/CalendarWidget.tsx (월 보기: calendar/MonthCalendar.tsx, 주·일 보기: calendar/WeekTimeline.tsx, 색 고르기: calendar/EventColorPicker.tsx)
-     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-frame.css
+     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-size-and-spacing.css
      - 글자 크기 단계(--gd-widget-text-*) / 간격(--gd-sp-*): src/styles/foundation/layout-tokens.css,
        src/styles/foundation/design-tokens.css
 
@@ -44,8 +44,6 @@
 }
 
 .calendar-widget-frame {
-  height: 100%;
-  min-height: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -62,14 +60,9 @@
 
 .calendar-widget-frame {
   box-sizing: border-box !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
   /* First-section alignment
      GlassCard already owns the gap below the shared title row.
      Calendar 내부에서 상단 여백을 한 번 더 더하지 않도록 0으로 유지한다. */
-  padding-top: 0 !important;
-  gap: var(--gd-sp-2) !important;
   overflow-x: hidden !important;
 }
 
@@ -102,10 +95,6 @@
    a tighter title-to-grid rhythm so the six calendar rows receive more height
    without shrinking the event chips themselves. / 월간 화면만 상단 간격을 압축한다. */
 
-.calendar-widget-frame:has(.calendar-view-body.is-month-view) {
-  gap: var(--gd-sp-2) !important;
-}
-
 /* Event and cell corners use the shared widget radius hierarchy. */
 
 /* Full Calendar view: keep the same widget/data tree, but move its card above
@@ -129,12 +118,6 @@
 .calendar-full-view-layer > .calendar-widget-card {
   display: grid !important;
   grid-template-rows: auto minmax(0, 1fr) !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  max-height: none !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
   border-radius: var(--gd-radius-panel);
 }
 
@@ -142,11 +125,6 @@
 
 .calendar-full-view-layer .widget-frame__body {
   overflow: hidden !important;
-}
-
-.calendar-full-view-layer .calendar-widget-frame {
-  height: 100%;
-  min-height: 0;
 }
 
 /* Full-view workspace: reserve the viewport for the calendar and keep the
@@ -1384,12 +1362,6 @@ body.theme-pixel-desk .calendar-range-chip {
 }
 
 @container gd-widget (max-width: 560px) {
-  .calendar-widget-frame {
-    /* Body start spacing belongs to the shared frame; only the calendar's
-       internal section rhythm remains widget-specific. */
-    padding-top: 0 !important;
-    gap: var(--gd-widget-section-gap) !important;
-  }
 
   .calendar-month-weekdays,
   .calendar-month-week-row {
@@ -1649,12 +1621,12 @@ body.theme-pixel-desk .calendar-range-chip {
    Day 목록 카드 왼쪽 색 줄 (Pixel Desk 제외 모든 테마)
    대상: CalendarWidget.tsx Day 보기의 .calendar-event-item (<button>).
    TSX는 style="--event-color: …; border-left: 6px solid …"를 인라인으로 주지만,
-   이 파일 위쪽과 shared-layout-and-theme-fixes.css의 ".calendar-event-item
+   이 파일 위쪽과 late-fixes-layout-and-themes.css의 ".calendar-event-item
    { border-left: 1px solid rgba(255,255,255,.38) !important }" 같은 규칙이
    !important로 인라인 값을 이겨서, Pastel 등에서 홈 화면 카드의 일정 색 줄이 사라졌다.
    Week compact 카드(.calendar-week-compact-event)는 4px 색 줄이 있으므로 같은 모양으로 맞춘다.
    Pixel Desk는 카드 전체를 일정 색으로 칠하고 Win95 3D 테두리를 쓰므로
-   (themes/pixel.css "일정 카드 색상" 블록) 여기서 제외한다.
+   (themes/pixel-desk.css "일정 카드 색상" 블록) 여기서 제외한다.
    :not(#gd-calendar-stripe-guard)는 우선순위 보정용(ID 1개)이며 실제 id와 무관하다.
  */
 
@@ -2067,7 +2039,7 @@ body.theme-pixel-desk .calendar-range-chip {
    남는 높이는 flex로 나눠 가진다(행이 많아도 위젯이 짧으면 스크롤). */
 .calendar-month-week-row:not(#gd-month-v2) {
   gap: 0 !important;
-  /* 구분선이 직선으로 보이도록 공통 inset-card 모서리 규칙(corner-radius.css)을 끈다. */
+  /* 구분선이 직선으로 보이도록 공통 inset-card 모서리 규칙(widget-corner-radius.css)을 끈다. */
   border-radius: 0 !important;
   --gd-calendar-month-row-fit: calc(
     var(--gd-calendar-month-pad) * 2 + var(--gd-calendar-month-number) +
@@ -2416,9 +2388,6 @@ body.theme-pixel-desk .calendar-range-chip {
    앞으로 옮기면 화면이 달라질 수 있다. */
 
 @container calendar-widget (max-height: 470px) {
-  .calendar-widget-frame {
-    gap: var(--gd-sp-2) !important;
-  }
 
 
   .calendar-widget-frame {
@@ -2600,7 +2569,7 @@ body.theme-pixel-desk .calendar-range-chip {
 /* ---------------------------------------------------------
    노트북 모드 (.app-shell-surface.is-laptop) — 일(Day) 목록을 촘촘하게
    ---------------------------------------------------------
-   예전에는 widget-frame/laptop-density.css 에 있었다. 그 파일은 모든 위젯 공통 규칙
+   예전에는 widget-frame/widget-size-compact-laptop.css 에 있었다. 그 파일은 모든 위젯 공통 규칙
    (본문 버튼·입력칸 크기)만 두고, Calendar 고유 클래스는 여기로 옮겼다.
    연결: 노트북 모드 전환 = app/layout-modes.css 와 DashboardGrid.tsx,
          글자 크기 토큰 = foundation/layout-tokens.css "9-1. 노트북 모드",
@@ -2667,7 +2636,7 @@ body.theme-pixel-desk .calendar-range-chip {
        글자만 16px(iOS 확대 방지)로 커져 "너무 어색"하다는 피드백을 여러 번 받았다.
        두 줄 모두 높이 32px(--gd-control-height-sm), 안쪽 버튼 28px, 글자 13px(item) 로 통일.
    이 파일은 크기·배치만. 색·테두리는 themes/widgets/calendar.css 같은 이름 섹션.
-   모서리는 widget-frame/corner-radius.css 토큰 → Pixel Desk 는 자동으로 0.
+   모서리는 widget-frame/widget-corner-radius.css 토큰 → Pixel Desk 는 자동으로 0.
    예전 규칙이 여러 파일(app/controls.css, responsive/*, 이 파일 위쪽)에 흩어져 있어
    가짜 id(#gd-cal-bar)로 특정도를 올려 이 섹션 하나가 최종 배치를 정하게 했다.
    ============================================================ */

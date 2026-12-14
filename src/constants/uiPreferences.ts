@@ -89,7 +89,7 @@ export const saveMobileTabLabelsVisibility = (visible: boolean) => {
  *   - clear   : iOS 투명 유리. 거의 흐리지 않아 뒤가 또렷이 비치고, 가장자리 빛만 강하다.
  *   - blur    : One UI 흐림. 아주 크게 흐려 색만 남고, 흰빛 없이 배경 색 그대로.
  * 적용: <html>/<body> 의 data-glass-style 속성.
- * 실제 재질 값: src/styles/themes/glass-styles.css (테마 파일 = 색·재질 담당).
+ * 실제 재질 값: src/styles/themes/glass-materials-frosted-clear-blur.css (테마 파일 = 색·재질 담당).
  * 설정 화면: src/components/settings/SettingsModal.tsx "Glass style" 줄.
  * 앱 시작 때 적용: src/App.tsx (탭 글자 설정과 같은 자리).
  * ============================================================ */

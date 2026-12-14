@@ -26,8 +26,8 @@
  * [관련 CSS]
  * - app/dashboard-grid.css
  * - app/layout-modes.css
- * - responsive/viewport-breakpoints.css
- * - fixes/shared-layout-and-theme-fixes.css
+ * - responsive/screen-size-breakpoints.css
+ * - fixes/late-fixes-layout-and-themes.css
  *
  * [Grid 규칙]
  * - 모든 desktop Breakpoint는 같은 12-column 좌표계

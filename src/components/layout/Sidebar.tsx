@@ -13,7 +13,7 @@
  *
  * 스타일 연결:
  * - Base: `src/styles/app/app-shell.css`
- * - Mode: `src/styles/app/layout-modes.css`, `src/styles/responsive/viewport-breakpoints.css`
+ * - Mode: `src/styles/app/layout-modes.css`, `src/styles/responsive/screen-size-breakpoints.css`
  * - Theme override: `src/styles/themes/*.css`
  *
  * Figma 구조:

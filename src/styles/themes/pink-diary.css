@@ -292,7 +292,7 @@ body:is([data-theme="retro"], .theme-retro) {
 }
 
 /* ── 모바일 ──────────────────────────────────────────────
-   (예전엔 widget-frame/mobile-widget-frame.css 에 이 테마 모바일 색이 따로 있었다 → 이 파일로 옮김)
+   (예전엔 widget-frame/widget-size-mobile.css 에 이 테마 모바일 색이 따로 있었다 → 이 파일로 옮김)
    모바일 본문 영역은 비워 두어 body 의 분홍 모눈이 보이게 한다.
    아래 위젯 카드·제목줄 규칙은 데스크톱·모바일 공통인데, 옛 retro.css·모바일 공통 규칙이 더 강해서
    #gd-digi 가드(가짜 id 로 특정도 +1)를 붙여 여기서 확실히 이기게 했다. */
@@ -325,7 +325,7 @@ body:is([data-theme="retro"], .theme-retro) {
   color: var(--dc-ink) !important;
 }
 
-/* 모바일 안쪽 칸: 공통 규칙(responsive/mobile-app.css)의 1px 테두리와 위의 2px 외곽선이 겹쳐
+/* 모바일 안쪽 칸: 공통 규칙(responsive/mobile-app-shell.css)의 1px 테두리와 위의 2px 외곽선이 겹쳐
    선이 두 겹으로 두꺼워 보였다 → 테두리는 투명, 외곽선 하나만. 요약 칸은 버터 크림 포인트. */
 :is(html, body):is([data-theme="retro"], .theme-retro) .mobile-layout
   :is(.today-focus-hero, .today-focus-section, .study10-summary-card, .career-summary-card,

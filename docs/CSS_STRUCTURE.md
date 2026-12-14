@@ -35,7 +35,7 @@ flowchart LR
 
 - 위젯의 기본 규격(바깥 틀의 길이·높이·안쪽 여백·제목줄 높이·카드 사이 간격·모서리 등)은
   모든 위젯·모든 테마를 통틀어 **`src/styles/widget-frame/`** (값은 `foundation/layout-tokens.css`)만 정한다.
-  모바일 규격은 같은 폴더의 `mobile-widget-frame.css`.
+  모바일 규격은 같은 폴더의 `widget-size-mobile.css`.
 - `themes/*.css`, `themes/widgets/*.css`: 색·투명도·흐림·테두리 색·그림자만. 길이·여백·위치 선언 금지.
 - `widgets/<위젯>.css`: 위젯 **안쪽 내용물**의 배치만. 바깥 틀(`.widget-frame`, `.glass-card`, 제목줄)의
   크기·여백을 다시 정하지 않는다. 본문이 틀을 채우게 하는 `height:100%`·`min-height:0`·`overflow` 정도만 허용.
@@ -46,14 +46,14 @@ flowchart LR
 
 | 바꾸고 싶은 것 | 첫 번째로 열 파일 | 이어서 볼 파일 |
 |---|---|---|
-| 모바일 상단/스크롤/하단 탭 | `src/components/layout/MobileLayout.tsx` | `src/components/layout/MobileNavigation.tsx`, `src/styles/responsive/mobile-app.css` |
-| 모바일 위젯 순서/슬롯 | `src/components/mobile/MobileDashboard.tsx` | `WidgetSlot.tsx`, `widget-frame/mobile-widget-frame.css` |
-| 모든 데스크톱 위젯 제목/아이콘/안쪽 여백 | `src/styles/foundation/layout-tokens.css` | `src/styles/widget-frame/widget-frame.css` |
+| 모바일 상단/스크롤/하단 탭 | `src/components/layout/MobileLayout.tsx` | `src/components/layout/MobileNavigation.tsx`, `src/styles/responsive/mobile-app-shell.css` |
+| 모바일 위젯 순서/슬롯 | `src/components/mobile/MobileDashboard.tsx` | `WidgetSlot.tsx`, `widget-frame/widget-size-mobile.css` |
+| 모든 데스크톱 위젯 제목/아이콘/안쪽 여백 | `src/styles/foundation/layout-tokens.css` | `src/styles/widget-frame/widget-size-and-spacing.css` |
 | 카드 사이 바깥 간격 | `src/components/grid/DashboardGrid.tsx` | `src/styles/foundation/layout-tokens.css`의 `--gd-widget-outer-gap` |
 | 특정 위젯의 내부 모습 | `src/components/widgets/[Name]Widget.tsx` | `src/styles/widgets/[name].css` |
-| 특정 위젯의 모바일 배치 | 위젯 TSX에서 `className` 찾기 | `src/styles/responsive/mobile-app.css` 또는 `widget-frame/mobile-widget-frame.css` |
-| 테마 색/투명도/blur | `src/styles/themes/[name].css` | `src/styles/themes/app/glass-blur.css` |
-| Desktop/Laptop 그리드 | `src/components/grid/DashboardGrid.tsx` | `gridDefaults.ts`, `app/dashboard-grid.css`, `fixes/shared-layout-and-theme-fixes.css` |
+| 특정 위젯의 모바일 배치 | 위젯 TSX에서 `className` 찾기 | `src/styles/responsive/mobile-app-shell.css` 또는 `widget-frame/widget-size-mobile.css` |
+| 테마 색/투명도/blur | `src/styles/themes/[name].css` | `src/styles/themes/app/glass-blur-final-layer.css` |
+| Desktop/Laptop 그리드 | `src/components/grid/DashboardGrid.tsx` | `gridDefaults.ts`, `app/dashboard-grid.css`, `fixes/late-fixes-layout-and-themes.css` |
 | 새 위젯이 선택 목록에 안 나타남 | `src/constants/widgets.ts` | `WidgetRenderer.tsx`, `DashboardGrid.tsx`, `dashboardTabs.ts` |
 
 ## import 순서와 파일 책임
@@ -72,13 +72,13 @@ flowchart LR
    각 테마 파일에서 palette와 semantic material을 정의하고, 앱·위젯별 색 파일이 뒤에서 적용
 4. widgets/*.css
    위젯 본문 내부 구성
-5. responsive/viewport-breakpoints.css → fixes/shared-layout-and-theme-fixes.css
+5. responsive/screen-size-breakpoints.css → fixes/late-fixes-layout-and-themes.css
    뷰포트 구조 전환 → 기존 호환/안전 보정
-6. responsive/mobile-app.css → themes/pink-diary.css → app/desktop-window.css
+6. responsive/mobile-app-shell.css → themes/pink-diary.css → app/desktop-window.css
    모바일 화면 → Pink Diary 최종 덮어쓰기 → Tauri 창 호스트
-7. widget-frame/widget-frame.css → widget-frame/mobile-widget-frame.css → app/motion-and-focus.css
-   → themes/app/widget-header.css → widget-frame/corner-radius.css
-   → widget-frame/mobile-widget-stacking.css → themes/app/glass-blur.css
+7. widget-frame/widget-size-and-spacing.css → widget-frame/widget-size-mobile.css → app/motion-and-focus.css
+   → themes/app/widget-header.css → widget-frame/widget-corner-radius.css
+   → widget-frame/widget-stacking-mobile.css → themes/app/glass-blur-final-layer.css
    → themes/app/settings-dialog.css
    데스크톱 프레임 → 모바일 공통 규격 → 동작/표면 마감
 ```
@@ -98,21 +98,21 @@ flowchart LR
 | `app/dashboard-grid.css` | 그리드, drag/resize/edit interaction | 적합. 실제 카드 간격 값은 `DashboardGrid.tsx`와 `foundation/layout-tokens.css`가 연결한다. |
 | `app/floating-windows.css` | 공통 floating window 구조/층위 | 적합. 표면 재질은 theme/final surface layer와 함께 결정된다. |
 | `app/command-palette.css` | command palette, quick capture, sync indicator | 적합하지만 세 컴포넌트가 한 파일에 묶여 있다. |
-| `responsive/viewport-breakpoints.css` | viewport에 따른 앱 셸 전환 | 대체로 적합. widget container query는 widget CSS에 남아 있어야 한다. |
-| `fixes/shared-layout-and-theme-fixes.css` | 정말 필요한 cross-component 안전 보정 | 현재 가장 역할에서 벗어남. 3,500줄대이며 Career/Study/Widget별 배치·간격과 theme별 Mac/Pixel 보정까지 들어 있다. 파일 주석의 “theme 색/위젯 전용 spacing을 넣지 않는다”와 실제 내용이 맞지 않는다. |
-| `responsive/mobile-app.css` | 휴대폰 전용 레이아웃 | 방향은 맞지만 6,700줄대로 shell, 위젯별 배치, theme/mobile 예외가 한 파일에 몰려 있다. 모바일 스타일의 단일 책임 파일이라고 보기 어렵다. |
-| `widget-frame/mobile-widget-frame.css` | 모바일 공통 frame, touch, spacing | 부분 적합. 공통 geometry 외에 radius, memo 전용 surface/shape, 개별 widget selector도 포함하고 `responsive/mobile-app.css`와 일부 규칙이 겹친다. |
-| `widget-frame/mobile-widget-stacking.css` | 세로 카드 흐름과 자동 높이 슬롯 안전성 | 적합. 모바일 카드의 배치 계약만 담당한다. |
-| `widget-frame/widget-frame.css` | Desktop/Tauri 위젯 header/body/title/icon 공통 geometry와 frame 배경 연결 | 적합. theme의 semantic token을 모든 데스크톱 widget root에 연결한다. |
+| `responsive/screen-size-breakpoints.css` | viewport에 따른 앱 셸 전환 | 대체로 적합. widget container query는 widget CSS에 남아 있어야 한다. |
+| `fixes/late-fixes-layout-and-themes.css` | 정말 필요한 cross-component 안전 보정 | 현재 가장 역할에서 벗어남. 3,500줄대이며 Career/Study/Widget별 배치·간격과 theme별 Mac/Pixel 보정까지 들어 있다. 파일 주석의 “theme 색/위젯 전용 spacing을 넣지 않는다”와 실제 내용이 맞지 않는다. |
+| `responsive/mobile-app-shell.css` | 휴대폰 전용 레이아웃 | 방향은 맞지만 6,700줄대로 shell, 위젯별 배치, theme/mobile 예외가 한 파일에 몰려 있다. 모바일 스타일의 단일 책임 파일이라고 보기 어렵다. |
+| `widget-frame/widget-size-mobile.css` | 모바일 공통 frame, touch, spacing | 부분 적합. 공통 geometry 외에 radius, memo 전용 surface/shape, 개별 widget selector도 포함하고 `responsive/mobile-app-shell.css`와 일부 규칙이 겹친다. |
+| `widget-frame/widget-stacking-mobile.css` | 세로 카드 흐름과 자동 높이 슬롯 안전성 | 적합. 모바일 카드의 배치 계약만 담당한다. |
+| `widget-frame/widget-size-and-spacing.css` | Desktop/Tauri 위젯 header/body/title/icon 공통 geometry와 frame 배경 연결 | 적합. theme의 semantic token을 모든 데스크톱 widget root에 연결한다. |
 | `themes/app/widget-header.css` | 공통 header의 테마별 색/재질 | 적합. frame 크기는 바꾸지 않는다. |
-| `widget-frame/corner-radius.css` | 공통 radius scale 적용 | 부분 적합. 데스크톱과 모바일 규칙을 모았지만 모바일 radius 규칙 일부가 `widget-frame/mobile-widget-frame.css`에도 남아 있다. |
-| `themes/app/glass-blur.css` | glass/floating layer의 최종 blur 적용 | 부분 적합. theme token을 쓰는 곳과 고정 blur 값을 직접 쓰는 곳이 함께 있다. |
+| `widget-frame/widget-corner-radius.css` | 공통 radius scale 적용 | 부분 적합. 데스크톱과 모바일 규칙을 모았지만 모바일 radius 규칙 일부가 `widget-frame/widget-size-mobile.css`에도 남아 있다. |
+| `themes/app/glass-blur-final-layer.css` | glass/floating layer의 최종 blur 적용 | 부분 적합. theme token을 쓰는 곳과 고정 blur 값을 직접 쓰는 곳이 함께 있다. |
 | `app/motion-and-focus.css` | hover/focus/motion/reduced-motion | 적합. |
 | `app/desktop-window.css` | Tauri host의 투명 배경, native window edge, host 전용 셸/본문 글자 밀도 | 대체로 적합. Tauri에서만 적용되는 표시 모드 규칙이 함께 있다. |
 | `themes/pastel.css`, `aurora.css`, `glass-dark.css` | theme palette, 배경, 표면 재질 | 대부분 적합. scrollbar 같은 작은 control geometry는 예외로 섞여 있다. |
 | `themes/glass-light.css` | Glass Light palette/material과 backdrop | 부분 적합. 표면 규칙 외에 scrollbar 크기 등 치수 선언이 있다. |
 | `themes/mac-core.css` | Mac Core palette와 macOS appearance | 현재 기준 위반. title/header 높이, padding, font-size, 버튼/아이콘 크기 등 geometry까지 바꾼다. |
-| `themes/pixel.css`, `themes/retro.css` | Pixel/Retro palette와 Windows식 표면/모양 | 현재 기준 위반. 제목줄 높이, control 크기·간격, 위치를 직접 정한다. 사각 radius 예외와 별개로 sizing/spacing이 공통 프레임을 덮는다. |
+| `themes/pixel-desk.css`, `themes/retro.css` | Pixel/Retro palette와 Windows식 표면/모양 | 현재 기준 위반. 제목줄 높이, control 크기·간격, 위치를 직접 정한다. 사각 radius 예외와 별개로 sizing/spacing이 공통 프레임을 덮는다. |
 | `themes/pink-diary.css` | Retro ID에 연결된 Pink Diary palette와 surface | 대체로 적합. 최종 theme layer이므로 적용 순서를 기억해야 한다. |
 | `themes/widgets/career.css` | Career 카드/보드의 theme 재질 | 부분 적합. `@media`/`@container` 재배치 규칙도 들어 있다. |
 | `themes/widgets/diary-workspace.css` | Diary canvas/note 색과 표면 | 적합도 높음. canvas geometry는 `widgets/diary-workspace.css` 소유다. |
@@ -133,15 +133,15 @@ flowchart LR
 | `widgets/money.css` | Money 화면/거래/상세 내부 | 적합. detail 내부 스크롤과 차트 색 데이터는 widget 책임이다. |
 | `widgets/mood.css` | Mood metric rows와 편집 상태 | 적합. row 표면 토큰 값은 theme surface와 공유한다. |
 | `app/settings-dialog.css` | Settings component 내부 구조/상태 | 부분 적합. Settings 바깥 창 구조는 `app/app-shell.css`와 `app/floating-windows.css`, 표면은 `themes/app/settings-dialog.css`에도 분산돼 있다. |
-| `widgets/study.css` | Study planner/timeline/detail 내부 | 적합. `fixes/shared-layout-and-theme-fixes.css`에 남은 Study spacing 보정과 겹치는 부분은 정리 대상이다. |
+| `widgets/study.css` | Study planner/timeline/detail 내부 | 적합. `fixes/late-fixes-layout-and-themes.css`에 남은 Study spacing 보정과 겹치는 부분은 정리 대상이다. |
 | `widgets/timer.css` | Timer 모드/시계/액션/내부 설정 | 적합. floating shell은 detached/overlay 계층을 따른다. |
 | `widgets/diary-workspace.css` | Diary workspace canvas와 이동 가능한 note block | 적합. 좌표/resize는 grid engine 책임이다. |
 | `app/widget-popout-window.css` | 분리 창 안의 공통 shell | 적합. 위젯 본문은 기존 위젯 CSS를 재사용한다. |
 
 ### 이 검토에서 확인된 우선 정리 항목
 
-1. `fixes/shared-layout-and-theme-fixes.css`에서 widget별 간격·치수는 원래 소유자인 token/widget CSS로 옮기고, 실제 safety rule만 남긴다.
-2. `widget-frame/mobile-widget-frame.css`와 `responsive/mobile-app.css`의 radius/위젯별 예외를 분리해 공통 모바일 geometry 한 곳과 각 위젯 콘텐츠 파일로 귀속시킨다.
+1. `fixes/late-fixes-layout-and-themes.css`에서 widget별 간격·치수는 원래 소유자인 token/widget CSS로 옮기고, 실제 safety rule만 남긴다.
+2. `widget-frame/widget-size-mobile.css`와 `responsive/mobile-app-shell.css`의 radius/위젯별 예외를 분리해 공통 모바일 geometry 한 곳과 각 위젯 콘텐츠 파일로 귀속시킨다.
 3. Mac Core/Pixel/Retro의 frame 치수·spacing·title typography를 공통 frame token으로 되돌리고, 테마에는 표면/색/테두리/그림자와 의도된 shape 차이만 남긴다.
 4. (완료) 위젯 색은 `themes/widgets/<위젯>.css`, 배치는 `widgets/<위젯>.css`로 나눴고 `today.css`는 `today-focus.css`에 합쳤다.
 

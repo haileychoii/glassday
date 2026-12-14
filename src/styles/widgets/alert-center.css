@@ -9,7 +9,7 @@
    함께 보는 파일
      - 색·배경·테두리: src/styles/themes/widgets/alert-center.css  ← 섹션 이름이 이 파일과 같다
      - 화면을 그리는 컴포넌트: src/components/widgets/AlertCenterWidget.tsx
-     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-frame.css
+     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-size-and-spacing.css
      - 글자 크기 단계(--gd-widget-text-*) / 간격(--gd-sp-*): src/styles/foundation/layout-tokens.css,
        src/styles/foundation/design-tokens.css
 

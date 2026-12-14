@@ -3,7 +3,7 @@
  * - 테마별로 localStorage 에 data URL(JPEG, 긴 변 1920px 이하)로 저장한다.
  * - <style id="gd-custom-wallpaper"> 로 --gd-theme-wallpaper 를 해당 테마에서만 덮는다.
  */
-export const WALLPAPER_THEMES = ["glass-light", "glass-dark"] as const;
+export const WALLPAPER_THEMES = ["glass-light", "milky-frosted", "glass-dark"] as const;
 export type WallpaperTheme = (typeof WALLPAPER_THEMES)[number];
 
 const key = (theme: WallpaperTheme) => `glassday.wallpaper.${theme}`;

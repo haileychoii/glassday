@@ -95,14 +95,14 @@ WidgetId
 
 | UI 영역 | React 파일 | CSS 파일 | Data / Context | Type | Theme 연결 | Grid 등록 |
 |---|---|---|---|---|---|---|
-| Root | `src/App.tsx` | `foundation/base.css`, `responsive/viewport-breakpoints.css` | CloudSyncContext, DashboardDataContext | `workspace.ts` | `constants/themes.ts` | - |
+| Root | `src/App.tsx` | `foundation/base.css`, `responsive/screen-size-breakpoints.css` | CloudSyncContext, DashboardDataContext | `workspace.ts` | `constants/themes.ts` | - |
 | App Shell | `components/layout/AppShell.tsx` | `app/layout-modes.css`, `foundation/base.css` | local UI state | `DashboardLayoutMode` | 모든 Theme CSS | - |
-| Sidebar | `components/layout/Sidebar.tsx` | `foundation/base.css`, `responsive/viewport-breakpoints.css`, Theme CSS | useDashboardTabs | DashboardTab | Theme별 sidebar override | - |
-| Topbar | `components/layout/Topbar.tsx` | `app/controls.css`, `responsive/viewport-breakpoints.css`, Theme CSS | layout/edit/settings callback | `DashboardLayoutMode` | Theme별 topbar override | - |
-| Workspace Tabs | `components/layout/WorkspaceTabsNav.tsx` | `responsive/viewport-breakpoints.css`, Theme CSS | useDashboardTabs | DashboardTab | icon/theme event | - |
-| Dashboard Grid | `components/grid/DashboardGrid.tsx` | `app/dashboard-grid.css`, `fixes/shared-layout-and-theme-fixes.css` | useDashboardTabs | GridLayoutItem, WidgetId | 공통 surface token | Renderer |
+| Sidebar | `components/layout/Sidebar.tsx` | `foundation/base.css`, `responsive/screen-size-breakpoints.css`, Theme CSS | useDashboardTabs | DashboardTab | Theme별 sidebar override | - |
+| Topbar | `components/layout/Topbar.tsx` | `app/controls.css`, `responsive/screen-size-breakpoints.css`, Theme CSS | layout/edit/settings callback | `DashboardLayoutMode` | Theme별 topbar override | - |
+| Workspace Tabs | `components/layout/WorkspaceTabsNav.tsx` | `responsive/screen-size-breakpoints.css`, Theme CSS | useDashboardTabs | DashboardTab | icon/theme event | - |
+| Dashboard Grid | `components/grid/DashboardGrid.tsx` | `app/dashboard-grid.css`, `fixes/late-fixes-layout-and-themes.css` | useDashboardTabs | GridLayoutItem, WidgetId | 공통 surface token | Renderer |
 | Floating Window | `components/common/FloatingWindow.tsx` | `app/floating-windows.css` | rect localStorage | FloatingWindowProps | Theme/Widget overrides | - |
-| Glass Card | `components/glass/GlassCard.tsx` | `foundation/layout-tokens.css`, `widget-frame/widget-frame.css` | props | GlassCardProps | themes/*.css | 모든 Widget |
+| Glass Card | `components/glass/GlassCard.tsx` | `foundation/layout-tokens.css`, `widget-frame/widget-size-and-spacing.css` | props | GlassCardProps | themes/*.css | 모든 Widget |
 | Settings | `components/settings/SettingsModal.tsx` | `app/app-shell.css`, `app/settings-dialog.css` | CloudSyncContext, backup/fonts/themes | ThemeId | 모든 Theme preview/override | - |
 | Today Focus | `components/widgets/TodayFocusWidget.tsx` | `widgets/today-focus.css` | DashboardDataContext, local tasks, Memo preview | local types | Theme surface | `today` |
 | Alert Center | `components/widgets/AlertCenterWidget.tsx` | `widgets/alert-center.css` | localStorage readers, studyUtils | local AlertItem | tone + Theme | `alerts` |
@@ -127,7 +127,7 @@ WidgetId
 | `glass-dark` | `styles/themes/glass-dark.css` | `[data-theme="glass-dark"]`, `.theme-glass-dark` |
 | `aurora` | `styles/themes/aurora.css` | `[data-theme="aurora"]`, `.theme-aurora` |
 | `mac-core` | `styles/themes/mac-core.css` | `[data-theme="mac-core"]`, `.theme-mac-core` |
-| `pixel-desk` | `styles/themes/pixel.css` | `[data-theme="pixel-desk"]`, `.theme-pixel-desk` |
+| `pixel-desk` | `styles/themes/pixel-desk.css` | `[data-theme="pixel-desk"]`, `.theme-pixel-desk` |
 | `retro` | `styles/themes/retro.css` | `[data-theme="retro"]`, `.theme-retro` |
 
 저장된 과거 `glass` 테마 값은 `constants/themes.ts`에서 `glass-light`로 migration된다.
@@ -236,20 +236,20 @@ Wide/Laptop mode, active tab, Grid layout, theme은 cloud restore 대상에서 �
 2. `app/app-shell.css`, `app/layout-modes.css`, `app/controls.css`, `app/dashboard-grid.css`, `app/floating-windows.css`
 3. 활성 Theme CSS + `themes/*.css`
 4. Widget CSS
-5. `responsive/viewport-breakpoints.css`, `fixes/shared-layout-and-theme-fixes.css`
+5. `responsive/screen-size-breakpoints.css`, `fixes/late-fixes-layout-and-themes.css`
 
 ### CSS 책임 경계
 
 - `foundation/layout-tokens.css`: 공통 spacing/geometry CSS custom properties
 - `foundation/base.css`: global reset and fallback app-shell surface
-- `widget-frame/widget-frame.css`: one shared desktop Widget Frame geometry and typography layer
+- `widget-frame/widget-size-and-spacing.css`: one shared desktop Widget Frame geometry and typography layer
 - `app/layout-modes.css`: Wide/Laptop shell density
 - `app/dashboard-grid.css`: drag/resize/edit state
 - `app/floating-windows.css`: 공통 Floating Window layer/shell
 - `themes/*.css`: color, material, shadow, blur, theme-specific shape
 - `widgets/*.css`: 각 Widget 본문 내부 구성과 container query
-- `responsive/viewport-breakpoints.css`: viewport 기준 App shell/mobile 구조
-- `fixes/shared-layout-and-theme-fixes.css`: 마지막 safety guard; 신규 디자인을 두는 파일이 아님
+- `responsive/screen-size-breakpoints.css`: viewport 기준 App shell/mobile 구조
+- `fixes/late-fixes-layout-and-themes.css`: 마지막 safety guard; 신규 디자인을 두는 파일이 아님
 
 ## 7. 영향 범위 가이드
 
@@ -303,7 +303,7 @@ Wide/Laptop mode, active tab, Grid layout, theme은 cloud restore 대상에서 �
 
 ### 모바일/App shell을 변경할 때
 
-1. `responsive/viewport-breakpoints.css`의 viewport breakpoint
+1. `responsive/screen-size-breakpoints.css`의 viewport breakpoint
 2. `app/layout-modes.css`의 Laptop frame token과 혼동하지 않는다.
 3. Sidebar/Topbar/WorkspaceTabsNav DOM 구조
 4. Widget 내부 변화는 해당 container query에서 처리한다.

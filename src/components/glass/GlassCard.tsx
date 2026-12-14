@@ -8,7 +8,7 @@
  * - 제목 위치와 내부 시작선을 통일하는 코드 측 Design System 기준점이다.
  *
  * 스타일 연결:
- * - Shared desktop frame: `src/styles/widget-frame/widget-frame.css`
+ * - Shared desktop frame: `src/styles/widget-frame/widget-size-and-spacing.css`
  * - Shared spacing and size tokens: `src/styles/foundation/layout-tokens.css`
  * - Theme surface: `src/styles/themes/*.css`
  * - Grid shell: `src/styles/app/dashboard-grid.css`

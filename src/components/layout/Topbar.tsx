@@ -14,7 +14,7 @@
  * 스타일 연결:
  * - src/styles/app/app-shell.css
  * - src/styles/app/layout-modes.css
- * - src/styles/responsive/viewport-breakpoints.css
+ * - src/styles/responsive/screen-size-breakpoints.css
  * ============================================================
  */
 

@@ -7,7 +7,7 @@
      제 판단(취향)이 들어간 규칙은 넣지 않는다.
 
    불러오는 곳: src/styles/index.css 의 "07. 모바일 앱" 바로 뒤.
-     responsive/mobile-app.css(모바일 배치) 보다 뒤에 와야 이 규격이 이긴다.
+     responsive/mobile-app-shell.css(모바일 배치) 보다 뒤에 와야 이 규격이 이긴다.
 
    들어 있는 규칙
      1. 누르는 영역 최소 44×44pt  (HIG: Layout › "hit target at least 44x44 pt")

@@ -315,7 +315,7 @@ body.theme-glass .calendar-view-button.is-active {
    색 띠가 모서리를 따라 휘어 "둥근 상자에 칠한 것"처럼 보였다.
    이제 왼쪽 테두리는 없애고, 줄 안쪽에 떠 있는 둥근 세로 막대(::before)로 그린다.
    막대의 위치·크기는 widgets/calendar.css "일정 색 막대" 규칙, 여기서는 색만 정한다.
-   Pixel Desk 는 themes/pixel.css 의 자체 줄무늬 규칙을 쓰므로 제외. */
+   Pixel Desk 는 themes/pixel-desk.css 의 자체 줄무늬 규칙을 쓰므로 제외. */
 html:not([data-theme="pixel-desk"]) .calendar-event-item:not(#gd-calendar-stripe-guard) {
   border-left-width: 1px !important;
   border-left-color: inherit;
