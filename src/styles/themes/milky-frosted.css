@@ -15,7 +15,7 @@
 :is(html, body)[data-theme="milky-frosted"]:not(#gd-milky) {
   /* EN: Thick milky white, colors behind are washed out (saturate < 100%).
      KO: 두꺼운 우유빛 흰색. 뒤 색은 채도를 낮춰 회색 얼룩으로만 보이게. */
-  --gd-surface-bg: linear-gradient(165deg, rgb(250 250 249 / 0.46), rgb(244 244 243 / 0.38));
+  --gd-surface-bg: linear-gradient(165deg, rgb(250 250 249 / 0.22), rgb(244 244 243 / 0.22));
   --gd-surface-border: rgb(255 255 255 / 0.6);
   --gd-surface-shadow:
     0 24px 60px -30px rgb(0 0 0 / 0.18),
