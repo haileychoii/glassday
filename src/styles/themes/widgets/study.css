@@ -540,7 +540,7 @@
   border-color: color-mix(in srgb, var(--study-subject-color) 24%, #505050 76%) !important;
   box-shadow:
     inset 1px 1px 0 color-mix(in srgb, var(--study-subject-color) 10%, #ffffff 90%),
-    inset -1px -1px 0 color-mix(in srgb, var(--study-subject-color) 18%, #8a8a82 82%) !important;
+    inset -1px -1px 0 color-mix(in srgb, var(--study-subject-color) 18%, #808080 82%) !important;
 }
 
 /* Pixel Desk's final planner surfaces: solid recessed slots, colored data,

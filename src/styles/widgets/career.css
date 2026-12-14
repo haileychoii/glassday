@@ -3215,3 +3215,28 @@ body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="career"] .career-li
   margin: 0;
   accent-color: hsl(var(--primary));
 }
+
+/* Next-stages header on narrow screens / 좁은 화면의 "Next stages" 머리줄
+   EN: The title block and the "+ Document screening / Written exam …" buttons sat
+       side by side, so the title and its description were squeezed into a narrow
+       column (words broken one per line). Stack them instead.
+   KO: 제목·설명 덩어리와 "+ 서류 / 필기 …" 버튼이 좌우로 나란히 놓여 제목과 설명이 좁은 칸에
+       한 줄에 한두 단어씩 꺾였다. 위아래로 쌓는다. 모든 테마 공통. */
+@media (max-width: 767px) {
+  body:has(.mobile-layout) .career-floating-window .career-stage-section > .career-section-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--gd-sp-2);
+  }
+
+  body:has(.mobile-layout) .career-floating-window .career-stage-toolbar-copy {
+    width: 100%;
+    min-width: 0;
+  }
+
+  body:has(.mobile-layout) .career-floating-window .career-stage-toolbar-toggle {
+    width: 100%;
+    justify-content: space-between;
+    text-align: left;
+  }
+}

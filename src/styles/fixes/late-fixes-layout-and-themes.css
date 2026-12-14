@@ -622,7 +622,7 @@
     body.theme-pixel-desk
   ) :is(.career-detail-section, .career-fieldset) {
   color: #111111 !important;
-  background: #e7e7d7 !important;
+  background: #c0c0c0 !important;
   border: 2px solid !important;
   border-color: #808080 #ffffff #ffffff #808080 !important;
   box-shadow: inset 1px 1px 0 #000000 !important;
@@ -738,13 +738,13 @@
   body.theme-pixel
 ) {
   --pixel-inner-face: #c0c0c0;
-  --pixel-inner-face-bright: #ecece2;
-  --pixel-inner-face-soft: #e3e3d7;
+  --pixel-inner-face-bright: #ffffff;
+  --pixel-inner-face-soft: #c0c0c0;
   --pixel-inner-dark: #000000;
-  --pixel-inner-mid: #8a8a82;
+  --pixel-inner-mid: #808080;
   --pixel-inner-light: #ffffff;
-  --pixel-panel-edge: #989890;
-  --pixel-panel-edge-soft: #b8b8ae;
+  --pixel-panel-edge: #808080;
+  --pixel-panel-edge-soft: #c0c0c0;
 }
 
 :where(
