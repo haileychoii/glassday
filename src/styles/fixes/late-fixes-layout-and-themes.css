@@ -23,13 +23,6 @@
   min-width: 0;
 }
 
-.react-grid-item,
-.dashboard-grid-item {
-  min-width: 0;
-  min-height: 0;
-  max-width: 100%;
-}
-
 /* =========================================================
    3. Scroll safety
 ========================================================= */
@@ -310,9 +303,6 @@
 }
 
 /* Laptop 모드 Today Focus: 바깥 여백(padding)은 공통 프레임 담당이라 여기서 지웠다. 높이 제한만 남긴다. */
-.app-mode-stage.is-laptop-mode .today-focus-widget {
-  min-height: 0 !important;
-}
 
 .app-mode-stage.is-laptop-mode .today-focus-widget .glass-card-body {
   height: 100% !important;
@@ -388,21 +378,9 @@
    These rules react to the grid item width, not only viewport width.
 ========================================================= */
 
-.dashboard-grid-item > .glass-card,
-.dashboard-grid-item > .memo-widget {
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-}
-
 .dashboard-grid-item > .glass-card {
   container-type: inline-size;
   container-name: gd-widget;
-}
-
-.dashboard-grid-item > .glass-card > .widget-frame__header {
-  min-width: 0;
 }
 
 /* Career card rows are owned by widgets/career.css. A generic narrow-widget
@@ -432,19 +410,15 @@
      the title block should be targeted by its shared frame class rather than
      by child order, so widget markup stays readable and easier to mirror in Figma. */
   .glass-card > .widget-frame__header > .widget-frame__title-group {
-    min-width: 0;
     flex: 1 1 auto;
   }
 
   .glass-card > .widget-frame__header > .widget-frame__actions,
   .glass-card > .widget-frame__header > .glass-card-actions {
-    width: auto;
-    min-width: max-content;
     display: flex;
     justify-content: flex-end;
     align-self: center;
     flex-wrap: nowrap;
-    gap: var(--gd-space-xs);
   }
 
   .glass-card > .widget-frame__header h3 {
@@ -526,8 +500,6 @@
    grid item shorter than its ideal content. Widget-local CSS can still place a
    more specific internal scroller inside this body. */
 .dashboard-grid-item > .glass-card > .widget-frame__body {
-  min-width: 0 !important;
-  min-height: 0 !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
   overscroll-behavior: contain !important;

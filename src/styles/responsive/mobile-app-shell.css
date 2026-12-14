@@ -36,14 +36,6 @@
   box-sizing: border-box;
 }
 
-.mobile-layout .glass-card,
-.mobile-layout .career-widget,
-.mobile-layout .unknown-widget-card {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-}
-
 /* 모바일 상단 헤더 */
 .mobile-header {
   display: flex;
@@ -134,7 +126,6 @@
 
 .mobile-widget-slot {
   position: relative;
-  min-width: 0;
 }
 
 /* Empty/new workspaces expose the same registry widgets used by desktop. */
@@ -193,8 +184,6 @@
 }
 
 .mobile-widget-slot.has-mobile-widget-height {
-  height: var(--mobile-widget-height) !important;
-  max-height: 82dvh !important;
   overflow: auto !important;
   overscroll-behavior: contain;
 }
@@ -953,15 +942,6 @@
 }
 
 /* Today Focus: 모바일에서는 전체 페이지 스크롤 사용 */
-.mobile-widget-slot[data-widget-id="today"] {
-  height: auto;
-  min-height: 0;
-}
-
-.mobile-widget-slot[data-widget-id="today"] .today-focus-widget {
-  height: auto;
-  max-height: none;
-}
 
 .mobile-widget-slot[data-widget-id="today"]
   .today-focus-widget .glass-card-body {
@@ -1436,8 +1416,6 @@ body:has(.mobile-layout) .tab-action-toast {
    Pixel Desk에서 더 강한 슬롯 높이 규칙이 있어 !important로 명확히 덮습니다.
    --------------------------------------------------------------------------- */
 .mobile-layout .mobile-widget-slot[data-widget-id="calendar"] {
-  height: auto !important;
-  min-height: 0 !important;
   overflow: visible;
 }
 
@@ -1445,8 +1423,6 @@ body:has(.mobile-layout) .tab-action-toast {
    remains visible instead of being squeezed above the sync footer. */
 .mobile-layout .mobile-widget-slot[data-widget-id="calendar"] .calendar-widget,
 .mobile-layout .mobile-widget-slot[data-widget-id="calendar"] .calendar-widget-frame {
-  height: auto !important;
-  min-height: 0 !important;
   overflow: visible !important;
 }
 .mobile-layout .mobile-widget-slot[data-widget-id="calendar"] .calendar-view-body {
@@ -1655,12 +1631,6 @@ body:has(.mobile-layout) .calendar-floating-window button:focus-visible {
 /* 01. The mobile grid owns width. Do not reclaim gutters using negative margins.
  * Other widgets live in the same .mobile-widget-slot grid column. */
 .mobile-layout .mobile-widget-slot[data-widget-id="career"] {
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0;
-  height: auto !important;
-  min-height: 0;
-  margin: 0 !important;
   box-sizing: border-box;
   justify-self: stretch;
   overflow: visible;
@@ -1807,20 +1777,11 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
  * This file owns Memo internals; shared widget size stays in one place.
  * ============================================================================ */
 
-.mobile-layout
-.mobile-widget-slot[data-widget-id="memo"] {
-  min-width: 0;
-}
-
 /* 기존 MemoWidget 프레임 유지 */
 
 .mobile-layout
 .mobile-widget-slot[data-widget-id="memo"]
 .memo-widget {
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
 
   grid-template-rows: auto minmax(0, 1fr);
 }
@@ -1830,8 +1791,6 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
 .mobile-layout
 .mobile-widget-slot[data-widget-id="memo"]
 .widget-frame__body {
-  min-width: 0;
-  min-height: 0;
   overflow: hidden;
 }
 
@@ -2491,18 +2450,12 @@ body:has(.mobile-layout)
 .mobile-layout .mobile-widget-slot[data-widget-id="money"]
   > .widget-instance-root > .glass-card.money-widget {
   container-type: inline-size !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
   overflow: visible !important;
 }
 
 .mobile-layout .mobile-widget-slot[data-widget-id="money"]
   > .widget-instance-root > .glass-card.money-widget > .widget-frame__body {
   display: block !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
   overflow: visible !important;
 }
 
@@ -2842,9 +2795,6 @@ body:has(.mobile-layout)
  * Header/body sizing comes from the shared widget frame; this file owns only
  * the timer's three rows and fits the ring inside the middle row. */
 @media (max-width: 767px) {
-  .mobile-layout .mobile-dashboard > .mobile-widget-slot[data-widget-id="timer"] {
-    height: var(--gd-mobile-widget-timer-height) !important;
-  }
 
   /* The widget host is reparented from the desktop grid and keeps its inline
    * pixel height unless mobile binds it to this fixed mobile slot. */
@@ -2861,10 +2811,6 @@ body:has(.mobile-layout)
     > .widget-instance-root > .glass-card.timer-widget {
     display: grid !important;
     grid-template-rows: var(--mobile-widget-header-height) minmax(0, 1fr) !important;
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 0 !important;
-    max-height: 100% !important;
     overflow: hidden !important;
   }
 
@@ -2873,10 +2819,6 @@ body:has(.mobile-layout)
     display: grid !important;
     grid-template-rows: minmax(0, 1fr) !important;
     grid-row: 2 !important;
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 0 !important;
-    margin: 0 !important;
     align-self: stretch !important;
     box-sizing: border-box !important;
     overflow: hidden !important;
@@ -3378,8 +3320,6 @@ body:has(.mobile-layout)
   > .widget-frame__body {
   display: grid !important;
   grid-template-rows: minmax(0, 1fr) !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
   overflow: hidden !important;
 }
 .mobile-layout .daily-journal-widget .journal-content {
@@ -4344,10 +4284,6 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
 
   /* Calendar day cards: keep event names prominent while reducing the
      oversized title and date text in the compact mobile agenda. */
-  body:has(.mobile-layout) :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-event-item {
-    padding: var(--gd-sp-2) var(--gd-sp-3) !important;
-    /* 색 표시는 테두리가 아니라 둥근 막대(::before, widgets/calendar.css) */
-  }
 
   body:has(.mobile-layout) :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-event-title {
     font-size: var(--gd-widget-text-caption) !important;
@@ -4374,10 +4310,6 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
     height: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
-  }
-
-  body:has(.mobile-layout) .calendar-widget-frame:has(.calendar-view-body.is-month-view) {
-    gap: var(--gd-sp-2) !important;
   }
 
   /* 하단 아이콘 바의 탭 이름 (Settings → Mobile tab labels: Show).

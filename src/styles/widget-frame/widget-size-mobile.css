@@ -995,3 +995,13 @@ html[data-theme] body:has(.mobile-layout) :is(.settings-modal-body, .settings-bo
     font-size: 14px !important;
   }
 }
+
+/* Today Focus task text on mobile / 모바일 Today Focus 할 일 글씨
+   EN: It is an <input>, so the global 16px mobile input size made it larger
+       than every other row. Match the widget's item text size.
+   KO: <input> 이라 전역 모바일 입력 글씨(16px)를 받아 다른 줄보다 컸다. 위젯 항목 글씨에 맞춘다. */
+@media (max-width: 767px) {
+  html body .mobile-layout .today-focus-task-input:not(#gd-focus-input) {
+    font-size: var(--gd-widget-text-item, 14px) !important;
+  }
+}
