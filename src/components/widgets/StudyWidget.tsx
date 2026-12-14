@@ -159,6 +159,9 @@ export const StudyWidget = () => {
   const [selectedDate, setSelectedDate] = useState(today);
   const [selectedTool, setSelectedTool] =
     useState<StudyPaintTool>("economics");
+  /* Subject to return to when the eraser is switched off.
+     지우개를 끌 때 돌아갈 과목. */
+  const lastSubjectToolRef = useRef<StudyPlannerSubjectId>("economics");
   const [taskSubjectId, setTaskSubjectId] =
     useState<StudyPlannerSubjectId>("economics");
   const [taskText, setTaskText] = useState("");
@@ -323,6 +326,7 @@ export const StudyWidget = () => {
       };
     });
 
+    lastSubjectToolRef.current = subjectId;
     setSelectedTool(subjectId);
     setTaskSubjectId(subjectId);
     setSubjectDraft(null);
@@ -711,6 +715,7 @@ export const StudyWidget = () => {
                       openSubjectEditor(subject.id);
                       return;
                     }
+                    lastSubjectToolRef.current = subject.id;
                     setSelectedTool(subject.id);
                   }}
                   aria-pressed={selectedTool === subject.id}
@@ -756,18 +761,6 @@ export const StudyWidget = () => {
               <Plus />
               <span>Subject</span>
             </button>
-            <button
-              type="button"
-              className={cn(
-                "study10-subject-tool study10-eraser-tool",
-                selectedTool === "erase" && "is-active"
-              )}
-              onClick={() => setSelectedTool("erase")}
-              aria-pressed={selectedTool === "erase"}
-            >
-              <Eraser />
-              <span>Eraser</span>
-            </button>
           </div>
 
           <div className={cn("study10-timer", activeTimer && "is-running")}>
@@ -799,6 +792,25 @@ export const StudyWidget = () => {
                 <small>06:00–24:00</small>
               </div>
               <div className="study10-panel-actions">
+                {/* Eraser lives with the timeline tools (tapping a filled cell also erases).
+                    지우개는 타임라인 도구 옆에 둔다(칠한 칸을 눌러도 지워진다). */}
+                <button
+                  type="button"
+                  className={cn(
+                    "study10-icon-button gd-hit-target study10-eraser-tool",
+                    selectedTool === "erase" && "is-active"
+                  )}
+                  onClick={() =>
+                    setSelectedTool((tool) =>
+                      tool === "erase" ? lastSubjectToolRef.current : "erase"
+                    )
+                  }
+                  aria-pressed={selectedTool === "erase"}
+                  aria-label="Eraser"
+                  title="Eraser"
+                >
+                  <Eraser />
+                </button>
                 <button
                   type="button"
                   className="study10-icon-button gd-hit-target"
