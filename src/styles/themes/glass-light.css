@@ -23,8 +23,8 @@
    visual only — layout 건드리지 않음
 ========================================================= */
 
-html[data-theme="glass-light"],
-body[data-theme="glass-light"],
+html[data-theme="glass-light"], html[data-theme="milky-frosted"],
+body[data-theme="glass-light"], body[data-theme="milky-frosted"],
 html.theme-glass-light,
 body.theme-glass-light {
   /* Theme material roles consumed by the shared shell and widget frame rules. */
@@ -82,10 +82,10 @@ body.theme-glass-light {
 
 /* Laptop landscape uses the supplied wide wallpaper; mobile keeps its own.
    / 노트북 가로 모드만 새 와이드 배경을 사용한다. */
-html[data-theme="glass-light"] .app-mode-stage[data-layout-mode="laptop"],
-body[data-theme="glass-light"] .app-mode-stage[data-layout-mode="laptop"],
-html[data-theme="glass-light"] .tauri-app-window[data-layout-mode="laptop"],
-body[data-theme="glass-light"] .tauri-app-window[data-layout-mode="laptop"] {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .app-mode-stage[data-layout-mode="laptop"],
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .app-mode-stage[data-layout-mode="laptop"],
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .tauri-app-window[data-layout-mode="laptop"],
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .tauri-app-window[data-layout-mode="laptop"] {
   --gd-theme-wallpaper: url("/glass-background/glass-light_wide_bg.png");
 }
 
@@ -109,18 +109,18 @@ body[data-theme="glass-light"] .tauri-app-window[data-layout-mode="laptop"] {
 }
 
 /* Desktop wallpaper and the soft reflection layer belong to this theme. */
-html[data-theme="glass-light"] body,
-body[data-theme="glass-light"] { background: #f1eaf4 !important; }
-html[data-theme="glass-light"] .bg-glass-gradient,
-body[data-theme="glass-light"] .bg-glass-gradient {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] body,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] { background: #f1eaf4 !important; }
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .bg-glass-gradient,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .bg-glass-gradient {
   background-color: #f1eaf4 !important;
   background-image: linear-gradient(135deg, rgb(255 255 255 / 0.03), rgb(255 255 255 / 0.08)), var(--gd-theme-wallpaper, url("/glass-background/mobile-glass-light.jpg")) !important;
   background-position: center, center !important;
   background-size: cover, cover !important;
   background-repeat: no-repeat, no-repeat !important;
 }
-html[data-theme="glass-light"] .bg-glass-gradient::after,
-body[data-theme="glass-light"] .bg-glass-gradient::after {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .bg-glass-gradient::after,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .bg-glass-gradient::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(circle at 18% 8%, rgb(255 255 255 / 0.18), transparent 32%), linear-gradient(180deg, rgb(255 255 255 / 0.04), rgb(255 255 255 / 0.01));
 }
@@ -129,8 +129,8 @@ body[data-theme="glass-light"] .bg-glass-gradient::after {
    The fixed .bg-glass-gradient layer behind AppShell supplies the wallpaper
    that this backdrop filter blurs; widget materials remain independently
    controlled by the shared surface tokens. */
-html[data-theme="glass-light"] .app-shell-surface,
-body[data-theme="glass-light"] .app-shell-surface {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .app-shell-surface,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .app-shell-surface {
   background: var(--gd-app-bg) !important;
   backdrop-filter: var(--gd-app-filter);
   -webkit-backdrop-filter: var(--gd-app-filter);
@@ -149,8 +149,8 @@ body.desktop-transparent[data-theme="glass-light"] .bg-glass-gradient {
 
 /* Settings window is intentionally denser than dashboard glass so its form
    labels remain readable over a translucent wallpaper. */
-html[data-theme="glass-light"] .settings-modal-window,
-body[data-theme="glass-light"] .settings-modal-window,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .settings-modal-window,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .settings-modal-window,
 html.theme-glass-light .settings-modal-window,
 body.theme-glass-light .settings-modal-window {
   /* Settings readability surface
@@ -170,8 +170,8 @@ body.theme-glass-light .settings-modal-window {
   -webkit-backdrop-filter: blur(40px) saturate(165%) !important;
 }
 
-html[data-theme="glass-light"] .settings-modal-backdrop,
-body[data-theme="glass-light"] .settings-modal-backdrop,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .settings-modal-backdrop,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .settings-modal-backdrop,
 html.theme-glass-light .settings-modal-backdrop,
 body.theme-glass-light .settings-modal-backdrop {
   /* Frost the page behind the floating settings window as well as the glass
@@ -182,18 +182,18 @@ body.theme-glass-light .settings-modal-backdrop {
   -webkit-backdrop-filter: blur(16px) saturate(132%) !important;
 }
 
-html[data-theme="glass-light"] .settings-modal-header,
-body[data-theme="glass-light"] .settings-modal-header,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .settings-modal-header,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .settings-modal-header,
 html.theme-glass-light .settings-modal-header,
 body.theme-glass-light .settings-modal-header {
   background: linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.08)) !important;
   border-bottom-color: rgba(255, 255, 255, 0.52) !important;
 }
 
-html[data-theme="glass-light"] .settings-section,
-html[data-theme="glass-light"] .settings-card,
-body[data-theme="glass-light"] .settings-section,
-body[data-theme="glass-light"] .settings-card,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .settings-section,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .settings-card,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .settings-section,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .settings-card,
 html.theme-glass-light .settings-section,
 html.theme-glass-light .settings-card,
 body.theme-glass-light .settings-section,
@@ -210,24 +210,24 @@ body.theme-glass-light .settings-card {
   -webkit-backdrop-filter: blur(12px) saturate(145%) !important;
 }
 
-html[data-theme="glass-light"] .settings-modal-body,
-body[data-theme="glass-light"] .settings-modal-body,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .settings-modal-body,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .settings-modal-body,
 html.theme-glass-light .settings-modal-body,
 body.theme-glass-light .settings-modal-body {
   backdrop-filter: blur(10px) saturate(138%) !important;
   -webkit-backdrop-filter: blur(10px) saturate(138%) !important;
 }
 
-html[data-theme="glass-light"] .settings-action-card,
-html[data-theme="glass-light"] .settings-sync-box,
-html[data-theme="glass-light"] .settings-custom-font-item,
-html[data-theme="glass-light"] .settings-status,
-html[data-theme="glass-light"] .settings-theme-card,
-body[data-theme="glass-light"] .settings-action-card,
-body[data-theme="glass-light"] .settings-sync-box,
-body[data-theme="glass-light"] .settings-custom-font-item,
-body[data-theme="glass-light"] .settings-status,
-body[data-theme="glass-light"] .settings-theme-card,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .settings-action-card,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .settings-sync-box,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .settings-custom-font-item,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .settings-status,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .settings-theme-card,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .settings-action-card,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .settings-sync-box,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .settings-custom-font-item,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .settings-status,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .settings-theme-card,
 html.theme-glass-light .settings-action-card,
 html.theme-glass-light .settings-sync-box,
 html.theme-glass-light .settings-custom-font-item,
@@ -248,14 +248,14 @@ body.theme-glass-light .settings-theme-card {
   -webkit-backdrop-filter: blur(14px) saturate(146%) !important;
 }
 
-html[data-theme="glass-light"] .settings-input,
-html[data-theme="glass-light"] .settings-modal-window input,
-html[data-theme="glass-light"] .settings-modal-window select,
-html[data-theme="glass-light"] .settings-modal-window textarea,
-body[data-theme="glass-light"] .settings-input,
-body[data-theme="glass-light"] .settings-modal-window input,
-body[data-theme="glass-light"] .settings-modal-window select,
-body[data-theme="glass-light"] .settings-modal-window textarea,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .settings-input,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .settings-modal-window input,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .settings-modal-window select,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .settings-modal-window textarea,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .settings-input,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .settings-modal-window input,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .settings-modal-window select,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .settings-modal-window textarea,
 html.theme-glass-light .settings-input,
 html.theme-glass-light .settings-modal-window input,
 html.theme-glass-light .settings-modal-window select,
@@ -271,8 +271,8 @@ body.theme-glass-light .settings-modal-window textarea {
   -webkit-backdrop-filter: blur(8px) saturate(136%) !important;
 }
 
-html[data-theme="glass-light"] .sidebar-tab-item.is-active .sidebar-tab-main,
-body[data-theme="glass-light"] .sidebar-tab-item.is-active .sidebar-tab-main {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .sidebar-tab-item.is-active .sidebar-tab-main,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .sidebar-tab-item.is-active .sidebar-tab-main {
   color: hsl(var(--foreground) / 0.98) !important;
   background: var(--gd-glass-light-holo-surface) !important;
   border-color: var(--gd-glass-light-holo-border) !important;
@@ -281,22 +281,22 @@ body[data-theme="glass-light"] .sidebar-tab-item.is-active .sidebar-tab-main {
     0 12px 28px var(--gd-glass-light-holo-shadow) !important;
 }
 
-html[data-theme="glass-light"] .theme-segment-button.is-active,
-html[data-theme="glass-light"] .glass-button.is-active,
-html[data-theme="glass-light"] .settings-toggle-button.is-active,
-html[data-theme="glass-light"] .calendar-view-button.is-active,
-html[data-theme="glass-light"] .career-filter-pill.is-active,
-html[data-theme="glass-light"] .money-pill.is-active,
-html[data-theme="glass-light"] .money-section-tab.is-active,
-html[data-theme="glass-light"] .timer-widget-mode-button.is-active,
-body[data-theme="glass-light"] .theme-segment-button.is-active,
-body[data-theme="glass-light"] .glass-button.is-active,
-body[data-theme="glass-light"] .settings-toggle-button.is-active,
-body[data-theme="glass-light"] .calendar-view-button.is-active,
-body[data-theme="glass-light"] .career-filter-pill.is-active,
-body[data-theme="glass-light"] .money-pill.is-active,
-body[data-theme="glass-light"] .money-section-tab.is-active,
-body[data-theme="glass-light"] .timer-widget-mode-button.is-active {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .theme-segment-button.is-active,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .glass-button.is-active,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .settings-toggle-button.is-active,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .calendar-view-button.is-active,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .career-filter-pill.is-active,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .money-pill.is-active,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .money-section-tab.is-active,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .timer-widget-mode-button.is-active,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .theme-segment-button.is-active,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .glass-button.is-active,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .settings-toggle-button.is-active,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .calendar-view-button.is-active,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .career-filter-pill.is-active,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .money-pill.is-active,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .money-section-tab.is-active,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .timer-widget-mode-button.is-active {
   color: hsl(var(--foreground) / 0.96) !important;
   background: var(--gd-glass-light-holo-surface) !important;
   border-color: var(--gd-glass-light-holo-border) !important;
@@ -305,26 +305,26 @@ body[data-theme="glass-light"] .timer-widget-mode-button.is-active {
     0 10px 24px var(--gd-glass-light-holo-shadow) !important;
 }
 
-html[data-theme="glass-light"] .money-store-fill,
-body[data-theme="glass-light"] .money-store-fill {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .money-store-fill,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .money-store-fill {
   background: var(--gd-glass-light-holo-progress) !important;
 }
 
-html[data-theme="glass-light"] .timer-widget-progress-value,
-body[data-theme="glass-light"] .timer-widget-progress-value {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .timer-widget-progress-value,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .timer-widget-progress-value {
   stroke: rgba(108, 165, 210, 0.92) !important;
 }
 
-html[data-theme="glass-light"] .widget-frame__actions .glass-button,
-html[data-theme="glass-light"] .glass-card-header > .glass-button,
-html[data-theme="glass-light"] .career-icon-button,
-html[data-theme="glass-light"] .money-action-button,
-html[data-theme="glass-light"] .money-icon-button,
-body[data-theme="glass-light"] .widget-frame__actions .glass-button,
-body[data-theme="glass-light"] .glass-card-header > .glass-button,
-body[data-theme="glass-light"] .career-icon-button,
-body[data-theme="glass-light"] .money-action-button,
-body[data-theme="glass-light"] .money-icon-button {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .widget-frame__actions .glass-button,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .glass-card-header > .glass-button,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .career-icon-button,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .money-action-button,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .money-icon-button,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .widget-frame__actions .glass-button,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .glass-card-header > .glass-button,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .career-icon-button,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .money-action-button,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .money-icon-button {
   color: hsl(var(--foreground) / 0.88) !important;
   background: var(--gd-glass-light-holo-soft) !important;
   border-color: rgba(255, 255, 255, 0.58) !important;
@@ -333,16 +333,16 @@ body[data-theme="glass-light"] .money-icon-button {
     0 10px 22px rgba(119, 155, 205, 0.12) !important;
 }
 
-html[data-theme="glass-light"] .widget-frame__actions .glass-button:hover,
-html[data-theme="glass-light"] .glass-card-header > .glass-button:hover,
-html[data-theme="glass-light"] .career-icon-button:hover,
-html[data-theme="glass-light"] .money-action-button:hover,
-html[data-theme="glass-light"] .money-icon-button:hover,
-body[data-theme="glass-light"] .widget-frame__actions .glass-button:hover,
-body[data-theme="glass-light"] .glass-card-header > .glass-button:hover,
-body[data-theme="glass-light"] .career-icon-button:hover,
-body[data-theme="glass-light"] .money-action-button:hover,
-body[data-theme="glass-light"] .money-icon-button:hover {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .widget-frame__actions .glass-button:hover,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .glass-card-header > .glass-button:hover,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .career-icon-button:hover,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .money-action-button:hover,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .money-icon-button:hover,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .widget-frame__actions .glass-button:hover,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .glass-card-header > .glass-button:hover,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .career-icon-button:hover,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .money-action-button:hover,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .money-icon-button:hover {
   transform: translateY(-1px);
   background: var(--gd-glass-light-holo-surface) !important;
   border-color: rgba(255, 255, 255, 0.66) !important;
@@ -351,36 +351,36 @@ body[data-theme="glass-light"] .money-icon-button:hover {
     0 12px 28px rgba(119, 155, 205, 0.17) !important;
 }
 
-html[data-theme="glass-light"] .today-focus-check,
-html[data-theme="glass-light"] .today-focus-dday,
-html[data-theme="glass-light"] .today-focus-memo svg,
-body[data-theme="glass-light"] .today-focus-check,
-body[data-theme="glass-light"] .today-focus-dday,
-body[data-theme="glass-light"] .today-focus-memo svg {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .today-focus-check,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .today-focus-dday,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .today-focus-memo svg,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .today-focus-check,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .today-focus-dday,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .today-focus-memo svg {
   color: rgba(88, 137, 185, 0.92) !important;
 }
 
-html[data-theme="glass-light"] .today-focus-mini-item.is-clickable:hover,
-html[data-theme="glass-light"] .today-focus-career-item.is-clickable:hover,
-html[data-theme="glass-light"] .today-focus-memo.is-clickable:hover,
-body[data-theme="glass-light"] .today-focus-mini-item.is-clickable:hover,
-body[data-theme="glass-light"] .today-focus-career-item.is-clickable:hover,
-body[data-theme="glass-light"] .today-focus-memo.is-clickable:hover {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .today-focus-mini-item.is-clickable:hover,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .today-focus-career-item.is-clickable:hover,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .today-focus-memo.is-clickable:hover,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .today-focus-mini-item.is-clickable:hover,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .today-focus-career-item.is-clickable:hover,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .today-focus-memo.is-clickable:hover {
   background: var(--gd-glass-light-holo-soft) !important;
   border-color: rgba(255, 255, 255, 0.56) !important;
 }
 
-html[data-theme="glass-light"] .sidebar-tab-item.is-active .sidebar-tab-icon,
-html[data-theme="glass-light"] .sidebar-tab-item.is-active .sidebar-tab-label,
-html[data-theme="glass-light"] .sidebar-tab-item.is-active .sidebar-tab-main span:last-child,
-body[data-theme="glass-light"] .sidebar-tab-item.is-active .sidebar-tab-icon,
-body[data-theme="glass-light"] .sidebar-tab-item.is-active .sidebar-tab-label,
-body[data-theme="glass-light"] .sidebar-tab-item.is-active .sidebar-tab-main span:last-child {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .sidebar-tab-item.is-active .sidebar-tab-icon,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .sidebar-tab-item.is-active .sidebar-tab-label,
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .sidebar-tab-item.is-active .sidebar-tab-main span:last-child,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .sidebar-tab-item.is-active .sidebar-tab-icon,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .sidebar-tab-item.is-active .sidebar-tab-label,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .sidebar-tab-item.is-active .sidebar-tab-main span:last-child {
   color: hsl(var(--foreground) / 0.96) !important;
 }
 
-html[data-theme="glass-light"] .journal-score-grid label,
-body[data-theme="glass-light"] .journal-score-grid label {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .journal-score-grid label,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .journal-score-grid label {
   border-color: rgba(255, 255, 255, 0.38) !important;
   background: rgba(255, 255, 255, 0.18) !important;
   box-shadow:
@@ -388,78 +388,78 @@ body[data-theme="glass-light"] .journal-score-grid label {
     0 8px 18px rgba(118, 134, 196, 0.06) !important;
 }
 
-html[data-theme="glass-light"] .journal-score-grid label:nth-child(1),
-body[data-theme="glass-light"] .journal-score-grid label:nth-child(1) {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .journal-score-grid label:nth-child(1),
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .journal-score-grid label:nth-child(1) {
   background: linear-gradient(135deg, rgba(255, 247, 251, 0.38), rgba(227, 230, 247, 0.22), rgba(221, 242, 245, 0.16)) !important;
 }
 
-html[data-theme="glass-light"] .journal-score-grid label:nth-child(2),
-body[data-theme="glass-light"] .journal-score-grid label:nth-child(2) {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .journal-score-grid label:nth-child(2),
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .journal-score-grid label:nth-child(2) {
   background: linear-gradient(135deg, rgba(241, 248, 255, 0.34), rgba(220, 228, 247, 0.2), rgba(235, 228, 243, 0.14)) !important;
 }
 
-html[data-theme="glass-light"] .journal-score-grid label:nth-child(3),
-body[data-theme="glass-light"] .journal-score-grid label:nth-child(3) {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .journal-score-grid label:nth-child(3),
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .journal-score-grid label:nth-child(3) {
   background: linear-gradient(135deg, rgba(252, 247, 233, 0.34), rgba(245, 229, 237, 0.18), rgba(226, 235, 246, 0.18)) !important;
 }
 
-html[data-theme="glass-light"] .journal-score-grid label:nth-child(4),
-body[data-theme="glass-light"] .journal-score-grid label:nth-child(4) {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .journal-score-grid label:nth-child(4),
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .journal-score-grid label:nth-child(4) {
   background: linear-gradient(135deg, rgba(236, 249, 245, 0.34), rgba(221, 236, 244, 0.18), rgba(234, 229, 245, 0.14)) !important;
 }
 
-html[data-theme="glass-light"] .journal-score-grid label:nth-child(1) input,
-body[data-theme="glass-light"] .journal-score-grid label:nth-child(1) input {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .journal-score-grid label:nth-child(1) input,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .journal-score-grid label:nth-child(1) input {
   accent-color: rgb(175, 145, 171) !important;
 }
 
-html[data-theme="glass-light"] .journal-score-grid label:nth-child(2) input,
-body[data-theme="glass-light"] .journal-score-grid label:nth-child(2) input {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .journal-score-grid label:nth-child(2) input,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .journal-score-grid label:nth-child(2) input {
   accent-color: rgb(132, 151, 180) !important;
 }
 
-html[data-theme="glass-light"] .journal-score-grid label:nth-child(3) input,
-body[data-theme="glass-light"] .journal-score-grid label:nth-child(3) input {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .journal-score-grid label:nth-child(3) input,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .journal-score-grid label:nth-child(3) input {
   accent-color: rgb(183, 156, 130) !important;
 }
 
-html[data-theme="glass-light"] .journal-score-grid label:nth-child(4) input,
-body[data-theme="glass-light"] .journal-score-grid label:nth-child(4) input {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .journal-score-grid label:nth-child(4) input,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .journal-score-grid label:nth-child(4) input {
   accent-color: rgb(121, 166, 158) !important;
 }
 
-html[data-theme="glass-light"] .journal-score-grid label:nth-child(1) b,
-body[data-theme="glass-light"] .journal-score-grid label:nth-child(1) b {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .journal-score-grid label:nth-child(1) b,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .journal-score-grid label:nth-child(1) b {
   color: rgb(142, 121, 140) !important;
 }
 
-html[data-theme="glass-light"] .journal-score-grid label:nth-child(2) b,
-body[data-theme="glass-light"] .journal-score-grid label:nth-child(2) b {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .journal-score-grid label:nth-child(2) b,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .journal-score-grid label:nth-child(2) b {
   color: rgb(112, 129, 154) !important;
 }
 
-html[data-theme="glass-light"] .journal-score-grid label:nth-child(3) b,
-body[data-theme="glass-light"] .journal-score-grid label:nth-child(3) b {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .journal-score-grid label:nth-child(3) b,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .journal-score-grid label:nth-child(3) b {
   color: rgb(152, 129, 106) !important;
 }
 
-html[data-theme="glass-light"] .journal-score-grid label:nth-child(4) b,
-body[data-theme="glass-light"] .journal-score-grid label:nth-child(4) b {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] .journal-score-grid label:nth-child(4) b,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] .journal-score-grid label:nth-child(4) b {
   color: rgb(101, 142, 136) !important;
 }
 
-html[data-theme="glass-light"],
-body[data-theme="glass-light"] {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"],
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] {
   scrollbar-color: rgba(149, 165, 196, 0.55) rgba(255, 255, 255, 0.08);
 }
 
-html[data-theme="glass-light"] ::-webkit-scrollbar-track,
-body[data-theme="glass-light"] ::-webkit-scrollbar-track {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] ::-webkit-scrollbar-track,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] ::-webkit-scrollbar-track {
   background: rgba(255, 255, 255, 0.05);
 }
 
-html[data-theme="glass-light"] ::-webkit-scrollbar-thumb,
-body[data-theme="glass-light"] ::-webkit-scrollbar-thumb {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] ::-webkit-scrollbar-thumb,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] ::-webkit-scrollbar-thumb {
   background:
     linear-gradient(
       180deg,
@@ -473,8 +473,8 @@ body[data-theme="glass-light"] ::-webkit-scrollbar-thumb {
     0 4px 14px rgba(126, 141, 194, 0.14);
 }
 
-html[data-theme="glass-light"] ::-webkit-scrollbar-thumb:hover,
-body[data-theme="glass-light"] ::-webkit-scrollbar-thumb:hover {
+html[data-theme="glass-light"], html[data-theme="milky-frosted"] ::-webkit-scrollbar-thumb:hover,
+body[data-theme="glass-light"], body[data-theme="milky-frosted"] ::-webkit-scrollbar-thumb:hover {
   background:
     linear-gradient(
       180deg,

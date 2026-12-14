@@ -288,6 +288,7 @@ export const WorkspaceIconPicker = ({
 const themeLabel = (theme: ThemeId) => ({
   pastel: "Pastel",
   "glass-light": "Glass Light",
+  "milky-frosted": "Milky Frosted",
   "glass-dark": "Glass Dark",
   aurora: "Aurora",
   "mac-core": "Mac Core",

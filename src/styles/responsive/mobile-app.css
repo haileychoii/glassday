@@ -3581,7 +3581,7 @@ body:has(.mobile-layout)
  * Memo floating editor is a Portal, therefore handled in the second rule.
  */
 :is(html, body):is(
-  [data-theme="pastel"], [data-theme="glass-light"],
+  [data-theme="pastel"], [data-theme="glass-light"], [data-theme="milky-frosted"],
   [data-theme="glass-dark"], [data-theme="aurora"],
   [data-theme="mac-core"], [data-theme="retro"], [data-theme="pixel-desk"],
   .theme-pastel, .theme-glass-light, .theme-glass-dark,
@@ -3602,7 +3602,7 @@ body:has(.mobile-layout)
 }
 /* Memo detail/full-screen view lives under document.body, outside .mobile-layout. */
 :is(html, body):is(
-  [data-theme="pastel"], [data-theme="glass-light"],
+  [data-theme="pastel"], [data-theme="glass-light"], [data-theme="milky-frosted"],
   [data-theme="glass-dark"], [data-theme="aurora"],
   [data-theme="mac-core"], [data-theme="retro"], [data-theme="pixel-desk"],
   .theme-pastel, .theme-glass-light, .theme-glass-dark,

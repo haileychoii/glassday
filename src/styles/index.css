@@ -93,6 +93,7 @@
 @import "./themes/glass-light.css";
 @import "./themes/glass-dark.css";
 @import "./themes/glass-styles.css"; /* Glass 테마 유리 재질 3종 (Frosted / Clear / Blur), 두 Glass 테마 파일 뒤에 와야 이긴다 */
+@import "./themes/milky-frosted.css"; /* Glass Light 바탕 + 우유빛 재질, glass-styles.css 뒤 */
 @import "./themes/aurora.css";
 @import "./themes/mac-core.css";
 @import "./themes/pixel.css";

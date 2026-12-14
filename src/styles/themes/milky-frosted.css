@@ -1,0 +1,43 @@
+/* ============================================================
+   Milky Frosted 테마 — 우유빛 서리 유리 (라이트)
+   ------------------------------------------------------------
+   기준 이미지: 사용자 제공 "May 2026 캘린더 + 브레이크 디스크".
+   뒤 물체가 형체 없이 회색 얼룩으로만 번질 만큼 크게 흐리고(40px),
+   흰빛을 두껍게(0.62→0.48) 깔아 카드가 밝은 젖빛 판처럼 보인다.
+   안쪽 칸은 흰 판 위에서 살짝 어두운 회색 유리 칸(검은빛 0.06)으로 구분된다.
+
+   바탕: Glass Light 를 그대로 물려받는다. constants/themes.ts 의 applyTheme 가
+   이 테마에 theme-glass-light 클래스를 함께 달고(Aurora 가 glass-dark 를 쓰는 방식),
+   data-theme="glass-light" 로만 걸린 규칙들에는 milky-frosted 를 나란히 적어 두었다.
+   이 파일은 재질 토큰만 덮는다. Glass style(Frosted/Clear/Blur) 선택은 이 테마에선 쓰지 않으므로
+   가짜 id(#gd-milky)로 glass-styles.css 의 재질 규칙(속성 2개)을 이긴다.
+   ============================================================ */
+:is(html, body)[data-theme="milky-frosted"]:not(#gd-milky) {
+  --gd-surface-bg: linear-gradient(165deg, rgb(255 255 255 / 0.62), rgb(250 250 250 / 0.52) 60%, rgb(246 246 246 / 0.48));
+  --gd-surface-border: rgb(255 255 255 / 0.70);
+  --gd-surface-shadow:
+    inset 0 0 0 0.5px var(--gd-surface-border),
+    0 24px 60px -28px rgb(0 0 0 / 0.22),
+    inset 0 0.5px 0 rgb(255 255 255 / 0.85);
+  --gd-surface-filter: blur(40px) saturate(110%);
+  --gd-widget-inner-filter: blur(40px) saturate(110%);
+  --gd-inner-bg: linear-gradient(165deg, rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.08));
+  --gd-inner-border: rgb(255 255 255 / 0.55);
+  --gd-widget-panel-shadow: inset 0 0 0 0.5px var(--gd-inner-border);
+  --gd-control-bg: rgb(255 255 255 / 0.45);
+  --gd-control-border: rgb(255 255 255 / 0.70);
+}
+
+.settings-theme-preview-milky-frosted {
+  background: linear-gradient(135deg, #f4f4f2, #d9d9d6);
+}
+.settings-theme-preview-milky-frosted .settings-preview-window,
+.settings-theme-preview-milky-frosted .settings-preview-panel,
+.settings-theme-preview-milky-frosted .settings-preview-sidebar {
+  background: rgb(255 255 255 / 0.62);
+  border-color: rgb(255 255 255 / 0.75);
+  backdrop-filter: blur(12px);
+}
+.settings-theme-preview-milky-frosted .settings-preview-titlebar {
+  background: rgb(255 255 255 / 0.5);
+}

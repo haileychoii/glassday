@@ -86,7 +86,6 @@ export const saveMobileTabLabelsVisibility = (visible: boolean) => {
  * ------------------------------------------------------------
  * 사용자가 보낸 비교 이미지의 세 가지 유리 방식:
  *   - frosted : 서리 유리. 배경이 중간 정도로 흐리고 옅은 흰빛이 낀다 (기본값).
- *   - milky   : 우유빛 서리 유리. 배경이 크게 흐리고 흰빛이 두껍게 낀다.
  *   - clear   : iOS 투명 유리. 거의 흐리지 않아 뒤가 또렷이 비치고, 가장자리 빛만 강하다.
  *   - blur    : One UI 흐림. 아주 크게 흐려 색만 남고, 흰빛 없이 배경 색 그대로.
  * 적용: <html>/<body> 의 data-glass-style 속성.
@@ -94,19 +93,18 @@ export const saveMobileTabLabelsVisibility = (visible: boolean) => {
  * 설정 화면: src/components/settings/SettingsModal.tsx "Glass style" 줄.
  * 앱 시작 때 적용: src/App.tsx (탭 글자 설정과 같은 자리).
  * ============================================================ */
-export type GlassStyle = "frosted" | "clear" | "blur" | "milky";
+export type GlassStyle = "frosted" | "clear" | "blur";
 export const GLASS_STYLE_STORAGE_KEY = "glassday.ui.glassStyle.v1";
 export const glassStyleOptions: { id: GlassStyle; label: string; hint: string }[] = [
   { id: "frosted", label: "Frosted", hint: "Soft frosted glass" },
   { id: "clear", label: "Clear", hint: "See-through, like iOS" },
   { id: "blur", label: "Blur", hint: "Heavy blur, like One UI" },
-  { id: "milky", label: "Milky", hint: "Milky frosted glass" },
 ];
 
 export const getSavedGlassStyle = (): GlassStyle => {
   if (typeof window === "undefined") return "frosted";
   const saved = window.localStorage.getItem(GLASS_STYLE_STORAGE_KEY);
-  return saved === "clear" || saved === "blur" || saved === "milky" ? saved : "frosted";
+  return saved === "clear" || saved === "blur" ? saved : "frosted";
 };
 
 export const applyGlassStyle = (style: GlassStyle) => {

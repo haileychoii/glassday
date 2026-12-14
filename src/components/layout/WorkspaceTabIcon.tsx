@@ -117,7 +117,7 @@ export const WorkspaceTabIcon = ({
     return <OutlineIcon className={className} aria-hidden="true" />;
   }
 
-  if (mobile && (theme === "glass-light" || theme === "glass-dark")) {
+  if (mobile && (theme === "glass-light" || theme === "milky-frosted" || theme === "glass-dark")) {
     const Icon = lucideIcons[resolvedTabId] ?? House;
     return <Icon className={`${className} workspace-theme-icon-filled`} aria-hidden="true" />;
   }

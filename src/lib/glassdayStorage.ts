@@ -104,7 +104,7 @@ const mergeSharedWorkspaceTabs = (sharedTabsValue: string) => {
       mergedTab.iconByTheme = Object.fromEntries(
         Object.entries(shared.iconByTheme).filter(
           ([theme, icon]) =>
-            ["pastel", "glass-light", "glass-dark", "aurora", "mac-core", "pixel-desk", "retro"].includes(theme) &&
+            ["pastel", "glass-light", "milky-frosted", "glass-dark", "aurora", "mac-core", "pixel-desk", "retro"].includes(theme) &&
             typeof icon === "string"
         )
       );
@@ -275,7 +275,7 @@ export const createGlassdayStorageSnapshot = (): GlassdayStorageSnapshot => {
             ? Object.fromEntries(
                 Object.entries(tab.iconByTheme as Record<string, unknown>).filter(
                   ([theme, icon]) =>
-                    ["pastel", "glass-light", "glass-dark", "aurora", "mac-core", "pixel-desk", "retro"].includes(theme) &&
+                    ["pastel", "glass-light", "milky-frosted", "glass-dark", "aurora", "mac-core", "pixel-desk", "retro"].includes(theme) &&
                     typeof icon === "string"
                 )
               )
