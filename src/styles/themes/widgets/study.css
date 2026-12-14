@@ -330,7 +330,7 @@
     linear-gradient(
       180deg,
       color-mix(in srgb, var(--study-subject-color) 26%, #f1eee0 74%),
-      color-mix(in srgb, var(--study-subject-color) 22%, #d8d8cc 78%)
+      color-mix(in srgb, var(--study-subject-color) 22%, #c0c0c0 78%)
     ) !important;
   border-color: color-mix(in srgb, var(--study-subject-color) 20%, #606060 80%) !important;
   box-shadow:
@@ -350,7 +350,7 @@
   )
   :is(.study10-subject-dot, .study10-task-color) {
   background:
-    color-mix(in srgb, var(--study-subject-color) 72%, #d8d8cc 28%) !important;
+    color-mix(in srgb, var(--study-subject-color) 72%, #c0c0c0 28%) !important;
   box-shadow:
     inset 1px 1px 0 color-mix(in srgb, var(--study-subject-color) 10%, #ffffff 90%),
     inset -1px -1px 0 color-mix(in srgb, var(--study-subject-color) 22%, #707068 78%) !important;
@@ -373,8 +373,8 @@
   color: #000000 !important;
   border-top-color: color-mix(in srgb, var(--study-subject-color) 18%, #ffffff 82%) !important;
   border-left-color: color-mix(in srgb, var(--study-subject-color) 18%, #ffffff 82%) !important;
-  border-right-color: color-mix(in srgb, var(--study-subject-color) 48%, #404040 52%) !important;
-  border-bottom-color: color-mix(in srgb, var(--study-subject-color) 48%, #404040 52%) !important;
+  border-right-color: color-mix(in srgb, var(--study-subject-color) 48%, #000000 52%) !important;
+  border-bottom-color: color-mix(in srgb, var(--study-subject-color) 48%, #000000 52%) !important;
 }
 
 /* — 모든 테마 공통 — */
@@ -533,7 +533,7 @@
     linear-gradient(
       180deg,
       color-mix(in srgb, var(--study-subject-color) 34%, #f2efdf 66%),
-      color-mix(in srgb, var(--study-subject-color) 30%, #d8d8cc 70%)
+      color-mix(in srgb, var(--study-subject-color) 30%, #c0c0c0 70%)
     ) !important;
   border-color: color-mix(in srgb, var(--study-subject-color) 24%, #505050 76%) !important;
   box-shadow:
@@ -757,7 +757,7 @@
   )
   .study10-task-row {
   background:
-    color-mix(in srgb, var(--study-subject-color, #d4d0c8) 36%, #d8d8cc 64%) !important;
+    color-mix(in srgb, var(--study-subject-color, #d4d0c8) 36%, #c0c0c0 64%) !important;
   background-image: none !important;
   border-top-color: color-mix(in srgb, var(--study-subject-color, #ffffff) 18%, #ffffff 82%) !important;
   border-left-color: color-mix(in srgb, var(--study-subject-color, #ffffff) 18%, #ffffff 82%) !important;

@@ -142,8 +142,8 @@ body.theme-pixel .mood-row {
     ) !important;
   border-top: 2px solid #ffffff !important;
   border-left: 2px solid #ffffff !important;
-  border-right: 2px solid #404040 !important;
-  border-bottom: 2px solid #404040 !important;
+  border-right: 2px solid #000000 !important;
+  border-bottom: 2px solid #000000 !important;
   box-shadow:
     inset 1px 1px 0 #f7f7f7,
     inset -1px -1px 0 #808080 !important;
@@ -246,11 +246,11 @@ body.theme-pixel .mood-dot-active {
   background: var(--mood-accent) !important;
   border-top-color: #ffffff !important;
   border-left-color: #ffffff !important;
-  border-right-color: #404040 !important;
-  border-bottom-color: #404040 !important;
+  border-right-color: #000000 !important;
+  border-bottom-color: #000000 !important;
   box-shadow:
     inset 1px 1px 0 color-mix(in srgb, var(--mood-accent) 50%, #ffffff 50%),
-    inset -1px -1px 0 color-mix(in srgb, var(--mood-accent) 72%, #404040 28%) !important;
+    inset -1px -1px 0 color-mix(in srgb, var(--mood-accent) 72%, #000000 28%) !important;
 }
 
 /* — Mac Core 테마 전용 — */

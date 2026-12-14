@@ -599,7 +599,7 @@
   color: #111111 !important;
   background: #c0c0c0 !important;
   border: 2px solid !important;
-  border-color: #ffffff #404040 #404040 #ffffff !important;
+  border-color: #ffffff #000000 #000000 #ffffff !important;
   box-shadow:
     inset 1px 1px 0 #dfdfdf,
     inset -1px -1px 0 #808080,
@@ -618,7 +618,7 @@
   padding: var(--gd-sp-1) var(--gd-sp-1) var(--gd-sp-1) var(--gd-sp-2) !important;
   color: #ffffff !important;
   background: #000080 !important;
-  border-bottom: 2px solid #404040 !important;
+  border-bottom: 2px solid #000000 !important;
 }
 
 :is(
@@ -657,7 +657,7 @@
   background: #e7e7d7 !important;
   border: 2px solid !important;
   border-color: #808080 #ffffff #ffffff #808080 !important;
-  box-shadow: inset 1px 1px 0 #404040 !important;
+  box-shadow: inset 1px 1px 0 #000000 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
@@ -671,7 +671,7 @@
   color: #111111 !important;
   background: #ffffff !important;
   border: 2px solid !important;
-  border-color: #404040 #ffffff #ffffff #404040 !important;
+  border-color: #000000 #ffffff #ffffff #000000 !important;
   box-shadow: inset 1px 1px 0 #808080 !important;
 }
 
@@ -769,10 +769,10 @@
   html.theme-pixel,
   body.theme-pixel
 ) {
-  --pixel-inner-face: #d8d8cc;
+  --pixel-inner-face: #c0c0c0;
   --pixel-inner-face-bright: #ecece2;
   --pixel-inner-face-soft: #e3e3d7;
-  --pixel-inner-dark: #404040;
+  --pixel-inner-dark: #000000;
   --pixel-inner-mid: #8a8a82;
   --pixel-inner-light: #ffffff;
   --pixel-panel-edge: #989890;
@@ -1071,8 +1071,8 @@
     ) !important;
   border-top-color: color-mix(in srgb, var(--mood-accent) 14%, #ffffff 86%) !important;
   border-left-color: color-mix(in srgb, var(--mood-accent) 14%, #ffffff 86%) !important;
-  border-right-color: color-mix(in srgb, var(--mood-accent) 46%, #404040 54%) !important;
-  border-bottom-color: color-mix(in srgb, var(--mood-accent) 46%, #404040 54%) !important;
+  border-right-color: color-mix(in srgb, var(--mood-accent) 46%, #000000 54%) !important;
+  border-bottom-color: color-mix(in srgb, var(--mood-accent) 46%, #000000 54%) !important;
 }
 
 :where(
@@ -1106,7 +1106,7 @@
   background: var(--mood-accent) !important;
   box-shadow:
     inset 1px 1px 0 color-mix(in srgb, var(--mood-accent) 18%, #ffffff 82%),
-    inset -1px -1px 0 color-mix(in srgb, var(--mood-accent) 70%, #404040 30%) !important;
+    inset -1px -1px 0 color-mix(in srgb, var(--mood-accent) 70%, #000000 30%) !important;
 }
 
 
@@ -1163,7 +1163,7 @@
     .study-empty
   ) {
   background:
-    linear-gradient(180deg, #eeeeea 0%, #d8d8cc 100%) !important;
+    linear-gradient(180deg, #eeeeea 0%, #c0c0c0 100%) !important;
   border-top: 2px solid #ffffff !important;
   border-left: 2px solid #ffffff !important;
   border-right: 2px solid #5f5f5f !important;
@@ -1199,8 +1199,8 @@
     .today-focus-ring
   ) {
   background: #ffffff !important;
-  border-top: 2px solid #404040 !important;
-  border-left: 2px solid #404040 !important;
+  border-top: 2px solid #000000 !important;
+  border-left: 2px solid #000000 !important;
   border-right: 2px solid #ffffff !important;
   border-bottom: 2px solid #ffffff !important;
   box-shadow:
@@ -1235,8 +1235,8 @@
   color: #000000 !important;
   border-top: 2px solid #ffffff !important;
   border-left: 2px solid #ffffff !important;
-  border-right: 2px solid #404040 !important;
-  border-bottom: 2px solid #404040 !important;
+  border-right: 2px solid #000000 !important;
+  border-bottom: 2px solid #000000 !important;
   box-shadow:
     inset 1px 1px 0 #dfdfdf,
     inset -1px -1px 0 #808080 !important;
@@ -1259,8 +1259,8 @@
     .money-pill.is-active,
     .study10-subject-tool.is-active
   ) {
-  border-top-color: #404040 !important;
-  border-left-color: #404040 !important;
+  border-top-color: #000000 !important;
+  border-left-color: #000000 !important;
   border-right-color: #ffffff !important;
   border-bottom-color: #ffffff !important;
   box-shadow:
@@ -1477,7 +1477,7 @@
     .career-list-item,
     .career-summary-card
   ) {
-  background: #d8d8cc !important;
+  background: #c0c0c0 !important;
   border-top: 2px solid #ffffff !important;
   border-left: 2px solid #ffffff !important;
   border-right: 2px solid #606060 !important;
@@ -1538,8 +1538,8 @@
   background-image: none !important;
   border-top: 2px solid #ffffff !important;
   border-left: 2px solid #ffffff !important;
-  border-right: 2px solid #404040 !important;
-  border-bottom: 2px solid #404040 !important;
+  border-right: 2px solid #000000 !important;
+  border-bottom: 2px solid #000000 !important;
   box-shadow:
     inset 1px 1px 0 #eeeeea,
     inset -1px -1px 0 #808080 !important;
@@ -1572,8 +1572,8 @@
     .mood-dot-active
   ) {
   background-image: none !important;
-  border-top-color: #404040 !important;
-  border-left-color: #404040 !important;
+  border-top-color: #000000 !important;
+  border-left-color: #000000 !important;
   border-right-color: #ffffff !important;
   border-bottom-color: #ffffff !important;
   box-shadow:
@@ -1603,8 +1603,8 @@
     .today-focus-ring
   ) {
   background: #fffef4 !important;
-  border-top: 2px solid #404040 !important;
-  border-left: 2px solid #404040 !important;
+  border-top: 2px solid #000000 !important;
+  border-left: 2px solid #000000 !important;
   border-right: 2px solid #ffffff !important;
   border-bottom: 2px solid #ffffff !important;
   box-shadow:
@@ -1623,12 +1623,12 @@
     body.theme-pixel
   )
   .mood-row {
-  background: color-mix(in srgb, var(--mood-accent) 48%, #d8d8cc 52%) !important;
+  background: color-mix(in srgb, var(--mood-accent) 48%, #c0c0c0 52%) !important;
   background-image: none !important;
   border-top-color: color-mix(in srgb, var(--mood-accent) 18%, #ffffff 82%) !important;
   border-left-color: color-mix(in srgb, var(--mood-accent) 18%, #ffffff 82%) !important;
-  border-right-color: color-mix(in srgb, var(--mood-accent) 54%, #404040 46%) !important;
-  border-bottom-color: color-mix(in srgb, var(--mood-accent) 54%, #404040 46%) !important;
+  border-right-color: color-mix(in srgb, var(--mood-accent) 54%, #000000 46%) !important;
+  border-bottom-color: color-mix(in srgb, var(--mood-accent) 54%, #000000 46%) !important;
   box-shadow:
     inset 1px 1px 0 color-mix(in srgb, var(--mood-accent) 12%, #ffffff 88%),
     inset -1px -1px 0 color-mix(in srgb, var(--mood-accent) 36%, #8f8f86 64%) !important;
@@ -1764,8 +1764,8 @@
   background: var(--memo-paper-surface, #fff7cf) !important;
   background-image: none !important;
   color: var(--memo-editor-color, #111111) !important;
-  border-top: 2px solid #404040 !important;
-  border-left: 2px solid #404040 !important;
+  border-top: 2px solid #000000 !important;
+  border-left: 2px solid #000000 !important;
   border-right: 2px solid #ffffff !important;
   border-bottom: 2px solid #ffffff !important;
   box-shadow:
@@ -1847,8 +1847,8 @@
     ) !important;
   border-top-color: color-mix(in srgb, var(--mood-accent) 22%, #ffffff 78%) !important;
   border-left-color: color-mix(in srgb, var(--mood-accent) 22%, #ffffff 78%) !important;
-  border-right-color: color-mix(in srgb, var(--mood-accent) 62%, #404040 38%) !important;
-  border-bottom-color: color-mix(in srgb, var(--mood-accent) 62%, #404040 38%) !important;
+  border-right-color: color-mix(in srgb, var(--mood-accent) 62%, #000000 38%) !important;
+  border-bottom-color: color-mix(in srgb, var(--mood-accent) 62%, #000000 38%) !important;
 }
 
 :is(

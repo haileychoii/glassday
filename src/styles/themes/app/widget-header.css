@@ -60,8 +60,8 @@
   --gd-widget-header-color: var(--w95-light, var(--pixel-desktop-light, #fff));
   --gd-widget-header-border: 0;
   --gd-widget-header-shadow: var(--w95-shadow-titlebar, none);
-  --gd-widget-action-bg: var(--w95-bg, #c3c3c3);
-  --gd-widget-action-active-bg: var(--w95-bg, #c3c3c3);
+  --gd-widget-action-bg: var(--w95-bg, #c0c0c0);
+  --gd-widget-action-active-bg: var(--w95-bg, #c0c0c0);
   --gd-widget-action-border: 1px solid var(--w95-dark, #808080);
   --gd-widget-action-ink: var(--w95-text, #000);
   --gd-widget-action-shadow: var(--w95-shadow-raised, none);

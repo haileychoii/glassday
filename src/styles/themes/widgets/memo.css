@@ -156,7 +156,7 @@ body.theme-aurora .memo-floating-window .memo-workspace {
 ) {
   color: #000000 !important;
   border: 2px solid !important;
-  border-color: #ffffff #404040 #404040 #ffffff !important;
+  border-color: #ffffff #000000 #000000 #ffffff !important;
   background-color: #dfdfdf !important;
   background-image: none !important;
   box-shadow: inset 1px 1px 0 #f7f7f7, inset -1px -1px 0 #808080 !important;
@@ -509,7 +509,7 @@ body.theme-glass-dark
 ) :is(.memo-widget, .memo-floating-window, .memo-window) .memo-editor {
   color: var(--memo-editor-color, #000000) !important;
   border: 2px solid !important;
-  border-color: #404040 #ffffff #ffffff #404040 !important;
+  border-color: #000000 #ffffff #ffffff #000000 !important;
   background: var(--memo-paper-surface, #ffffff) !important;
   box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #f7f7f7 !important;
 }
@@ -522,7 +522,7 @@ body.theme-glass-dark
 ) :is(.memo-widget, .memo-floating-window, .memo-window) .memo-select {
   color: #000000 !important;
   border: 2px solid !important;
-  border-color: #404040 #ffffff #ffffff #404040 !important;
+  border-color: #000000 #ffffff #ffffff #000000 !important;
   background: #ffffff !important;
   box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #f7f7f7 !important;
 }
@@ -1091,7 +1091,7 @@ body.theme-retro .memo-floating-window {
   color: #000000 !important;
   background: #c0c0c0 !important;
   border: 2px solid !important;
-  border-color: #ffffff #404040 #404040 #ffffff !important;
+  border-color: #ffffff #000000 #000000 #ffffff !important;
   box-shadow: 1px 1px 0 #dfdfdf inset, -1px -1px 0 #808080 inset !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;

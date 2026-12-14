@@ -267,8 +267,8 @@
   background: #c0c0c0;
   border-top: 2px solid #ffffff;
   border-left: 2px solid #ffffff;
-  border-right: 2px solid #404040;
-  border-bottom: 2px solid #404040;
+  border-right: 2px solid #000000;
+  border-bottom: 2px solid #000000;
   box-shadow: inset 1px 1px 0 #dfdfdf;
 }
 
@@ -477,7 +477,7 @@ html body .settings-modal-window .settings-section-title {
   :is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"]):has(.mobile-layout)
     .settings-section-tabs {
     background: #c0c0c0 !important;
-    border-bottom: 2px solid #404040 !important;
+    border-bottom: 2px solid #000000 !important;
     box-shadow: inset 0 1px 0 #fff !important;
   }
 
