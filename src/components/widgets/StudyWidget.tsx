@@ -175,6 +175,10 @@ export const StudyWidget = () => {
 
   const paintingRef = useRef(false);
   const paintToolRef = useRef<StudyPaintTool>(selectedTool);
+  /* Tool used by the drag in progress. A drag that starts on a filled cell
+     erases; one that starts on an empty cell paints.
+     / 지금 드래그가 쓰는 도구. 칠해진 칸에서 시작하면 지우기, 빈 칸에서 시작하면 칠하기. */
+  const dragToolRef = useRef<StudyPaintTool>(selectedTool);
   const paintedSlotsRef = useRef<Set<number>>(new Set());
 
   const selectedDay = useMemo(
@@ -373,7 +377,7 @@ export const StudyWidget = () => {
   }, [activeTimer, setStoredPlanner, today]);
 
   const paintSlot = useCallback(
-    (slotIndex: number, tool = paintToolRef.current) => {
+    (slotIndex: number, tool = dragToolRef.current) => {
       if (paintedSlotsRef.current.has(slotIndex)) return;
       paintedSlotsRef.current.add(slotIndex);
 
@@ -385,8 +389,8 @@ export const StudyWidget = () => {
           if (!(slotKey in nextBlocks)) return day;
           delete nextBlocks[slotKey];
         } else {
-          /* Brush painting is deterministic: drag fills every visited cell in
-             the selected subject color. Use the eraser to clear a filled cell. */
+          /* Brush painting: drag fills every visited empty cell in the selected
+             subject color. / 선택한 과목 색으로 지나간 칸을 칠한다. */
           if (nextBlocks[slotKey] === tool) return day;
           nextBlocks[slotKey] = tool;
         }
@@ -444,9 +448,14 @@ export const StudyWidget = () => {
       ...history.slice(-19),
       { ...selectedDay.blocks },
     ]);
+    /* Pressing or dragging from a filled cell erases it, so the eraser tool
+       is optional. / 칠해진 칸을 누르거나 그 칸에서 드래그하면 지운다(지우개 선택 불필요). */
+    const startsOnFilledCell = String(slotIndex) in selectedDay.blocks;
+    dragToolRef.current =
+      startsOnFilledCell ? "erase" : paintToolRef.current;
     paintingRef.current = true;
     paintedSlotsRef.current.clear();
-    paintSlot(slotIndex);
+    paintSlot(slotIndex, dragToolRef.current);
   };
 
   const addTask = (event: FormEvent<HTMLFormElement>) => {

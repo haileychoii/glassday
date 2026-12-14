@@ -677,6 +677,10 @@
 .study10-timeline-grid {
   display: grid;
   gap: var(--gd-sp-1);
+  /* Dragging across cells paints; it must not scroll the page. / 칸 위 드래그는 스크롤이 아니라 칠하기. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .study10-hour-label {
@@ -698,6 +702,10 @@
 
 .study10-slot:hover {
   transform: translateY(-1px);
+}
+
+.study10-planner.is-timeline-locked .study10-timeline-grid {
+  touch-action: pan-y;
 }
 
 .study10-planner.is-timeline-locked .study10-slot {
@@ -1242,7 +1250,7 @@
 
 /* Timeline heading: title on one line, range under it, never cut
    타임라인 제목: 제목 한 줄 + 그 아래 시간 범위, 잘리지 않게 */
-.study10-timeline-panel .study10-panel-heading > div {
+.study10-timeline-panel .study10-panel-heading > div:first-child {
   flex: 1 1 auto;
   flex-direction: column;
   align-items: flex-start;
