@@ -31,6 +31,17 @@ flowchart LR
 - 위젯 하나는 CSS 두 개로 나뉩니다: `widgets/<위젯>.css`(배치·크기·간격)와 `themes/widgets/<위젯>.css`(색·배경·테두리).
   두 파일 모두 맨 위에 목차가 있고, 섹션 번호와 이름이 서로 같습니다.
 
+## 규칙: 위젯 규격은 한 곳에서만 (모든 테마 공통)
+
+- 위젯의 기본 규격(바깥 틀의 길이·높이·안쪽 여백·제목줄 높이·카드 사이 간격·모서리 등)은
+  모든 위젯·모든 테마를 통틀어 **`src/styles/widget-frame/`** (값은 `foundation/layout-tokens.css`)만 정한다.
+  모바일 규격은 같은 폴더의 `mobile-widget-frame.css`.
+- `themes/*.css`, `themes/widgets/*.css`: 색·투명도·흐림·테두리 색·그림자만. 길이·여백·위치 선언 금지.
+- `widgets/<위젯>.css`: 위젯 **안쪽 내용물**의 배치만. 바깥 틀(`.widget-frame`, `.glass-card`, 제목줄)의
+  크기·여백을 다시 정하지 않는다. 본문이 틀을 채우게 하는 `height:100%`·`min-height:0`·`overflow` 정도만 허용.
+- 정말 어쩔 수 없는 예외는 선언 바로 위 주석에 "예외: 이유"를 적고, 이 문서 적합도 표에 남긴다.
+- 새 테마는 `themes/milky-frosted.css` 처럼 재질 토큰만 덮는 방식으로 만든다.
+
 ## 화면별 찾기
 
 | 바꾸고 싶은 것 | 첫 번째로 열 파일 | 이어서 볼 파일 |
