@@ -265,7 +265,9 @@
 /* — 모든 테마 공통 — */
 
 .study10-subject-dialog-layer {
-  background: transparent;
+  /* Soft scrim so the dialog separates from the widget behind it.
+     뒤 위젯과 구분되도록 옅은 어둠막. */
+  background: rgb(0 0 0 / 0.22);
 }
 
 .study10-subject-dialog {

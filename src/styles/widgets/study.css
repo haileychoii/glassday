@@ -1271,3 +1271,17 @@
   white-space: nowrap;
   text-overflow: clip;
 }
+
+/* Subject settings dialog text size / 과목 설정 창 글씨 크기
+   EN: The dialog is rendered in document.body, outside .study10-planner, so it
+       received the global 16px mobile input size and looked oversized.
+   KO: 이 창은 body 에 그려져 위젯 밖이라 전역 모바일 입력 글씨(16px)를 받아 너무 컸다.
+       위젯 입력 글씨 크기로 맞춘다(모든 화면 공통). */
+.study10-subject-dialog:not(#gd-study-dialog) :is(input, textarea) {
+  font-size: var(--gd-widget-text-item, 14px) !important;
+}
+
+.study10-subject-dialog:not(#gd-study-dialog) {
+  --study10-gap: var(--gd-sp-2);
+  gap: var(--gd-sp-2);
+}

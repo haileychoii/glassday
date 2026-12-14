@@ -493,3 +493,17 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-picker-option {
 html body .study10-slot {
   border-radius: min(6px, var(--gd-radius-control)) !important;
 }
+
+/* Study subject settings dialog / 스터디 과목 설정 창
+   EN: The dialog and its fields used to have no radius (square white box).
+   KO: 이 창과 입력칸에 모서리 값이 없어 네모난 흰 상자처럼 보였다. 단계 값을 그대로 쓴다.
+   (Pixel Desk 는 토큰이 0 이라 각진 채로 유지.) */
+html body .study10-subject-dialog:not(#gd-study-dialog) {
+  border-radius: var(--gd-radius-widget) !important;
+}
+
+html body .study10-subject-dialog:not(#gd-study-dialog)
+  :is(.study10-subject-total, .study10-subject-dialog-field input, .study10-subject-dialog-field textarea,
+      .study10-subject-color-field > div, .study10-subject-dialog-apply, .study10-subject-dialog-close) {
+  border-radius: var(--gd-radius-control) !important;
+}
