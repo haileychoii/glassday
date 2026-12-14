@@ -1693,7 +1693,7 @@ body:has(.mobile-layout) .career-floating-body {
 body:has(.mobile-layout) .career-floating-body > .career-detail-section {
   min-width: 0;
   max-width: 100%;
-  padding: var(--gd-sp-2) var(--gd-sp-half);
+  padding: var(--gd-sp-1) var(--gd-sp-half);
   border: 0;
   border-bottom: 1px solid hsl(var(--border) / 0.28);
   background: transparent;

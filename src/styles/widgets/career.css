@@ -790,12 +790,16 @@ html body .mobile-layout .career-status-select {
     line-height: 1.5 !important; padding: var(--gd-sp-2) var(--gd-sp-3) !important;
   }
   body:has(.mobile-layout) .career-floating-window .career-field :is(input:not([type="file"]), select) {
-    height: 44px !important; min-height: 44px !important;
+    height: 38px !important; min-height: 38px !important;
   }
   body:has(.mobile-layout) .career-floating-window .career-field > span {
     font-size: var(--gd-widget-text-meta) !important; line-height: 1.4;
   }
-  body:has(.mobile-layout) .career-floating-window .career-detail-grid { gap: var(--gd-sp-4) !important; }
+  /* Tighter detail form: label closer to its field, less air between fields.
+     상세 폼 간격 줄이기: 라벨-입력칸, 입력칸 사이 모두 좁게. */
+  body:has(.mobile-layout) .career-floating-window .career-field { gap: var(--gd-sp-1) !important; }
+  body:has(.mobile-layout) .career-floating-window .career-section-title { margin-bottom: var(--gd-sp-2) !important; }
+  body:has(.mobile-layout) .career-floating-window .career-detail-grid { gap: var(--gd-sp-2) !important; }
   body:has(.mobile-layout) .career-floating-window .career-job-images-header {
     display: flex; flex-wrap: wrap; gap: var(--gd-sp-2); align-items: center;
   }
