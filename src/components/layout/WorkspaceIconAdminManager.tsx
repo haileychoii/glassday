@@ -1,3 +1,19 @@
+/**
+ * ============================================================
+ * [Figma Mapping] Workspace Icon Picker / Admin Manager
+ * ============================================================
+ *
+ * EN: Admin-only editor for the workspace tab icon catalog. Upload images,
+ *     reorder by drag (pointer events + portal drag preview), delete, then save.
+ * KO: 워크스페이스 탭 아이콘 목록을 관리자만 편집하는 화면. 이미지 업로드,
+ *     드래그로 순서 변경(포인터 이벤트 + 포털 미리보기), 삭제 후 저장.
+ *
+ * Parent / 부모: WorkspaceIconPicker.tsx
+ * Data / 데이터: lib/workspaceIconCatalog.ts (saveWorkspaceIconCatalog)
+ * Figma 구조: Collection Tabs + Icon Grid (draggable tiles) + Footer (Cancel / Save)
+ * Variants: Compact / Expanded, Tile Default / Dragging
+ * ============================================================
+ */
 import { ArrowLeft, GripVertical, ImagePlus, Maximize2, Minimize2, Trash2 } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type PointerEvent } from "react";
 import { createPortal } from "react-dom";

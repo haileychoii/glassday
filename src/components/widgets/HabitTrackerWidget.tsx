@@ -1,3 +1,20 @@
+/**
+ * ============================================================
+ * [Figma Mapping] Dashboard / Habit Tracker Widget
+ * ============================================================
+ *
+ * EN: Daily habit checklist. Add, rename, color and delete habits, and tick
+ *     them off per day. Shows a streak (flame) per habit.
+ * KO: 매일 체크하는 습관 목록. 습관 추가·이름 변경·색·삭제, 날짜별 체크, 습관별 연속 기록(불꽃) 표시.
+ *
+ * Renderer / 렌더 위치: WidgetRenderer (WidgetId: habit-tracker)
+ * Storage / 저장: useLocalStorage → "glassday.habits.tracker.v1"
+ * Style / 스타일: .habit-tracker-widget (widget CSS = inner content only;
+ *   size & spacing come from src/styles/widget-frame/ / 크기·여백은 widget-frame/ 담당)
+ * Figma 구조: Header + Add Habit Row + Habit Row (Check / Name / Streak / Edit)
+ * Variants: Desktop / Mobile add row, Row Default / Editing / Checked
+ * ============================================================
+ */
 import { useMemo, useState, type CSSProperties, type FormEvent } from "react";
 import { Check, Flame, ListChecks, Pencil, Plus, Trash2, X } from "lucide-react";
 import { GlassCard } from "../glass/GlassCard";
