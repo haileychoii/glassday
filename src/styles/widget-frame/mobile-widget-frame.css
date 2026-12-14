@@ -957,6 +957,12 @@ html[data-theme] body .settings-theme-card {
     transform: none !important;
   }
 
+  /* 모바일 설정 창은 화면 아래 끝까지 닿으므로 아래 두 모서리는 각지게(모든 테마 공통). */
+  html body:has(.mobile-layout) :is(.settings-modal-window, .settings-window, .settings-panel):not(#gd-settings-sheet) {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+  }
+
   body:has(.mobile-layout) :is(.settings-modal-header, .settings-header, .settings-titlebar) {
     height: 58px !important;
     min-height: 58px !important;
