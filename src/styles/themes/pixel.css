@@ -2477,3 +2477,9 @@ html[data-theme="pixel-desk"] .app-shell-main {
       .calendar-month-single-chip) {
   border: 1px solid color-mix(in srgb, var(--event-color, #f5c56b) 76%, #333 24%) !important;
 }
+
+/* Win95 선택 항목(테마 카드): 남색 바탕 위 흰 글자. 색만 칠하고 크기는 건드리지 않는다. */
+:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk) .settings-theme-card.is-active,
+:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk) .settings-theme-card.is-active :is(strong, small) {
+  color: #fff !important;
+}

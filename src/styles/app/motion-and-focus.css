@@ -71,8 +71,8 @@
   :is(
     html[data-theme="pastel"],
     body[data-theme="pastel"],
-    html[data-theme="glass-light"], html[data-theme="milky-frosted"],
-    body[data-theme="glass-light"], body[data-theme="milky-frosted"],
+    html:is([data-theme="glass-light"], [data-theme="milky-frosted"]),
+    body:is([data-theme="glass-light"], [data-theme="milky-frosted"]),
     html[data-theme="glass-dark"],
     body[data-theme="glass-dark"],
     html[data-theme="aurora"],

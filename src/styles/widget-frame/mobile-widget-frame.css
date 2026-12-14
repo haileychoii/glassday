@@ -713,14 +713,14 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="memo
 
   body:has(.mobile-layout) .settings-theme-card,
   html[data-theme] body:has(.mobile-layout) .settings-theme-card {
-    min-height: 120px !important;
+    min-height: 0 !important;
     padding: var(--gd-mobile-space-2) !important;
-    gap: var(--gd-mobile-space-2) !important;
+    gap: 4px !important;
     color: #252936 !important;
     background: #f7f8fa !important;
     border: 1px solid #e1e4eb !important;
     box-shadow: none !important;
-    grid-template-rows: 40px auto minmax(24px, auto) !important;
+    grid-template-rows: 28px auto auto !important;
   }
 
   body:has(.mobile-layout) .settings-theme-card.is-active {
@@ -731,24 +731,25 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="memo
 
   body:has(.mobile-layout) .settings-theme-preview,
   html[data-theme] body:has(.mobile-layout) .settings-theme-preview {
-    height: 40px !important;
-    min-height: 40px !important;
-    padding-inline: var(--gd-mobile-space-2) !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    margin-bottom: 4px !important;
+    padding: 4px 6px !important;
   }
 
   body:has(.mobile-layout) .settings-theme-card strong {
     color: inherit !important;
-    font-size: 14px !important;
+    font-size: 12px !important;
     font-weight: 700 !important;
-    line-height: 1.3 !important;
+    line-height: 1.25 !important;
   }
 
   body:has(.mobile-layout) .settings-theme-card small {
     display: block !important;
     margin: 0 !important;
     color: #4d5565 !important;
-    font-size: 12px !important;
-    line-height: 1.4 !important;
+    font-size: 10.5px !important;
+    line-height: 1.3 !important;
   }
 
   body:has(.mobile-layout) .settings-input,
@@ -857,6 +858,13 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="memo
     color: #fff !important;
     background: #000080 !important;
     border-style: inset !important;
+  }
+
+  /* Win95 선택 항목: 남색 바탕 + 흰 글자. 이름/설명 모두 흰색으로 강제. */
+  :is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+      html.theme-pixel-desk, body.theme-pixel-desk):has(.mobile-layout)
+    .settings-theme-card.is-active :is(strong, small) {
+    color: #fff !important;
   }
 }
 
