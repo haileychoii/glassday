@@ -59,6 +59,7 @@ import type {
   MoneyData,
   MoneyExpenseType,
   MoneyRecurringExpense,
+  MoneyRecurringUnit,
   MoneySection,
   MoneySpendingView,
   MoneyStorageShape,
@@ -129,6 +130,11 @@ type RecurringDraft = {
   subcategory: string;
   billingDay: string;
   active: boolean;
+  /** 첫 결제일 (date input 값) */
+  startDate: string;
+  /** "매 N" 의 N (문자열로 편집) */
+  intervalCount: string;
+  intervalUnit: MoneyRecurringUnit;
 };
 
 type PurchaseDraft = {
@@ -278,6 +284,141 @@ const getRecurringProjectionDate = (
   return formatInputDate(new Date(year, monthIndex, Math.min(billingDay, lastDay)));
 };
 
+/* ── 반복 주기 계산 ───────────────────────────────────────────
+   반복 지출 하나가 [start, end] 기간 안에서 실제로 결제되는 날짜 목록.
+   - 월/년 주기: 첫 결제일의 달부터 N개월(또는 N년)씩 건너뛰며 billingDay 일.
+     (31일인데 그 달이 30일까지면 30일로 당긴다)
+   - 일/주 주기: 첫 결제일부터 N일(또는 N×7일)씩 더한다.
+   - startDate 가 없는 예전 데이터: "매월 billingDay 일" 로 본다. */
+const getRecurringOccurrences = (
+  item: MoneyRecurringExpense,
+  start: string,
+  end: string
+): string[] => {
+  const unit = item.intervalUnit ?? "month";
+  const every = Math.max(1, item.intervalCount ?? 1);
+  const dates: string[] = [];
+  const startDate = parseInputDate(start);
+  const endDate = parseInputDate(end);
+
+  if (unit === "day" || unit === "week") {
+    const step = every * (unit === "week" ? 7 : 1);
+    let cursor = parseInputDate(item.startDate ?? start);
+    if (cursor < startDate) {
+      const daysBehind = Math.floor((startDate.getTime() - cursor.getTime()) / 86400000);
+      cursor = addDays(cursor, Math.floor(daysBehind / step) * step);
+    }
+    for (; cursor <= endDate; cursor = addDays(cursor, step)) {
+      const date = formatInputDate(cursor);
+      if (date >= start && date <= end) dates.push(date);
+    }
+    return dates;
+  }
+
+  const monthStep = unit === "year" ? every * 12 : every;
+  const anchor = item.startDate ? parseInputDate(item.startDate) : startDate;
+  const anchorIndex = anchor.getFullYear() * 12 + anchor.getMonth();
+  const startIndex = startDate.getFullYear() * 12 + startDate.getMonth();
+  const endIndex = endDate.getFullYear() * 12 + endDate.getMonth();
+  let index =
+    startIndex <= anchorIndex
+      ? anchorIndex
+      : anchorIndex + Math.floor((startIndex - anchorIndex) / monthStep) * monthStep;
+  for (; index <= endIndex; index += monthStep) {
+    const date = getRecurringProjectionDate(
+      Math.floor(index / 12),
+      index % 12,
+      item.billingDay
+    );
+    if (date >= start && date <= end && (!item.startDate || date >= item.startDate)) {
+      dates.push(date);
+    }
+  }
+  return dates;
+};
+
+/* 반복 지출 행에 보여줄 주기 문구. 예: "Monthly · day 10", "Every 2 weeks · from 2026-12-03" */
+const unitLabels: Record<MoneyRecurringUnit, [string, string]> = {
+  day: ["Daily", "days"],
+  week: ["Weekly", "weeks"],
+  month: ["Monthly", "months"],
+  year: ["Yearly", "years"],
+};
+
+const getRecurringScheduleLabel = (item: MoneyRecurringExpense) => {
+  const unit = item.intervalUnit ?? "month";
+  const every = Math.max(1, item.intervalCount ?? 1);
+  const cycle = every === 1 ? unitLabels[unit][0] : `Every ${every} ${unitLabels[unit][1]}`;
+  if (unit === "month") return `${cycle} · day ${item.billingDay}`;
+  if (unit === "year" && item.startDate) return `${cycle} · ${item.startDate.slice(5)}`;
+  return item.startDate ? `${cycle} · from ${item.startDate}` : cycle;
+};
+
+/* 다음 결제일 (오늘 포함, 2년 안에서 찾는다). 없으면 null */
+const getNextRecurringDate = (item: MoneyRecurringExpense) => {
+  const today = todayInput();
+  return (
+    getRecurringOccurrences(item, today, formatInputDate(addDays(parseInputDate(today), 730)))[0] ??
+    null
+  );
+};
+
+/* [Figma] Recurring / Schedule Fields — 추가 폼과 편집 폼이 같이 쓰는 주기 입력 묶음
+   [First payment (date)]  [Every (N)] [day/week/month/year ▾]
+   CSS: .money-schedule-fields (src/styles/widgets/money.css "8. Recurring") */
+const RecurringScheduleFields = ({
+  startDate,
+  intervalCount,
+  intervalUnit,
+  onChange,
+}: {
+  startDate: string;
+  intervalCount: string;
+  intervalUnit: MoneyRecurringUnit;
+  onChange: (patch: {
+    startDate?: string;
+    intervalCount?: string;
+    intervalUnit?: MoneyRecurringUnit;
+  }) => void;
+}) => (
+  <>
+    <label>
+      <span>First payment</span>
+      <input
+        type="date"
+        value={startDate}
+        onChange={(event) => onChange({ startDate: event.target.value })}
+      />
+    </label>
+    <label>
+      <span>Repeats every</span>
+      <div className="money-schedule-fields">
+        <input
+          type="number"
+          inputMode="numeric"
+          min={1}
+          max={365}
+          value={intervalCount}
+          onChange={(event) => onChange({ intervalCount: event.target.value })}
+          aria-label="Interval count"
+        />
+        <select
+          value={intervalUnit}
+          onChange={(event) =>
+            onChange({ intervalUnit: event.target.value as MoneyRecurringUnit })
+          }
+          aria-label="Interval unit"
+        >
+          <option value="day">day(s)</option>
+          <option value="week">week(s)</option>
+          <option value="month">month(s)</option>
+          <option value="year">year(s)</option>
+        </select>
+      </div>
+    </label>
+  </>
+);
+
 const hasMatchingManualFixedExpense = (
   transactions: MoneyTransaction[],
   recurring: MoneyRecurringExpense,
@@ -299,26 +440,14 @@ const projectRecurringTransactions = (
   transactions: MoneyTransaction[],
   range: MoneyDateRange
 ): MoneyDisplayTransaction[] => {
-  const rangeStart = parseInputDate(range.start);
-  const rangeEnd = parseInputDate(range.end);
   const projections: MoneyDisplayTransaction[] = [];
 
   recurringItems
     .filter((item) => item.active)
     .forEach((item) => {
-      for (
-        let cursor = new Date(rangeStart.getFullYear(), rangeStart.getMonth(), 1);
-        cursor <= rangeEnd;
-        cursor = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1)
-      ) {
-        const date = getRecurringProjectionDate(
-          cursor.getFullYear(),
-          cursor.getMonth(),
-          item.billingDay
-        );
-
-        if (date < range.start || date > range.end) continue;
-        if (hasMatchingManualFixedExpense(transactions, item, date)) continue;
+      /* 이 반복 지출이 range 안에서 결제되는 날짜들 (주기 규칙: getRecurringOccurrences) */
+      getRecurringOccurrences(item, range.start, range.end).forEach((date) => {
+        if (hasMatchingManualFixedExpense(transactions, item, date)) return;
 
         projections.push({
           id: `money-recurring-projection-${item.id}-${date}`,
@@ -336,7 +465,7 @@ const projectRecurringTransactions = (
           isRecurringProjection: true,
           recurringExpenseId: item.id,
         });
-      }
+      });
     });
 
   return projections;
@@ -397,6 +526,9 @@ const createDefaultRecurringDraft = (): RecurringDraft => ({
   subcategory: "Subscription",
   billingDay: "1",
   active: true,
+  startDate: todayInput(),
+  intervalCount: "1",
+  intervalUnit: "month",
 });
 
 const getDefaultPurchaseDraft = (item: MoneyWishlistItem): PurchaseDraft => ({
@@ -1396,8 +1528,14 @@ export const MoneyWidget = () => {
       amount,
       category: recurringDraft.category,
       subcategory: normalizeMoneyLabel(recurringDraft.subcategory) || undefined,
-      billingDay: Math.min(31, Math.max(1, Number(recurringDraft.billingDay) || 1)),
+      /* 월/년 주기의 결제일 = 첫 결제일의 "일" */
+      billingDay: recurringDraft.startDate
+        ? parseInputDate(recurringDraft.startDate).getDate()
+        : Math.min(31, Math.max(1, Number(recurringDraft.billingDay) || 1)),
       active: recurringDraft.active,
+      startDate: recurringDraft.startDate || undefined,
+      intervalCount: Math.max(1, Number(recurringDraft.intervalCount) || 1),
+      intervalUnit: recurringDraft.intervalUnit,
     };
 
     setMoneyData((prev) => ({
@@ -2552,18 +2690,14 @@ export const MoneyWidget = () => {
                     />
                   </label>
 
-                  <label>
-                    <span>Billing day</span>
-                    <input
-                      type="number"
-                      min={1}
-                      max={31}
-                      value={recurringDraft.billingDay}
-                      onChange={(event) =>
-                        updateRecurringDraft("billingDay", event.target.value)
-                      }
-                    />
-                  </label>
+                  <RecurringScheduleFields
+                    startDate={recurringDraft.startDate}
+                    intervalCount={recurringDraft.intervalCount}
+                    intervalUnit={recurringDraft.intervalUnit}
+                    onChange={(patch) =>
+                      setRecurringDraft((prev) => ({ ...prev, ...patch }))
+                    }
+                  />
 
                   <label className="money-toggle-label">
                     <input
@@ -2612,8 +2746,14 @@ export const MoneyWidget = () => {
                         <strong>{item.name}</strong>
                         <span>
                           {item.category}
-                          {item.subcategory ? ` · ${item.subcategory}` : ""} · day{" "}
-                          {item.billingDay}
+                          {item.subcategory ? ` · ${item.subcategory}` : ""}
+                        </span>
+                        {/* [Figma] Recurring Row / Schedule line — 주기 + 다음 결제일 */}
+                        <span className="money-recurring-schedule">
+                          {getRecurringScheduleLabel(item)}
+                          {item.active && getNextRecurringDate(item)
+                            ? ` · next ${getNextRecurringDate(item)}`
+                            : ""}
                         </span>
                       </button>
 
@@ -2686,24 +2826,25 @@ export const MoneyWidget = () => {
                               scope={`recurring-edit-${item.id}`}
                             />
                           </label>
-                          <label>
-                            <span>Billing day</span>
-                            <input
-                              type="number"
-                              inputMode="numeric"
-                              min={1}
-                              max={31}
-                              value={item.billingDay}
-                              onChange={(event) =>
-                                updateRecurring(item.id, {
-                                  billingDay: Math.min(
-                                    31,
-                                    Math.max(1, Number(event.target.value) || 1)
-                                  ),
-                                })
-                              }
-                            />
-                          </label>
+                          <RecurringScheduleFields
+                            startDate={item.startDate ?? ""}
+                            intervalCount={String(item.intervalCount ?? 1)}
+                            intervalUnit={item.intervalUnit ?? "month"}
+                            onChange={(patch) =>
+                              updateRecurring(item.id, {
+                                ...(patch.startDate !== undefined && {
+                                  startDate: patch.startDate || undefined,
+                                  ...(patch.startDate && {
+                                    billingDay: parseInputDate(patch.startDate).getDate(),
+                                  }),
+                                }),
+                                ...(patch.intervalCount !== undefined && {
+                                  intervalCount: Math.max(1, Number(patch.intervalCount) || 1),
+                                }),
+                                ...(patch.intervalUnit && { intervalUnit: patch.intervalUnit }),
+                              })
+                            }
+                          />
                           <button
                             type="button"
                             className="money-submit-button"

@@ -1141,6 +1141,19 @@
   cursor: pointer;
 }
 
+/* [Figma] Recurring / Schedule Fields — "Repeats every [N][단위 ▾]" 한 줄 묶음
+   쓰는 곳: MoneyWidget.tsx → RecurringScheduleFields (추가 폼 + 행 편집 폼) */
+.money-schedule-fields {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--gd-space-xs);
+}
+
+/* 반복 지출 행의 주기 문구 줄 ("Monthly · day 10 · next 2026-12-20") */
+.money-recurring-row .money-recurring-schedule {
+  font-weight: 750;
+}
+
 /* [Figma] Recurring Row / Editing — 행 아래로 펼쳐지는 편집 폼.
    행 grid 의 전체 폭(1 / -1)을 차지한다. */
 .money-recurring-row .money-recurring-editor {

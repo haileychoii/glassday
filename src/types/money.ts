@@ -91,14 +91,24 @@ export type MoneyWishlistItem = {
   transactionId?: string;
 };
 
+/** 반복 주기 단위: 일 / 주 / 월 / 년 */
+export type MoneyRecurringUnit = "day" | "week" | "month" | "year";
+
 export type MoneyRecurringExpense = {
   id: string;
   name: string;
   amount: number;
   category: MoneyCategory;
   subcategory?: string;
+  /** 월/년 주기에서 결제되는 날짜(1~31). 달이 짧으면 그 달 마지막 날로 당겨진다. */
   billingDay: number;
   active: boolean;
+  /** 첫 결제일 (YYYY-MM-DD). 이 날부터 주기를 센다. 예전 데이터엔 없을 수 있다. */
+  startDate?: string;
+  /** 몇 단위마다 나가는지 (예: 2 + "week" = 2주마다). 기본 1 */
+  intervalCount?: number;
+  /** 주기 단위. 기본 "month" (예전 데이터 = 매월 billingDay 일) */
+  intervalUnit?: MoneyRecurringUnit;
 };
 
 export type MoneyData = {
