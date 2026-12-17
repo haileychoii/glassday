@@ -663,6 +663,33 @@
   font-weight: 800;
 }
 
+/* [Figma] Category Row — 비율 막대 (.money-category-bar)
+   행의 두 번째 줄 전체를 차지하는 얇은 막대. 안쪽 <span> 폭이 비율(%). */
+.money-category-row {
+  grid-template-columns: 10px minmax(0, 1fr) max-content max-content;
+  row-gap: 4px;
+  padding-block: var(--gd-space-xs);
+}
+
+.money-category-row em {
+  display: inline;
+}
+
+.money-category-bar {
+  grid-column: 2 / -1;
+  height: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: block;
+}
+
+.money-category-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--money-color);
+}
+
 .money-store-row {
   min-width: 0;
   display: grid;

@@ -506,3 +506,12 @@ body.theme-glass-dark .money-stat-tile {
 .money-stat-tile.is-editing {
   border-color: hsl(var(--primary) / 0.45);
 }
+
+/* [Figma] Category Row 비율 막대 트랙 색 — 배치는 widgets/money.css */
+.money-category-bar {
+  background: hsl(var(--foreground) / 0.07);
+}
+
+.money-category-row em {
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
+}

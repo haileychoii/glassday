@@ -634,6 +634,11 @@ const SpendingDonut = ({
   );
 };
 
+/* [Figma] Overview / Category Legend
+   도넛 옆(넓은 화면) 또는 아래(모바일 세로)에 나오는 카테고리 목록.
+   각 행을 누르면 그 카테고리만 아래 "Category detail" 목록에 걸러진다(다시 누르면 해제).
+   배치 CSS: src/styles/widgets/money.css "4. Overview: 차트" (.money-category-row)
+   모바일 CSS: src/styles/responsive/money-mobile-portrait.css */
 const CategoryLegend = ({
   items,
   selectedCategory,
@@ -660,10 +665,17 @@ const CategoryLegend = ({
           )}
           style={{ "--money-color": item.color } as CSSProperties}
         >
+          {/* [Figma] Category Row 구조:
+             [● 색 점] [카테고리 이름 ........ 금액] [%]
+                       [━━━━━━━ 비율 막대 ━━━━━━━]
+             막대 폭 = 이 카테고리 비율(%). 색 = --money-color (카테고리 색). */}
           <span className="money-color-dot" />
-          <span>{item.label}</span>
+          <span className="money-category-name">{item.label}</span>
           <strong>{formatWon(item.amount)}</strong>
           <em>{item.percentage}%</em>
+          <span className="money-category-bar" aria-hidden="true">
+            <span style={{ width: `${Math.max(3, item.percentage)}%` }} />
+          </span>
         </button>
       ))
     )}
