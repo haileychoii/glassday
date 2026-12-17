@@ -547,6 +547,141 @@
   outline: none;
 }
 
+/* ------------------------------------------------------------
+   [Figma] Overview / Insight Grid  (.money-insight-grid / .money-insight-tile)
+   쓰는 곳: MoneyWidget.tsx → Overview 탭, Summary 카드 바로 아래.
+   기본 2열 · 넓은 화면은 3열. 타일 하나 = 제목줄 + 큰 값 + (그래프 | 보조 문구).
+   ------------------------------------------------------------ */
+
+.money-insight-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--gd-space-xs);
+}
+
+.money-insight-tile {
+  min-width: 0;
+  min-height: 132px;
+  padding: 12px;
+  border-radius: 18px;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  align-content: start;
+  gap: 6px;
+  text-align: left;
+  font: inherit;
+}
+
+button.money-insight-tile {
+  cursor: pointer;
+}
+
+/* 제목줄: 작은 아이콘 + 이름 */
+.money-insight-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* 큰 값 (+6%, 135%, ₩22.3만) */
+.money-insight-tile > strong {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 아래 보조 문구 */
+.money-insight-tile > em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* 꺾은선 */
+.money-sparkline {
+  width: 100%;
+  height: 40px;
+}
+
+/* Budget use 막대 3줄: 굵은 알약 막대 안에 라벨 */
+.money-insight-bars {
+  display: grid;
+  gap: 4px;
+}
+
+.money-insight-bar {
+  position: relative;
+  height: 16px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.money-insight-bar > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  min-width: 14px;
+  border-radius: inherit;
+}
+
+.money-insight-bar > b {
+  position: relative;
+  display: block;
+  padding-left: 7px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 16px;
+}
+
+/* 미니 도넛: 링 안에 범례 */
+.money-mini-donut {
+  position: relative;
+  width: 100%;
+  max-width: 120px;
+  aspect-ratio: 1;
+  justify-self: center;
+}
+
+.money-mini-donut svg {
+  width: 100%;
+  height: 100%;
+}
+
+.money-mini-donut-legend {
+  position: absolute;
+  inset: 22%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  align-content: center;
+  gap: 1px;
+  font-size: 9px;
+  font-weight: 750;
+}
+
+.money-mini-donut-legend li {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.money-mini-donut-legend i {
+  flex: 0 0 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
 /* ============================================================
    4. Overview: 차트
    ------------------------------------------------------------

@@ -961,6 +961,80 @@ const TransactionList = ({
   );
 };
 
+/* 좁은 타일용 짧은 금액 표기. 1만 이상은 "만" 단위 (₩74.7만, ₩100만).
+   전체 금액은 title 속성(길게 누르면 보임)으로 따로 준다. */
+const formatWonCompact = (value: number) => {
+  const abs = Math.abs(value);
+  if (abs < 10000) return formatWon(value);
+  const man = value / 10000;
+  const text = abs >= 1000000 ? Math.round(man).toLocaleString("ko-KR") : man.toFixed(1).replace(/\.0$/, "");
+  return `₩${text}만`;
+};
+
+/* [Figma] Insight / Sparkline — 지출 추세 타일 안의 꺾은선.
+   values = 기간 안의 하루별 지출 합. SVG 하나, 색은 currentColor (테마 파일에서 지정). */
+const Sparkline = ({ values }: { values: number[] }) => {
+  const max = Math.max(1, ...values);
+  const step = values.length > 1 ? 100 / (values.length - 1) : 100;
+  const points = values
+    .map((value, index) => `${(index * step).toFixed(2)},${(38 - (value / max) * 34).toFixed(2)}`)
+    .join(" ");
+  return (
+    <svg className="money-sparkline" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+      <polyline points={points} fill="none" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+};
+
+/* [Figma] Insight / Mini Donut — 타일용 작은 도넛 + 가운데 범례.
+   segments = [{label, value, color}] */
+const MiniDonut = ({
+  segments,
+}: {
+  segments: Array<{ label: string; value: number; color: string }>;
+}) => {
+  const total = segments.reduce((sum, item) => sum + item.value, 0);
+  const radius = 40;
+  const circumference = 2 * Math.PI * radius;
+  let offset = 0;
+  return (
+    <div className="money-mini-donut">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r={radius} fill="none" strokeWidth="9" className="money-donut-track" />
+        {total > 0 &&
+          segments.map((item) => {
+            const dash = (item.value / total) * circumference;
+            const circle = (
+              <circle
+                key={item.label}
+                cx="50"
+                cy="50"
+                r={radius}
+                fill="none"
+                stroke={item.color}
+                strokeWidth="9"
+                strokeLinecap="round"
+                strokeDasharray={`${Math.max(0, dash - 3)} ${circumference}`}
+                strokeDashoffset={-offset}
+                transform="rotate(-90 50 50)"
+              />
+            );
+            offset += dash;
+            return circle;
+          })}
+      </svg>
+      <ul className="money-mini-donut-legend">
+        {segments.slice(0, 4).map((item) => (
+          <li key={item.label}>
+            <i style={{ background: item.color }} />
+            {item.label}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
 const Stars = ({ value }: { value: number }) => (
   <span className="money-stars" aria-label={`Need ${value} of 5`}>
     {"★".repeat(value)}
@@ -1072,6 +1146,29 @@ export const MoneyWidget = () => {
   );
 
   const totalSpent = getTotalAmount(periodTransactions);
+  /* ── Insight 타일용 파생 값 (Overview 2열 그리드) ── */
+  const fixedSpent = getTotalAmount(
+    periodTransactions.filter((transaction) => transaction.expenseType === "fixed")
+  );
+  const variableSpent = totalSpent - fixedSpent;
+  const onlineSpent = getTotalAmount(
+    periodTransactions.filter((transaction) => transaction.channel === "online")
+  );
+  /* 기간 안 하루별 지출 합 (Sparkline 데이터) */
+  const dailySpending = (() => {
+    const days: number[] = [];
+    const end = parseInputDate(selectedRange.end);
+    for (let cursor = parseInputDate(selectedRange.start); cursor <= end && days.length < 366; cursor = addDays(cursor, 1)) {
+      const date = formatInputDate(cursor);
+      days.push(getTotalAmount(periodTransactions.filter((item) => item.date === date)));
+    }
+    return days;
+  })();
+  /* 하루 예산 = 남은 예산 ÷ 이번 달 남은 날 수(오늘 포함) */
+  const daysLeftInMonth = (() => {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate() - now.getDate() + 1;
+  })();
   const previousSpent = getTotalAmount(previousPeriodTransactions);
   /* Overview recurring bridge:
      `periodTransactions` already includes virtual recurring rows. Keep a
@@ -1084,6 +1181,10 @@ export const MoneyWidget = () => {
   );
   const recurringProjectionTotal = getTotalAmount(recurringProjectionTransactions);
   const budgetPercent = getBudgetPercentage(totalSpent, money.monthlyBudget);
+  /* 100%에서 자르지 않은 실제 사용률 (Insight "Budget use" 타일에서 135% 처럼 보여줌) */
+  const budgetPercentRaw =
+    money.monthlyBudget > 0 ? Math.round((totalSpent / money.monthlyBudget) * 100) : 0;
+  const dailyBudget = Math.max(0, money.monthlyBudget - totalSpent) / Math.max(1, daysLeftInMonth);
   const categoryBreakdown = getCategoryBreakdown(periodTransactions);
   const storeBreakdown = getStoreBreakdown(periodTransactions);
   const selectedCategoryTransactions = selectedCategory
@@ -1764,12 +1865,16 @@ export const MoneyWidget = () => {
                       title="Edit monthly budget"
                     >
                       <span>Budget</span>
-                      <strong>{formatWon(money.monthlyBudget)}</strong>
+                      <strong title={formatWon(money.monthlyBudget)}>
+                        {formatWonCompact(money.monthlyBudget)}
+                      </strong>
                     </button>
                   )}
                   <div className="money-stat-tile">
                     <span>Left</span>
-                    <strong>{formatWon(Math.max(0, money.monthlyBudget - totalSpent))}</strong>
+                    <strong title={formatWon(Math.max(0, money.monthlyBudget - totalSpent))}>
+                      {formatWonCompact(Math.max(0, money.monthlyBudget - totalSpent))}
+                    </strong>
                   </div>
                   <div className="money-stat-tile">
                     <span>Used</span>
@@ -1784,6 +1889,123 @@ export const MoneyWidget = () => {
                   </p>
                 )}
               </section>
+
+              {/* ── [Figma] Overview / Insight Grid ─────────────────────────
+                 레퍼런스의 "통계" 화면처럼 작은 정사각 타일 6개를 2열로 깐다.
+                 각 타일 = .money-insight-tile (공통 컴포넌트), 위에 아이콘+제목, 아래 값/그래프.
+                   ① Trend        지난 기간 대비 % + 하루별 지출 꺾은선   → 누르면 Spending 탭
+                   ② Budget use   실제 사용률(100% 넘으면 그대로) + Total/Variable/Fixed 막대 → 누르면 예산 편집
+                   ③ Categories   카테고리 미니 도넛                    → 누르면 아래 차트 카드로 스크롤
+                   ④ Payment      온라인/오프라인 미니 도넛
+                   ⑤ Fixed costs  고정지출 합계                        → 누르면 Recurring 탭
+                   ⑥ Daily budget 남은 예산 ÷ 이번 달 남은 날
+                 배치: src/styles/widgets/money.css "[Figma] Overview / Insight Grid"
+                 색:   src/styles/themes/widgets/money.css 같은 이름 절
+              ─────────────────────────────────────────────────────────── */}
+              <div className="money-insight-grid">
+                <button
+                  type="button"
+                  className="money-insight-tile"
+                  onClick={() => setSection("spending")}
+                >
+                  <span className="money-insight-title">
+                    <ReceiptText size={13} /> Trend
+                  </span>
+                  <strong>
+                    {previousSpent > 0
+                      ? `${totalSpent >= previousSpent ? "+" : "-"}${Math.round(
+                          (Math.abs(totalSpent - previousSpent) / previousSpent) * 100
+                        )}%`
+                      : "—"}
+                  </strong>
+                  <Sparkline values={dailySpending} />
+                  <em>vs previous period</em>
+                </button>
+
+                <button
+                  type="button"
+                  className={cn("money-insight-tile", budgetPercentRaw >= 100 && "is-over")}
+                  onClick={() => setIsBudgetEditing(true)}
+                >
+                  <span className="money-insight-title">
+                    <Wallet size={13} /> Budget use
+                  </span>
+                  <strong>{budgetPercentRaw}%</strong>
+                  <div className="money-insight-bars">
+                    {[
+                      { label: "Total", value: totalSpent },
+                      { label: "Variable", value: variableSpent },
+                      { label: "Fixed", value: fixedSpent },
+                    ].map((bar) => (
+                      <span key={bar.label} className="money-insight-bar">
+                        <span
+                          style={{
+                            width: `${Math.min(
+                              100,
+                              money.monthlyBudget > 0 ? (bar.value / money.monthlyBudget) * 100 : 0
+                            )}%`,
+                          }}
+                        />
+                        <b>{bar.label}</b>
+                      </span>
+                    ))}
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  className="money-insight-tile"
+                  onClick={(event) =>
+                    event.currentTarget
+                      .closest(".money-overview-grid")
+                      ?.querySelector(".money-chart-card")
+                      ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                  }
+                >
+                  <span className="money-insight-title">
+                    <ShoppingBag size={13} /> Categories
+                  </span>
+                  <MiniDonut
+                    segments={categoryBreakdown.map((item) => ({
+                      label: item.label,
+                      value: item.amount,
+                      color: item.color ?? "#c3b0e9",
+                    }))}
+                  />
+                </button>
+
+                <div className="money-insight-tile">
+                  <span className="money-insight-title">
+                    <ExternalLink size={13} /> Payment
+                  </span>
+                  <MiniDonut
+                    segments={[
+                      { label: "Online", value: onlineSpent, color: "#f08fb4" },
+                      { label: "Offline", value: totalSpent - onlineSpent, color: "#c99be6" },
+                    ]}
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  className="money-insight-tile"
+                  onClick={() => setSection("recurring")}
+                >
+                  <span className="money-insight-title">
+                    <Repeat size={13} /> Fixed costs
+                  </span>
+                  <strong title={formatWon(fixedSpent)}>{formatWonCompact(fixedSpent)}</strong>
+                  <em>{money.recurring.filter((item) => item.active).length} active recurring</em>
+                </button>
+
+                <div className="money-insight-tile">
+                  <span className="money-insight-title">
+                    <CalendarDays size={13} /> Daily budget
+                  </span>
+                  <strong title={formatWon(dailyBudget)}>{formatWonCompact(dailyBudget)}</strong>
+                  <em>{daysLeftInMonth} days left this month</em>
+                </div>
+              </div>
 
               <section className="money-detail-card money-chart-card">
                 <div className="money-section-heading">

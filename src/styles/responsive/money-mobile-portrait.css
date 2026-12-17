@@ -147,6 +147,41 @@
     font-size: 13px;
   }
 
+  /* Summary 카드를 화면 하나에 다 보이게 더 촘촘히 */
+  .money-widget .money-summary-card {
+    gap: 6px;
+    padding: 14px 12px 12px;
+  }
+
+  .money-widget .money-summary-card > .money-kicker {
+    display: none; /* "SPENT" 라벨은 기간 칩과 겹쳐서 모바일에선 생략 */
+  }
+
+  .money-widget .money-stat-tile {
+    min-height: 48px;
+    padding: 6px 8px;
+  }
+
+  .money-widget .money-stat-tile span {
+    font-size: 11px;
+  }
+
+  .money-widget .money-stat-tile strong {
+    font-size: 14px;
+  }
+
+  /* ── D2. Insight 그리드: 폰에서는 항상 2열 정사각 타일 */
+  .money-widget .money-insight-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  /* 높이는 내용만큼. 같은 줄 타일끼리는 grid 가 자동으로 높이를 맞춘다 */
+  .money-widget .money-insight-tile {
+    min-height: 0;
+    grid-template-rows: auto;
+  }
+
   /* ── E. 도넛 + 카테고리 목록 ───────────────────────────────
      옆으로 나란히 → 위아래로. 도넛은 가운데 크게, 목록은 한 줄에 하나. */
   .money-widget .money-chart-layout {
