@@ -732,10 +732,13 @@ const TransactionList = ({
   transactions,
   onDelete,
   onEdit,
+  onEditRecurring,
 }: {
   transactions: MoneyDisplayTransaction[];
   onDelete?: (id: string) => void;
   onEdit?: (transaction: MoneyTransaction) => void;
+  /** 반복 지출에서 자동 생성된 행을 눌렀을 때 → Recurring 탭의 해당 항목 편집기를 연다 */
+  onEditRecurring?: (recurringId: string) => void;
 }) => {
   /* groupTransactionsByDate only needs the MoneyTransaction fields. The
      optional projection metadata is preserved on the original row objects,
@@ -771,7 +774,12 @@ const TransactionList = ({
                     transaction.isRecurringProjection && "is-recurring-projection"
                   )}
                   onClick={() => {
-                    if (transaction.isRecurringProjection) return;
+                    if (transaction.isRecurringProjection) {
+                      if (transaction.recurringExpenseId) {
+                        onEditRecurring?.(transaction.recurringExpenseId);
+                      }
+                      return;
+                    }
                     onEdit?.(transaction);
                   }}
                 >
@@ -851,6 +859,8 @@ export const MoneyWidget = () => {
   const defaultCustomRange = getMonthRangeFromDate(parseInputDate(todayInput()));
   /* Summary 카드의 Budget 타일을 눌렀을 때 입력칸으로 바뀌는지 여부 (UI 전용) */
   const [isBudgetEditing, setIsBudgetEditing] = useState(false);
+  /* Recurring 탭에서 지금 펼쳐서 편집 중인 반복 지출 id (없으면 null) */
+  const [editingRecurringId, setEditingRecurringId] = useState<string | null>(null);
   const [periodPreset, setPeriodPreset] = useState<MoneyPeriodPreset>("month");
   const [customStart, setCustomStart] = useState(defaultCustomRange.start);
   const [customEnd, setCustomEnd] = useState(defaultCustomRange.end);
@@ -1414,6 +1424,12 @@ export const MoneyWidget = () => {
     }));
   };
 
+  /* 반복 지출 행(또는 거래 목록의 반복 지출 행)을 눌렀을 때: Recurring 탭으로 가서 그 행을 펼친다 */
+  const openRecurringEditor = (id: string) => {
+    setSection("recurring");
+    setEditingRecurringId((current) => (current === id ? null : id));
+  };
+
   const removeRecurring = (id: string) => {
     setMoneyData((prev) => ({
       ...prev,
@@ -1685,6 +1701,7 @@ export const MoneyWidget = () => {
                 <TransactionList
                   transactions={selectedCategoryTransactions.slice(0, 8)}
                   onEdit={openTransactionEditor}
+                  onEditRecurring={openRecurringEditor}
                 />
               </section>
             </div>
@@ -1923,6 +1940,7 @@ export const MoneyWidget = () => {
                   transactions={visibleSpending}
                   onDelete={removeTransaction}
                   onEdit={openTransactionEditor}
+                  onEditRecurring={openRecurringEditor}
                 />
 
                 {editingExpenseDraft && (
@@ -2574,15 +2592,30 @@ export const MoneyWidget = () => {
 
                 <div className="money-recurring-list">
                   {money.recurring.map((item) => (
-                    <article key={item.id} className="money-recurring-row">
-                      <div>
+                    /* [Figma] Recurring Row — Default / Editing 두 상태
+                       Default: 이름·메타·금액·Active 토글·삭제. 행(이름 영역)을 누르면 Editing.
+                       Editing: 행 아래에 .money-recurring-editor 폼이 펼쳐지고 바로 값이 저장된다.
+                       CSS: src/styles/widgets/money.css "8. Recurring" */
+                    <article
+                      key={item.id}
+                      className={cn(
+                        "money-recurring-row",
+                        editingRecurringId === item.id && "is-editing"
+                      )}
+                    >
+                      <button
+                        type="button"
+                        className="money-recurring-main"
+                        onClick={() => openRecurringEditor(item.id)}
+                        title="Edit recurring expense"
+                      >
                         <strong>{item.name}</strong>
                         <span>
                           {item.category}
                           {item.subcategory ? ` · ${item.subcategory}` : ""} · day{" "}
                           {item.billingDay}
                         </span>
-                      </div>
+                      </button>
 
                       <strong>{formatWon(item.amount)}</strong>
 
@@ -2606,6 +2639,80 @@ export const MoneyWidget = () => {
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
+
+                      {editingRecurringId === item.id && (
+                        <div className="money-form money-recurring-editor">
+                          <label>
+                            <span>Name</span>
+                            <input
+                              value={item.name}
+                              onChange={(event) =>
+                                updateRecurring(item.id, { name: event.target.value })
+                              }
+                            />
+                          </label>
+                          <label>
+                            <span>Amount</span>
+                            <input
+                              type="number"
+                              inputMode="numeric"
+                              min={0}
+                              value={item.amount || ""}
+                              onChange={(event) =>
+                                updateRecurring(item.id, {
+                                  amount: Number(event.target.value) || 0,
+                                })
+                              }
+                            />
+                          </label>
+                          <label>
+                            <span>Category</span>
+                            <CategorySelect
+                              value={item.category}
+                              onChange={(value) =>
+                                updateRecurring(item.id, { category: value })
+                              }
+                            />
+                          </label>
+                          <label>
+                            <span>Subcategory</span>
+                            <SubcategoryInput
+                              value={item.subcategory ?? ""}
+                              onChange={(value) =>
+                                updateRecurring(item.id, { subcategory: value })
+                              }
+                              category={item.category}
+                              options={subcategoryOptionsByCategory[item.category]}
+                              scope={`recurring-edit-${item.id}`}
+                            />
+                          </label>
+                          <label>
+                            <span>Billing day</span>
+                            <input
+                              type="number"
+                              inputMode="numeric"
+                              min={1}
+                              max={31}
+                              value={item.billingDay}
+                              onChange={(event) =>
+                                updateRecurring(item.id, {
+                                  billingDay: Math.min(
+                                    31,
+                                    Math.max(1, Number(event.target.value) || 1)
+                                  ),
+                                })
+                              }
+                            />
+                          </label>
+                          <button
+                            type="button"
+                            className="money-submit-button"
+                            onClick={() => setEditingRecurringId(null)}
+                          >
+                            Done
+                          </button>
+                        </div>
+                      )}
                     </article>
                   ))}
                 </div>

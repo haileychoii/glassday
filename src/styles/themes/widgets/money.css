@@ -515,3 +515,14 @@ body.theme-glass-dark .money-stat-tile {
 .money-category-row em {
   color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
+
+/* [Figma] Recurring Row / Editing — 편집 중인 행 테두리 강조. 배치는 widgets/money.css */
+.money-recurring-row.is-editing {
+  outline: 1px solid hsl(var(--primary) / 0.4);
+  outline-offset: -1px;
+  border-radius: 14px;
+}
+
+.money-recurring-main {
+  color: inherit;
+}
