@@ -454,3 +454,55 @@ body.theme-glass-dark .money-purchase-dialog {
 .money-recurring-row span {
   color: hsl(var(--muted-foreground) / 0.72);
 }
+
+/* ------------------------------------------------------------
+   [Figma] Overview / Summary Card — 색
+   배치: src/styles/widgets/money.css "[Figma] Overview / Summary Card"
+   컴포넌트: MoneyWidget.tsx → .money-summary-card
+   ------------------------------------------------------------ */
+
+.money-summary-period {
+  background: hsl(var(--foreground) / 0.07);
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
+}
+
+.money-summary-delta,
+.money-summary-note,
+.money-budget-progress-head span,
+.money-stat-tile span {
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
+}
+
+.money-budget-progress-head em,
+.money-stat-tile strong,
+.money-stat-tile input {
+  color: hsl(var(--foreground) / var(--gd-label-primary));
+}
+
+.money-budget-progress-track {
+  background: hsl(var(--foreground) / 0.08);
+}
+
+.money-budget-progress-fill {
+  background: hsl(var(--primary));
+}
+
+/* 예산 초과(100%) — 경고색 */
+.money-budget-progress.is-over .money-budget-progress-fill {
+  background: hsl(var(--destructive, 0 72% 58%));
+}
+
+.money-stat-tile {
+  background: hsl(0 0% 100% / 0.34);
+  border: 1px solid hsl(0 0% 100% / 0.4);
+}
+
+body.theme-glass-dark .money-stat-tile {
+  background: rgb(255 255 255 / 0.06);
+  border-color: rgb(184 202 246 / 0.16);
+}
+
+.money-stat-tile.is-editable:hover,
+.money-stat-tile.is-editing {
+  border-color: hsl(var(--primary) / 0.45);
+}

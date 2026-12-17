@@ -837,6 +837,8 @@ export const MoneyWidget = () => {
     null
   );
   const defaultCustomRange = getMonthRangeFromDate(parseInputDate(todayInput()));
+  /* Summary 카드의 Budget 타일을 눌렀을 때 입력칸으로 바뀌는지 여부 (UI 전용) */
+  const [isBudgetEditing, setIsBudgetEditing] = useState(false);
   const [periodPreset, setPeriodPreset] = useState<MoneyPeriodPreset>("month");
   const [customStart, setCustomStart] = useState(defaultCustomRange.start);
   const [customEnd, setCustomEnd] = useState(defaultCustomRange.end);
@@ -1514,35 +1516,107 @@ export const MoneyWidget = () => {
 
           {section === "overview" && (
             <div className="money-overview-grid">
-              <section className="money-detail-card money-overview-hero">
-                <div>
-                  <span className="money-kicker">Selected period</span>
-                  <h3>{selectedRange.label}</h3>
-                  <strong>{formatWon(totalSpent)}</strong>
-                  <p>{getPeriodDeltaLabel(totalSpent, previousSpent)}</p>
-                  {recurringProjectionTransactions.length > 0 && (
-                    <p>
-                      Includes {recurringProjectionTransactions.length} recurring ·{" "}
-                      {formatWon(recurringProjectionTotal)}
-                    </p>
+              {/* ── [Figma] Overview / Summary Card ───────────────────────
+                 화면: Overview 탭 맨 위 큰 카드 (모바일 레퍼런스의 "이번 달 지출" 카드)
+                 구조 (위→아래):
+                   .money-summary-period   기간 칩 (예: 2026.12)
+                   .money-kicker           "Spent" 작은 라벨
+                   .money-summary-amount   큰 지출 금액 (₩253,138)
+                   .money-summary-delta    지난 기간 대비 증감 문구
+                   .money-budget-progress  예산 사용률 막대 + 오른쪽 % 표시
+                   .money-summary-stats    3칸 타일: Budget(누르면 편집) / Left / Used
+                   .money-summary-note     반복 지출 포함 안내 (있을 때만)
+                 배치 CSS: src/styles/widgets/money.css "3. Overview: 합계와 예산"
+                 모바일 세로 CSS: src/styles/responsive/money-mobile-portrait.css
+                 색 CSS: src/styles/themes/widgets/money.css "3. Overview"
+              ─────────────────────────────────────────────────────────── */}
+              <section className="money-detail-card money-overview-hero money-summary-card">
+                <span className="money-summary-period">{selectedRange.label}</span>
+                <span className="money-kicker">Spent</span>
+                <strong className="money-summary-amount">{formatWon(totalSpent)}</strong>
+                <p className="money-summary-delta">
+                  {getPeriodDeltaLabel(totalSpent, previousSpent)}
+                </p>
+
+                {/* [Figma] Budget Progress Bar — 채워진 폭 = budgetPercent%.
+                   100% 이상이면 is-over 클래스로 경고색(테마 파일에서 지정). */}
+                <div
+                  className={cn(
+                    "money-budget-progress",
+                    budgetPercent >= 100 && "is-over"
                   )}
+                  role="progressbar"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={budgetPercent}
+                  aria-label="Monthly budget used"
+                >
+                  <div className="money-budget-progress-head">
+                    <span>Budget used</span>
+                    <em>{budgetPercent}%</em>
+                  </div>
+                  <div className="money-budget-progress-track">
+                    <div
+                      className="money-budget-progress-fill"
+                      style={{ width: `${budgetPercent}%` }}
+                    />
+                  </div>
                 </div>
 
-                <label className="money-budget-editor">
-                  <span>Monthly budget</span>
-                  <input
-                    type="number"
-                    min={0}
-                    value={money.monthlyBudget}
-                    onChange={(event) =>
-                      setMoneyData((prev) => ({
-                        ...prev,
-                        monthlyBudget: Number(event.target.value) || 0,
-                      }))
-                    }
-                  />
-                  <em>{budgetPercent}% used</em>
-                </label>
+                {/* [Figma] Stat Tiles ×3 — 같은 컴포넌트(.money-stat-tile)의 3개 인스턴스.
+                   첫 번째(Budget)만 버튼이라 누르면 입력칸으로 바뀌어 바로 수정한다. */}
+                <div className="money-summary-stats">
+                  {isBudgetEditing ? (
+                    <label className="money-stat-tile is-editing">
+                      <span>Budget</span>
+                      <input
+                        type="number"
+                        inputMode="numeric"
+                        min={0}
+                        autoFocus
+                        value={money.monthlyBudget || ""}
+                        onChange={(event) =>
+                          setMoneyData((prev) => ({
+                            ...prev,
+                            monthlyBudget: Number(event.target.value) || 0,
+                          }))
+                        }
+                        onBlur={() => setIsBudgetEditing(false)}
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter" || event.key === "Escape") {
+                            setIsBudgetEditing(false);
+                          }
+                        }}
+                        aria-label="Monthly budget"
+                      />
+                    </label>
+                  ) : (
+                    <button
+                      type="button"
+                      className="money-stat-tile is-editable"
+                      onClick={() => setIsBudgetEditing(true)}
+                      title="Edit monthly budget"
+                    >
+                      <span>Budget</span>
+                      <strong>{formatWon(money.monthlyBudget)}</strong>
+                    </button>
+                  )}
+                  <div className="money-stat-tile">
+                    <span>Left</span>
+                    <strong>{formatWon(Math.max(0, money.monthlyBudget - totalSpent))}</strong>
+                  </div>
+                  <div className="money-stat-tile">
+                    <span>Used</span>
+                    <strong>{budgetPercent}%</strong>
+                  </div>
+                </div>
+
+                {recurringProjectionTransactions.length > 0 && (
+                  <p className="money-summary-note">
+                    Includes {recurringProjectionTransactions.length} recurring ·{" "}
+                    {formatWon(recurringProjectionTotal)}
+                  </p>
+                )}
               </section>
 
               <section className="money-detail-card money-chart-card">

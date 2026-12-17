@@ -431,6 +431,122 @@
   gap: var(--gd-space-xs);
 }
 
+/* ------------------------------------------------------------
+   [Figma] Overview / Summary Card  (.money-summary-card)
+   쓰는 곳: MoneyWidget.tsx → Overview 탭 맨 위 <section className="... money-summary-card">
+   모든 화면 폭에서 가운데 정렬된 한 열 카드다 (모바일 레퍼런스 "이번 달 지출" 카드).
+   기존 .money-overview-hero 의 2열 배치를 이 카드에서는 덮어쓴다.
+   ------------------------------------------------------------ */
+
+.money-overview-hero.money-summary-card {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  text-align: center;
+  gap: var(--gd-sp-2);
+}
+
+/* 기간 칩 — 카드 맨 위 "2026.12" 같은 작은 알약 */
+.money-summary-period {
+  padding: 3px var(--gd-space-sm);
+  border-radius: 999px;
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 800;
+}
+
+/* 큰 지출 금액 — 카드의 주인공 숫자 */
+.money-overview-hero .money-summary-amount {
+  font-size: clamp(28px, 9cqi, 44px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.money-overview-hero p.money-summary-delta,
+.money-overview-hero p.money-summary-note {
+  margin: 0;
+}
+
+/* 예산 사용률 막대 — 위에 라벨/%, 아래에 얇은 트랙 */
+.money-budget-progress {
+  width: 100%;
+  display: grid;
+  gap: var(--gd-sp-1);
+}
+
+.money-budget-progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 800;
+}
+
+.money-budget-progress-head em {
+  font-style: normal;
+}
+
+.money-budget-progress-track {
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.money-budget-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 240ms ease;
+}
+
+/* 3칸 통계 타일 — Budget(편집 가능) / Left / Used */
+.money-summary-stats {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gd-space-xs);
+}
+
+.money-stat-tile {
+  min-width: 0;
+  min-height: 52px;
+  padding: var(--gd-space-xs) var(--gd-space-sm);
+  border-radius: 14px;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 2px;
+  text-align: left;
+}
+
+.money-stat-tile span {
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 800;
+}
+
+.money-stat-tile strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--gd-widget-text-meta);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.money-stat-tile.is-editable {
+  cursor: pointer;
+}
+
+.money-stat-tile input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 16px; /* 16px 미만이면 iOS Safari가 화면을 확대해 버린다 */
+  font-weight: 900;
+  outline: none;
+}
+
 /* ============================================================
    4. Overview: 차트
    ------------------------------------------------------------
