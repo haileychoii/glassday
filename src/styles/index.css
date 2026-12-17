@@ -198,3 +198,6 @@
 @import "./widget-frame/widget-corner-radius.css";
 /* Laptop 모드의 촘촘한 틀 값 — 테마와 무관한 별도 층 */
 @import "./widget-frame/widget-size-compact-laptop.css";
+/* Money 위젯 — 핸드폰 세로 화면 전용 덮어쓰기 (대시보드 칸 + 전체 화면 모드 둘 다).
+   앞의 모든 Money 규칙보다 나중에 와야 하므로 맨 끝에 둔다. */
+@import "./responsive/money-mobile-portrait.css";
