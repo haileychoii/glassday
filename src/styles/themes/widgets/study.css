@@ -265,7 +265,9 @@
 /* — 모든 테마 공통 — */
 
 .study10-subject-dialog-layer {
-  background: transparent;
+  /* Soft scrim so the dialog separates from the widget behind it.
+     뒤 위젯과 구분되도록 옅은 어둠막. */
+  background: rgb(0 0 0 / 0.22);
 }
 
 .study10-subject-dialog {
@@ -538,7 +540,7 @@
   border-color: color-mix(in srgb, var(--study-subject-color) 24%, #505050 76%) !important;
   box-shadow:
     inset 1px 1px 0 color-mix(in srgb, var(--study-subject-color) 10%, #ffffff 90%),
-    inset -1px -1px 0 color-mix(in srgb, var(--study-subject-color) 18%, #8a8a82 82%) !important;
+    inset -1px -1px 0 color-mix(in srgb, var(--study-subject-color) 18%, #808080 82%) !important;
 }
 
 /* Pixel Desk's final planner surfaces: solid recessed slots, colored data,

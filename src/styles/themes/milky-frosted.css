@@ -13,19 +13,24 @@
    가짜 id(#gd-milky)로 glass-materials-frosted-clear-blur.css 의 재질 규칙(속성 2개)을 이긴다.
    ============================================================ */
 :is(html, body)[data-theme="milky-frosted"]:not(#gd-milky) {
-  --gd-surface-bg: linear-gradient(165deg, rgb(255 255 255 / 0.62), rgb(250 250 250 / 0.52) 60%, rgb(246 246 246 / 0.48));
-  --gd-surface-border: rgb(255 255 255 / 0.70);
+  /* EN: Thick milky white, colors behind are washed out (saturate < 100%).
+     KO: 두꺼운 우유빛 흰색. 뒤 색은 채도를 낮춰 회색 얼룩으로만 보이게. */
+  --gd-surface-bg: linear-gradient(165deg, rgb(250 250 249 / 0.22), rgb(244 244 243 / 0.15));
+  --gd-surface-border: rgb(255 255 255 / 0.6);
   --gd-surface-shadow:
-    inset 0 0 0 0.5px var(--gd-surface-border),
-    0 24px 60px -28px rgb(0 0 0 / 0.22),
-    inset 0 0.5px 0 rgb(255 255 255 / 0.85);
-  --gd-surface-filter: blur(40px) saturate(110%);
-  --gd-widget-inner-filter: blur(40px) saturate(110%);
-  --gd-inner-bg: linear-gradient(165deg, rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.08));
-  --gd-inner-border: rgb(255 255 255 / 0.55);
-  --gd-widget-panel-shadow: inset 0 0 0 0.5px var(--gd-inner-border);
-  --gd-control-bg: rgb(255 255 255 / 0.45);
-  --gd-control-border: rgb(255 255 255 / 0.70);
+    0 24px 60px -30px rgb(0 0 0 / 0.18),
+    inset 0 0.5px 0 rgb(255 255 255 / 0.8);
+  --gd-surface-filter: blur(36px) saturate(70%);
+  /* EN: Inner tiles are flat soft gray, no outline, no second blur.
+     KO: 안쪽 칸은 테두리 없는 옅은 회색 판(블러 중복 없음). */
+  --gd-widget-inner-filter: none;
+  --gd-inner-bg: rgb(60 60 60 / 0.07);
+  --gd-inner-border: transparent;
+  --gd-widget-panel-bg: rgb(60 60 60 / 0.07);
+  --gd-widget-panel-border: transparent;
+  --gd-widget-panel-shadow: none;
+  --gd-control-bg: rgb(255 255 255 / 0.55);
+  --gd-control-border: transparent;
 }
 
 .settings-theme-preview-milky-frosted {

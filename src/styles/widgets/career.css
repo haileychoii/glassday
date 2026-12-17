@@ -790,12 +790,16 @@ html body .mobile-layout .career-status-select {
     line-height: 1.5 !important; padding: var(--gd-sp-2) var(--gd-sp-3) !important;
   }
   body:has(.mobile-layout) .career-floating-window .career-field :is(input:not([type="file"]), select) {
-    height: 44px !important; min-height: 44px !important;
+    height: 38px !important; min-height: 38px !important;
   }
   body:has(.mobile-layout) .career-floating-window .career-field > span {
     font-size: var(--gd-widget-text-meta) !important; line-height: 1.4;
   }
-  body:has(.mobile-layout) .career-floating-window .career-detail-grid { gap: var(--gd-sp-4) !important; }
+  /* Tighter detail form: label closer to its field, less air between fields.
+     상세 폼 간격 줄이기: 라벨-입력칸, 입력칸 사이 모두 좁게. */
+  body:has(.mobile-layout) .career-floating-window .career-field { gap: var(--gd-sp-1) !important; }
+  body:has(.mobile-layout) .career-floating-window .career-section-title { margin-bottom: var(--gd-sp-2) !important; }
+  body:has(.mobile-layout) .career-floating-window .career-detail-grid { gap: var(--gd-sp-2) !important; }
   body:has(.mobile-layout) .career-floating-window .career-job-images-header {
     display: flex; flex-wrap: wrap; gap: var(--gd-sp-2); align-items: center;
   }
@@ -3210,4 +3214,29 @@ body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="career"] .career-li
   height: 16px;
   margin: 0;
   accent-color: hsl(var(--primary));
+}
+
+/* Next-stages header on narrow screens / 좁은 화면의 "Next stages" 머리줄
+   EN: The title block and the "+ Document screening / Written exam …" buttons sat
+       side by side, so the title and its description were squeezed into a narrow
+       column (words broken one per line). Stack them instead.
+   KO: 제목·설명 덩어리와 "+ 서류 / 필기 …" 버튼이 좌우로 나란히 놓여 제목과 설명이 좁은 칸에
+       한 줄에 한두 단어씩 꺾였다. 위아래로 쌓는다. 모든 테마 공통. */
+@media (max-width: 767px) {
+  body:has(.mobile-layout) .career-floating-window .career-stage-section > .career-section-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--gd-sp-2);
+  }
+
+  body:has(.mobile-layout) .career-floating-window .career-stage-toolbar-copy {
+    width: 100%;
+    min-width: 0;
+  }
+
+  body:has(.mobile-layout) .career-floating-window .career-stage-toolbar-toggle {
+    width: 100%;
+    justify-content: space-between;
+    text-align: left;
+  }
 }

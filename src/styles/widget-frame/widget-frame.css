@@ -1,0 +1,254 @@
+
+
+/* ============================================================
+   Moved from layout/responsive files / 레이아웃·반응형 파일에서 옮겨 온 위젯 크기 규칙
+   ------------------------------------------------------------
+   EN: Theme and widget CSS must not set a widget's size or spacing.
+       The few unavoidable per-widget cases live here, at the bottom of
+       the widget size file, so there is still only one owner. Most of
+       them only make a widget's root element fill the frame it is given.
+   KO: 테마·위젯 CSS 는 위젯 크기·여백을 정하지 않는다. 어쩔 수 없는
+       위젯별 예외만 이 파일 맨 아래에 모은다(담당 파일은 하나).
+       대부분은 위젯 루트가 받은 칸을 꽉 채우게 하는 규칙이다.
+   ============================================================ */
+
+/* from responsive/mobile-app-shell.css */
+.mobile-layout .glass-card,
+.mobile-layout .career-widget,
+.mobile-layout .unknown-widget-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* from responsive/mobile-app-shell.css */
+.mobile-widget-slot {
+  min-width: 0;
+}
+
+/* from responsive/mobile-app-shell.css */
+.mobile-widget-slot.has-mobile-widget-height {
+  height: var(--mobile-widget-height) !important;
+  max-height: 82dvh !important;
+}
+
+/* from responsive/mobile-app-shell.css */
+.mobile-widget-slot[data-widget-id="today"] {
+  height: auto;
+  min-height: 0;
+}
+
+/* from responsive/mobile-app-shell.css */
+.mobile-widget-slot[data-widget-id="today"] .today-focus-widget {
+  height: auto;
+  max-height: none;
+}
+
+/* from responsive/mobile-app-shell.css */
+.mobile-layout .mobile-widget-slot[data-widget-id="calendar"] {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+/* from responsive/mobile-app-shell.css */
+.mobile-layout .mobile-widget-slot[data-widget-id="calendar"] .calendar-widget,
+.mobile-layout .mobile-widget-slot[data-widget-id="calendar"] .calendar-widget-frame {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+/* from responsive/mobile-app-shell.css */
+.mobile-layout .mobile-widget-slot[data-widget-id="career"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+  height: auto !important;
+  min-height: 0;
+  margin: 0 !important;
+}
+
+/* from responsive/mobile-app-shell.css */
+.mobile-layout
+.mobile-widget-slot[data-widget-id="memo"] {
+  min-width: 0;
+}
+
+/* from responsive/mobile-app-shell.css */
+.mobile-layout
+.mobile-widget-slot[data-widget-id="memo"]
+.memo-widget {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* from responsive/mobile-app-shell.css */
+.mobile-layout
+.mobile-widget-slot[data-widget-id="memo"]
+.widget-frame__body {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* from responsive/mobile-app-shell.css */
+.mobile-layout .mobile-widget-slot[data-widget-id="money"]
+  > .widget-instance-root > .glass-card.money-widget {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+
+/* from responsive/mobile-app-shell.css */
+.mobile-layout .mobile-widget-slot[data-widget-id="money"]
+  > .widget-instance-root > .glass-card.money-widget > .widget-frame__body {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+
+@media (max-width: 767px) {
+  /* from responsive/mobile-app-shell.css */
+  .mobile-layout .mobile-dashboard > .mobile-widget-slot[data-widget-id="timer"] {
+    height: var(--gd-mobile-widget-timer-height) !important;
+  }
+}
+
+@media (max-width: 767px) {
+  /* from responsive/mobile-app-shell.css */
+  body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="timer"]
+      > .widget-instance-root > .glass-card.timer-widget {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+  }
+}
+
+@media (max-width: 767px) {
+  /* from responsive/mobile-app-shell.css */
+  body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="timer"]
+      > .widget-instance-root > .glass-card.timer-widget > .widget-frame__body {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+/* from responsive/mobile-app-shell.css */
+.mobile-layout .mobile-widget-slot .glass-card.daily-journal-widget
+  > .widget-frame__body {
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+@media (max-width: 767px) {
+  /* from responsive/mobile-app-shell.css */
+  body:has(.mobile-layout) :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-event-item {
+    padding: var(--gd-sp-2) var(--gd-sp-3) !important;
+  }
+}
+
+@media (max-width: 767px) {
+  /* from responsive/mobile-app-shell.css */
+  body:has(.mobile-layout) .calendar-widget-frame:has(.calendar-view-body.is-month-view) {
+    gap: var(--gd-sp-2) !important;
+  }
+}
+
+@media (max-width: 430px) {
+  /* from responsive/screen-size-breakpoints.css */
+  .react-grid-item .glass-card > .widget-frame__header {
+    padding: var(--gd-widget-header-pad-top)
+        var(--gd-widget-pad-x)
+        var(--gd-widget-header-pad-bottom) !important;
+  }
+}
+
+@media (max-width: 430px) {
+  /* from responsive/screen-size-breakpoints.css */
+  .react-grid-item .glass-card > .widget-frame__body {
+    padding: var(--gd-widget-content-gap-top)
+        var(--gd-widget-pad-x)
+        var(--gd-widget-pad-y) !important;
+  }
+}
+
+
+/* ============================================================
+   Moved from layout/responsive files / 레이아웃·반응형 파일에서 옮겨 온 위젯 크기 규칙
+   ------------------------------------------------------------
+   EN: Theme and widget CSS must not set a widget's size or spacing.
+       The few unavoidable per-widget cases live here, at the bottom of
+       the widget size file, so there is still only one owner. Most of
+       them only make a widget's root element fill the frame it is given.
+   KO: 테마·위젯 CSS 는 위젯 크기·여백을 정하지 않는다. 어쩔 수 없는
+       위젯별 예외만 이 파일 맨 아래에 모은다(담당 파일은 하나).
+       대부분은 위젯 루트가 받은 칸을 꽉 채우게 하는 규칙이다.
+   ============================================================ */
+
+/* from fixes/late-fixes-layout-and-themes.css */
+.react-grid-item,
+.dashboard-grid-item {
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+}
+
+/* from fixes/late-fixes-layout-and-themes.css */
+.app-mode-stage.is-laptop-mode .today-focus-widget {
+  min-height: 0 !important;
+}
+
+/* from fixes/late-fixes-layout-and-themes.css */
+.dashboard-grid-item > .glass-card,
+.dashboard-grid-item > .memo-widget {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* from fixes/late-fixes-layout-and-themes.css */
+.dashboard-grid-item > .glass-card > .widget-frame__header {
+  min-width: 0;
+}
+
+@container gd-widget (max-width: 620px) {
+  /* from fixes/late-fixes-layout-and-themes.css */
+  .glass-card > .widget-frame__header > .widget-frame__title-group {
+    min-width: 0;
+  }
+}
+
+@container gd-widget (max-width: 620px) {
+  /* from fixes/late-fixes-layout-and-themes.css */
+  .glass-card > .widget-frame__header > .widget-frame__actions,
+    .glass-card > .widget-frame__header > .glass-card-actions {
+    width: auto;
+    min-width: max-content;
+    gap: var(--gd-space-xs);
+  }
+}
+
+/* from fixes/late-fixes-layout-and-themes.css */
+.dashboard-grid-item > .glass-card > .widget-frame__body {
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+/* from app/dashboard-grid.css */
+.react-grid-item {
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+/* from app/widget-popout-window.css */
+.detached-widget-window__content .widget-instance-root,
+.detached-widget-window__content .widget-instance-root > .glass-card {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}

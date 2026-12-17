@@ -159,6 +159,9 @@ export const StudyWidget = () => {
   const [selectedDate, setSelectedDate] = useState(today);
   const [selectedTool, setSelectedTool] =
     useState<StudyPaintTool>("economics");
+  /* Subject to return to when the eraser is switched off.
+     지우개를 끌 때 돌아갈 과목. */
+  const lastSubjectToolRef = useRef<StudyPlannerSubjectId>("economics");
   const [taskSubjectId, setTaskSubjectId] =
     useState<StudyPlannerSubjectId>("economics");
   const [taskText, setTaskText] = useState("");
@@ -175,6 +178,10 @@ export const StudyWidget = () => {
 
   const paintingRef = useRef(false);
   const paintToolRef = useRef<StudyPaintTool>(selectedTool);
+  /* Tool used by the drag in progress. A drag that starts on a filled cell
+     erases; one that starts on an empty cell paints.
+     / 지금 드래그가 쓰는 도구. 칠해진 칸에서 시작하면 지우기, 빈 칸에서 시작하면 칠하기. */
+  const dragToolRef = useRef<StudyPaintTool>(selectedTool);
   const paintedSlotsRef = useRef<Set<number>>(new Set());
 
   const selectedDay = useMemo(
@@ -319,6 +326,7 @@ export const StudyWidget = () => {
       };
     });
 
+    lastSubjectToolRef.current = subjectId;
     setSelectedTool(subjectId);
     setTaskSubjectId(subjectId);
     setSubjectDraft(null);
@@ -373,7 +381,7 @@ export const StudyWidget = () => {
   }, [activeTimer, setStoredPlanner, today]);
 
   const paintSlot = useCallback(
-    (slotIndex: number, tool = paintToolRef.current) => {
+    (slotIndex: number, tool = dragToolRef.current) => {
       if (paintedSlotsRef.current.has(slotIndex)) return;
       paintedSlotsRef.current.add(slotIndex);
 
@@ -385,8 +393,8 @@ export const StudyWidget = () => {
           if (!(slotKey in nextBlocks)) return day;
           delete nextBlocks[slotKey];
         } else {
-          /* Brush painting is deterministic: drag fills every visited cell in
-             the selected subject color. Use the eraser to clear a filled cell. */
+          /* Brush painting: drag fills every visited empty cell in the selected
+             subject color. / 선택한 과목 색으로 지나간 칸을 칠한다. */
           if (nextBlocks[slotKey] === tool) return day;
           nextBlocks[slotKey] = tool;
         }
@@ -444,9 +452,14 @@ export const StudyWidget = () => {
       ...history.slice(-19),
       { ...selectedDay.blocks },
     ]);
+    /* Pressing or dragging from a filled cell erases it, so the eraser tool
+       is optional. / 칠해진 칸을 누르거나 그 칸에서 드래그하면 지운다(지우개 선택 불필요). */
+    const startsOnFilledCell = String(slotIndex) in selectedDay.blocks;
+    dragToolRef.current =
+      startsOnFilledCell ? "erase" : paintToolRef.current;
     paintingRef.current = true;
     paintedSlotsRef.current.clear();
-    paintSlot(slotIndex);
+    paintSlot(slotIndex, dragToolRef.current);
   };
 
   const addTask = (event: FormEvent<HTMLFormElement>) => {
@@ -702,6 +715,7 @@ export const StudyWidget = () => {
                       openSubjectEditor(subject.id);
                       return;
                     }
+                    lastSubjectToolRef.current = subject.id;
                     setSelectedTool(subject.id);
                   }}
                   aria-pressed={selectedTool === subject.id}
@@ -747,18 +761,6 @@ export const StudyWidget = () => {
               <Plus />
               <span>Subject</span>
             </button>
-            <button
-              type="button"
-              className={cn(
-                "study10-subject-tool study10-eraser-tool",
-                selectedTool === "erase" && "is-active"
-              )}
-              onClick={() => setSelectedTool("erase")}
-              aria-pressed={selectedTool === "erase"}
-            >
-              <Eraser />
-              <span>Eraser</span>
-            </button>
           </div>
 
           <div className={cn("study10-timer", activeTimer && "is-running")}>
@@ -790,6 +792,25 @@ export const StudyWidget = () => {
                 <small>06:00–24:00</small>
               </div>
               <div className="study10-panel-actions">
+                {/* Eraser lives with the timeline tools (tapping a filled cell also erases).
+                    지우개는 타임라인 도구 옆에 둔다(칠한 칸을 눌러도 지워진다). */}
+                <button
+                  type="button"
+                  className={cn(
+                    "study10-icon-button gd-hit-target study10-eraser-tool",
+                    selectedTool === "erase" && "is-active"
+                  )}
+                  onClick={() =>
+                    setSelectedTool((tool) =>
+                      tool === "erase" ? lastSubjectToolRef.current : "erase"
+                    )
+                  }
+                  aria-pressed={selectedTool === "erase"}
+                  aria-label="Eraser"
+                  title="Eraser"
+                >
+                  <Eraser />
+                </button>
                 <button
                   type="button"
                   className="study10-icon-button gd-hit-target"

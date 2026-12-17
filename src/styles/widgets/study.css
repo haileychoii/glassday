@@ -386,6 +386,9 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--gd-sp-1);
+  /* EN: Rows of subjects sit as close as the other Study blocks (tight gap).
+     KO: 과목 줄 사이 세로 간격을 Study 안의 다른 블록 간격(좁은 값)에 맞춘다. */
+  row-gap: var(--study10-gap-tight);
 }
 
 /* Subject control
@@ -650,15 +653,18 @@
 .study10-timeline-scroll {
   max-height: 430px;
   margin-top: var(--study10-gap-tight);
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   scrollbar-gutter: stable;
 }
 
 .study10-minute-head,
 .study10-hour-row {
-  min-width: 290px;
+  /* EN: Always fit the widget width (6 cells shrink) — no horizontal scroll.
+     KO: 위젯 너비에 항상 맞춘다(6칸이 줄어듦). 가로 스크롤 없음. */
+  min-width: 0;
   display: grid;
-  grid-template-columns: 31px repeat(6, minmax(32px, 1fr));
+  grid-template-columns: 31px repeat(6, minmax(0, 1fr));
   gap: var(--gd-sp-1);
 }
 
@@ -677,6 +683,10 @@
 .study10-timeline-grid {
   display: grid;
   gap: var(--gd-sp-1);
+  /* Dragging across cells paints; it must not scroll the page. / 칸 위 드래그는 스크롤이 아니라 칠하기. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .study10-hour-label {
@@ -698,6 +708,10 @@
 
 .study10-slot:hover {
   transform: translateY(-1px);
+}
+
+.study10-planner.is-timeline-locked .study10-timeline-grid {
+  touch-action: pan-y;
 }
 
 .study10-planner.is-timeline-locked .study10-slot {
@@ -1061,8 +1075,8 @@
 
   .study10-minute-head,
   .study10-hour-row {
-    min-width: 280px;
-    grid-template-columns: 28px repeat(6, minmax(31px, 1fr));
+    min-width: 0;
+    grid-template-columns: 28px repeat(6, minmax(0, 1fr));
   }
 }
 
@@ -1226,10 +1240,11 @@
 /* 과목 칩 줄 간격·높이 통일
    칩 상자(.study10-subject-control)는 예전 규칙에서 min-height 37px 이라, 안의 32px 버튼과
    높이가 달라 줄마다 세로 길이가 제각각이고 위아래 여백이 넓어 보였다("간격 왜 이래" 피드백).
-   상자도 32px 로 맞추고, 칩 사이 간격은 가로·세로 모두 8px(--gd-sp-2). */
+   상자도 32px 로 맞춘다. 칩 사이 간격: 가로 8px(--gd-sp-2), 세로는 Study 안의 다른 블록과 같은
+   좁은 값(--study10-gap-tight, 4px) — 모든 화면(와이드·노트북·모바일) 공통. */
 .study10-subject-tools:not(#gd-study-chip) {
   gap: var(--gd-sp-2) !important;
-  row-gap: var(--gd-sp-2) !important;
+  row-gap: var(--study10-gap-tight) !important;
   align-items: center !important;
   align-content: start !important;
 }
@@ -1242,7 +1257,7 @@
 
 /* Timeline heading: title on one line, range under it, never cut
    타임라인 제목: 제목 한 줄 + 그 아래 시간 범위, 잘리지 않게 */
-.study10-timeline-panel .study10-panel-heading > div {
+.study10-timeline-panel .study10-panel-heading > div:first-child {
   flex: 1 1 auto;
   flex-direction: column;
   align-items: flex-start;
@@ -1255,4 +1270,18 @@
   overflow: visible;
   white-space: nowrap;
   text-overflow: clip;
+}
+
+/* Subject settings dialog text size / 과목 설정 창 글씨 크기
+   EN: The dialog is rendered in document.body, outside .study10-planner, so it
+       received the global 16px mobile input size and looked oversized.
+   KO: 이 창은 body 에 그려져 위젯 밖이라 전역 모바일 입력 글씨(16px)를 받아 너무 컸다.
+       위젯 입력 글씨 크기로 맞춘다(모든 화면 공통). */
+.study10-subject-dialog:not(#gd-study-dialog) :is(input, textarea) {
+  font-size: var(--gd-widget-text-item, 14px) !important;
+}
+
+.study10-subject-dialog:not(#gd-study-dialog) {
+  --study10-gap: var(--gd-sp-2);
+  gap: var(--gd-sp-2);
 }

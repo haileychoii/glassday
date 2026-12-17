@@ -486,7 +486,10 @@ main {
     --gd-topbar-mobile-pad-x: 18px;
     --gd-topbar-mobile-pad-top: 1px;
     --gd-topbar-mobile-pad-bottom: 0px;
-    --gd-mobile-input-font-size: 16px;
+    /* EN: Mobile text-field size. 16px looked oversized in every form; 14px matches
+       the rest of the UI. (iPhone Safari zooms on fields under 16px.)
+       KO: 모바일 입력칸 글씨. 16px 는 모든 폼에서 너무 커 보여 14px 로 맞춘다. (iPhone 사파리는 16px 미만이면 확대됨) */
+    --gd-mobile-input-font-size: 14px;
   }
 
   .relative.z-10.min-h-screen {
@@ -680,19 +683,6 @@ main {
   /* Widget shell padding on very small phones:
      keep using the shared widget-frame classes so the structure is readable
      from code without counting child order. */
-  .react-grid-item .glass-card > .widget-frame__header {
-    padding:
-      var(--gd-widget-header-pad-top)
-      var(--gd-widget-pad-x)
-      var(--gd-widget-header-pad-bottom) !important;
-  }
-
-  .react-grid-item .glass-card > .widget-frame__body {
-    padding:
-      var(--gd-widget-content-gap-top)
-      var(--gd-widget-pad-x)
-      var(--gd-widget-pad-y) !important;
-  }
 
   .topbar-title {
     padding-top: var(--gd-topbar-title-pad-top) !important;
