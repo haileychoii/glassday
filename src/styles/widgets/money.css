@@ -682,6 +682,50 @@ button.money-insight-tile {
   border-radius: 50%;
 }
 
+/* ------------------------------------------------------------
+   [Figma] Overview / Money Flow  (.money-flow-card / .money-sankey)
+   쓰는 곳: MoneyWidget.tsx → MoneyFlowSankey. Insight 그리드 아래 전체 폭 카드.
+   SVG 내부 좌표(viewBox 340×260)가 카드 폭에 맞춰 비율대로 늘어난다.
+   ------------------------------------------------------------ */
+.money-flow-card {
+  grid-column: 1 / -1;
+}
+
+.money-sankey {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.money-sankey-label {
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.money-sankey-value {
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.money-sankey-legend {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.money-sankey-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.money-sankey-legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
 /* ============================================================
    4. Overview: 차트
    ------------------------------------------------------------

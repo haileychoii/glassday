@@ -573,3 +573,24 @@ body.theme-glass-dark .money-insight-tile {
 .money-mini-donut-legend {
   color: hsl(var(--foreground) / var(--gd-label-primary));
 }
+
+/* [Figma] Overview / Money Flow — 색. 배치는 widgets/money.css 같은 이름 절 */
+.money-sankey-link {
+  opacity: 0.38;
+}
+
+.money-sankey-source {
+  fill: hsl(var(--primary));
+}
+
+.money-sankey-label {
+  fill: hsl(var(--foreground) / var(--gd-label-primary));
+}
+
+.money-sankey-value {
+  fill: hsl(var(--foreground) / var(--gd-label-secondary));
+}
+
+.money-sankey-legend {
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
+}

@@ -1035,6 +1035,147 @@ const MiniDonut = ({
   );
 };
 
+/* ============================================================
+   [Figma] Overview / Money Flow (Sankey)
+   레퍼런스 "돈의 흐름" 차트. 수입 데이터가 아직 없어 예산을 출발점으로 쓴다.
+     왼쪽 열   : Budget (예산. 지출이 예산보다 크면 지출 합계)
+     가운데 열 : Fixed(고정) / Variable(변동·일회성) / Left(남은 돈)
+     오른쪽 열 : 고정·변동 안의 카테고리별 금액 + Left
+   띠(link) 굵기 = 금액 비율. SVG 하나로 그리며 차트 라이브러리는 쓰지 않는다.
+   CSS: src/styles/widgets/money.css "[Figma] Overview / Money Flow"
+        색은 src/styles/themes/widgets/money.css 같은 이름 절
+   ============================================================ */
+type FlowNode = { key: string; label: string; value: number; color: string };
+
+const MoneyFlowSankey = ({
+  budget,
+  transactions,
+}: {
+  budget: number;
+  transactions: MoneyTransaction[];
+}) => {
+  const spent = getTotalAmount(transactions);
+  const total = Math.max(budget, spent, 1);
+  const W = 340;
+  const H = 260;
+  const gap = 6;
+  const nodeW = 10;
+  const colX = [0, 120, 236];
+
+  /* 가운데 열 */
+  const isFixed = (t: MoneyTransaction) => t.expenseType === "fixed";
+  const fixedTx = transactions.filter(isFixed);
+  const variableTx = transactions.filter((t) => !isFixed(t));
+  const left = Math.max(0, budget - spent);
+  const middle: FlowNode[] = [
+    { key: "fixed", label: "Fixed", value: getTotalAmount(fixedTx), color: "#e07a8a" },
+    { key: "variable", label: "Variable", value: getTotalAmount(variableTx), color: "#f0a6b7" },
+    { key: "left", label: "Left", value: left, color: "#7fcfa8" },
+  ].filter((node) => node.value > 0);
+
+  /* 오른쪽 열: 고정/변동 각각의 카테고리 (큰 순) + Left */
+  const byCategory = (list: MoneyTransaction[], parent: string) =>
+    getCategoryBreakdown(list).map((item) => ({
+      key: `${parent}-${item.key}`,
+      parent,
+      label: item.label,
+      value: item.amount,
+      color: item.color ?? "#c3b0e9",
+    }));
+  const right = [
+    ...byCategory(fixedTx, "fixed"),
+    ...byCategory(variableTx, "variable"),
+    ...(left > 0
+      ? [{ key: "left-end", parent: "left", label: "Left", value: left, color: "#7fcfa8" }]
+      : []),
+  ];
+
+  /* 열 하나의 노드 y 위치 계산: 금액 비율 높이 + 사이 간격 */
+  /* minH: 오른쪽 열은 라벨이 겹치지 않게 최소 11px 를 준다 (아주 작은 금액도 이름이 보이도록) */
+  const layout = <T extends { value: number }>(nodes: T[], minH = 2) => {
+    const usable = H - gap * Math.max(0, nodes.length - 1);
+    let y = 0;
+    return nodes.map((node) => {
+      const h = Math.max(minH, (node.value / total) * usable);
+      const placed = { ...node, y, h };
+      y += h + gap;
+      return placed;
+    });
+  };
+  const midPlaced = layout(middle);
+  const rightPlaced = layout(right, 11);
+  const sourceH = (Math.max(spent, budget) / total) * (H - gap * Math.max(0, middle.length - 1));
+
+  /* 두 노드 사이 띠: 위/아래 가장자리를 베지어 곡선으로 잇는다 */
+  const band = (x0: number, y0: number, x1: number, y1: number, h: number) => {
+    const mx = (x0 + x1) / 2;
+    return `M${x0},${y0} C${mx},${y0} ${mx},${y1} ${x1},${y1} L${x1},${y1 + h} C${mx},${y1 + h} ${mx},${y0 + h} ${x0},${y0 + h} Z`;
+  };
+
+  let sourceCursor = 0;
+  const midCursor: Record<string, number> = {};
+
+  if (spent <= 0 && budget <= 0) {
+    return <div className="money-empty">No budget or spending yet.</div>;
+  }
+
+  return (
+    <svg className="money-sankey" viewBox={`-2 -4 ${W + 4} ${H + 8}`} role="img" aria-label="Money flow">
+      {/* 띠: Budget → 가운데 */}
+      {midPlaced.map((node) => {
+        const path = band(colX[0] + nodeW, sourceCursor, colX[1], node.y, node.h);
+        sourceCursor += node.h;
+        return <path key={`l-${node.key}`} d={path} fill={node.color} className="money-sankey-link" />;
+      })}
+      {/* 띠: 가운데 → 오른쪽 */}
+      {rightPlaced.map((node) => {
+        const parent = midPlaced.find((m) => m.key === node.parent);
+        if (!parent) return null;
+        const offset = midCursor[parent.key] ?? 0;
+        midCursor[parent.key] = offset + node.h;
+        return (
+          <path
+            key={`r-${node.key}`}
+            d={band(colX[1] + nodeW, parent.y + offset, colX[2], node.y, node.h)}
+            fill={node.color}
+            className="money-sankey-link"
+          />
+        );
+      })}
+
+      {/* 노드 막대 + 라벨 */}
+      <rect x={colX[0]} y={0} width={nodeW} height={sourceH} rx={3} className="money-sankey-source" />
+      <text x={colX[0] + nodeW + 4} y={10} className="money-sankey-label">
+        {spent > budget ? "Spent" : "Budget"}
+      </text>
+      <text x={colX[0] + nodeW + 4} y={21} className="money-sankey-value">
+        {formatWonCompact(Math.max(spent, budget))}
+      </text>
+
+      {midPlaced.map((node) => (
+        <g key={`n-${node.key}`}>
+          <rect x={colX[1]} y={node.y} width={nodeW} height={node.h} rx={3} fill={node.color} />
+          <text x={colX[1] - 4} y={node.y + node.h / 2 + 3} textAnchor="end" className="money-sankey-label">
+            {node.label} {Math.round((node.value / total) * 100)}%
+          </text>
+        </g>
+      ))}
+
+      {rightPlaced.map((node) => (
+        <g key={`n-${node.key}`}>
+          <rect x={colX[2]} y={node.y} width={nodeW} height={node.h} rx={3} fill={node.color} />
+          {(
+            <text x={colX[2] + nodeW + 4} y={node.y + node.h / 2 + 3} className="money-sankey-label">
+              {node.label}{" "}
+              <tspan className="money-sankey-value">{formatWonCompact(node.value)}</tspan>
+            </text>
+          )}
+        </g>
+      ))}
+    </svg>
+  );
+};
+
 const Stars = ({ value }: { value: number }) => (
   <span className="money-stars" aria-label={`Need ${value} of 5`}>
     {"★".repeat(value)}
@@ -2006,6 +2147,22 @@ export const MoneyWidget = () => {
                   <em>{daysLeftInMonth} days left this month</em>
                 </div>
               </div>
+
+              {/* [Figma] Overview / Money Flow 카드 — Insight 그리드 바로 아래, 전체 폭 */}
+              <section className="money-detail-card money-flow-card">
+                <div className="money-section-heading">
+                  <div>
+                    <span className="money-kicker">Flow</span>
+                    <h3>Money flow</h3>
+                  </div>
+                </div>
+                <MoneyFlowSankey budget={money.monthlyBudget} transactions={periodTransactions} />
+                <div className="money-sankey-legend">
+                  <span><i style={{ background: "#e07a8a" }} />Fixed</span>
+                  <span><i style={{ background: "#f0a6b7" }} />Variable</span>
+                  <span><i style={{ background: "#7fcfa8" }} />Left</span>
+                </div>
+              </section>
 
               <section className="money-detail-card money-chart-card">
                 <div className="money-section-heading">
