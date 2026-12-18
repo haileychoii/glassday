@@ -287,4 +287,20 @@
   .money-widget .money-section-tab {
     font-size: 10px;
   }
+
+  /* ── I. 빠른 기록 칩: 한 줄 가로 스크롤 (손가락으로 넘김) */
+  .money-widget .money-quick-add {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .money-widget .money-quick-add > * {
+    flex: 0 0 auto;
+  }
+
+  .money-widget .money-quick-chip > button:first-child {
+    min-height: 34px;
+  }
 }

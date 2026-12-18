@@ -61,6 +61,7 @@ import type {
   MoneyChannel,
   MoneyData,
   MoneyExpenseType,
+  MoneyQuickTemplate,
   MoneyRecurringExpense,
   MoneyRecurringUnit,
   MoneySection,
@@ -94,7 +95,6 @@ import {
   normalizeMoneyLabel,
   normalizeMoneyData,
   parseMoneyAmount,
-  quickExpenseTemplates,
   spendingViews,
   touchMoneyData,
   wishlistViews,
@@ -1215,6 +1215,11 @@ export const MoneyWidget = () => {
   const [editingCategoryBudgetId, setEditingCategoryBudgetId] = useState<string | null>(null);
   /* Budget 탭 > Manage categories 의 "새 카테고리" 입력값 */
   const [newCategoryLabel, setNewCategoryLabel] = useState("");
+  /* 빠른 기록 칩: 편집(× 표시) 모드 / 원탭 기록 직후 잠깐 뜨는 안내 문구 */
+  const [isTemplateEditing, setIsTemplateEditing] = useState(false);
+  const [quickAddedLabel, setQuickAddedLabel] = useState<string | null>(null);
+  /* 칩으로 폼을 채운 뒤 금액 칸에 바로 커서를 두기 위한 ref */
+  const expenseAmountRef = useRef<HTMLInputElement>(null);
   /* Recurring 탭에서 지금 펼쳐서 편집 중인 반복 지출 id (없으면 null) */
   const [editingRecurringId, setEditingRecurringId] = useState<string | null>(null);
   const [periodPreset, setPeriodPreset] = useState<MoneyPeriodPreset>("month");
@@ -1560,7 +1565,34 @@ export const MoneyWidget = () => {
     setExpenseFormOpen(false);
   };
 
-  const applyQuickTemplate = (template: (typeof quickExpenseTemplates)[number]) => {
+  /* ── 빠른 기록 (Spending > Add Expense 카드의 칩) ─────────────────
+     칩 = money.templates 하나.
+     - 금액이 저장된 칩: 누르면 오늘 날짜로 바로 기록 (원탭 기록)
+     - 금액이 없는 칩: 입력 폼을 채우고 금액 칸으로 포커스
+     "Save as template" 로 지금 폼 값을 새 칩으로 저장, "Edit" 모드에서 × 로 삭제 */
+  const applyQuickTemplate = (template: MoneyQuickTemplate) => {
+    if (template.amount && template.amount > 0) {
+      const now = new Date().toISOString();
+      const transaction: MoneyTransaction = {
+        id: createId("money-transaction"),
+        name: template.name,
+        amount: template.amount,
+        date: todayInput(),
+        category: template.category,
+        subcategory: template.subcategory || undefined,
+        store: template.store || "Other",
+        channel: template.store === "Offline" ? "offline" : "online",
+        expenseType: template.expenseType,
+        hashtags: [],
+        createdAt: now,
+        updatedAt: now,
+      };
+      setMoneyData((prev) => ({ ...prev, transactions: [transaction, ...prev.transactions] }));
+      setQuickAddedLabel(`${template.label} ${formatWon(template.amount)} added`);
+      window.setTimeout(() => setQuickAddedLabel(null), 2200);
+      return;
+    }
+
     setExpenseDraft((prev) => ({
       ...prev,
       name: template.name,
@@ -1575,6 +1607,36 @@ export const MoneyWidget = () => {
     }));
     setExpenseFormOpen(true);
     setSection("spending");
+    window.setTimeout(() => expenseAmountRef.current?.focus(), 0);
+  };
+
+  const saveDraftAsTemplate = () => {
+    const name = expenseDraft.name.trim();
+    if (!name) return;
+    const amount = parseMoneyAmount(expenseDraft.amount);
+    setMoneyData((prev) => ({
+      ...prev,
+      templates: [
+        ...prev.templates.filter((item) => item.name !== name),
+        {
+          id: createId("money-template"),
+          label: name,
+          name,
+          category: expenseDraft.category,
+          subcategory: normalizeMoneyLabel(expenseDraft.subcategory),
+          store: normalizeMoneyLabel(expenseDraft.store),
+          expenseType: expenseDraft.expenseType,
+          amount: amount > 0 ? amount : undefined,
+        },
+      ],
+    }));
+  };
+
+  const removeTemplate = (id: string) => {
+    setMoneyData((prev) => ({
+      ...prev,
+      templates: prev.templates.filter((item) => item.id !== id),
+    }));
   };
 
   const removeTransaction = (id: string) => {
@@ -2328,19 +2390,47 @@ export const MoneyWidget = () => {
                   </button>
                 </div>
 
+                {/* [Figma] Quick Template Chips — 폼을 열지 않아도 항상 보인다.
+                   칩 = [이름][저장 금액(있을 때)][×(Edit 모드)]. 맨 끝 Edit/Done 토글.
+                   금액이 있는 칩은 누르는 즉시 기록되고, 아래 안내 문구가 2초간 보인다.
+                   CSS: src/styles/widgets/money.css ".money-quick-add" */}
+                <div className="money-quick-add">
+                  {money.templates.map((template) => (
+                    <span key={template.id} className="money-quick-chip">
+                      <button type="button" onClick={() => applyQuickTemplate(template)}>
+                        {template.label}
+                        {template.amount ? <em>{formatWonCompact(template.amount)}</em> : null}
+                      </button>
+                      {isTemplateEditing && (
+                        <button
+                          type="button"
+                          className="money-quick-chip-remove"
+                          onClick={() => removeTemplate(template.id)}
+                          aria-label={`Remove ${template.label} template`}
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      )}
+                    </span>
+                  ))}
+                  {money.templates.length > 0 && (
+                    <button
+                      type="button"
+                      className="money-text-button"
+                      onClick={() => setIsTemplateEditing((current) => !current)}
+                    >
+                      {isTemplateEditing ? "Done" : "Edit"}
+                    </button>
+                  )}
+                </div>
+                {quickAddedLabel && (
+                  <p className="money-quick-added" role="status">
+                    <Check className="w-3.5 h-3.5" /> {quickAddedLabel}
+                  </p>
+                )}
+
                 {expenseFormOpen && (
                   <>
-                    <div className="money-quick-add">
-                      {quickExpenseTemplates.map((template) => (
-                        <button
-                          key={template.label}
-                          type="button"
-                          onClick={() => applyQuickTemplate(template)}
-                        >
-                          {template.label}
-                        </button>
-                      ))}
-                    </div>
 
                     <form className="money-form" onSubmit={addExpense}>
                       <label>
@@ -2357,6 +2447,7 @@ export const MoneyWidget = () => {
                       <label>
                         <span>Amount</span>
                         <input
+                          ref={expenseAmountRef}
                           type="number"
                           min={0}
                           value={expenseDraft.amount}
@@ -2466,9 +2557,20 @@ export const MoneyWidget = () => {
                         />
                       </label>
 
-                      <button type="submit" className="money-submit-button">
-                        Add Expense
-                      </button>
+                      <div className="money-form-wide money-editor-actions">
+                        <button
+                          type="button"
+                          className="money-secondary-button"
+                          onClick={saveDraftAsTemplate}
+                          disabled={!expenseDraft.name.trim()}
+                          title="Save these fields as a quick chip. With an amount, tapping the chip records it at once."
+                        >
+                          Save as template
+                        </button>
+                        <button type="submit" className="money-submit-button">
+                          Add Expense
+                        </button>
+                      </div>
                     </form>
                   </>
                 )}

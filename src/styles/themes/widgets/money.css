@@ -639,3 +639,33 @@ body.theme-glass-dark .money-category-budget-row {
 .money-category-manage-row input[type="color"] {
   box-shadow: 0 0 0 1px hsl(var(--foreground) / 0.12);
 }
+
+/* [Figma] Quick Template Chip — 색 (배치: widgets/money.css 같은 이름 절)
+   칩 본체는 기간 칩(.money-pill)과 같은 유리 알약 스타일 */
+.money-quick-chip > button:first-child {
+  border: 1px solid hsl(0 0% 100% / 0.42);
+  background: hsl(0 0% 100% / 0.28);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
+}
+
+.money-quick-chip > button:first-child:hover {
+  background: hsl(0 0% 100% / 0.4);
+}
+
+body.theme-glass-dark .money-quick-chip > button:first-child {
+  border-color: rgb(184 202 246 / 0.2);
+  background: rgb(255 255 255 / 0.06);
+}
+.money-quick-chip em {
+  color: hsl(var(--primary));
+}
+
+.money-quick-chip-remove {
+  border: 0;
+  background: hsl(var(--foreground) / 0.12);
+  color: hsl(var(--foreground) / var(--gd-label-primary));
+}
+
+.money-quick-added {
+  color: #2f8a62;
+}

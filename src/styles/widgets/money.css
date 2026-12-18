@@ -1754,8 +1754,59 @@ button.money-insight-tile {
 }
 
 .money-category-add .money-submit-button {
+  grid-column: auto; /* 공통 규칙(.money-submit-button = 전체 폭)을 이 줄에서만 해제 */
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding-inline: var(--gd-space-md, 12px);
+}
+
+/* ------------------------------------------------------------
+   [Figma] Quick Template Chip  (.money-quick-chip)
+   쓰는 곳: MoneyWidget.tsx → Spending > Add Expense 카드 맨 위 칩 줄
+   칩 = [이름 + 저장 금액(em)] [× (Edit 모드일 때만)]
+   ------------------------------------------------------------ */
+.money-quick-add {
+  align-items: center;
+}
+
+.money-quick-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+}
+
+.money-quick-chip > button:first-child {
+  min-height: 30px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: inherit;
+}
+
+.money-quick-chip em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.money-quick-chip-remove {
+  width: 22px;
+  min-height: 22px !important;
+  padding: 0 !important;
+  margin-left: -6px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+/* 원탭 기록 직후 잠깐 뜨는 "Coffee ₩4,500 added" */
+.money-quick-added {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 800;
 }
