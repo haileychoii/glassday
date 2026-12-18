@@ -1116,8 +1116,19 @@ const MoneyFlowSankey = ({
     return `M${x0},${y0} C${mx},${y0} ${mx},${y1} ${x1},${y1} L${x1},${y1 + h} C${mx},${y1 + h} ${mx},${y0 + h} ${x0},${y0 + h} Z`;
   };
 
-  let sourceCursor = 0;
+  /* 띠 경로를 렌더 전에 미리 계산 (JSX 안에서 커서 변수를 바꾸지 않도록) */
+  const leftLinks = midPlaced.map((node, index) => {
+    const sourceY = midPlaced.slice(0, index).reduce((sum, prev) => sum + prev.h, 0);
+    return { key: node.key, d: band(colX[0] + nodeW, sourceY, colX[1], node.y, node.h), color: node.color };
+  });
   const midCursor: Record<string, number> = {};
+  const rightLinks = rightPlaced.flatMap((node) => {
+    const parent = midPlaced.find((m) => m.key === node.parent);
+    if (!parent) return [];
+    const offset = midCursor[parent.key] ?? 0;
+    midCursor[parent.key] = offset + node.h;
+    return [{ key: node.key, d: band(colX[1] + nodeW, parent.y + offset, colX[2], node.y, node.h), color: node.color }];
+  });
 
   if (spent <= 0 && budget <= 0) {
     return <div className="money-empty">No budget or spending yet.</div>;
@@ -1126,26 +1137,13 @@ const MoneyFlowSankey = ({
   return (
     <svg className="money-sankey" viewBox={`-2 -4 ${W + 4} ${H + 8}`} role="img" aria-label="Money flow">
       {/* 띠: Budget → 가운데 */}
-      {midPlaced.map((node) => {
-        const path = band(colX[0] + nodeW, sourceCursor, colX[1], node.y, node.h);
-        sourceCursor += node.h;
-        return <path key={`l-${node.key}`} d={path} fill={node.color} className="money-sankey-link" />;
-      })}
+      {leftLinks.map((link) => (
+        <path key={`l-${link.key}`} d={link.d} fill={link.color} className="money-sankey-link" />
+      ))}
       {/* 띠: 가운데 → 오른쪽 */}
-      {rightPlaced.map((node) => {
-        const parent = midPlaced.find((m) => m.key === node.parent);
-        if (!parent) return null;
-        const offset = midCursor[parent.key] ?? 0;
-        midCursor[parent.key] = offset + node.h;
-        return (
-          <path
-            key={`r-${node.key}`}
-            d={band(colX[1] + nodeW, parent.y + offset, colX[2], node.y, node.h)}
-            fill={node.color}
-            className="money-sankey-link"
-          />
-        );
-      })}
+      {rightLinks.map((link) => (
+        <path key={`r-${link.key}`} d={link.d} fill={link.color} className="money-sankey-link" />
+      ))}
 
       {/* 노드 막대 + 라벨 */}
       <rect x={colX[0]} y={0} width={nodeW} height={sourceH} rx={3} className="money-sankey-source" />
