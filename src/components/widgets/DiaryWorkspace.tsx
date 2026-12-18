@@ -17,6 +17,8 @@ import {
   Cloud,
   ChevronLeft,
   ChevronRight,
+  ArrowLeftRight,
+  ArrowUpDown,
   ChevronUp,
   ChevronDown,
   Circle,
@@ -55,6 +57,7 @@ import {
 } from "lucide-react";
 import { createPortal } from "react-dom";
 import { getStroke } from "perfect-freehand";
+import "../../lib/diaryBrushEngine.js";
 import { useDashboardData } from "../../context/DashboardDataContext";
 import { DiaryImageEditor } from "./DiaryImageEditor";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
@@ -101,6 +104,10 @@ type Piece = {
   opacity?: number;
   cap?: "round" | "butt";
   pressureSensitive?: boolean;
+  borderColor?: string;
+  fillColor?: string | null;
+  borderWidth?: number;
+  seed?: number;
   locked?: boolean;
   favorite?: boolean;
   targetId?: string;
@@ -136,6 +143,36 @@ const makeSmoothCenterlinePath = (points: number[][]) => {
   return commands.join(" ");
 };
 
+/* 형광펜(자유선) 전용 선 경로.
+   - 쓰는 곳: 그리는 중 미리보기(paintLiveInkTo, Path2D 로 한 번에 다시 그림)와 저장된 획(SVG <path>) 둘 다.
+     두 곳이 같은 경로를 써야 손을 뗄 때 모양이 바뀌지 않는다.
+   - 끝 모양이 네모(cap = "butt")일 때 끝 방향은 마지막 아주 짧은 구간의 방향을 따른다.
+     손가락 떨림으로 마지막 1~2px 이 옆으로 꺾이면 네모 끝이 비뚤어진 평행사변형이 됐다
+     ("네모난 거 이상해" 피드백). 그래서 시작·끝에서 선 굵기 절반 안쪽에 있는 점은 빼고,
+     끝 방향을 충분히 긴 구간으로 정한다.
+   - makeSmoothCenterlinePath 는 마지막에 길이 0인 곡선(Q last last last)을 붙여 끝 방향이 불안정해서
+     형광펜에는 쓰지 않고, 마지막은 직선(L)으로 끝낸다. */
+const makeHighlighterPath = (points: number[][], strokeWidth: number) => {
+  if (!points.length) return "";
+  if (points.length === 1) return `M ${points[0][0]} ${points[0][1]} L ${points[0][0] + 0.01} ${points[0][1]}`;
+  const first = points[0];
+  const last = points[points.length - 1];
+  const settle = strokeWidth * 0.5;
+  const inner = points.slice(1, -1).filter((point) =>
+    Math.hypot(point[0] - first[0], point[1] - first[1]) > settle &&
+    Math.hypot(point[0] - last[0], point[1] - last[1]) > settle);
+  const kept = [first, ...inner, last];
+  if (kept.length === 2) return `M ${first[0]} ${first[1]} L ${last[0]} ${last[1]}`;
+  const commands = [`M ${first[0]} ${first[1]}`];
+  for (let index = 1; index < kept.length - 1; index += 1) {
+    const point = kept[index];
+    const next = kept[index + 1];
+    const end = index === kept.length - 2 ? next : [(point[0] + next[0]) / 2, (point[1] + next[1]) / 2];
+    commands.push(`Q ${point[0]} ${point[1]} ${end[0]} ${end[1]}`);
+  }
+  return commands.join(" ");
+};
+
 type Page = {
   pieces: Piece[];
   layers?: DiaryLayer[];
@@ -165,9 +202,106 @@ const PAPER_WIDTH = 900;
 const GRID_COLUMNS = 8;
 const GRID_CELL = PAPER_WIDTH / GRID_COLUMNS;
 const DEFAULT_LAYER_ID = "layer-1";
+type BrushEngineStroke = {
+  type: "cloud" | "fluffy" | "puffy" | "outline" | "pencil" | "crayon" | "watercolor" | "eraser";
+  points: { x: number; y: number; p: number }[];
+  size: number;
+  borderWidth: number;
+  borderColor: string;
+  fillColor: string | null;
+  color: string;
+  usePressure: boolean;
+  innerShade: boolean;
+  seed: number;
+  density: number;
+};
+type BrushEngineWindow = Window & {
+  Brushes?: { renderStroke: (context: CanvasRenderingContext2D, stroke: BrushEngineStroke) => void };
+};
+const customBrushImageCache = new WeakMap<number[][], Map<string, string>>();
+const customBrushType = (style: string): BrushEngineStroke["type"] | null => {
+  if (style === "fluff" || style === "cloud") return "cloud";
+  if (style === "fluffy" || style === "puffy" || style === "outline" || style === "3dbrush") return style === "3dbrush" ? "outline" : style;
+  if (style === "pencil" || style === "crayon" || style === "watercolor") return style;
+  return null;
+};
+const makeBrushEngineStroke = (piece: Piece): BrushEngineStroke | null => {
+  const type = customBrushType(piece.style);
+  if (!type) return null;
+  const seed = piece.seed ?? Array.from(piece.id).reduce((value, character) => (value * 31 + character.charCodeAt(0)) >>> 0, 7);
+  return {
+    type,
+    points: (piece.points ?? []).map(([x, y, p]) => ({ x, y, p: p ?? 0.5 })),
+    size: piece.size,
+    borderWidth: piece.borderWidth ?? (type === "cloud" ? 5 : type === "outline" ? 4.5 : 0),
+    borderColor: piece.borderColor ?? (
+      type === "cloud" ? "#f5a9c9"
+        : type === "fluffy" ? "#141414"
+          : type === "puffy" ? "#86d3f5"
+            : type === "outline" ? "#1b1b1f"
+              : piece.color
+    ),
+    fillColor: piece.fillColor === undefined ? (
+      type === "outline" ? "#a987c4"
+        : type === "cloud" || type === "fluffy" || type === "puffy" ? "#ffffff"
+          : null
+    ) : piece.fillColor,
+    color: piece.color,
+    usePressure: !!piece.pressureSensitive,
+    innerShade: false,
+    seed,
+    density: type === "pencil" || type === "crayon" ? 0.95 : type === "watercolor" ? 0.6 : 0.8,
+  };
+};
+const applyBrushOpacity = (context: CanvasRenderingContext2D, opacity: number) => {
+  if (opacity >= 1) return;
+  context.save();
+  context.setTransform(1, 0, 0, 1, 0, 0);
+  context.globalCompositeOperation = "destination-in";
+  context.globalAlpha = opacity;
+  context.fillStyle = "#fff";
+  context.fillRect(0, 0, context.canvas.width, context.canvas.height);
+  context.restore();
+};
+const drawBrushEngineStroke = (context: CanvasRenderingContext2D, piece: Piece) => {
+  const stroke = makeBrushEngineStroke(piece);
+  const renderer = (window as BrushEngineWindow).Brushes?.renderStroke;
+  if (!stroke || !renderer || !stroke.points.length) return false;
+  renderer(context, stroke);
+  applyBrushOpacity(context, piece.opacity ?? 1);
+  return true;
+};
+const brushEngineImage = (piece: Piece, renderScale: number) => {
+  const points = piece.points ?? [];
+  const type = customBrushType(piece.style);
+  if (!type || !points.length || renderScale <= 0) return null;
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, 3);
+  const key = [type, piece.color, piece.size, piece.opacity ?? 1, !!piece.pressureSensitive, piece.borderColor, piece.fillColor, piece.borderWidth, piece.seed, renderScale, pixelRatio].join(":");
+  let byStyle = customBrushImageCache.get(points);
+  const cached = byStyle?.get(key);
+  if (cached) return cached;
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.ceil(piece.w * renderScale * pixelRatio));
+  canvas.height = Math.max(1, Math.ceil(piece.h * renderScale * pixelRatio));
+  const context = canvas.getContext("2d");
+  if (!context) return null;
+  context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  const screenPiece = {
+    ...piece,
+    points: points.map(([x, y, pressure]) => [x * renderScale, y * renderScale, pressure]),
+  };
+  if (!drawBrushEngineStroke(context, screenPiece)) return null;
+  const image = canvas.toDataURL("image/png");
+  if (!byStyle) {
+    byStyle = new Map();
+    customBrushImageCache.set(points, byStyle);
+  }
+  byStyle.set(key, image);
+  return image;
+};
 const makeDefaultLayer = (): DiaryLayer => ({
   id: DEFAULT_LAYER_ID,
-  name: "레이어 1",
+  name: "Layer 1",
   visible: true,
   locked: false,
 });
@@ -183,33 +317,112 @@ const dailyPageDates = (book: Book, date: string) =>
     });
 const uid = () => crypto.randomUUID();
 const labels: Record<Kind, string> = {
-  checklist: "할 일 / 체크리스트",
-  habit: "습관",
+  checklist: "To-do / checklist",
+  habit: "Habit",
   video: "YouTube",
-  schedule: "일정",
-  dday: "디데이",
-  study: "10분 공부",
-  text: "글",
-  photo: "사진",
-  music: "음악",
-  weather: "날씨",
-  date: "날짜",
-  rating: "별점",
-  mood: "기분",
-  place: "장소",
-  deco: "장식",
-  clock: "시간",
-  ink: "손그림",
+  schedule: "Event",
+  dday: "D-day",
+  study: "10-min study",
+  text: "Text",
+  photo: "Photo",
+  music: "Music",
+  weather: "Weather",
+  date: "Date",
+  rating: "Rating",
+  mood: "Mood",
+  place: "Place",
+  deco: "Decoration",
+  clock: "Time",
+  ink: "Drawing",
 };
 const defaultSwatches = [
-  "#27292f",
-  "#ec768f",
-  "#e6ad49",
-  "#72a591",
-  "#729fc9",
-  "#9c88ba",
-  "#ffffff",
+  "#262626", "#ffffff", "#f5a9c9", "#ef7aa3", "#e8463a", "#f6a15b", "#f3d36b", "#e8dcc8",
+  "#a0613f", "#6fb095", "#7bb6e8", "#5b9be0", "#4a3fc4", "#a987c4", "#a79db0",
 ];
+const initialBrushSizes: Record<string, number> = {
+  pen: 4,
+  pencil: 10,
+  highlighter: 20,
+  straight: 20,
+  crayon: 30,
+  watercolor: 36,
+  pastel: 20,
+  fluff: 40,
+  fluffy: 40,
+  puffy: 24,
+  outline: 22,
+  "3dbrush": 22,
+};
+/* 붓마다 처음 색. 전부 위 색 칩 줄(defaultSwatches)에 있는 색만 쓴다.
+   색 칩 줄은 모든 붓이 같이 쓰고, 칩 강조는 "지금 붓 색과 같은 칩"이라
+   기본 색이 칩 줄에 없으면 아무 칩도 강조되지 않았다(펜 기본 #27292f 등).
+   예전 기본값을 이미 저장한 기기는 아래 migrateDiaryBrushColorsToSwatches 가 한 번 바꿔 준다. */
+const initialBrushColors: Record<string, string> = {
+  pen: "#262626",
+  pencil: "#262626",
+  highlighter: "#262626",
+  straight: "#262626",
+  crayon: "#ef7aa3",
+  watercolor: "#e8463a",
+  pastel: "#ef7aa3",
+  fluff: "#f5a9c9",
+  fluffy: "#262626",
+  puffy: "#7bb6e8",
+  outline: "#262626",
+  "3dbrush": "#262626",
+};
+type CustomBrushConfig = { borderColor: string; fillColor: string; fillTransparent: boolean; borderWidth: number };
+type CustomBrushStyle = "fluff" | "fluffy" | "puffy" | "outline";
+const initialCustomBrushSettings: Record<CustomBrushStyle, CustomBrushConfig> = {
+  fluff: { borderColor: "#f5a9c9", fillColor: "#ffffff", fillTransparent: false, borderWidth: 5 },
+  fluffy: { borderColor: "#262626", fillColor: "#ffffff", fillTransparent: false, borderWidth: 0 },
+  puffy: { borderColor: "#7bb6e8", fillColor: "#ffffff", fillTransparent: false, borderWidth: 0 },
+  outline: { borderColor: "#262626", fillColor: "#a987c4", fillTransparent: false, borderWidth: 4.5 },
+};
+/* 예전 기본 붓 색 → 색 칩 줄에 있는 가장 가까운 색 (한 번만 실행)
+   - 대상: 사용자가 직접 고른 적 없이 "예전 기본값 그대로" 저장된 값만. 직접 고른 색은 건드리지 않는다.
+   - 저장 위치: glassday.diary.brush.color.v1(지금 색), .colors.v1(붓별 색), .custom.v1(특수 붓 테두리색)
+   - 끝나면 glassday.diary.brush.swatch-migrated.v1 을 남겨 다시 돌지 않는다.
+   - 컴포넌트가 저장값을 읽기 전에 돌도록 모듈을 불러올 때 실행한다. */
+const LEGACY_BRUSH_COLOR_MAP: Record<string, string> = {
+  "#27292f": "#262626",
+  "#141414": "#262626",
+  "#1b1b1f": "#262626",
+  "#86d3f5": "#7bb6e8",
+};
+const migrateDiaryBrushColorsToSwatches = () => {
+  if (typeof window === "undefined") return;
+  const doneKey = "glassday.diary.brush.swatch-migrated.v1";
+  try {
+    const storage = window.localStorage;
+    if (storage.getItem(doneKey)) return;
+    const mapColor = (value: unknown) =>
+      typeof value === "string" ? LEGACY_BRUSH_COLOR_MAP[value.toLowerCase()] ?? value : value;
+    const current = storage.getItem("glassday.diary.brush.color.v1");
+    if (current) storage.setItem("glassday.diary.brush.color.v1", JSON.stringify(mapColor(JSON.parse(current))));
+    const perBrush = storage.getItem("glassday.diary.brush.colors.v1");
+    if (perBrush) {
+      const parsed = JSON.parse(perBrush) as Record<string, string>;
+      storage.setItem(
+        "glassday.diary.brush.colors.v1",
+        JSON.stringify(Object.fromEntries(Object.entries(parsed).map(([key, value]) => [key, mapColor(value)]))),
+      );
+    }
+    const custom = storage.getItem("glassday.diary.brush.custom.v1");
+    if (custom) {
+      const parsed = JSON.parse(custom) as Record<string, CustomBrushConfig>;
+      storage.setItem(
+        "glassday.diary.brush.custom.v1",
+        JSON.stringify(Object.fromEntries(Object.entries(parsed).map(([key, value]) => [key, { ...value, borderColor: mapColor(value?.borderColor) }]))),
+      );
+    }
+    storage.setItem(doneKey, "1");
+  } catch {
+    // 저장값이 깨져 있으면 바꾸지 않고 넘어간다(그 값은 useLocalStorage 가 기본값으로 대신 읽는다).
+  }
+};
+migrateDiaryBrushColorsToSwatches();
+
 const hexToHsv = (hex: string) => {
   const value = hex.replace("#", "");
   const r = parseInt(value.slice(0, 2), 16) / 255;
@@ -289,7 +502,7 @@ const defaults: Partial<Record<Kind, Partial<Piece>>> = {
     style: "light",
   },
   clock: {
-    text: new Date().toLocaleTimeString("ko-KR", {
+    text: new Date().toLocaleTimeString("en-US", {
       hour: "2-digit",
       minute: "2-digit",
     }),
@@ -383,7 +596,7 @@ function createPiece(
     ...defaults[kind],
     ...(kind === "clock"
       ? {
-          text: new Date().toLocaleTimeString("ko-KR", {
+          text: new Date().toLocaleTimeString("en-US", {
             hour: "2-digit",
             minute: "2-digit",
           }),
@@ -456,10 +669,19 @@ export const DiaryWorkspace = () => {
   const [handwritingTarget, setHandwritingTarget] = useState<string | null>(null);
   const [arrangeMode, setArrangeMode] = useState(false);
   const [tray, setTray] = useState(false);
-  const [color, setColor] = useState("#27292f");
-  const [swatches, setSwatches] = useState<string[]>(() => {
+  const { value: color, setValue: setColor } = useLocalStorage("glassday.diary.brush.color.v1", "#262626");
+  const { value: brushColors, setValue: setBrushColors } = useLocalStorage<Record<string, string>>(
+    "glassday.diary.brush.colors.v1",
+    initialBrushColors,
+  );
+  const [paletteFallback] = useState<string[]>(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem("glassday.diary.quick-colors.v1") || "null");
+      if (typeof window === "undefined") return defaultSwatches;
+      const saved = JSON.parse(
+        localStorage.getItem("glassday.diary.brush.palette.v1") ||
+        localStorage.getItem("glassday.diary.quick-colors.v1") ||
+        "null",
+      );
       return Array.isArray(saved) && saved.length === defaultSwatches.length && saved.every((value) => /^#[\da-f]{6}$/i.test(value))
         ? saved
         : defaultSwatches;
@@ -467,18 +689,60 @@ export const DiaryWorkspace = () => {
       return defaultSwatches;
     }
   });
-  const [paletteOpen, setPaletteOpen] = useState(false);
-  const [pickerTarget, setPickerTarget] = useState<"current" | number | null>(null);
+  const { value: swatches, setValue: setSwatches } = useLocalStorage<string[]>(
+    "glassday.diary.brush.palette.v1",
+    paletteFallback,
+  );
+  const { value: selectedSwatchIndex, setValue: setSelectedSwatchIndex } = useLocalStorage(
+    "glassday.diary.brush.palette-index.v1",
+    0,
+  );
+  const [pickerTarget, setPickerTarget] = useState<"current" | "border" | "fill" | number | null>(null);
+  const [pickerBrushStyle, setPickerBrushStyle] = useState<CustomBrushStyle>("fluff");
   const [colorDraft, setColorDraft] = useState(color);
-  const [brush, setBrush] = useState(4);
+  const [colorBeforeEdit, setColorBeforeEdit] = useState(color);
+  /* 붓 크기 = 크기 동그라미 3개(작게·중간·크게) 중 고른 칸의 값.
+     - 동그라미를 누른 상태에서 크기 막대를 움직이면 그 동그라미 값 자체가 바뀌고 저장된다
+       (예: 가운데 칸을 70px 로 바꾸면 다시 바꾸기 전까지 가운데 칸 = 70px).
+     - 펜·연필·형광펜·크레용·특수 붓 어느 것으로 바꿔도 같은 3칸·같은 선택을 쓴다.
+       예전엔 붓 종류마다 크기를 따로 저장(glassday.diary.brush.sizes.v1)해서 붓을 바꾸면 크기가 튀었다
+       ("붓 크기는 안 바뀌는 거지" 피드백). 그 키는 이제 읽지 않는다.
+     - 저장: glassday.diary.brush.size-presets.v1(3칸 값), .size-preset-index.v1(고른 칸).
+     - 동그라미 그림 크기는 아래 sizePresetDot 으로 값에 비례해 커진다. */
+  const { value: sizePresets, setValue: setSizePresets } = useLocalStorage<number[]>(
+    "glassday.diary.brush.size-presets.v1",
+    [4, 16, 48],
+  );
+  const { value: sizePresetIndex, setValue: setSizePresetIndex } = useLocalStorage<number>(
+    "glassday.diary.brush.size-preset-index.v1",
+    0,
+  );
+  const brush = sizePresets[sizePresetIndex] ?? sizePresets[0] ?? initialBrushSizes.pen;
+  /* 지우개 크기는 붓 크기와 따로 저장한다. 같이 쓰면 지우개 크기를 바꿀 때 붓 동그라미 값까지 바뀐다.
+     단위는 종이 좌표(종이 폭 900). 휴대폰에서 종이가 약 370px 로 보여서 60 ≈ 화면 25px.
+     예전 기본값 24(화면 약 10px)는 지우개 결과를 미리보기와 같은 폭으로 맞춘 뒤 너무 가늘어서
+     v2 키로 기본값을 60 으로 다시 시작한다. */
+  const { value: eraserSize, setValue: setEraserSize } = useLocalStorage<number>(
+    "glassday.diary.eraser.size.v2",
+    60,
+  );
+  const { value: brushSettings, setValue: setBrushSettings } = useLocalStorage(
+    "glassday.diary.brush.custom.v1",
+    initialCustomBrushSettings,
+  );
   const [history, setHistory] = useState<DiarySnapshot[]>([]);
   const [future, setFuture] = useState<DiarySnapshot[]>([]);
   const [error, setError] = useState("");
   const [uploading, setUploading] = useState(false);
   const paperRef = useRef<HTMLDivElement>(null);
+  const [paperWidth, setPaperWidth] = useState(0);
   const liveInkRef = useRef<HTMLCanvasElement>(null);
   const liveInkPoint = useRef<[number, number] | null>(null);
   const liveInkRawPoint = useRef<[number, number] | null>(null);
+  /* 형광펜 미리보기용 점 목록(종이 절대 좌표). 형광펜은 반투명이라 구간마다 따로 칠하면
+     구간 끝이 겹친 곳마다 색이 진해져 얼룩·네모 자국이 생겼다. 그래서 점을 모아 두고
+     움직일 때마다 캔버스를 지우고 획 전체를 한 번에 다시 칠한다 (paintLiveInkTo). */
+  const liveHighlightPoints = useRef<number[][]>([]);
   const fileRef = useRef<HTMLInputElement>(null);
   const imageTarget = useRef<string | null>(null);
   const [zoom, setZoom] = useState(100);
@@ -488,7 +752,7 @@ export const DiaryWorkspace = () => {
   const [calendarOpen, setCalendarOpen] = useState(true);
   const { value: toolDock, setValue: setToolDock } = useLocalStorage<ToolDock>(
     "glassday.diary.tool-dock.v1",
-    "top",
+    "bottom",
   );
   const [toolMounts, setToolMounts] = useState<Record<ToolDock, HTMLDivElement | null>>({
     top: null,
@@ -498,12 +762,45 @@ export const DiaryWorkspace = () => {
   });
   const [toolSidePosition, setToolSidePosition] = useState<{ left: number; top: number } | null>(null);
   const studioRef = useRef<HTMLDivElement>(null);
-  const toolDragPointer = useRef<number | null>(null);
-  const [brushType, setBrushType] = useState("pen");
-  const [pressure, setPressure] = useState(true);
-  const [opacity, setOpacity] = useState(1);
-  const [cap, setCap] = useState<"round" | "butt">("round");
-  const [eraserMode, setEraserMode] = useState("area");
+  const toolDragPointer = useRef<{ pointerId: number; startX: number; startY: number; moved: boolean } | null>(null);
+  const { value: brushType, setValue: setBrushType } = useLocalStorage("glassday.diary.brush.type.v1", "pen");
+  useEffect(() => {
+    const storedColor = brushColors[brushType];
+    if (storedColor && storedColor !== color) setColor(storedColor);
+  }, [brushType, brushColors, color, setColor]);
+  const { value: pressure, setValue: setPressure } = useLocalStorage("glassday.diary.brush.pressure.v1", true);
+  const { value: opacity, setValue: setOpacity } = useLocalStorage("glassday.diary.brush.opacity.v1", 1);
+  const { value: highlighterOpacity, setValue: setHighlighterOpacity } = useLocalStorage("glassday.diary.brush.highlighter-opacity.v1", 0.35);
+  const { value: cap, setValue: setCap } = useLocalStorage<"round" | "butt">("glassday.diary.brush.cap.v1", "round");
+  const chooseBrushType = (type: string) => {
+    setBrushType(type);
+    setColor(brushColors[type] ?? color);
+  };
+  /* 크기 막대: 지금 고른 동그라미 칸의 값을 바꾼다 (모든 붓 공통). */
+  const changeBrushSize = (size: number) => {
+    setSizePresets((current) => current.map((value, index) => index === sizePresetIndex ? size : value));
+  };
+  const updateCustomBrushSettings = (style: CustomBrushStyle, patch: Partial<CustomBrushConfig>) => {
+    setBrushSettings((current) => ({ ...current, [style]: { ...current[style], ...patch } }));
+  };
+  const setActiveBrushColor = (nextColor: string) => {
+    setColor(nextColor);
+    setBrushColors((current) => ({ ...current, [brushType]: nextColor }));
+    if (["fluff", "fluffy", "outline"].includes(brushType)) {
+      updateCustomBrushSettings(brushType as CustomBrushStyle, { borderColor: nextColor });
+    }
+  };
+  const activeCustomBrushStyle: CustomBrushStyle = brushType === "outline" || brushType === "fluffy" || brushType === "puffy" ? brushType : "fluff";
+  const activeCustomBrushSettings = brushSettings[activeCustomBrushStyle];
+  const openBrushColorPicker = (target: "border" | "fill") => {
+    const settings = brushSettings[activeCustomBrushStyle];
+    const selectedColor = target === "border" ? settings.borderColor : settings.fillColor;
+    setPickerBrushStyle(activeCustomBrushStyle);
+    setColorBeforeEdit(selectedColor);
+    setColorDraft(selectedColor);
+    setPickerTarget(target);
+  };
+  const { value: eraserMode, setValue: setEraserMode } = useLocalStorage("glassday.diary.brush.eraser-mode.v1", "area");
   const { value: stickers, setValue: setStickers } = useLocalStorage<Piece[]>(
     "glassday.diary.stickers.v1",
     [],
@@ -518,10 +815,10 @@ export const DiaryWorkspace = () => {
     try {
       return Object.keys(book).length &&
         localStorage.getItem("glassday.diary.pages.v2") !== JSON.stringify(book)
-        ? "저장 공간이 부족해 이번 변경을 저장하지 못했어요. 사진 수를 줄이거나 브라우저 저장 공간을 확보해 주세요."
+        ? "Not enough storage to save this change. Remove some photos or free up browser storage."
         : "";
     } catch {
-      return "저장 공간을 사용할 수 없어 변경 내용을 저장하지 못했어요.";
+      return "Storage is unavailable, so your changes weren't saved.";
     }
   })();
   const gesture = useRef<{
@@ -535,7 +832,10 @@ export const DiaryWorkspace = () => {
   } | null>(null);
   const pinchStart = useRef<{ distance: number; zoom: number } | null>(null);
   const multiTouchActive = useRef(false);
-  const areaEraseSession = useRef<{ id: string; before: Page; current: Page; points: number[][]; last: number[]; didErase: boolean } | null>(null);
+  const areaEraseSession = useRef<{ id: string; before: Page; current: Page; points: number[][]; last: number[]; didErase: boolean; touched: Set<string>; previewColor: string } | null>(null);
+  /* 획 점 배열 → 사각 범위 [minX, minY, maxX, maxY] 캐시 (영역 지우개 빠른 건너뛰기용, updateAreaErase).
+     점 배열이 바뀌면 새 배열이라 자동으로 다시 계산되고, 안 쓰는 배열은 WeakMap 이라 저절로 사라진다. */
+  const strokeBounds = useRef(new WeakMap<number[][], number[]>());
   const piecePress = useRef<{
     timer: number;
     pointerId: number;
@@ -564,6 +864,15 @@ export const DiaryWorkspace = () => {
         ? `week:${weekDates[0]}`
         : `month:${month}`;
   const page = draftPage ?? book[currentPageKey] ?? blank();
+  useEffect(() => {
+    const paper = paperRef.current;
+    if (!paper) return;
+    const measure = () => setPaperWidth(paper.getBoundingClientRect().width);
+    const observer = new ResizeObserver(measure);
+    observer.observe(paper);
+    measure();
+    return () => observer.disconnect();
+  }, [currentPageKey, zoom, page.height]);
   const pageLayers = page.layers?.length ? page.layers : [makeDefaultLayer()];
   const activeLayer = pageLayers.find((layer) => layer.id === activeLayerId) ?? pageLayers[pageLayers.length - 1];
   const habitById = new Map(habitRecords.map((habit) => [habit.id, habit]));
@@ -680,7 +989,7 @@ export const DiaryWorkspace = () => {
   const addDiaryLayer = () => {
     const layer = {
       id: uid(),
-      name: `레이어 ${pageLayers.length + 1}`,
+      name: `Layer ${pageLayers.length + 1}`,
       visible: true,
       locked: false,
     };
@@ -865,8 +1174,10 @@ export const DiaryWorkspace = () => {
     [],
   );
   useEffect(() => {
-    localStorage.setItem("glassday.diary.quick-colors.v1", JSON.stringify(swatches));
-  }, [swatches]);
+    const currentPalette = localStorage.getItem("glassday.diary.brush.palette.v1");
+    const legacyPalette = localStorage.getItem("glassday.diary.quick-colors.v1");
+    if (currentPalette === null && legacyPalette !== null) setSwatches(paletteFallback);
+  }, [paletteFallback, setSwatches]);
   const point = (event: ReactPointerEvent) => {
     const bounds = paperRef.current!.getBoundingClientRect();
     const scale = Math.min(1, PAPER_WIDTH / page.height);
@@ -876,7 +1187,23 @@ export const DiaryWorkspace = () => {
       y: ((event.clientY - bounds.top) * page.height) / bounds.height,
     };
   };
+  /* 미리보기 캔버스 전체 지우기.
+     캔버스에는 종이 좌표 → 화면 픽셀 변환(setTransform, 보통 1보다 작은 배율)이 걸려 있어서
+     clearRect(0, 0, canvas.width, canvas.height) 를 그대로 부르면 왼쪽 위 일부만 지워졌다.
+     그래서 종이 오른쪽·아래쪽에서 끝난 획은 손을 뗀 뒤에도 미리보기 조각이 남아
+     저장된 획 위에 진한 자국(형광펜 끝의 짙은 쐐기)으로 겹쳐 보였다.
+     변환을 잠시 기본값으로 돌려 캔버스 픽셀 전체를 지운다. */
+  const clearLiveInk = () => {
+    const canvas = liveInkRef.current;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context) return;
+    context.save();
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.restore();
+  };
   const paintLiveInkTo = (piece: Piece, x: number, y: number, force: number) => {
+    if (customBrushType(piece.style)) return;
     const canvas = liveInkRef.current;
     const previous = liveInkPoint.current;
     if (!canvas || !previous) return;
@@ -903,11 +1230,20 @@ export const DiaryWorkspace = () => {
     const control = liveInkRawPoint.current ?? previous;
     const midX = (control[0] + x) / 2;
     const midY = (control[1] + y) / 2;
-    if (piece.style === "straight") {
+    if (piece.style === "straight" || piece.style === "highlighter") {
       context.save();
       context.setTransform(1, 0, 0, 1, 0, 0);
       context.clearRect(0, 0, canvas.width, canvas.height);
       context.restore();
+    }
+    if (piece.style === "highlighter") {
+      /* 자유 형광펜: 획 전체를 한 경로로 한 번에 칠한다 (저장 후 SVG 와 같은 makeHighlighterPath). */
+      liveHighlightPoints.current.push([x, y]);
+      context.stroke(new Path2D(makeHighlighterPath(liveHighlightPoints.current, context.lineWidth)));
+      context.globalAlpha = 1;
+      liveInkPoint.current = [x, y];
+      liveInkRawPoint.current = [x, y];
+      return;
     }
     context.beginPath();
     context.moveTo(previous[0], previous[1]);
@@ -919,28 +1255,65 @@ export const DiaryWorkspace = () => {
     if (piece.style !== "straight") liveInkPoint.current = [midX, midY];
     liveInkRawPoint.current = [x, y];
   };
-  const updateToolSidePosition = () => {
-    if (!studioRef.current || !paperRef.current) return;
-    const studioBounds = studioRef.current.getBoundingClientRect();
-    const paperBounds = paperRef.current.getBoundingClientRect();
+  const paintLiveBrushEngine = (piece: Piece) => {
+    const canvas = liveInkRef.current;
+    const context = canvas?.getContext("2d", { alpha: true });
+    if (!canvas || !context) return;
+    context.save();
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.restore();
+    const paperBounds = paperRef.current?.getBoundingClientRect();
+    const renderScale = (paperWidth || paperBounds?.width || PAPER_WIDTH) / PAPER_WIDTH * Math.min(1, PAPER_WIDTH / page.height);
+    const canvasBounds = canvas.getBoundingClientRect();
+    const pixelRatio = canvasBounds.width > 0 ? canvas.width / canvasBounds.width : 1;
+    const sourcePoints = piece.targetId
+      ? (piece.points ?? []).map(([x, y, p]) => [x + piece.x, y + piece.y, p])
+      : piece.points ?? [];
+    const livePiece = {
+      ...piece,
+      points: sourcePoints.map(([x, y, p]) => [x * renderScale, y * renderScale, p]),
+    };
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    drawBrushEngineStroke(context, livePiece);
+  };
+  const updateToolSidePosition = (dock: ToolDock = toolDock) => {
+    const studio = studioRef.current;
+    if (!studio || (dock !== "left" && dock !== "right")) return;
+    const studioBounds = studio.getBoundingClientRect();
+    const paperBounds = paperRef.current?.getBoundingClientRect();
+    const paperVisible = !!paperBounds && paperBounds.width > 0;
     setToolSidePosition({
-      left: toolDock === "left"
-        ? Math.max(0, paperBounds.left - studioBounds.left - 100)
-        : paperBounds.right - studioBounds.left + 12,
-      top: Math.max(0, paperBounds.top - studioBounds.top + 8),
+      left: dock === "left"
+        ? Math.max(8, paperVisible ? paperBounds!.left - studioBounds.left - 100 : 8)
+        : paperVisible ? paperBounds!.right - studioBounds.left + 8 : studioBounds.width - 104,
+      top: paperVisible ? Math.max(8, paperBounds!.top - studioBounds.top + 8) : 24,
     });
   };
   const startToolDockDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (event.button !== 0) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
     event.preventDefault();
-    toolDragPointer.current = event.pointerId;
+    toolDragPointer.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      moved: false,
+    };
     event.currentTarget.setPointerCapture(event.pointerId);
   };
+  const moveToolDockDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    const drag = toolDragPointer.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) >= 8) {
+      drag.moved = true;
+    }
+  };
   const finishToolDockDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (toolDragPointer.current !== event.pointerId || !studioRef.current || !paperRef.current) return;
+    const drag = toolDragPointer.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
     toolDragPointer.current = null;
+    if (!drag.moved || !studioRef.current) return;
     const studioBounds = studioRef.current.getBoundingClientRect();
-    const paperBounds = paperRef.current.getBoundingClientRect();
     const distances: Array<{ dock: ToolDock; distance: number }> = [
       { dock: "left", distance: Math.abs(event.clientX - studioBounds.left) },
       { dock: "right", distance: Math.abs(studioBounds.right - event.clientX) },
@@ -948,42 +1321,17 @@ export const DiaryWorkspace = () => {
       { dock: "bottom", distance: Math.abs(studioBounds.bottom - event.clientY) },
     ];
     distances.sort((a, b) => a.distance - b.distance);
-    const nearest = distances[0].dock;
-    const leftSpace = paperBounds.left - studioBounds.left;
-    const rightSpace = studioBounds.right - paperBounds.right;
-    const nextDock = nearest === "left" && leftSpace >= 112
-      ? "left"
-      : nearest === "right" && rightSpace >= 112
-        ? "right"
-        : nearest === "bottom"
-          ? "bottom"
-          : "top";
+    const nextDock = distances[0].dock;
     setToolDock(nextDock);
     if (nextDock === "left" || nextDock === "right") {
-      setToolSidePosition({
-        left: nextDock === "left"
-          ? Math.max(0, paperBounds.left - studioBounds.left - 100)
-          : paperBounds.right - studioBounds.left + 12,
-        top: Math.max(0, paperBounds.top - studioBounds.top + 8),
-      });
+      updateToolSidePosition(nextDock);
+    } else {
+      setToolSidePosition(null);
     }
   };
   useEffect(() => {
     if (toolDock !== "left" && toolDock !== "right") return;
-    const reposition = () => {
-      if (!studioRef.current || !paperRef.current) return;
-      const studioBounds = studioRef.current.getBoundingClientRect();
-      const paperBounds = paperRef.current.getBoundingClientRect();
-      const gap = toolDock === "left"
-        ? paperBounds.left - studioBounds.left
-        : studioBounds.right - paperBounds.right;
-      if (gap < 112) {
-        setToolDock("top");
-        setToolSidePosition(null);
-      } else {
-        updateToolSidePosition();
-      }
-    };
+    const reposition = () => updateToolSidePosition(toolDock);
     reposition();
     window.addEventListener("resize", reposition);
     return () => window.removeEventListener("resize", reposition);
@@ -1018,42 +1366,128 @@ export const DiaryWorkspace = () => {
         (Math.abs(o3) < 0.001 && distanceToSegment(a, c, d) < 0.001) ||
         (Math.abs(o4) < 0.001 && distanceToSegment(b, c, d) < 0.001);
     };
-    const nextPage: Page = {
-      ...session.current,
-      pieces: session.current.pieces.map((piece) => {
-        if (
-          piece.kind !== "ink" || piece.locked ||
-          pageLayers.find((layer) => layer.id === (piece.layerId ?? DEFAULT_LAYER_ID))?.locked ||
-          (eraserMode === "highlight" && !["highlighter", "straight"].includes(piece.style))
-        ) return piece;
-        const originX = piece.targetId ? piece.x : 0;
-        const originY = piece.targetId ? piece.y : 0;
-        const localPath = session.points.map(([x, y]) => [x - originX, y - originY]);
-        const radius = brush + piece.size * 0.5;
+    /* 영역 지우개 계산 (손가락이 움직일 때마다 실행)
+       예전 방식: 매번 "지금까지 문지른 경로 전체" × "모든 획의 모든 점"을 비교했다.
+       오래 문지를수록 계산이 제곱으로 늘어 휴대폰이 멈추거나 페이지가 죽었다 ("지우개 자꾸 에러" 피드백).
+       지금 방식:
+       1) 새로 추가된 마지막 구간(직전 점 → 지금 점)만 각 획과 비교한다. 이미 닿은 획은 session.touched 에 기억.
+       2) 획마다 사각 범위(bbox)를 먼저 보고, 지우개 구간이 범위 밖이면 점 비교를 건너뛴다.
+       3) 이미 닿은 획은 비교 없이 지운 경로(마스크)만 늘려 준다.
+       지운 모양 자체(획별 erasures 마스크, 아래 SVG <mask>)는 예전과 같다. */
+    const lastIndex = session.points.length - 1;
+    const segmentStart = session.points[Math.max(0, lastIndex - 1)];
+    const segmentEnd = session.points[lastIndex];
+    let changed = false;
+    const nextPieces = session.current.pieces.map((piece) => {
+      if (
+        piece.kind !== "ink" || piece.locked ||
+        pageLayers.find((layer) => layer.id === (piece.layerId ?? DEFAULT_LAYER_ID))?.locked ||
+        (eraserMode === "highlight" && !["highlighter", "straight"].includes(piece.style))
+      ) return piece;
+      const originX = piece.targetId ? piece.x : 0;
+      const originY = piece.targetId ? piece.y : 0;
+      const radius = eraserSize / 2 + piece.size * 0.5;
+      const alreadyTouched = session.touched.has(piece.id);
+      if (!alreadyTouched) {
         const strokePoints = piece.points ?? [];
+        if (!strokePoints.length) return piece;
+        const start = [segmentStart[0] - originX, segmentStart[1] - originY];
+        const end = [segmentEnd[0] - originX, segmentEnd[1] - originY];
+        let bounds = strokeBounds.current.get(strokePoints);
+        if (!bounds) {
+          bounds = strokePoints.reduce((box, [x, y]) => [Math.min(box[0], x), Math.min(box[1], y), Math.max(box[2], x), Math.max(box[3], y)], [Infinity, Infinity, -Infinity, -Infinity]);
+          strokeBounds.current.set(strokePoints, bounds);
+        }
+        if (
+          Math.max(start[0], end[0]) < bounds[0] - radius || Math.min(start[0], end[0]) > bounds[2] + radius ||
+          Math.max(start[1], end[1]) < bounds[1] - radius || Math.min(start[1], end[1]) > bounds[3] + radius
+        ) return piece;
         const touchesStroke = strokePoints.some((strokePoint, index) => {
           const nextStrokePoint = strokePoints[index + 1] ?? strokePoint;
-          return localPath.some((erasePoint, eraseIndex) => {
-            const nextErasePoint = localPath[eraseIndex + 1] ?? erasePoint;
-            return intersects(strokePoint, nextStrokePoint, erasePoint, nextErasePoint) || Math.min(
-              distanceToSegment(strokePoint, erasePoint, nextErasePoint),
-              distanceToSegment(nextStrokePoint, erasePoint, nextErasePoint),
-              distanceToSegment(erasePoint, strokePoint, nextStrokePoint),
-              distanceToSegment(nextErasePoint, strokePoint, nextStrokePoint),
-            ) <= radius;
-          });
+          return intersects(strokePoint, nextStrokePoint, start, end) || Math.min(
+            distanceToSegment(strokePoint, start, end),
+            distanceToSegment(nextStrokePoint, start, end),
+            distanceToSegment(start, strokePoint, nextStrokePoint),
+            distanceToSegment(end, strokePoint, nextStrokePoint),
+          ) <= radius;
         });
         if (!touchesStroke) return piece;
-        session.didErase = true;
-        const erasure = { id: session.id, points: localPath, radius };
-        return {
-          ...piece,
-          erasures: [...(piece.erasures ?? []).filter((item) => item.id !== session.id), erasure],
-        };
-      }),
-    };
-    session.current = nextPage;
-    setDraftPage(nextPage);
+        session.touched.add(piece.id);
+      }
+      changed = true;
+      const localPath = session.points.map(([x, y]) => [x - originX, y - originY]);
+      /* 실제로 지워지는 폭 = 지우개 크기 그대로 (미리보기와 같은 굵기).
+         예전엔 획 굵기 절반을 더해 지워서, 보이는 지우개보다 넓게 지워지거나 결과가 예상과 달랐다.
+         닿았는지 판정(radius)만 획 굵기를 더해 넉넉하게 본다. */
+      const erasure = { id: session.id, points: localPath, radius: eraserSize / 2 };
+      return {
+        ...piece,
+        erasures: [...(piece.erasures ?? []).filter((item) => item.id !== session.id), erasure],
+      };
+    });
+    if (!changed) return;
+    session.didErase = true;
+    /* 문지르는 동안에는 React 화면(SVG 마스크)을 다시 그리지 않고 session.current 에만 쌓는다.
+       예전엔 손가락이 움직일 때마다 지워진 모든 획의 마스크·질감 필터를 다시 그려 휴대폰이 멈췄다
+       ("지우개 모드에서 멈춤" 피드백). 화면에는 paintAreaErasePreview 가 캔버스에 미리보기만 그리고,
+       손을 떼면(end) 한 번에 페이지에 반영한다. */
+    session.current = { ...session.current, pieces: nextPieces };
+  };
+  /* 영역 지우개 미리보기: 미리보기 캔버스(liveInkRef)에 지금까지 문지른 경로를 종이 바탕색으로 칠한다.
+     굵기 = 지우개 크기(종이 좌표), 실제 마스크 폭과 같다. 손을 떼면 캔버스를 지우고 진짜 결과로 바뀐다.
+     종이 줄무늬(괘선)도 잠깐 가려지지만 손을 떼면 돌아온다. */
+  const paintAreaErasePreview = (session: NonNullable<typeof areaEraseSession.current>) => {
+    const canvas = liveInkRef.current;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context) return;
+    context.save();
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.restore();
+    context.strokeStyle = session.previewColor;
+    context.fillStyle = session.previewColor;
+    context.globalAlpha = 1;
+    context.lineCap = "round";
+    context.lineJoin = "round";
+    context.lineWidth = eraserSize;
+    const [first, ...rest] = session.points;
+    context.beginPath();
+    if (!rest.length) {
+      context.arc(first[0], first[1], eraserSize / 2, 0, Math.PI * 2);
+      context.fill();
+      return;
+    }
+    context.moveTo(first[0], first[1]);
+    rest.forEach(([x, y]) => context.lineTo(x, y));
+    context.stroke();
+  };
+  /* 미리보기 캔버스를 종이 크기에 맞추고 종이 좌표 → 캔버스 픽셀 변환을 건다 (펜 그리기·영역 지우개 공용). */
+  const prepareLiveInkCanvas = () => {
+    const canvas = liveInkRef.current;
+    if (!canvas) return;
+    const bounds = canvas.getBoundingClientRect();
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(bounds.width * pixelRatio));
+    canvas.height = Math.max(1, Math.round(bounds.height * pixelRatio));
+    const context = canvas.getContext("2d", { alpha: true });
+    if (context) {
+      const scale = Math.min(1, PAPER_WIDTH / page.height);
+      const offsetX = (PAPER_WIDTH - PAPER_WIDTH * scale) / 2;
+      context.setTransform(canvas.width * scale / PAPER_WIDTH, 0, 0, canvas.height / page.height, canvas.width * offsetX / PAPER_WIDTH, 0);
+    }
+  };
+  /* 영역 지우개 안전 실행: 계산 중 예외가 나도 다이어리 화면 전체가 깨지지 않게,
+     이번 지우기만 취소하고(미리보기 원래대로) 콘솔에 경고만 남긴다. 실제 저장된 페이지는 그대로다. */
+  const runAreaErase = (session: NonNullable<typeof areaEraseSession.current>) => {
+    try {
+      updateAreaErase(session);
+      paintAreaErasePreview(session);
+    } catch (error) {
+      console.warn("Diary eraser: cancelled this erase after an error", error);
+      areaEraseSession.current = null;
+      setDraftPage(null);
+      clearLiveInk();
+    }
   };
   const startAreaErase = (event: ReactPointerEvent<HTMLDivElement>) => {
     event.preventDefault();
@@ -1065,10 +1499,13 @@ export const DiaryWorkspace = () => {
       points: [[at.x, at.y]],
       last: [at.x, at.y],
       didErase: false,
+      touched: new Set<string>(),
+      previewColor: (paperRef.current && getComputedStyle(paperRef.current).backgroundColor) || (page.dark ? "#252627" : "#ffffff"),
     };
     areaEraseSession.current = session;
-    updateAreaErase(session);
-    event.currentTarget.setPointerCapture(event.pointerId);
+    prepareLiveInkCanvas();
+    runAreaErase(session);
+    try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* Some mobile browsers do not expose pointer capture for this surface. */ }
   };
   const handlePinchStart = (event: ReactTouchEvent<HTMLDivElement>) => {
     if (event.touches.length >= 2) {
@@ -1076,10 +1513,11 @@ export const DiaryWorkspace = () => {
       if (areaEraseSession.current) {
         areaEraseSession.current = null;
         setDraftPage(null);
+        clearLiveInk();
       }
       if (gesture.current?.mode === "draw") {
         gesture.current = null;
-        liveInkRef.current?.getContext("2d")?.clearRect(0, 0, liveInkRef.current.width, liveInkRef.current.height);
+        clearLiveInk();
         liveInkPoint.current = null;
         liveInkRawPoint.current = null;
         setDraftPage(null);
@@ -1229,14 +1667,21 @@ export const DiaryWorkspace = () => {
           (eraserMode !== "highlight" ||
             ["highlighter", "straight"].includes(item.style)),
       );
+      const distanceToSegment = (point: number[], start: number[], end: number[]) => {
+        const dx = end[0] - start[0];
+        const dy = end[1] - start[1];
+        const length = dx * dx + dy * dy;
+        const t = length ? Math.max(0, Math.min(1, ((point[0] - start[0]) * dx + (point[1] - start[1]) * dy) / length)) : 0;
+        return Math.hypot(point[0] - start[0] - t * dx, point[1] - start[1] - t * dy);
+      };
       const hit = candidates.filter((item) => {
         const target = item.targetId
           ? page.pieces.find((piece) => piece.id === item.targetId)
           : undefined;
         const local = target ? [at.x - target.x, at.y - target.y] : [at.x, at.y];
-        return item.points?.some(
-          ([x, y]) => Math.hypot(x - local[0], y - local[1]) < brush * 2,
-        );
+        const points = item.points ?? [];
+        const hitRadius = eraserSize / 2 + (item.size * (item.style === "highlighter" ? 2.25 : item.style === "fluff" ? 1.8 : 1)) / 2;
+        return points.some((point, index) => distanceToSegment(local, point, points[index + 1] ?? point) <= hitRadius);
       });
       if (hit.length)
         commit({
@@ -1277,16 +1722,24 @@ export const DiaryWorkspace = () => {
       layerId: activeLayer.id,
       color,
       style: brushType,
+      ...(["fluff", "fluffy", "puffy", "outline"].includes(brushType) ? {
+        borderColor: brushType === "puffy" ? color : brushSettings[brushType as CustomBrushStyle].borderColor,
+        fillColor: brushSettings[brushType as CustomBrushStyle].fillTransparent
+          ? null
+          : brushSettings[brushType as CustomBrushStyle].fillColor,
+        borderWidth: brushSettings[brushType as CustomBrushStyle].borderWidth,
+      } : {}),
       opacity:
-        ["highlighter", "straight", "watercolor", "fluff", "3dbrush"].includes(brushType)
-          ? opacity
-          : 1,
+        ["highlighter", "straight"].includes(brushType)
+          ? highlighterOpacity
+          : ["watercolor", "fluff", "fluffy", "puffy", "outline", "3dbrush"].includes(brushType) ? opacity : 1,
       cap,
       pressureSensitive: pressure && event.pointerType === "pen",
       size: brush,
       // Keep one anchor until the pointer actually moves. Duplicated anchors
       // turn into a stamped circular dab in perfect-freehand.
       points: [[p.x, p.y, pointPressure]],
+      seed: (Math.random() * 1e9) | 0,
     };
     gesture.current = {
       mode: "draw",
@@ -1299,18 +1752,11 @@ export const DiaryWorkspace = () => {
     };
     const canvas = liveInkRef.current;
     if (canvas) {
-      const bounds = canvas.getBoundingClientRect();
-      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.round(bounds.width * pixelRatio));
-      canvas.height = Math.max(1, Math.round(bounds.height * pixelRatio));
-      const context = canvas.getContext("2d", { alpha: true });
-      if (context) {
-        const scale = Math.min(1, PAPER_WIDTH / page.height);
-        const offsetX = (PAPER_WIDTH - PAPER_WIDTH * scale) / 2;
-        context.setTransform(canvas.width * scale / PAPER_WIDTH, 0, 0, canvas.height / page.height, canvas.width * offsetX / PAPER_WIDTH, 0);
-      }
+      prepareLiveInkCanvas();
       liveInkPoint.current = [absolute.x, absolute.y];
       liveInkRawPoint.current = [absolute.x, absolute.y];
+      liveHighlightPoints.current = [[absolute.x, absolute.y]];
+      if (customBrushType(piece.style)) paintLiveBrushEngine(piece);
     }
     event.currentTarget.setPointerCapture(event.pointerId);
   };
@@ -1321,10 +1767,13 @@ export const DiaryWorkspace = () => {
       const samples = event.nativeEvent.getCoalescedEvents?.() ?? [event.nativeEvent];
       for (const sample of samples) {
         const { x, y } = point(sample as unknown as ReactPointerEvent);
-        if (Math.hypot(x - eraserSession.last[0], y - eraserSession.last[1]) < 0.5) continue;
+        /* 지우개 경로 점은 지우개 굵기의 1/6(최소 2) 이상 움직였을 때만 추가한다.
+           예전엔 0.5 단위마다 점이 쌓여 마스크·저장 데이터가 커지고 느려졌다. 둥근 끝·이음이라 모양 차이는 없다. */
+        if (Math.hypot(x - eraserSession.last[0], y - eraserSession.last[1]) < Math.max(2, eraserSize / 6)) continue;
         eraserSession.last = [x, y];
         eraserSession.points.push([x, y]);
-        updateAreaErase(eraserSession);
+        runAreaErase(eraserSession);
+        if (!areaEraseSession.current) break;
       }
       return;
     }
@@ -1360,6 +1809,7 @@ export const DiaryWorkspace = () => {
         paintLiveInkTo(g.original, x, y, samplePressure);
       }
       g.original = { ...g.original, points };
+      if (customBrushType(g.original.style)) paintLiveBrushEngine(g.original);
     } else if (g.mode === "move") {
       const moving = new Map(g.moving.map((item) => [item.id, item]));
       commit(
@@ -1410,6 +1860,7 @@ export const DiaryWorkspace = () => {
     const eraserSession = areaEraseSession.current;
     if (eraserSession) {
       areaEraseSession.current = null;
+      clearLiveInk();
       if (eraserSession.didErase) {
         setDraftPage(null);
         setBook((current) => ({ ...current, [currentPageKey]: eraserSession.current }));
@@ -1427,13 +1878,8 @@ export const DiaryWorkspace = () => {
     if (finishedGesture.mode === "draw") {
       gesture.current = null;
       const finishedPiece = finishedGesture.original;
-      if ((finishedPiece.style === "pencil" || finishedPiece.style === "pastel" || finishedPiece.style === "watercolor") && (finishedPiece.points?.length ?? 0) < 2) {
-        liveInkRef.current?.getContext("2d")?.clearRect(
-          0,
-          0,
-          liveInkRef.current.width,
-          liveInkRef.current.height,
-        );
+      if ((finishedPiece.style === "pastel" || finishedPiece.style === "watercolor") && (finishedPiece.points?.length ?? 0) < 2) {
+        clearLiveInk();
         liveInkPoint.current = null;
         liveInkRawPoint.current = null;
         return;
@@ -1441,18 +1887,13 @@ export const DiaryWorkspace = () => {
       const liveContext = liveInkRef.current?.getContext("2d");
       const smoothEnd = liveInkPoint.current;
       const rawEnd = liveInkRawPoint.current;
-      if (liveContext && smoothEnd && rawEnd && finishedGesture.original.style !== "straight") {
+      if (liveContext && smoothEnd && rawEnd && finishedGesture.original.style !== "straight" && !customBrushType(finishedGesture.original.style)) {
         liveContext.beginPath();
         liveContext.moveTo(smoothEnd[0], smoothEnd[1]);
         liveContext.quadraticCurveTo(rawEnd[0], rawEnd[1], rawEnd[0], rawEnd[1]);
         liveContext.stroke();
       }
-      liveInkRef.current?.getContext("2d")?.clearRect(
-        0,
-        0,
-        liveInkRef.current.width,
-        liveInkRef.current.height,
-      );
+      clearLiveInk();
       liveInkPoint.current = null;
       liveInkRawPoint.current = null;
       const result = { ...page, pieces: [...page.pieces, finishedGesture.original] };
@@ -1660,7 +2101,7 @@ export const DiaryWorkspace = () => {
             ? await new Promise<string>((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onload = () => resolve(String(reader.result));
-                reader.onerror = () => reject(new Error("GIF를 읽지 못했어요"));
+                reader.onerror = () => reject(new Error("Couldn't read the GIF."));
                 reader.readAsDataURL(file);
               })
             : await prepareLocalImageDataUrl(file, {
@@ -1687,7 +2128,7 @@ export const DiaryWorkspace = () => {
       setTool("select");
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "사진을 불러오지 못했어요.",
+        err instanceof Error ? err.message : "Couldn't load the photo.",
       );
     } finally {
       imageTarget.current = null;
@@ -1726,8 +2167,8 @@ export const DiaryWorkspace = () => {
   const weekEnd = new Date(`${weekDates[6]}T12:00:00`);
   const weekRangeLabel =
     weekStart.getMonth() === weekEnd.getMonth()
-      ? `${weekStart.getMonth() + 1}월 ${weekStart.getDate()}–${weekEnd.getDate()}일`
-      : `${weekStart.getMonth() + 1}월 ${weekStart.getDate()}일–${weekEnd.getMonth() + 1}월 ${weekEnd.getDate()}일`;
+      ? `${weekStart.toLocaleDateString("en-US", { month: "short" })} ${weekStart.getDate()}–${weekEnd.getDate()}`
+      : `${weekStart.toLocaleDateString("en-US", { month: "short", day: "numeric" })} – ${weekEnd.toLocaleDateString("en-US", { month: "short", day: "numeric" })}`;
   const renderPiece = (p: Piece) => {
     const patchPiece = (patch: Partial<Piece>) =>
       commit({
@@ -1739,7 +2180,7 @@ export const DiaryWorkspace = () => {
     if (p.kind === "checklist")
       return (
         <div className="diary-functional">
-          <strong>할 일</strong>
+          <strong>To-do</strong>
           {p.text.split("\n").filter((line) => line.trim()).map((line, i) => (
             <label key={i} onPointerDown={(e) => e.stopPropagation()}>
               <input
@@ -1773,7 +2214,7 @@ export const DiaryWorkspace = () => {
         return (
           <div className={`diary-functional diary-period-habit is-${view}`}>
             <strong>{p.text}</strong>
-            <small>{completed}/{periodDays.length}일 완료</small>
+            <small>{completed}/{periodDays.length} days done</small>
             <div>
               {periodDays.map((day) => {
                 const amount = habit.logs[day] ?? 0;
@@ -1788,7 +2229,7 @@ export const DiaryWorkspace = () => {
                     disabled={day < habit.startDate}
                     onPointerDown={(event) => event.stopPropagation()}
                     onClick={() => toggleHabitDate(habit.id, day)}
-                  >{view === "week" ? new Date(`${day}T12:00:00`).toLocaleDateString("ko-KR", { weekday: "short" }) : day.slice(-2)}</button>
+                  >{view === "week" ? new Date(`${day}T12:00:00`).toLocaleDateString("en-US", { weekday: "short" }) : day.slice(-2)}</button>
                 );
               })}
             </div>
@@ -1807,14 +2248,14 @@ export const DiaryWorkspace = () => {
             className={`diary-habit-dot ${isComplete ? "is-complete" : ""}`}
             style={{ "--habit-accent": habit?.color ?? "#e8759b" } as CSSProperties}
             aria-pressed={isComplete}
-            aria-label={`${date} 습관 ${count}/${habit?.dailyGoal ?? 1}`}
+            aria-label={`${date} habit ${count}/${habit?.dailyGoal ?? 1}`}
             disabled={!!habit && date < habit.startDate}
             onPointerDown={(e) => e.stopPropagation()}
             onClick={() => toggleHabitDate(p.id, date)}
           >
             {isComplete ? "✓" : habit && habit.dailyGoal > 1 ? count : ""}
           </button>
-          <small>{habit?.progressRule === "once" ? "1회 완료" : `${count}/${habit?.dailyGoal ?? 1}회`}</small>
+          <small>{habit?.progressRule === "once" ? "Done once" : `${count}/${habit?.dailyGoal ?? 1} times`}</small>
         </>
       );
     }
@@ -1847,7 +2288,7 @@ export const DiaryWorkspace = () => {
                 : delta > 0
                   ? `D-${delta}`
                   : `D+${-delta}`
-              : "날짜 미정"}
+              : "No date"}
           </strong>
         </>
       );
@@ -1877,7 +2318,7 @@ export const DiaryWorkspace = () => {
           <img
             style={{ width: "100%", borderRadius: "inherit" }}
             src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
-            alt="YouTube 미리보기"
+            alt="YouTube preview"
           />
           {p.text}
         </a>
@@ -1889,12 +2330,12 @@ export const DiaryWorkspace = () => {
       return (
         <div className="diary-functional">
           <strong>{p.text}</strong>
-          <small>{p.detail.split(",").filter(Boolean).length * 10}분</small>
+          <small>{p.detail.split(",").filter(Boolean).length * 10} min</small>
           <div className="diary-study-cells">
             {Array.from({ length: 48 }, (_, i) => (
               <button
                 key={i}
-                aria-label={`${i + 1}번째 10분`}
+                aria-label={`10-minute block ${i + 1}`}
                 aria-pressed={p.detail.split(",").includes(String(i))}
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={() => {
@@ -1914,7 +2355,7 @@ export const DiaryWorkspace = () => {
     if (p.kind === "photo")
       return (
         <>
-          {p.src && <img src={p.src} alt={p.text || "다이어리 사진"} draggable={false} />}
+          {p.src && <img src={p.src} alt={p.text || "Diary photo"} draggable={false} />}
           {p.text && <span className="diary-photo-caption">{p.text}</span>}
         </>
       );
@@ -1924,7 +2365,7 @@ export const DiaryWorkspace = () => {
       return (
         <>
           <div className="diary-album">
-            {p.src ? <img src={p.src} alt="앨범 이미지" /> : <Music2 />}
+            {p.src ? <img src={p.src} alt="Album art" /> : <Music2 />}
           </div>
           <div className="diary-song">
             {p.text && <strong>{p.text}</strong>}
@@ -1952,11 +2393,11 @@ export const DiaryWorkspace = () => {
       return (
         <>
           <small>
-            {dateObject.toLocaleDateString("ko-KR", { month: "long" })}
+            {dateObject.toLocaleDateString("en-US", { month: "long" })}
           </small>
           <strong className="diary-date-number">{dateObject.getDate()}</strong>
           <span>
-            {dateObject.toLocaleDateString("ko-KR", { weekday: "long" })}
+            {dateObject.toLocaleDateString("en-US", { weekday: "long" })}
           </span>
         </>
       );
@@ -1968,7 +2409,7 @@ export const DiaryWorkspace = () => {
             {[1, 2, 3, 4, 5].map((n) => (
               <button
                 key={n}
-                aria-label={`${n}점`}
+                aria-label={`${n} stars`}
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={() => {
                   setSelected(p.id);
@@ -2006,7 +2447,7 @@ export const DiaryWorkspace = () => {
               rel="noreferrer"
               onPointerDown={(e) => e.stopPropagation()}
             >
-              지도에서 보기 ↗
+              View on map ↗
             </a>
           )}
         </>
@@ -2016,7 +2457,7 @@ export const DiaryWorkspace = () => {
   return (
     <section
       className={`diary-workspace diary-local-${page.dark ? "dark" : "light"} ${!calendarOpen ? "is-calendar-collapsed" : ""} ${arrangeMode ? "diary-is-arranging" : ""}`}
-      aria-label="날짜별 다이어리"
+      aria-label="Diary by date"
     >
       {cropOpen && active?.src && (
         <DiaryImageEditor
@@ -2033,22 +2474,23 @@ export const DiaryWorkspace = () => {
           <span>My diary</span>
         </div>
         <div className="diary-month-nav">
-          <button onClick={() => monthOffset(-1)} aria-label="이전 달">
+          <button onClick={() => monthOffset(-1)} aria-label="Previous month">
             <ChevronLeft />
           </button>
           <strong>
-            {monthDate.toLocaleDateString("ko-KR", {
+            {monthDate.toLocaleDateString("en-US", {
               year: "numeric",
               month: "long",
             })}
           </strong>
-          <button onClick={() => monthOffset(1)} aria-label="다음 달">
+          <button onClick={() => monthOffset(1)} aria-label="Next month">
             <ChevronRight />
           </button>
         </div>
         <div className="diary-mini-calendar">
-          {"일월화수목금토".split("").map((d) => (
-            <small key={d}>{d}</small>
+          {/* 일요일부터 시작하는 요일 머리글. 같은 글자(S, T)가 두 번 나오므로 key 는 순서 번호를 쓴다. */}
+          {["S", "M", "T", "W", "T", "F", "S"].map((d, index) => (
+            <small key={index}>{d}</small>
           ))}
           {Array.from({ length: monthDate.getDay() }, (_, i) => (
             <span key={`empty-${i}`} />
@@ -2075,10 +2517,10 @@ export const DiaryWorkspace = () => {
           className="diary-today"
           onClick={() => chooseDate(todayString())}
         >
-          오늘의 페이지
+          Today's page
         </button>
         <div className="diary-recent">
-          <small>기록한 날</small>
+          <small>Days with entries</small>
           {[...new Set(Object.keys(book)
             .filter((d) => /^\d{4}-\d{2}-\d{2}/.test(d) && book[d].pieces.length)
             .map((d) => d.slice(0, 10)))]
@@ -2100,13 +2542,13 @@ export const DiaryWorkspace = () => {
             ))}
         </div>
       </div>
-      <div className="diary-studio" ref={studioRef}>
-        <nav className="diary-view-nav" aria-label="다이어리 보기">
+      <div className={`diary-studio ${toolDock === "left" ? "diary-studio--tools-left" : toolDock === "right" ? "diary-studio--tools-right" : ""}`} ref={studioRef}>
+        <nav className="diary-view-nav" aria-label="Diary view">
           <button
             className="diary-calendar-toggle"
             onClick={() => setCalendarOpen(!calendarOpen)}
             aria-expanded={calendarOpen}
-            aria-label={calendarOpen ? "달력 접기" : "달력 펼치기"}
+            aria-label={calendarOpen ? "Hide calendar" : "Show calendar"}
           >
             <Menu />
           </button>
@@ -2123,7 +2565,7 @@ export const DiaryWorkspace = () => {
                   setMultiSelected([]);
                 }}
               >
-                {v === "day" ? "일간" : v === "week" ? "주간" : "월간"}
+                {v === "day" ? "Day" : v === "week" ? "Week" : "Month"}
               </button>
             ))}
           </div>
@@ -2131,8 +2573,8 @@ export const DiaryWorkspace = () => {
             className="diary-nav-add-widget"
             aria-expanded={tray}
             onClick={() => setTray(!tray)}
-            aria-label="위젯 추가"
-            title="위젯 추가"
+            aria-label="Add widget"
+            title="Add widget"
           ><Plus /></button>
         </nav>
         {(["top", "left", "right"] as const).map((dock) => (
@@ -2149,22 +2591,22 @@ export const DiaryWorkspace = () => {
           <button
             className="diary-page-previous"
             onClick={() => chooseDate(shiftDate(view === "day" ? -1 : view === "week" ? -7 : -1))}
-            aria-label={view === "day" ? "이전 날" : "이전 기간"}
+            aria-label={view === "day" ? "Previous day" : "Previous period"}
           ><ChevronLeft /></button>
           <div>
             <small>
               {view === "week"
-                ? "주간"
+                ? "Week"
                 : view === "month"
-                  ? `${monthDate.getFullYear()}년`
-                  : `${dateObject.getMonth() + 1}월 ${dateObject.getDate()}일${date === todayString() ? " · 오늘" : ""}`}
+                  ? `${monthDate.getFullYear()}`
+                  : `${dateObject.toLocaleDateString("en-US", { month: "short", day: "numeric" })}${date === todayString() ? " · Today" : ""}`}
             </small>
             <h2>
               {view === "week"
                 ? weekRangeLabel
                 : view === "month"
-                  ? monthDate.toLocaleDateString("ko-KR", { month: "long" })
-                  : dateObject.toLocaleDateString("ko-KR", { weekday: "long" })}
+                  ? monthDate.toLocaleDateString("en-US", { month: "long" })
+                  : dateObject.toLocaleDateString("en-US", { weekday: "long" })}
             </h2>
           </div>
           <div className="diary-page-actions">
@@ -2172,11 +2614,11 @@ export const DiaryWorkspace = () => {
               type="date"
               value={date}
               onChange={(e) => chooseDate(e.target.value)}
-              aria-label="다이어리 날짜"
+              aria-label="Diary date"
             />
             <button
               onClick={() => chooseDate(shiftDate(view === "day" ? 1 : view === "week" ? 7 : 1))}
-              aria-label={view === "day" ? "다음 날" : "다음 기간"}
+              aria-label={view === "day" ? "Next day" : "Next period"}
             >
               <ChevronRight />
             </button>
@@ -2184,8 +2626,8 @@ export const DiaryWorkspace = () => {
               <button
                 className="diary-page-add"
                 onClick={addDailyPage}
-                aria-label="오늘 페이지 추가"
-                title="오늘 페이지 추가"
+                aria-label="Add a page for today"
+                title="Add a page for today"
               >
                 <Plus />
               </button>
@@ -2195,12 +2637,12 @@ export const DiaryWorkspace = () => {
         {view === "day" && (
           <div className="diary-page-strip">
             <button onClick={() => setOverviewOpen(!overviewOpen)}>
-              {overviewOpen ? "페이지로 돌아가기" : "일별 모아보기"}
+              {overviewOpen ? "Back to page" : "All pages for this day"}
             </button>
             <div>
               <button
                 disabled={dailyPageIndex === 0}
-                aria-label="이전 페이지"
+                aria-label="Previous page"
                 onClick={() => setDailyPageIndex((index) => Math.max(0, index - 1))}
               >
                 {dailyPageFlow === "horizontal" ? <ChevronLeft /> : <ChevronUp />}
@@ -2208,22 +2650,26 @@ export const DiaryWorkspace = () => {
               <strong>{dailyPageIndex + 1} / {Math.max(1, dailyPageDates(book, date).length)}</strong>
               <button
                 disabled={dailyPageIndex >= dailyPageDates(book, date).length - 1}
-                aria-label="다음 페이지"
+                aria-label="Next page"
                 onClick={() => setDailyPageIndex((index) => Math.min(dailyPageDates(book, date).length - 1, index + 1))}
               >
                 {dailyPageFlow === "horizontal" ? <ChevronRight /> : <ChevronDown />}
               </button>
             </div>
-            <label>
-              넘김 방향
-              <select
-                value={dailyPageFlow}
-                onChange={(event) => setDailyPageFlow(event.target.value as "horizontal" | "vertical")}
-              >
-                <option value="horizontal">가로</option>
-                <option value="vertical">세로</option>
-              </select>
-            </label>
+            {/* 쪽 넘김 방향: 예전엔 "Page turn [Horizontal ⌄]" 글자+선택상자가 한 줄을 따로 차지해서
+                모바일에서 일기 종이가 너무 아래로 밀렸다(실기기 피드백).
+                쪽 번호 옆 아이콘 버튼 하나로 바꿨다: ⇆ = 가로 넘김, ⇅ = 세로 넘김. 누를 때마다 바뀐다.
+                글자 설명은 aria-label·title 로 남겨 화면 읽기 프로그램과 마우스 툴팁에서 보인다.
+                모양: styles/widgets/diary-workspace.css 의 .diary-page-strip button (원형 아이콘 버튼). */}
+            <button
+              type="button"
+              className="diary-page-flow-toggle"
+              aria-label={`Page turn: ${dailyPageFlow === "horizontal" ? "Horizontal" : "Vertical"}`}
+              title={`Page turn: ${dailyPageFlow === "horizontal" ? "Horizontal" : "Vertical"}`}
+              onClick={() => setDailyPageFlow(dailyPageFlow === "horizontal" ? "vertical" : "horizontal")}
+            >
+              {dailyPageFlow === "horizontal" ? <ArrowLeftRight /> : <ArrowUpDown />}
+            </button>
           </div>
         )}
         {overviewOpen && view === "day" && (
@@ -2245,56 +2691,56 @@ export const DiaryWorkspace = () => {
                       setOverviewOpen(false);
                     }}
                   >
-                    <strong>{new Date(`${day}T12:00:00`).toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "short" })}</strong>
-                    <span>{dayPages.length}페이지 · 필기 {pieces.filter((piece) => piece.kind === "ink").length}개</span>
+                    <strong>{new Date(`${day}T12:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", weekday: "short" })}</strong>
+                    <span>{dayPages.length} pages · {pieces.filter((piece) => piece.kind === "ink").length} drawings</span>
                     <div>
                       {pieces.filter((piece) => piece.kind === "photo" && piece.src).slice(0, 4).map((piece) => (
-                        <img key={piece.id} src={piece.src} alt="기록 사진" />
+                        <img key={piece.id} src={piece.src} alt="Entry photo" />
                       ))}
                     </div>
-                    <small>{pieces.find((piece) => piece.kind === "text")?.text || `${pieces.length}개의 기록`}</small>
+                    <small>{pieces.find((piece) => piece.kind === "text")?.text || `${pieces.length} entries`}</small>
                   </button>
                 );
               })}
           </div>
         )}
         {arrangeMode && (
-          <div className="diary-arrange-actions" aria-label="위젯 일괄 편집">
+          <div className="diary-arrange-actions" aria-label="Edit widgets together">
             <button onClick={selectAllPieces}>
               {multiSelected.length > 0 &&
               multiSelected.length ===
                 page.pieces.filter(
                   (piece) => !piece.locked && piece.kind !== "ink",
                 ).length
-                ? "전체 선택 해제"
-                : "전체 선택"}
+                ? "Deselect all"
+                : "Select all"}
             </button>
-            <span>{selectedPieces.length}개 선택</span>
+            <span>{selectedPieces.length} selected</span>
             <button
               disabled={!selectedPieces.length}
               onClick={duplicateSelectedPieces}
             >
-              <Copy /> 복제
+              <Copy /> Duplicate
             </button>
             <label>
               <input
                 type="date"
                 value={moveToDate}
                 onChange={(event) => setMoveToDate(event.target.value)}
-                aria-label="옮길 날짜"
+                aria-label="Move to date"
               />
             </label>
             <button
               disabled={!selectedPieces.length || moveToDate === date}
               onClick={moveSelectedPieces}
             >
-              날짜 이동
+              Move date
             </button>
             <button
               disabled={!selectedPieces.length}
               onClick={deleteSelectedPieces}
             >
-              <Trash2 /> 삭제
+              <Trash2 /> Delete
             </button>
           </div>
         )}
@@ -2304,7 +2750,7 @@ export const DiaryWorkspace = () => {
           </p>
         )}
         {view === "week" && diaryHabits.length > 0 && (
-          <section className="diary-week-habits" aria-label="이번 주 습관">
+          <section className="diary-week-habits" aria-label="This week's habits">
             {diaryHabits.map((habit) => {
               const eligibleDays = weekDates.filter(
                 (day) => day >= habit.startDate,
@@ -2319,7 +2765,7 @@ export const DiaryWorkspace = () => {
                 <article className="diary-week-habit" key={habit.id}>
                   <header>
                     <strong>{habit.name}</strong>
-                    <span>{completedDays}/{eligibleDays}일 완료</span>
+                    <span>{completedDays}/{eligibleDays} days done</span>
                   </header>
                   <div className="diary-week-habit-days">
                     {weekDates.map((day) => {
@@ -2340,7 +2786,7 @@ export const DiaryWorkspace = () => {
                         >
                           <small>
                             {new Date(`${day}T12:00:00`).toLocaleDateString(
-                              "ko-KR",
+                              "en-US",
                               { weekday: "short" },
                             )}
                           </small>
@@ -2355,7 +2801,7 @@ export const DiaryWorkspace = () => {
           </section>
         )}
         {view === "month" && diaryHabits.length > 0 && (
-          <section className="diary-month-habits" aria-label="이번 달 습관 기록">
+          <section className="diary-month-habits" aria-label="This month's habits">
             {diaryHabits.map((habit) => (
               <article key={habit.id}>
                 <header>
@@ -2364,7 +2810,7 @@ export const DiaryWorkspace = () => {
                     const day = `${month}-${String(i + 1).padStart(2, "0")}`;
                     const count = habit.logs[day] ?? 0;
                     return habit.progressRule === "once" ? count > 0 : count >= habit.dailyGoal;
-                  }).filter(Boolean).length}/{days}일</small>
+                  }).filter(Boolean).length}/{days} days</small>
                 </header>
                 <div>
                   {Array.from({ length: days }, (_, i) => {
@@ -2412,14 +2858,14 @@ export const DiaryWorkspace = () => {
                       .filter((p) => p.kind === "photo")
                       .slice(0, 3)
                       .map((p) => (
-                        <img key={p.id} src={p.src} alt="기록 사진" />
+                        <img key={p.id} src={p.src} alt="Entry photo" />
                       ))}
                   </div>
                   <small>
                     {entryPieces.find((p) => p.kind === "text")?.text ||
                       (entryPieces.length
-                        ? `${dailyPageDates(book, day).length}페이지 · ${entryPieces.length}개의 기록`
-                        : "기록하기")}
+                        ? `${dailyPageDates(book, day).length} pages · ${entryPieces.length} entries`
+                        : "Write")}
                   </small>
                 </button>
               );
@@ -2458,7 +2904,19 @@ export const DiaryWorkspace = () => {
             onPointerDown={draw}
             onPointerMove={move}
             onPointerUp={end}
-            onPointerCancel={end}
+            onPointerCancel={() => {
+          /* 브라우저가 터치를 중간에 취소해도(손바닥 인식·제스처 등) 그때까지 문지른 지우개 결과는 남긴다.
+             예전엔 통째로 버려서 "지우개가 제대로 안 지워진다"처럼 보였다. */
+          if (areaEraseSession.current) {
+            end();
+            return;
+          }
+          gesture.current = null;
+          setDraftPage(null);
+          clearLiveInk();
+          liveInkPoint.current = null;
+          liveInkRawPoint.current = null;
+        }}
           >
             <canvas ref={liveInkRef} className="diary-live-ink" aria-hidden="true" />
             {page.pieces.map((p) => {
@@ -2490,6 +2948,8 @@ export const DiaryWorkspace = () => {
                   });
               const inkPath = makeSmoothStrokePath(inkOutline);
               const isWash = p.style === "watercolor";
+              const displayScale = (paperWidth || paperRef.current?.getBoundingClientRect().width || PAPER_WIDTH) / PAPER_WIDTH * pageScale;
+              const customBrush = brushEngineImage(p, displayScale);
               return p.kind === "ink" ? (
                 <svg
                   key={p.id}
@@ -2516,17 +2976,17 @@ export const DiaryWorkspace = () => {
                         };
                   })()}
                 >
-                  {(p.erasures?.length || p.style === "pastel" || p.style === "pencil" || isWash || p.style === "fluff" || p.style === "3dbrush") && <defs>
+                  {(p.erasures?.length || p.style === "pastel" || (isWash && !customBrush)) && <defs>
                     {!!p.erasures?.length && <mask id={`diary-erase-mask-${p.id}`} maskUnits="userSpaceOnUse" x="0" y="0" width={p.targetId ? p.w : PAPER_WIDTH} height={p.targetId ? p.h : page.height}>
                       <rect x="0" y="0" width={p.targetId ? p.w : PAPER_WIDTH} height={p.targetId ? p.h : page.height} fill="white" />
-                      {p.erasures.map((erasure) => erasure.points.length === 1
+                      {p.erasures.filter((erasure) => erasure.points?.length).map((erasure) => erasure.points.length === 1
                         ? <circle key={erasure.id} cx={erasure.points[0][0]} cy={erasure.points[0][1]} r={erasure.radius} fill="black" />
                         : <polyline key={erasure.id} points={erasure.points.map(([x, y]) => `${x},${y}`).join(" ")} fill="none" stroke="black" strokeWidth={erasure.radius * 2} strokeLinecap="round" strokeLinejoin="round" />)}
                     </mask>}
-                    {p.style === "fluff" && <filter id={`diary-fluff-${p.id}`} x="-18%" y="-18%" width="136%" height="136%" colorInterpolationFilters="sRGB">
+                    {p.style === "fluff" && <filter id={`diary-fluff-${p.id}`} x="-35%" y="-35%" width="170%" height="170%" colorInterpolationFilters="sRGB">
                       {/* 솜털 브러시는 가운데를 비우지 않고 가장자리만 부드럽게 흔든다. / Keep the stroke solid and soften only its edge; a cutout creates a hollow cloud outline. */}
-                      <feTurbulence type="fractalNoise" baseFrequency="0.08 0.12" numOctaves="1" seed={textureSeed} result="soft-fiber" />
-                      <feDisplacementMap in="SourceGraphic" in2="soft-fiber" scale={Math.max(0.35, p.size * 0.1)} xChannelSelector="R" yChannelSelector="G" />
+                      <feTurbulence type="fractalNoise" baseFrequency="0.18 0.24" numOctaves="2" seed={textureSeed} result="soft-fiber" />
+                      <feDisplacementMap in="SourceGraphic" in2="soft-fiber" scale={Math.max(2, p.size * 0.7)} xChannelSelector="R" yChannelSelector="G" />
                     </filter>}
                     {p.style === "3dbrush" && <filter id={`diary-3d-${p.id}`} x="-30%" y="-30%" width="160%" height="160%" colorInterpolationFilters="sRGB">
                       <feGaussianBlur in="SourceAlpha" stdDeviation={Math.max(0.5, p.size * 0.16)} result="tube-shadow-blur" />
@@ -2556,11 +3016,7 @@ export const DiaryWorkspace = () => {
                     </filter>}
                   </defs>}
                   <g mask={p.erasures?.length ? `url(#diary-erase-mask-${p.id})` : undefined}>
-                  {p.style === "fluff" ? <g style={{ pointerEvents: tool === "eraser" && eraserMode !== "area" ? "stroke" : "none" }} onPointerDown={(e) => eraseInkPointer(e, p)}>
-                    <path d={smoothInkCenterline} fill="none" stroke={p.color} strokeWidth={p.size * 1.8} strokeLinecap="round" strokeLinejoin="round" opacity={p.opacity ?? 1} filter={`url(#diary-fluff-${p.id})`} />
-                  </g> : p.style === "3dbrush" ? <g style={{ pointerEvents: tool === "eraser" && eraserMode !== "area" ? "stroke" : "none" }} onPointerDown={(e) => eraseInkPointer(e, p)}>
-                    <path d={smoothInkCenterline} fill="none" stroke={p.color} strokeWidth={p.size * 2.15} strokeLinecap="round" strokeLinejoin="round" opacity={p.opacity ?? 1} filter={`url(#diary-3d-${p.id})`} />
-                  </g> : (p.style === "highlighter" || p.style === "straight") ? (
+                  {customBrush ? <image href={customBrush} x="0" y="0" width={p.targetId ? p.w : PAPER_WIDTH} height={p.targetId ? p.h : page.height} preserveAspectRatio="none" style={{ pointerEvents: tool === "eraser" && eraserMode !== "area" ? "visiblePainted" : "none" }} onPointerDown={(event) => eraseInkPointer(event, p)} /> : (p.style === "highlighter" || p.style === "straight") ? (
                     p.style === "straight" ? <polyline
                       points={inkCenterline}
                       stroke={p.color}
@@ -2569,21 +3025,21 @@ export const DiaryWorkspace = () => {
                       fill="none"
                       strokeLinecap={p.cap ?? "round"}
                       strokeLinejoin="round"
-                      style={{ pointerEvents: tool === "eraser" && eraserMode !== "area" ? "stroke" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
+                      style={{ mixBlendMode: "multiply", pointerEvents: tool === "eraser" && eraserMode !== "area" ? "stroke" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
                       onPointerDown={(e) => eraseInkPointer(e, p)}
                     /> : <path
-                      d={smoothInkCenterline}
+                      d={makeHighlighterPath(inkPoints, p.size * 2.25)}
                       stroke={p.color}
                       strokeWidth={p.size * 2.25}
                       opacity={p.opacity ?? 1}
                       fill="none"
                       strokeLinecap={p.cap ?? "round"}
                       strokeLinejoin="round"
-                      style={{ pointerEvents: tool === "eraser" && eraserMode !== "area" ? "stroke" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
+                      style={{ mixBlendMode: "multiply", pointerEvents: tool === "eraser" && eraserMode !== "area" ? "stroke" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
                       onPointerDown={(e) => eraseInkPointer(e, p)}
                     />
                   ) : <>
-                    {isWash && <path d={smoothInkCenterline} fill="none" stroke={p.color} strokeWidth={p.size} strokeLinecap={p.cap ?? "round"} strokeLinejoin="round" opacity={(p.opacity ?? 1) * 0.22} filter={`url(#diary-watercolor-${p.id})`} style={{ mixBlendMode: "multiply" }} />}
+                    {isWash && !customBrush && <path d={smoothInkCenterline} fill="none" stroke={p.color} strokeWidth={p.size} strokeLinecap={p.cap ?? "round"} strokeLinejoin="round" opacity={(p.opacity ?? 1) * 0.22} filter={`url(#diary-watercolor-${p.id})`} style={{ mixBlendMode: "multiply" }} />}
                     {p.style === "pastel" && <path d={smoothInkCenterline} fill="none" stroke={p.color} strokeWidth={p.size * 1.08} strokeLinecap={p.cap ?? "round"} strokeLinejoin="round" opacity="0.4" />}
                     {p.style === "pencil" && <path d={smoothInkCenterline} fill="none" stroke={p.color} strokeWidth={p.size} strokeLinecap={p.cap ?? "round"} strokeLinejoin="round" opacity="0.35" />}
                     {usesPressureOutline ? <path
@@ -2601,8 +3057,8 @@ export const DiaryWorkspace = () => {
                       strokeLinecap={p.cap ?? "round"}
                       strokeLinejoin="round"
                       opacity={p.opacity ?? 1}
-                      filter={isWash ? `url(#diary-watercolor-${p.id})` : p.style === "pastel" ? `url(#diary-crayon-${p.id})` : p.style === "pencil" ? `url(#diary-pencil-${p.id})` : undefined}
-                      style={{ ...(isWash ? { mixBlendMode: "multiply" as const } : {}), pointerEvents: tool === "eraser" && eraserMode !== "area" ? "stroke" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
+                      filter={isWash && !customBrush ? `url(#diary-watercolor-${p.id})` : p.style === "pastel" ? `url(#diary-crayon-${p.id})` : p.style === "pencil" ? `url(#diary-pencil-${p.id})` : undefined}
+                      style={{ ...(isWash && !customBrush ? { mixBlendMode: "multiply" as const } : {}), pointerEvents: tool === "eraser" && eraserMode !== "area" ? "stroke" : "none", cursor: tool === "eraser" ? "crosshair" : "inherit" }}
                       onPointerDown={(e) => eraseInkPointer(e, p)}
                     />}
                   </>}
@@ -2632,7 +3088,7 @@ export const DiaryWorkspace = () => {
                   onPointerCancel={cancelPiecePress}
                   onContextMenu={(e) => e.preventDefault()}
                   tabIndex={0}
-                  aria-label={`${labels[p.kind]} 선택`}
+                  aria-label={`Select ${labels[p.kind]}`}
                   onFocus={(e) => {
                     if (e.target === e.currentTarget) setSelected(p.id);
                   }}
@@ -2689,7 +3145,7 @@ export const DiaryWorkspace = () => {
                   {selected === p.id && !p.locked && (
                     <button
                       className="diary-piece-resize"
-                      aria-label="크기 조절"
+                      aria-label="Resize"
                       onPointerDown={(e) => begin(e, p, "resize")}
                     />
                   )}
@@ -2701,9 +3157,9 @@ export const DiaryWorkspace = () => {
         {layersOpen && (
           <div className="diary-sticker-tray diary-layer-tray">
             <header>
-              <strong>레이어 · 위쪽이 앞</strong>
-              <button onClick={addDiaryLayer} aria-label="레이어 추가" title="레이어 추가"><Plus /></button>
-              <button onClick={() => setLayersOpen(false)}>닫기</button>
+              <strong>Layers · top is front</strong>
+              <button onClick={addDiaryLayer} aria-label="Add layer" title="Add layer"><Plus /></button>
+              <button onClick={() => setLayersOpen(false)}>Close</button>
             </header>
             <div className="diary-layer-list">
               {[...pageLayers].reverse().map((layer, reversedIndex) => {
@@ -2723,28 +3179,28 @@ export const DiaryWorkspace = () => {
                       <small>{pieceCount}</small>
                     </button>
                     <div className="diary-layer-actions">
-                      <button aria-label={layer.visible ? "레이어 숨기기" : "레이어 보이기"} title={layer.visible ? "숨기기" : "보이기"} onClick={() => updateDiaryLayer(layer.id, { visible: !layer.visible })}>
+                      <button aria-label={layer.visible ? "Hide layer" : "Show layer"} title={layer.visible ? "Hide" : "Show"} onClick={() => updateDiaryLayer(layer.id, { visible: !layer.visible })}>
                         {layer.visible ? <Eye /> : <EyeOff />}
                       </button>
-                      <button aria-label={layer.locked ? "레이어 잠금 해제" : "레이어 잠금"} title={layer.locked ? "잠금 해제" : "잠금"} onClick={() => updateDiaryLayer(layer.id, { locked: !layer.locked })}>
+                      <button aria-label={layer.locked ? "Unlock layer" : "Lock layer"} title={layer.locked ? "Unlock" : "Lock"} onClick={() => updateDiaryLayer(layer.id, { locked: !layer.locked })}>
                         {layer.locked ? <Lock /> : <Unlock />}
                       </button>
-                      <button aria-label="앞으로 이동" title="앞으로" disabled={index === pageLayers.length - 1} onClick={() => moveDiaryLayer(layer.id, 1)}><ArrowUp /></button>
-                      <button aria-label="뒤로 이동" title="뒤로" disabled={index === 0} onClick={() => moveDiaryLayer(layer.id, -1)}><ArrowDown /></button>
-                      <button aria-label="레이어 삭제" title="삭제" disabled={pageLayers.length <= 1} onClick={() => deleteDiaryLayer(layer.id)}><Trash2 /></button>
+                      <button aria-label="Bring forward" title="Forward" disabled={index === pageLayers.length - 1} onClick={() => moveDiaryLayer(layer.id, 1)}><ArrowUp /></button>
+                      <button aria-label="Send backward" title="Backward" disabled={index === 0} onClick={() => moveDiaryLayer(layer.id, -1)}><ArrowDown /></button>
+                      <button aria-label="Delete layer" title="Delete" disabled={pageLayers.length <= 1} onClick={() => deleteDiaryLayer(layer.id)}><Trash2 /></button>
                     </div>
                   </div>
                 );
               })}
             </div>
-            <small>선택한 레이어에 새로 그리거나 위젯을 추가해요.</small>
+            <small>New drawings and widgets go on the selected layer.</small>
           </div>
         )}
         {stickerShelf && (
           <div className="diary-sticker-tray">
             <header>
-              <strong>내 스티커</strong>
-              <button onClick={() => setStickerShelf(false)}>닫기</button>
+              <strong>My stickers</strong>
+              <button onClick={() => setStickerShelf(false)}>Close</button>
             </header>
             <div>
               {[...stickers]
@@ -2761,7 +3217,7 @@ export const DiaryWorkspace = () => {
                       <img src={p.src} alt={p.text} />
                     </button>
                     <button
-                      aria-label="즐겨찾기"
+                      aria-label="Favorite"
                       onClick={() =>
                         setStickers((items) =>
                           items.map((item) =>
@@ -2775,14 +3231,14 @@ export const DiaryWorkspace = () => {
                       {p.favorite ? "★" : "☆"}
                     </button>
                     <button
-                      aria-label="스티커 삭제"
+                      aria-label="Delete sticker"
                       onClick={() =>
                         setStickers((items) =>
                           items.filter((item) => item.id !== p.id),
                         )
                       }
                     >
-                      삭제
+                      Delete
                     </button>
                   </div>
                 ))}
@@ -2792,8 +3248,8 @@ export const DiaryWorkspace = () => {
         {tray && (
           <div className="diary-sticker-tray diary-widget-tray">
             <header>
-              <strong>위젯 모음</strong>
-              <button onClick={() => setTray(false)} aria-label="스티커 닫기">
+              <strong>Widgets</strong>
+              <button onClick={() => setTray(false)} aria-label="Close stickers">
                 <X />
               </button>
             </header>
@@ -2848,23 +3304,23 @@ export const DiaryWorkspace = () => {
         />
         {toolMounts[toolDock] && createPortal(<div className="diary-tools-shell">
           {toolPopover && (
-            <div className={`diary-tool-popover diary-${toolPopover}-popover`} role="group" aria-label={`${toolPopover} 설정`}>
+            <div className={`diary-tool-popover diary-${toolPopover}-popover`} role="group" aria-label={`${toolPopover} settings`}>
               <div className="diary-popover-head">
                 <strong aria-hidden="true">
                   {toolPopover === "pen" ? <Pencil /> : toolPopover === "highlighter" ? <Highlighter /> : toolPopover === "brush" ? <Brush /> : toolPopover === "effects" ? <WandSparkles /> : toolPopover === "eraser" ? <Eraser /> : <SlidersHorizontal />}
                 </strong>
-                <button aria-label="설정 닫기" onClick={() => setToolPopover(null)}><X /></button>
+                <button aria-label="Close settings" onClick={() => setToolPopover(null)}><X /></button>
               </div>
               {(["pen", "highlighter", "brush", "effects"] as const).includes(toolPopover as "pen" | "highlighter" | "brush" | "effects") && (
                 <>
                   <div className="diary-brush-types">
                     {(toolPopover === "pen"
-                      ? [["pen", PenTool, "펜"], ["pencil", Pencil, "연필"]] as const
+                      ? [["pen", PenTool, "Pen"], ["pencil", Pencil, "Pencil"]] as const
                       : toolPopover === "highlighter"
-                      ? [["highlighter", Highlighter, "자유형 형광펜"], ["straight", Minus, "직선 형광펜"]] as const
+                      ? [["highlighter", Highlighter, "Freehand highlighter"], ["straight", Minus, "Straight highlighter"]] as const
                         : toolPopover === "brush"
-                          ? [["pastel", Brush, "오일 파스텔"], ["watercolor", Droplets, "워터컬러 브러시"]] as const
-                          : [["fluff", Cloud, "솜털 효과"], ["3dbrush", WandSparkles, "입체 브러쉬"]] as const
+                          ? [["crayon", Brush, "Crayon"], ["watercolor", Droplets, "Watercolor brush"]] as const
+                          : [["fluff", Cloud, "Cloud brush"], ["fluffy", Brush, "fluffy"], ["puffy", Cloud, "Puffy shadow"], ["outline", PencilLine, "Outline marker"]] as const
                     ).map(([type, Icon, label]) => (
                       <button
                         key={type}
@@ -2872,28 +3328,53 @@ export const DiaryWorkspace = () => {
                         title={label}
                         aria-pressed={brushType === type}
                         onClick={() => {
-                          setBrushType(type);
+                          chooseBrushType(type);
                           setTool("pen");
                         }}
                       ><Icon /></button>
                     ))}
-                  </div>
-                  <div className="diary-brush-options">
-                    {[2, 4, 8].map((size) => (
-                      <button key={size} aria-label={`굵기 ${size}`} aria-pressed={brush === size} onClick={() => setBrush(size)}>
-                        <i style={{ width: size + 3, height: size + 3 }} />
-                      </button>
-                    ))}
-                    <input aria-label="펜 굵기" title="굵기" type="range" min="1" max="24" value={brush} onChange={(event) => setBrush(Number(event.target.value))} />
-                    {toolPopover !== "highlighter" && (
-                      <button aria-label="필압" title="필압" aria-pressed={pressure} onClick={() => setPressure(!pressure)}><PencilLine /></button>
-                    )}
-                    {toolPopover !== "brush" && toolPopover !== "effects" && <>
-                      <button aria-label="둥근 끝" title="둥근 끝" aria-pressed={cap === "round"} onClick={() => setCap("round")}><Circle /></button>
-                      <button aria-label="네모 끝" title="네모 끝" aria-pressed={cap === "butt"} onClick={() => setCap("butt")}><Square /></button>
+                    {/* 선 끝 모양(둥글게 O / 네모 ㅁ)은 펜·형광펜에서만 쓰며, 펜 종류 줄 오른쪽에 둔다.
+                        예전엔 아래 크기 줄 끝에 있어서 휴대폰에서 줄이 길어져 옆 버튼이 가려졌다.
+                        세로 구분선은 widgets/diary-workspace.css 의 .diary-brush-types-divider. */}
+                    {(toolPopover === "pen" || toolPopover === "highlighter") && <>
+                      <span className="diary-brush-types-divider" aria-hidden="true" />
+                      <button aria-label="Round cap" title="Round cap" aria-pressed={cap === "round"} onClick={() => setCap("round")}><Circle /></button>
+                      <button aria-label="Square cap" title="Square cap" aria-pressed={cap === "butt"} onClick={() => setCap("butt")}><Square /></button>
                     </>}
+                  </div>
+                  {toolPopover === "effects" && (brushType === "fluff" || brushType === "fluffy" || brushType === "outline") && (
+                    <div className="diary-brush-colors">
+                      <div className="diary-brush-color-control">
+                        <span>Outline color</span>
+                        <button type="button" className="diary-brush-color-chip" aria-label="Open outline color palette" title="Choose outline color" onClick={() => openBrushColorPicker("border")}><i style={{ backgroundColor: activeCustomBrushSettings.borderColor }} /></button>
+                      </div>
+                      <div className="diary-brush-color-control">
+                        <span>Fill color</span>
+                        <button type="button" className="diary-brush-color-chip" aria-label="Open fill color palette" title="Choose fill color" disabled={activeCustomBrushSettings.fillTransparent} onClick={() => openBrushColorPicker("fill")}><i style={{ backgroundColor: activeCustomBrushSettings.fillColor }} /></button>
+                      </div>
+                      <label className="diary-brush-transparent"><input type="checkbox" checked={activeCustomBrushSettings.fillTransparent} onChange={(event) => updateCustomBrushSettings(activeCustomBrushStyle, { fillTransparent: event.target.checked })} /> Transparent fill</label>
+                      <label className="diary-brush-border-width"><span>Outline width</span><input type="range" min="0" max="24" step="0.5" value={activeCustomBrushSettings.borderWidth} onChange={(event) => updateCustomBrushSettings(activeCustomBrushStyle, { borderWidth: Number(event.target.value) })} /></label>
+                      <output>{activeCustomBrushSettings.borderWidth}px</output>
+                    </div>
+                  )}
+                  <div className="diary-brush-options">
+                    {/* 크기 동그라미 3칸. 누르면 그 칸이 선택되고, 그 칸에 저장된 크기로 그린다.
+                        점 크기는 값에 비례: 1px → 3px 점, 140px → 24px 점 (제곱근 비율이라 작은 값 차이도 보인다). */}
+                    {sizePresets.map((size, index) => {
+                      const sizePresetDot = Math.round(3 + 21 * Math.sqrt(Math.max(0, Math.min(139, size - 1)) / 139));
+                      return (
+                        <button key={index} aria-label={`Size ${size}px`} title={`${size}px`} aria-pressed={sizePresetIndex === index} onClick={() => setSizePresetIndex(index)}>
+                          <i style={{ width: sizePresetDot, height: sizePresetDot }} />
+                        </button>
+                      );
+                    })}
+                    <input aria-label="Pen size" title="Size" type="range" min="1" max="140" value={brush} onChange={(event) => changeBrushSize(Number(event.target.value))} />
+                    <output className="diary-brush-size-value">{brush}px</output>
+                    {toolPopover !== "highlighter" && !(toolPopover === "brush" && brushType === "crayon") && (
+                      <button aria-label="Pressure" title="Pressure" aria-pressed={pressure} onClick={() => setPressure(!pressure)}><PencilLine /></button>
+                    )}
                     {toolPopover !== "pen" && (
-                      <input aria-label={toolPopover === "brush" ? "브러시 투명도" : toolPopover === "effects" ? "효과 투명도" : "형광펜 투명도"} title="투명도" type="range" min="0.05" max="1" step="0.05" value={opacity} onChange={(event) => setOpacity(Number(event.target.value))} />
+                      <input aria-label={toolPopover === "brush" ? "Brush opacity" : toolPopover === "effects" ? "Effect opacity" : "Highlighter opacity"} title="Opacity" type="range" min="0.05" max="1" step="0.05" value={toolPopover === "highlighter" ? highlighterOpacity : opacity} onChange={(event) => (toolPopover === "highlighter" ? setHighlighterOpacity : setOpacity)(Number(event.target.value))} />
                     )}
                   </div>
                 </>
@@ -2901,66 +3382,69 @@ export const DiaryWorkspace = () => {
               {toolPopover === "eraser" && (
                 <div className="diary-brush-options">
                   {([
-                    ["area", Circle, "면적 지우개"],
-                    ["stroke", Eraser, "획 전체 지우기"],
-                    ["highlight", Highlighter, "형광펜만 지우기"],
+                    ["area", Circle, "Area eraser"],
+                    ["stroke", Eraser, "Erase whole stroke"],
+                    ["highlight", Highlighter, "Erase highlighter only"],
                   ] as const).map(([mode, Icon, label]) => (
                     <button key={mode} aria-label={label} title={label} aria-pressed={eraserMode === mode} onClick={() => setEraserMode(mode)}><Icon /></button>
                   ))}
-                  <input aria-label="지우개 크기" title="크기" type="range" min="1" max="40" value={brush} onChange={(event) => setBrush(Number(event.target.value))} />
+                  <input aria-label="Eraser size" title="Size" type="range" min="1" max="140" value={eraserSize} onChange={(event) => setEraserSize(Number(event.target.value))} />
+                  <output className="diary-brush-size-value">{eraserSize}px</output>
                 </div>
               )}
               {toolPopover === "page" && (
                 <div className="diary-page-options">
-                  <div className="diary-paper-tones" role="group" aria-label="종이 밝기">
+                  <div className="diary-paper-tones" role="group" aria-label="Paper tone">
                     <button
-                      aria-label="밝은 종이"
+                      aria-label="Light paper"
                       aria-pressed={!page.dark}
                       style={{ background: "#fffefb" }}
                       onClick={() => commit({ ...page, dark: false, paperColor: undefined })}
                     />
                     <button
-                      aria-label="어두운 종이"
+                      aria-label="Dark paper"
                       aria-pressed={!!page.dark}
                       style={{ background: "#252627" }}
                       onClick={() => commit({ ...page, dark: true, paperColor: undefined })}
                     />
                   </div>
-                  <input aria-label="위젯 간격" title="위젯 간격" type="range" min="0" max="28" step="2" value={page.widgetGap ?? 8} onChange={(event) => commit({ ...page, widgetGap: Number(event.target.value) })} />
-                  <input aria-label="위젯 모서리" title="위젯 모서리" type="range" min="0" max="36" step="2" value={page.widgetRadius ?? 20} onChange={(event) => commit({ ...page, widgetRadius: Number(event.target.value) })} />
+                  <input aria-label="Widget spacing" title="Widget spacing" type="range" min="0" max="28" step="2" value={page.widgetGap ?? 8} onChange={(event) => commit({ ...page, widgetGap: Number(event.target.value) })} />
+                  <input aria-label="Widget corners" title="Widget corners" type="range" min="0" max="36" step="2" value={page.widgetRadius ?? 20} onChange={(event) => commit({ ...page, widgetRadius: Number(event.target.value) })} />
                 </div>
               )}
             </div>
           )}
-          <div className="diary-tools" role="toolbar" aria-label="다꾸 도구">
+          <div className="diary-tools" role="toolbar" aria-label="Diary tools">
+          <div className="diary-tool-row diary-tool-row--actions">
           <button
             className="diary-toolbar-grip"
-            aria-label="도구막대 이동"
-            title="드래그해서 도구막대 이동"
+            aria-label="Move toolbar"
+            title="Drag to move the toolbar"
             onPointerDown={startToolDockDrag}
+            onPointerMove={moveToolDockDrag}
             onPointerUp={finishToolDockDrag}
-            onPointerCancel={finishToolDockDrag}
+            onPointerCancel={() => { toolDragPointer.current = null; }}
           ><Grip /></button>
-          <button aria-label={arrangeMode ? "배치 완료" : "위젯 배치 편집"} aria-pressed={arrangeMode} title={arrangeMode ? "배치 완료" : "위젯 배치 편집"} onClick={() => {
+          <button aria-label={arrangeMode ? "Done arranging" : "Arrange widgets"} aria-pressed={arrangeMode} title={arrangeMode ? "Done arranging" : "Arrange widgets"} onClick={() => {
             setArrangeMode(!arrangeMode);
             if (arrangeMode) { setMultiSelected([]); setSelected(null); }
           }}>{arrangeMode ? <Check /> : <Layers />}</button>
-          <button onClick={undo} disabled={!history.length} aria-label="실행 취소" title="실행 취소"><Undo2 /></button>
-          <button onClick={redo} disabled={!future.length} aria-label="다시 실행" title="다시 실행"><Redo2 /></button>
+          <button onClick={undo} disabled={!history.length} aria-label="Undo" title="Undo"><Undo2 /></button>
+          <button onClick={redo} disabled={!future.length} aria-label="Redo" title="Redo"><Redo2 /></button>
           <i />
-          <button aria-pressed={tool === "select"} onClick={() => { setTool("select"); setHandwritingTarget(null); }} aria-label="선택 / 이동" title="선택 / 이동"><MousePointer2 /></button>
-          <button onClick={() => add("text")} aria-label="글 추가" title="글 추가"><Type /></button>
-          <button onClick={() => pickImage()} aria-label="사진 추가" title="사진 추가" disabled={uploading}><ImagePlus /></button>
+          <button aria-pressed={tool === "select"} onClick={() => { setTool("select"); setHandwritingTarget(null); }} aria-label="Select / move" title="Select / move"><MousePointer2 /></button>
+          <button onClick={() => add("text")} aria-label="Add text" title="Add text"><Type /></button>
+          <button onClick={() => pickImage()} aria-label="Add photo" title="Add photo" disabled={uploading}><ImagePlus /></button>
           <i />
-          <div className="diary-tool-modes" role="group" aria-label="필기 모드">
+          <div className="diary-tool-modes" role="group" aria-label="Drawing mode">
           <button aria-pressed={tool === "pen" && ["pen", "pencil"].includes(brushType)} aria-expanded={toolPopover === "pen"} onClick={() => {
             const active = tool === "pen" && ["pen", "pencil"].includes(brushType);
             setArrangeMode(false);
             setTool("pen");
             setSelected(null);
-            setBrushType((current) => ["pen", "pencil"].includes(current) ? current : "pen");
+            chooseBrushType(["pen", "pencil"].includes(brushType) ? brushType : "pen");
             setToolPopover(active ? (toolPopover === "pen" ? null : "pen") : null);
-          }} aria-label="펜" title="펜">
+          }} aria-label="Pen" title="Pen">
             <Pencil />
           </button>
           <button aria-pressed={tool === "pen" && ["highlighter", "straight"].includes(brushType)} aria-expanded={toolPopover === "highlighter"} onClick={() => {
@@ -2968,29 +3452,29 @@ export const DiaryWorkspace = () => {
             setArrangeMode(false);
             setTool("pen");
             setSelected(null);
-            setBrushType((current) => ["highlighter", "straight"].includes(current) ? current : "highlighter");
+            chooseBrushType(["highlighter", "straight"].includes(brushType) ? brushType : "highlighter");
             setToolPopover(active ? (toolPopover === "highlighter" ? null : "highlighter") : null);
-          }} aria-label="형광펜" title="형광펜">
+          }} aria-label="Highlighter" title="Highlighter">
             <Highlighter />
           </button>
-          <button aria-pressed={tool === "pen" && ["pastel", "watercolor"].includes(brushType)} aria-expanded={toolPopover === "brush"} onClick={() => {
-            const active = tool === "pen" && ["pastel", "watercolor"].includes(brushType);
+          <button aria-pressed={tool === "pen" && ["crayon", "watercolor", "pastel"].includes(brushType)} aria-expanded={toolPopover === "brush"} onClick={() => {
+            const active = tool === "pen" && ["crayon", "watercolor", "pastel"].includes(brushType);
             setArrangeMode(false);
             setTool("pen");
             setSelected(null);
-            setBrushType((current) => ["pastel", "watercolor"].includes(current) ? current : "pastel");
+            chooseBrushType(["crayon", "watercolor", "pastel"].includes(brushType) ? brushType : "crayon");
             setToolPopover(active ? (toolPopover === "brush" ? null : "brush") : null);
-          }} aria-label="붓" title="붓">
+          }} aria-label="Brush" title="Brush">
             <Brush />
           </button>
-          <button aria-pressed={tool === "pen" && ["fluff", "3dbrush"].includes(brushType)} aria-expanded={toolPopover === "effects"} onClick={() => {
-            const active = tool === "pen" && ["fluff", "3dbrush"].includes(brushType);
+          <button aria-pressed={tool === "pen" && ["fluff", "fluffy", "puffy", "outline", "3dbrush"].includes(brushType)} aria-expanded={toolPopover === "effects"} onClick={() => {
+            const active = tool === "pen" && ["fluff", "fluffy", "puffy", "outline", "3dbrush"].includes(brushType);
             setArrangeMode(false);
             setTool("pen");
             setSelected(null);
-            setBrushType((current) => ["fluff", "3dbrush"].includes(current) ? current : "fluff");
+            chooseBrushType(["fluff", "fluffy", "puffy", "outline", "3dbrush"].includes(brushType) ? brushType : "fluff");
             setToolPopover(active ? (toolPopover === "effects" ? null : "effects") : "effects");
-          }} aria-label="효과 브러쉬" title="효과 브러쉬">
+          }} aria-label="Effect brush" title="Effect brush">
             <WandSparkles />
           </button>
           </div>
@@ -2999,43 +3483,98 @@ export const DiaryWorkspace = () => {
             setTool("eraser");
             setSelected(null);
             setToolPopover(toolPopover === "eraser" ? null : "eraser");
-          }} aria-label="지우개" title="지우개"><Eraser /></button>
-          <div className="diary-quick-colors" role="group" aria-label="빠른 색상">
-            {swatches.map((swatch) => <button key={swatch} aria-label={`색상 ${swatch}`} aria-pressed={color === swatch} style={{ backgroundColor: swatch, "--diary-swatch-color": swatch } as CSSProperties} onClick={() => setColor(swatch)} />)}
+          }} aria-label="Eraser" title="Eraser"><Eraser /></button>
           </div>
-          <button aria-label="빠른 색상 편집" title="빠른 색상 편집" aria-expanded={paletteOpen} onClick={() => setPaletteOpen((open) => !open)}><Palette /></button>
-          <button className="diary-current-color-picker" aria-label="색상 직접 선택" title="색상 직접 선택" onClick={() => {
-            setPaletteOpen(false);
+          <div className="diary-tool-row diary-tool-row--colors">
+          <div className="diary-quick-colors" role="group" aria-label="Quick colors">
+            {swatches.map((swatch, index) => <button key={index} aria-label={`Color ${swatch}`} title="Choose drawing color" aria-pressed={swatch.toLowerCase() === color.toLowerCase()} style={{ backgroundColor: swatch, "--diary-swatch-color": swatch } as CSSProperties} onClick={() => {
+              setSelectedSwatchIndex(index);
+              setActiveBrushColor(swatch);
+            }} />)}
+            {/* 칩 테두리 강조(aria-pressed)는 "지금 펜 색과 같은 칩"이다. 예전엔 마지막에 누른 칩
+                번호를 따라가서, 붓을 바꿔 펜 색이 달라져도 엉뚱한 칩이 강조돼 있었다. */}
+          </div>
+          {/* 색 바꾸기 버튼은 하나만 둔다.
+              예전엔 팔레트 버튼이 둘이었다: "Edit selected swatch"(칩 색 바꿈)와
+              "Pick a color"(지금 펜 색만 바꿈, 칩 줄은 그대로). 둘 다 팔레트 아이콘이라
+              대부분 오른쪽(색 점 있는) 버튼을 눌렀고, 그러면 펜 색만 바뀌고 위 색 칩 줄은
+              그대로라 "색 바꿨는데 적용이 안 된다"로 보였다(실기기 피드백).
+              이제 이 버튼은 지금 고른 칩(selectedSwatchIndex)의 색을 바꾸고, 같은 색으로
+              펜 색도 바꾼다(Apply 처리: 아래 diary-color-picker-actions 의 숫자 pickerTarget 분기).
+              버튼 안 작은 점은 지금 펜 색. */}
+          <button className="diary-current-color-picker" aria-label="Change selected color" title="Change selected color" aria-expanded={pickerTarget === selectedSwatchIndex} onClick={() => {
+            setColorBeforeEdit(color);
             setColorDraft(color);
-            setPickerTarget("current");
+            setPickerTarget(selectedSwatchIndex);
           }}><Palette /><i style={{ backgroundColor: color }} /></button>
-          <button aria-expanded={toolPopover === "page"} onClick={() => setToolPopover(toolPopover === "page" ? null : "page")} aria-label="종이와 위젯 설정" title="종이와 위젯 설정"><SlidersHorizontal /></button>
-          <button onClick={() => setStickerShelf(!stickerShelf)} aria-label="저장한 스티커" title="저장한 스티커"><Star /></button>
-          <button onClick={() => setLayersOpen(!layersOpen)} aria-label="레이어" title="레이어"><Layers /></button>
+          <button aria-expanded={toolPopover === "page"} onClick={() => setToolPopover(toolPopover === "page" ? null : "page")} aria-label="Paper and widget settings" title="Paper and widget settings"><SlidersHorizontal /></button>
+          <button onClick={() => setStickerShelf(!stickerShelf)} aria-label="Saved stickers" title="Saved stickers"><Star /></button>
+          <button onClick={() => setLayersOpen(!layersOpen)} aria-label="Layers" title="Layers"><Layers /></button>
           <button
             aria-pressed={zoomLocked}
-            aria-label={zoomLocked ? "배율 잠금 해제" : "배율 고정"}
-            title={zoomLocked ? "배율 잠금 해제" : "배율 고정"}
+            aria-label={zoomLocked ? "Unlock zoom" : "Lock zoom"}
+            title={zoomLocked ? "Unlock zoom" : "Lock zoom"}
             onClick={() => setZoomLocked((locked) => !locked)}
           >{zoomLocked ? <Lock /> : <Unlock />}</button>
           <label className="diary-zoom-control">
             <span>{zoom}%</span>
-            <input aria-label="캔버스 확대" type="range" min="40" max="300" step="1" value={zoom} disabled={zoomIsLocked} onChange={(event) => setZoom(Number(event.target.value))} />
+            <input aria-label="Canvas zoom" type="range" min="40" max="300" step="1" value={zoom} disabled={zoomIsLocked} onChange={(event) => setZoom(Number(event.target.value))} />
           </label>
           </div>
-          {paletteOpen && pickerTarget === null && <div className="diary-palette-editor" role="group" aria-label="빠른 색상 편집">
-            <div className="diary-palette-editor-head"><strong>빠른 색상</strong><button aria-label="기본 색상으로 복원" title="기본 색상으로 복원" onClick={() => setSwatches(defaultSwatches)}><Undo2 /></button></div>
-            <div className="diary-palette-editor-swatches">
-              {swatches.map((swatch, index) => <button key={index} title={`색상 ${index + 1} 변경`} aria-label={`색상 ${index + 1} 변경`} style={{ backgroundColor: swatch }} onClick={() => {
-                setColorDraft(swatch);
-                setPickerTarget(index);
-              }} />)}
+          </div>
+          {pickerTarget !== null && <div className="diary-palette-editor diary-custom-color-picker" role="group" aria-label="Choose color">
+            <div className="diary-palette-editor-head"><strong>{pickerTarget === "current" ? "Choose color" : pickerTarget === "border" ? "Edit outline color" : pickerTarget === "fill" ? "Edit fill color" : `Edit swatch ${pickerTarget + 1}`}</strong>{typeof pickerTarget === "number" && <button aria-label="Restore default palette" title="Restore default palette" onClick={() => {
+              setSwatches(defaultSwatches);
+              setColorDraft(defaultSwatches[pickerTarget]);
+              setColor(defaultSwatches[selectedSwatchIndex]);
+            }}><Undo2 /></button>}<button aria-label="Close" onClick={() => setPickerTarget(null)}><X /></button></div>
+            <div className="diary-color-compare" aria-label="Previous vs. selected color">
+              <div className="diary-color-compare-item">
+                <span>Previous</span>
+                <i style={{ backgroundColor: colorBeforeEdit }} />
+                <code>{colorBeforeEdit.toUpperCase()}</code>
+              </div>
+              <div className="diary-color-compare-item">
+                <span>Selected</span>
+                <i style={{ backgroundColor: /^#[\da-f]{6}$/i.test(colorDraft) ? colorDraft : "transparent" }} />
+                {/* Selected 의 6자리 코드는 바로 고칠 수 있는 입력칸이다 ("6색 코드 누르면 바꿀 수 있게" 요청).
+                    - 예전엔 아래에 따로 HEX 줄이 있었는데 같은 값을 두 번 보여 줘서 이 칸으로 합쳤다.
+                    - # 없이 쳐도 앞에 붙여 주고, 7글자(#RRGGBB)까지만 받는다.
+                    - 6자리가 다 맞아야 미리보기 네모·Apply 가 반응한다 (위 <i>, 아래 Apply 의 정규식 검사).
+                    - 대문자 표시와 글자 크기는 widgets/diary-workspace.css 의 .diary-color-compare-item > input. */}
+                <input className="diary-color-hex-input" value={colorDraft} aria-label="HEX color code" maxLength={7} spellCheck={false} autoCapitalize="characters" autoComplete="off" onFocus={(event) => event.currentTarget.select()} onChange={(event) => {
+                  const typed = event.target.value.trim();
+                  setColorDraft((typed.startsWith("#") ? typed : `#${typed}`).slice(0, 7));
+                }} />
+              </div>
             </div>
-          </div>}
-          {pickerTarget !== null && <div className="diary-palette-editor diary-custom-color-picker" role="group" aria-label="색상 선택">
-            <div className="diary-palette-editor-head"><strong>{pickerTarget === "current" ? "색상 선택" : `빠른 색상 ${pickerTarget + 1} 편집`}</strong><button aria-label="닫기" onClick={() => setPickerTarget(null)}><X /></button></div>
+            <div className="diary-mobile-palette-swatches" role="group" aria-label="Quick colors">
+              {swatches.map((swatch, index) => <button type="button" key={index} aria-label={`Quick color ${swatch}`} title={swatch} onClick={() => setColorDraft(swatch)}><i style={{ backgroundColor: swatch }} /></button>)}
+            </div>
             {(() => {
               const { h, s, v } = hexToHsv(/^#[\da-f]{6}$/i.test(colorDraft) ? colorDraft : "#ec768f");
+              /* 색 견본 격자: 한 줄 12칸 × 12줄 = 144색.
+                 - 열(가로) = 색상. 예전엔 36° 간격 10칸이라 순수 노랑(60° 근처)이 빠지고 연두빛 노랑만 있었다
+                   ("노랑이 없다" 피드백). 사람 눈에 구분이 잘 되도록 빨강~주황~노랑 쪽은 촘촘하게,
+                   초록~파랑 쪽은 넓게 골랐다 (빨강·주홍·주황·호박·노랑·연두·초록·청록·하늘·파랑·보라·분홍).
+                 - 행(세로) = 톤. 맨 윗줄은 흰색→검정 회색 12단계, 그 아래는
+                   아주 연한 파스텔 → 파스텔 → 밝은색 → 선명한 원색 → 진한색 → 어두운색 → 차분한(탁한) 색 순서.
+                 - 열 수(12)는 widgets/diary-workspace.css 의 .diary-color-grid grid-template-columns 와 맞춰야 한다. */
+              const gridHues = [0, 18, 32, 46, 57, 85, 130, 170, 200, 228, 268, 322];
+              const gridTones: Array<[number, number]> = [
+                [0.1, 1], [0.22, 1], [0.38, 1], [0.56, 1], [0.76, 1], [1, 1],
+                [1, 0.84], [0.95, 0.66], [0.9, 0.48], [0.85, 0.32], [0.32, 0.78], [0.38, 0.52],
+              ];
+              const gridColors = [
+                ...gridHues.map((_, column) => hsvToHex(0, 0, 1 - column / (gridHues.length - 1))),
+                ...gridTones.flatMap(([toneSaturation, toneValue]) => gridHues.map((gridHue) => hsvToHex(gridHue, toneSaturation, toneValue))),
+              ];
+              /* 슬라이더(상태바) 세 개: 색상(H)·채도(S)·밝기(V) 를 자유롭게 고른다.
+                 - 막대 바탕 그라데이션은 지금 고른 색에 따라 바뀌므로 여기서 계산해 --diary-slider-track 으로 넘기고,
+                   실제로 칠하는 규칙은 themes/widgets/diary-workspace.css 의 .diary-color-slider input 에 있다.
+                 - 색상 막대는 무지개 고정이라 테마 파일에서 직접 그린다 (.diary-color-slider[data-kind="hue"]). */
+              const saturationTrack = `linear-gradient(90deg, ${hsvToHex(h, 0, v)}, ${hsvToHex(h, 1, v)})`;
+              const valueTrack = `linear-gradient(90deg, #000000, ${hsvToHex(h, s, 1)})`;
               const pickAt = (event: ReactPointerEvent<HTMLDivElement>) => {
                 const bounds = event.currentTarget.getBoundingClientRect();
                 const saturation = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
@@ -3047,20 +3586,31 @@ export const DiaryWorkspace = () => {
                   event.currentTarget.setPointerCapture(event.pointerId);
                   pickAt(event);
                 }} onPointerMove={(event) => { if (event.buttons !== 0) pickAt(event); }}><i style={{ left: `${s * 100}%`, top: `${(1 - v) * 100}%` }} /></div>
-                <label className="diary-color-hue"><span>색상 계열</span><input aria-label="색상 계열" type="range" min="0" max="360" value={Math.round(h)} onChange={(event) => setColorDraft(hsvToHex(Number(event.target.value), s, v))} /></label>
+                <div className="diary-color-sliders">
+                  <label className="diary-color-slider" data-kind="hue"><span>Hue</span><input aria-label="Hue" type="range" min="0" max="359" value={Math.round(h)} onChange={(event) => setColorDraft(hsvToHex(Number(event.target.value), s, v))} /></label>
+                  <label className="diary-color-slider" data-kind="saturation" style={{ "--diary-slider-track": saturationTrack } as CSSProperties}><span>Sat</span><input aria-label="Saturation" type="range" min="0" max="100" value={Math.round(s * 100)} onChange={(event) => setColorDraft(hsvToHex(h, Number(event.target.value) / 100, v))} /></label>
+                  <label className="diary-color-slider" data-kind="value" style={{ "--diary-slider-track": valueTrack } as CSSProperties}><span>Light</span><input aria-label="Brightness" type="range" min="0" max="100" value={Math.round(v * 100)} onChange={(event) => setColorDraft(hsvToHex(h, s, Number(event.target.value) / 100))} /></label>
+                </div>
+                <div className="diary-color-grid" role="group" aria-label="Color palette">
+                  {gridColors.map((gridColor, index) => <button key={index} aria-label={`Color ${gridColor}`} aria-pressed={colorDraft.toLowerCase() === gridColor.toLowerCase()} style={{ "--diary-picker-color": gridColor } as CSSProperties} onClick={() => setColorDraft(gridColor)} />)}
+                </div>
               </>;
             })()}
-            <label className="diary-color-hex"><span>HEX</span><input value={colorDraft} aria-label="HEX 색상 코드" maxLength={7} onChange={(event) => setColorDraft(event.target.value)} /></label>
-            <div className="diary-color-picker-actions"><button onClick={() => setPickerTarget(null)}>취소</button><button disabled={!/^#[\da-f]{6}$/i.test(colorDraft)} onClick={() => {
+            <div className="diary-color-picker-actions"><button onClick={() => setPickerTarget(null)}>Cancel</button><button disabled={!/^#[\da-f]{6}$/i.test(colorDraft)} onClick={() => {
               if (!/^#[\da-f]{6}$/i.test(colorDraft)) return;
-              if (pickerTarget === "current") setColor(colorDraft);
-              else {
-                const previous = swatches[pickerTarget];
+              if (pickerTarget === "current") {
+                setActiveBrushColor(colorDraft);
+              } else if (pickerTarget === "border") {
+                updateCustomBrushSettings(pickerBrushStyle, { borderColor: colorDraft });
+              } else if (pickerTarget === "fill") {
+                updateCustomBrushSettings(pickerBrushStyle, { fillColor: colorDraft });
+              } else {
                 setSwatches((current) => current.map((value, index) => index === pickerTarget ? colorDraft : value));
-                if (color === previous) setColor(colorDraft);
+                setSelectedSwatchIndex(pickerTarget);
+                setActiveBrushColor(colorDraft);
               }
               setPickerTarget(null);
-            }}>적용</button></div>
+            }}>Apply</button></div>
           </div>}
         </div>, toolMounts[toolDock])}
         <input
@@ -3073,13 +3623,13 @@ export const DiaryWorkspace = () => {
         />
         <span className="diary-save-status" role="status">
           {uploading ? (
-            "사진 불러오는 중…"
+            "Loading photo…"
           ) : error || storageError ? (
-            "저장 상태를 확인해 주세요"
+            "Check save status"
           ) : (
             <>
               <Check />
-              자동 저장
+              Autosaved
             </>
           )}
         </span>
@@ -3155,7 +3705,7 @@ export const DiaryWorkspace = () => {
                 />
               </label>
               <button
-                className="diary-habit-delete"
+                className="diary-habit-delete gd-hit-target"
                 onClick={() => deleteHabit(active.id)}
               >
                 습관 삭제

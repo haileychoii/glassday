@@ -100,7 +100,7 @@ const asMood = (value: unknown): JournalMood => {
 export const normalizeHashtag = (tag: string) => {
   const trimmed = tag.trim();
 
-  if (!trimmed) return "#기록";
+  if (!trimmed) return "#note";
 
   const withoutHash = trimmed.replace(/^#+/, "");
 
@@ -108,7 +108,9 @@ export const normalizeHashtag = (tag: string) => {
 };
 
 export const extractHashtags = (text: string) => {
-  const matches = text.match(/#[가-힣a-zA-Z0-9_]+/g) ?? [];
+  // 태그 글자: 한글(사용자가 한국어로 적은 태그도 계속 인식) + 영문·숫자·_ + 하이픈.
+  // 기본 태그가 "#cover-letter" 처럼 하이픈을 쓰므로 '-' 도 태그의 일부로 본다.
+  const matches = text.match(/#[가-힣a-zA-Z0-9_-]+/g) ?? [];
 
   return Array.from(
     new Set(matches.map((tag: string) => normalizeHashtag(tag)))
@@ -156,10 +158,10 @@ export const createDefaultJournalEntry = (
   date,
 
   todayTasks: [
-    createJournalTask("오늘 가장 중요한 일 1개 끝내기"),
+    createJournalTask("Finish today's most important task"),
   ],
   tomorrowTasks: [
-    createJournalTask("내일 첫 번째로 할 일 정하기"),
+    createJournalTask("Decide the first task for tomorrow"),
   ],
 
   workLog: "",
@@ -193,7 +195,7 @@ const normalizeTask = (value: unknown): JournalTask => {
 const normalizeClip = (value: unknown, fallbackDate: string): JournalClip => {
   if (!isRecord(value)) {
     return createJournalClip({
-      tag: "#기록",
+      tag: "#note",
       text: "",
       source: "journal",
       date: fallbackDate,
@@ -202,7 +204,7 @@ const normalizeClip = (value: unknown, fallbackDate: string): JournalClip => {
 
   return {
     id: asString(value.id, createId("journal-clip")),
-    tag: normalizeHashtag(asString(value.tag, "#기록")),
+    tag: normalizeHashtag(asString(value.tag, "#note")),
     text: asString(value.text),
     source: asString(value.source, "journal"),
     date: asString(value.date, fallbackDate),
@@ -299,13 +301,6 @@ export const saveJournalEntries = (entries: JournalEntry[]) => {
   );
 };
 
-export const clearJournalStorage = () => {
-  if (typeof window === "undefined") return;
-
-  window.localStorage.removeItem(JOURNAL_STORAGE_KEY);
-  window.dispatchEvent(new CustomEvent("glassday:journal-cleared"));
-};
-
 export const getJournalEntryByDate = (
   entries: JournalEntry[],
   date: string
@@ -385,10 +380,6 @@ export const getDoneTodayTaskCount = (entry: JournalEntry) => {
   return entry.todayTasks.filter((task: JournalTask) => task.done).length;
 };
 
-export const getTodayTaskCount = (entry: JournalEntry) => {
-  return entry.todayTasks.length;
-};
-
 export const createClipFromSelection = ({
   entry,
   tag,
@@ -465,34 +456,3 @@ export const getEntryHashtags = (entry: JournalEntry) => {
   );
 };
 
-export const getJournalSummary = (entries: JournalEntry[]) => {
-  const today = todayString();
-  const todayEntry = getOrCreateJournalEntry(entries, today);
-  const progress = getJournalProgress(todayEntry);
-
-  const totalClips = entries.reduce((sum: number, entry: JournalEntry) => {
-    return sum + entry.clips.length;
-  }, 0);
-
-  const unfinishedTodayTasks = todayEntry.todayTasks.filter(
-    (task: JournalTask) => !task.done
-  ).length;
-
-  return {
-    today,
-    todayEntry,
-    progress,
-    totalEntries: entries.length,
-    totalClips,
-    unfinishedTodayTasks,
-  };
-};
-
-/* 기존 import 이름 대응용 aliases */
-export const loadJournal = loadJournalEntries;
-export const saveJournal = saveJournalEntries;
-export const createEmptyJournalEntry = createDefaultJournalEntry;
-export const getOrCreateEntry = getOrCreateJournalEntry;
-export const calculateJournalProgress = getJournalProgress;
-export const getHashtagsFromText = extractHashtags;
-export const getHashtagLibrary = collectHashtagLibrary;

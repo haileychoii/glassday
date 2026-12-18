@@ -19,7 +19,7 @@
  *   임의로 변경하지 않는다.
  * ============================================================
  */
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
 import {
   GLASSDAY_STORAGE_EVENT,
@@ -86,6 +86,12 @@ export const useLocalStorage = <T,>(
 
   const [storedValue, setStoredValue] = useState<T>(() => readValue());
 
+  /* latestValueRef: setValue가 "직전 값"을 읽는 곳.
+     React state(storedValue)는 다음 렌더가 되어야 바뀌므로, 같은 이벤트 안에서
+     setValue를 여러 번 호출해도 순서대로 누적되도록 ref에 최신값을 즉시 기록한다.
+     storage event로 값이 바뀔 때(아래 effect)와 setValue 때 함께 갱신된다. */
+  const latestValueRef = useRef<T>(storedValue);
+
   useEffect(() => {
     if (!isBrowser()) return;
 
@@ -100,14 +106,18 @@ export const useLocalStorage = <T,>(
         changedKey === undefined ||
         changedKey === key
       ) {
-        setStoredValue(readValue());
+        const nextValue = readValue();
+        latestValueRef.current = nextValue;
+        setStoredValue(nextValue);
       }
     };
 
     /* Cross-tab sync: 같은 origin의 다른 브라우저 탭에서 바뀐 값을 반영한다. */
     const handleNativeStorage = (event: StorageEvent) => {
       if (event.key === null || event.key === key) {
-        setStoredValue(readValue());
+        const nextValue = readValue();
+        latestValueRef.current = nextValue;
+        setStoredValue(nextValue);
       }
     };
 
@@ -120,24 +130,35 @@ export const useLocalStorage = <T,>(
     };
   }, [key, readValue]);
 
+  /* setValue: React setState와 같은 사용법(값 또는 prev => next 함수).
+
+     왜 setStoredValue(prev => ...) 안에서 localStorage를 쓰지 않는가:
+     - React의 state updater 함수는 "순수 함수"여야 하고, 개발 모드 StrictMode
+       (src/main.tsx)에서는 일부러 두 번 실행된다.
+     - localStorage.setItem은 src/lib/glassdayStorage.ts의 patchLocalStorageEvents가
+       감싸 두어서, 쓰는 즉시 GLASSDAY_STORAGE_EVENT를 동기적으로 발생시키고
+       위 handleStorageChange가 다시 setStoredValue를 호출한다.
+     - 이 두 가지가 겹쳐서 Today Focus "+" 버튼 한 번에 할 일이 2개씩 생기는 등
+       "prev => [...prev, item]" 형태의 업데이트가 중복 적용되었다.
+     그래서 다음 값을 먼저 계산(latestValueRef 기준) → 저장 → state 반영 순서로
+     updater 밖에서 한 번만 처리한다. */
   const setValue: Dispatch<SetStateAction<T>> = useCallback(
     (value) => {
-      setStoredValue((prevValue) => {
-        const nextValue =
-          value instanceof Function ? value(prevValue) : value;
+      const nextValue =
+        value instanceof Function ? value(latestValueRef.current) : value;
+      const safeNextValue = sanitizeValue<T>(nextValue, initialValue);
 
-        const safeNextValue = sanitizeValue<T>(nextValue, initialValue);
+      latestValueRef.current = safeNextValue;
 
-        if (isBrowser()) {
-          try {
-            window.localStorage.setItem(key, JSON.stringify(safeNextValue));
-          } catch (error) {
-            console.warn(`useLocalStorage write error: ${key}`, error);
-          }
+      if (isBrowser()) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(safeNextValue));
+        } catch (error) {
+          console.warn(`useLocalStorage write error: ${key}`, error);
         }
+      }
 
-        return safeNextValue;
-      });
+      setStoredValue(safeNextValue);
     },
     [key, initialValue]
   );
@@ -151,6 +172,7 @@ export const useLocalStorage = <T,>(
       }
     }
 
+    latestValueRef.current = initialValue;
     setStoredValue(initialValue);
   }, [key, initialValue]);
 
@@ -163,6 +185,7 @@ export const useLocalStorage = <T,>(
       }
     }
 
+    latestValueRef.current = initialValue;
     setStoredValue(initialValue);
   }, [key, initialValue]);
 

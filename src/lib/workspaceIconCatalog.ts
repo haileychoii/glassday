@@ -1,3 +1,14 @@
+/**
+ * Workspace icon catalog / 워크스페이스 아이콘 목록
+ *
+ * EN: Loads and saves the list of selectable tab icons per collection.
+ *     Falls back to the built-in defaults (constants/workspaceIconChoices)
+ *     when Supabase is unavailable.
+ * KO: 탭 아이콘 선택지 목록을 컬렉션별로 불러오고 저장한다.
+ *     Supabase 를 쓸 수 없으면 기본값(constants/workspaceIconChoices)을 쓴다.
+ *
+ * Used by / 사용처: WorkspaceIconPicker, WorkspaceIconAdminManager
+ */
 import {
   workspaceIconCollections,
   type WorkspaceIconChoice,
@@ -59,7 +70,7 @@ export const loadWorkspaceIconCatalog = async (): Promise<WorkspaceIconCatalog> 
 export const saveWorkspaceIconCatalog = async (
   catalog: WorkspaceIconCatalog
 ): Promise<void> => {
-  if (!supabase) throw new Error("아이콘 공유 저장소에 연결할 수 없습니다.");
+  if (!supabase) throw new Error("Can't connect to the shared icon storage.");
 
   const { error } = await supabase.from("workspace_icon_catalog").upsert(
     {

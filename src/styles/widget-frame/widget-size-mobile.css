@@ -1,0 +1,1007 @@
+/*
+ * Shared mobile widget geometry for every theme.
+ * Connected components: MobileDashboard, shared WidgetSlot instances,
+ * and GlassCard's widget-frame header/body.
+ * Theme styles keep ownership of color, material, font family, and bevels;
+ * this final layer owns only spacing, title scale, and alignment.
+ * 모든 테마의 모바일 공통 규격 파일입니다. 테마 CSS는 색과 표면 재질을,
+ * 이 파일은 위젯 간격·헤더·제목 크기와 정렬을 맡습니다.
+ */
+
+.mobile-layout {
+  /* Shared radius tokens come from foundation/base.css. Pixel Desk alone sets them to zero. */
+  --mobile-space-2: var(--gd-mobile-space-2);
+  --mobile-widget-gap: var(--gd-mobile-widget-gap);
+  --mobile-widget-inset: var(--gd-mobile-widget-inset);
+  --mobile-content-gap: var(--gd-mobile-content-gap);
+  --mobile-tight-gap: var(--gd-mobile-tight-gap);
+  /* At a 375px phone width this resolves to the reference's balanced 16px
+   * side inset, then scales gently with the available screen width. */
+  --mobile-page-gutter: var(--gd-mobile-page-gutter);
+  --mobile-grid-gutter: var(--gd-mobile-page-gutter);
+  --mobile-widget-header-height: var(--gd-mobile-widget-header-height);
+  --mobile-widget-header-pad-inline: var(--gd-mobile-widget-inset);
+  --mobile-widget-header-pad-block: var(--gd-mobile-widget-header-pad-y);
+  --mobile-widget-title-size: var(--gd-mobile-widget-title-size);
+  --mobile-widget-subtitle-size: var(--gd-mobile-widget-subtitle-size);
+  --mobile-widget-min-body-height: var(--gd-mobile-widget-min-body-height);
+  /* Match foundation/base.css desktop widget icon slot and glyph dimensions. */
+  --mobile-widget-icon-size: var(--gd-mobile-widget-icon-size);
+  --mobile-widget-icon-glyph-size: var(--gd-mobile-widget-icon-glyph-size);
+  /* Keep header actions comfortably tappable on every phone width. */
+  --mobile-widget-action-size: var(--gd-mobile-widget-action-size);
+}
+
+/* One radius hierarchy for nested mobile surfaces across rounded themes.
+ * Outer widget: 20px; inset surface: 12px; control: 8px. Circular actions
+ * and Pixel Desk are intentionally excluded. */
+
+/* In glass themes Memo's workspace is a transparent layout wrapper, not a
+ * second card. Keep its paper editor as the only rounded inset surface. */
+
+/* A compact, shared 4-point rhythm for the mobile shell and navigation. */
+body:has(.mobile-layout) .mobile-layout .mobile-header {
+  gap: var(--gd-mobile-space-2) !important;
+  padding: calc(var(--gd-mobile-space-2) + env(safe-area-inset-top))
+    max(var(--gd-mobile-space-4), env(safe-area-inset-right))
+    var(--gd-mobile-space-2) max(var(--gd-mobile-space-4), env(safe-area-inset-left)) !important;
+}
+
+body:has(.mobile-layout) .mobile-layout .mobile-header-actions {
+  gap: var(--gd-mobile-space-1) !important;
+}
+
+body:has(.mobile-layout) .mobile-layout .mobile-navigation {
+  padding: var(--gd-mobile-space-2) max(var(--gd-mobile-space-2), env(safe-area-inset-right))
+    calc(var(--gd-mobile-space-2) + env(safe-area-inset-bottom))
+    max(var(--gd-mobile-space-2), env(safe-area-inset-left)) !important;
+}
+
+body:has(.mobile-layout) .mobile-layout .mobile-navigation-item {
+  gap: var(--gd-mobile-space-1) !important;
+}
+
+/* Keep the dock compact whenever the mobile shell is active, including Android
+   desktop-site mode where the CSS viewport can be wider than a phone breakpoint. */
+body:has(.mobile-layout) .mobile-layout .mobile-navigation {
+  /* Give every workspace and the add action an equal share so six icons plus
+     Add stay visible together at phone widths. Theme rules still own colors. */
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: hidden !important;
+  gap: 2px !important;
+}
+
+body:has(.mobile-layout) .mobile-layout .mobile-navigation-item {
+  display: flex !important;
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 48px !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 2px !important;
+}
+
+body:has(.mobile-layout) .mobile-layout .mobile-navigation-action {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 48px !important;
+  align-self: center !important;
+}
+
+:is(html, body)[data-theme="pixel-desk"]:has(.mobile-layout)
+  .mobile-navigation-item > :is(svg, img, .workspace-theme-icon, .pixel-tab-icon) {
+  flex: 0 0 28px !important;
+  width: 28px !important;
+  min-width: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+}
+
+/* Intentional exceptions belong in the owning theme/widget file: override one
+ * `--mobile-widget-*` alias on its themed layout or target slot/card. Shared
+ * geometry consumes these aliases, so scoped token overrides stay effective. */
+
+/* All mobile slots align to the same four-column frame. Full widgets span all
+ * four, half widgets span two; vertical spacing stays at the existing token. */
+.mobile-layout .mobile-dashboard,
+:is(html, body):is([data-theme], [class*="theme-"])
+  .mobile-layout .mobile-dashboard {
+  width: 100% !important;
+  max-width: 760px !important;
+  margin-inline: auto !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  row-gap: var(--mobile-widget-gap) !important;
+  column-gap: var(--mobile-grid-gutter) !important;
+  /* The same fixed inset owns both outer edges for every theme. Do not let
+   * theme/browser safe-area values make one side wider than the other. */
+  padding: var(--mobile-space-2) var(--mobile-page-gutter)
+    calc(var(--mobile-page-gutter) + env(safe-area-inset-bottom)) !important;
+  box-sizing: border-box !important;
+  justify-self: stretch !important;
+}
+
+/* The dashboard alone owns the outer screen gutter. No theme or card wrapper
+ * may add a second offset around a widget. / 바깥 위치와 간격은 대시보드만 소유합니다. */
+.mobile-layout .mobile-main {
+  padding: 0 !important;
+  /* Keep a slim rail when Display > Scrollbars is set to Show. The global
+   * preference class can still hide it without changing scroll behavior. */
+  scrollbar-width: thin !important;
+  scrollbar-color: var(--gd-scrollbar-thumb) transparent !important;
+}
+
+.mobile-layout .mobile-main::-webkit-scrollbar {
+  width: 4px !important;
+  height: 4px !important;
+}
+
+.mobile-layout .mobile-widget-slot {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  justify-self: stretch !important;
+}
+
+/* Non-fixed widget hosts size to their content; scroll-card hosts inherit
+ * their slot height in the fixed-host rule below. */
+body:has(.mobile-layout) .mobile-layout
+  .mobile-widget-slot:not([data-widget-id="memo"]):not([data-widget-id="timer"]):not([data-widget-id="journal"])
+  > .widget-instance-root {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.mobile-layout .mobile-widget-slot[data-widget-id] > .widget-instance-root,
+.mobile-layout .mobile-widget-slot[data-widget-id] > .widget-instance-root > .glass-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* WidgetSlot reparents the same DOM node used by the desktop grid. That node
+ * keeps React Grid Layout's absolute position, transform and pixel height
+ * unless mobile explicitly resets them. Those desktop coordinates leave
+ * empty grid rows and make cards appear as isolated horizontal rules. */
+.mobile-layout .mobile-widget-slot[data-widget-id] > .widget-instance-root {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  z-index: auto !important;
+}
+
+.mobile-layout .mobile-widget-slot[data-widget-id] > .widget-instance-root > .glass-card {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+}
+
+/* Content-height cards must not use size containment: it suppresses intrinsic
+ * block sizing and lets their contents paint over later dashboard widgets.
+ * Keep width container queries, while the fixed scroll cards keep their own
+ * explicit height contract below.
+ * 자연 높이 위젯은 높이 size containment를 해제해 다음 카드를 덮지 않게 합니다. */
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id]
+  :is(.glass-card, .career-widget):not(.memo-widget):not(.timer-widget):not(.daily-journal-widget) {
+  container-type: inline-size !important;
+}
+
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="study"]
+  > .widget-instance-root > .glass-card.study-widget {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Memo and Journal use a 100%-height GlassCard with an internal scroll region.
+ * Their slot already has a mobile height, so preserve that definite height on
+ * the portal host; auto-height hosts collapse the card's 1fr content row.
+ * Memo/Journal은 카드 내부 스크롤을 쓰므로 슬롯의 높이를 호스트까지 전달합니다. */
+.mobile-layout .mobile-widget-slot:is(
+  [data-widget-id="memo"],
+  [data-widget-id="journal"]
+) > .widget-instance-root {
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* A GlassCard must not inherit the desktop grid cell height on phones.
+ * 모바일에서는 저장된 데스크톱 셀 높이가 카드 본문을 접지 않게 합니다. */
+.mobile-layout .mobile-widget-slot[data-widget-id]:not([data-widget-id="memo"]):not([data-widget-id="timer"]):not([data-widget-id="journal"])
+  > .widget-instance-root > .glass-card {
+  display: grid !important;
+  grid-template-rows: auto minmax(var(--mobile-widget-min-body-height), auto) !important;
+  height: auto !important;
+  min-height: var(--mobile-widget-min-body-height) !important;
+  max-height: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+.mobile-layout .mobile-widget-slot[data-widget-id]:not([data-widget-id="memo"]):not([data-widget-id="timer"]):not([data-widget-id="journal"])
+  > .widget-instance-root > .glass-card > .widget-frame__body {
+  height: auto !important;
+  min-height: var(--mobile-widget-min-body-height) !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Long/fixed cards also keep a real body row when their inner layout has no
+ * intrinsic height (for example an empty Journal or Memo). This prevents the
+ * card from rendering as only a one-pixel border line. */
+.mobile-layout .mobile-widget-slot[data-widget-id]
+  > .widget-instance-root > .glass-card > .widget-frame__body {
+  min-height: var(--mobile-widget-min-body-height) !important;
+}
+
+/* Today Focus and Alert Center must grow to their full content height on mobile.
+ * Fixed/1fr desktop tracks made their content spill over the next widget. */
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot:is(
+  [data-widget-id="today"], [data-widget-id="alerts"]
+) {
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot:is(
+  [data-widget-id="today"], [data-widget-id="alerts"]
+) > .widget-instance-root {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="today"]
+  > .widget-instance-root > .today-focus-widget,
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="alerts"]
+  > .widget-instance-root > .alert-center-widget {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot:is(
+  [data-widget-id="today"], [data-widget-id="alerts"]
+) > .widget-instance-root > :is(.today-focus-widget, .alert-center-widget)
+  > .widget-frame__body {
+  display: block !important;
+  flex: none !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="today"] .today-focus {
+  display: grid !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="alerts"] .alert-center-list {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+/* (Pink Diary 모바일 색 규칙은 테마 파일 themes/pink-diary.css 로 옮겼다 — 틀 파일에는 색을 두지 않는다.) */
+
+/* The Settings portal is outside MobileLayout in the DOM; scope it through the
+ * body marker so all six sections fit without a sideways-scrolling tab strip.
+ * 설정창은 portal로 별도 배치되므로 body의 모바일 상태를 기준으로 2열 정렬합니다. */
+body:has(.mobile-layout) .settings-section-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  width: 100%;
+  overflow: visible !important;
+}
+
+body:has(.mobile-layout) .settings-section-tab {
+  min-width: 0 !important;
+  flex: initial !important;
+  white-space: normal !important;
+}
+
+.mobile-layout .mobile-widget-slot[data-widget-id] .widget-frame__subtitle {
+  display: block !important;
+  font-size: var(--mobile-widget-subtitle-size) !important;
+  line-height: 1.3 !important;
+}
+
+.mobile-layout .mobile-widget-slot[data-widget-id] :is(.widget-frame__actions button) {
+  min-width: var(--mobile-widget-action-size) !important;
+  min-height: var(--mobile-widget-action-size) !important;
+  height: var(--mobile-widget-action-size) !important;
+  padding: 0 var(--gd-sp-2) !important;
+  gap: var(--gd-sp-2) !important;
+  font-size: var(--gd-widget-text-meta) !important;
+  box-sizing: border-box !important;
+}
+
+/* The Journal scrolls inside the widget; avoid reserving a second right gutter
+ * beside the page's own scrollbar. / Journal 내부에 추가 여백을 예약하지 않습니다. */
+body:has(.mobile-layout) .mobile-layout .daily-journal-widget .journal-content {
+  scrollbar-gutter: auto !important;
+  padding-right: 0 !important;
+}
+
+/* Frame-level padding is identical in every theme and for every GlassCard.
+ * 테마와 위젯 종류에 상관없이 카드 프레임 안쪽 여백을 하나로 고정합니다. */
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id]
+  > .widget-instance-root > .glass-card {
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id]
+  > .widget-instance-root > .glass-card > .widget-frame__body {
+  margin: 0 !important;
+  /* 위: 제목줄 아래 ~ 콘텐츠 시작 (데스크톱과 같은 4px), 좌우·아래: 카드 안쪽 여백.
+     값은 foundation/layout-tokens.css "7. 모바일 위젯 틀". */
+  padding: var(--gd-mobile-widget-content-gap-top) var(--mobile-widget-inset)
+    var(--mobile-widget-inset) !important;
+}
+
+/* The shared card owns the only visible surface around widget content. */
+body:has(.mobile-layout) .mobile-layout
+  .mobile-widget-slot .glass-card
+  > .widget-frame__body {
+  min-width: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* The GlassCard is the single outer surface for every standard widget. Its
+ * first child is a layout wrapper (planner, list, calendar frame, etc.), so
+ * theme fills belong on the actual sections inside that wrapper instead.
+ * Memo deliberately keeps its paper surface; Journal's content wrapper is
+ * transparent like the other widgets, while its inner sections still scroll. */
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id]
+  > .widget-instance-root > .glass-card:not(.memo-widget)
+  > .widget-frame__body > :first-child {
+  background: transparent;
+  background-image: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body:has(.mobile-layout) .mobile-layout
+  .mobile-widget-slot .glass-card
+  > .widget-frame__body > :first-child {
+  min-width: 0;
+}
+
+/* Memo's paper/workspace fills the already-inset body; a second workspace
+ * padding made its visible content start farther in than every other widget. */
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="memo"]
+  > .widget-instance-root > .memo-widget > .widget-frame__body .memo-workspace {
+  padding: 0 !important;
+}
+
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="memo"]
+  > .widget-instance-root > .memo-widget > .widget-frame__body
+  :is(.memo-title-input, .memo-title-view, .memo-editor) {
+  padding-inline: 0 !important;
+  margin-inline: 0 !important;
+}
+
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="memo"]
+  > .widget-instance-root > .memo-widget > .widget-frame__body .memo-editor {
+  scrollbar-gutter: auto !important;
+}
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+    html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk,
+    html.theme-pixel, body.theme-pixel) .mobile-layout
+  .mobile-widget-slot[data-widget-id] :is(.widget-frame__title, .widget-frame__icon) {
+  color: var(--w95-light, #fff) !important;
+}
+
+/* Natural-height cards follow their content. Keep a fixed scroll surface only
+ * for long-form Journal/Memo and the dedicated Timer panel. */
+.mobile-layout .mobile-dashboard > .mobile-widget-slot {
+  height: auto !important;
+  min-height: 0 !important;
+  align-self: start;
+}
+
+.mobile-layout .mobile-dashboard > .mobile-widget-slot:is(
+  [data-widget-id="journal"],
+  [data-widget-id="memo"]
+) {
+  height: var(--gd-mobile-widget-long-height) !important;
+}
+
+/* Shared modern-theme widget surface: one rule owns standard and dedicated
+ * cards. Theme files supply token values only; they do not restyle one widget.
+ * 모바일 공통 카드 재질은 위젯 종류마다 따로 배경을 정의하지 않습니다. */
+:is(html, body):is(
+  [data-theme="pastel"], .theme-pastel,
+  [data-theme="glass-light"], .theme-glass-light,
+  [data-theme="glass-dark"], .theme-glass-dark,
+  [data-theme="aurora"], .theme-aurora
+) .mobile-layout :is(.mobile-widget-slot .glass-card) {
+  color: hsl(var(--foreground) / 0.92) !important;
+  border: 1px solid var(--gd-surface-border) !important;
+  background: var(--gd-surface-bg) !important;
+  background-clip: padding-box !important;
+  box-shadow: var(--gd-surface-shadow) !important;
+  backdrop-filter: var(--gd-surface-filter, blur(20px)) !important;
+  -webkit-backdrop-filter: var(--gd-surface-filter, blur(20px)) !important;
+}
+
+/* Money's desktop panels use opaque white gradients of their own. On mobile,
+ * make them consume the same inner-glass material as every other widget, and
+ * leave the sticky tab rail clear so it does not form a bright slab.
+ * Money 안쪽 패널도 공통 유리 토큰을 사용하고 탭 바탕은 투명하게 둡니다. */
+:is(html, body):is(
+  [data-theme="pastel"], .theme-pastel,
+  [data-theme="glass-light"], .theme-glass-light,
+  [data-theme="glass-dark"], .theme-glass-dark,
+  [data-theme="aurora"], .theme-aurora
+) .mobile-layout .mobile-widget-slot[data-widget-id="money"] :is(.money-detail-card) {
+  background: var(--gd-inner-bg) !important;
+  border-color: var(--gd-inner-border) !important;
+  box-shadow: var(--gd-widget-panel-shadow) !important;
+  backdrop-filter: var(--gd-surface-filter, blur(20px)) !important;
+  -webkit-backdrop-filter: var(--gd-surface-filter, blur(20px)) !important;
+}
+
+:is(html, body):is(
+  [data-theme="pastel"], .theme-pastel,
+  [data-theme="glass-light"], .theme-glass-light,
+  [data-theme="glass-dark"], .theme-glass-dark,
+  [data-theme="aurora"], .theme-aurora
+) .mobile-layout .mobile-widget-slot[data-widget-id="money"] .money-section-tabs {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* FINAL MOBILE WIDGET HEADER CONTRACT
+ * Standard GlassCards and the three compact mobile cards now share the same
+ * title class, icon slot, type scale and surface token. Dedicated cards already
+ * have the shared outer inset, so their header itself must add no second inset.
+ * 일반 위젯과 모바일 전용 카드의 제목/아이콘/배경/시작선을 한 규칙으로 맞춥니다. */
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id]
+  > .widget-instance-root > :is(.glass-card, .career-widget)
+  > .widget-frame__header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+  height: var(--mobile-widget-header-height) !important;
+  min-height: var(--mobile-widget-header-height) !important;
+  max-height: var(--mobile-widget-header-height) !important;
+  padding-block: var(--mobile-widget-header-pad-block) !important;
+  padding-inline: var(--mobile-widget-header-pad-inline) !important;
+  gap: var(--mobile-content-gap) !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+}
+
+/* Normalize every header inside a mobile widget slot, including headers
+ * rendered one wrapper deeper by feature widgets. The direct-child rule above
+ * remains the frame contract; this descendant rule closes wrapper-specific
+ * gaps so each title row gets the same vertical padding and center line.
+ * 모바일 위젯 안에서 한 단계 더 감싸진 헤더도 같은 높이와 세로 기준선을 씁니다. */
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id]
+  :is(.widget-frame__header) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  height: var(--mobile-widget-header-height) !important;
+  min-height: var(--mobile-widget-header-height) !important;
+  max-height: var(--mobile-widget-header-height) !important;
+  padding-block: var(--mobile-widget-header-pad-block) !important;
+  box-sizing: border-box !important;
+}
+
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id]
+  .widget-frame__header > .widget-frame__title-group {
+  display: flex !important;
+  /* Align the icon and title on one vertical center line, left to right. */
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex: 0 1 auto !important;
+  margin-right: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: var(--mobile-content-gap) !important;
+  background: transparent !important;
+  text-align: left !important;
+}
+
+/* Desktop title copies reserve a 32px row and pin text to its top edge. On a
+ * phone that makes the title sit higher than the 22px icon slot. Remove that
+ * desktop minimum and give the title the same vertical box as the icon. */
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id]
+  .widget-frame__header .widget-frame__copy {
+  min-height: 0 !important;
+  height: auto !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: var(--mobile-tight-gap) !important;
+  text-align: left !important;
+}
+
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id]
+  .widget-frame__icon {
+  display: inline-flex !important;
+  flex: 0 0 var(--mobile-widget-icon-size) !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: var(--mobile-widget-icon-size) !important;
+  min-width: var(--mobile-widget-icon-size) !important;
+  height: var(--mobile-widget-icon-size) !important;
+  /* 데스크톱 틀(widget-size-and-spacing.css)의 min-height(28px)를 모바일 아이콘 크기로 되돌린다. */
+  min-height: var(--mobile-widget-icon-size) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id]
+  .widget-frame__icon svg {
+  display: block !important;
+  flex: none !important;
+  width: var(--mobile-widget-icon-glyph-size) !important;
+  height: var(--mobile-widget-icon-glyph-size) !important;
+  /* 위젯 제목 옆 아이콘이 "작은 원에 잘린 것처럼" 가장자리가 깎여 보였다(실기기 피드백:
+     Study 책 아이콘 양옆, Today Focus 반짝이 왼쪽 끝). svg 기본값 overflow:hidden 이
+     굵은 선(lucide stroke)의 바깥쪽 절반을 svg 칸 경계에서 잘랐다.
+     선이 칸 밖으로 살짝 나가도 그대로 보이게 한다. 크기는 그대로. */
+  overflow: visible !important;
+  /* 모서리 둥글림이 svg 에 붙으면(공통 둥근 모서리 규칙 등) 그림이 작은 원 모양으로 깎인다. 아이콘 그림 자체는 모서리를 두지 않는다. */
+  border-radius: 0 !important;
+  clip-path: none !important;
+}
+
+/* All bottom-tab glyphs share a fixed square icon box. This removes baseline
+   shifts between SVGs, emoji, and transparent PNG artwork. */
+
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id]
+  .widget-frame__title {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  min-width: 0 !important;
+  min-height: var(--mobile-widget-icon-size) !important;
+  margin: 0 !important;
+  font-size: var(--mobile-widget-title-size) !important;
+  font-weight: 700 !important;
+  line-height: var(--mobile-widget-icon-size) !important;
+  letter-spacing: 0 !important;
+  text-align: left !important;
+}
+
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id]
+  .widget-frame__header > .widget-frame__actions {
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  margin-left: auto !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* The widget frame supplies the memo's single shared inset. Remove the paper
+ * editor's legacy white stroke and highlight in the compact dashboard card;
+ * keep its note-specific paper fill and typography intact. */
+body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="memo"]
+  :is(.memo-workspace, .memo-editor-shell, .memo-editor) {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Mobile settings are a focused full-screen surface, not another translucent
+ * widget. Keep the dashboard out of the text layer and give controls room to
+ * breathe on phone-sized screens. */
+@media (max-width: 767px) {
+  body:has(.mobile-layout) .settings-modal-window {
+    color: #20232b !important;
+    background: #f4f5f8 !important;
+    border: 0 !important;
+    box-shadow: 0 18px 56px rgb(0 0 0 / 0.2) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  body:has(.mobile-layout) .settings-modal-header {
+    color: #20232b !important;
+    background: #fff !important;
+    border-bottom: 1px solid #e3e5eb !important;
+  }
+
+  body:has(.mobile-layout) .settings-modal-body {
+    background: #f4f5f8 !important;
+    padding: var(--gd-mobile-space-4) max(var(--gd-mobile-space-4), env(safe-area-inset-right))
+      calc(var(--gd-mobile-space-4) + env(safe-area-inset-bottom))
+      max(var(--gd-mobile-space-4), env(safe-area-inset-left)) !important;
+    gap: var(--gd-mobile-space-3) !important;
+  }
+
+  body:has(.mobile-layout) .settings-section,
+  body:has(.mobile-layout) .settings-card {
+    color: #20232b !important;
+    background: #fff !important;
+    padding: var(--gd-mobile-space-3) !important;
+    gap: var(--gd-mobile-space-3) !important;
+    border: 1px solid #e5e7ed !important;
+    box-shadow: 0 2px 8px rgb(25 35 55 / 0.04) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  body:has(.mobile-layout) .settings-section-title,
+  body:has(.mobile-layout) .settings-card-title {
+    margin-bottom: 5px !important;
+    color: #202638 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+  }
+
+  body:has(.mobile-layout) .settings-theme-grid,
+  html[data-theme] body:has(.mobile-layout) .settings-theme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: var(--gd-mobile-space-2) !important;
+  }
+
+  body:has(.mobile-layout) .settings-theme-card,
+  html[data-theme] body:has(.mobile-layout) .settings-theme-card {
+    min-height: 0 !important;
+    padding: var(--gd-mobile-space-2) !important;
+    gap: 4px !important;
+    color: #252936 !important;
+    background: #f7f8fa !important;
+    border: 1px solid #e1e4eb !important;
+    box-shadow: none !important;
+    grid-template-rows: 28px auto auto !important;
+  }
+
+  body:has(.mobile-layout) .settings-theme-card.is-active {
+    background: #edf4ff !important;
+    border-color: #7eafff !important;
+    box-shadow: 0 0 0 2px rgb(50 125 235 / 0.12) !important;
+  }
+
+  body:has(.mobile-layout) .settings-theme-preview,
+  html[data-theme] body:has(.mobile-layout) .settings-theme-preview {
+    height: 28px !important;
+    min-height: 28px !important;
+    margin-bottom: 4px !important;
+    padding: 4px 6px !important;
+  }
+
+  body:has(.mobile-layout) .settings-theme-card strong {
+    color: inherit !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+  }
+
+  body:has(.mobile-layout) .settings-theme-card small {
+    display: block !important;
+    margin: 0 !important;
+    color: #4d5565 !important;
+    font-size: 10.5px !important;
+    line-height: 1.3 !important;
+  }
+
+  body:has(.mobile-layout) .settings-input,
+  body:has(.mobile-layout) .settings-modal-window :is(input, select, textarea) {
+    color: #20232b !important;
+    background: #fff !important;
+    border-color: #d8dce5 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  :is(html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+      html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout)
+    .settings-modal-window {
+    color: #f3f5fa !important;
+    background: #171a21 !important;
+    border-color: #343945 !important;
+  }
+
+  :is(html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+      html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout)
+    .settings-modal-header {
+    color: #f3f5fa !important;
+    background: #20242d !important;
+    border-bottom-color: #363b47 !important;
+  }
+
+  :is(html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+      html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout)
+    .settings-modal-body {
+    background: #171a21 !important;
+  }
+
+  :is(html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+      html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout)
+    :is(.settings-section, .settings-card) {
+    color: #f3f5fa !important;
+    background: #222630 !important;
+    border-color: #383e4a !important;
+  }
+
+  :is(html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+      html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout)
+    .settings-theme-card {
+    color: #f3f5fa !important;
+    background: #292e39 !important;
+    border-color: #424957 !important;
+  }
+
+  :is(html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+      html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout)
+    .settings-theme-card.is-active {
+    background: #263a55 !important;
+    border-color: #79adf2 !important;
+  }
+
+  :is(html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+      html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout)
+    .settings-theme-card small {
+    color: #b9c0ce !important;
+  }
+
+  :is(html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+      html.theme-glass-dark, body.theme-glass-dark):has(.mobile-layout)
+    .settings-modal-window :is(input, select, textarea) {
+    color: #f3f5fa !important;
+    background: #171a21 !important;
+    border-color: #4a5160 !important;
+  }
+
+  :is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+      html.theme-pixel-desk, body.theme-pixel-desk):has(.mobile-layout)
+    .settings-modal-window {
+    color: #000 !important;
+    background: #c0c0c0 !important;
+    border: 2px solid #000 !important;
+    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080 !important;
+  }
+
+  :is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+      html.theme-pixel-desk, body.theme-pixel-desk):has(.mobile-layout)
+    .settings-modal-header {
+    color: #fff !important;
+    background: #000080 !important;
+    border-bottom: 2px solid #000 !important;
+  }
+
+  :is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+      html.theme-pixel-desk, body.theme-pixel-desk):has(.mobile-layout)
+    .settings-modal-body {
+    background: #c0c0c0 !important;
+  }
+
+  :is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+      html.theme-pixel-desk, body.theme-pixel-desk):has(.mobile-layout)
+    :is(.settings-section, .settings-card, .settings-theme-card) {
+    color: #000 !important;
+    background: #c0c0c0 !important;
+    border: 2px outset #dfdfdf !important;
+    box-shadow: none !important;
+  }
+
+  :is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+      html.theme-pixel-desk, body.theme-pixel-desk):has(.mobile-layout)
+    .settings-theme-card.is-active {
+    color: #fff !important;
+    background: #000080 !important;
+    border-style: inset !important;
+  }
+
+  /* Win95 선택 항목: 남색 바탕 + 흰 글자. 이름/설명 모두 흰색으로 강제. */
+  :is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+      html.theme-pixel-desk, body.theme-pixel-desk):has(.mobile-layout)
+    .settings-theme-card.is-active :is(strong, small) {
+    color: #fff !important;
+  }
+}
+
+/* All mobile widget content surfaces use the same nested radius step. Color,
+   fill, shadow and borders still come from their active theme. */
+
+/* Settings geometry has one owner across every theme. Theme styles may paint
+   these same boxes, but cannot change their dimensions or spacing. */
+.settings-modal-window,
+.settings-window,
+.settings-panel {
+  width: min(860px, calc(100vw - 40px)) !important;
+  max-width: 860px !important;
+  height: min(760px, calc(100dvh - 48px)) !important;
+  max-height: calc(100dvh - 48px) !important;
+  display: grid !important;
+  grid-template-rows: 78px auto minmax(0, 1fr) !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.settings-modal-header,
+.settings-header,
+.settings-titlebar {
+  height: 78px !important;
+  min-height: 78px !important;
+  padding: 16px 22px !important;
+  gap: 16px !important;
+  box-sizing: border-box !important;
+}
+
+.settings-modal-icon,
+.settings-icon {
+  width: 38px !important;
+  min-width: 38px !important;
+  height: 38px !important;
+}
+
+.settings-modal-title-wrap { gap: 12px !important; }
+.settings-modal-title-text { gap: 4px !important; }
+.settings-modal-header h2 { font-size: 16px !important; line-height: 1.1 !important; }
+.settings-modal-header p { font-size: 13px !important; line-height: 1.2 !important; }
+
+.settings-modal-body,
+.settings-body,
+.settings-content,
+html[data-theme] body .settings-modal-body,
+html[data-theme] body .settings-body,
+html[data-theme] body .settings-content {
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 18px 22px 24px !important;
+  gap: 18px !important;
+  overflow: auto !important;
+  box-sizing: border-box !important;
+}
+
+.settings-section,
+.settings-card,
+html[data-theme] body .settings-section,
+html[data-theme] body .settings-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 18px !important;
+  gap: 18px !important;
+  box-sizing: border-box !important;
+}
+
+.settings-theme-card,
+html[data-theme] body .settings-theme-card {
+  min-height: 136px !important;
+  padding: 14px !important;
+  gap: 8px !important;
+}
+
+.settings-theme-preview { height: 68px !important; min-height: 68px !important; }
+
+@media (max-width: 767px) {
+  body:has(.mobile-layout) .settings-modal-backdrop {
+    place-items: stretch !important;
+    padding: 0 !important;
+  }
+
+  body:has(.mobile-layout) :is(.settings-modal-window, .settings-window, .settings-panel) {
+    width: 100% !important;
+    max-width: none !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    grid-template-rows: 58px auto minmax(0, 1fr) !important;
+    transform: none !important;
+  }
+
+  /* 모바일 설정 창은 화면 아래 끝까지 닿으므로 아래 두 모서리는 각지게(모든 테마 공통). */
+  html body:has(.mobile-layout) :is(.settings-modal-window, .settings-window, .settings-panel):not(#gd-settings-sheet) {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+  }
+
+  body:has(.mobile-layout) :is(.settings-modal-header, .settings-header, .settings-titlebar) {
+    height: 58px !important;
+    min-height: 58px !important;
+    padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left)) !important;
+    gap: 8px !important;
+  }
+
+  body:has(.mobile-layout) :is(.settings-modal-icon, .settings-icon) {
+    width: 30px !important;
+    min-width: 30px !important;
+    height: 30px !important;
+  }
+
+  body:has(.mobile-layout) .settings-modal-title-wrap { gap: 8px !important; }
+  body:has(.mobile-layout) .settings-modal-header h2 { font-size: 14px !important; line-height: 1.15 !important; }
+  body:has(.mobile-layout) .settings-modal-header p { display: none !important; }
+
+  body:has(.mobile-layout) :is(.settings-close-button, .settings-modal-header > button, .settings-header > button, .settings-titlebar > button) {
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+  }
+
+  body:has(.mobile-layout) :is(.settings-modal-body, .settings-body, .settings-content),
+html[data-theme] body:has(.mobile-layout) :is(.settings-modal-body, .settings-body, .settings-content) {
+    padding: 8px max(8px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)) !important;
+    gap: 8px !important;
+  }
+
+  body:has(.mobile-layout) :is(.settings-section, .settings-card),
+  html[data-theme] body:has(.mobile-layout) :is(.settings-section, .settings-card) {
+    padding: 10px !important;
+    gap: 10px !important;
+  }
+
+}
+
+/* Settings inputs on mobile / 모바일 설정 창 입력칸
+   EN: Smaller text than the global 16px mobile input size.
+   KO: 전역 모바일 입력 글씨(16px)보다 작게. */
+@media (max-width: 767px) {
+  html body:has(.mobile-layout) .settings-modal-window :is(input, select, textarea, .settings-input):not(#gd-settings-input) {
+    font-size: 14px !important;
+  }
+}
+
+/* Today Focus task text on mobile / 모바일 Today Focus 할 일 글씨
+   EN: It is an <input>, so the global 16px mobile input size made it larger
+       than every other row. Match the widget's item text size.
+   KO: <input> 이라 전역 모바일 입력 글씨(16px)를 받아 다른 줄보다 컸다. 위젯 항목 글씨에 맞춘다. */
+@media (max-width: 767px) {
+  html body .mobile-layout .today-focus-task-input:not(#gd-focus-input) {
+    font-size: var(--gd-widget-text-item, 14px) !important;
+  }
+}

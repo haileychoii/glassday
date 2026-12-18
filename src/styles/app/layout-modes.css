@@ -1,0 +1,407 @@
+/* ============================================================
+   [Figma Mapping] Wide Web + Laptop App Presentation Modes
+
+   연결 컴포넌트: AppShell, Topbar, Sidebar, DashboardGrid
+   Figma 구조:
+   - Wide Frame: viewport-filling App Shell
+   - Laptop Frame: compact 720x540 preview shared by WinUI/Tauri targets
+
+   두 mode는 기능과 Widget data를 공유하고 layout 저장만 분리한다.
+   .app-shell-surface.is-laptop 아래의 값은 브라우저 viewport가 아니라
+   Laptop Frame 자체를 기준으로 한 component density다.
+   실제 default Grid 배치는 gridDefaults.ts에서 관리한다.
+   ============================================================ */
+
+:root {
+  --gd-laptop-frame-width: 720px;
+  --gd-laptop-frame-height: 540px;
+}
+
+.layout-mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--gd-radius-pill);
+  background: hsl(0 0% 100% / 0.28);
+  border: 1px solid hsl(0 0% 100% / 0.42);
+}
+
+.layout-mode-button {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--gd-radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: hsl(var(--foreground) / 0.62);
+}
+
+.layout-mode-button.is-active {
+  color: hsl(var(--foreground) / 0.96);
+  background: linear-gradient(
+    135deg,
+    hsl(var(--primary) / 0.18),
+    hsl(var(--primary) / 0.08)
+  );
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.34),
+    0 8px 20px hsl(var(--primary) / 0.12);
+}
+
+.app-mode-stage {
+  min-height: 100vh;
+  position: relative;
+}
+
+.app-shell-surface {
+  position: relative;
+  z-index: 10;
+}
+
+.app-shell-surface.is-wide {
+  /* Wide web behaves like the desktop workspace: the shell stays as one
+     glass window, and the dashboard pane scrolls inside it. / 큰 배경판 방지. */
+  min-height: 0;
+  height: calc(100vh - 1rem);
+  max-height: calc(100vh - 1rem);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .app-shell-surface.is-wide {
+    height: calc(100vh - 1.5rem);
+    max-height: calc(100vh - 1.5rem);
+  }
+}
+
+.app-shell-surface.is-wide .app-shell-columns,
+.app-shell-surface.is-wide .app-shell-main-column {
+  /* Internal scroll chain: shell/columns are fixed, main owns overflow.
+     main만 스크롤해야 Topbar와 Sidebar가 앱 창 안에 안정적으로 남는다. */
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.app-shell-surface.is-wide .app-shell-main {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+}
+
+.app-shell-surface.is-laptop {
+  /* Reserve the fixed 720x540 frame for dashboard content, not UI chrome. */
+  --gd-shell-pad-x: 6px;
+  --gd-shell-pad-top: 4px;
+  --gd-shell-pad-bottom: 6px;
+  --gd-main-pad-x: 2px;
+  --gd-main-pad-y: 2px;
+  --gd-topbar-min-height: 46px;
+  --gd-topbar-pad-x: 8px;
+  --gd-topbar-gap: 6px;
+  --gd-sidebar-width-expanded: 122px;
+  --gd-sidebar-width-collapsed: 42px;
+  --gd-sidebar-brand-height: 54px;
+  --gd-sidebar-body-pad: 5px;
+  --gd-sidebar-section-gap: 4px;
+  --gd-sidebar-tab-icon-gap: 6px;
+  width: 100%;
+  height: 100%;
+  min-height: var(--gd-laptop-frame-height);
+}
+
+.app-shell-surface.is-laptop .app-sidebar,
+.app-shell-surface.is-laptop .sidebar {
+  --sidebar-width: var(--gd-sidebar-width-expanded);
+  flex-basis: var(--gd-sidebar-width-expanded);
+  width: var(--gd-sidebar-width-expanded);
+  min-width: var(--gd-sidebar-width-expanded);
+  max-width: var(--gd-sidebar-width-expanded);
+}
+
+.app-shell-surface.is-laptop .app-sidebar[data-collapsed="true"],
+.app-shell-surface.is-laptop .sidebar[data-collapsed="true"] {
+  --sidebar-width: var(--gd-sidebar-width-collapsed);
+  flex-basis: var(--gd-sidebar-width-collapsed);
+  width: var(--gd-sidebar-width-collapsed);
+  min-width: var(--gd-sidebar-width-collapsed);
+  max-width: var(--gd-sidebar-width-collapsed);
+}
+
+.app-shell-surface.is-laptop .sidebar-brand {
+  height: var(--gd-sidebar-brand-height);
+  min-height: var(--gd-sidebar-brand-height);
+  padding: 0 10px;
+}
+
+.app-shell-surface.is-laptop .sidebar-brand-title {
+  font-size: 15px;
+}
+
+.app-shell-surface.is-laptop .sidebar-brand-subtitle,
+.app-shell-surface.is-laptop .sidebar-section-title {
+  font-size: 11px;
+}
+
+.app-shell-surface.is-laptop .sidebar-body {
+  padding: var(--gd-sidebar-body-pad);
+}
+
+.app-shell-surface.is-laptop .sidebar-section-header {
+  margin-bottom: 5px;
+  padding: 0 3px;
+}
+
+.app-shell-surface.is-laptop .sidebar-workspace-list {
+  gap: var(--gd-sidebar-section-gap);
+}
+
+.app-shell-surface.is-laptop .sidebar-tab-item {
+  min-height: 31px;
+}
+
+.app-shell-surface.is-laptop .sidebar-tab-main {
+  height: 31px;
+  padding: 0 6px;
+  gap: var(--gd-sidebar-tab-icon-gap);
+  font-size: 11px;
+  border-radius: var(--gd-radius-control);
+}
+
+.app-shell-surface.is-laptop .sidebar-tab-item.is-collapsed .sidebar-tab-main {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--gd-radius-control);
+}
+
+/* Keep pixel artwork visually light inside the compact laptop sidebar buttons. */
+.app-shell-surface.is-laptop .sidebar-tab-item.is-collapsed .pixel-tab-icon {
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  min-height: 14px !important;
+}
+
+.app-shell-surface.is-laptop .sidebar-tab-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.app-shell-surface.is-laptop .topbar,
+.app-shell-surface.is-laptop .topbar-inner {
+  min-height: var(--gd-topbar-min-height);
+}
+
+.app-shell-surface.is-laptop .topbar-inner {
+  padding: 0 var(--gd-topbar-pad-x);
+  gap: var(--gd-topbar-gap);
+}
+
+.app-shell-surface.is-laptop .topbar-heading {
+  gap: 7px;
+}
+
+.app-shell-surface.is-laptop .topbar-title h1 {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.app-shell-surface.is-laptop .topbar-title p {
+  margin-top: 1px;
+  font-size: 11px;
+}
+
+.app-shell-surface.is-laptop .topbar-sparkle {
+  width: 14px;
+  height: 14px;
+}
+
+.app-shell-surface.is-laptop .topbar-actions {
+  gap: 4px;
+}
+
+.app-shell-surface.is-laptop .topbar-action-button,
+.app-shell-surface.is-laptop .layout-mode-button {
+  height: 24px;
+}
+
+.app-shell-surface.is-laptop .topbar-action-button {
+  padding: 0 8px;
+}
+
+.app-shell-surface.is-laptop .layout-mode-button {
+  padding: 0 8px;
+  font-size: 11px;
+}
+
+.app-shell-surface.is-laptop .app-shell-main {
+  padding-top: 0;
+}
+
+.app-shell-surface.is-laptop .dashboard-tab-header {
+  margin-bottom: 6px;
+}
+
+.app-shell-surface.is-laptop .calendar-widget-card {
+  --gd-calendar-month-row-min: 42px;
+  --gd-calendar-range-lane-size: 8px;
+}
+
+.laptop-preview-stage {
+  min-height: 100vh;
+  position: relative;
+  padding: 24px;
+}
+
+.laptop-preview-frame {
+  position: absolute;
+  left: 28px;
+  top: 28px;
+  width: var(--gd-laptop-frame-width);
+  max-width: calc(100vw - 48px);
+  will-change: transform;
+}
+
+.laptop-preview-chrome {
+  height: 42px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  cursor: grab;
+  user-select: none;
+  border-radius: var(--gd-radius-widget) var(--gd-radius-widget) 0 0;
+  background:
+    linear-gradient(
+      180deg,
+      hsl(0 0% 100% / 0.28),
+      hsl(0 0% 100% / 0.12)
+    );
+  border: 1px solid hsl(0 0% 100% / 0.34);
+  border-bottom: 0;
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.38),
+    0 12px 24px -20px hsl(240 34% 12% / 0.54);
+  backdrop-filter: blur(16px) saturate(126%);
+  -webkit-backdrop-filter: blur(16px) saturate(126%);
+}
+
+.laptop-preview-chrome:active {
+  cursor: grabbing;
+}
+
+.laptop-preview-chrome-side,
+.laptop-preview-chrome-center,
+.laptop-preview-traffic {
+  display: flex;
+  align-items: center;
+}
+
+.laptop-preview-chrome-side {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.laptop-preview-chrome-right {
+  justify-content: flex-end;
+}
+
+.laptop-preview-chrome-center {
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  text-align: center;
+}
+
+.laptop-preview-traffic {
+  gap: 7px;
+}
+
+.laptop-preview-traffic > span {
+  width: 11px;
+  height: 11px;
+  border-radius: var(--gd-radius-pill);
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.38);
+}
+
+.laptop-preview-traffic > .is-close {
+  background: #ff5f57;
+}
+
+.laptop-preview-traffic > .is-minimize {
+  background: #ffbd2f;
+}
+
+.laptop-preview-traffic > .is-expand {
+  background: #28c840;
+}
+
+.laptop-preview-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: hsl(var(--foreground) / 0.82);
+  letter-spacing: 0.02em;
+}
+
+.laptop-preview-subtitle {
+  font-size: 11px;
+  font-weight: 700;
+  color: hsl(var(--muted-foreground) / 0.78);
+}
+
+.laptop-preview-mode-pill {
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--gd-radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: hsl(var(--foreground) / 0.76);
+  background: hsl(0 0% 100% / 0.18);
+  border: 1px solid hsl(0 0% 100% / 0.28);
+}
+
+.laptop-preview-window {
+  width: var(--gd-laptop-frame-width);
+  height: var(--gd-laptop-frame-height);
+  overflow: hidden;
+  border-radius: 0 0 24px 24px;
+  box-shadow:
+    0 30px 80px -40px hsl(240 40% 12% / 0.5),
+    0 12px 36px -18px hsl(240 28% 18% / 0.28);
+}
+
+@media (max-width: 1080px) {
+  .layout-mode-toggle {
+    order: -1;
+  }
+
+  .laptop-preview-stage {
+    padding: 16px;
+  }
+
+  .laptop-preview-frame {
+    left: 16px;
+    top: 16px;
+  }
+
+  .laptop-preview-chrome {
+    height: 38px;
+    padding: 0 12px;
+  }
+
+  .laptop-preview-mode-pill {
+    display: none;
+  }
+}

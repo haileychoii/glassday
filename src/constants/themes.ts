@@ -9,7 +9,7 @@
  * - CSS definitions: src/styles/themes/*.css
  *
  * 실제 Theme Variant:
- * - pastel, glass-light, glass-dark, aurora, mac-core, pixel-desk, retro
+ * - pastel, glass-light, milky-frosted, glass-dark, aurora, mac-core, pixel-desk, retro
  *
  * 적용 방식:
  * - html/body에 theme-{id} class와 data-theme={id}를 함께 적용한다.
@@ -29,6 +29,7 @@ import {
 export type ThemeId =
   | "pastel"
   | "glass-light"
+  | "milky-frosted"
   | "glass-dark"
   | "aurora"
   | "mac-core"
@@ -58,6 +59,11 @@ export const themeOptions: ThemeOption[] = [
     description: "Transparent desktop glass, light mode",
   },
   {
+    id: "milky-frosted",
+    label: "Milky Frosted",
+    description: "Heavy-blur milky frosted glass, light mode",
+  },
+  {
     id: "glass-dark",
     label: "Glass Dark",
     description: "Transparent desktop glass, dark mode",
@@ -83,11 +89,6 @@ export const themeOptions: ThemeOption[] = [
     description: "Soft pink stationery and kitty icons",
   },
 ];
-
-/* 현재 Topbar selector는 숨겨져 있으나 이전 연결 호환을 위해 유지하는 option subset. */
-export const topbarThemeOptions = themeOptions.filter(
-  (theme) => theme.id !== "retro"
-);
 
 export const isThemeId = (value: unknown): value is ThemeId => {
   return themeOptions.some((theme) => theme.id === value);
@@ -122,6 +123,8 @@ export const applyTheme = (theme: ThemeId) => {
   body.classList.remove("theme-glass");
   root.classList.remove("theme-glass-dark");
   body.classList.remove("theme-glass-dark");
+  root.classList.remove("theme-glass-light");
+  body.classList.remove("theme-glass-light");
   // Legacy pixel aliases
   // Old builds used these compatibility classes. If they stay on the root,
   // Pixel CSS can still match after selecting Mac Core. / 이전 Pixel alias가
@@ -136,6 +139,12 @@ export const applyTheme = (theme: ThemeId) => {
 
   /* Aurora는 glass-dark의 Widget-level dark selector를 compatibility layer로
      재사용하고 src/styles/themes/aurora.css에서 surface palette를 덮어쓴다. */
+  /* Milky Frosted 는 Glass Light 를 바탕으로 쓰고 src/styles/themes/milky-frosted.css 에서 재질만 덮는다. */
+  if (theme === "milky-frosted") {
+    root.classList.add("theme-glass-light");
+    body.classList.add("theme-glass-light");
+  }
+
   if (theme === "aurora") {
     root.classList.add("theme-glass-dark");
     body.classList.add("theme-glass-dark");

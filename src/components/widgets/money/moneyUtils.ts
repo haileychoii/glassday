@@ -130,6 +130,8 @@ const normalizeComparableLabel = (value: string) =>
     .replace(/[\s_-]+/g, "")
     .replace(/[·.]/g, "");
 
+// 사용자가 한국어로 적은 가맹점 이름(쿠팡, 무신사 …)을 영어 표기로 묶어 주는 표.
+// 화면 문구가 아니라 "입력 해석"용이라 한글 키를 그대로 둔다 (앱 언어 영어 규칙의 예외).
 const moneyLabelAliases = new Map<string, string>(
   [
     ["쿠팡", "Coupang"],
@@ -278,21 +280,9 @@ export const parseMoneyAmount = (value: string) => {
   return Number.isFinite(parsed) ? Math.max(0, parsed) : 0;
 };
 
-export const getMonthKey = (date: string) => {
-  return date.slice(0, 7);
-};
-
-export const getCurrentMonthKey = () => getMonthKey(getToday());
-
 export const getMonthLabel = (monthKey: string) => {
   const [year, month] = monthKey.split("-");
   return `${year}.${month}`;
-};
-
-export const getPreviousMonthKey = (monthKey: string) => {
-  const [year, month] = monthKey.split("-").map(Number);
-  const date = new Date(year, month - 2, 1);
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
 };
 
 export const getCategoryDefinition = (category: MoneyCategory) => {
@@ -543,6 +533,18 @@ const normalizeRecurringExpense = (
     : undefined,
   billingDay: Math.min(31, Math.max(1, Math.round(item.billingDay || 1))),
   active: item.active !== false,
+  /* 주기 정보: 없으면 "매월 billingDay일" (예전 동작 그대로) */
+  intervalCount: Math.min(365, Math.max(1, Math.round(Number(item.intervalCount) || 1))),
+  intervalUnit:
+    item.intervalUnit === "day" ||
+    item.intervalUnit === "week" ||
+    item.intervalUnit === "year"
+      ? item.intervalUnit
+      : "month",
+  startDate:
+    typeof item.startDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item.startDate)
+      ? item.startDate
+      : undefined,
 });
 
 export const normalizeMoneyData = (value: MoneyStorageShape): MoneyData => {
@@ -580,13 +582,6 @@ export const touchMoneyData = (data: MoneyData): MoneyData => ({
    Overview, donut chart, store bars, and filtered spending views all read from
    the same transaction list so Wishlist purchases update every summary at once.
 ========================================================= */
-
-export const getTransactionsForMonth = (
-  transactions: MoneyTransaction[],
-  monthKey: string
-) => {
-  return transactions.filter((transaction) => getMonthKey(transaction.date) === monthKey);
-};
 
 export const getTotalAmount = (transactions: MoneyTransaction[]) => {
   return transactions.reduce((sum, transaction) => sum + transaction.amount, 0);

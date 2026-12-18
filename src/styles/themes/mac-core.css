@@ -9,7 +9,7 @@
 /* =========================================================
    MAC CORE THEME
    Purpose: make Glassday feel like a native macOS utility window.
-   Keep layout geometry in layout.css / dashboard-grid.css.
+   Keep layout geometry in app/app-shell.css / app/dashboard-grid.css.
    Keep this file focused on material, hierarchy, color, shadow, and type.
 ========================================================= */
 
@@ -20,7 +20,7 @@
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) {
   color-scheme: light !important;
-  accent-color: #0a84ff;
+  accent-color: #007aff;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -55,8 +55,17 @@
   --mac-tertiary-text: rgb(60 60 67 / 0.52);
   --mac-quaternary-text: rgb(60 60 67 / 0.34);
 
-  --mac-blue: #0a84ff;
-  --mac-blue-soft: rgb(10 132 255 / 0.16);
+  /* Apple 시스템 색 (HIG "Color" → Light 모드 값).
+     systemBlue 는 라이트 모드에서 #007AFF 다 (#0A84FF 는 다크 모드 값). */
+  --mac-blue: #007aff;
+  --mac-blue-soft: rgb(0 122 255 / 0.14);
+  /* separator: 목록 행 사이·제목줄 아래 헤어라인 */
+  --mac-separator: rgb(60 60 67 / 0.18);
+  /* fill 4단계 (HIG systemFill ~ quaternarySystemFill): 버튼 hover, 트랙, 묶음 배경에 쓴다 */
+  --mac-fill-primary: rgb(120 120 128 / 0.2);
+  --mac-fill-secondary: rgb(120 120 128 / 0.16);
+  --mac-fill-tertiary: rgb(118 118 128 / 0.12);
+  --mac-fill-quaternary: rgb(116 116 128 / 0.08);
 
   --mac-desktop-bg:
     radial-gradient(circle at 18% 0%, rgb(255 255 255 / 0.96), transparent 32%),
@@ -83,35 +92,47 @@
   --mac-content-bg:
     linear-gradient(180deg, rgb(246 247 250 / 0.9), rgb(236 239 245 / 0.84));
 
-  --mac-widget-bg:
-    linear-gradient(180deg, rgb(255 255 255 / 0.92), rgb(248 249 252 / 0.84));
-  --mac-widget-header-bg:
-    linear-gradient(180deg, rgb(255 255 255 / 0.7), rgb(242 243 247 / 0.48));
+  /* ★ iOS Core: 위젯 카드 = iOS "systemGroupedBackground"(#F2F2F7, 연회색) 바탕.
+     그 위에 흰 섹션 카드가 그림자와 함께 떠 있는 구조(아이폰 설정·스크린 타임 화면).
+     예전엔 흰 위젯 안에 옅은 회색 상자가 들어가 "상자 안의 상자"처럼 보였다. */
+  --mac-widget-bg: #f2f2f7;
+  --mac-widget-header-bg: #f2f2f7;
   --mac-widget-border: rgb(60 60 67 / 0.12);
   --mac-widget-shadow:
     0 10px 24px -20px rgb(22 24 32 / 0.2),
     0 1px 2px rgb(22 24 32 / 0.06),
     inset 0 1px 0 rgb(255 255 255 / 0.9);
 
-  --mac-inner-bg:
-    linear-gradient(180deg, rgb(255 255 255 / 0.86), rgb(250 251 253 / 0.68));
-  --mac-inner-border: rgb(60 60 67 / 0.1);
-  --mac-inner-shadow:
-    0 4px 12px -12px rgb(22 24 32 / 0.16),
-    inset 0 1px 0 rgb(255 255 255 / 0.9);
+  /* 위젯 안 묶음(패널)과 행: Apple 의 grouped 목록처럼 "테두리 없이 옅은 회색 채움"으로 구분한다.
+     흰 위젯 위에 흰 상자 + 테두리 + 그림자를 겹치던 방식은 웹 카드처럼 보였다.
+     테두리 색만 투명으로 바꾸고 두께(1px)는 남겨서 모든 테마의 크기 규격은 그대로다. */
+  /* ★ iOS Core: 위젯 안 섹션 = 흰 카드 + 부드러운 그림자(iOS Core 3원칙: 둥근 모서리·여백·그림자).
+     연회색 위젯 바탕(--mac-widget-bg) 위에서 흰 카드로 구분된다. 테두리는 투명(두께 1px 유지). */
+  --mac-inner-bg: #ffffff;
+  --mac-inner-border: transparent;
+  --mac-inner-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 14px rgb(0 0 0 / 0.05);
 
-  --mac-control-bg:
-    linear-gradient(180deg, rgb(255 255 255 / 0.96), rgb(241 242 246 / 0.88));
-  --mac-control-hover-bg:
-    linear-gradient(180deg, rgb(255 255 255 / 1), rgb(247 248 251 / 0.94));
-  --mac-control-border: rgb(60 60 67 / 0.14);
-  --mac-control-shadow:
-    0 1px 2px rgb(22 24 32 / 0.07),
-    inset 0 1px 0 rgb(255 255 255 / 0.88);
+  /* 버튼(Push button) 재질: macOS Sonoma 이후 버튼은 그라데이션·안쪽 하이라이트 없이
+     "흰 단색 + 아주 옅은 테두리 + 0.5px 그림자" 한 겹이다.
+     - control-bg      : 평소 바탕 (흰색)
+     - control-hover-bg: 마우스를 올렸을 때 (거의 흰색, 살짝 회색)
+     - control-pressed-bg: 누르고 있을 때. Apple 버튼은 눌러도 움직이지 않고 어두워지기만 한다.
+     이 토큰은 아래 7장(Controls) 규칙과 --gd-control-* / --gd-widget-control-* 로 위젯 전체에 퍼진다. */
+  --mac-control-bg: #ffffff;
+  --mac-control-hover-bg: rgb(250 250 252);
+  --mac-control-pressed-bg: rgb(229 229 234);
+  --mac-control-border: rgb(0 0 0 / 0.1);
+  --mac-control-shadow: 0 0.5px 1.5px rgb(0 0 0 / 0.1);
 
-  --mac-segment-bg: rgb(118 118 128 / 0.14);
-  --mac-segment-active-bg:
-    linear-gradient(180deg, rgb(255 255 255 / 0.98), rgb(250 251 254 / 0.84));
+  /* 입력칸(Text field) 재질: 흰 단색 + 옅은 테두리. 오목하게 파인 inset 그림자는 쓰지 않는다.
+     focus 때는 macOS 의 keyboard focus ring 처럼 테두리가 systemBlue 가 되고
+     바깥으로 3px 반투명 파랑 고리가 생긴다 (box-shadow 라 크기·배치는 변하지 않는다). */
+  --mac-field-bg: #ffffff;
+  --mac-field-border: rgb(0 0 0 / 0.12);
+  --mac-focus-ring: 0 0 0 3px rgb(0 122 255 / 0.32);
+
+  --mac-segment-bg: var(--mac-fill-tertiary);
+  --mac-segment-active-bg: #ffffff;
 
   /* Shared semantic surfaces consumed by widgets and mobile panels.
      Keep per-widget CSS on layout; this theme supplies only appearance tokens. */
@@ -126,7 +147,7 @@
   --gd-widget-frame-bg: var(--gd-surface-bg);
   --gd-inner-bg: var(--mac-inner-bg);
   --gd-inner-border: var(--mac-inner-border);
-  --gd-widget-inner-filter: blur(14px) saturate(148%);
+  --gd-widget-inner-filter: none;
   --gd-control-bg: var(--mac-control-bg);
   --gd-control-border: var(--mac-control-border);
   --gd-control-active-bg: var(--mac-segment-active-bg);
@@ -197,12 +218,49 @@
   -webkit-backdrop-filter: var(--gd-app-filter) !important;
 }
 
-/* Native titlebar strip across the full window. */
+/* ================================================================
+   ★ Mac Core 전용 예외: 창 상단 = macOS "통합 툴바(unified toolbar)" 규격
+   ----------------------------------------------------------------
+   다른 모든 테마는 공통 상단바 규격(높이 72px, 제목 24px — foundation/layout-tokens.css
+   --gd-topbar-min-height, app/app-shell.css .topbar-title h1)을 쓴다.
+   Mac Core 만 사용자 결정(2026-12)에 따라 실제 macOS 창처럼 바꾼다:
+   - 높이 52px: Finder·메일·캘린더처럼 신호등 버튼, 창 제목, 도구 버튼이 한 줄에 놓이는
+     통합 툴바 높이(macOS 11 이후 기본 툴바 약 52pt).
+   - 창 제목 15px 굵게(semibold): macOS 툴바 제목 크기. 24px 큰 제목은 iOS 대형 제목에 가깝다.
+   - 제목 앞 반짝이 아이콘 숨김: macOS 창 제목에는 아이콘이 없다.
+   이 높이 토큰 하나만 바꾸면 아래 연결 요소가 모두 같이 움직인다:
+     · .liquid-shell::before (제목줄 띠 배경 높이)
+     · 신호등 버튼 세로 위치 (top: (높이 - 10px) / 2)
+     · aside padding-top / .sidebar-brand 높이 (사이드바 접기 버튼이 신호등 줄에 오도록)
+   노트북 모드(46px, app/layout-modes.css)와 Tauri 창(46px, app/desktop-window.css)은
+   더 안쪽 요소에서 토큰을 다시 정하므로 그 값이 그대로 우선한다.
+   html[data-theme] 선택자는 :root(screen-size-breakpoints.css 의 74/80px 재정의)보다
+   우선순위가 높아 모든 화면 폭에서 52px 이 된다.
+   ================================================================ */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) {
+  --gd-topbar-min-height: 52px;
+}
+
+/* (Mac Core 전용 예외 — 위 설명 참고) 창 제목: 15px semibold, 반짝이 아이콘 없음.
+   노트북 모드의 제목 20px 규칙(app/layout-modes.css)도 이겨야 해서 :not(#gd-mac-title)로
+   우선순위를 올린다(ID 1개 보정, 실제 id와 무관). macOS 창 제목은 창 크기와 상관없이 같다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .topbar-title h1:not(#gd-mac-title) {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .topbar-sparkle {
+  display: none !important;
+}
+
+/* Native titlebar strip across the full window.
+   높이는 상단바 높이 토큰(--gd-topbar-min-height)을 따른다. Mac Core 에서는 바로 위
+   "Mac Core 전용 예외" 블록이 이 토큰을 52px 로 정한다. */
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .liquid-shell::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 52px;
+  height: var(--gd-topbar-min-height);
   z-index: 0;
   pointer-events: none;
   background: var(--mac-titlebar-bg);
@@ -213,11 +271,12 @@
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .liquid-shell::after {
   content: "";
   position: absolute;
-  top: 18px;
+  /* 신호등 점(10px)을 상단바 높이의 세로 가운데에 둔다. 높이 토큰이 바뀌어도 따라간다. */
+  top: calc((var(--gd-topbar-min-height) - 10px) / 2);
   left: 18px;
   width: 10px;
   height: 10px;
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
   z-index: 3;
   background: #ff5f57;
   box-shadow:
@@ -297,7 +356,8 @@
 ========================================================= */
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) aside {
-  padding-top: 52px !important;
+  /* 사이드바 내용은 위의 제목줄 띠(상단바 높이) 아래에서 시작한다. */
+  padding-top: var(--gd-topbar-min-height) !important;
   color: var(--mac-secondary-text) !important;
   background: var(--mac-sidebar-bg) !important;
   border-right: 1px solid var(--mac-window-separator) !important;
@@ -330,22 +390,74 @@
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .sidebar-tab-item:hover .sidebar-tab-main {
   color: var(--mac-text) !important;
-  background: rgb(255 255 255 / 0.42) !important;
+  background: var(--mac-fill-quaternary) !important;
 }
 
+/* 선택된 사이드바 항목: macOS(Big Sur 이후) Finder·메일 사이드바의 선택 행.
+   파란 알약 + 흰 글자가 아니라, 옅은 회색 채움 위에 검은 글자 + 파란 아이콘이다.
+   (예전엔 systemBlue 단색 + 흰 글자였는데, 그건 iOS 버튼/목록 선택에 가깝다.)
+   크기·둥글기는 layout 파일(공통 사이드바 탭 규격)이 정한다. */
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)
   .sidebar-tab-item.is-active .sidebar-tab-main {
-  color: #ffffff !important;
-  background: linear-gradient(180deg, #419cff, #087cf0) !important;
-  border: 1px solid rgb(0 86 190 / 0.34) !important;
-  box-shadow:
-    0 3px 8px -5px rgb(0 92 210 / 0.52),
-    inset 0 1px 0 rgb(255 255 255 / 0.38) !important;
+  color: var(--mac-text) !important;
+  background: rgb(0 0 0 / 0.1) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
 }
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)
-  .sidebar-tab-item.is-active :where(.sidebar-tab-label, .sidebar-tab-main, svg) {
-  color: #ffffff !important;
+  .sidebar-tab-item.is-active :where(.sidebar-tab-label, .sidebar-tab-main) {
+  color: var(--mac-text) !important;
+}
+
+/* 사이드바 아이콘: 강조색(systemBlue) 단색 선 아이콘. 선택 여부와 관계없이 파랑
+   (Finder 사이드바와 같음). 아이콘 컴포넌트: src/components/layout/WorkspaceTabIcon.tsx */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  .sidebar-tab-item .workspace-theme-icon-mac-core {
+  color: var(--mac-blue) !important;
+}
+
+/* 사이드바 맨 위 앱 이름("Glassday / Personal OS"): macOS 사이드바에는 앱 이름 제목이 없다
+   (앱 이름은 메뉴 막대·창 제목 몫). 글자는 숨기고, 그 줄(.sidebar-brand)을 창 제목줄
+   높이로 맞춰 맨 위로 올린다 → 접기 버튼이 macOS처럼 신호등 버튼과 같은 줄 오른쪽에 온다.
+   크기는 새 값이 아니라 공통 토큰(상단바 높이)을 재사용한다.
+   짝: src/components/layout/Sidebar.tsx (.sidebar-brand 안에 제목 + 접기 버튼) */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :is(.sidebar-brand-title, .sidebar-brand-subtitle) {
+  visibility: hidden !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) aside {
+  --gd-sidebar-brand-height: var(--gd-topbar-min-height);
+  padding-top: 0 !important;
+}
+
+/* 사이드바를 접으면 폭이 좁아 신호등 버튼과 접기 버튼이 같은 줄에 겹친다.
+   접힌 상태에서는 예전처럼 제목줄 아래에서 시작한다(접기 버튼이 신호등 아래에 온다). */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  aside:is([data-collapsed="true"], :has(.sidebar[data-collapsed="true"])) {
+  padding-top: var(--gd-topbar-min-height) !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :is(aside, .sidebar)[data-collapsed="true"] .sidebar-brand,
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  aside:has(.sidebar[data-collapsed="true"]) .sidebar-brand {
+  --gd-sidebar-brand-height: auto;
+}
+
+/* 접기 버튼: 제목줄 도구 버튼처럼 배경·테두리 없는 아이콘 버튼 */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .sidebar-collapse-button {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--mac-secondary-text) !important;
+}
+
+/* 선택되지 않은 사이드바 글자: macOS 사이드바 항목 이름은 기본 글자색(검정)이다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  .sidebar-tab-item:not(.is-active) .sidebar-tab-label {
+  color: var(--mac-text) !important;
 }
 
 /* =========================================================
@@ -354,11 +466,11 @@
 ========================================================= */
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .topbar {
-  min-height: 52px !important;
+  /* 높이·여백·제목 글자 크기는 app/app-shell.css 의 공통 상단바 규격(72px / 24px)을 따른다. */
   background: transparent !important;
+  /* 아래 구분선은 border 대신 안쪽 그림자로 그린다 (border 는 높이를 1px 늘려 공통 72px 규격과 어긋난다). */
   border: 0 !important;
-  border-bottom: 1px solid var(--mac-window-separator) !important;
-  box-shadow: none !important;
+  box-shadow: inset 0 -1px 0 var(--mac-window-separator) !important;
   backdrop-filter: blur(22px) saturate(170%) !important;
   -webkit-backdrop-filter: blur(22px) saturate(170%) !important;
 }
@@ -367,21 +479,8 @@
   display: none !important;
 }
 
-:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .topbar-inner {
-  min-height: 52px !important;
-  padding: 8px 16px 8px 18px !important;
-}
-
-:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
-  .liquid-shell[data-sidebar-collapsed="true"] .topbar-inner {
-  padding-left: 12px !important;
-}
-
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .topbar-title h1 {
   color: var(--mac-title-text) !important;
-  font-size: 14px !important;
-  line-height: 1.15 !important;
-  font-weight: 650 !important;
   letter-spacing: 0 !important;
 }
 
@@ -452,17 +551,11 @@
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)
   :where(
-    .inner-card,
-    .soft-card,
-    .mini-card,
     .focus-card,
     .today-focus-hero,
     .today-focus-section,
-    .today-focus-block,
     .today-focus-task,
     .calendar-event-item,
-    .calendar-event-card,
-    .calendar-mini-card,
     .career-list-item,
     .memo-note-item,
     .memo-workspace,
@@ -470,14 +563,6 @@
     .alert-center-item,
     .journal-section,
     .journal-task-item,
-    .study-card,
-    .study-input-panel,
-    .study-week-panel,
-    .study-goal-panel,
-    .study-task-panel,
-    .study-record-list-panel,
-    .timer-panel,
-    .timer-card,
     .mood-row
   ) {
   color: var(--mac-text) !important;
@@ -488,13 +573,15 @@
   -webkit-backdrop-filter: var(--gd-widget-inner-filter) !important;
 }
 
-/* Icon wells should feel like system sidebar/list glyph containers. */
+/* 아이콘 칸 (위젯 제목 왼쪽 아이콘, 알림 아이콘, 타이머 모드 아이콘).
+   Apple 의 설정 앱·Finder 사이드바 아이콘처럼 "옅은 파랑으로 채운 둥근 사각형 + 파란 글리프"만 쓴다.
+   테두리 고리와 위쪽 하이라이트는 웹 버튼처럼 보여서 없앤다 (테두리 두께는 유지해 크기는 그대로). */
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)
-  :where(.glass-icon-box, .alert-icon, .timer-mode-icon) {
+  :where(.glass-icon-box, .alert-icon) {
   color: var(--mac-blue) !important;
   background: var(--mac-blue-soft) !important;
-  border: 1px solid rgb(10 132 255 / 0.18) !important;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.72) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
 }
 
 /* =========================================================
@@ -507,17 +594,16 @@
     .glass-button,
     .topbar-action-button,
     .icon-button,
-    .control-button,
     .calendar-nav-button,
-    .calendar-sync-button,
-    .timer-control-button
+    .calendar-sync-button
   ) {
   color: var(--mac-text) !important;
   background: var(--mac-control-bg) !important;
   border: 1px solid var(--mac-control-border) !important;
   box-shadow: var(--mac-control-shadow) !important;
-  backdrop-filter: blur(14px) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(150%) !important;
+  /* 버튼은 불투명한 흰색이라 뒤를 흐릴 필요가 없다. 흐림을 빼면 스크롤 때 GPU 부담도 줄어든다. */
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 /* Icon-only controls stay circular while labeled controls use the compact
@@ -528,60 +614,96 @@
     .glass-button,
     .topbar-action-button,
     .icon-button,
-    .control-button,
     .calendar-nav-button,
-    .calendar-sync-button,
-    .timer-control-button
+    .calendar-sync-button
   ):hover {
   background: var(--mac-control-hover-bg) !important;
 }
 
+/* 누름 상태: app/controls.css 의 공통 :active 는 버튼을 1px 아래로 내리는데(translateY),
+   macOS 버튼은 제자리에서 어두워지기만 한다. Mac Core 에서만 이동을 끄고 바탕만 바꾼다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(
+    .glass-button,
+    .topbar-action-button,
+    .icon-button,
+    .calendar-nav-button,
+    .calendar-sync-button
+  ):not(.is-active):active {
+  transform: none !important;
+  background: var(--mac-control-pressed-bg) !important;
+}
+
+/* 상단 툴바(Edit, Settings 등): macOS 창 툴바의 버튼은 테두리·그림자가 없는 글리프+글자이고
+   마우스를 올리면 옅은 회색 칸이 생긴다 (Finder·Mail 툴바와 같은 방식).
+   테두리 두께 1px 은 투명으로 남겨 버튼 크기는 다른 테마와 같다.
+   켜진 상태(.is-active)는 위의 파랑 규칙이 그대로 이긴다(:not 으로 제외). */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  .topbar-action-button:not(.is-active) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  .topbar-action-button:not(.is-active):hover {
+  background: var(--mac-fill-quaternary) !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  .topbar-action-button:not(.is-active):active {
+  background: var(--mac-fill-tertiary) !important;
+}
+
+/* 키보드 focus: app/motion-and-focus.css 의 공통 고리(2px, 3px 띄움) 대신
+   macOS 의 focus ring 처럼 버튼에 붙은(1px 띄움) 3px 반투명 systemBlue 고리를 쓴다.
+   outline 이라 레이아웃 크기에는 영향이 없다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(button, [role="button"]):focus-visible {
+  outline: 3px solid rgb(0 122 255 / 0.5) !important;
+  outline-offset: 1px !important;
+}
+
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)
   :where(.glass-button.is-active, .topbar-action-button.is-active, .calendar-view-button.is-active, .theme-segment-button.is-active) {
+  /* 켜진 버튼 = macOS 의 기본(Default) 버튼: systemBlue 단색. 번지는 파란 그림자는 쓰지 않는다. */
   color: #ffffff !important;
-  background: linear-gradient(180deg, #2997ff, #007aff) !important;
-  border-color: rgb(0 122 255 / 0.46) !important;
-  box-shadow:
-    0 10px 22px -16px rgb(0 122 255 / 0.5),
-    inset 0 1px 0 rgb(255 255 255 / 0.32) !important;
+  background: var(--mac-blue) !important;
+  border-color: transparent !important;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.08) !important;
+}
+
+/* 세그먼트 컨트롤 (일/주/월, Wide/Laptop): macOS·iOS 세그먼트처럼
+   회색 트랙(fill-tertiary) 위에 선택 칸만 흰색 + 작은 그림자. 선택 칸에 파란색을 쓰지 않는다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(.theme-segmented-control, .theme-button-group, .calendar-view-toggle, .layout-mode-toggle) {
+  background: var(--mac-fill-tertiary) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
 }
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)
-  :where(.theme-segmented-control, .theme-button-group, .calendar-view-toggle) {
-  background: var(--mac-segment-bg) !important;
-  border: 1px solid var(--mac-control-border) !important;
-  box-shadow:
-    inset 0 1px 2px rgb(22 24 32 / 0.07),
-    0 1px 0 rgb(255 255 255 / 0.66) !important;
-}
-
-:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
-  :where(.theme-segment-button.is-active, .calendar-view-button.is-active) {
+  :where(.theme-segment-button.is-active, .calendar-view-button.is-active, .layout-mode-button.is-active) {
   color: var(--mac-title-text) !important;
-  background: var(--mac-segment-active-bg) !important;
+  background: #ffffff !important;
   box-shadow:
-    0 1px 3px rgb(22 24 32 / 0.14),
-    inset 0 1px 0 rgb(255 255 255 / 0.84) !important;
+    0 1px 2px rgb(0 0 0 / 0.12),
+    0 0 0 0.5px rgb(0 0 0 / 0.04) !important;
 }
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)
   :where(input, textarea, select, .memo-editor) {
   color: var(--mac-text) !important;
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.74), rgb(255 255 255 / 0.54)) !important;
-  border: 1px solid var(--mac-control-border) !important;
-  box-shadow:
-    inset 0 1px 2px rgb(22 24 32 / 0.05),
-    0 1px 0 rgb(255 255 255 / 0.72) !important;
+  background: var(--mac-field-bg) !important;
+  border: 1px solid var(--mac-field-border) !important;
+  box-shadow: none !important;
 }
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)
   :where(input, textarea, select):focus {
   outline: none !important;
-  border-color: rgb(10 132 255 / 0.46) !important;
-  box-shadow:
-    0 0 0 3px rgb(10 132 255 / 0.16),
-    inset 0 1px 2px rgb(22 24 32 / 0.05) !important;
+  border-color: var(--mac-blue) !important;
+  box-shadow: var(--mac-focus-ring) !important;
 }
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)
@@ -628,9 +750,9 @@
 }
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .settings-theme-card.is-active {
-  border-color: rgb(10 132 255 / 0.42) !important;
+  border-color: rgb(0 122 255 / 0.42) !important;
   box-shadow:
-    0 0 0 3px rgb(10 132 255 / 0.14),
+    0 0 0 3px rgb(0 122 255 / 0.14),
     var(--mac-inner-shadow) !important;
 }
 
@@ -718,7 +840,7 @@
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-floating-titlebar {
   position: relative !important;
   min-height: 66px !important;
-  padding: 10px 16px 10px 70px !important;
+  padding: var(--gd-sp-2) var(--gd-sp-4) var(--gd-sp-2) 70px !important; /* 70px = 신호등 버튼 자리라서 4pt 반올림하지 않음 */
 }
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-floating-titlebar::before {
@@ -789,14 +911,13 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
 }
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-floating-body {
-  padding: 14px !important;
-  gap: 12px !important;
+  padding: var(--gd-sp-4) !important;
+  gap: var(--gd-sp-3) !important;
 }
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core)
   :where(.floating-window-title, .settings-modal-header h2, .settings-header h2, .settings-titlebar h2) {
   color: var(--mac-title-text) !important;
-  font-weight: 650 !important;
   letter-spacing: 0 !important;
 }
 
@@ -809,11 +930,6 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
    9. Scrollbars
    macOS scrollbars are quiet and rounded.
 ========================================================= */
-
-:is(html, body):is([data-theme="mac-core"], .theme-mac-core) ::-webkit-scrollbar {
-  width: var(--gd-scrollbar-size);
-  height: var(--gd-scrollbar-size);
-}
 
 :is(html, body):is([data-theme="mac-core"], .theme-mac-core) ::-webkit-scrollbar-track {
   background: transparent;
@@ -846,7 +962,973 @@ body:is([data-theme="mac-core"], .theme-mac-core):has(.mobile-layout)
     padding-top: 0 !important;
   }
 
-  :is(html, body):is([data-theme="mac-core"], .theme-mac-core) .topbar-inner {
-    padding: 10px 12px !important;
+}
+
+/* =========================================================
+   11. iPhone (모바일 레이아웃) 색
+   화면 폭이 좁아 .mobile-layout 으로 그려질 때 Mac Core 를 iOS 앱처럼 보이게 하는 색.
+   예전에는 responsive/mobile-app-shell.css 안에 크기 선언과 섞여 있었다.
+   그 파일에는 크기·배치만 남기고, 색·그림자·테두리 색은 여기로 옮겼다.
+   (같은 선택자의 크기 규칙은 responsive/mobile-app-shell.css 의 "2. MAC CORE / MOBILE" 에 있다.)
+========================================================= */:is(
+  html[data-theme="mac-core"], body[data-theme="mac-core"],
+  html.theme-mac-core, body.theme-mac-core
+) .mobile-layout {
+  color-scheme: light;
+  --ios-surface: #ffffff;
+  --gd-widget-header-bg: var(--ios-surface);
+  --gd-widget-header-color: var(--ios-label);
+  --ios-secondary-surface: #f7f7fa;
+  --ios-separator: rgb(60 60 67 / 0.13);
+  --ios-label: #1c1c1e;
+  --ios-secondary-label: #6e6e73;
+  --ios-tint: #007aff;
+  --ios-tint-soft: rgb(0 122 255 / 0.09);
+  --ios-shadow: 0 2px 12px rgb(22 24 32 / 0.035);
+  /* 위젯 안 묶음(모바일): 데스크톱과 같은 iOS Core 규칙 — 연회색 위젯 위의 흰 카드 + 그림자. */
+  --ios-surface: #f2f2f7;
+  --gd-widget-header-bg: #f2f2f7;
+  --gd-widget-panel-bg: var(--mac-inner-bg);
+  --gd-widget-panel-border: transparent;
+  --gd-widget-panel-shadow: var(--mac-inner-shadow);
+  --gd-inner-bg: var(--mac-inner-bg);
+  --gd-inner-border: transparent;
+  --gd-widget-control-bg: var(--ios-surface);
+  --gd-widget-control-border: var(--ios-separator);
+  --gd-widget-control-active-bg: var(--ios-tint-soft);
+  color: var(--ios-label);
+  background: transparent !important;
+  background-image: none !important;
+  & > .mobile-background {
+    background: var(--mac-desktop-bg) !important;
+    background-image: var(--mac-desktop-bg) !important;
   }
+  /* iPhone의 네비게이션 바: 하단 구분선 / 옅은 블러 / 불필요한 외곽선 없음. */
+  & .mobile-header {
+    background: rgb(249 249 251 / 0.88) !important;
+    /* iOS 내비게이션 바 아래 헤어라인. border 는 바 높이를 늘려 다른 테마와 규격이 달라지므로
+       공간을 차지하지 않는 inset 그림자로 그린다. */
+    border: 0 !important;
+    box-shadow: inset 0 -0.5px 0 var(--ios-separator) !important;
+    backdrop-filter: saturate(180%) blur(18px) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(18px) !important;
+  }
+  & .mobile-heading h1 {
+    color: var(--ios-label) !important;
+  }
+  & .mobile-heading > span { color: var(--ios-secondary-label) !important; }
+  & .mobile-header-actions button {
+    color: var(--ios-tint) !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  & .mobile-header-actions button:active { background: var(--ios-tint-soft) !important; }
+  /* 3. WIDGET CONTAINERS — 같은 GlassCard 외곽을 모바일 폭에 맞춰 배치.
+   * MobileDashboard → WidgetSlot → widget-instance-root → GlassCard
+   */
+  & :is(.mobile-widget-slot .glass-card) {
+    color: var(--ios-label) !important;
+    border: 1px solid var(--ios-separator) !important;
+    box-shadow: var(--ios-shadow) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  /* Shared title background and frame color are owned by
+     themes/app/widget-header.css; this layer only styles Mac-specific icons. */
+  /* Widget geometry and type scale are owned by widget-frame/widget-size-mobile.css. */
+  & .widget-frame__icon {
+    color: var(--ios-tint) !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  & :is(.widget-frame__title) {
+    color: var(--ios-label) !important;
+  }
+  & .widget-frame__subtitle {
+    color: var(--ios-secondary-label) !important;
+  }
+  /* 5. Native iOS actions — toolbar 버튼은 얇은 무채색 배경, 텍스트 액션은 파란색. */
+  & :is(.widget-frame__actions button) {
+    color: var(--ios-tint) !important;
+    background: var(--ios-secondary-surface) !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  & :is(.widget-frame__actions button):active {
+    background: var(--ios-tint-soft) !important;
+  }
+  & .widget-frame__body { background: var(--ios-surface) !important; }
+  /* 6. CONTENT — Settings의 grouped sections처럼 같은 중립 회색 + 1px 윤곽.
+   * 금융·경고·과목 등의 의미가 있는 색은 일괄 덮어쓰지 않는다. */
+  & :is(
+    .journal-summary-card:not(.journal-score-strip-card),
+    .journal-section,
+    .journal-score-inline,
+    .timer-widget-main-card,
+    .timer-widget-settings-card,
+    .memo-list-panel,
+    .memo-workspace
+  ) {
+    border: 1px solid var(--ios-separator) !important;
+    background: var(--ios-secondary-surface) !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  /* Journal의 Condition 바깥은 빈 레이아웃 셀: 이중 카드 금지. */
+  & .journal-score-strip-card {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  & .daily-journal-widget .journal-date-nav :is(button, input) {
+    color: var(--ios-label) !important;
+    background: var(--ios-surface) !important;
+    border: 1px solid var(--ios-separator) !important;
+    box-shadow: none !important;
+  }
+  /* Memo: iOS Notes처럼 리스트는 그룹형, 실제 에디터는 흰 종이.
+   * 메모마다 저장된 paper surface / text color를 최우선으로 존중한다. */
+  & .mobile-widget-slot[data-widget-id="memo"] :is(.memo-workspace, .memo-list-panel) {
+    border: 0 !important;
+    background: var(--ios-surface) !important;
+  }
+  & .mobile-widget-slot[data-widget-id="memo"] .memo-editor {
+    border: 0 !important;
+    background: var(--memo-paper-surface, var(--ios-surface)) !important;
+    color: var(--memo-editor-color, var(--ios-label)) !important;
+    box-shadow: none !important;
+  }
+  /* Alert rows: 통일된 형태만 주고 tone별 경고색은 유지한다. */
+  & .alert-center-item {
+    box-shadow: none !important;
+  }
+  /* 7. PRIMARY CONTROLS — iOS Segmented Controls / inputs / focus ring. */
+  & :is(.money-pill, .money-section-tab, .timer-widget-mode-button, .journal-score-stepper button) {
+    border: 1px solid var(--ios-separator) !important;
+    box-shadow: none !important;
+  }
+  & :is(.money-pill.is-active, .money-section-tab.is-active, .timer-widget-mode-button.is-active) {
+    color: var(--ios-tint) !important;
+    background: var(--ios-tint-soft) !important;
+    border-color: rgb(0 122 255 / 0.18) !important;
+  }
+  & .mobile-widget-slot :is(input, textarea, select):focus-visible,
+  & .mobile-widget-slot button:focus-visible {
+    outline: 2px solid var(--ios-tint) !important;
+  }
+  /* 8. Native iPhone tab bar: 밝은 blur, 상단 구분선, 선택된 항목만 시스템 블루. */
+  & .mobile-navigation {
+    border: 0 !important;
+    border-top: 0.5px solid var(--ios-separator) !important;
+    background: rgb(249 249 251 / 0.88) !important;
+    box-shadow: none !important;
+    backdrop-filter: saturate(180%) blur(24px) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(24px) !important;
+  }
+  & :is(.mobile-navigation-item, .mobile-navigation-action) {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--ios-secondary-label) !important;
+  }
+  & .mobile-navigation-item[aria-current="page"] {
+    color: var(--ios-tint) !important;
+    background: var(--ios-tint-soft) !important;
+  }
+  & .mobile-navigation-item[aria-current="page"] :is(span, svg) {
+    color: var(--ios-tint) !important;
+  }
+  /* Keep Mac Core's workspace glyphs as full-size native iOS emoji.
+   * The general tab-label span rule must not shrink the icon to caption size. */
+  & .mobile-navigation-action {
+    background: var(--ios-tint) !important;
+    color: #ffffff !important;
+  }
+}:is(
+  html[data-theme="mac-core"] body:has(.mobile-layout),
+  body[data-theme="mac-core"]:has(.mobile-layout),
+  html.theme-mac-core body:has(.mobile-layout),
+  body.theme-mac-core:has(.mobile-layout)
+) {
+  & .settings-modal-backdrop {
+    background: #f2f2f7 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  & .settings-modal-window {
+    border: 0 !important;
+    background: #f2f2f7 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  & .settings-modal-header {
+    background: #fbfbfd !important;
+    border: 0 !important;
+    border-bottom: 0.5px solid rgb(60 60 67 / 0.13) !important;
+  }
+  & .settings-modal-header::before,
+  & .settings-modal-header::after {
+    box-shadow: none !important;
+  }
+  & .settings-modal-icon {
+    color: #007aff !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  & .settings-modal-title-text h2 {
+    color: #1c1c1e !important;
+  }
+  & .settings-close-button {
+    color: #007aff !important;
+    border: 0 !important;
+    background: #e9e9ee !important;
+    box-shadow: none !important;
+  }
+  & .settings-modal-body {
+    background: #f2f2f7 !important;
+  }
+  & :is(.settings-section, .settings-card) {
+    border: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+  & :is(.settings-theme-card, .settings-action-card, .settings-reset-button) {
+    border: 1px solid rgb(60 60 67 / 0.12) !important;
+    background: #f8f8fa !important;
+    box-shadow: none !important;
+  }
+  & .settings-theme-card.is-active {
+    background: rgb(0 122 255 / 0.07) !important;
+    border-color: rgb(0 122 255 / 0.42) !important;
+    box-shadow: none !important;
+  }
+}
+
+/* =========================================================
+   12. 위젯별 안쪽 요소 (Career · Money · Memo · Journal · Study · Mood · Calendar)
+   ---------------------------------------------------------
+   무엇: 6장(묶음/행)과 7장(버튼/입력칸)의 공통 목록에 없는 "위젯 고유 클래스"의 색.
+         예전에는 fixes/late-fixes-layout-and-themes.css 끝에 흩어져 있었고,
+         정의되지 않은 변수(--mac-material-*)를 써서 일부는 아예 적용되지 않았다.
+   규칙: 색·테두리 색·그림자만 둔다. 크기·간격은 widgets/*.css 와
+         foundation/layout-tokens.css 의 공통 규격을 따른다 (테두리 두께 1px 유지).
+   Apple 기준 (HIG):
+     - 묶음/행  : 테두리 없는 옅은 회색 채움(fill-quaternary). 카드 그림자 없음.
+     - 선택된 행: 옅은 systemBlue 바탕 (Finder 사이드바·메일 목록 선택과 같은 방식).
+     - 글자 버튼: 7장의 흰 Push button 재질.
+     - 아이콘 버튼(삭제·도구): 테두리 없는 글리프 버튼, 마우스를 올리면 회색 칸.
+     - 상태 배지: 테두리 없는 회색 캡슐 + 2단계(secondary) 글자.
+     - 켜진 필터: systemBlue 단색 (그라데이션·번지는 그림자 없음).
+   연결: 이 파일 1장 토큰(--mac-fill-*, --mac-control-*, --mac-field-*, --mac-blue)을 쓴다.
+========================================================= */
+
+/* 12-1. 묶음과 행 — 위젯 안의 반복 카드. Settings 앱의 grouped 목록처럼 회색 채움만. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(
+    .career-summary-card,
+    .career-list-item,
+    .career-board-column,
+    .career-board-card,
+    .career-detail-section,
+    .career-empty-box,
+    .money-overview-hero,
+    .money-detail-card,
+    .money-chart-card,
+    .money-list-card,
+    .money-wishlist-card,
+    .money-wishlist-add-card,
+    .money-recurring-row,
+    .money-category-row,
+    .money-transaction-row,
+    .journal-section,
+    .journal-summary-card,
+    .journal-score-strip-card,
+    .journal-clip-item,
+    .journal-library-item,
+    .memo-list-panel,
+    .memo-workspace,
+    .memo-note-item,
+    .alert-center-item,
+    .study10-summary-card,
+    .study10-date-control,
+    .study10-timer,
+    .study10-panel,
+    .study10-note-panel,
+    .study10-task-row,
+    .study10-empty
+  ) {
+  color: var(--mac-text) !important;
+  background: var(--mac-inner-bg) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 12-2. 선택된 행 — 돈 분류, 위시리스트, 메모 목록에서 지금 고른 항목. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(.money-category-row.is-selected, .money-wishlist-card.is-selected, .memo-note-item.is-active) {
+  background: var(--mac-blue-soft) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 12-3. 글자 버튼 — 7장과 같은 흰 Push button. 누르면 제자리에서 어두워진다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(
+    .career-small-button,
+    .career-filter-pill,
+    .career-danger-button,
+    .money-action-button,
+    .money-secondary-button,
+    .money-danger-button,
+    .money-submit-button,
+    .money-section-tab,
+    .journal-date-nav button,
+    .journal-score-stepper button,
+    .journal-task-check,
+    .journal-task-delete-confirm,
+    .memo-compact-toggle,
+    .mood-reset-button,
+    .study10-today-button,
+    .study10-add-button,
+    .study10-subject-tool,
+    .study10-subject-add-tool,
+    .study10-timer-button,
+    .study10-task-check
+  ) {
+  color: var(--mac-text) !important;
+  background: var(--mac-control-bg) !important;
+  border-color: var(--mac-control-border) !important;
+  box-shadow: var(--mac-control-shadow) !important;
+  transform: none !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(
+    .career-small-button,
+    .career-filter-pill,
+    .money-action-button,
+    .money-secondary-button,
+    .money-section-tab,
+    .study10-today-button,
+    .study10-subject-tool,
+    .study10-timer-button
+  ):not(.is-active):hover {
+  background: var(--mac-control-hover-bg) !important;
+}
+
+/* 12-4. 아이콘 버튼 — 삭제(휴지통)·닫기·메모 도구. Finder 툴바 글리프처럼 테두리 없이,
+   마우스를 올리면 옅은 회색 칸이 생긴다. 테두리 두께는 남기고 색만 투명이다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(
+    .career-icon-button,
+    .career-delete-button,
+    .money-icon-button,
+    .journal-task-delete-select,
+    .memo-tool-button,
+    .memo-mini-button,
+    .memo-list-close,
+    .memo-note-delete,
+    .study10-icon-button,
+    .study10-task-delete
+  ) {
+  color: var(--mac-secondary-text) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(
+    .career-icon-button,
+    .career-delete-button,
+    .money-icon-button,
+    .journal-task-delete-select,
+    .memo-tool-button,
+    .memo-mini-button,
+    .memo-list-close,
+    .memo-note-delete,
+    .study10-icon-button,
+    .study10-task-delete
+  ):hover {
+  background: var(--mac-fill-quaternary) !important;
+}
+
+/* 12-5. 켜진 필터·탭 — systemBlue 단색. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(.career-filter-pill.is-active, .money-section-tab.is-active, .money-pill.is-active) {
+  color: #ffffff !important;
+  background: var(--mac-blue) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 12-6. 상태 배지 — 지원 상태, D-day, 돈 분류 캡슐. 회색 캡슐 + 2단계 글자. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(.career-status-pill, .career-dday-pill, .money-pill:not(.is-active)) {
+  color: var(--mac-secondary-text) !important;
+  background: var(--mac-fill-tertiary) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 12-7. 버튼을 담는 트랙 — 돈 탭 줄, Career 필터 줄, 과목 도구 줄, 메모 도구막대.
+   7장 세그먼트 트랙과 같은 회색(fill-tertiary). 오목한 inset 그림자는 쓰지 않는다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(.money-section-tabs, .career-filter-row, .study10-subject-tools, .memo-toolbar, .memo-editor-toolbar) {
+  background: var(--mac-fill-tertiary) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 12-8. 입력칸 — 7장의 흰 Text field. focus 고리는 7장 :focus 규칙이 (선택자 우선순위가 더 높아) 이긴다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(
+    .career-field input,
+    .career-field select,
+    .career-textarea,
+    .career-auto-textarea,
+    .money-form input,
+    .money-form select,
+    .money-form textarea,
+    .money-budget-editor,
+    .journal-section textarea,
+    .journal-add-row input,
+    .journal-mood-select,
+    .memo-title-input,
+    .memo-select,
+    .memo-font-select,
+    .memo-size-select,
+    .study10-date-control input,
+    .study10-estimate-input,
+    .study10-note-panel textarea,
+    .study10-subject-control input:not([type="color"]),
+    .study10-subject-dialog-field input,
+    .study10-subject-dialog-field textarea
+  ) {
+  color: var(--mac-text) !important;
+  background: var(--mac-field-bg) !important;
+  border-color: var(--mac-field-border) !important;
+  box-shadow: none !important;
+}
+
+/* 메모 본문(.memo-editor)은 input 이 아니라 7장 :focus 규칙에 안 걸린다. 같은 고리를 따로 준다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .memo-editor:focus {
+  outline: none !important;
+  border-color: var(--mac-blue) !important;
+  box-shadow: var(--mac-focus-ring) !important;
+}
+
+/* 12-9. 돈 위젯 막대 그래프 — 트랙은 회색 채움, 채움은 강조색 단색. 번지는 그림자 없음. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(.money-store-track) {
+  background: var(--mac-fill-tertiary) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(.money-store-fill) {
+  background: hsl(var(--primary)) !important;
+  box-shadow: none !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(.money-color-dot, .money-transaction-mark) {
+  box-shadow: none !important;
+}
+
+/* 12-10. Career 상세 창 닫기 버튼 — iOS 시트의 회색 원형 닫기(x.circle.fill)처럼
+   테두리·그림자 없는 회색 원 + 2단계 글리프. 위치·크기는 fixes 파일에 그대로 있다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(
+    .career-floating-titlebar .career-floating-close-button,
+    .career-modal-actions > .career-floating-close-button:last-child
+  ) {
+  color: var(--mac-secondary-text) !important;
+  background: var(--mac-fill-tertiary) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+
+/* 12-11. Calendar 주간 보기 — 시간 칸을 나누는 헤어라인. Calendar 앱처럼 얇은 separator 만. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .calendar-week-timeline {
+  border-color: var(--mac-separator) !important;
+  background: rgb(255 255 255 / 0.46) !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :where(
+    .calendar-week-header,
+    .calendar-week-all-day,
+    .calendar-week-time-spacer,
+    .calendar-week-day-header,
+    .calendar-week-day-column,
+    .calendar-week-times
+  ) {
+  border-color: var(--mac-window-separator) !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .calendar-week-hour-line {
+  border-bottom-color: rgb(60 60 67 / 0.1) !important;
+  background-image:
+    linear-gradient(to bottom, transparent 49%, rgb(60 60 67 / 0.06) 50%, transparent 51%) !important;
+}
+
+/* 12-12. 세그먼트처럼 쓰는 탭 줄 — Money 의 Overview/Spending/Wishlist/Recurring,
+   Career 의 List/Board. 7장 세그먼트 컨트롤과 같은 규칙: 회색 트랙 위에서
+   꺼진 칸은 투명, 켜진 칸만 흰색 + 작은 그림자. 파란 단색(12-5)보다 이 규칙이 뒤에 있어 이긴다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :is(.money-section-tabs, .career-filter-row) :where(.money-section-tab, .career-filter-pill) {
+  color: var(--mac-text) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :is(.money-section-tabs, .career-filter-row) :where(.money-section-tab, .career-filter-pill).is-active {
+  color: var(--mac-title-text) !important;
+  background: var(--mac-segment-active-bg) !important;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.12),
+    0 0 0 0.5px rgb(0 0 0 / 0.04) !important;
+}
+
+/* 켜진 칸 안의 글자(span)·아이콘은 5장의 ".glass-card span → 2단계 글자색" 규칙에 걸려
+   흐려진다. 버튼 글자색을 그대로 물려받게 한다 (선택자를 구체적으로 써서 5장 규칙을 이긴다). */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  .glass-card :is(.money-section-tab, .career-filter-pill, .money-pill) :is(span, svg) {
+  color: inherit !important;
+}
+
+/* 12-13. Career 행 아래쪽 보조 정보 (CL 개수, 일정 동기화 여부)와 "Add URL".
+   Apple 목록의 보조 줄처럼 칩 없이 3단계 글자만 쓰고, 동작 버튼(Add URL·Posting)은
+   테두리 없는 systemBlue 글자 버튼이다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-list-meta > span {
+  color: var(--mac-tertiary-text) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .glass-card .career-posting-link {
+  color: var(--mac-blue) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .glass-card .career-posting-link:hover {
+  background: var(--mac-blue-soft) !important;
+}
+
+/* 12-14. Timer 와 Study 의 시작 버튼, Timer 모드 버튼.
+   - 시작(Start) 같은 주 동작: Apple 의 tinted 버튼 — 옅은 systemBlue 바탕 + 파란 글자, 테두리 없음.
+     Pastel 테마처럼 "주 동작만 색으로 한눈에" 보이게 하는 UX 를 Apple 방식으로 가져왔다.
+   - 보조 동작(Reset, Next 등): 회색 채움 버튼.
+   - 모드(Focus/Short Break/Long Break): 12-5·12-6 의 Money 기간 캡슐과 같은 규칙
+     (꺼짐 = 회색 캡슐, 켜짐 = systemBlue 단색). */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :is(.timer-widget-primary, .study10-timer-button) {
+  color: var(--mac-blue) !important;
+  background: var(--mac-blue-soft) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :is(.timer-widget-primary, .study10-timer-button):hover {
+  background: rgb(0 122 255 / 0.2) !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .timer-widget-secondary {
+  color: var(--mac-text) !important;
+  background: var(--mac-fill-tertiary) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .timer-widget-mode-button {
+  color: var(--mac-secondary-text) !important;
+  background: var(--mac-fill-tertiary) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .timer-widget-mode-button.is-active {
+  color: #ffffff !important;
+  background: var(--mac-blue) !important;
+}
+
+/* 켜진 버튼 안의 글자·아이콘이 5장 ".glass-card span" 규칙에 흐려지지 않게 버튼 색을 물려받는다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  .glass-card :is(.timer-widget-primary, .timer-widget-mode-button, .study10-timer-button) :is(span, svg) {
+  color: inherit !important;
+}
+
+/* ================================================================
+   ★ Mac Core 전용 예외: 위젯 안 목록 = macOS "묶음 목록(grouped list)"
+   ----------------------------------------------------------------
+   다른 테마: 위젯 카드 → 회색 섹션 상자 → 줄마다 또 하나의 흰 상자(3겹).
+   macOS(시스템 설정·미리 알림·캘린더 사이드 목록)는 섹션 상자 하나 안에서
+   줄을 배경 없이 두고, 줄 사이에만 1px 구분선을 긋는다(줄 왼쪽 여백만큼 들여 쓴 선).
+   그래서 Mac Core 에서만:
+   - 섹션 상자(.today-focus-section 등)는 그대로 한 겹 유지
+   - 그 안의 줄(.today-focus-task / -mini-item / -empty)은 배경·테두리·그림자·모서리 제거
+   - 마지막 줄을 뺀 각 줄 아래에 구분선(inset box-shadow 라 높이 변화 없음)
+   크기(높이·여백)는 바꾸지 않는다 — 공통 위젯 규격(widgets/today-focus.css)을 그대로 쓴다.
+   :not(#gd-mac-list)는 widget-corner-radius.css 의 card 반경 !important 를 이기기 위한
+   우선순위 보정(ID 1개)이며 실제 id 와 무관하다.
+   짝 파일: src/components/widgets/TodayFocusWidget.tsx (섹션·줄 구조)
+   ================================================================ */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :is(.today-focus-task, .today-focus-mini-item, .today-focus-empty):not(#gd-mac-list) {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 -1px 0 var(--mac-window-separator) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 마지막 줄 아래에는 구분선을 긋지 않는다(섹션 상자 끝이 경계 역할). */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :is(.today-focus-task, .today-focus-mini-item, .today-focus-empty):last-child:not(#gd-mac-list) {
+  box-shadow: none !important;
+}
+
+/* ★ Mac Core 전용 예외(위 묶음 목록 규칙 확장)
+   캘린더 일정 줄(.calendar-event-item), 커리어 목록 줄(.career-list-item)도
+   macOS 목록처럼 개별 상자 대신 구분선만 쓴다. 이유·방식은 바로 위 블록과 같다.
+   짝 파일: CalendarWidget.tsx, CareerWidget.tsx */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :is(.calendar-event-item, .career-list-item):not(#gd-mac-list) {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 -1px 0 var(--mac-window-separator) !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :is(.calendar-event-item, .career-list-item):last-child:not(#gd-mac-list) {
+  box-shadow: none !important;
+}
+
+/* ================================================================
+   ★ Mac Core 전용 예외: 날짜 입력 = macOS 날짜 선택기(NSDatePicker) 모양
+   ----------------------------------------------------------------
+   다른 테마: 공통 컨트롤 반경(12px) + 테마 배경의 둥근 입력칸.
+   macOS 의 날짜 칸은 흰 바탕, 0.5px 수준의 옅은 테두리, 6px 작은 모서리,
+   포커스 때 파란 링(accent 3px)이다. 그래서 Mac Core 에서만:
+   - 모서리 min(6px, 컨트롤 반경), 흰 바탕, 옅은 회색 테두리 대신 inset 그림자(높이 불변)
+   - 포커스 시 macOS 파란 포커스 링
+   - 달력 아이콘은 macOS 액센트(파랑)에 가깝게 보이도록 투명도만 조정
+   - color-scheme: light 로 브라우저 기본 달력 팝업도 밝은 macOS 톤
+   크기(높이·여백·글자 크기)는 공통 규격을 그대로 쓴다.
+   대상: 모든 위젯의 input[type="date"] (CalendarWidget, CareerWidget,
+   DiaryWorkspace, DailyJournalWidget 에서 쓰는 날짜 칸)
+   ================================================================ */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) input[type="date"]:not(#gd-mac-date) {
+  color-scheme: light;
+  background: #fff !important;
+  border: 0 !important;
+  border-radius: min(6px, var(--gd-radius-control)) !important;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12), 0 0.5px 1px rgb(0 0 0 / 0.06) !important;
+  /* 글자색은 덮어쓰지 않는다: Study 날짜처럼 달력 아이콘만 보이게 글자를 투명 처리한 칸이 있어,
+     색을 강제하면 숨긴 날짜 글자("1")가 아이콘 옆에 삐져나왔다. */
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) input[type="date"]:focus-visible:not(#gd-mac-date) {
+  outline: none !important;
+  box-shadow: inset 0 0 0 1px var(--mac-blue), 0 0 0 3px color-mix(in srgb, var(--mac-blue) 35%, transparent) !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+/* ★ Mac Core 전용 예외: 커리어 목록 줄 사이 간격 0
+   다른 테마는 줄이 각각 상자라 4px 틈(widgets/career.css .career-list)이 필요하지만,
+   Mac Core 는 위 규칙대로 상자 없이 구분선으로 줄을 나누므로 macOS 목록처럼 틈을 없앤다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-list:not(#gd-mac-list) {
+  gap: 0 !important;
+}
+
+/* ★ Mac Core 전용 예외(iOS Core): 흰 섹션 카드 안의 빈 메모 칸은 카드가 아니라 줄이다.
+   흰 카드 안에 흰 상자+그림자가 또 생기면 "상자 안의 상자"가 되므로 배경·그림자를 없앤다.
+   짝 파일: TodayFocusWidget.tsx (.today-focus-empty-memo) */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .today-focus-empty-memo:not(#gd-mac-list) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+
+/* ★ Mac Core 전용 예외(iOS Core): 캘린더 Day 목록 = 연회색 위젯 위의 흰 카드 한 장.
+   다른 위젯처럼 섹션이 흰 카드여야 하는데 캘린더 일정 목록에는 섹션 상자가 없어서
+   목록(.calendar-event-list) 자체를 흰 카드로 만든다. 줄은 위 규칙대로 구분선만 쓴다.
+   일정이 없으면 목록이 비어 카드가 보이지 않도록 :empty 는 제외.
+   짝 파일: CalendarWidget.tsx */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .calendar-event-list:not(:empty):not(#gd-mac-list) {
+  /* 목록 칸이 위젯 높이만큼 늘어나거나 좁아지지 않게: 폭은 꽉, 높이는 내용만큼 */
+  align-self: start !important;
+  justify-self: stretch !important;
+  width: 100% !important;
+  height: auto !important;
+  flex: 0 0 auto !important;
+  padding-inline: var(--gd-sp-3);
+  background: var(--mac-inner-bg) !important;
+  border-radius: var(--gd-radius-card) !important;
+  box-shadow: var(--mac-inner-shadow) !important;
+}
+/* 흰 목록 카드 안의 일정 줄: 색 막대(왼쪽 4px 지점, 폭 4px)와 글자가 붙지 않도록 왼쪽 여백 16px. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .calendar-event-list .calendar-event-item:not(#gd-mac-list) {
+  padding-left: var(--gd-sp-4) !important;
+}
+
+/* ★ Mac Core 전용 예외(Apple 앱 재현): 할 일 체크 동그라미 = 미리 알림(Reminders) 앱 방식.
+   미리 알림의 안 끝난 항목 동그라미는 파랑이 아니라 옅은 회색 테두리(systemGray3 #C7C7CC)다.
+   파랑(강조색)은 "누를 수 있는 버튼"에만 쓴다는 Apple 색 원칙 때문. 다른 테마는 강조색 유지.
+   짝 파일: TodayFocusWidget.tsx (.today-focus-check) */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .today-focus-check:not(#gd-mac-apple) {
+  color: #c7c7cc !important;
+}
+
+/* ★ Mac Core 전용 예외(Apple 앱 재현): 줄 끝 삭제(휴지통) 아이콘 = 옅은 회색.
+   Apple 앱은 삭제를 빨간 아이콘으로 늘 띄워두지 않는다(밀어서 삭제·편집 모드에서만 빨강).
+   항상 보이는 아이콘이라 눈에 띄지 않는 3단계 회색(tertiary label)으로 낮춘다.
+   마우스를 올리면 빨강(systemRed #FF3B30)으로 바뀌어 삭제임을 알린다.
+   짝 파일: TodayFocusWidget.tsx (.today-focus-delete), CareerWidget.tsx (.career-delete-button) */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) :is(.today-focus-delete, .career-delete-button):not(#gd-mac-apple) {
+  color: var(--mac-tertiary-text) !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) :is(.today-focus-delete, .career-delete-button):hover:not(#gd-mac-apple) {
+  color: #ff3b30 !important;
+}
+
+/* ★ Mac Core 전용 예외(Apple 앱 재현) — 여백: Apple inset grouped 목록의 셀 안쪽 여백.
+   iOS/macOS 목록 셀은 좌우 16pt 여백이 기준이다(설정·미리 알림). 공통 규격은 8~12px 이라
+   카드 안이 빽빽해 보여서, Mac Core 섹션 카드만 위아래 12px · 좌우 16px 로 넓힌다.
+   TODAY 요약 카드(hero)는 이미 16px 이라 그대로. 짝 파일: TodayFocusWidget.tsx */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .today-focus-section:not(#gd-mac-apple) {
+  padding: var(--gd-sp-3) var(--gd-sp-4) !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .today-focus-hero:not(#gd-mac-apple) {
+  padding: var(--gd-sp-4) !important;
+}
+
+/* ★ Mac Core 전용 예외(Apple 앱 재현) — 글자: Apple 글자 단계(SF 기준)로 맞춘다.
+   Apple 은 굵기를 700(Bold)/600(Semibold)/400(Regular)만 쓴다. 850·800 같은 극굵기는 쓰지 않는다.
+   데스크톱 = macOS 단계, 모바일 = iOS 단계(Dynamic Type 기본 크기).
+     요약 큰 제목  : macOS Title2 20/700,   iOS Title2 22/700
+     섹션 제목     : macOS Headline 13/600, iOS Headline 17 은 카드 안에서 커서 Subheadline 15/600
+     작은 머리말   : Caption 11/600 (TODAY)
+     할 일 글자    : macOS Body 13/400,     iOS 15/400
+   ※ 모바일은 iOS 기본값(17/22)이 이 앱의 작은 위젯 안에서 너무 크다는 피드백으로
+     세 단계 낮췄다: 큰 제목 15, 섹션 제목 11, 할 일·줄 제목 12, 보조 설명 11 (실기기에서 "아직 크다" 피드백 반복).
+     11px 은 이 앱의 최소 글자 크기라 더 내리지 않는다.
+   짝 파일: TodayFocusWidget.tsx */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .today-focus-main:not(#gd-mac-apple) { font-size: 20px !important; font-weight: 700 !important; letter-spacing: -0.01em; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .today-focus-kicker:not(#gd-mac-apple) { font-weight: 600 !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .today-focus-section-title:not(#gd-mac-apple) { font-size: 13px !important; font-weight: 600 !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .today-focus-task-input:not(#gd-mac-apple) { font-size: 13px !important; font-weight: 400 !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .today-focus-main:not(#gd-mac-apple) { font-size: 15px !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .today-focus-section-title:not(#gd-mac-apple) { font-size: 11px !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .today-focus-task-input:not(#gd-mac-apple) { font-size: 12px !important; }
+
+/* ★ Mac Core 전용 예외(Apple 앱 재현) — 강조색은 시스템 블루 하나.
+   Apple 앱에서 글자로 된 버튼(텍스트 버튼, 예: "Open Memo", "Connect", "Today")은
+   검정이 아니라 강조색(systemBlue) 글자로 "누를 수 있음"을 알린다. 배경 상자는 없다.
+   짝 파일: TodayFocusWidget.tsx(.today-focus-empty-memo-action), CalendarWidget.tsx(.calendar-sync-button) */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) :is(.today-focus-empty-memo-action, .calendar-sync-button):not(#gd-mac-apple) {
+  color: var(--mac-blue) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  font-weight: 400 !important;
+}
+
+/* ★ Mac Core 전용 예외(Apple 앱 재현) — 요약 큰 제목 들여쓰기 제거.
+   "TODAY" 머리말과 큰 제목의 왼쪽 시작선이 달라(공통 규격 좌우 12px) 어긋나 보였다.
+   Apple 화면은 머리말·제목·본문이 한 왼쪽 선에 맞춰진다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .today-focus-main:not(#gd-mac-apple) { padding-inline: 0 !important; }
+
+/* ★ Mac Core 전용 예외(Apple 앱 재현) — Calendar·Career 미니 줄 글자.
+   Apple 목록 셀은 "제목 + 아래 보조 설명" 2줄: 제목 Body, 설명 Subheadline 보조색.
+     데스크톱: 제목 13/400(이전 600→400, Apple 목록 제목은 보통 굵기), 설명 11
+     모바일  : 제목 17/400, 설명 15 (모바일에서 11px 은 할 일 줄 17px 과 너무 차이 났다)
+   짝 파일: TodayFocusWidget.tsx (.today-focus-mini-item / .today-focus-career-item 의 strong, span) */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) :is(.today-focus-mini-item, .today-focus-career-item) strong:not(#gd-mac-apple) { font-size: 13px !important; font-weight: 400 !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout :is(.today-focus-mini-item, .today-focus-career-item) strong:not(#gd-mac-apple) { font-size: 12px !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout :is(.today-focus-mini-item, .today-focus-career-item) .min-w-0 > span:not(#gd-mac-apple) { font-size: 11px !important; }
+
+/* ================================================================
+   ★ Mac Core 전용 예외(Apple 앱 재현) — Career 위젯 (CareerWidget.tsx)
+   ================================================================ */
+
+/* 지원 목록 = 흰 카드 한 장(Apple inset grouped). 목록이 연회색 위젯 바탕에 바로 놓여 있어
+   Today Focus·캘린더와 달리 카드가 없었다. 줄은 위의 구분선 규칙(.career-list-item)을 그대로 쓴다.
+   비어 있으면(:empty) 카드를 그리지 않는다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-list:not(:empty):not(#gd-mac-apple) {
+  align-self: start !important;
+  height: auto !important;
+  max-height: 100%;
+  padding-inline: var(--gd-sp-2);
+  background: var(--mac-inner-bg) !important;
+  border-radius: var(--gd-radius-card) !important;
+  box-shadow: var(--mac-inner-shadow) !important;
+}
+
+/* Career 글자: Apple 굵기 단계. 회사명 600(Semibold), 직무는 보통 굵기 보조색.
+   요약 숫자(4 / 0 / 0)는 Apple 위젯 숫자처럼 600, 상태 필터(All statuses)는 다른 컨트롤과 같은
+   크기(데스크톱 13, 모바일 15)로 맞춘다 — 모바일에서 필터 글자만 17px 로 튀어 보였다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-list-title strong:not(#gd-mac-apple) { font-weight: 600 !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-list-title span:not(#gd-mac-apple) { font-weight: 400 !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-summary-card strong:not(#gd-mac-apple) { font-weight: 600 !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .career-status-filter-select:not(#gd-mac-apple) { font-size: 13px !important; font-weight: 400 !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .career-status-filter-select:not(#gd-mac-apple) { font-size: 11px !important; }
+/* 모바일 Career 줄: 회사명이 11px 로 너무 작았다. 회사명·직무가 한 줄에 같이 있어 Body 17 은
+   길어지므로 iOS Subheadline 15(회사명) / Footnote 13(직무)로 맞춘다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .career-list-title strong:not(#gd-mac-apple) { font-size: 12px !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .career-list-title span:not(#gd-mac-apple) { font-size: 11px !important; }
+
+/* ================================================================
+   ★ Mac Core 전용 예외(Apple 앱 재현) — Study 위젯 (StudyWidget.tsx)
+   ================================================================
+   요약 카드(Studied today / Tasks / Goal): Apple 위젯·건강 앱의 수치 카드처럼
+   "작은 보조색 라벨 + 큰 굵은 숫자" 위계로. 이전엔 라벨과 숫자 크기가 거의 같아 숫자가 묻혔다.
+     라벨 13(데스크톱)/15(모바일) 보통 굵기 보조색, 숫자 20/22 Semibold(600).
+   과목 선택 색(예: Economics 분홍)은 그 과목의 시간표 칸 색과 같은 "데이터 색"이라 파랑으로 바꾸지 않는다
+   (캘린더 일정 색과 같은 이유). */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .study10-summary-card > span:not(#gd-mac-apple) {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: var(--mac-secondary-text) !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .study10-summary-card > strong:not(#gd-mac-apple) {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .study10-summary-card > span:not(#gd-mac-apple) { font-size: 12px !important; }
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .mobile-layout .study10-summary-card > strong:not(#gd-mac-apple) { font-size: 15px !important; }
+
+/* ================================================================
+   ★ Mac Core 전용 예외(Apple 앱 재현) — Diary 화면 (DiaryWorkspace.tsx)
+   ================================================================
+   Diary 는 자체 강조색 --diary-accent(분홍 #d7839e, themes/widgets/diary-workspace.css)를 쓴다.
+   Apple 앱은 강조색이 시스템 블루 하나라서, Mac Core 에서는 이 변수만 systemBlue 로 바꾼다.
+   → 오늘 날짜 동그라미, + 버튼, 선택된 도구 표시가 모두 파랑이 된다.
+   펜 색 팔레트(검정·분홍·빨강…)는 사용자가 고르는 "그리기 색"이라 바꾸지 않는다.
+   diary-local-light / -dark 클래스가 변수를 다시 정하므로 같은 우선순위 이상으로 함께 덮는다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .diary-workspace:is(*, .diary-local-light, .diary-local-dark):not(#gd-mac-apple) {
+  --diary-accent: var(--mac-blue);
+}
+
+/* ================================================================
+   ★ Mac Core 전용 예외(Apple 앱 재현) — 공통 창(설정·검색·빠른 기록)
+   ================================================================ */
+
+/* 검색 창(CommandPalette.tsx): macOS Spotlight 처럼 검색 입력칸에는 포커스 테두리를 그리지 않는다.
+   창 자체가 검색 전용이라 커서만으로 충분하다. 이전엔 모서리 없는 파란 사각 테두리가 그려져 어색했다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .command-search-row input:not(#gd-mac-apple) {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  background: transparent !important;
+}
+
+/* 설정 창 구역 탭(Theme·Fonts·Display…, settings-section-tab): Apple 세그먼트 컨트롤 모양.
+   선택 탭 = 흰 바탕 + 아주 옅은 그림자 + 검정 글자, 나머지 = 회색 글자. 탭 묶음 바탕은 옅은 회색.
+   이전엔 선택 탭이 파란 옅은 칠이었는데, Apple 은 "구역 전환"에 파랑을 쓰지 않는다
+   (캘린더 Day/Week/Month 와 같은 세그먼트 규칙). 짝 파일: SettingsModal 의 .settings-section-tab */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .settings-section-tab:not(#gd-mac-apple) {
+  color: var(--mac-secondary-text) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .settings-section-tab.is-active:not(#gd-mac-apple) {
+  color: var(--mac-text) !important;
+  background: var(--mac-segment-active-bg) !important;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 0 0 0.5px rgb(0 0 0 / 0.06) !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) :has(> .settings-section-tab):not(#gd-mac-apple) {
+  background: var(--mac-segment-bg) !important;
+}
+
+/* 빠른 기록 "Capture" 버튼(quick-capture-submit): 창의 주 동작 버튼이라 Apple 기본 버튼(Default button)처럼
+   systemBlue 채움 + 흰 글자. Apple 은 한 창에 주 동작 하나만 파랑으로 칠한다. 짝 파일: QuickCapture 컴포넌트 */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .quick-capture-submit:not(#gd-mac-apple) {
+  color: #fff !important;
+  background: var(--mac-blue) !important;
+  border-color: transparent !important;
+  box-shadow: 0 1px 2px rgb(0 122 255 / 0.25) !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .quick-capture-submit:hover:not(#gd-mac-apple) { background: #0a6fe0 !important; }
+
+/* 창 닫기 버튼(설정 ✕, 빠른 기록 ✕): iOS 시트의 닫기 버튼처럼 옅은 회색 원 + 회색 ✕.
+   이전엔 파란 옅은 사각 상자에 파란 ✕ 였는데, Apple 은 닫기를 강조색으로 칠하지 않는다.
+   짝 파일: SettingsModal(.settings-close-button), QuickCapture(.command-icon-button) */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) :is(.settings-close-button, .command-icon-button):not(#gd-mac-apple) {
+  color: var(--mac-secondary-text) !important;
+  background: var(--mac-fill-tertiary) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 50% !important;
+}
+
+/* 상단 "Done" 버튼(편집 중일 때 Edit 자리, .topbar-action-button.is-active):
+   흰 글자에 거의 흰 바탕이라 글자가 보이지 않았다. macOS 의 편집 완료 "Done"은 기본 버튼이라
+   systemBlue 채움 + 흰 글자로 칠한다. 짝 파일: Topbar 컴포넌트 */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .topbar-action-button.is-active:not(#gd-mac-apple) {
+  color: #fff !important;
+  background: var(--mac-blue) !important;
+  border-color: transparent !important;
+  box-shadow: 0 1px 2px rgb(0 122 255 / 0.25) !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .topbar-action-button.is-active svg:not(#gd-mac-apple) { color: #fff !important; }
+
+/* ================================================================
+   ★ Mac Core 전용 예외(Apple 앱 재현) — 캘린더 날짜 이동 줄 (CalendarWidget.tsx .calendar-widget-toolbar 첫 줄)
+   ================================================================
+   문제: [<] [2026. 12. 13. ⌄] [>] [Today] 가 각각 흰 상자 4개로 떨어져 있어 어색했다(실기기 피드백).
+   iOS 캘린더 앱은 이 자리를 상자 없이 "< 날짜 >" 한 덩어리로 보여 준다:
+     · 앞뒤 화살표 = 테두리 없는 systemBlue 글리프 버튼 (누르면 옅은 회색 동그라미)
+     · 날짜       = 상자 없는 굵은 글자(눌러서 날짜 고르기 기능은 그대로 input[type=date])
+     · Today      = 파란 글자 텍스트 버튼 (Apple 텍스트 버튼 규칙, 위 "강조색은 시스템 블루 하나" 블록과 같음)
+   크기·간격은 widgets/calendar.css 그대로 두고 색·테두리·그림자만 바꾼다(테마 파일 = 색 담당 규칙).
+   44pt 터치 영역은 responsive/mobile-apple-hig-rules.css 의 ::after 가 계속 맡는다.
+   #gd-mac-date 가드: 위 input[type="date"] 공통 macOS 날짜칸 규칙(흰 바탕·테두리)보다 이기기 위해
+   같은 가드에 클래스 하나를 더해 특정도를 높였다. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .calendar-widget-toolbar .calendar-nav-button:not(#gd-mac-date) {
+  color: var(--mac-blue) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .calendar-widget-toolbar .calendar-nav-button:not(#gd-mac-date):is(:hover, :active) {
+  background: var(--mac-fill-tertiary) !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .calendar-widget-toolbar input.calendar-date-input:not(#gd-mac-date) {
+  color: var(--mac-text) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .calendar-widget-toolbar input.calendar-date-input:not(#gd-mac-date):focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mac-blue) 30%, transparent) !important;
+}
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core) .calendar-widget-toolbar .calendar-today-button:not(#gd-mac-date) {
+  color: var(--mac-blue) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  font-weight: 400 !important;
 }

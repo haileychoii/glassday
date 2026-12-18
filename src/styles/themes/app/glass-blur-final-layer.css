@@ -1,0 +1,139 @@
+/* ============================================================
+   [Final Surface Effects] Frosted widget and floating window glass
+
+   Theme files provide the translucent surface colors. This final layer makes
+   sure later layout rules cannot silently remove the actual backdrop blur.
+   Keep Pixel Desk and Retro crisp; they are deliberately solid themes.
+   ============================================================ */
+
+:is(
+  html[data-theme="pastel"], body[data-theme="pastel"],
+  html.theme-pastel, body.theme-pastel,
+  html:is([data-theme="glass-light"], [data-theme="milky-frosted"]), body:is([data-theme="glass-light"], [data-theme="milky-frosted"]),
+  html.theme-glass-light, body.theme-glass-light,
+  html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+  html.theme-glass-dark, body.theme-glass-dark,
+  html[data-theme="aurora"], body[data-theme="aurora"],
+  html.theme-aurora, body.theme-aurora
+) :is(.glass-card, .career-widget) {
+  background: var(--gd-surface-bg, rgb(255 255 255 / 0.16)) !important;
+  backdrop-filter: var(--gd-surface-filter, blur(28px) saturate(160%)) !important;
+  -webkit-backdrop-filter: var(--gd-surface-filter, blur(28px) saturate(160%)) !important;
+}
+
+/* Lightning CSS can keep only Safari's prefixed declaration when both forms
+   are written together. Put the standard form behind feature detection so
+   Chromium production builds retain the widget blur, while WebKit keeps the
+   prefixed fallback above. Pixel Desk and Retro remain intentionally crisp.
+   / Chrome Production에서 위젯 blur가 빠지지 않도록 표준 속성을 별도로 보존합니다. */
+@supports (backdrop-filter: blur(1px)) {
+  :is(
+    html[data-theme="pastel"], body[data-theme="pastel"],
+    html.theme-pastel, body.theme-pastel,
+    html:is([data-theme="glass-light"], [data-theme="milky-frosted"]), body:is([data-theme="glass-light"], [data-theme="milky-frosted"]),
+    html.theme-glass-light, body.theme-glass-light,
+    html[data-theme="glass-dark"], body[data-theme="glass-dark"],
+    html.theme-glass-dark, body.theme-glass-dark,
+    html[data-theme="aurora"], body[data-theme="aurora"],
+    html.theme-aurora, body.theme-aurora
+  ) :is(.glass-card, .career-widget) {
+    background: var(--gd-surface-bg, rgb(255 255 255 / 0.16)) !important;
+    backdrop-filter: var(--gd-surface-filter, blur(28px) saturate(160%)) !important;
+  }
+}
+
+/* The dimmer is a sibling behind each window, not a filtered ancestor.
+   That lets both the full-screen dimmer and the translucent window surface
+   blur the wallpaper independently. */
+.floating-window-layer {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.floating-window-layer::before {
+  background: hsl(var(--background) / 0.18) !important;
+  backdrop-filter: blur(40px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(145%) !important;
+}
+
+.floating-window {
+  backdrop-filter: blur(56px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(56px) saturate(155%) !important;
+}
+
+/* Memo's detached writing window is a normal utility window, not a glass
+   overlay. Keep the dashboard and the memo contents crisp; Settings keeps its
+   own modal blur in themes/app/settings-dialog.css. The memo uses the active theme's
+   surface tokens for its frame, titlebar, and inset panels. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .memo-floating-window {
+  background: var(--gd-surface-bg) !important;
+  border-color: var(--gd-surface-border) !important;
+  box-shadow: var(--gd-surface-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .memo-floating-window .memo-floating-window-titlebar {
+  background: var(--gd-inner-bg) !important;
+  border-color: var(--gd-inner-border) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .memo-floating-window :is(.floating-window-body, .memo-floating-body) {
+  background: var(--gd-surface-bg) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .memo-floating-window :is(.memo-list-panel, .memo-workspace) {
+  background: var(--gd-widget-panel-bg) !important;
+  border-color: var(--gd-widget-panel-border) !important;
+  box-shadow: var(--gd-widget-panel-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .memo-floating-window :is(.memo-toolbar, .memo-editor-toolbar) {
+  background: var(--gd-inner-bg) !important;
+  border-color: var(--gd-inner-border) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.money-full-view-layer {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.money-full-view-layer::before {
+  background: hsl(var(--background) / 0.3) !important;
+  backdrop-filter: blur(44px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(44px) saturate(150%) !important;
+}
+
+.money-widget.is-full-view {
+  background: hsl(var(--background) / 0.76) !important;
+  background-image: none !important;
+  backdrop-filter: blur(56px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(56px) saturate(150%) !important;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .floating-window-layer::before {
+    backdrop-filter: blur(40px) saturate(145%) !important;
+  }
+  .floating-window {
+    backdrop-filter: blur(56px) saturate(155%) !important;
+  }
+  .money-widget.is-full-view {
+    backdrop-filter: blur(56px) saturate(150%) !important;
+  }
+}

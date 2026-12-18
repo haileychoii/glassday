@@ -7,13 +7,16 @@
  * - Gives one quiet app-level signal for local/cloud save state.
  *
  * Connections:
- * - Host: src/App.tsx
+ * - Host: src/components/settings/SettingsModal.tsx (Account & Sync 탭의 "Sync" 카드)
  * - Data: src/context/CloudSyncContext.tsx
- * - Style: src/styles/command.css
+ * - Style: src/styles/app/command-palette.css (.global-sync-indicator)
  *
  * UX:
- * - Avoids adding save labels inside every widget.
- * - Korean: 저장 상태는 화면 곳곳에 흩뿌리지 않고 작은 전역 표시 하나로만 보여줍니다.
+ * - 예전엔 App.tsx 에서 화면 오른쪽 아래에 position: fixed 로 떠 있었다.
+ *   자동 숨김을 넣어도 "Syncing" 동안은 계속 보여서, 휴대폰 다이어리 붓 설정창처럼
+ *   아래쪽 버튼을 가렸다 ("Synced 어쩌고 그냥 Settings 로 옮겨" 피드백).
+ * - 이제 Settings → Account & Sync 탭 안에 일반 칩으로만 보인다. 떠 있지 않으니
+ *   자동 숨김(타이머)도 없앴다. 상태 문구·아이콘(Local/Syncing/Sync failed/Saved/Ready)은 그대로다.
  * ============================================================
  */
 
@@ -87,7 +90,10 @@ export const GlobalSyncIndicator = () => {
 
   return (
     <div
-      className={cn("global-sync-indicator", `is-${copy.tone}`)}
+      className={cn(
+        "global-sync-indicator",
+        `is-${copy.tone}`
+      )}
       title={title}
       aria-live="polite"
     >

@@ -42,10 +42,10 @@ export const DetachedWidgetWindow = ({ widgetId }: { widgetId: PopoutWidgetId })
             title={pinned ? "Unpin this widget" : "Keep this widget on top"}
           >
             <Pin aria-hidden="true" />
-            {pinned ? "고정 해제" : "항상 위에 고정"}
+            {pinned ? "Unpin" : "Keep on top"}
           </button>
         ) : (
-          <span>항상 위 고정은 설치 앱에서 사용할 수 있어요</span>
+          <span>Keep on top works in the installed app</span>
         )}
       </header>
       <div className={`detached-widget-window__content detached-widget-window__content--${widgetId}`}>

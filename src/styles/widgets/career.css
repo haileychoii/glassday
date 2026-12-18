@@ -1,14 +1,56 @@
-/* =========================================================
-   CAREER
-   Widget-local styles for:
-   - summary cards
-   - filters and list layouts
-   - board/list states and career detail surfaces
-========================================================= */
+/* ============================================================
+   Career 위젯 — 배치 (widgets/career.css)
+   ============================================================
+   무엇을 담나
+     지원 관리 위젯. 상단 요약 숫자(Preparing/Applied/Interview), 목록·보드 보기, 지원
+     건 상세 창(전형 단계, 공고 사진, 자기소개서)으로 이루어진다.
+     이 파일은 위젯 "내용물"의 크기·간격·정렬·글자 크기 단계만 담는다.
+     색은 여기 두지 않는다. 위젯 바깥 틀(제목줄, 바깥 여백)도 여기 두지 않는다.
 
-/* =========================================================
-   1. Widget shell and shared row helpers
-========================================================= */
+   함께 보는 파일
+     - 색·배경·테두리: src/styles/themes/widgets/career.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/CareerWidget.tsx
+     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-size-and-spacing.css
+     - 글자 크기 단계(--gd-widget-text-*) / 간격(--gd-sp-*): src/styles/foundation/layout-tokens.css,
+       src/styles/foundation/design-tokens.css
+
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다.
+     - "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - @container / @media 블록은 위젯 폭·화면 폭이 좁을 때만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
+
+   목차
+      1. 위젯 뼈대와 공통 버튼
+      2. 요약 숫자 카드
+      3. 보기 전환과 필터
+      4. 지원 목록 행 (List 보기)
+      5. 보드 보기 (Board 보기)
+      6. 상세 창 틀
+      7. 상세 창 입력 영역
+      8. 전형 단계
+      9. 공고 사진
+     10. 자기소개서
+   ============================================================ */
+
+/* ============================================================
+   1. 위젯 뼈대와 공통 버튼
+   ------------------------------------------------------------
+   위젯 안쪽 기본 배치, 아이콘 버튼, 작은 버튼, 위험(삭제) 버튼.
+   색: src/styles/themes/widgets/career.css 의 같은 이름 섹션
+   ============================================================ */
+
+/*  ------------------------------------------------------------
+   career 내용 레이아웃 중 다른 위젯 파일에 있던 규칙
+   (예: Career 자기소개서 화면 규칙이 calendar.css에 있었다).
+   원래 순서대로 여기로 옮겼고, 색은 themes/career-surfaces.css로 갔다.
+   ------------------------------------------------------------  */
+
+.career-sync-hint {
+  margin-top: var(--gd-widget-stack-gap);
+  padding: var(--gd-widget-gap) var(--gd-widget-panel-pad);
+  font-size: var(--gd-widget-text-meta);
+}
 
 .career-widget {
   /*
@@ -16,12 +58,10 @@
    * Its direct children are `.career-widget-header` and `.career-widget__body`.
    * The root intentionally has no padding: outer card spacing is zero, while
    * header/body insets come from the shared Widget Frame rules in
-   * widget-system.css. This token is only the vertical gap among Career's
+   * widget-frame/widget-size-and-spacing.css. This token is only the vertical gap among Career's
    * summary, filter rail, and list/board inside `.career-widget__body`.
    */
   --career-layout-gap: 4px;
-  height: 100%;
-  min-height: 0;
   /* This widget's default density is intentionally driven by the shared
      spacing tokens so you can tighten or loosen it without hunting through
      dozens of one-off numbers later. */
@@ -39,6 +79,7 @@
  * control only the arrangement of Career's inner regions: the list or board
  * gets the remaining height, and scroll behavior stays with those regions.
  */
+
 .career-widget__body {
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr);
@@ -46,25 +87,17 @@
   overflow: hidden;
 }
 
-/* =========================================================
-   1-1. Compact dashboard composition
+/*
+   Compact dashboard composition
    Figma: Header / Pipeline Metrics / Horizontal Filter Rail / Scroll List
-
    Only the application list owns vertical scrolling. Summary and filters stay
    visible, but their height is capped so a short widget still exposes actual
    applications. / 낮은 위젯에서도 실제 지원 목록이 첫 화면에 남도록 한다.
-========================================================= */
+ */
+
 .career-widget {
   --career-summary-min-height: clamp(44px, 11cqh, 56px);
   --career-control-height: 28px;
-}
-
-.career-list-title-row,
-.career-list-meta,
-.career-list-side,
-.career-modal-actions {
-  display: flex;
-  align-items: center;
 }
 
 .career-icon-button {
@@ -73,20 +106,20 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: hsl(0 0% 100% / 0.34);
-  border: 1px solid hsl(0 0% 100% / 0.48);
-  color: hsl(var(--foreground) / 0.66);
 }
+
+/* ============================================================
+   2. 요약 숫자 카드
+   ------------------------------------------------------------
+   맨 위 Preparing · Applied · Interview 숫자 세 칸.
+   색: src/styles/themes/widgets/career.css 의 같은 이름 섹션
+   ============================================================ */
 
 .career-summary-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gd-widget-gap-tight);
 }
-
-/* =========================================================
-   2. Summary cards
-========================================================= */
 
 .career-summary-card {
   min-width: 0;
@@ -95,25 +128,28 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: hsl(0 0% 100% / 0.24);
-  border: 1px solid hsl(0 0% 100% / 0.38);
 }
 
 .career-summary-card strong {
   display: block;
-  font-size: 22px;
+  font-size: var(--gd-widget-text-hero);
   line-height: 1;
   font-weight: 900;
-  color: hsl(var(--foreground) / 0.82);
 }
 
 .career-summary-card span {
   display: block;
-  margin-top: 6px;
-  font-size: 10px;
+  margin-top: var(--gd-sp-2);
+  font-size: var(--gd-widget-text-caption);
   font-weight: 800;
-  color: hsl(var(--foreground) / 0.42);
 }
+
+/* ============================================================
+   3. 보기 전환과 필터
+   ------------------------------------------------------------
+   List/Board 전환 버튼, "All statuses" 상태 필터.
+   색: src/styles/themes/widgets/career.css 의 같은 이름 섹션
+   ============================================================ */
 
 .career-filter-row {
   display: flex;
@@ -131,37 +167,39 @@
   display: none;
 }
 
-/* =========================================================
-   3. Filters and view toggles
-========================================================= */
-
 .career-view-toggle {
   display: inline-flex;
   align-items: center;
   gap: var(--gd-widget-inline-gap);
-  margin-right: 4px;
+  margin-right: var(--gd-sp-1);
   flex: 0 0 auto;
 }
 
 .career-filter-pill {
   height: var(--career-control-height);
-  padding: 0 10px;
+  padding: 0 var(--gd-sp-2);
   display: inline-flex;
   align-items: center;
   gap: var(--gd-space-2xs);
-  font-size: 11px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 800;
   text-transform: capitalize;
-  background: hsl(0 0% 100% / 0.28);
-  border: 1px solid hsl(0 0% 100% / 0.42);
-  color: hsl(var(--foreground) / 0.52);
   flex: 0 0 auto;
 }
 
-.career-filter-pill.is-active {
-  color: hsl(var(--primary));
-  background: hsl(var(--primary) / 0.12);
-  border-color: hsl(var(--primary) / 0.24);
+/* ============================================================
+   4. 지원 목록 행 (List 보기)
+   ------------------------------------------------------------
+   지원 건 한 줄: 회사·직무, D-day 배지, 상태 선택, 공고 링크, 자기소개서 개수, 삭제 버튼.
+   색: src/styles/themes/widgets/career.css 의 같은 이름 섹션
+   ============================================================ */
+
+.career-list-title-row,
+.career-list-meta,
+.career-list-side,
+.career-modal-actions {
+  display: flex;
+  align-items: center;
 }
 
 .career-list {
@@ -170,88 +208,14 @@
   display: grid;
   grid-auto-rows: max-content;
   align-content: start;
-  gap: var(--gd-widget-gap-tight);
-  padding-inline: 2px;
+  /* 목록 줄 사이 간격: 4px 하나로 통일(전에는 8px이라 줄 사이가 너무 벌어져 보였다).
+     Mac Core 는 줄 상자 대신 구분선을 쓰므로 themes/mac-core.css 에서 0으로 덮어쓴다. */
+  gap: var(--gd-sp-1);
+  padding-inline: var(--gd-sp-half);
 }
 
 .career-list-hidden {
   display: none;
-}
-
-.career-board {
-  min-height: 0;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(220px, 1fr);
-  gap: var(--gd-widget-stack-gap);
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding-bottom: 4px;
-}
-
-.career-board-column {
-  min-width: 0;
-  min-height: 0;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: var(--gd-widget-stack-gap);
-  padding: var(--gd-widget-panel-pad);
-  background: hsl(0 0% 100% / 0.2);
-  border: 1px solid hsl(0 0% 100% / 0.34);
-}
-
-.career-board-column-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.career-board-column-header strong {
-  font-size: 12px;
-  font-weight: 900;
-  color: hsl(var(--foreground) / 0.74);
-}
-
-.career-board-column-header span {
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 10px;
-  font-weight: 900;
-  background: hsl(0 0% 100% / 0.34);
-  border: 1px solid hsl(0 0% 100% / 0.42);
-}
-
-.career-board-column-body {
-  min-height: 0;
-  overflow-y: auto;
-  display: grid;
-  grid-auto-rows: max-content;
-  align-content: start;
-  gap: var(--gd-widget-stack-gap);
-}
-
-.career-board-card {
-  width: 100%;
-  min-height: 0;
-  align-self: start;
-  background: hsl(0 0% 100% / 0.24);
-  border: 1px solid hsl(0 0% 100% / 0.38);
-  padding: var(--gd-widget-panel-pad);
-  display: flex;
-  flex-direction: column;
-  gap: var(--gd-widget-stack-gap);
-  cursor: pointer;
-  transition: 160ms ease;
-}
-
-.career-board-card:hover {
-  background: hsl(0 0% 100% / 0.38);
-  transform: translateY(-1px);
 }
 
 .career-board-card .career-list-side {
@@ -279,25 +243,6 @@
   min-width: 0;
 }
 
-.career-board-empty {
-  min-height: 120px;
-  display: grid;
-  place-items: center;
-}
-
-.career-list-item {
-  width: 100%;
-  min-height: 0;
-  align-self: start;
-  background: hsl(0 0% 100% / 0.24);
-  border: 1px solid hsl(0 0% 100% / 0.38);
-  padding: clamp(8px, 1.5cqw, var(--gd-widget-panel-pad));
-  display: grid;
-  gap: var(--gd-widget-stack-gap);
-  cursor: pointer;
-  transition: 160ms ease;
-}
-
 .career-list-top {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -305,34 +250,8 @@
   gap: var(--gd-widget-stack-gap);
 }
 
-.career-list-item:hover {
-  background: hsl(0 0% 100% / 0.38);
-  transform: translateY(-1px);
-}
-
-.career-list-item.is-urgent {
-  border-color: hsl(350 80% 76% / 0.65);
-  background:
-    linear-gradient(
-      135deg,
-      hsl(350 95% 94% / 0.56),
-      hsl(0 0% 100% / 0.22)
-    );
-}
-
-.career-list-item.is-soon {
-  border-color: hsl(42 90% 72% / 0.62);
-  background:
-    linear-gradient(
-      135deg,
-      hsl(42 100% 91% / 0.5),
-      hsl(0 0% 100% / 0.22)
-    );
-}
-
 .career-list-item.is-closed {
   opacity: 0.62;
-  filter: grayscale(0.25);
 }
 
 .career-list-main {
@@ -340,12 +259,158 @@
 }
 
 .career-list-title-row {
-  gap: var(--gd-widget-section-gap);
   min-width: 0;
 }
 
 .career-list-title {
   min-width: 0;
+}
+
+.career-list-meta::-webkit-scrollbar {
+  display: none;
+}
+
+.career-status-select {
+  min-width: 82px;
+  padding: 0 var(--gd-sp-5) 0 var(--gd-sp-2);
+  cursor: pointer;
+}
+
+/* Inline status is a compact list control, not a full-size form field. */
+
+html body .career-widget .career-status-select,
+html body .mobile-layout .career-status-select {
+  font-size: var(--gd-widget-text-meta) !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: var(--gd-sp-half) var(--gd-sp-6) var(--gd-sp-half) var(--gd-sp-2) !important;
+  width: auto !important;
+  min-width: 92px;
+  max-width: 132px;
+}
+
+/* 삭제 버튼 위치 고정 */
+
+.career-cover-question-line > .career-delete-button {
+  margin-top: 48px !important;
+}
+
+/* Keep the long status option compact on phones; global native-select
+   accessibility sizing was overriding the Career toolbar's local font size. */
+
+@media (max-width: 767px) {
+  body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="career"]
+    .career-status-filter-select {
+    font-size: var(--gd-widget-text-caption) !important;
+    font-weight: 650 !important;
+    line-height: 1 !important;
+    padding-inline: var(--gd-sp-2) var(--gd-sp-4) !important; /* 오른쪽 16px = 기본 select 화살표 자리. 20px면 "All statuses"가 잘림 */
+    -webkit-text-size-adjust: 100%;
+  }
+}
+
+/* ============================================================
+   5. 보드 보기 (Board 보기)
+   ------------------------------------------------------------
+   상태별 세로 칸과 그 안의 카드.
+   색: src/styles/themes/widgets/career.css 의 같은 이름 섹션
+   ============================================================ */
+
+.career-board {
+  min-height: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(220px, 1fr);
+  gap: var(--gd-widget-stack-gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: var(--gd-sp-1);
+}
+
+.career-board-column {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--gd-widget-stack-gap);
+  padding: var(--gd-widget-panel-pad);
+}
+
+.career-board-column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gd-sp-2);
+}
+
+.career-board-column-header strong {
+  font-size: var(--gd-widget-text-meta);
+  font-weight: 900;
+}
+
+.career-board-column-header span {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 var(--gd-sp-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 900;
+}
+
+.career-board-column-body {
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: var(--gd-widget-stack-gap);
+}
+
+.career-board-card {
+  width: 100%;
+  min-height: 0;
+  align-self: start;
+  padding: var(--gd-widget-panel-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gd-widget-stack-gap);
+  cursor: pointer;
+  transition: 160ms ease;
+}
+
+.career-board-card:hover {
+  transform: translateY(-1px);
+}
+
+.career-board-empty {
+  min-height: 120px;
+  display: grid;
+  place-items: center;
+}
+
+/* ※ 이 규칙은 "4. 지원 목록 행 (List 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.career-list-item {
+  width: 100%;
+  min-height: 0;
+  align-self: start;
+  /* 줄 안쪽 여백: 위아래 8px, 좌우 12px 고정(전에는 화면 폭 따라 최대 16px까지 커져 줄이 길어졌다).
+     줄 안 제목 줄 ↔ 상태·링크 줄 간격은 4px. 모바일(responsive/mobile-app-shell.css)도 같은 값이다. */
+  padding: var(--gd-sp-2) var(--gd-sp-3);
+  display: grid;
+  gap: var(--gd-sp-1);
+  cursor: pointer;
+  transition: 160ms ease;
+}
+
+.career-list-item:hover {
+  transform: translateY(-1px);
 }
 
 .career-list-title strong,
@@ -360,14 +425,38 @@
   font-size: var(--gd-widget-item-font-size);
   line-height: var(--gd-widget-item-line-height);
   font-weight: 850;
-  color: var(--gd-widget-item-ink);
 }
 
 .career-list-title span {
-  margin-top: var(--gd-widget-item-copy-gap);
   font-size: var(--gd-widget-meta-font-size);
   line-height: var(--gd-widget-meta-line-height);
-  color: var(--gd-widget-meta-ink);
+}
+
+/* 목록 보기(List): 회사 이름 오른쪽에 직무를 같은 줄로 붙인다 (예: "하나손해보험  장기보험").
+   - 글자 아랫선(baseline)을 맞춰서 크기가 다른 두 글자가 한 줄로 읽히게 한다.
+   - 둘 사이 간격은 gap 하나만 쓴다 (4pt 격자 --gd-sp-2 = 8px).
+   - 회사 이름은 다 보이게 두고(줄어들지 않음), 자리가 모자라면 직무 쪽이 "…" 로 잘린다.
+   화면: CareerWidget.tsx 의 .career-list-title (<strong>회사</strong><span>직무</span>).
+   색(직무 = 2단계 글자): themes/widgets/career.css. */
+.career-list-item .career-list-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--gd-sp-2);
+}
+
+.career-list-item .career-list-title strong {
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+.career-list-item .career-list-title span {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+/* 보드 보기(Board) 카드는 폭이 좁아 지금처럼 두 줄: 직무는 회사 이름 아래, 간격은 margin 하나. */
+.career-board-card .career-list-title span {
+  margin-top: var(--gd-widget-item-copy-gap);
 }
 
 .career-list-star {
@@ -377,16 +466,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: hsl(var(--foreground) / 0.28);
-  background: hsl(0 0% 100% / 0.28);
-  border: 1px solid hsl(0 0% 100% / 0.42);
-  font-size: 16px;
-}
-
-.career-list-star.is-active {
-  color: hsl(42 90% 48%);
-  background: hsl(42 100% 92% / 0.72);
-  border-color: hsl(42 90% 76% / 0.58);
+  font-size: var(--gd-widget-text-input);
 }
 
 .career-list-meta {
@@ -397,21 +477,14 @@
   scrollbar-width: none;
 }
 
-.career-list-meta::-webkit-scrollbar {
-  display: none;
-}
-
 .career-list-meta span {
   min-height: 22px;
-  padding: 0 7px;
+  padding: 0 var(--gd-sp-2);
   display: inline-flex;
   align-items: center;
   gap: var(--gd-space-2xs);
-  font-size: 10px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 800;
-  color: hsl(var(--foreground) / 0.48);
-  background: hsl(0 0% 100% / 0.24);
-  border: 1px solid hsl(0 0% 100% / 0.36);
 }
 
 /*
@@ -421,55 +494,24 @@
  * 한국어: 목록 카드에서도 상태 변경과 공고 이동을 바로 할 수 있도록
  * 기존 메타 칩과 같은 높이와 여백을 사용한다.
  */
+
 .career-status-select,
 .career-posting-link {
   min-height: 22px;
   height: 22px;
   flex: 0 0 auto;
-  border: 1px solid hsl(0 0% 100% / 0.36);
-  background: hsl(0 0% 100% / 0.24);
-  color: hsl(var(--foreground) / 0.68);
-  font-size: 10px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 800;
   line-height: 1;
 }
 
-.career-status-select {
-  min-width: 82px;
-  padding: 0 20px 0 7px;
-  cursor: pointer;
-}
-
-/* Inline status is a compact list control, not a full-size form field. */
-html body .career-widget .career-status-select,
-html body .mobile-layout .career-status-select {
-  font-size: 12px !important;
-  font-weight: 600 !important;
-  line-height: 1.25 !important;
-  height: 30px !important;
-  min-height: 30px !important;
-  padding: 2px 22px 2px 8px !important;
-  width: auto !important;
-  min-width: 92px;
-  max-width: 132px;
-}
-
 .career-posting-link {
-  padding: 0 7px;
+  padding: 0 var(--gd-sp-2);
   display: inline-flex;
   align-items: center;
   gap: var(--gd-space-2xs);
   white-space: nowrap;
   cursor: pointer;
-}
-
-.career-posting-link:hover,
-.career-posting-link:focus-visible,
-.career-status-select:hover,
-.career-status-select:focus-visible {
-  color: hsl(var(--foreground) / 0.92);
-  border-color: hsl(var(--ring) / 0.68);
-  background: hsl(0 0% 100% / 0.42);
 }
 
 .career-list-side {
@@ -484,16 +526,14 @@ html body .mobile-layout .career-status-select {
 .career-priority-tag,
 .career-dday-pill {
   flex-shrink: 0;
-  font-size: 10px;
-  padding: 4px 8px;
-  border: 1px solid hsl(0 0% 100% / 0.42);
-  background: hsl(0 0% 100% / 0.32);
-  color: hsl(var(--foreground) / 0.68);
+  font-size: var(--gd-widget-text-caption);
+  padding: var(--gd-sp-1) var(--gd-sp-2);
   text-transform: capitalize;
 }
 
 /* The deadline chip has a minimum height on compact cards. Inline text sits
    on its baseline and looks high; flex alignment centers it in that height. */
+
 .career-dday-pill {
   display: inline-flex;
   align-items: center;
@@ -502,59 +542,52 @@ html body .mobile-layout .career-status-select {
   vertical-align: middle;
 }
 
-.career-priority-tag.is-high {
-  color: hsl(350 70% 44%);
-  background: hsl(350 100% 96% / 0.72);
-  border-color: hsl(350 80% 78% / 0.52);
-}
-
-.career-priority-tag.is-medium {
-  color: hsl(36 70% 38%);
-  background: hsl(42 100% 94% / 0.72);
-  border-color: hsl(42 90% 78% / 0.52);
-}
-
-.career-priority-tag.is-low {
-  color: hsl(155 46% 32%);
-  background: hsl(155 78% 92% / 0.72);
-  border-color: hsl(155 70% 80% / 0.52);
-}
-
-.career-dday-pill.normal {
-  background: hsl(210 100% 92% / 0.65);
-  color: hsl(214 52% 38%);
-}
-
-.career-dday-pill.soon {
-  background: hsl(42 100% 89% / 0.7);
-  color: hsl(35 76% 34%);
-}
-
-.career-dday-pill.urgent {
-  background: hsl(350 100% 91% / 0.76);
-  color: hsl(350 70% 40%);
-}
-
-.career-dday-pill.closed {
-  background: hsl(0 0% 92% / 0.55);
-  color: hsl(0 0% 42%);
-}
-
 .career-delete-button {
   width: 30px;
   height: 30px;
-  background: hsl(0 0% 100% / 0.32);
-  border: 1px solid hsl(0 0% 100% / 0.42);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: hsl(var(--foreground) / 0.55);
 }
 
-.career-delete-button:hover {
-  background: hsl(0 80% 96% / 0.72);
-  color: hsl(0 70% 45%);
+/* Wide Career card → application pipeline board.
+   The query is attached to `.career-widget`, so it reacts to the grid item's
+   actual width rather than the browser window. In Board mode the compact
+   summary tiles give their vertical room to the stage columns; on narrower
+   cards the existing List presentation and summary remain unchanged.
+   / 넓어진 Career 위젯 안에서만 요약 타일을 접고 지원 단계 보드를 키운다. */
+
+@container career-widget (min-width: 1060px) {
+  .career-widget__body:has(> .career-board) {
+    grid-template-rows: auto minmax(0, 1fr) !important;
+  }
+
+  .career-widget__body:has(> .career-board) > .career-summary-grid {
+    display: none !important;
+  }
+
+  .career-widget__body > .career-board {
+    min-height: 0 !important;
+    grid-auto-columns: minmax(220px, 1fr) !important;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
 }
+
+/* ※ 이 규칙은 "4. 지원 목록 행 (List 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.career-list-title {
+  flex: 1 1 auto;
+}
+
+/* ============================================================
+   6. 상세 창 틀
+   ------------------------------------------------------------
+   지원 건을 누르면 뜨는 상세 창: 제목줄, 닫기 버튼, 스크롤 영역.
+   색: src/styles/themes/widgets/career.css 의 같은 이름 섹션
+   ============================================================ */
 
 .career-modal-backdrop {
   position: fixed;
@@ -563,15 +596,7 @@ html body .mobile-layout .career-status-select {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 28px;
-  background:
-    radial-gradient(
-      circle at 50% 30%,
-      hsl(0 0% 100% / 0.14),
-      hsl(225 24% 16% / 0.18)
-    );
-  backdrop-filter: blur(14px) saturate(125%);
-  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  padding: var(--gd-sp-8);
 }
 
 .career-modal-window {
@@ -580,52 +605,26 @@ html body .mobile-layout .career-status-select {
   width: min(1020px, 94vw);
   max-height: min(840px, 90vh);
   overflow: hidden;
-  background:
-    linear-gradient(
-      145deg,
-      hsl(0 0% 100% / 0.78),
-      hsl(0 0% 100% / 0.36)
-    );
-  border: 1px solid hsl(0 0% 100% / 0.78);
-  backdrop-filter: blur(38px) saturate(190%);
-  -webkit-backdrop-filter: blur(38px) saturate(190%);
-  box-shadow:
-    0 36px 110px -34px hsl(220 38% 18% / 0.42),
-    inset 0 1px 0 hsl(0 0% 100% / 0.9);
 }
 
 .career-modal-header {
-  padding: 22px;
+  padding: var(--gd-sp-6);
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 18px;
-  border-bottom: 1px solid hsl(0 0% 100% / 0.4);
-}
-
-.career-modal-kicker {
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: hsl(var(--foreground) / 0.38);
+  gap: var(--gd-sp-4);
 }
 
 .career-modal-header h2 {
-  margin-top: 4px;
-  font-size: 24px;
+  margin-top: var(--gd-sp-1);
+  font-size: var(--gd-widget-text-hero);
   font-weight: 850;
   letter-spacing: -0.04em;
 }
 
 .career-modal-header p {
-  margin-top: 4px;
-  font-size: 13px;
-  color: hsl(var(--foreground) / 0.48);
-}
-
-.career-modal-actions {
-  gap: 8px;
+  margin-top: var(--gd-sp-1);
+  font-size: var(--gd-widget-text-item);
 }
 
 .career-modal-body {
@@ -636,37 +635,91 @@ html body .mobile-layout .career-status-select {
   gap: var(--gd-widget-stack-gap);
 }
 
-.career-detail-section {
-  background: hsl(0 0% 100% / 0.24);
-  border: 1px solid hsl(0 0% 100% / 0.4);
-  padding: var(--gd-space-xl);
-}
+/* ※ 이 규칙은 "1. 위젯 뼈대와 공통 버튼" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
-.career-section-title {
-  font-size: var(--gd-section-title-size);
-  font-weight: var(--gd-section-title-weight);
-  line-height: var(--gd-section-title-line-height);
-  letter-spacing: var(--gd-section-title-tracking);
-  color: hsl(var(--foreground) / 0.7);
-  margin-bottom: var(--gd-section-title-margin-bottom);
-}
-
-.career-detail-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gd-widget-stack-gap);
-}
-
-.career-field {
-  min-width: 0;
-  display: grid;
+.career-small-button {
+  display: inline-flex;
+  align-items: center;
   gap: var(--gd-widget-inline-gap);
 }
 
-.career-field span {
-  font-size: 11px;
-  color: hsl(var(--foreground) / 0.48);
-  font-weight: 800;
+/* ※ 이 규칙은 "4. 지원 목록 행 (List 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.career-empty-box {
+  padding: var(--gd-sp-4);
+  font-size: var(--gd-widget-text-meta);
+}
+
+.career-floating-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  pointer-events: none;
+}
+
+.career-floating-window {
+  position: fixed;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 560px;
+  min-height: 520px;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.career-floating-titlebar:active {
+  cursor: grabbing;
+}
+
+.career-floating-title {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--gd-sp-3);
+}
+
+.career-modal-kicker {
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 850;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.career-floating-title h2 {
+  margin: var(--gd-sp-half) 0 0;
+  max-width: 420px;
+  font-size: var(--gd-widget-text-hero);
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================================
+   7. 상세 창 입력 영역
+   ------------------------------------------------------------
+   Company · Role · Status · Posting URL 같은 입력칸과 섹션 제목.
+   색: src/styles/themes/widgets/career.css 의 같은 이름 섹션
+   ============================================================ */
+
+.career-section-subtitle {
+  margin: var(--gd-sp-1) 0 0 !important;
+  font-size: var(--gd-widget-text-caption) !important;
+  font-weight: 650 !important;
+}
+
+.career-section-title {
+  line-height: var(--gd-section-title-line-height);
+  margin-bottom: var(--gd-sp-3);
+  font-size: var(--gd-widget-text-meta);
+  font-weight: 850;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .career-field input,
@@ -677,12 +730,88 @@ html body .mobile-layout .career-status-select {
 .career-stage-memo {
   width: 100%;
   min-width: 0;
-  padding: 0 12px;
-  background: hsl(0 0% 100% / 0.34);
-  border: 1px solid hsl(0 0% 100% / 0.46);
-  outline: none;
-  color: hsl(var(--foreground) / 0.76);
+  padding: 0 var(--gd-sp-3);
 }
+
+.career-textarea {
+  padding: var(--gd-sp-3);
+  font-size: var(--gd-widget-text-meta);
+}
+
+.career-section-row {
+  margin-bottom: var(--gd-sp-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gd-sp-3);
+}
+
+.career-section-row .career-section-title {
+  margin-bottom: 0;
+}
+
+.career-field {
+  min-width: 0;
+  display: grid;
+  gap: var(--gd-sp-2);
+}
+
+.career-field-wide {
+  grid-column: 1 / -1;
+}
+
+.career-field span {
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 800;
+}
+
+.career-textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.career-section-subtitle {
+  margin: var(--gd-sp-1) 0 0;
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 650;
+}
+
+.career-document-download > span {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.career-document-download > small { flex: none; white-space: nowrap; }
+
+@media (max-width: 767px) {
+  body:has(.mobile-layout) .career-floating-window .career-field :is(input:not([type="file"]), select, textarea) {
+    box-sizing: border-box; width: 100%; min-width: 0;
+    font-family: inherit !important; font-size: var(--gd-widget-text-input) !important;
+    line-height: 1.5 !important; padding: var(--gd-sp-2) var(--gd-sp-3) !important;
+  }
+  body:has(.mobile-layout) .career-floating-window .career-field :is(input:not([type="file"]), select) {
+    height: 38px !important; min-height: 38px !important;
+  }
+  body:has(.mobile-layout) .career-floating-window .career-field > span {
+    font-size: var(--gd-widget-text-meta) !important; line-height: 1.4;
+  }
+  /* Tighter detail form: label closer to its field, less air between fields.
+     상세 폼 간격 줄이기: 라벨-입력칸, 입력칸 사이 모두 좁게. */
+  body:has(.mobile-layout) .career-floating-window .career-field { gap: var(--gd-sp-1) !important; }
+  body:has(.mobile-layout) .career-floating-window .career-section-title { margin-bottom: var(--gd-sp-2) !important; }
+  body:has(.mobile-layout) .career-floating-window .career-detail-grid { gap: var(--gd-sp-2) !important; }
+  body:has(.mobile-layout) .career-floating-window .career-job-images-header {
+    display: flex; flex-wrap: wrap; gap: var(--gd-sp-2); align-items: center;
+  }
+  body:has(.mobile-layout) .career-floating-window .career-document-download { font-size: var(--gd-widget-text-meta); }
+}
+
+/* ============================================================
+   8. 전형 단계
+   ------------------------------------------------------------
+   서류 → 면접 같은 단계 카드, 단계 날짜·결과.
+   색: src/styles/themes/widgets/career.css 의 같은 이름 섹션
+   ============================================================ */
 
 .career-field input,
 .career-field select,
@@ -690,27 +819,7 @@ html body .mobile-layout .career-status-select {
 .career-stage-status,
 .career-stage-memo {
   height: 36px;
-  font-size: 12px;
-}
-
-.career-textarea {
-  min-height: 110px;
-  padding: 12px;
-  resize: vertical;
-  font-size: 12px;
-  line-height: 1.55;
-}
-
-.career-small-button {
-  height: 32px;
-  padding: 0 11px;
-  background: hsl(0 0% 100% / 0.36);
-  border: 1px solid hsl(0 0% 100% / 0.48);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--gd-widget-inline-gap);
-  font-size: 12px;
-  font-weight: 800;
+  font-size: var(--gd-widget-text-meta);
 }
 
 .career-stage-list {
@@ -737,51 +846,24 @@ html body .mobile-layout .career-status-select {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 900;
-  color: hsl(var(--foreground) / 0.54);
-  background: hsl(0 0% 100% / 0.34);
-  border: 1px solid hsl(0 0% 100% / 0.48);
-}
-
-.career-stage-marker.status-in_progress {
-  color: hsl(var(--primary));
-  background: hsl(var(--primary) / 0.12);
-}
-
-.career-stage-marker.status-done,
-.career-stage-marker.status-passed {
-  color: hsl(155 46% 32%);
-  background: hsl(155 78% 92% / 0.74);
-}
-
-.career-stage-marker.status-failed {
-  color: hsl(350 70% 44%);
-  background: hsl(350 100% 96% / 0.72);
-}
-
-.career-stage-marker.status-waiting {
-  color: hsl(36 70% 38%);
-  background: hsl(42 100% 94% / 0.72);
 }
 
 .career-stage-line {
   width: 2px;
   min-height: 24px;
-  background: hsl(var(--foreground) / 0.1);
 }
 
 .career-stage-top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 130px 32px;
   gap: var(--gd-widget-section-gap);
 }
 
 .career-stage-bottom {
   margin-top: var(--gd-widget-section-gap);
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
-  gap: 8px;
+  gap: var(--gd-sp-2);
 }
 
 .career-stage-delete {
@@ -790,18 +872,11 @@ html body .mobile-layout .career-status-select {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: hsl(350 70% 44% / 0.72);
-  background: hsl(350 100% 96% / 0.42);
-  border: 1px solid hsl(350 80% 82% / 0.42);
 }
 
-.career-empty-box {
-  padding: 14px;
-  font-size: 12px;
-  color: hsl(var(--foreground) / 0.42);
-  background: hsl(0 0% 100% / 0.18);
-  border: 1px dashed hsl(0 0% 100% / 0.38);
-}
+/* ※ 이 규칙은 "6. 상세 창 틀" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 @media (max-width: 900px) {
   .career-detail-grid,
@@ -817,237 +892,28 @@ html body .mobile-layout .career-status-select {
 
   .career-modal-body {
     max-height: calc(100vh - 120px);
-    padding: 16px;
+    padding: var(--gd-sp-4);
   }
-}
-
-@container career-widget (max-width: 860px) {
-  .career-widget {
-    padding: 0 !important;
-  }
-
-  .career-summary-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 6px !important;
-  }
-
-  .career-summary-card {
-    min-height: var(--career-summary-min-height) !important;
-    padding: 8px 10px !important;
-    text-align: center !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-  }
-
-  .career-summary-card strong {
-    font-size: 18px !important;
-  }
-
-  .career-summary-card span {
-    margin-top: 4px !important;
-    font-size: 9px !important;
-    line-height: 1.15 !important;
-  }
-
-  .career-list-item {
-    padding: 11px !important;
-    gap: 10px !important;
-    align-self: start !important;
-  }
-
-  .career-list-title strong,
-  .career-list-title span {
-    white-space: normal !important;
-  }
-}
-
-@container career-widget (max-width: 680px) {
-  .career-summary-card {
-    min-height: 54px !important;
-    padding: 7px 8px !important;
-  }
-
-  .career-summary-card strong {
-    font-size: 16px !important;
-  }
-
-  .career-list-item {
-    flex-direction: column !important;
-    align-items: stretch !important;
-  }
-
-  .career-list-top {
-    grid-template-columns: minmax(0, 1fr) auto !important;
-  }
-
-  .career-list-side {
-    width: auto !important;
-    justify-content: flex-end !important;
-  }
-}
-
-@container career-widget (max-width: 560px) {
-  .career-board {
-    grid-auto-columns: minmax(190px, 78%);
-  }
-
-  .career-icon-button {
-    width: 32px !important;
-    height: 32px !important;
-  }
-
-  .career-summary-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 6px !important;
-  }
-
-  .career-summary-card {
-    min-height: var(--career-summary-min-height) !important;
-    padding: 8px 10px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    text-align: center !important;
-  }
-
-  .career-summary-card strong {
-    font-size: 15px !important;
-  }
-
-  .career-summary-card span {
-    margin-top: 4px !important;
-    font-size: 9px !important;
-    line-height: 1.15 !important;
-  }
-
-  .career-list-item {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    align-self: start !important;
-  }
-
-  .career-list-meta {
-    flex-wrap: nowrap !important;
-    gap: 6px !important;
-  }
-
-  .career-list-side {
-    width: auto !important;
-    justify-content: flex-end !important;
-  }
-
-  .career-list-meta span {
-    font-size: 9px !important;
-    min-height: 20px !important;
-    padding: 0 6px !important;
-  }
-}
-
-/* Height variants: preserve list area before removing useful controls. */
-@container career-widget (max-height: 390px) {
-  .career-widget {
-    --career-summary-min-height: 40px;
-    --career-control-height: 26px;
-  }
-
-  .career-summary-card {
-    padding-block: 5px !important;
-  }
-
-  .career-summary-card strong {
-    font-size: 15px !important;
-  }
-
-  .career-summary-card span {
-    margin-top: 2px !important;
-  }
-
-  .career-list-item {
-    gap: 5px;
-  }
-}
-
-/* =========================================================
-   Career floating window
-========================================================= */
-
-.career-floating-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 4000;
-  pointer-events: none;
-}
-
-.career-floating-window {
-  position: fixed;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  min-width: 560px;
-  min-height: 520px;
-  overflow: hidden;
-  pointer-events: auto;
-  background:
-    linear-gradient(145deg, hsl(0 0% 100% / 0.72), hsl(0 0% 100% / 0.38));
-  border: 1px solid hsl(0 0% 100% / 0.68);
-  box-shadow:
-    0 36px 110px hsl(240 40% 20% / 0.22),
-    inset 0 1px 0 hsl(0 0% 100% / 0.82);
-  backdrop-filter: blur(34px) saturate(165%);
-  -webkit-backdrop-filter: blur(34px) saturate(165%);
 }
 
 .career-floating-titlebar {
   min-height: 72px;
-  padding: 16px 18px;
+  padding: var(--gd-sp-4) var(--gd-sp-4);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--gd-sp-4);
   cursor: grab;
   user-select: none;
-  border-bottom: 1px solid hsl(0 0% 100% / 0.42);
-  background:
-    linear-gradient(180deg, hsl(0 0% 100% / 0.42), hsl(0 0% 100% / 0.16));
-}
-
-.career-floating-titlebar:active {
-  cursor: grabbing;
-}
-
-.career-floating-title {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.career-modal-kicker {
-  font-size: 10px;
-  font-weight: 850;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: hsl(var(--muted-foreground) / 0.76);
-}
-
-.career-floating-title h2 {
-  margin: 2px 0 0;
-  max-width: 420px;
-  font-size: 19px;
-  font-weight: 850;
-  letter-spacing: -0.04em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .career-floating-body {
   min-height: 0;
-  padding: 18px;
+  padding: var(--gd-sp-4);
   overflow: auto;
   display: grid;
   align-content: start;
-  gap: 16px;
+  gap: var(--gd-sp-4);
 }
 
 .career-window-resize-handle {
@@ -1057,48 +923,10 @@ html body .mobile-layout .career-status-select {
   width: 22px;
   height: 22px;
   cursor: nwse-resize;
-  background:
-    linear-gradient(
-      135deg,
-      transparent 0 35%,
-      hsl(var(--foreground) / 0.18) 35% 42%,
-      transparent 42% 55%,
-      hsl(var(--foreground) / 0.18) 55% 62%,
-      transparent 62%
-    );
 }
 
 .career-detail-section {
-  padding: 16px;
-  background:
-    linear-gradient(145deg, hsl(0 0% 100% / 0.5), hsl(0 0% 100% / 0.24));
-  border: 1px solid hsl(0 0% 100% / 0.54);
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.58),
-    0 14px 32px hsl(240 30% 20% / 0.08);
-  backdrop-filter: blur(26px) saturate(140%);
-  -webkit-backdrop-filter: blur(26px) saturate(140%);
-}
-
-.career-section-title {
-  margin-bottom: 12px;
-  font-size: 12px;
-  font-weight: 850;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: hsl(var(--foreground) / 0.68);
-}
-
-.career-section-row {
-  margin-bottom: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.career-section-row .career-section-title {
-  margin-bottom: 0;
+  padding: var(--gd-sp-4);
 }
 
 .career-stage-toolbar-copy {
@@ -1108,11 +936,8 @@ html body .mobile-layout .career-status-select {
 .career-stage-toolbar-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--gd-sp-1);
   padding: 0;
-  border: 0;
-  color: inherit;
-  background: transparent;
   text-align: left;
   cursor: pointer;
 }
@@ -1128,26 +953,14 @@ html body .mobile-layout .career-status-select {
   transform: rotate(180deg);
 }
 
+/* ※ 이 규칙은 "6. 상세 창 틀" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 .career-detail-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.career-field {
-  min-width: 0;
-  display: grid;
-  gap: 6px;
-}
-
-.career-field-wide {
-  grid-column: 1 / -1;
-}
-
-.career-field span {
-  font-size: 11px;
-  font-weight: 800;
-  color: hsl(var(--muted-foreground) / 0.82);
+  gap: var(--gd-sp-3);
 }
 
 .career-field input,
@@ -1163,52 +976,112 @@ html body .mobile-layout .career-status-select {
 .career-review-item textarea {
   width: 100%;
   min-width: 0;
-  border: 1px solid hsl(0 0% 100% / 0.5);
-  background: hsl(0 0% 100% / 0.36);
-  padding: 10px 12px;
-  font-size: 12px;
-  outline: none;
-  backdrop-filter: blur(22px) saturate(132%);
-  -webkit-backdrop-filter: blur(22px) saturate(132%);
+  padding: var(--gd-sp-2) var(--gd-sp-3);
+  font-size: var(--gd-widget-text-meta);
 }
 
-.career-textarea {
-  min-height: 96px;
-  resize: vertical;
-  line-height: 1.55;
+/* ※ 이 규칙은 "1. 위젯 뼈대와 공통 버튼" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.career-sync-note,
+.career-window-preview {
+  margin-bottom: var(--gd-sp-3);
+  padding: var(--gd-sp-3) var(--gd-sp-3);
+  font-size: var(--gd-widget-text-meta);
+  line-height: 1.45;
 }
 
-.career-notes-textarea {
-  min-height: 140px;
+/* ※ 이 규칙은 "6. 상세 창 틀" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.career-window-preview {
+  margin-top: var(--gd-sp-3);
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--gd-sp-2);
+  font-weight: 800;
 }
+
+/* ※ 이 규칙은 "1. 위젯 뼈대와 공통 버튼" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.career-icon-button,
+.career-delete-button {
+  width: 34px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.career-stage-section {
+  min-width: 0;
+}
+
+.career-stage-kind,
+.career-stage-title-input,
+.career-stage-status,
+.career-stage-memo,
+.career-stage-card .career-field input {
+  width: 100%;
+  min-width: 0;
+}
+
+.career-stage-estimate-field {
+  min-width: 0;
+}
+
+.career-stage-estimate-field input {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 var(--gd-sp-3);
+}
+
+.career-stage-note-field {
+  min-width: 0;
+}
+
+.career-stage-sync-note {
+  align-self: center;
+  max-width: 220px;
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 700;
+  text-align: right;
+}
+
+/* ※ 이 규칙은 "7. 상세 창 입력 영역" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.career-document-download > svg { flex: 0 0 16px; }
 
 /* ============================================================
-   [Figma Mapping] Career Widget + Career Detail Portal
-   TSX: src/components/widgets/CareerWidget.tsx
-   Frames: Header, Summary Grid, Filter Chips, List/Board, Application Card.
-   Floating: .career-floating-layer/.career-floating-window 전용 portal 구조.
-   --career-layout-gap은 Widget section Auto Layout gap의 우선 조절 token이다.
-   공통 Widget header geometry는 layout-tokens.css의 값을 widget-system.css가 연결한다.
-   Theme surface는 themes/*.css의 semantic token으로 결정된다.
+   9. 공고 사진
+   ------------------------------------------------------------
+   Job Detail Photos: 공고 캡처 사진 목록과 크게 보기.
+   색: src/styles/themes/widgets/career.css 의 같은 이름 섹션
    ============================================================ */
-/* =========================================================
-   Job detail photo gallery
-   This compact gallery belongs to Application Core. One local gap token owns
-   spacing between its header, feedback, and thumbnail grid for easy Figma use.
-   직무 사진 영역의 내부 간격은 --career-job-image-gap 하나로 조절합니다.
-========================================================= */
+
 .career-job-images {
   --career-job-image-gap: 8px;
-  margin-top: 12px;
+  margin-top: var(--gd-sp-3);
   display: grid;
   gap: var(--career-job-image-gap);
 }
 
+/* ※ 이 규칙은 "7. 상세 창 입력 영역" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 /* Notes gallery density
    Notes already owns a textarea, so its gallery begins with a smaller inset
    and keeps the empty prompt compact. / 메모 영역의 불필요한 세로 증가를 줄입니다. */
+
 .career-note-images {
-  margin-top: 8px;
+  margin-top: var(--gd-sp-2);
 }
 
 .career-note-images .career-job-image-empty {
@@ -1226,7 +1099,7 @@ html body .mobile-layout .career-status-select {
 .career-job-images-header > div {
   min-width: 0;
   display: grid;
-  gap: 2px;
+  gap: var(--gd-sp-half);
 }
 
 .career-job-images-header strong,
@@ -1235,30 +1108,25 @@ html body .mobile-layout .career-status-select {
 }
 
 .career-job-images-header strong {
-  font-size: 11px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 850;
-  color: hsl(var(--foreground) / 0.76);
 }
 
 .career-job-images-header span {
-  font-size: 10px;
-  color: hsl(var(--muted-foreground) / 0.76);
+  font-size: var(--gd-widget-text-caption);
 }
 
 .career-job-image-add {
   flex: 0 0 auto;
   min-height: 32px;
-  padding: 0 11px;
+  padding: 0 var(--gd-sp-3);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--gd-sp-2);
   cursor: pointer;
-  font-size: 11px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 800;
-  color: hsl(var(--foreground) / 0.74);
-  background: hsl(0 0% 100% / 0.38);
-  border: 1px solid hsl(0 0% 100% / 0.54);
 }
 
 .career-job-image-add input {
@@ -1268,22 +1136,15 @@ html body .mobile-layout .career-status-select {
 .career-job-image-empty,
 .career-job-image-error {
   min-height: 48px;
-  padding: 10px 12px;
+  padding: var(--gd-sp-2) var(--gd-sp-3);
   display: flex;
   align-items: center;
-  font-size: 11px;
+  font-size: var(--gd-widget-text-caption);
   line-height: 1.4;
-  color: hsl(var(--muted-foreground) / 0.76);
-  background: hsl(0 0% 100% / 0.24);
-  border: 1px dashed hsl(0 0% 100% / 0.52);
 }
 
 .career-job-image-error {
   min-height: 0;
-  color: hsl(var(--destructive) / 0.88);
-  background: hsl(var(--destructive) / 0.08);
-  border-style: solid;
-  border-color: hsl(var(--destructive) / 0.2);
 }
 
 .career-job-image-grid {
@@ -1297,15 +1158,12 @@ html body .mobile-layout .career-status-select {
   margin: 0;
   position: relative;
   overflow: hidden;
-  background: hsl(0 0% 100% / 0.32);
-  border: 1px solid hsl(0 0% 100% / 0.5);
 }
 
 .career-job-image-card > a {
   min-width: 0;
   display: grid;
   grid-template-rows: 92px auto;
-  color: inherit;
   text-decoration: none;
 }
 
@@ -1314,18 +1172,16 @@ html body .mobile-layout .career-status-select {
   height: 92px;
   display: block;
   object-fit: cover;
-  background: hsl(0 0% 100% / 0.3);
 }
 
 .career-job-image-card figcaption {
   min-width: 0;
-  padding: 7px 9px;
+  padding: var(--gd-sp-2) var(--gd-sp-2);
   overflow: hidden;
-  font-size: 10px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 750;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: hsl(var(--foreground) / 0.7);
 }
 
 .career-job-image-delete {
@@ -1337,123 +1193,441 @@ html body .mobile-layout .career-status-select {
   padding: 0;
   display: grid;
   place-items: center;
-  color: hsl(var(--destructive) / 0.84);
-  background: hsl(0 0% 100% / 0.76);
-  border: 1px solid hsl(0 0% 100% / 0.84);
-  box-shadow: 0 6px 16px hsl(230 30% 20% / 0.16);
 }
 
-.career-sync-note,
-.career-window-preview {
-  margin-bottom: 12px;
-  padding: 11px 12px;
-  font-size: 12px;
-  line-height: 1.45;
-  color: hsl(var(--foreground) / 0.68);
-  background: hsl(0 0% 100% / 0.34);
-  border: 1px solid hsl(0 0% 100% / 0.42);
-  backdrop-filter: blur(24px) saturate(136%);
-  -webkit-backdrop-filter: blur(24px) saturate(136%);
+/* ============================================================
+   10. 자기소개서
+   ------------------------------------------------------------
+   문항별 자기소개서 작성 화면과 글자 수 제한 표시.
+   색: src/styles/themes/widgets/career.css 의 같은 이름 섹션
+   ============================================================ */
+
+.career-cover-section {
+  min-width: 0 !important;
 }
 
-.career-window-preview {
-  margin-top: 12px;
-  margin-bottom: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 800;
+.career-cover-wide-list {
+  width: 100% !important;
+  display: grid !important;
+  gap: var(--gd-sp-4) !important;
 }
+
+.career-cover-wide-row {
+  width: 100% !important;
+  min-width: 0 !important;
+  display: grid !important;
+  gap: var(--gd-sp-3) !important;
+  padding: var(--gd-sp-4) !important;
+}
+
+.career-cover-question-line {
+  width: 100% !important;
+  min-width: 0 !important;
+  display: grid !important;
+  grid-template-columns: 24px minmax(0, 1fr) 128px 104px 36px !important;
+  align-items: start !important;
+  gap: var(--gd-sp-2) !important;
+}
+
+.career-cover-icon {
+  width: 16px !important;
+  height: 16px !important;
+  margin-top: var(--gd-sp-3) !important;
+}
+
+.career-cover-question-input {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 42px !important;
+  height: auto !important;
+  padding: var(--gd-sp-3) var(--gd-sp-3) !important;
+
+  font-size: var(--gd-widget-text-item) !important;
+  font-weight: 750 !important;
+  line-height: 1.45 !important;
+
+  resize: none !important;
+  overflow: hidden !important;
+  white-space: pre-wrap !important;
+
+  field-sizing: content;
+}
+
+.career-cover-status-select {
+  width: 128px !important;
+  min-width: 128px !important;
+  height: 42px !important;
+  padding: 0 var(--gd-sp-3) !important;
+
+  font-size: var(--gd-widget-text-meta) !important;
+  font-weight: 850 !important;
+}
+
+.career-cover-status-select option {
+  font-weight: 750 !important;
+}
+
+.career-cover-limit-field {
+  min-width: 0 !important;
+  display: grid !important;
+  gap: var(--gd-sp-1) !important;
+}
+
+.career-cover-limit-field span {
+  font-size: var(--gd-widget-text-caption) !important;
+  font-weight: 850 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+.career-cover-limit-field input {
+  width: 100% !important;
+  height: 42px !important;
+  padding: 0 var(--gd-sp-2) !important;
+  font-size: var(--gd-widget-text-meta) !important;
+  font-weight: 800 !important;
+}
+
+.career-cover-writing-line {
+  width: 100% !important;
+  min-width: 0 !important;
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: var(--gd-sp-3) !important;
+}
+
+.career-cover-writing-field {
+  min-width: 0 !important;
+  display: grid !important;
+  gap: var(--gd-sp-2) !important;
+}
+
+.career-cover-writing-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: var(--gd-sp-2) !important;
+}
+
+.career-cover-writing-header span {
+  font-size: var(--gd-widget-text-caption) !important;
+  font-weight: 850 !important;
+}
+
+.career-cover-writing-header strong {
+  font-size: var(--gd-widget-text-caption) !important;
+  font-weight: 900 !important;
+}
+
+.career-cover-answer-textarea,
+.career-cover-strategy-textarea {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  resize: none !important;
+  overflow: hidden !important;
+
+  padding: var(--gd-sp-3) var(--gd-sp-3) !important;
+
+  font-size: var(--gd-widget-text-meta) !important;
+  line-height: 1.6 !important;
+  font-weight: 650 !important;
+
+  field-sizing: content;
+}
+
+.career-cover-answer-textarea {
+  min-height: 132px !important;
+}
+
+.career-cover-strategy-textarea {
+  min-height: 96px !important;
+}
+
+.career-cover-limit-warning {
+  margin-top: calc(var(--gd-sp-half) * -1) !important;
+  font-size: var(--gd-widget-text-caption) !important;
+  font-weight: 850 !important;
+}
+
+.career-cl-header,
+.career-cl-item {
+  width: 100% !important;
+}
+
+.career-cl-header input {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+@media (max-width: 768px) {
+  .career-cover-question-line {
+    grid-template-columns: 22px minmax(0, 1fr) 36px !important;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .career-cover-status-select,
+  .career-cover-limit-field {
+    grid-column: 2 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .career-cover-limit-field input {
+    width: 100% !important;
+  }
+}
+
+/* ※ 이 규칙은 "2. 요약 숫자 카드" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+@container career-widget (max-width: 860px) {
+  /* 위젯 바깥 여백은 공통 프레임(widget-frame/widget-size-and-spacing.css / widget-frame/widget-size-mobile.css) 담당이라
+     여기서 .career-widget padding을 바꾸던 규칙은 지웠다(컨테이너 자신에는 @container가 적용되지 않아 원래도 무효). */
+
+  .career-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: var(--gd-sp-2) !important;
+  }
+
+  .career-summary-card {
+    min-height: var(--career-summary-min-height) !important;
+    padding: var(--gd-sp-2) var(--gd-sp-2) !important;
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+
+  .career-summary-card strong {
+    font-size: var(--gd-widget-text-hero) !important;
+  }
+
+  .career-summary-card span {
+    margin-top: var(--gd-sp-1) !important;
+    font-size: var(--gd-widget-text-caption) !important;
+    line-height: 1.15 !important;
+  }
+
+  .career-list-item {
+    padding: var(--gd-sp-3) !important;
+    gap: var(--gd-sp-2) !important;
+    align-self: start !important;
+  }
+
+  .career-list-title strong,
+  .career-list-title span {
+    white-space: normal !important;
+  }
+}
+
+/* ※ 이 규칙은 "4. 지원 목록 행 (List 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+@container career-widget (max-width: 680px) {
+  .career-summary-card {
+    min-height: 54px !important;
+    padding: var(--gd-sp-2) var(--gd-sp-2) !important;
+  }
+
+  .career-summary-card strong {
+    font-size: var(--gd-widget-text-input) !important;
+  }
+
+  .career-list-item {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .career-list-top {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+  }
+
+  .career-list-side {
+    width: auto !important;
+    justify-content: flex-end !important;
+  }
+}
+
+/* ※ 이 규칙은 "2. 요약 숫자 카드" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+@container career-widget (max-width: 560px) {
+  .career-board {
+    grid-auto-columns: minmax(190px, 78%);
+  }
+
+  .career-icon-button {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .career-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: var(--gd-sp-2) !important;
+  }
+
+  .career-summary-card {
+    min-height: var(--career-summary-min-height) !important;
+    padding: var(--gd-sp-2) var(--gd-sp-2) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .career-summary-card strong {
+    font-size: var(--gd-widget-text-copy) !important;
+  }
+
+  .career-summary-card span {
+    margin-top: var(--gd-sp-1) !important;
+    font-size: var(--gd-widget-text-caption) !important;
+    line-height: 1.15 !important;
+  }
+
+  .career-list-item {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    align-self: start !important;
+  }
+
+  .career-list-meta {
+    flex-wrap: nowrap !important;
+    gap: var(--gd-sp-2) !important;
+  }
+
+  .career-list-side {
+    width: auto !important;
+    justify-content: flex-end !important;
+  }
+
+  .career-list-meta span {
+    font-size: var(--gd-widget-text-caption) !important;
+    min-height: 20px !important;
+    padding: 0 var(--gd-sp-2) !important;
+  }
+}
+
+/* Height variants: preserve list area before removing useful controls. */
+
+@container career-widget (max-height: 390px) {
+  .career-widget {
+    --career-summary-min-height: 40px;
+    --career-control-height: 26px;
+  }
+
+  .career-summary-card {
+    padding-block: var(--gd-sp-1) !important;
+  }
+
+  .career-summary-card strong {
+    font-size: var(--gd-widget-text-copy) !important;
+  }
+
+  .career-summary-card span {
+    margin-top: var(--gd-sp-half) !important;
+  }
+
+  .career-list-item {
+    gap: var(--gd-sp-1);
+  }
+}
+
+/* ※ 이 규칙은 "8. 전형 단계" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .career-stage-list,
 .career-cl-list,
 .career-link-list,
 .career-review-list {
   display: grid;
-  gap: 10px;
+  gap: var(--gd-sp-2);
 }
 
 .career-stage-row {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) 120px 150px 36px;
-  gap: 8px;
+  gap: var(--gd-sp-2);
   align-items: center;
 }
 
 .career-cl-item,
 .career-review-item {
   display: grid;
-  gap: 8px;
-  padding: 12px;
-  background: hsl(0 0% 100% / 0.28);
-  border: 1px solid hsl(0 0% 100% / 0.4);
-  backdrop-filter: blur(24px) saturate(136%);
-  -webkit-backdrop-filter: blur(24px) saturate(136%);
+  gap: var(--gd-sp-2);
+  padding: var(--gd-sp-3);
 }
 
 .career-cl-header,
 .career-review-header {
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr) 120px 36px;
-  gap: 8px;
+  gap: var(--gd-sp-2);
   align-items: center;
 }
 
-.career-cl-header {
-  grid-template-columns: 24px 140px 36px;
-}
+/* ※ 이 규칙은 "4. 지원 목록 행 (List 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .career-link-row {
   display: grid;
   grid-template-columns: 24px minmax(0, 0.8fr) minmax(0, 1.4fr) 36px 36px;
-  gap: 8px;
+  gap: var(--gd-sp-2);
   align-items: center;
 }
+
+/* ※ 이 규칙은 "6. 상세 창 틀" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .career-modal-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gd-sp-2);
 }
+
+/* ※ 이 규칙은 "1. 위젯 뼈대와 공통 버튼" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .career-small-button,
 .career-icon-button,
 .career-delete-button,
 .career-danger-button {
-  border: 1px solid hsl(0 0% 100% / 0.5);
-  background: hsl(0 0% 100% / 0.34);
-  color: hsl(var(--foreground) / 0.78);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  backdrop-filter: blur(20px) saturate(130%);
-  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  gap: var(--gd-sp-2);
 }
 
 .career-small-button {
   height: 30px;
-  padding: 0 12px;
-  font-size: 12px;
+  padding: 0 var(--gd-sp-3);
+  font-size: var(--gd-widget-text-meta);
   font-weight: 800;
-}
-
-.career-icon-button,
-.career-delete-button {
-  width: 34px;
-  height: 30px;
-  flex-shrink: 0;
 }
 
 .career-danger-button {
   height: 38px;
-  padding: 0 14px;
-  color: hsl(350 70% 44%);
-  background: hsl(350 100% 96% / 0.58);
-  border-color: hsl(350 80% 82% / 0.62);
-  font-size: 12px;
+  padding: 0 var(--gd-sp-4);
+  font-size: var(--gd-widget-text-meta);
   font-weight: 850;
 }
+
+/* ※ 이 규칙은 "6. 상세 창 틀" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .career-detail-danger-row {
   display: flex;
@@ -1461,32 +1635,17 @@ html body .mobile-layout .career-status-select {
 }
 
 @media (max-width: 768px) {
-  .career-floating-layer {
-    pointer-events: auto;
-    background: hsl(240 30% 10% / 0.16);
-  }
 
   .career-floating-window {
-    left: 12px !important;
-    top: 12px !important;
-    width: calc(100vw - 24px) !important;
     height: calc(100vh - 24px) !important;
-    min-width: 0;
-    min-height: 0;
   }
 
   .career-floating-titlebar {
-    min-height: 68px;
-    padding: 14px;
-  }
-
-  .career-floating-title h2 {
-    max-width: 180px;
-    font-size: 16px;
+    padding: var(--gd-sp-4);
   }
 
   .career-floating-body {
-    padding: 14px;
+    padding: var(--gd-sp-4);
   }
 
   .career-detail-grid,
@@ -1499,42 +1658,24 @@ html body .mobile-layout .career-status-select {
   .career-cl-header {
     grid-template-columns: 24px 1fr 36px;
   }
-
-  .career-window-resize-handle {
-    display: none;
-  }
 }
 
-/* =========================================================
-   Career Selection Schedule — Career-owned calendar milestones
-   - The data lives on CareerItem.stages and is projected into Calendar.
-   - Career에 저장된 전형 일정을 Calendar로 펼쳐 보여주는 편집 UI입니다.
-========================================================= */
-
-.career-stage-section {
-  min-width: 0;
-}
+/* ※ 이 규칙은 "8. 전형 단계" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .career-stage-add-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--gd-sp-2);
 }
 
 .career-stage-card {
   min-width: 0;
   display: grid;
-  gap: 10px;
-  padding: 12px;
-  background:
-    linear-gradient(145deg, hsl(0 0% 100% / 0.36), hsl(0 0% 100% / 0.18));
-  border: 1px solid hsl(0 0% 100% / 0.42);
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.48),
-    0 10px 26px hsl(240 30% 20% / 0.05);
-  backdrop-filter: blur(22px) saturate(132%);
-  -webkit-backdrop-filter: blur(22px) saturate(132%);
+  gap: var(--gd-sp-2);
+  padding: var(--gd-sp-3);
 }
 
 .career-stage-top {
@@ -1545,25 +1686,10 @@ html body .mobile-layout .career-status-select {
 .career-stage-kind,
 .career-stage-title-input,
 .career-stage-status,
-.career-stage-memo,
-.career-stage-card .career-field input {
-  width: 100%;
-  min-width: 0;
-  border: 1px solid hsl(0 0% 100% / 0.5);
-  background: hsl(0 0% 100% / 0.36);
-  color: hsl(var(--foreground) / 0.78);
-  outline: none;
-  backdrop-filter: blur(20px) saturate(130%);
-  -webkit-backdrop-filter: blur(20px) saturate(130%);
-}
-
-.career-stage-kind,
-.career-stage-title-input,
-.career-stage-status,
 .career-stage-card .career-field input {
   height: 36px;
-  padding: 0 12px;
-  font-size: 12px;
+  padding: 0 var(--gd-sp-3);
+  font-size: var(--gd-widget-text-meta);
 }
 
 .career-stage-bottom {
@@ -1576,50 +1702,15 @@ html body .mobile-layout .career-status-select {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
-  gap: 10px;
-}
-
-.career-stage-estimate-field {
-  min-width: 0;
-}
-
-.career-stage-estimate-field input {
-  width: 100%;
-  min-width: 0;
-  height: 36px;
-  padding: 0 12px;
-  border: 1px solid hsl(0 0% 100% / 0.5);
-  background: hsl(0 0% 100% / 0.36);
-  color: hsl(var(--foreground) / 0.78);
-  outline: none;
-  backdrop-filter: blur(20px) saturate(130%);
-  -webkit-backdrop-filter: blur(20px) saturate(130%);
-}
-
-.career-stage-note-field {
-  min-width: 0;
+  gap: var(--gd-sp-2);
 }
 
 .career-stage-memo {
   min-height: 58px;
-  padding: 10px 12px;
+  padding: var(--gd-sp-2) var(--gd-sp-3);
   resize: vertical;
-  font-size: 12px;
+  font-size: var(--gd-widget-text-meta);
   line-height: 1.45;
-}
-
-.career-stage-sync-note {
-  align-self: center;
-  max-width: 220px;
-  color: hsl(var(--muted-foreground) / 0.82);
-  font-size: 10px;
-  font-weight: 700;
-  text-align: right;
-}
-
-.career-stage-marker.status-skipped {
-  color: hsl(var(--foreground) / 0.42);
-  background: hsl(0 0% 90% / 0.5);
 }
 
 @media (max-width: 900px) {
@@ -1639,106 +1730,57 @@ html body .mobile-layout .career-status-select {
   }
 }
 
-/* =========================================================
-   Career Cover Letter — wide horizontal editor
-========================================================= */
-
 .career-cover-section {
   min-width: 0 !important;
-}
-
-.career-section-subtitle {
-  margin: 4px 0 0;
-  font-size: 11px;
-  font-weight: 650;
-  color: hsl(var(--muted-foreground) / 0.72);
 }
 
 .career-cover-wide-list {
   width: 100% !important;
   display: grid !important;
-  gap: 12px !important;
+  gap: var(--gd-sp-3) !important;
 }
 
 .career-cover-wide-row {
-  width: 100% !important;
-  min-width: 0 !important;
   display: grid !important;
-  gap: 10px !important;
-  padding: 12px !important;
-  background: hsl(0 0% 100% / 0.2) !important;
-  border: 1px solid hsl(0 0% 100% / 0.36) !important;
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.48),
-    0 10px 26px hsl(240 30% 20% / 0.05) !important;
-}
-
-.career-cover-question-line {
-  width: 100% !important;
-  min-width: 0 !important;
-  display: grid !important;
-  grid-template-columns: 24px minmax(0, 1fr) 120px 36px !important;
-  align-items: center !important;
-  gap: 10px !important;
+  gap: var(--gd-sp-2) !important;
+  padding: var(--gd-sp-3) !important;
 }
 
 .career-cover-icon {
   width: 16px !important;
   height: 16px !important;
-  color: hsl(var(--foreground) / 0.68) !important;
-}
-
-.career-cover-question-input {
-  width: 100% !important;
-  min-width: 0 !important;
-  height: 42px !important;
-  padding: 0 13px !important;
-  font-size: 13px !important;
-  font-weight: 750 !important;
-  line-height: 1.2 !important;
 }
 
 .career-cover-status-select {
   width: 120px !important;
   min-width: 120px !important;
   height: 42px !important;
-  padding: 0 10px !important;
-  font-size: 12px !important;
+  padding: 0 var(--gd-sp-2) !important;
+  font-size: var(--gd-widget-text-meta) !important;
   font-weight: 750 !important;
-}
-
-.career-cover-writing-line {
-  width: 100% !important;
-  min-width: 0 !important;
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-  gap: 10px !important;
 }
 
 .career-cover-writing-line label {
   min-width: 0 !important;
   display: grid !important;
-  gap: 6px !important;
+  gap: var(--gd-sp-2) !important;
 }
 
 .career-cover-writing-line label span {
-  font-size: 11px !important;
+  font-size: var(--gd-widget-text-caption) !important;
   font-weight: 850 !important;
-  color: hsl(var(--muted-foreground) / 0.78) !important;
 }
 
 .career-cover-answer-textarea,
 .career-cover-strategy-textarea {
-  width: 100% !important;
-  min-width: 0 !important;
   min-height: 96px !important;
-  resize: vertical !important;
-  padding: 11px 12px !important;
-  font-size: 12px !important;
+  padding: var(--gd-sp-3) var(--gd-sp-3) !important;
+  font-size: var(--gd-widget-text-meta) !important;
   line-height: 1.55 !important;
 }
 
 /* 기존 좁은 career-cl 스타일이 남아 있어도 무력화 */
+
 .career-cl-header {
   grid-template-columns: 24px minmax(0, 1fr) 36px !important;
 }
@@ -1751,28 +1793,9 @@ html body .mobile-layout .career-status-select {
 /* Pixel Desk에서도 질문칸 넓게 유지 */
 
 /* 모바일은 너무 좁으니까 세로 전환 */
-@media (max-width: 768px) {
-  .career-cover-question-line {
-    grid-template-columns: 22px minmax(0, 1fr) 36px !important;
-  }
-
-  .career-cover-status-select {
-    grid-column: 2 / -1 !important;
-    width: 100% !important;
-    min-width: 0 !important;
-  }
-
-  .career-cover-writing-line {
-    grid-template-columns: 1fr !important;
-  }
-}
-
-/* =========================================================
-   Career Cover Letter — stable layout fix
-   질문칸 흔들림 제거 + Limit/삭제 버튼 고정
-========================================================= */
 
 /* 자소서 문항 카드가 타이핑할 때 좌우로 흔들리지 않게 */
+
 .career-cover-wide-row {
   width: 100% !important;
   min-width: 0 !important;
@@ -1780,65 +1803,51 @@ html body .mobile-layout .career-status-select {
 }
 
 /* 질문 / Limit / Delete 줄 안정화 */
+
 .career-cover-question-line {
-  width: 100% !important;
   min-width: 0 !important;
-  display: grid !important;
-  grid-template-columns: 24px minmax(0, 1fr) 104px 38px !important;
-  align-items: start !important;
-  gap: 10px !important;
 }
 
 /* 질문 아이콘 위치 고정 */
+
 .career-cover-icon {
-  margin-top: 38px !important;
   flex-shrink: 0 !important;
 }
 
 /* Question label + textarea */
+
 .career-cover-question-field {
   min-width: 0 !important;
   width: 100% !important;
   display: grid !important;
-  gap: 6px !important;
+  gap: var(--gd-sp-2) !important;
 }
 
 /* 질문 textarea: 자동확장 금지, 대신 충분히 크게 */
+
 .career-cover-question-input {
   width: 100% !important;
   min-width: 0 !important;
-
-  height: 128px !important;
-  min-height: 128px !important;
-  max-height: 128px !important;
-
-  resize: none !important;
-  overflow-y: auto !important;
   overflow-x: hidden !important;
 
-  padding: 12px 14px !important;
+  padding: var(--gd-sp-3) var(--gd-sp-4) !important;
 
-  font-size: 13px !important;
+  font-size: var(--gd-widget-text-item) !important;
   font-weight: 750 !important;
   line-height: 1.55 !important;
 
   white-space: pre-wrap !important;
   word-break: keep-all !important;
 
-  color: hsl(var(--foreground) / 0.92) !important;
-  background: hsl(0 0% 100% / 0.46) !important;
-  border: 1px solid hsl(0 0% 100% / 0.52) !important;
-
   field-sizing: initial !important;
 }
 
 /* Limit 위치 고정 */
+
 .career-cover-limit-field {
-  width: 104px !important;
-  min-width: 104px !important;
-  margin-top: 26px !important;
+  margin-top: var(--gd-sp-6) !important;
   display: grid !important;
-  gap: 6px !important;
+  gap: var(--gd-sp-2) !important;
 }
 
 .career-cover-limit-field input {
@@ -1846,21 +1855,14 @@ html body .mobile-layout .career-status-select {
   height: 40px !important;
 }
 
-/* 삭제 버튼 위치 고정 */
-.career-cover-question-line > .career-delete-button {
-  width: 38px !important;
-  height: 38px !important;
-  margin-top: 48px !important;
-  align-self: start !important;
-}
-
 /* Answer / Strategy는 아래에서만 커지게 */
+
 .career-cover-writing-line {
   width: 100% !important;
   min-width: 0 !important;
   display: grid !important;
   grid-template-columns: 1fr !important;
-  gap: 12px !important;
+  gap: var(--gd-sp-3) !important;
 }
 
 .career-cover-answer-textarea,
@@ -1881,15 +1883,18 @@ html body .mobile-layout .career-status-select {
 }
 
 /* 포커스돼도 크기/위치 안 튀게 */
+
 .career-cover-question-input:focus,
 .career-cover-answer-textarea:focus,
 .career-cover-strategy-textarea:focus,
 .career-cover-limit-field input:focus {
-  outline: none !important;
   transform: none !important;
 }
 
+/* — Pixel Desk 테마 전용 — */
+
 /* Pixel Desk에서도 질문칸 고정 */
+
 html[data-theme="pixel-desk"] .career-cover-question-input,
 body[data-theme="pixel-desk"] .career-cover-question-input,
 html.theme-pixel-desk .career-cover-question-input,
@@ -1898,103 +1903,65 @@ body.theme-pixel-desk .career-cover-question-input {
   min-height: 128px !important;
   max-height: 128px !important;
   overflow-y: auto !important;
-  color: #111111 !important;
-  background: #ffffff !important;
 }
 
+/* — 모든 테마 공통 — */
+
 /* 모바일 */
+
 @media (max-width: 768px) {
-  .career-cover-question-line {
-    grid-template-columns: 1fr !important;
-  }
 
   .career-cover-icon {
     display: none !important;
   }
 
   .career-cover-limit-field {
-    width: 100% !important;
-    min-width: 0 !important;
     margin-top: 0 !important;
   }
 
   .career-cover-question-line > .career-delete-button {
     margin-top: 0 !important;
-    justify-self: end !important;
-  }
-
-  .career-cover-question-input {
-    height: 150px !important;
-    min-height: 150px !important;
-    max-height: 150px !important;
   }
 }
 
-/* =========================================================
-   CAREER — FINAL MOBILE LAYOUT
-   반드시 CareerWidget.css 최하단에 둘 것
-========================================================= */
+/* ※ 이 규칙은 "4. 지원 목록 행 (List 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 @media (max-width: 768px) {
-  /* =======================================================
-     1. WIDGET ROOT
-     데스크탑 grid 레이아웃 해제
-  ======================================================= */
-
-  .career-widget {
-    width: 100% !important;
-
-    height: auto !important;
-    min-height: 0 !important;
-
-    padding: 14px !important;
-
-    display: flex !important;
-    flex-direction: column !important;
-
-    gap: 10px !important;
-
-    overflow: visible !important;
-  }
-
-  /* =======================================================
-     2. HEADER
-     container query의 column 강제 취소
-  ======================================================= */
-
-  /* =======================================================
-     3. SUMMARY
-  ======================================================= */
+  /* 1. WIDGET ROOT: 위젯 바깥 틀(padding, header-body 간격, 높이)은
+     mobile-shared-layout.css가 모든 위젯에 같은 규칙으로 준다.
+     예전 Career 전용 root 규칙(padding 14px, gap 10px, flex)은 삭제했다. */
 
   .career-summary-grid {
     width: 100% !important;
 
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
 
-    gap: 6px !important;
+    gap: var(--gd-sp-2) !important;
   }
 
   .career-summary-card {
     min-width: 0 !important;
     min-height: 58px !important;
 
-    padding: 7px 3px !important;
+    padding: var(--gd-sp-2) var(--gd-sp-1) !important;
 
     align-items: center !important;
     text-align: center !important;
   }
 
   .career-summary-card strong {
-    font-size: 18px !important;
+    font-size: var(--gd-widget-text-hero) !important;
     line-height: 1 !important;
   }
 
   .career-summary-card span {
     width: 100% !important;
 
-    margin-top: 5px !important;
+    margin-top: var(--gd-sp-1) !important;
 
-    font-size: 8.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
     line-height: 1.1 !important;
 
     white-space: nowrap !important;
@@ -2002,16 +1969,11 @@ body.theme-pixel-desk .career-cover-question-input {
     text-overflow: ellipsis !important;
   }
 
-  /* =======================================================
-     4. FILTER
-     여러 줄 → 한 줄 가로 스크롤
-  ======================================================= */
-
   .career-filter-row {
     width: calc(100% + 8px) !important;
 
-    margin: 0 -4px !important;
-    padding: 1px 4px 5px !important;
+    margin: 0 calc(var(--gd-sp-1) * -1) !important;
+    padding: 1px var(--gd-sp-1) var(--gd-sp-1) !important;
 
     display: flex !important;
     flex-direction: row !important;
@@ -2019,7 +1981,7 @@ body.theme-pixel-desk .career-cover-question-input {
 
     align-items: center !important;
 
-    gap: 5px !important;
+    gap: var(--gd-sp-1) !important;
 
     overflow-x: auto !important;
     overflow-y: hidden !important;
@@ -2040,9 +2002,9 @@ body.theme-pixel-desk .career-cover-question-input {
 
     flex: 0 0 auto !important;
 
-    gap: 5px !important;
+    gap: var(--gd-sp-1) !important;
 
-    margin-right: 2px !important;
+    margin-right: var(--gd-sp-half) !important;
   }
 
   .career-filter-pill {
@@ -2053,11 +2015,11 @@ body.theme-pixel-desk .career-cover-question-input {
     height: 27px !important;
     min-height: 27px !important;
 
-    padding: 0 8px !important;
+    padding: 0 var(--gd-sp-2) !important;
 
-    gap: 4px !important;
+    gap: var(--gd-sp-1) !important;
 
-    font-size: 9.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
     line-height: 1 !important;
 
     white-space: nowrap !important;
@@ -2067,11 +2029,6 @@ body.theme-pixel-desk .career-cover-question-input {
     width: 11px !important;
     height: 11px !important;
   }
-
-  /* =======================================================
-     5. LIST
-     잘림 원인 제거
-  ======================================================= */
 
   .career-list {
     width: 100% !important;
@@ -2086,7 +2043,7 @@ body.theme-pixel-desk .career-cover-question-input {
 
     align-content: start !important;
 
-    gap: 7px !important;
+    gap: var(--gd-sp-2) !important;
 
     padding: 0 !important;
 
@@ -2097,21 +2054,17 @@ body.theme-pixel-desk .career-cover-question-input {
     display: none !important;
   }
 
-  /* =======================================================
-     6. APPLICATION CARD
-  ======================================================= */
-
   .career-list-item {
     width: 100% !important;
 
     min-width: 0 !important;
     min-height: 0 !important;
 
-    padding: 10px !important;
+    padding: var(--gd-sp-2) !important;
 
     display: grid !important;
 
-    gap: 7px !important;
+    gap: var(--gd-sp-2) !important;
 
     overflow: hidden !important;
   }
@@ -2127,7 +2080,7 @@ body.theme-pixel-desk .career-cover-question-input {
 
     align-items: start !important;
 
-    gap: 7px !important;
+    gap: var(--gd-sp-2) !important;
   }
 
   .career-list-main,
@@ -2156,10 +2109,6 @@ body.theme-pixel-desk .career-cover-question-input {
     text-overflow: ellipsis !important;
   }
 
-  /* =======================================================
-     7. D-DAY + DELETE
-  ======================================================= */
-
   .career-list-side {
     width: auto !important;
 
@@ -2171,15 +2120,15 @@ body.theme-pixel-desk .career-cover-question-input {
     align-items: center !important;
     justify-content: flex-end !important;
 
-    gap: 4px !important;
+    gap: var(--gd-sp-1) !important;
   }
 
   .career-dday-pill {
     min-height: 25px !important;
 
-    padding: 4px 7px !important;
+    padding: var(--gd-sp-1) var(--gd-sp-2) !important;
 
-    font-size: 8.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
     line-height: 1 !important;
 
     white-space: nowrap !important;
@@ -2199,10 +2148,6 @@ body.theme-pixel-desk .career-cover-question-input {
     height: 11px !important;
   }
 
-  /* =======================================================
-     8. CARD META
-  ======================================================= */
-
   .career-list-meta {
     width: 100% !important;
 
@@ -2211,7 +2156,7 @@ body.theme-pixel-desk .career-cover-question-input {
 
     align-items: center !important;
 
-    gap: 4px !important;
+    gap: var(--gd-sp-1) !important;
 
     overflow-x: auto !important;
     overflow-y: hidden !important;
@@ -2228,11 +2173,11 @@ body.theme-pixel-desk .career-cover-question-input {
 
     min-height: 20px !important;
 
-    padding: 0 6px !important;
+    padding: 0 var(--gd-sp-2) !important;
 
-    gap: 3px !important;
+    gap: var(--gd-sp-1) !important;
 
-    font-size: 8px !important;
+    font-size: var(--gd-widget-text-caption) !important;
     line-height: 1 !important;
 
     white-space: nowrap !important;
@@ -2246,40 +2191,31 @@ body.theme-pixel-desk .career-cover-question-input {
   .career-status-pill {
     min-height: 20px !important;
 
-    padding: 3px 6px !important;
+    padding: var(--gd-sp-1) var(--gd-sp-2) !important;
 
-    font-size: 8px !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
-
-  /* =======================================================
-     9. EMPTY
-  ======================================================= */
 
   .career-empty-box {
     min-height: 72px !important;
 
-    padding: 12px !important;
+    padding: var(--gd-sp-3) !important;
 
-    font-size: 10px !important;
+    font-size: var(--gd-widget-text-caption) !important;
     line-height: 1.4 !important;
   }
-
-  /* =======================================================
-     10. BOARD
-     모바일 전용 가로 스와이프
-  ======================================================= */
 
   .career-board {
     width: calc(100% + 8px) !important;
 
     min-height: 0 !important;
 
-    margin: 0 -4px !important;
-    padding: 0 4px 5px !important;
+    margin: 0 calc(var(--gd-sp-1) * -1) !important;
+    padding: 0 var(--gd-sp-1) var(--gd-sp-1) !important;
 
     display: flex !important;
 
-    gap: 8px !important;
+    gap: var(--gd-sp-2) !important;
 
     overflow-x: auto !important;
     overflow-y: hidden !important;
@@ -2304,22 +2240,22 @@ body.theme-pixel-desk .career-cover-question-input {
 
     min-height: 0 !important;
 
-    padding: 9px !important;
+    padding: var(--gd-sp-2) !important;
 
-    gap: 7px !important;
+    gap: var(--gd-sp-2) !important;
 
     scroll-snap-align: start;
   }
 
   .career-board-column-header strong {
-    font-size: 10.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
 
   .career-board-column-header span {
     min-width: 19px !important;
     height: 19px !important;
 
-    font-size: 8px !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
 
   .career-board-column-body {
@@ -2327,19 +2263,14 @@ body.theme-pixel-desk .career-cover-question-input {
 
     overflow: visible !important;
 
-    gap: 7px !important;
+    gap: var(--gd-sp-2) !important;
   }
 
   .career-board-card {
-    padding: 9px !important;
+    padding: var(--gd-sp-2) !important;
 
-    gap: 7px !important;
+    gap: var(--gd-sp-2) !important;
   }
-
-  /* =======================================================
-     11. FLOATING WINDOW
-     모바일 = 거의 전체 화면 앱
-  ======================================================= */
 
   .career-floating-layer {
     position: fixed !important;
@@ -2350,11 +2281,6 @@ body.theme-pixel-desk .career-cover-question-input {
     height: 100dvh !important;
 
     pointer-events: auto !important;
-
-    background: hsl(240 30% 10% / 0.2) !important;
-
-    backdrop-filter: blur(10px) !important;
-    -webkit-backdrop-filter: blur(10px) !important;
   }
 
   .career-floating-window {
@@ -2375,11 +2301,6 @@ body.theme-pixel-desk .career-cover-question-input {
     overflow: hidden !important;
   }
 
-  /* =======================================================
-     12. DETAIL TITLE BAR
-     inline style까지 덮기 위해 !important 필수
-  ======================================================= */
-
   .career-floating-titlebar {
     min-height: 58px !important;
 
@@ -2393,7 +2314,7 @@ body.theme-pixel-desk .career-cover-question-input {
     align-items: center !important;
     justify-content: space-between !important;
 
-    gap: 7px !important;
+    gap: var(--gd-sp-2) !important;
 
     cursor: default !important;
   }
@@ -2403,7 +2324,7 @@ body.theme-pixel-desk .career-cover-question-input {
 
     flex: 1 1 auto !important;
 
-    gap: 7px !important;
+    gap: var(--gd-sp-2) !important;
   }
 
   .career-floating-title > svg {
@@ -2411,38 +2332,38 @@ body.theme-pixel-desk .career-cover-question-input {
   }
 
   .career-modal-kicker {
-    font-size: 7.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
     line-height: 1 !important;
   }
 
   .career-floating-title h2 {
     max-width: min(48vw, 190px) !important;
 
-    margin-top: 2px !important;
+    margin-top: var(--gd-sp-half) !important;
 
-    font-size: 13.5px !important;
+    font-size: var(--gd-widget-text-item) !important;
     line-height: 1.15 !important;
   }
 
   .career-floating-title p {
-    margin-top: 2px !important;
+    margin-top: var(--gd-sp-half) !important;
 
-    font-size: 9px !important;
+    font-size: var(--gd-widget-text-caption) !important;
     line-height: 1.15 !important;
   }
 
   .career-modal-actions {
     flex: 0 0 auto !important;
 
-    gap: 5px !important;
+    gap: var(--gd-sp-1) !important;
   }
 
   .career-modal-actions .career-small-button {
     height: 30px !important;
 
-    padding: 0 8px !important;
+    padding: 0 var(--gd-sp-2) !important;
 
-    font-size: 8.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
 
   .career-modal-actions .career-small-button svg {
@@ -2457,10 +2378,6 @@ body.theme-pixel-desk .career-cover-question-input {
     min-width: 31px !important;
   }
 
-  /* =======================================================
-     13. DETAIL BODY
-  ======================================================= */
-
   .career-floating-body {
     min-height: 0 !important;
 
@@ -2473,52 +2390,48 @@ body.theme-pixel-desk .career-cover-question-input {
 
     align-content: start !important;
 
-    gap: 9px !important;
+    gap: var(--gd-sp-2) !important;
 
     overflow-x: hidden !important;
     overflow-y: auto !important;
   }
 
-  /* =======================================================
-     14. DETAIL SECTION
-  ======================================================= */
-
   .career-detail-section {
-    padding: 11px !important;
+    padding: var(--gd-sp-3) !important;
   }
 
   .career-section-title {
-    margin-bottom: 8px !important;
+    margin-bottom: var(--gd-sp-2) !important;
 
-    font-size: 9.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
     line-height: 1.25 !important;
   }
 
   .career-section-subtitle {
-    margin-top: 3px !important;
+    margin-top: var(--gd-sp-1) !important;
 
-    font-size: 8.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
     line-height: 1.35 !important;
   }
 
   .career-section-row {
-    margin-bottom: 8px !important;
+    margin-bottom: var(--gd-sp-2) !important;
 
-    gap: 7px !important;
+    gap: var(--gd-sp-2) !important;
   }
 
   .career-section-row .career-small-button {
     height: 29px !important;
 
-    padding: 0 8px !important;
+    padding: 0 var(--gd-sp-2) !important;
 
-    font-size: 8.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
 
     white-space: nowrap !important;
   }
 
   .career-stage-toolbar-toggle {
-    font-size: 9px !important;
+    font-size: var(--gd-widget-text-caption) !important;
     letter-spacing: 0.035em !important;
   }
 
@@ -2527,19 +2440,15 @@ body.theme-pixel-desk .career-cover-question-input {
     height: 11px !important;
   }
 
-  /* =======================================================
-     15. DETAIL FORM
-  ======================================================= */
-
   .career-detail-grid {
     grid-template-columns:
       repeat(2, minmax(0, 1fr)) !important;
 
-    gap: 7px !important;
+    gap: var(--gd-sp-2) !important;
   }
 
   .career-field {
-    gap: 4px !important;
+    gap: var(--gd-sp-1) !important;
   }
 
   .career-field-wide {
@@ -2547,36 +2456,36 @@ body.theme-pixel-desk .career-cover-question-input {
   }
 
   .career-field span {
-    font-size: 8.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
 
   .career-field input,
   .career-field select {
     height: 33px !important;
 
-    padding: 0 8px !important;
+    padding: 0 var(--gd-sp-2) !important;
 
-    font-size: 9.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
 
   .career-stage-card {
-    gap: 8px !important;
-    padding: 9px !important;
+    gap: var(--gd-sp-2) !important;
+    padding: var(--gd-sp-2) !important;
   }
 
   .career-stage-kind,
   .career-stage-title-input,
   .career-stage-status {
     height: 33px !important;
-    padding-inline: 8px !important;
-    font-size: 9.5px !important;
+    padding-inline: var(--gd-sp-2) !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
 
   .career-field textarea,
   .career-textarea {
-    padding: 9px !important;
+    padding: var(--gd-sp-2) !important;
 
-    font-size: 10.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
     line-height: 1.45 !important;
   }
 
@@ -2586,19 +2495,19 @@ body.theme-pixel-desk .career-cover-question-input {
 
   .career-sync-note,
   .career-window-preview {
-    margin-bottom: 8px !important;
+    margin-bottom: var(--gd-sp-2) !important;
 
-    padding: 8px 9px !important;
+    padding: var(--gd-sp-2) var(--gd-sp-2) !important;
 
-    font-size: 8.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
     line-height: 1.45 !important;
   }
 
   .career-window-preview {
-    margin-top: 8px !important;
+    margin-top: var(--gd-sp-2) !important;
     margin-bottom: 0 !important;
 
-    gap: 5px !important;
+    gap: var(--gd-sp-1) !important;
   }
 
   .career-window-preview svg {
@@ -2608,18 +2517,14 @@ body.theme-pixel-desk .career-cover-question-input {
     flex: 0 0 auto !important;
   }
 
-  /* =======================================================
-     16. COVER LETTER MOBILE
-  ======================================================= */
-
   .career-cover-wide-list {
-    gap: 8px !important;
+    gap: var(--gd-sp-2) !important;
   }
 
   .career-cover-wide-row {
-    padding: 9px !important;
+    padding: var(--gd-sp-2) !important;
 
-    gap: 8px !important;
+    gap: var(--gd-sp-2) !important;
   }
 
   .career-cover-question-line {
@@ -2627,14 +2532,9 @@ body.theme-pixel-desk .career-cover-question-input {
 
     display: grid !important;
 
-    grid-template-columns:
-      minmax(0, 1fr)
-      76px
-      29px !important;
-
     align-items: end !important;
 
-    gap: 6px !important;
+    gap: var(--gd-sp-2) !important;
   }
 
   .career-cover-question-input {
@@ -2642,13 +2542,9 @@ body.theme-pixel-desk .career-cover-question-input {
 
     width: 100% !important;
 
-    height: 100px !important;
-    min-height: 100px !important;
-    max-height: 100px !important;
+    padding: var(--gd-sp-2) !important;
 
-    padding: 9px !important;
-
-    font-size: 10.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
     line-height: 1.45 !important;
   }
 
@@ -2660,9 +2556,9 @@ body.theme-pixel-desk .career-cover-question-input {
 
     height: 33px !important;
 
-    padding: 0 7px !important;
+    padding: 0 var(--gd-sp-2) !important;
 
-    font-size: 9.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
 
   .career-cover-limit-field {
@@ -2673,11 +2569,11 @@ body.theme-pixel-desk .career-cover-question-input {
 
     margin: 0 !important;
 
-    gap: 3px !important;
+    gap: var(--gd-sp-1) !important;
   }
 
   .career-cover-limit-field span {
-    font-size: 7.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
 
   .career-cover-limit-field input {
@@ -2685,9 +2581,9 @@ body.theme-pixel-desk .career-cover-question-input {
 
     height: 33px !important;
 
-    padding: 0 7px !important;
+    padding: 0 var(--gd-sp-2) !important;
 
-    font-size: 9.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
 
   .career-cover-question-line > .career-delete-button {
@@ -2707,23 +2603,23 @@ body.theme-pixel-desk .career-cover-question-input {
   .career-cover-writing-line {
     grid-template-columns: 1fr !important;
 
-    gap: 7px !important;
+    gap: var(--gd-sp-2) !important;
   }
 
   .career-cover-writing-header {
-    margin-bottom: 3px !important;
+    margin-bottom: var(--gd-sp-1) !important;
   }
 
   .career-cover-writing-header span,
   .career-cover-writing-header strong {
-    font-size: 8px !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
 
   .career-cover-answer-textarea,
   .career-cover-strategy-textarea {
-    padding: 8px 9px !important;
+    padding: var(--gd-sp-2) var(--gd-sp-2) !important;
 
-    font-size: 10.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
     line-height: 1.45 !important;
   }
 
@@ -2734,10 +2630,6 @@ body.theme-pixel-desk .career-cover-question-input {
   .career-cover-strategy-textarea {
     min-height: 72px !important;
   }
-
-  /* =======================================================
-     17. NOTES + DELETE
-  ======================================================= */
 
   .career-notes-textarea {
     min-height: 90px !important;
@@ -2752,9 +2644,9 @@ body.theme-pixel-desk .career-cover-question-input {
 
     height: 36px !important;
 
-    padding: 0 10px !important;
+    padding: 0 var(--gd-sp-2) !important;
 
-    font-size: 9.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
 
   .career-window-resize-handle {
@@ -2762,26 +2654,23 @@ body.theme-pixel-desk .career-cover-question-input {
   }
 }
 
-
-/* =========================================================
-   VERY SMALL PHONE
-========================================================= */
+/* ※ 이 규칙은 "2. 요약 숫자 카드" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 @media (max-width: 370px) {
-  .career-widget {
-    padding: 12px !important;
-  }
+  /* 좁은 화면의 위젯 바깥 여백도 공통 프레임 담당(widget-frame/widget-size-mobile.css). 원래 규칙은 프레임 규칙에 밀려 적용되지 않았다. */
 
   .career-summary-card {
     min-height: 54px !important;
   }
 
   .career-summary-card strong {
-    font-size: 16px !important;
+    font-size: var(--gd-widget-text-input) !important;
   }
 
   .career-summary-card span {
-    font-size: 7.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
 
   .career-detail-grid {
@@ -2791,113 +2680,6 @@ body.theme-pixel-desk .career-cover-question-input {
   .career-field-wide {
     grid-column: auto !important;
   }
-}
-
-/* =========================================================
-   CAREER FLOATING FORM SURFACES
-   Keep only the reusable form-field readability rules here.
-   The actual floating-window background is owned by the final
-   "Career floating window surfaces" section near the end of this file.
-========================================================= */
-
-html[data-theme="glass-dark"] .career-field input,
-html[data-theme="glass-dark"] .career-field select,
-html[data-theme="glass-dark"] .career-field textarea,
-html[data-theme="glass-dark"] .career-stage-row input,
-html[data-theme="glass-dark"] .career-stage-row select,
-html[data-theme="glass-dark"] .career-cl-item input,
-html[data-theme="glass-dark"] .career-cl-item select,
-html[data-theme="glass-dark"] .career-cl-item textarea,
-html[data-theme="glass-dark"] .career-link-row input,
-html[data-theme="glass-dark"] .career-review-header input,
-html[data-theme="glass-dark"] .career-review-item textarea,
-body[data-theme="glass-dark"] .career-field input,
-body[data-theme="glass-dark"] .career-field select,
-body[data-theme="glass-dark"] .career-field textarea,
-body[data-theme="glass-dark"] .career-stage-row input,
-body[data-theme="glass-dark"] .career-stage-row select,
-body[data-theme="glass-dark"] .career-cl-item input,
-body[data-theme="glass-dark"] .career-cl-item select,
-body[data-theme="glass-dark"] .career-cl-item textarea,
-body[data-theme="glass-dark"] .career-link-row input,
-body[data-theme="glass-dark"] .career-review-header input,
-body[data-theme="glass-dark"] .career-review-item textarea,
-html.theme-glass-dark .career-field input,
-html.theme-glass-dark .career-field select,
-html.theme-glass-dark .career-field textarea,
-html.theme-glass-dark .career-stage-row input,
-html.theme-glass-dark .career-stage-row select,
-html.theme-glass-dark .career-cl-item input,
-html.theme-glass-dark .career-cl-item select,
-html.theme-glass-dark .career-cl-item textarea,
-html.theme-glass-dark .career-link-row input,
-html.theme-glass-dark .career-review-header input,
-html.theme-glass-dark .career-review-item textarea,
-body.theme-glass-dark .career-field input,
-body.theme-glass-dark .career-field select,
-body.theme-glass-dark .career-field textarea,
-body.theme-glass-dark .career-stage-row input,
-body.theme-glass-dark .career-stage-row select,
-body.theme-glass-dark .career-cl-item input,
-body.theme-glass-dark .career-cl-item select,
-body.theme-glass-dark .career-cl-item textarea,
-body.theme-glass-dark .career-link-row input,
-body.theme-glass-dark .career-review-header input,
-body.theme-glass-dark .career-review-item textarea {
-  background: rgb(24 28 40 / 0.62) !important;
-  border-color: rgb(255 255 255 / 0.2) !important;
-  color: rgb(243 245 255 / 0.94) !important;
-}
-
-html[data-theme="glass-dark"] .career-sync-note,
-html[data-theme="glass-dark"] .career-window-preview,
-html[data-theme="glass-dark"] .career-cl-item,
-html[data-theme="glass-dark"] .career-review-item,
-body[data-theme="glass-dark"] .career-sync-note,
-body[data-theme="glass-dark"] .career-window-preview,
-body[data-theme="glass-dark"] .career-cl-item,
-body[data-theme="glass-dark"] .career-review-item,
-html.theme-glass-dark .career-sync-note,
-html.theme-glass-dark .career-window-preview,
-html.theme-glass-dark .career-cl-item,
-html.theme-glass-dark .career-review-item,
-body.theme-glass-dark .career-sync-note,
-body.theme-glass-dark .career-window-preview,
-body.theme-glass-dark .career-cl-item,
-body.theme-glass-dark .career-review-item {
-  background: rgb(28 32 46 / 0.58) !important;
-  border-color: rgb(255 255 255 / 0.18) !important;
-}
-
-/* =========================================================
-   Career detail modal final readability pass
-   - the floating window reads as a solid glass panel
-   - notes and cover-letter text areas always use the full row width
-   - completion is a checkbox-style button, not a status dropdown
-========================================================= */
-
-.career-floating-window {
-  background:
-    linear-gradient(145deg, rgb(255 255 255 / 0.86), rgb(246 247 252 / 0.72)) !important;
-  border-color: rgb(255 255 255 / 0.72) !important;
-  box-shadow:
-    0 36px 120px rgb(22 18 45 / 0.34),
-    inset 0 1px 0 rgb(255 255 255 / 0.9) !important;
-  backdrop-filter: blur(46px) saturate(170%) !important;
-  -webkit-backdrop-filter: blur(46px) saturate(170%) !important;
-}
-
-.career-floating-titlebar {
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.66), rgb(255 255 255 / 0.32)) !important;
-}
-
-.career-detail-section {
-  background:
-    linear-gradient(145deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.42)) !important;
-  border-color: rgb(255 255 255 / 0.62) !important;
-  backdrop-filter: blur(34px) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(34px) saturate(150%) !important;
 }
 
 .career-textarea,
@@ -2910,11 +2692,12 @@ body.theme-glass-dark .career-review-item {
   min-width: 0 !important;
   box-sizing: border-box !important;
   display: block !important;
-  padding: 11px 12px !important;
-  border: 1px solid rgb(255 255 255 / 0.5) !important;
-  background: rgb(255 255 255 / 0.44) !important;
-  outline: none !important;
+  padding: var(--gd-sp-3) var(--gd-sp-3) !important;
 }
+
+/* ※ 이 규칙은 "7. 상세 창 입력 영역" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .career-notes-textarea {
   min-height: 140px !important;
@@ -2928,12 +2711,12 @@ body.theme-glass-dark .career-review-item {
     "icon question question question question question"
     ". . fold done limit delete" !important;
   align-items: start !important;
-  gap: 8px 10px !important;
+  gap: var(--gd-sp-2) var(--gd-sp-2) !important;
 }
 
 .career-cover-icon {
   grid-area: icon !important;
-  margin-top: 13px !important;
+  margin-top: var(--gd-sp-3) !important;
 }
 
 .career-cover-question-input {
@@ -2952,13 +2735,10 @@ body.theme-glass-dark .career-review-item {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 6px !important;
-  padding: 0 10px !important;
-  font-size: 11px !important;
+  gap: var(--gd-sp-2) !important;
+  padding: 0 var(--gd-sp-2) !important;
+  font-size: var(--gd-widget-text-caption) !important;
   font-weight: 850 !important;
-  color: hsl(var(--foreground) / 0.68) !important;
-  background: rgb(255 255 255 / 0.36) !important;
-  border: 1px solid rgb(255 255 255 / 0.48) !important;
 }
 
 .career-cover-collapse-toggle {
@@ -2968,13 +2748,10 @@ body.theme-glass-dark .career-review-item {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 5px !important;
-  padding: 0 10px !important;
-  font-size: 11px !important;
+  gap: var(--gd-sp-1) !important;
+  padding: 0 var(--gd-sp-2) !important;
+  font-size: var(--gd-widget-text-caption) !important;
   font-weight: 850 !important;
-  color: hsl(var(--foreground) / 0.66) !important;
-  background: rgb(255 255 255 / 0.34) !important;
-  border: 1px solid rgb(255 255 255 / 0.46) !important;
 }
 
 .career-cover-wide-row.is-collapsed .career-cover-collapse-toggle svg {
@@ -2982,7 +2759,7 @@ body.theme-glass-dark .career-review-item {
 }
 
 .career-cover-wide-row.is-collapsed {
-  gap: 8px !important;
+  gap: var(--gd-sp-2) !important;
 }
 
 .career-cover-done-toggle span {
@@ -2990,19 +2767,6 @@ body.theme-glass-dark .career-review-item {
   height: 16px !important;
   display: grid !important;
   place-items: center !important;
-  background: rgb(255 255 255 / 0.36) !important;
-  border: 1px solid rgb(255 255 255 / 0.5) !important;
-}
-
-.career-cover-done-toggle.is-done {
-  color: hsl(150 42% 28%) !important;
-  background: rgb(218 246 228 / 0.72) !important;
-  border-color: rgb(144 216 170 / 0.58) !important;
-}
-
-.career-cover-done-toggle.is-done span {
-  color: hsl(150 52% 30%) !important;
-  background: rgb(255 255 255 / 0.72) !important;
 }
 
 .career-cover-limit-field {
@@ -3013,38 +2777,16 @@ body.theme-glass-dark .career-review-item {
   align-self: end !important;
 }
 
+/* ※ 이 규칙은 "4. 지원 목록 행 (List 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 .career-cover-question-line > .career-delete-button {
   grid-area: delete !important;
   width: 38px !important;
   height: 38px !important;
   margin: 0 !important;
   align-self: end !important;
-}
-
-html[data-theme="glass-dark"] :is(.career-textarea, .career-notes-textarea, .career-cover-question-input, .career-cover-answer-textarea, .career-cover-strategy-textarea),
-body[data-theme="glass-dark"] :is(.career-textarea, .career-notes-textarea, .career-cover-question-input, .career-cover-answer-textarea, .career-cover-strategy-textarea),
-html.theme-glass-dark :is(.career-textarea, .career-notes-textarea, .career-cover-question-input, .career-cover-answer-textarea, .career-cover-strategy-textarea),
-body.theme-glass-dark :is(.career-textarea, .career-notes-textarea, .career-cover-question-input, .career-cover-answer-textarea, .career-cover-strategy-textarea),
-html[data-theme="aurora"] :is(.career-textarea, .career-notes-textarea, .career-cover-question-input, .career-cover-answer-textarea, .career-cover-strategy-textarea),
-body[data-theme="aurora"] :is(.career-textarea, .career-notes-textarea, .career-cover-question-input, .career-cover-answer-textarea, .career-cover-strategy-textarea),
-html.theme-aurora :is(.career-textarea, .career-notes-textarea, .career-cover-question-input, .career-cover-answer-textarea, .career-cover-strategy-textarea),
-body.theme-aurora :is(.career-textarea, .career-notes-textarea, .career-cover-question-input, .career-cover-answer-textarea, .career-cover-strategy-textarea) {
-  color: rgb(243 246 255 / 0.94) !important;
-  background: rgb(20 24 36 / 0.74) !important;
-  border-color: rgb(255 255 255 / 0.2) !important;
-}
-
-html[data-theme="glass-dark"] .career-cover-done-toggle,
-body[data-theme="glass-dark"] .career-cover-done-toggle,
-html.theme-glass-dark .career-cover-done-toggle,
-body.theme-glass-dark .career-cover-done-toggle,
-html[data-theme="aurora"] .career-cover-done-toggle,
-body[data-theme="aurora"] .career-cover-done-toggle,
-html.theme-aurora .career-cover-done-toggle,
-body.theme-aurora .career-cover-done-toggle {
-  color: rgb(235 240 255 / 0.88) !important;
-  background: rgb(255 255 255 / 0.08) !important;
-  border-color: rgb(255 255 255 / 0.16) !important;
 }
 
 @media (max-width: 768px) {
@@ -3063,325 +2805,66 @@ body.theme-aurora .career-cover-done-toggle {
 
   .career-cover-done-toggle {
     height: 34px !important;
-    font-size: 9.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
 
   .career-cover-collapse-toggle {
     height: 34px !important;
-    font-size: 9.5px !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
 }
 
-/* =========================================================
-   Career floating window surfaces
-   This is the single owner for the career detail window material:
-   - base light/glass-light window, titlebar, body, and section surfaces
-   - glass-dark density tuning
-   - aurora-specific palette handoff
-   Keep future color tweaks in this section so themes do not fight each other.
-========================================================= */
+/* ※ 이 규칙은 "4. 지원 목록 행 (List 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
-.career-floating-window {
-  background:
-    linear-gradient(
-      145deg,
-      rgb(250 251 255 / 0.97),
-      rgb(240 242 249 / 0.93)
-    ) !important;
-  border-color: rgb(255 255 255 / 0.8) !important;
-  box-shadow:
-    0 46px 140px rgb(20 16 45 / 0.42),
-    inset 0 1px 0 rgb(255 255 255 / 0.94) !important;
-  backdrop-filter: blur(92px) saturate(182%) !important;
-  -webkit-backdrop-filter: blur(92px) saturate(182%) !important;
+/* 목록(List 보기)과 칸반 열(Board 보기)의 카드 사이 간격은 부모 gap 하나로만 만든다.
+   값: layout-tokens.css 의 --gd-widget-section-gap (8px, 노트북 모드도 같은 단어를 따른다).
+   예전에는 gap 0 + 형제 margin-top(* + *) 방식이었고, 모바일에서는 그 위에 gap 4px 이
+   다시 더해져 카드 사이가 12px 이 됐다. 여기서 !important 로 한 번에 정하므로
+   다른 곳(모바일·좁은 컨테이너)에서 이 간격을 다시 주지 않는다. */
+
+/* 목록(List 보기) 줄 사이는 4px(--gd-sp-1): 8px 이면 줄이 너무 벌어져 보인다는 피드백으로 줄였다.
+   보드(Board 보기) 카드 사이는 카드가 따로 떠 있는 모양이라 8px 을 그대로 둔다.
+   Mac Core 는 themes/mac-core.css 에서 목록 간격을 0(구분선 방식)으로 덮어쓴다. */
+.career-list {
+  gap: var(--gd-sp-1) !important;
+}
+.career-board-column-body {
+  gap: var(--gd-widget-section-gap) !important;
 }
 
-.career-floating-titlebar {
-  background:
-    linear-gradient(
-      180deg,
-      rgb(255 255 255 / 0.92),
-      rgb(248 249 254 / 0.74)
-    ) !important;
-  border-bottom-color: rgb(210 216 232 / 0.72) !important;
-}
-
-.career-floating-body {
-  background:
-    linear-gradient(
-      145deg,
-      rgb(255 255 255 / 0.32),
-      rgb(236 239 247 / 0.24)
-    ) !important;
-}
-
-.career-detail-section {
-  background:
-    linear-gradient(
-      145deg,
-      rgb(255 255 255 / 0.88),
-      rgb(246 248 253 / 0.78)
-    ) !important;
-  border-color: rgb(210 216 232 / 0.66) !important;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.88),
-    0 16px 42px rgb(22 18 45 / 0.12) !important;
-  backdrop-filter: blur(58px) saturate(164%) !important;
-  -webkit-backdrop-filter: blur(58px) saturate(164%) !important;
-}
-
-html[data-theme="glass-dark"] .career-floating-window,
-body[data-theme="glass-dark"] .career-floating-window,
-html.theme-glass-dark .career-floating-window,
-body.theme-glass-dark .career-floating-window {
-  /* Glass Dark floating window:
-     the career detail window has long forms, so it needs a denser glass
-     surface than the dashboard cards while staying inside the same blue-gray
-     glass-dark palette. */
-  color: var(--gd-dark-text) !important;
-  background:
-    linear-gradient(
-      145deg,
-      rgb(31 38 57 / 0.78),
-      rgb(18 24 39 / 0.66)
-    ) !important;
-  border-color: rgb(184 202 246 / 0.24) !important;
-  box-shadow:
-    0 42px 120px rgb(0 0 0 / 0.44),
-    inset 0 1px 0 rgb(255 255 255 / 0.13) !important;
-  backdrop-filter: blur(58px) saturate(154%) !important;
-  -webkit-backdrop-filter: blur(58px) saturate(154%) !important;
-}
-
-html[data-theme="aurora"] .career-floating-window,
-body[data-theme="aurora"] .career-floating-window,
-html.theme-aurora .career-floating-window,
-body.theme-aurora .career-floating-window {
-  background: var(--aurora-card-bg) !important;
-  border-color: var(--aurora-card-border) !important;
-  box-shadow:
-    0 46px 140px rgb(0 0 0 / 0.62),
-    inset 0 1px 0 rgb(255 255 255 / 0.3) !important;
-}
-
-html[data-theme="glass-dark"] .career-floating-titlebar,
-body[data-theme="glass-dark"] .career-floating-titlebar,
-html.theme-glass-dark .career-floating-titlebar,
-body.theme-glass-dark .career-floating-titlebar {
-  background:
-    linear-gradient(
-      180deg,
-      rgb(43 50 70 / 0.66),
-      rgb(24 31 48 / 0.48)
-    ) !important;
-  border-bottom-color: rgb(184 202 246 / 0.18) !important;
-  backdrop-filter: blur(48px) saturate(152%) !important;
-  -webkit-backdrop-filter: blur(48px) saturate(152%) !important;
-}
-
-html[data-theme="aurora"] .career-floating-titlebar,
-body[data-theme="aurora"] .career-floating-titlebar,
-html.theme-aurora .career-floating-titlebar,
-body.theme-aurora .career-floating-titlebar {
-  background: var(--aurora-card-bg) !important;
-  border-bottom-color: var(--aurora-card-border) !important;
-}
-
-html[data-theme="glass-dark"] .career-floating-body,
-body[data-theme="glass-dark"] .career-floating-body,
-html.theme-glass-dark .career-floating-body,
-body.theme-glass-dark .career-floating-body {
-  background:
-    linear-gradient(
-      180deg,
-      rgb(12 17 30 / 0.2),
-      rgb(8 12 22 / 0.12)
-    ) !important;
-}
-
-html[data-theme="glass-dark"] .career-detail-section,
-body[data-theme="glass-dark"] .career-detail-section,
-html.theme-glass-dark .career-detail-section,
-body.theme-glass-dark .career-detail-section {
-  background:
-    linear-gradient(
-      145deg,
-      rgb(39 46 64 / 0.72),
-      rgb(23 30 46 / 0.58)
-    ) !important;
-  border-color: rgb(184 202 246 / 0.2) !important;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.11),
-    0 14px 34px rgb(0 0 0 / 0.18) !important;
-  backdrop-filter: blur(46px) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(46px) saturate(150%) !important;
-}
-
-html[data-theme="aurora"] .career-detail-section,
-body[data-theme="aurora"] .career-detail-section,
-html.theme-aurora .career-detail-section,
-body.theme-aurora .career-detail-section {
-  background: var(--aurora-panel-bg) !important;
-  border-color: var(--aurora-panel-border) !important;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.1),
-    0 16px 42px rgb(0 0 0 / 0.24) !important;
-}
-
-html[data-theme="pixel-desk"] .career-floating-window,
-body[data-theme="pixel-desk"] .career-floating-window,
-html.theme-pixel-desk .career-floating-window,
-body.theme-pixel-desk .career-floating-window,
-html[data-theme="retro"] .career-floating-window,
-body[data-theme="retro"] .career-floating-window,
-html.theme-retro .career-floating-window,
-body.theme-retro .career-floating-window {
-  background: var(--pixel-desk-card-bg) !important;
-  
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-/* =========================================================
-   Career density guard
-   Older responsive rules still describe sizing and overflow behavior, but
-   section spacing always comes from the single Figma-facing token above.
-   화면 폭별 규칙이 바깥 세로 간격을 다시 키우지 못하도록 최종 우선순위를 둡니다.
-========================================================= */
-.career-widget {
-  gap: var(--career-layout-gap) !important;
-}
-
-/* Wide Career card → application pipeline board.
-   The query is attached to `.career-widget`, so it reacts to the grid item's
-   actual width rather than the browser window. In Board mode the compact
-   summary tiles give their vertical room to the stage columns; on narrower
-   cards the existing List presentation and summary remain unchanged.
-   / 넓어진 Career 위젯 안에서만 요약 타일을 접고 지원 단계 보드를 키운다. */
-@container career-widget (min-width: 1060px) {
-  .career-widget__body:has(> .career-board) {
-    grid-template-rows: auto minmax(0, 1fr) !important;
-  }
-
-  .career-widget__body:has(> .career-board) > .career-summary-grid {
-    display: none !important;
-  }
-
-  .career-widget__body > .career-board {
-    min-height: 0 !important;
-    grid-auto-columns: minmax(220px, 1fr) !important;
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
-  }
-}
-
-/* Dashboard frame geometry and section rhythm. These declarations belong to
-   CareerWidget's own DOM: root frame, summary/filter/list regions, and the
-   board/list scroll area. Shared outer widget spacing remains in widget-system.css. */
-.dashboard-grid-item > .career-widget {
-  height: 100% !important;
-  display: grid !important;
-  grid-template-rows: auto auto auto minmax(0, 1fr) !important;
-  overflow: hidden !important;
-  padding: 0 !important;
-  gap: 0 !important;
-}
-
-.dashboard-grid-item > .career-widget > .career-list {
-  min-height: 0 !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  overscroll-behavior: contain !important;
-}
-
-.dashboard-grid-item > .career-widget > :is(
-    .career-summary-grid,
-    .career-filter-row,
-    .career-list,
-    .career-board
-  ) {
-  width: auto !important;
-  min-width: 0 !important;
-  margin-inline: var(--gd-widget-pad-x) !important;
-}
-
-.dashboard-grid-item > .career-widget > .career-summary-grid {
-  margin-top: var(--gd-widget-content-start-margin) !important;
-}
-
-.dashboard-grid-item > .career-widget > :is(
-    .career-filter-row,
-    .career-list,
-    .career-board
-  ) {
-  margin-top: var(--gd-widget-section-margin-y) !important;
-}
-
-.dashboard-grid-item > .career-widget > :is(.career-list, .career-board) {
-  margin-bottom: var(--gd-widget-pad-y) !important;
-}
-
-/* Lists use sibling margins for vertical rhythm. This avoids stacking a Grid
-   gap with child margins when cards are moved or filtered. */
-.career-list,
-.career-board-column-body,
-.alert-center-list {
-  gap: 0 !important;
-}
-
-.career-list > * + *,
-.career-board-column-body > * + *,
-.alert-center-list > * + * {
-  margin-top: var(--gd-widget-section-margin-y) !important;
-}
-
-.dashboard-grid-item .study10-planner--widget {
-  gap: 0 !important;
-}
-
-.dashboard-grid-item .study10-planner--widget > * {
-  margin-block: 0 !important;
-}
-
-.dashboard-grid-item .study10-planner--widget > * + * {
-  margin-top: var(--gd-widget-section-margin-y) !important;
-}
-
-/* The list and board own vertical rhythm inside Career; this keeps the same
-   tokenized interval when a card switches between list and kanban views. */
-.career-list,
-.career-board-column-body { gap: 0 !important; }
-.career-list > * + *,
-.career-board-column-body > * + * {
-  margin-top: var(--gd-widget-section-margin-y) !important;
-}
+/* ※ 이 규칙은 "7. 상세 창 입력 영역" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 /* Document attachments are a row with a shrinkable filename, not inline text. */
-.career-document-list { display: grid; gap: 8px; min-width: 0; }
+
+.career-document-list { display: grid; gap: var(--gd-sp-2); min-width: 0; }
+
 .career-document-row {
-  display: flex; align-items: center; gap: 8px; min-width: 0;
-  padding: 10px; border: 1px solid var(--gd-inner-border);
-  border-radius: var(--gd-radius-control); background: var(--gd-inner-bg);
+  display: flex; align-items: center; gap: var(--gd-sp-2); min-width: 0;
+  padding: var(--gd-sp-2);
+  border-radius: var(--gd-radius-control);
 }
+
 .career-document-download {
-  display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1;
-  color: inherit; text-decoration: none;
+  display: flex; align-items: center; gap: var(--gd-sp-2); min-width: 0; flex: 1; text-decoration: none;
 }
-.career-document-download > svg { flex: 0 0 16px; }
-.career-document-download > span {
-  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-.career-document-download > small { flex: none; white-space: nowrap; }
+
 .career-document-remove { flex: 0 0 32px; height: 32px; display: grid; place-items: center; }
+
+/* ※ 이 규칙은 "4. 지원 목록 행 (List 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 /* Narrow Career cards keep the pipeline idea without forcing a five-column
    horizontal pan. The actual widget width drives this layout: stages flow in
    two readable columns, then one column on very small cards. The board itself
    becomes the vertical scroll region and filters wrap to the available width. */
+
 @container career-widget (max-width: 720px) {
   .career-filter-row {
-    flex-wrap: wrap !important;
-    overflow: visible !important;
     white-space: normal !important;
   }
 
@@ -3389,7 +2872,10 @@ body.theme-retro .career-floating-window {
     width: auto !important;
     min-width: 0 !important;
     min-height: 0 !important;
-    margin-inline: var(--gd-widget-pad-x) !important;
+    /* 좌우 여백은 위젯 본문(.career-widget__body)의 padding 이 이미 준다.
+       여기서 margin-inline 을 또 주면 보드만 양옆이 한 번 더 들어가 List 보기보다
+       좁아 보였다("양옆 여백 뭐임" 피드백) → 0. */
+    margin-inline: 0 !important;
     padding: 0 0 var(--gd-widget-pad-y) !important;
     display: grid !important;
     grid-auto-flow: row !important;
@@ -3409,8 +2895,17 @@ body.theme-retro .career-floating-window {
     min-width: 0 !important;
     max-width: none !important;
     min-height: 0 !important;
-    padding: clamp(6px, 2cqw, 10px) !important;
+    /* 4pt 격자: 예전 clamp(6px, 2cqw, 10px) 는 7.12px 같은 값이 나와 8px 로 고정.
+       모서리: 칸(16px) 안의 카드는 한 단계 작은 12px 라 겹친 둥글기가 자연스럽다.
+       토큰은 widget-frame/widget-corner-radius.css — Pixel Desk 는 거기서 0 이 되어 각진 채 유지. */
+    padding: var(--gd-sp-2) !important;
     gap: var(--gd-widget-gap-tight) !important;
+    border-radius: var(--gd-radius-card) !important;
+  }
+
+  /* 칸 제목 옆 개수 배지: 네모 상자 대신 알약 모양 */
+  .career-board-column-header span {
+    border-radius: var(--gd-radius-pill) !important;
   }
 
   .career-board-column-body {
@@ -3421,13 +2916,13 @@ body.theme-retro .career-floating-window {
 
   .career-board-card {
     min-width: 0 !important;
-    padding: clamp(6px, 1.8cqw, 9px) !important;
-    gap: 6px !important;
+    padding: var(--gd-sp-2) !important;
+    gap: var(--gd-sp-2) !important;
+    border-radius: var(--gd-radius-control) !important;
   }
 
   .career-board-card .career-list-top {
     min-width: 0 !important;
-    grid-template-columns: minmax(0, 1fr) !important;
   }
 
   .career-board-card .career-list-side {
@@ -3447,37 +2942,31 @@ body.theme-retro .career-floating-window {
   }
 }
 
+/* ※ 이 규칙은 "5. 보드 보기 (Board 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 @container career-widget (max-width: 380px) {
   .career-board {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
 
-@media (max-width: 767px) {
-  body:has(.mobile-layout) .career-floating-window .career-field :is(input:not([type="file"]), select, textarea) {
-    box-sizing: border-box; width: 100%; min-width: 0;
-    font-family: inherit !important; font-size: 16px !important;
-    line-height: 1.5 !important; padding: 10px 12px !important;
-  }
-  body:has(.mobile-layout) .career-floating-window .career-field :is(input:not([type="file"]), select) {
-    height: 44px !important; min-height: 44px !important;
-  }
-  body:has(.mobile-layout) .career-floating-window .career-field > span {
-    font-size: 12px !important; line-height: 1.4;
-  }
-  body:has(.mobile-layout) .career-floating-window .career-detail-grid { gap: 14px !important; }
-  body:has(.mobile-layout) .career-floating-window .career-job-images-header {
-    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
-  }
-  body:has(.mobile-layout) .career-floating-window .career-document-download { font-size: 12px; }
-}
+/* ※ 이 규칙은 "3. 보기 전환과 필터" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 /* Career toolbar and application deadline placement. The status is one native
    combo box at the end of the List/Board rail; each application keeps only its
    compact D-day badge beside the company title. */
+
 .career-filter-row {
   align-items: center;
 }
+
+/* ※ 이 규칙은 "4. 지원 목록 행 (List 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .career-status-filter-select {
   box-sizing: border-box;
@@ -3487,49 +2976,24 @@ body.theme-retro .career-floating-window {
   max-width: 136px;
   height: var(--career-control-height);
   margin-left: auto;
-  padding: 0 8px;
-  color: hsl(var(--foreground) / 0.86);
-  background: var(--gd-control-bg);
-  border: 1px solid var(--gd-control-border);
+  padding: 0 var(--gd-sp-2);
   border-radius: var(--gd-radius-control);
   font: inherit;
-  font-size: 10px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 750;
-}
-
-.career-status-filter-select:focus-visible {
-  outline: 2px solid hsl(var(--ring) / 0.72);
-  outline-offset: 2px;
-}
-
-/* Keep the long status option compact on phones; global native-select
-   accessibility sizing was overriding the Career toolbar's local font size. */
-@media (max-width: 767px) {
-  body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="career"]
-    .career-status-filter-select {
-    font-size: 8px !important;
-    font-weight: 650 !important;
-    line-height: 1 !important;
-    padding-inline: 6px 20px !important;
-    -webkit-text-size-adjust: 100%;
-  }
 }
 
 .career-list-title-row {
   display: flex !important;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 6px;
-}
-
-.career-list-title {
-  flex: 1 1 auto;
+  gap: var(--gd-sp-2);
 }
 
 .career-dday-pill {
   flex: 0 0 auto;
   max-width: 44%;
-  padding: 4px 7px;
+  padding: var(--gd-sp-1) var(--gd-sp-2);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -3556,22 +3020,223 @@ body.theme-retro .career-floating-window {
     min-width: 96px !important;
     max-width: 128px !important;
     height: 27px !important;
-    font-size: 8px !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
 
   .career-list-title-row {
     align-items: flex-start !important;
-    gap: 4px !important;
+    gap: var(--gd-sp-1) !important;
   }
 
   .career-dday-pill {
     max-width: 40% !important;
     min-height: 22px !important;
-    padding: 3px 6px !important;
-    font-size: 8.5px !important;
+    padding: var(--gd-sp-1) var(--gd-sp-2) !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
 
   .career-board-card .career-list-top {
     grid-template-columns: minmax(0, 1fr) auto !important;
+  }
+}
+
+
+/* ------------------------------------------------------------
+   Career 목록 행 상태 선택칸(.career-status-control)과 공고 링크 — 크기·배치
+   (예전에는 widget-frame/widget-corner-radius.css 에 섞여 있었다. 모서리 값만 그 파일에 남겼다.)
+   ------------------------------------------------------------ */
+
+/* Render the status label separately so mobile browsers cannot enlarge the
+   native select text. The transparent select still handles taps and changes. */
+
+.career-widget .career-list-meta > .career-status-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 0 106px;
+  box-sizing: border-box !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  width: 106px !important;
+  min-width: 106px !important;
+  max-width: 106px !important;
+  overflow: hidden;
+}
+
+.career-widget .career-status-control > .career-status-label {
+  display: block !important;
+  min-width: 0;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 var(--gd-sp-6) 0 var(--gd-sp-2) !important;
+  overflow: hidden;
+  font-family: inherit;
+  /* 보이는 상태 글자는 그 위에 투명하게 겹친 실제 <select> 와 같은 크기여야 한다.
+     위젯 글자 단계의 meta(12px, foundation/layout-tokens.css)를 쓴다. */
+  font-size: var(--gd-widget-text-meta) !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* (휴대폰용으로 같은 값을 한 번 더 쓰던 규칙은 위 규칙과 값이 같아 지웠다.) */
+
+.career-widget .career-status-control > select.career-status-select {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  box-sizing: border-box !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 var(--gd-sp-6) 0 var(--gd-sp-2) !important;
+  font-family: inherit !important;
+  font-size: var(--gd-widget-text-meta) !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+}
+
+.career-widget .career-status-control > svg {
+  position: absolute;
+  right: 8px;
+  width: 12px !important;
+  height: 12px !important;
+  pointer-events: none;
+}
+
+.career-widget .career-list-meta > :is(.career-posting-link, span) {
+  box-sizing: border-box;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 var(--gd-sp-2) !important;
+  font-size: var(--gd-widget-text-caption) !important;
+  line-height: 1.2 !important;
+}
+
+/* ------------------------------------------------------------
+   상태 필터 겹침 (CareerWidget.tsx label.career-status-filter)
+   ------------------------------------------------------------
+   바깥 label 이 예전 select 의 클래스(.career-status-filter-select)를 그대로 받아
+   크기·모서리·테마 색은 기존 규칙을 그대로 쓴다.
+   - span : 보이는 글자. 바깥 글자 크기(caption 11px)를 물려받고, 길면 말줄임.
+            오른쪽 24px 은 화살표 자리.
+   - select: 투명(opacity 0)하게 전체를 덮어 눌림·선택만 맡는다. 모바일 16px 규칙을 받아도
+            보이지 않으니 화면 글자 크기에 영향이 없다.
+   - svg  : 화살표(ChevronDown) 12px, 오른쪽 8px. */
+.career-status-filter {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.career-status-filter > .career-status-filter-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-right: var(--gd-sp-6);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.career-status-filter > select {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.career-status-filter > svg {
+  position: absolute;
+  right: 8px;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------
+   모바일 목록 행 아래 줄(상태칸 · Posting · CL · 날짜) 높이 28 → 24 → 22px
+   ------------------------------------------------------------
+   "글씨는 그대로, 위아래 여백만 아주 조금 줄여 세로 폭을 줄이자"는 피드백을 두 번 받아
+   24px 에서 2px 더 줄였다. 22px 는 4pt 격자 밖이지만 "아주 조금"이라는 요청이라
+   20px(한 칸)까지 내리지 않았다 — 휴대폰 글자 확대 설정(약 130%)에서 글자가 약 15px 로
+   커져도 22px 상자 안에 들어간다. 글자 크기(meta 12 / caption 11)는 그대로.
+   누름 영역 44pt 는 responsive/mobile-apple-hig-rules.css 의 ::after 가 따로 지킨다.
+   데스크톱·노트북은 그대로 28px. 선택자 특정도는 위 기본 규칙(.career-widget .career-list-meta > …)보다
+   .mobile-layout 하나만큼 높다. */
+.mobile-layout .career-widget .career-list-meta > .career-status-control,
+.mobile-layout .career-widget .career-list-meta > :is(.career-posting-link, span) {
+  height: 22px !important;
+  min-height: 22px !important;
+}
+
+/* D-Day 알약: 글자 11 → 10px, 상자 20 → 18px.
+   앱 최소 글자 11px 규칙의 예외 — 사용자가 직접 "D-Day 글씨 조금 더 줄여"를 두 번 요청했다.
+   D-Day 는 짧은 표식(D-Day, D-3 …)이라 10px 여도 알약 색으로 바로 읽힌다. 모바일만. */
+body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="career"] .career-list-item .career-dday-pill {
+  min-height: 18px !important;
+  padding-block: 2px !important;
+  font-size: 10px !important;
+}
+
+/* ------------------------------------------------------------
+   칩 표시 체크 (상세 창 "Application period · Calendar" 칸 맨 아래)
+   ------------------------------------------------------------
+   목록·보드 카드의 Synced / No date 칩을 켜고 끄는 체크박스. 기본은 꺼짐(칩 숨김).
+   로직: components/widgets/CareerWidget.tsx 의 CAREER_SYNC_CHIP_STORAGE_KEY.
+   체크박스 색은 브라우저 기본 + 테마 강조색(accent-color). */
+.career-sync-chip-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--gd-sp-2);
+  min-height: var(--gd-control-height-sm);
+  margin-top: var(--gd-sp-2);
+  font-size: var(--gd-widget-text-meta);
+  cursor: pointer;
+}
+
+.career-sync-chip-toggle > input {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: hsl(var(--primary));
+}
+
+/* Next-stages header on narrow screens / 좁은 화면의 "Next stages" 머리줄
+   EN: The title block and the "+ Document screening / Written exam …" buttons sat
+       side by side, so the title and its description were squeezed into a narrow
+       column (words broken one per line). Stack them instead.
+   KO: 제목·설명 덩어리와 "+ 서류 / 필기 …" 버튼이 좌우로 나란히 놓여 제목과 설명이 좁은 칸에
+       한 줄에 한두 단어씩 꺾였다. 위아래로 쌓는다. 모든 테마 공통. */
+@media (max-width: 767px) {
+  body:has(.mobile-layout) .career-floating-window .career-stage-section > .career-section-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--gd-sp-2);
+  }
+
+  body:has(.mobile-layout) .career-floating-window .career-stage-toolbar-copy {
+    width: 100%;
+    min-width: 0;
+  }
+
+  body:has(.mobile-layout) .career-floating-window .career-stage-toolbar-toggle {
+    width: 100%;
+    justify-content: space-between;
+    text-align: left;
   }
 }

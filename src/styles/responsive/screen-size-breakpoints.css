@@ -1,0 +1,784 @@
+/* ============================================================
+   [Responsive Map] Viewport-level App Shell Breakpoints
+
+   연결: AppShell, Topbar, Sidebar, mobile WorkspaceTabsNav 및 공통 Widget safety.
+   이 파일은 브라우저 viewport 때문에 App shell 구조가 바뀌는 규칙만 담당한다.
+   Laptop mode 내부 density는 app/layout-modes.css token을 먼저 확인하고,
+   Widget 자체 width/height 대응은 widgets/*.css의 container query를 확인한다.
+
+   Figma Variant:
+   - Desktop Sidebar + Topbar
+   - Mobile Combined Header + Horizontal Workspace Tabs
+
+   Theme color/blur/radius는 여기서 선언하지 않고 themes/*.css에 둔다.
+   ============================================================ */
+
+/* =========================================================
+   0. Global responsive safety
+========================================================= */
+
+main {
+  min-width: 0 !important;
+}
+
+.relative.z-10.min-h-screen,
+.glass-panel,
+.liquid-shell {
+  min-width: 0 !important;
+}
+
+/* =========================================================
+   1. Medium desktop
+   큰 desktop에서 살짝만 압축되는 단계.
+========================================================= */
+
+@media (max-width: 1280px) {
+  :root {
+    /* Wide desktop shrink tokens:
+       The main and dashboard padding are intentionally additive. Keep their
+       combined value compact so the first widget aligns close to the shell.
+       중간 폭 Wide 화면의 실제 좌우 여백은 main + shell 값의 합이다. */
+    --gd-viewport-frame-pad: 6px;
+    --gd-main-pad-medium: 4px;
+    --gd-shell-pad-x-medium: 10px;
+    --gd-shell-pad-top-medium: 8px;
+    --gd-shell-pad-bottom-medium: 24px;
+  }
+
+  .relative.z-10.min-h-screen {
+    padding: var(--gd-viewport-frame-pad) !important;
+  }
+
+  main {
+    padding: var(--gd-main-pad-medium) !important;
+  }
+
+  .dashboard-tab-space {
+    padding:
+      var(--gd-shell-pad-top-medium)
+      var(--gd-shell-pad-x-medium)
+      var(--gd-shell-pad-bottom-medium) !important;
+  }
+}
+
+/* =========================================================
+   2. <= 1180px
+   Hide the desktop theme pills and switch to the compact selector
+
+   피그마 대응:
+   - topbar action area가 넓은 pill 그룹을 버리고
+     compact select 한 개로 바뀌는 시점
+========================================================= */
+
+@media (max-width: 1180px) {
+  :root {
+    /* Compact desktop topbar tokens:
+       this is the breakpoint where the long theme pills collapse into a select. */
+    --gd-topbar-min-height: 74px;
+    --gd-topbar-pad-x: 20px;
+    --gd-topbar-pad-y: 12px;
+    --gd-topbar-gap: 14px;
+    --gd-topbar-heading-gap: 14px;
+    --gd-topbar-title-size: 21px;
+    --gd-topbar-action-gap: 8px;
+    --gd-theme-select-width: 136px;
+    --gd-theme-select-min-width: 118px;
+    --gd-theme-select-max-width: 150px;
+    --gd-theme-select-height: 36px;
+  }
+
+  .topbar {
+    height: auto;
+    min-height: var(--gd-topbar-min-height);
+    overflow: visible;
+  }
+
+  .topbar-inner {
+    min-height: var(--gd-topbar-min-height);
+    padding: var(--gd-topbar-pad-y) var(--gd-topbar-pad-x);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gd-topbar-gap);
+    flex-wrap: nowrap;
+  }
+
+  .topbar-title {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .topbar-title h1 {
+    font-size: var(--gd-topbar-title-size);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-actions {
+    position: static;
+    transform: none;
+    inset: auto;
+
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin-left: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--gd-topbar-action-gap);
+    flex-wrap: nowrap;
+
+    overflow: visible;
+  }
+
+  .theme-segmented-control,
+  .theme-button-group,
+  .theme-tabs,
+  .theme-pill-group {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+  }
+
+  .theme-select-mobile {
+    display: inline-flex !important;
+    visibility: visible !important;
+    flex: 0 0 auto !important;
+    width: var(--gd-theme-select-width) !important;
+    min-width: var(--gd-theme-select-min-width) !important;
+    max-width: var(--gd-theme-select-max-width) !important;
+    height: var(--gd-theme-select-height) !important;
+  }
+
+  html[data-theme="mac-core"] .topbar-actions,
+  body[data-theme="mac-core"] .topbar-actions,
+  html.theme-mac-core .topbar-actions,
+  body.theme-mac-core .topbar-actions {
+    position: static !important;
+    transform: none !important;
+    inset: auto !important;
+    margin-left: auto !important;
+    overflow: visible !important;
+  }
+}
+
+/* Short-height desktops also fall back to the compact theme selector. */
+@media (max-height: 780px) and (max-width: 1400px) {
+  .theme-segmented-control,
+  .theme-button-group,
+  .theme-tabs,
+  .theme-pill-group {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+  }
+
+  .theme-select-mobile {
+    display: inline-flex !important;
+    visibility: visible !important;
+  }
+}
+
+/* =========================================================
+   3. <= 1100px
+   Gradually tighten the desktop sidebar
+
+   여기는 desktop wide 레이아웃용.
+   laptop preview frame 자체 폭과는 별개다.
+========================================================= */
+
+@media (max-width: 1100px) {
+  :root {
+    --gd-sidebar-width-expanded: 208px;
+    --gd-sidebar-width-expanded-min: 190px;
+    --gd-sidebar-width-collapsed: 72px;
+    --gd-sidebar-tab-gap: 8px;
+    --gd-sidebar-tab-pad-x: 10px;
+    --gd-sidebar-tab-font-size: 13.5px;
+  }
+
+  .app-sidebar,
+  .sidebar,
+  aside {
+    --sidebar-width: var(--gd-sidebar-width-expanded) !important;
+    flex-basis: var(--gd-sidebar-width-expanded) !important;
+    width: var(--gd-sidebar-width-expanded) !important;
+    min-width: var(--gd-sidebar-width-expanded-min) !important;
+    max-width: var(--gd-sidebar-width-expanded) !important;
+  }
+
+  /* Keep the manual collapsed desktop rail functional even after the
+     responsive desktop width clamp kicks in. Without this override, the
+     breakpoint rule above forces the sidebar back to full width. */
+  .app-sidebar[data-collapsed="true"],
+  .sidebar[data-collapsed="true"] {
+    --sidebar-width: var(--gd-sidebar-width-collapsed) !important;
+    flex-basis: var(--gd-sidebar-width-collapsed) !important;
+    width: var(--gd-sidebar-width-collapsed) !important;
+    min-width: var(--gd-sidebar-width-collapsed) !important;
+    max-width: var(--gd-sidebar-width-collapsed) !important;
+  }
+
+  .sidebar-tab-main {
+    gap: var(--gd-sidebar-tab-gap) !important;
+    padding-inline: var(--gd-sidebar-tab-pad-x) !important;
+    font-size: var(--gd-sidebar-tab-font-size) !important;
+  }
+}
+
+@media (max-width: 1000px) {
+  :root {
+    --gd-sidebar-width-expanded: 190px;
+    --gd-sidebar-width-expanded-min: 176px;
+    --gd-sidebar-width-collapsed: 72px;
+    --gd-sidebar-brand-pad-x: 18px;
+    --gd-sidebar-body-pad: 14px;
+    --gd-sidebar-tab-font-size: 13px;
+  }
+
+  .app-sidebar,
+  .sidebar,
+  aside {
+    --sidebar-width: var(--gd-sidebar-width-expanded) !important;
+    flex-basis: var(--gd-sidebar-width-expanded) !important;
+    width: var(--gd-sidebar-width-expanded) !important;
+    min-width: var(--gd-sidebar-width-expanded-min) !important;
+    max-width: var(--gd-sidebar-width-expanded) !important;
+  }
+
+  /* Same fix for the tighter desktop breakpoint: collapsed state must still
+     win over the viewport-based width rule. */
+  .app-sidebar[data-collapsed="true"],
+  .sidebar[data-collapsed="true"] {
+    --sidebar-width: var(--gd-sidebar-width-collapsed) !important;
+    flex-basis: var(--gd-sidebar-width-collapsed) !important;
+    width: var(--gd-sidebar-width-collapsed) !important;
+    min-width: var(--gd-sidebar-width-collapsed) !important;
+    max-width: var(--gd-sidebar-width-collapsed) !important;
+  }
+
+  .sidebar-brand {
+    padding-inline: var(--gd-sidebar-brand-pad-x) !important;
+  }
+
+  .sidebar-body {
+    padding: var(--gd-sidebar-body-pad) !important;
+  }
+
+  .sidebar-tab-main {
+    font-size: var(--gd-sidebar-tab-font-size) !important;
+  }
+}
+
+/* =========================================================
+   4. <= 920px
+   Replace the desktop sidebar with the horizontal mobile workspace bar
+
+   이 시점부터는 "사이드바 프레임"이 사라지고
+   상단 mobile workspace bar 로 역할이 넘어간다.
+========================================================= */
+
+@media (max-width: 920px) {
+  :root {
+    /* Mobile header shell tokens:
+       this breakpoint is where the sidebar becomes the horizontal workspace rail. */
+    --gd-topbar-inner-pad-x: 10px;
+    --gd-topbar-inner-pad-top: 10px;
+    --gd-topbar-inner-pad-bottom: 0px;
+    --gd-topbar-heading-pad-bottom: 1px;
+    --gd-topbar-title-pad-top: 15px;
+    --gd-topbar-mobile-pad-x: 18px;
+    --gd-topbar-mobile-pad-top: 5px;
+    --gd-topbar-mobile-pad-bottom: 3px;
+    --gd-topbar-mobile-rail-bleed-x: 2px;
+    --gd-topbar-mobile-gap: 10px;
+    --gd-topbar-mobile-delete-size: 28px;
+    --gd-shell-pad-x: 20px;
+    --gd-shell-pad-top: 18px;
+    --gd-shell-pad-bottom: 34px;
+  }
+
+  .glass-panel,
+  .liquid-shell {
+    overflow: auto;
+  }
+
+  .glass-panel > .flex,
+  .liquid-shell > .flex {
+    flex-direction: column;
+    gap: 0;
+    height: auto;
+    min-height: 0;
+  }
+
+  .glass-panel > .flex > .flex-1,
+  .liquid-shell > .flex > .flex-1 {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .app-sidebar,
+  .sidebar,
+  aside {
+    display: none !important;
+  }
+
+  main {
+    padding: 0;
+    min-height: 0;
+  }
+
+  .topbar {
+    position: relative;
+    z-index: 2;
+    margin-top: 0;
+  }
+
+  .topbar-inner {
+    min-height: auto;
+    padding:
+      var(--gd-topbar-inner-pad-top)
+      var(--gd-topbar-inner-pad-x)
+      var(--gd-topbar-inner-pad-bottom);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .topbar-heading {
+    align-items: flex-start;
+    padding-bottom: var(--gd-topbar-heading-pad-bottom);
+  }
+
+  .topbar-title {
+    padding-top: var(--gd-topbar-title-pad-top);
+  }
+
+  .topbar-mobile-workspaces {
+    display: flex;
+    align-items: center;
+    gap: var(--gd-topbar-mobile-gap);
+    min-width: 0;
+    margin: 0 calc(var(--gd-topbar-mobile-rail-bleed-x) * -1);
+    padding:
+      var(--gd-topbar-mobile-pad-top)
+      var(--gd-topbar-mobile-pad-x)
+      var(--gd-topbar-mobile-pad-bottom);
+    border-top: 1px solid hsl(var(--foreground) / 0.08);
+    border-radius: 0;
+  }
+
+  .topbar-mobile-workspace-list {
+    /* Keep every workspace visible in one compact rail. The previous
+       horizontal scroller made the page feel taller and hid the next tab
+       behind a second gesture. / 상단 workspace를 한 줄에 모두 보여 주어
+       추가 스크롤 없이 바로 선택할 수 있게 한다. */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+    overflow: visible;
+    overflow-x: visible;
+    overflow-y: visible;
+    padding-bottom: 0;
+    scrollbar-width: none;
+  }
+
+  .topbar-mobile-workspace-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .topbar-mobile-workspaces .sidebar-tab-item {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .topbar-mobile-workspaces .sidebar-tab-main {
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+    padding: 0 7px;
+    gap: 5px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .topbar-mobile-workspaces .sidebar-tab-icon {
+    width: 15px;
+    min-width: 15px;
+  }
+
+  .topbar-mobile-workspaces .sidebar-tab-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .topbar-mobile-workspaces .sidebar-tab-label,
+  .topbar-mobile-workspaces .sidebar-tab-main span:last-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .topbar-mobile-workspaces .sidebar-tab-delete {
+    width: var(--gd-topbar-mobile-delete-size);
+    min-width: var(--gd-topbar-mobile-delete-size);
+    height: var(--gd-topbar-mobile-delete-size);
+  }
+
+  .dashboard-tab-space {
+    padding:
+      var(--gd-shell-pad-top)
+      var(--gd-shell-pad-x)
+      var(--gd-shell-pad-bottom);
+  }
+}
+
+/* =========================================================
+   5. <= 768px
+   Mobile header spacing and compact actions
+========================================================= */
+
+@media (max-width: 768px) {
+  :root {
+    /* Narrow phone / tablet tokens:
+       adjust these first when matching a Figma mobile header. */
+    --gd-viewport-frame-pad-mobile: 3px;
+    --gd-main-pad-mobile: 0px;
+    --gd-shell-pad-x: 16px;
+    --gd-shell-pad-top: 16px;
+    --gd-shell-pad-bottom: 30px;
+    --gd-topbar-min-height: 80px;
+    --gd-topbar-pad-x: 18px;
+    --gd-topbar-inner-pad-top: 14px;
+    --gd-topbar-inner-pad-bottom: 0px;
+    --gd-topbar-heading-gap: 10px;
+    --gd-topbar-heading-pad-bottom: 0px;
+    --gd-topbar-title-size: 20px;
+    --gd-topbar-subtitle-size: 12px;
+    --gd-topbar-action-gap: 5px;
+    --gd-topbar-actions-pad-top: 0px;
+    --gd-topbar-action-font-size: 12px;
+    --gd-theme-select-width: 132px;
+    --gd-theme-select-min-width: 116px;
+    --gd-theme-select-max-width: 142px;
+    --gd-theme-select-height: 36px;
+    --gd-theme-select-font-size: 13px;
+    --gd-topbar-action-height: 36px;
+    --gd-topbar-action-width-compact: 38px;
+    --gd-topbar-action-icon-pad-x: 0px;
+    --gd-topbar-mobile-pad-x: 18px;
+    --gd-topbar-mobile-pad-top: 1px;
+    --gd-topbar-mobile-pad-bottom: 0px;
+    /* EN: Mobile text-field size. 16px looked oversized in every form; 14px matches
+       the rest of the UI. (iPhone Safari zooms on fields under 16px.)
+       KO: 모바일 입력칸 글씨. 16px 는 모든 폼에서 너무 커 보여 14px 로 맞춘다. (iPhone 사파리는 16px 미만이면 확대됨) */
+    --gd-mobile-input-font-size: 14px;
+  }
+
+  .relative.z-10.min-h-screen {
+    padding: var(--gd-viewport-frame-pad-mobile) !important;
+  }
+
+  main {
+    padding: var(--gd-main-pad-mobile) !important;
+  }
+
+  .dashboard-tab-space {
+    padding:
+      var(--gd-shell-pad-top)
+      var(--gd-shell-pad-x)
+      var(--gd-shell-pad-bottom) !important;
+  }
+
+  .topbar {
+    height: auto !important;
+    min-height: var(--gd-topbar-min-height) !important;
+    overflow: visible !important;
+  }
+
+  .topbar-inner {
+    min-height: var(--gd-topbar-min-height) !important;
+    padding:
+      var(--gd-topbar-inner-pad-top)
+      var(--gd-topbar-pad-x)
+      var(--gd-topbar-inner-pad-bottom) !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+    gap: 0 !important;
+  }
+
+  .topbar-title {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .topbar-heading {
+    gap: var(--gd-topbar-heading-gap) !important;
+    align-items: flex-start !important;
+    padding-bottom: var(--gd-topbar-heading-pad-bottom) !important;
+  }
+
+  .topbar-title h1 {
+    font-size: var(--gd-topbar-title-size) !important;
+  }
+
+  .topbar-title p {
+    font-size: var(--gd-topbar-subtitle-size) !important;
+  }
+
+  .topbar-actions {
+    width: auto !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    justify-content: flex-end !important;
+    gap: var(--gd-topbar-action-gap) !important;
+    overflow: visible !important;
+    flex-wrap: nowrap !important;
+    padding-top: var(--gd-topbar-actions-pad-top) !important;
+  }
+
+  .topbar-mobile-workspaces {
+    margin: 0 calc(var(--gd-topbar-mobile-pad-x) * -1) !important;
+    padding:
+      var(--gd-topbar-mobile-pad-top)
+      var(--gd-topbar-mobile-pad-x)
+      var(--gd-topbar-mobile-pad-bottom) !important;
+    border-top: 1px solid hsl(var(--foreground) / 0.08) !important;
+    border-radius: 0 !important;
+  }
+
+  /* Compact Study controls already define their own type scale. The mobile
+     16px focus-zoom safeguard must not enlarge those fields and clip them. */
+  input:not(.mobile-widget-slot[data-widget-id="study"] .study10-planner *):not(.mobile-widget-slot[data-widget-id="journal"] .daily-journal-widget *),
+  select:not(.mobile-widget-slot[data-widget-id="study"] .study10-planner *):not(.mobile-widget-slot[data-widget-id="journal"] .daily-journal-widget *),
+  textarea:not(.mobile-widget-slot[data-widget-id="study"] .study10-planner *):not(.mobile-widget-slot[data-widget-id="journal"] .daily-journal-widget *) {
+    font-size: var(--gd-mobile-input-font-size) !important;
+  }
+
+  .topbar .theme-segmented-control,
+  .topbar .theme-button-group,
+  .topbar .theme-tabs,
+  .topbar .theme-pill-group {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+  }
+
+  .topbar .theme-select-mobile {
+    display: inline-flex !important;
+    visibility: visible !important;
+    flex: 0 0 auto !important;
+    width: var(--gd-theme-select-width) !important;
+    min-width: var(--gd-theme-select-min-width) !important;
+    max-width: var(--gd-theme-select-max-width) !important;
+    height: var(--gd-theme-select-height) !important;
+    font-size: var(--gd-theme-select-font-size) !important;
+  }
+
+  .topbar-action-button {
+    height: var(--gd-topbar-action-height) !important;
+    font-size: var(--gd-topbar-action-font-size) !important;
+    font-weight: 700 !important;
+  }
+
+  .topbar-action-button span {
+    display: none;
+  }
+
+  .topbar-action-button {
+    width: var(--gd-topbar-action-width-compact) !important;
+    min-width: var(--gd-topbar-action-width-compact) !important;
+    padding-inline: var(--gd-topbar-action-icon-pad-x) !important;
+    justify-content: center !important;
+  }
+
+  .calendar-detail-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Landscape phone/tablet shell: keep workspace icons as the navigation,
+   without repeating names such as "Workspaces" and "Home" beside them.
+   This only affects short landscape viewports; normal laptop/desktop sidebars
+   retain their readable labels. WorkspaceTabsNav keeps an accessible name. */
+@media (orientation: landscape) and (max-height: 600px) {
+  .app-mode-stage .sidebar-section-title,
+  .app-mode-stage .sidebar-tab-label,
+  .app-mode-stage .topbar-mobile-workspaces .sidebar-tab-label {
+    display: none !important;
+  }
+
+  .app-mode-stage .sidebar-tab-main {
+    justify-content: center;
+    gap: 0;
+  }
+
+  .app-mode-stage .topbar-mobile-workspaces .sidebar-tab-main {
+    width: 38px;
+    min-width: 38px;
+    padding-inline: 0;
+  }
+}
+
+/* =========================================================
+   6. 430 이하: Very small mobile
+========================================================= */
+
+@media (max-width: 430px) {
+  :root {
+    /* Small phone tokens:
+       only the final tightest adjustments should live here. */
+    --gd-shell-pad-x: 14px;
+    --gd-shell-pad-top: 14px;
+    --gd-shell-pad-bottom: 28px;
+    --gd-topbar-title-pad-top: 5px;
+    --gd-topbar-actions-pad-top: 15px;
+    --gd-grid-item-edge-pad: 4px;
+    --gd-topbar-mobile-theme-select-min-width: 110px;
+    --gd-topbar-mobile-theme-select-max-width: 132px;
+    --gd-today-focus-task-gap: 5px;
+    --gd-today-focus-task-pad-y: 7px;
+    --gd-today-focus-task-pad-x: 8px;
+    --gd-today-focus-task-font-size: 11px;
+    --gd-today-focus-delete-size: 18px;
+  }
+
+  .dashboard-tab-space {
+    padding:
+      var(--gd-shell-pad-top)
+      var(--gd-shell-pad-x)
+      var(--gd-shell-pad-bottom) !important;
+  }
+
+  .react-grid-item > .dashboard-grid-item {
+    padding: var(--gd-grid-item-edge-pad) !important;
+  }
+
+  /* Widget shell padding on very small phones:
+     keep using the shared widget-frame classes so the structure is readable
+     from code without counting child order. */
+
+  .topbar-title {
+    padding-top: var(--gd-topbar-title-pad-top) !important;
+  }
+
+  .topbar-actions {
+    padding-top: var(--gd-topbar-actions-pad-top) !important;
+  }
+
+  .today-focus-hero,
+.today-focus-section {
+    padding: var(--gd-widget-panel-pad) !important;
+  }
+
+  .today-focus-task {
+    gap: var(--gd-today-focus-task-gap) !important;
+    padding:
+      var(--gd-today-focus-task-pad-y)
+      var(--gd-today-focus-task-pad-x) !important;
+  }
+
+  .today-focus-task-input {
+    font-size: var(--gd-today-focus-task-font-size) !important;
+  }
+
+  .today-focus-delete {
+    width: var(--gd-today-focus-delete-size) !important;
+    min-width: var(--gd-today-focus-delete-size) !important;
+  }
+
+  .topbar-actions {
+    justify-content: flex-end !important;
+    overflow-x: visible !important;
+    padding-bottom: 0 !important;
+  }
+
+  .theme-select-mobile {
+    width: auto !important;
+    min-width: var(--gd-topbar-mobile-theme-select-min-width) !important;
+    max-width: var(--gd-topbar-mobile-theme-select-max-width) !important;
+  }
+
+  /* Compact Wide-mode switch
+     The greeting is the primary header information on a phone. The two mode
+     controls keep their familiar icons, tooltip, and aria-label while their
+     repeated text labels collapse. Laptop preview is intentionally excluded:
+     its fixed 1080px app frame must not react to the outer browser width.
+     / 모바일 Wide 화면에서만 모드 글자를 숨기고 고정 Laptop Frame은 유지합니다. */
+  .app-mode-stage:not(.is-laptop-mode) .layout-mode-button {
+    width: 32px !important;
+    min-width: 32px !important;
+    padding-inline: 0 !important;
+    justify-content: center !important;
+  }
+
+  .app-mode-stage:not(.is-laptop-mode) .layout-mode-button span {
+    display: none !important;
+  }
+}
+
+/* Widget internals intentionally do not live in this viewport map.
+   Today Focus, Calendar, Study, and the other cards own their responsive
+   transitions in `styles/widgets/*.css` through named container queries.
+   위젯 크기가 같다면 브라우저 크기와 관계없이 같은 레이아웃을 유지합니다. */
+
+/* Responsive topbar workspace picker and compact pre-mobile web shell. */
+.topbar-mobile-workspaces { display: none; }
+.topbar-mobile-workspace-list { flex: 1 1 auto; min-width: 0; }
+.topbar-mobile-add-button {
+  width: 34px; min-width: 34px; height: 34px; padding: 0; flex: 0 0 auto;
+}
+
+@media (min-width: 921px) {
+  .topbar {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-left-width: 0 !important;
+  }
+}
+
+@media (max-width: 920px) {
+  /* Compact controls for the responsive desktop shell, before MobileLayout takes over. */
+  .app-mode-stage .topbar-inner { padding-top: 7px !important; }
+  .app-mode-stage .topbar-title h1 { font-size: 16px !important; line-height: 1.2 !important; }
+  .app-mode-stage .topbar-title p { display: none !important; }
+  .app-mode-stage .topbar-actions { gap: 5px !important; padding-top: 6px !important; }
+  .app-mode-stage .topbar-action-button,
+  .app-mode-stage .layout-mode-button {
+    width: 36px !important; min-width: 36px !important; height: 36px !important;
+    padding: 0 !important; justify-content: center !important;
+  }
+  .app-mode-stage .topbar-mobile-workspaces .sidebar-tab-main {
+    width: 100%; min-width: 0; height: 36px; padding-inline: 6px; gap: 5px; font-size: 11px;
+  }
+  .app-mode-stage .topbar-mobile-workspaces .sidebar-tab-label,
+  .app-mode-stage .topbar-mobile-workspaces .sidebar-tab-main span:last-child {
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+}

@@ -15,6 +15,7 @@ import { widgetRegistry } from "../../constants/widgets";
 
 import { WidgetSlot } from "../widgets/WidgetSlot";
 import { DiaryWorkspace } from "../widgets/DiaryWorkspace";
+import { isDiaryTabId } from "../../constants/dashboardTabs";
 
 export const MobileDashboard = ({
   activeTab,
@@ -94,16 +95,17 @@ export const MobileDashboard = ({
     setPreviewHeight(null);
   };
 
-  if (activeTab.id === "diary" || activeTab.label.trim().toLowerCase() === "diary") {
+  /* Diary 판단은 고유 id로만 (DashboardGrid.tsx 의 같은 설명 참고). */
+  if (isDiaryTabId(activeTab.id)) {
     return <DiaryWorkspace />;
   }
 
   return (
     <div className="mobile-dashboard">
       {editMode && availableWidgetIds.length > 0 && (
-        <section className="mobile-widget-picker" aria-label="위젯 추가">
-          <h2>위젯 추가</h2>
-          <p>원하는 위젯을 선택하면 이 화면에 추가돼요.</p>
+        <section className="mobile-widget-picker" aria-label="Add widget">
+          <h2>Add widget</h2>
+          <p>Choose a widget to add it to this screen.</p>
           <div className="mobile-widget-picker-list">
             {availableWidgetIds.map((widgetId) => {
               const widget = widgetRegistry[widgetId];
@@ -172,8 +174,8 @@ export const MobileDashboard = ({
                 <button
                   type="button"
                   className="mobile-widget-move-top"
-                  aria-label={`${widgetLabel} 맨 위로 배치`}
-                  title="맨 위로 배치"
+                  aria-label={`Move ${widgetLabel} to top`}
+                  title="Move to top"
                   onPointerDown={(event) => event.stopPropagation()}
                   onClick={(event) => {
                     event.preventDefault();
@@ -186,8 +188,8 @@ export const MobileDashboard = ({
                 <button
                   type="button"
                   className="mobile-widget-remove"
-                  aria-label={`${widgetLabel} 위젯 삭제`}
-                  title="위젯 삭제"
+                  aria-label={`Remove ${widgetLabel} widget`}
+                  title="Remove widget"
                   onPointerDown={(event) => event.stopPropagation()}
                   onClick={(event) => {
                     event.preventDefault();
@@ -247,7 +249,7 @@ export const MobileDashboard = ({
 
       {activeTab.widgetIds.length === 0 && !editMode && (
         <p className="mobile-empty">
-          위젯을 추가하려면 위쪽의 편집 버튼을 눌러 주세요.
+          To add widgets, tap the edit button at the top.
         </p>
       )}
     </div>

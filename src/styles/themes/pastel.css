@@ -10,7 +10,7 @@
   /* Secondary labels need enough contrast to survive the light glass layers. */
   --muted-foreground: 248 18% 40%;
 
-  /* Shared semantic materials; base.css/widget-system.css apply these roles
+  /* Shared semantic materials; foundation/base.css/widget-system.css apply these roles
      uniformly to shell, every widget frame, inner panels, and controls. */
   /* Keep the color character in the page background. Shell and widget layers
      use quieter, repeatable surfaces so content determines the hierarchy. */
@@ -71,11 +71,6 @@
   color: hsl(36 70% 40%);
   background: hsl(42 100% 94% / 0.76);
   border-color: hsl(42 90% 82% / 0.58);
-}
-
-/* Progress uses the theme's mint-to-pink accent, without changing its shape. */
-.theme-pastel :is(.progress-fill, .money-progress-fill) {
-  background: linear-gradient(90deg, hsl(166 70% 78%), hsl(318 78% 78%));
 }
 
 /* Journal score categories carry different meanings, so retain their colors. */

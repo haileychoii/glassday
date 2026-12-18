@@ -8,18 +8,16 @@
 
 :is(html, body):is([data-theme="glass-dark"], .theme-glass-dark) {
   /* Keep text-bearing semantic colors explicit here instead of inheriting the
-     light-theme card/input defaults from base.css. This fixes dark labels,
+     light-theme card/input defaults from foundation/base.css. This fixes dark labels,
      fields, and secondary panels across widgets from one palette. */
   --background: 225 28% 7%;
   --foreground: 218 36% 97%;
   --card: 224 25% 13%;
-  --card-foreground: 218 36% 97%;
   --primary: 337 78% 67%;
   --primary-foreground: 330 35% 12%;
   --muted: 223 22% 19%;
   --muted-foreground: 220 18% 83%;
   --border: 218 24% 29%;
-  --input: 218 24% 29%;
   --ring: 337 78% 67%;
 
   --gd-app-bg: rgb(14 18 28 / 0.38);
@@ -28,13 +26,18 @@
   --gd-app-filter: blur(40px) saturate(158%);
   /* Cards stay translucent, but dark enough that wallpaper detail cannot sit
      directly behind small labels and make their contrast fluctuate. */
-  --gd-surface-bg: linear-gradient(145deg, rgb(40 47 65 / 0.58), rgb(10 14 25 / 0.48));
+  /* "아주 조금만 더 투명하게" 피드백: 0.58/0.48 → 0.52/0.42, 안쪽 칸 0.50/0.42 → 0.44/0.36.
+     작은 글자 대비를 지키려고 0.06 씩만 낮췄다. */
+  --gd-surface-bg: linear-gradient(145deg, rgb(40 47 65 / 0.52), rgb(10 14 25 / 0.42));
   --gd-surface-border: rgb(225 234 255 / 0.24);
   --gd-surface-shadow: 0 24px 68px rgb(0 0 0 / 0.36), inset 0 1px 0 rgb(255 255 255 / 0.18);
-  --gd-surface-filter: blur(28px) saturate(165%);
+  /* 위젯 배경 블러: 28px → 14px. 뒤 배경이 너무 뭉개져 유리 느낌보다 뿌연 판처럼 보였다.
+     값을 낮춰 배경의 색과 형태가 은은하게 비치게 한다 (채도 보정은 그대로). */
+  /* 위젯 카드 흐림 14 → 10px: "너무 뿌얘" 피드백. 배경 무늬가 조금 더 비친다. */
+  --gd-surface-filter: blur(10px) saturate(165%);
   --gd-widget-inner-filter: var(--gd-surface-filter);
   --gd-widget-frame-bg: var(--gd-surface-bg);
-  --gd-inner-bg: linear-gradient(145deg, rgb(46 55 76 / 0.5), rgb(12 18 32 / 0.42));
+  --gd-inner-bg: linear-gradient(145deg, rgb(46 55 76 / 0.44), rgb(12 18 32 / 0.36));
   --gd-inner-border: rgb(225 234 255 / 0.24);
   --gd-control-bg: rgb(255 255 255 / 0.18);
   --gd-control-border: rgb(225 234 255 / 0.28);
@@ -48,7 +51,6 @@
   --gd-theme-wallpaper: url("/glass-background/darkbackground1.jpg");
   --gd-dark-text: rgb(238 240 244 / 0.92);
 
-  --gd-scrollbar-size: 10px;
   --gd-scrollbar-track: rgb(15 17 22 / 0.2);
   --gd-scrollbar-thumb: rgb(190 200 216 / 0.38);
   --gd-scrollbar-thumb-hover: rgb(221 229 241 / 0.56);
@@ -77,17 +79,18 @@ body.desktop-transparent[data-theme="glass-dark"] {
   --gd-surface-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.075),
     0 16px 38px rgb(0 0 0 / 0.14);
-  --gd-surface-filter: blur(28px) saturate(166%);
+  /* 위젯 배경 블러: 28px → 14px. 뒤 배경이 너무 뭉개져 유리 느낌보다 뿌연 판처럼 보였다.
+     값을 낮춰 배경의 색과 형태가 은은하게 비치게 한다 (채도 보정은 그대로). */
+  --gd-surface-filter: blur(14px) saturate(166%);
 
   --gd-inner-bg:
     linear-gradient(145deg, rgb(48 48 50 / 0.48), rgb(0 0 0 / 0.36));
   --gd-inner-border: rgb(255 255 255 / 0.22);
-  --gd-widget-inner-filter: blur(24px) saturate(160%);
+  --gd-widget-inner-filter: blur(12px) saturate(160%);
   /* Legacy memo surface tokens still read these aliases until that stylesheet
      is reviewed; keep their values identical to the shared inner-panel role. */
   --gd-dark-panel-bg: var(--gd-inner-bg);
   --gd-dark-panel-border: var(--gd-inner-border);
-  --gd-dark-panel-shadow: var(--gd-widget-panel-shadow);
   --gd-widget-panel-border: var(--gd-inner-border);
   --gd-widget-panel-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.14),
@@ -121,14 +124,6 @@ html.desktop-transparent[data-theme="glass-dark"] body,
 body.desktop-transparent[data-theme="glass-dark"],
 html.desktop-transparent[data-theme="glass-dark"] .bg-glass-gradient,
 body.desktop-transparent[data-theme="glass-dark"] .bg-glass-gradient { background: transparent !important; }
-
-html[data-theme="glass-dark"] ::-webkit-scrollbar,
-body[data-theme="glass-dark"] ::-webkit-scrollbar,
-html.theme-glass-dark ::-webkit-scrollbar,
-body.theme-glass-dark ::-webkit-scrollbar {
-  width: var(--gd-scrollbar-size);
-  height: var(--gd-scrollbar-size);
-}
 
 html[data-theme="glass-dark"] ::-webkit-scrollbar-track,
 body[data-theme="glass-dark"] ::-webkit-scrollbar-track,

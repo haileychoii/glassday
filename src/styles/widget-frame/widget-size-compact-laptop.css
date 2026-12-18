@@ -1,0 +1,50 @@
+/* ============================================================
+   Compact Dashboard density / 컴팩트 대시보드 밀도
+
+   Scope: the shared `.app-shell-surface.is-laptop` used by the 720x540
+   browser preview and the Tauri/WinUI host. Wide and Mobile are untouched.
+   The shell geometry lives in app/layout-modes.css; numeric grid height/gap lives
+   in DashboardGrid.tsx; this file scales the common widget frame and controls.
+
+   KO: 공간이 작은 화면에서 글씨, 헤더, 내부 여백, 입력 요소를 함께 낮춰
+   위젯 본문을 더 많이 보이게 한다. 테마 색/재질/radius는 변경하지 않는다.
+   EN: Reduce shared frame density without changing theme materials or the
+   user's saved widget order and positions.
+   ============================================================ */
+
+/* 노트북 모드의 위젯 틀·간격 값(제목 13px, 여백 8px 등)은
+   foundation/layout-tokens.css 의 "9-1. 노트북 모드" 에 있다.
+   이 파일에는 그 모드에서 위젯 본문 버튼·입력칸을 촘촘하게 만드는 규칙만 둔다. */
+
+/* Buttons and fields are the densest repeated controls inside widget bodies.
+   Keep them readable while removing a few pixels from their standard size. */
+.app-shell-surface.is-laptop .dashboard-grid-item .widget-frame__body
+  :is(button, input, select, textarea, .glass-button, .icon-button) {
+  font-size: var(--gd-widget-text-caption) !important;
+  line-height: 1.2;
+}
+
+.app-shell-surface.is-laptop .dashboard-grid-item .widget-frame__body
+  :is(button, .glass-button, .icon-button) {
+  /* KO: 일정 카드처럼 여러 줄인 버튼은 높이를 고정하면 내용이 잘린다.
+     EN: Keep a compact minimum, but let content-bearing buttons grow. */
+  height: auto !important;
+  min-height: var(--gd-control-height-sm) !important;
+  padding-block: var(--gd-sp-1) !important;
+}
+
+.app-shell-surface.is-laptop .dashboard-grid-item .widget-frame__body
+  :is(input, select, textarea) {
+  min-height: var(--gd-control-height-sm) !important;
+  padding-block: var(--gd-sp-1) !important;
+}
+
+.app-shell-surface.is-laptop .dashboard-grid-item
+  :where(.widget-empty-state, .empty-state, .calendar-empty-state) {
+  min-height: 0;
+  padding: var(--gd-sp-2) !important;
+  font-size: var(--gd-widget-text-caption) !important;
+}
+
+/* Calendar 위젯의 노트북 모드 규칙은 widgets/calendar.css 끝 "노트북 모드" 절로 옮겼다
+   (위젯 고유 클래스는 그 위젯 파일에 둔다는 규칙). */

@@ -17,7 +17,7 @@
  * - 각 Window는 서로 다른 key를 사용하므로 위치와 크기가 독립적이다.
  *
  * 스타일 연결:
- * - `src/styles/overlays.css`
+ * - `src/styles/app/floating-windows.css`
  * - Floating surface의 Theme override는 `src/styles/themes/*.css`
  *
  * Figma 구조:

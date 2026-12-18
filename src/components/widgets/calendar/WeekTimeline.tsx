@@ -14,6 +14,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
 import type { CalendarEvent } from "../../../types/dashboard";
 import { getEventColor as getCalendarEventColor } from "../../../constants/colors";
+/* 날짜 계산 helper는 calendarUtils.ts 한 곳에 있다. 예전에 이 파일과
+   MonthCalendar.tsx에 똑같이 복사돼 있던 것을 기존 이름 그대로 가져다 쓴다. */
+import {
+  toLocalDateInput as toDateString,
+  parseDateParts as parseDate,
+  shiftDateParts as addDays,
+  isMultiDayEvent as isRangeEvent,
+} from "./calendarUtils";
 
 type WeekTimelineProps = {
   events: CalendarEvent[];
@@ -99,23 +107,6 @@ const SLOT_MINUTES = 30;
 const SLOT_HEIGHT = HOUR_HEIGHT / 2;
 
 const pad2 = (value: number) => String(value).padStart(2, "0");
-
-const toDateString = (date: Date) => {
-  return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(
-    date.getDate()
-  )}`;
-};
-
-const parseDate = (dateString: string) => {
-  const [year, month, day] = dateString.split("-").map(Number);
-  return new Date(year, (month ?? 1) - 1, day ?? 1);
-};
-
-const addDays = (dateString: string, amount: number) => {
-  const date = parseDate(dateString);
-  date.setDate(date.getDate() + amount);
-  return toDateString(date);
-};
 
 const getMonday = (dateString: string) => {
   const date = parseDate(dateString);
@@ -222,10 +213,6 @@ const getSelectionSegmentStyle = (
     top: startSlot * SLOT_HEIGHT,
     height: (Math.max(startSlot, endSlot) - startSlot + 1) * SLOT_HEIGHT,
   } as CSSProperties;
-};
-
-const isRangeEvent = (event: CalendarEvent) => {
-  return event.startDate !== event.endDate;
 };
 
 const isDateInWeek = (date: string, weekStart: string, weekEnd: string) => {
@@ -510,8 +497,10 @@ export const WeekTimeline = ({
 
     if (!hasChanged) return;
 
+    /* Week 시간표에서 블록 가장자리를 끌어 시간을 바꾼 뒤 확인을 받는 창.
+       앱 언어를 영어로 통일하면서 문구를 영어로 바꿨다(동작은 동일). */
     const ok = window.confirm(
-      `${resizeSelection.event.title} 일정 시간을 ${draft.startDate} ${draft.startTime} → ${draft.endDate} ${draft.endTime}로 변경할까요?`
+      `Change "${resizeSelection.event.title}" to ${draft.startDate} ${draft.startTime} → ${draft.endDate} ${draft.endTime}?`
     );
 
     if (ok) {

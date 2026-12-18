@@ -1,0 +1,266 @@
+/* ============================================================
+   Glass 테마 유리 재질 3종 — Frosted / Clear / Blur
+   ------------------------------------------------------------
+   대상 테마: glass-light, glass-dark (다른 테마는 이 파일의 영향을 받지 않는다).
+   선택: 설정 > Display > "Glass style" (components/settings/SettingsModal.tsx)
+         → constants/uiPreferences.ts 가 <html>·<body> 에 data-glass-style 을 단다.
+   기준 이미지(사용자 제공 비교 이미지 "Frosted Concept / Clear iOS / Blur One UI"):
+     - Frosted : 중간 흐림 + 옅은 흰빛. 서리 낀 유리. (기본값, 속성이 없어도 이것)
+     - Clear   : 거의 안 흐림. 뒤가 또렷이 비치고 가장자리 빛(굴절 느낌)이 강하다.
+     - Blur    : 아주 크게 흐림. 흰빛 없이 배경 색만 부드럽게 남는다.
+   이 파일은 "재질(색·흐림·테두리·빛)" 토큰만 바꾼다. 크기·간격은 건드리지 않는다.
+   쓰는 곳: --gd-surface-*  → 위젯 카드 (widget-frame/*.css)
+            --gd-inner-*    → 위젯 안쪽 칸 (Focus tasks·Calendar 칸 등)
+            --gd-control-*  → 버튼
+
+   ── 테두리(가장자리 빛) 공통 원리 ──────────────────────────
+   참고 이미지의 테두리는 "균일한 흰 선"이 아니라 빛이 왼쪽 위에서 들어와
+   윗변·왼변이 밝고 아랫변·오른변은 거의 안 보이는 얇은 테. 그래서
+     border        : 아주 옅은 흰 선 1px (전체 윤곽만)
+     inset 0 1px 0 : 윗변에만 얹는 밝은 빛 1px
+   두 개만 쓴다. 단, 1px border 도 유리 위에선 두꺼워 보여("더 얇게" 피드백)
+   윤곽은 border 대신 box-shadow 의 inset 0 0 0 0.5px 로 그린다. Chrome 은 border-width
+   0.5px 를 1px 로 올려 버리지만 그림자 두께는 소수 그대로 그려서, 휴대폰(배율 2~3배)에서
+   실제 화소 1개 두께의 가장 얇은 선이 된다. 그래서 카드·안쪽 칸의 border 는 투명(맨 아래 규칙).
+   예전엔 왼쪽 위(1~1.5px)·오른쪽 아래 빛을 border 위에 또 겹쳐서
+   한 변이 2~2.5px 로 두꺼워 보였다("테두리가 너무 두꺼워" 피드백). 안쪽 칸은
+   border 하나만 쓰고 inset 빛(--gd-widget-panel-shadow)은 없앤다.
+   바깥 그림자는 카드가 떠 보일 만큼만 아래로 퍼지게.
+
+   ── 안쪽 칸 흐림 (--gd-widget-inner-filter) ─────────────────
+   카드가 흐린 유리면, 그 안의 칸(Focus tasks·Calendar 칸 등)은 한 겹 더 흐려야
+   "유리 위의 유리"로 깊이가 생긴다. 안쪽 칸의 backdrop-filter 는 카드가 이미
+   흐린 화면을 다시 흐리므로(카드가 backdrop root), 값은 카드보다 조금 크게 잡는다.
+   예전 우유빛 문제는 흐림이 아니라 안쪽 칸의 흰 바탕이 겹쳐서였으므로,
+   흐림을 늘리는 대신 --gd-inner-bg 는 옅게 유지한다.
+   쓰는 곳: responsive/mobile-app-shell.css (모바일 안쪽 칸), app/command-palette.css,
+            themes/app/settings-dialog.css.
+
+   특정도: html[data-theme][data-glass-style] (속성 2개)로 테마 파일의 토큰 블록
+   (html[data-theme], 속성 1개)을 이긴다. Frosted 는 속성 없이도 적용되도록
+   테마 선택자 하나 + 이 파일이 테마 파일보다 뒤에 import 되는 순서로 이긴다
+   (styles/index.css 에서 glass-dark.css 바로 다음).
+   ============================================================ */
+
+/* ── Glass-light · Frosted (기본) ─────────────────────────── */
+:is(html, body):is([data-theme="glass-light"], .theme-glass-light) {
+  --gd-surface-bg: linear-gradient(165deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.06) 60%, rgb(255 255 255 / 0.04));
+  --gd-surface-border: rgb(255 255 255 / 0.24);
+  --gd-surface-shadow:
+    inset 0 0 0 0.5px var(--gd-surface-border),
+    0 24px 60px -28px rgb(48 36 96 / 0.30),
+    inset 0 0.5px 0 rgb(255 255 255 / 0.45);
+  --gd-surface-filter: blur(22px) saturate(140%);
+  --gd-widget-inner-filter: blur(28px) saturate(150%);
+  --gd-inner-bg: linear-gradient(165deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.06));
+  --gd-inner-border: rgb(255 255 255 / 0.22);
+  --gd-widget-panel-shadow: inset 0 0 0 0.5px var(--gd-inner-border);
+  --gd-control-bg: rgb(255 255 255 / 0.20);
+  --gd-control-border: rgb(255 255 255 / 0.40);
+}
+
+/* ── Glass-light · Clear (iOS) ─────────────────────────────
+   흐림 2px: 완전 0 이면 뒤 무늬와 글자가 섞여 읽기 어렵다. 살짝만 눌러 준다.
+   가장자리 빛은 세 재질 중 가장 밝게(윗변 1px) + 안쪽 둘레 은은한 빛(굴절처럼 테두리 근처만 밝게).
+   안쪽 칸 흐림 8px: 카드(2px)보다 조금 더 — 뒤 무늬가 칸 안에서만 살짝 뭉개진다. */
+:is(html, body):is([data-theme="glass-light"], .theme-glass-light)[data-glass-style="clear"] {
+  --gd-surface-bg: linear-gradient(165deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.02));
+  --gd-surface-border: rgb(255 255 255 / 0.32);
+  --gd-surface-shadow:
+    inset 0 0 0 0.5px var(--gd-surface-border),
+    0 20px 44px -26px rgb(0 0 0 / 0.35),
+    inset 0 0.5px 0 rgb(255 255 255 / 0.60),
+    inset 0 0 14px rgb(255 255 255 / 0.12);
+  --gd-surface-filter: blur(2px) saturate(120%);
+  --gd-widget-inner-filter: blur(8px) saturate(130%);
+  --gd-inner-bg: rgb(255 255 255 / 0.10);
+  --gd-inner-border: rgb(255 255 255 / 0.28);
+  --gd-control-bg: rgb(255 255 255 / 0.18);
+  --gd-control-border: rgb(255 255 255 / 0.50);
+}
+
+/* ── Glass-light · Blur (One UI) ───────────────────────────
+   흐림 48px: 배경이 색 덩어리로만 남는다. 흰빛은 거의 없이(0.06) 배경 색이 그대로 비치고,
+   테두리도 옅게 — 참고 이미지처럼 가장자리가 부드럽게 사라지는 느낌.
+   안쪽 칸 흐림 64px: 카드(48px)보다 더 — 칸 안은 거의 단색으로 녹는다. */
+:is(html, body):is([data-theme="glass-light"], .theme-glass-light)[data-glass-style="blur"] {
+  --gd-surface-bg: linear-gradient(165deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.04));
+  --gd-surface-border: rgb(255 255 255 / 0.16);
+  --gd-surface-shadow:
+    inset 0 0 0 0.5px var(--gd-surface-border),
+    0 24px 60px -30px rgb(0 0 0 / 0.30),
+    inset 0 0.5px 0 rgb(255 255 255 / 0.28);
+  --gd-surface-filter: blur(48px) saturate(160%);
+  --gd-widget-inner-filter: blur(64px) saturate(170%);
+  --gd-inner-bg: rgb(255 255 255 / 0.08);
+  --gd-inner-border: rgb(255 255 255 / 0.16);
+  --gd-control-bg: rgb(255 255 255 / 0.16);
+  --gd-control-border: rgb(255 255 255 / 0.30);
+}
+
+/* ── Glass-dark · Frosted (기본) ──────────────────────────
+   어두운 테마는 흰빛 대신 어두운 남색 바탕을 남겨 흰 글자 대비를 지킨다. */
+:is(html, body):is([data-theme="glass-dark"], .theme-glass-dark) {
+  --gd-surface-bg: linear-gradient(165deg, rgb(48 56 78 / 0.50), rgb(12 16 28 / 0.40));
+  --gd-surface-border: rgb(255 255 255 / 0.12);
+  --gd-surface-shadow:
+    inset 0 0 0 0.5px var(--gd-surface-border),
+    0 24px 60px -28px rgb(0 0 0 / 0.55),
+    inset 0 0.5px 0 rgb(255 255 255 / 0.18);
+  --gd-surface-filter: blur(22px) saturate(140%);
+  --gd-widget-inner-filter: blur(28px) saturate(150%);
+  --gd-inner-bg: rgb(255 255 255 / 0.06);
+  --gd-inner-border: rgb(255 255 255 / 0.10);
+  --gd-widget-panel-shadow: inset 0 0 0 0.5px var(--gd-inner-border);
+}
+
+/* ── Glass-dark · Clear ── */
+:is(html, body):is([data-theme="glass-dark"], .theme-glass-dark)[data-glass-style="clear"] {
+  --gd-surface-bg: linear-gradient(165deg, rgb(20 24 36 / 0.22), rgb(8 10 18 / 0.16));
+  --gd-surface-border: rgb(255 255 255 / 0.18);
+  --gd-surface-shadow:
+    inset 0 0 0 0.5px var(--gd-surface-border),
+    0 20px 44px -26px rgb(0 0 0 / 0.55),
+    inset 0 0.5px 0 rgb(255 255 255 / 0.32),
+    inset 0 0 14px rgb(255 255 255 / 0.05);
+  --gd-surface-filter: blur(2px) saturate(120%);
+  --gd-widget-inner-filter: blur(8px) saturate(130%);
+  --gd-inner-bg: rgb(255 255 255 / 0.05);
+  --gd-inner-border: rgb(255 255 255 / 0.14);
+}
+
+/* ── Glass-dark · Blur ── */
+:is(html, body):is([data-theme="glass-dark"], .theme-glass-dark)[data-glass-style="blur"] {
+  --gd-surface-bg: linear-gradient(165deg, rgb(28 32 44 / 0.30), rgb(10 12 20 / 0.24));
+  --gd-surface-border: rgb(255 255 255 / 0.10);
+  --gd-surface-shadow:
+    inset 0 0 0 0.5px var(--gd-surface-border),
+    0 24px 60px -30px rgb(0 0 0 / 0.55),
+    inset 0 0.5px 0 rgb(255 255 255 / 0.14);
+  --gd-surface-filter: blur(48px) saturate(160%);
+  --gd-widget-inner-filter: blur(64px) saturate(170%);
+  --gd-inner-bg: rgb(255 255 255 / 0.05);
+  --gd-inner-border: rgb(255 255 255 / 0.08);
+}
+
+/* ── 0.5px 윤곽: 카드·안쪽 칸의 실제 border 는 투명 ─────────────
+   윤곽선은 위 토큰의 inset 0 0 0 0.5px 그림자가 그린다(위 머리말 "테두리" 설명).
+   border 를 없애지 않고 색만 투명으로 둬서 크기·배치(1px 자리)는 그대로다.
+   다른 파일(widget-size-mobile.css 의 border: 1px solid … !important 등)을 이기려고
+   가짜 id(#gd-glass-hair)로 특정도를 올렸다. 버튼·입력칸은 손가락으로 누르는 경계라
+   기존 1px 선(--gd-control-border)을 그대로 둔다. */
+:is(html, body):is(
+  [data-theme="glass-light"], .theme-glass-light,
+  [data-theme="glass-dark"], .theme-glass-dark
+) :is(
+  .glass-card,
+  .widget-frame,
+  .today-focus-hero,
+  .today-focus-section,
+  .calendar-event-item,
+  .career-list-item,
+  .memo-note-item,
+  .alert-item,
+  .journal-section,
+  .timer-widget-main-card,
+  .timer-widget-settings-card
+):not(#gd-glass-hair) {
+  border-color: transparent !important;
+}
+
+/* ── 0.5px 윤곽: 위젯 안의 모든 작은 요소 (버튼·칩·선택칸·작은 카드·칸) ─────────
+   "테두리를 고쳤으면 내부 요소 테두리도 다 고쳤어야지" 피드백. 카드와 큰 칸만 0.5px 로
+   바꿨더니 안의 버튼·칩(Posting, CL, All statuses, Day/Week/Month, Study 도구 등)은
+   여전히 1px 라 상대적으로 더 두꺼워 보였다. 같은 방식(실제 border 는 투명, 윤곽은
+   inset 0 0 0 0.5px 그림자)으로 모두 맞춘다. Chrome 은 border/outline 두께를 1px 아래로
+   그리지 않아서 그림자로만 얇은 선이 가능하다(이 파일 머리말).
+   - 버튼류 선 색: --gd-control-border (없으면 --gd-inner-border)
+   - 칸·작은 카드 선 색: --gd-inner-border
+   - 일부러 뺀 것: 사용자 색이 들어가는 요소(Focus 색 점 등 — 사용자 색은 테마가 덮지 않는다),
+     점선 빈 칸(그림자는 점선을 못 그림), Study 시간표 격자선(칸 구분용 선), D-Day 알약(색 알약),
+     Diary 빠른 색 버튼(사용자 펜 색).
+   - 이 요소들의 원래 그림자(아주 옅은 빛·그림자)는 이 선으로 대신한다 — 유리 위에서 더 깔끔하다.
+   가짜 id(#gd-glass-hair)로 각 위젯 파일의 테두리 규칙보다 특정도를 높였다. */
+:is(html, body):is(
+  [data-theme="glass-light"], .theme-glass-light,
+  [data-theme="glass-dark"], .theme-glass-dark
+) :is(
+  .glass-button,
+  .topbar-action-button,
+  .mobile-header-actions > button,
+  .mobile-navigation-action,
+  .sidebar-tab-main,
+  .global-sync-indicator,
+  .diary-page-strip button,
+  .sidebar-collapse-button,
+  .layout-mode-toggle,
+  .calendar-date-stepper,
+  .calendar-view-toggle,
+  .calendar-view-button.is-active,
+  .calendar-week-edit-toggle,
+  .calendar-sync-button,
+  .career-icon-button,
+  .career-delete-button,
+  .career-filter-pill,
+  .career-status-filter,
+  .career-status-control,
+  .career-posting-link,
+  .career-list-meta > span,
+  .today-focus-mini-item,
+  .study10-subject-tool,
+  .study10-icon-button,
+  .study10-today-button,
+  .study10-date-control,
+  .study10-timer-button,
+  .study10-add-button,
+  .study10-estimate-input,
+  .diary-calendar-toggle,
+  .diary-page-add,
+  .diary-page-flow-toggle,
+  .diary-tools,
+  .diary-tool-modes,
+  .diary-current-color-picker,
+  /* 입력칸: 원래 테두리가 보이던 것만. Today Focus 할 일 제목처럼 테두리 없이 글자만 보이는
+     인라인 입력칸까지 넣었더니 없던 알약 선이 생겨서("갑자기 각진/선이 왜 등장") 목록으로 좁혔다. */
+  .study10-goal-line input,
+  .study10-task-form :is(input, select),
+  .study10-note-panel textarea,
+  .career-field :is(input, select, textarea)
+):not(#gd-glass-hair) {
+  border-color: transparent !important;
+  box-shadow: inset 0 0 0 0.5px var(--gd-control-border, var(--gd-inner-border)) !important;
+}
+
+:is(html, body):is(
+  [data-theme="glass-light"], .theme-glass-light,
+  [data-theme="glass-dark"], .theme-glass-dark
+) :is(
+  .career-summary-card,
+  .career-board-column,
+  .career-board-card,
+  .today-focus-task,
+  .study10-summary-card,
+  .study10-timer,
+  .study10-panel,
+  .glass-panel.liquid-shell
+):not(#gd-glass-hair) {
+  border-color: transparent !important;
+  box-shadow: inset 0 0 0 0.5px var(--gd-inner-border) !important;
+}
+
+/* ── 목록 줄은 윤곽선 없음 ─────────────────────────────────────
+   Calendar 일정·Career 지원서·Memo·알림 줄은 상자가 아니라 "구분선으로 나뉜 목록 줄"이다.
+   모바일 안쪽 칸 공통 규칙(responsive/mobile-app-shell.css)이 이 줄들에도 --gd-widget-panel-shadow 를
+   거는데, 위에서 그 토큰을 0.5px 윤곽으로 바꾸자 목록 줄마다 각진 네모 테두리가 생겼다
+   ("갑자기 각진 게 왜 등장" 피드백). 줄에는 윤곽을 그리지 않는다. 줄 사이 구분선은 각 위젯 파일 그대로. */
+:is(html, body):is(
+  [data-theme="glass-light"], .theme-glass-light,
+  [data-theme="glass-dark"], .theme-glass-dark
+) .mobile-layout :is(
+  .calendar-event-item,
+  .career-list-item,
+  .memo-note-item,
+  .alert-item
+):not(#gd-glass-hair) {
+  box-shadow: none !important;
+}

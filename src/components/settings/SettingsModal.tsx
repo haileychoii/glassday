@@ -10,12 +10,12 @@
  * 연결:
  * - Parent/Open state: src/App.tsx
  * - Theme: src/constants/themes.ts + src/styles/themes/*.css
- * - Fonts: src/constants/fonts.ts + src/styles/fonts.css
+ * - Fonts: src/constants/fonts.ts + src/styles/foundation/fonts.css
  * - Scrollbar: src/constants/uiPreferences.ts
  * - Mobile tab labels: src/constants/uiPreferences.ts → mobile-navigation-label CSS
  * - Backup/Reset: src/utils/backup.ts
  * - Auth/Cloud: src/context/CloudSyncContext.tsx
- * - Style: src/styles/widgets/settings.css, overlays.css, theme overrides
+ * - Style: src/styles/app/settings-dialog.css, app/floating-windows.css, theme overrides
  *
  * Figma 구조:
  * - Floating Window, Draggable Title Bar, Scroll Body
@@ -27,6 +27,13 @@
  * - Theme/font/storage key와 Supabase schema는 이 UI의 visual 변경과 별도 contract다.
  * ============================================================
  */
+import {
+  clearCustomWallpaper,
+  getCustomWallpaper,
+  isWallpaperTheme,
+  setCustomWallpaper,
+  type WallpaperTheme,
+} from "../../lib/customWallpaper";
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 import { createPortal } from "react-dom";
@@ -70,6 +77,10 @@ import {
   type ThemeId,
 } from "../../constants/themes";
 import {
+  getSavedGlassStyle,
+  glassStyleOptions,
+  saveGlassStyle,
+  type GlassStyle,
   getSavedMobileTabLabelsVisibility,
   getSavedScrollbarVisibility,
   saveMobileTabLabelsVisibility,
@@ -83,6 +94,7 @@ import {
   resetGlassdaySection,
 } from "../../utils/backup";
 import { useCloudSync } from "../../context/CloudSyncContext";
+import { GlobalSyncIndicator } from "../sync/GlobalSyncIndicator";
 
 type SettingsModalProps = {
   /** App의 Settings button이 제어하는 open state. false면 portal을 만들지 않는다. */
@@ -115,6 +127,69 @@ const SETTINGS_TABS: {
 ];
 
 const SETTINGS_WINDOW_POSITION_STORAGE_KEY = "glassday.settingsWindow.position.v1";
+
+const WallpaperSetting = ({ theme }: { theme: WallpaperTheme }) => {
+  const [preview, setPreview] = useState<string | null>(() => getCustomWallpaper(theme));
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setPreview(getCustomWallpaper(theme));
+    setError(null);
+  }, [theme]);
+
+  return (
+    <div className="settings-toggle-row settings-wallpaper-row">
+      <div>
+        <strong>Background</strong>
+        <span>
+          {{ "glass-light": "Glass Light", "milky-frosted": "Milky Frosted", "glass-dark": "Glass Dark" }[theme]} 배경 이미지를 직접 고를 수 있어요.
+          {error ? ` ${error}` : ""}
+        </span>
+      </div>
+      <div className="settings-toggle-group" role="group">
+        {preview && (
+          <span
+            className="settings-wallpaper-thumb"
+            style={{ backgroundImage: `url("${preview}")` }}
+            aria-hidden="true"
+          />
+        )}
+        <label className="settings-toggle-button">
+          Choose image
+          <input
+            type="file"
+            accept="image/*"
+            hidden
+            onChange={async (event) => {
+              const file = event.target.files?.[0];
+              event.target.value = "";
+              if (!file) return;
+              try {
+                await setCustomWallpaper(theme, file);
+                setPreview(getCustomWallpaper(theme));
+                setError(null);
+              } catch {
+                setError("저장하지 못했어요(이미지가 너무 크거나 읽을 수 없음).");
+              }
+            }}
+          />
+        </label>
+        {preview && (
+          <button
+            type="button"
+            className="settings-toggle-button"
+            onClick={() => {
+              clearCustomWallpaper(theme);
+              setPreview(null);
+            }}
+          >
+            Default
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};
 
 const renderThemePreview = (themeId: ThemeId) => (
   <span
@@ -185,6 +260,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
   const [scrollbarsVisible, setScrollbarsVisible] = useState(() =>
     getSavedScrollbarVisibility()
   );
+  const [glassStyle, setGlassStyle] = useState<GlassStyle>(() => getSavedGlassStyle());
   const [mobileTabLabelsVisible, setMobileTabLabelsVisible] = useState(() =>
     getSavedMobileTabLabelsVisibility()
   );
@@ -236,6 +312,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
       setDefaultMemoFont(getSavedDefaultMemoFont());
       setScrollbarsVisible(getSavedScrollbarVisibility());
       setMobileTabLabelsVisible(getSavedMobileTabLabelsVisibility());
+      setGlassStyle(getSavedGlassStyle());
       setCustomFonts(getSavedCustomFonts());
     }, 0);
 
@@ -459,7 +536,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
 
   const handleResetLayout = () => {
     const ok = window.confirm(
-      "위젯 배치와 탭 레이아웃을 초기화할까? 메모/공부/저널 내용은 유지돼."
+      "Reset the widget layout and tabs? Memos, study and journal entries are kept."
     );
 
     if (!ok) return;
@@ -476,7 +553,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
   };
 
   const handleResetSection = (section: string, label: string) => {
-    const ok = window.confirm(`${label} 관련 저장 데이터를 초기화할까?`);
+    const ok = window.confirm(`Reset saved ${label} data?`);
 
     if (!ok) return;
 
@@ -491,7 +568,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
 
   const handleResetAll = () => {
     const ok = window.confirm(
-      "Glassday 전체 데이터를 초기화할까? 메모, 일정, 저널, 공부 기록까지 모두 삭제돼."
+      "Reset all Glassday data? Memos, events, journal and study records will all be deleted."
     );
 
     if (!ok) return;
@@ -705,8 +782,8 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
             </div>
 
             <div className="settings-font-helper">
-              `public/fonts`에 넣은 로컬 폰트와 메모 폰트 목록을 같이 묶어뒀고,
-              여기서 웹폰트 URL도 추가할 수 있어.
+              Local fonts in `public/fonts` and the memo font list are grouped here,
+              and you can add a web font URL too.
             </div>
 
             <div className="settings-webfont-grid">
@@ -807,6 +884,8 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
               <span>Display</span>
             </div>
 
+            {isWallpaperTheme(theme) && <WallpaperSetting theme={theme} />}
+
             <div className="settings-toggle-row">
               <div>
                 <strong>Scrollbars</strong>
@@ -842,6 +921,40 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
                 </button>
               </div>
             </div>
+
+            {/* Glass 재질 선택: Glass-light / Glass-dark 테마에서만 보인다.
+                값 저장·적용: constants/uiPreferences.ts (saveGlassStyle → <html data-glass-style>).
+                재질 값: styles/themes/glass-materials-frosted-clear-blur.css. 버튼 모양은 위 Scrollbars·아래 Mobile tab labels 와 같은 토글 묶음. */}
+            {(theme === "glass-light" || theme === "glass-dark") && (
+              <div className="settings-toggle-row">
+                <div>
+                  <strong>Glass style</strong>
+                  <span>
+                    {glassStyleOptions.find((option) => option.id === glassStyle)?.hint}
+                  </span>
+                </div>
+
+                <div className="settings-toggle-group" role="group" aria-label="Glass style">
+                  {glassStyleOptions.map((option) => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      onClick={() => {
+                        setGlassStyle(option.id);
+                        saveGlassStyle(option.id);
+                      }}
+                      className={cn(
+                        "settings-toggle-button",
+                        glassStyle === option.id && "is-active"
+                      )}
+                      aria-pressed={glassStyle === option.id}
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="settings-toggle-row">
               <div>
@@ -897,7 +1010,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
 
                 <div>
                   <strong>Export Backup</strong>
-                  <span>현재 Glassday 데이터를 JSON 파일로 저장</span>
+                  <span>Save current Glassday data as a JSON file</span>
                 </div>
               </button>
 
@@ -910,7 +1023,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
 
                 <div>
                   <strong>Import Backup</strong>
-                  <span>저장해둔 백업 파일 불러오기</span>
+                  <span>Load a saved backup file</span>
                 </div>
               </button>
 
@@ -942,7 +1055,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
 
                 <div>
                   <strong>Reset Layout</strong>
-                  <span>위젯 배치 / 탭 초기화</span>
+                  <span>Reset widget layout / tabs</span>
                 </div>
               </button>
 
@@ -955,7 +1068,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
 
                 <div>
                   <strong>Reset Memo</strong>
-                  <span>메모 데이터 초기화</span>
+                  <span>Reset memo data</span>
                 </div>
               </button>
 
@@ -968,7 +1081,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
 
                 <div>
                   <strong>Reset Study</strong>
-                  <span>공부 기록 초기화</span>
+                  <span>Reset study records</span>
                 </div>
               </button>
 
@@ -981,7 +1094,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
 
                 <div>
                   <strong>Reset Journal</strong>
-                  <span>저널 기록 초기화</span>
+                  <span>Reset journal entries</span>
                 </div>
               </button>
 
@@ -994,7 +1107,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
 
                 <div>
                   <strong>Reset Calendar</strong>
-                  <span>일정 데이터 초기화</span>
+                  <span>Reset calendar data</span>
                 </div>
               </button>
 
@@ -1007,7 +1120,7 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
 
                 <div>
                   <strong>Reset All</strong>
-                  <span>전체 데이터 삭제</span>
+                  <span>Delete all data</span>
                 </div>
               </button>
             </div>
@@ -1022,11 +1135,15 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
               <span>Sync</span>
             </div>
 
+            {/* 지금 저장 상태 칩 (Local / Syncing / Sync failed / Saved).
+                예전엔 화면 오른쪽 아래에 떠 있던 표시를 여기로 옮겼다 (GlobalSyncIndicator.tsx 머리 주석). */}
+            <GlobalSyncIndicator />
+
             <div className="settings-sync-box hidden">
-              <strong>Google Sync 준비 중</strong>
+              <strong>Google Sync coming later</strong>
               <p>
-                Calendar, Gmail, Drive 연동은 나중에 OAuth 붙이면서 연결하면 돼.
-                지금은 localStorage 기반 개인용 저장 구조야.
+                Calendar, Gmail and Drive sync will connect once OAuth is added.
+                For now, data is stored locally in this browser (localStorage).
               </p>
             </div>
           </section>

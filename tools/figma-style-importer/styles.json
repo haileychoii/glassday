@@ -47,7 +47,7 @@
           "opacity": 1
         }
       ],
-      "description": "Source references: CSS token --card; 0 0% 100%; :root; line 27; ../src/styles/base.css#L27 | CSS token --primary-foreground; 0 0% 100%; :is(html, body):is([data-theme=\"mac-core\"], .theme-mac-core); line 31; ../src/styles/themes/mac-core.css#L31 | CSS token --card; 0 0% 100%; :is(html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro); line 18; ../src/styles/themes/pink-diary.css#L18 | CSS token --input; 0 0% 100%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 81; ../src/styles/themes/pixel.css#L81 | CSS token --pixel-desktop-light; #ffffff; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .app-shell-surface; line 745; ../src/styles/themes/pixel.css#L745 | CSS token --w95-light; #ffffff; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .mobile-layout; line 1470; ../src/styles/themes/pixel.css#L1470 | CSS token --gd-widget-header-color; var(--w95-light); :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .mobile-layout; line 1472; ../src/styles/themes/pixel.css#L1472 | CSS token --w95-white; #fff; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2207; ../src/styles/themes/pixel.css#L2207 | CSS token --gd-widget-header-color; var(--w95-white); :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2216; ../src/styles/themes/pixel.css#L2216 | CSS token --destructive-foreground; 0 0% 100%; html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro; line 56; ../src/styles/themes/retro.css#L56 | CSS token --input; 0 0% 100%; html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro; line 59; ../src/styles/themes/retro.css#L59 | CSS token --retro-white; #ffffff; html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro; line 75; ../src/styles/themes/retro.css#L75 | CSS token --retro-white; #ffffff; :is(html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro); line 754; ../src/styles/themes/retro.css#L754 | CSS token --retro-field; #ffffff; :is(html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro); line 756; ../src/styles/themes/retro.css#L756 | CSS token --retro-raised-border; inset 1px 1px 0 #ffffff, inset -1px -1px 0 #d870a9; :is(html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro); line 760; ../src/styles/themes/retro.css#L760 | CSS token --retro-cream; #ffffff; :is(html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro); line 1009; ../src/styles/themes/retro.css#L1009 | CSS token --retro-raised-border; inset 1px 1px 0 #ffffff, inset -1px -1px 0 #8d8d8d; :is(html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro); line 1012; ../src/styles/themes/retro.css#L1012 | CSS token --card; 0 0% 100%; .diary-workspace.diary-local-light; line 1411; ../src/styles/widgets/diary-workspace.css#L1411"
+      "description": "Source references: CSS token --card; 0 0% 100%; :root; line 27; ../src/styles/base.css#L27 | CSS token --primary-foreground; 0 0% 100%; :is(html, body):is([data-theme=\"mac-core\"], .theme-mac-core); line 31; ../src/styles/themes/mac-core.css#L31 | CSS token --card; 0 0% 100%; :is(html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro); line 18; ../src/styles/themes/pink-diary.css#L18 | CSS token --input; 0 0% 100%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 81; ../src/styles/themes/pixel-desk.css#L81 | CSS token --pixel-desktop-light; #ffffff; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .app-shell-surface; line 745; ../src/styles/themes/pixel-desk.css#L745 | CSS token --w95-light; #ffffff; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .mobile-layout; line 1470; ../src/styles/themes/pixel-desk.css#L1470 | CSS token --gd-widget-header-color; var(--w95-light); :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .mobile-layout; line 1472; ../src/styles/themes/pixel-desk.css#L1472 | CSS token --w95-white; #fff; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2207; ../src/styles/themes/pixel-desk.css#L2207 | CSS token --gd-widget-header-color; var(--w95-white); :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2216; ../src/styles/themes/pixel-desk.css#L2216 | CSS token --destructive-foreground; 0 0% 100%; html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro; line 56; ../src/styles/themes/retro.css#L56 | CSS token --input; 0 0% 100%; html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro; line 59; ../src/styles/themes/retro.css#L59 | CSS token --retro-white; #ffffff; html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro; line 75; ../src/styles/themes/retro.css#L75 | CSS token --retro-white; #ffffff; :is(html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro); line 754; ../src/styles/themes/retro.css#L754 | CSS token --retro-field; #ffffff; :is(html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro); line 756; ../src/styles/themes/retro.css#L756 | CSS token --retro-raised-border; inset 1px 1px 0 #ffffff, inset -1px -1px 0 #d870a9; :is(html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro); line 760; ../src/styles/themes/retro.css#L760 | CSS token --retro-cream; #ffffff; :is(html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro); line 1009; ../src/styles/themes/retro.css#L1009 | CSS token --retro-raised-border; inset 1px 1px 0 #ffffff, inset -1px -1px 0 #8d8d8d; :is(html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro); line 1012; ../src/styles/themes/retro.css#L1012 | CSS token --card; 0 0% 100%; .diary-workspace.diary-local-light; line 1411; ../src/styles/widgets/diary-workspace.css#L1411"
     },
     {
       "name": "base/primary",
@@ -62,7 +62,7 @@
           "opacity": 1
         }
       ],
-      "description": "Source references: CSS token --primary; 337 68% 58%; :root; line 30; ../src/styles/base.css#L30 | CSS token --ring; 337 68% 58%; :root; line 38; ../src/styles/base.css#L38 | CSS token --primary; 337 68% 58%; html[data-theme=\"glass-light\"], body[data-theme=\"glass-light\"], html.theme-glass-light, body.theme-glass-light; line 55; ../src/styles/themes/glass-light.css#L55 | CSS token --primary; 337 68% 58%; :is(html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro); line 21; ../src/styles/themes/pink-diary.css#L21 | CSS token --ring; 337 68% 58%; :is(html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro); line 24; ../src/styles/themes/pink-diary.css#L24 | CSS token --primary; 337 68% 58%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 72; ../src/styles/themes/pixel.css#L72 | CSS token --accent; 337 68% 58%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 78; ../src/styles/themes/pixel.css#L78 | CSS token --ring; 337 68% 58%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 82; ../src/styles/themes/pixel.css#L82 | CSS token --primary; 337 68% 58%; html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro; line 43; ../src/styles/themes/retro.css#L43 | CSS token --ring; 337 68% 58%; html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro; line 60; ../src/styles/themes/retro.css#L60"
+      "description": "Source references: CSS token --primary; 337 68% 58%; :root; line 30; ../src/styles/base.css#L30 | CSS token --ring; 337 68% 58%; :root; line 38; ../src/styles/base.css#L38 | CSS token --primary; 337 68% 58%; html[data-theme=\"glass-light\"], body[data-theme=\"glass-light\"], html.theme-glass-light, body.theme-glass-light; line 55; ../src/styles/themes/glass-light.css#L55 | CSS token --primary; 337 68% 58%; :is(html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro); line 21; ../src/styles/themes/pink-diary.css#L21 | CSS token --ring; 337 68% 58%; :is(html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro); line 24; ../src/styles/themes/pink-diary.css#L24 | CSS token --primary; 337 68% 58%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 72; ../src/styles/themes/pixel-desk.css#L72 | CSS token --accent; 337 68% 58%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 78; ../src/styles/themes/pixel-desk.css#L78 | CSS token --ring; 337 68% 58%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 82; ../src/styles/themes/pixel-desk.css#L82 | CSS token --primary; 337 68% 58%; html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro; line 43; ../src/styles/themes/retro.css#L43 | CSS token --ring; 337 68% 58%; html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro; line 60; ../src/styles/themes/retro.css#L60"
     },
     {
       "name": "base/primary-foreground",
@@ -77,7 +77,7 @@
           "opacity": 1
         }
       ],
-      "description": "Source references: CSS token --primary-foreground; 330 35% 12%; :root; line 31; ../src/styles/base.css#L31 | CSS token --primary-foreground; 330 35% 12%; :is(html, body):is([data-theme=\"glass-dark\"], .theme-glass-dark); line 18; ../src/styles/themes/glass-dark.css#L18 | CSS token --primary-foreground; 330 35% 12%; html[data-theme=\"glass-light\"], body[data-theme=\"glass-light\"], html.theme-glass-light, body.theme-glass-light; line 56; ../src/styles/themes/glass-light.css#L56 | CSS token --primary-foreground; 330 35% 12%; :is(html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro); line 22; ../src/styles/themes/pink-diary.css#L22 | CSS token --primary-foreground; 330 35% 12%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 73; ../src/styles/themes/pixel.css#L73 | CSS token --accent-foreground; 330 35% 12%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 79; ../src/styles/themes/pixel.css#L79 | CSS token --primary-foreground; 330 35% 12%; html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro; line 44; ../src/styles/themes/retro.css#L44 | CSS token --accent-foreground; 330 35% 12%; html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro; line 53; ../src/styles/themes/retro.css#L53"
+      "description": "Source references: CSS token --primary-foreground; 330 35% 12%; :root; line 31; ../src/styles/base.css#L31 | CSS token --primary-foreground; 330 35% 12%; :is(html, body):is([data-theme=\"glass-dark\"], .theme-glass-dark); line 18; ../src/styles/themes/glass-dark.css#L18 | CSS token --primary-foreground; 330 35% 12%; html[data-theme=\"glass-light\"], body[data-theme=\"glass-light\"], html.theme-glass-light, body.theme-glass-light; line 56; ../src/styles/themes/glass-light.css#L56 | CSS token --primary-foreground; 330 35% 12%; :is(html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro); line 22; ../src/styles/themes/pink-diary.css#L22 | CSS token --primary-foreground; 330 35% 12%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 73; ../src/styles/themes/pixel-desk.css#L73 | CSS token --accent-foreground; 330 35% 12%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 79; ../src/styles/themes/pixel-desk.css#L79 | CSS token --primary-foreground; 330 35% 12%; html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro; line 44; ../src/styles/themes/retro.css#L44 | CSS token --accent-foreground; 330 35% 12%; html[data-theme=\"retro\"], body[data-theme=\"retro\"], html.theme-retro, body.theme-retro; line 53; ../src/styles/themes/retro.css#L53"
     },
     {
       "name": "base/muted",
@@ -2441,7 +2441,7 @@
           "opacity": 1
         }
       ],
-      "description": "Source references: CSS token --background; 174 100% 25%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 66; ../src/styles/themes/pixel.css#L66"
+      "description": "Source references: CSS token --background; 174 100% 25%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 66; ../src/styles/themes/pixel-desk.css#L66"
     },
     {
       "name": "pixel/card-foreground",
@@ -2456,7 +2456,7 @@
           "opacity": 1
         }
       ],
-      "description": "Source references: CSS token --foreground; 0 0% 0%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 67; ../src/styles/themes/pixel.css#L67 | CSS token --card-foreground; 0 0% 0%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 69; ../src/styles/themes/pixel.css#L69 | CSS token --popover-foreground; 0 0% 0%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 71; ../src/styles/themes/pixel.css#L71 | CSS token --secondary-foreground; 0 0% 0%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 75; ../src/styles/themes/pixel.css#L75 | CSS token --pixel-desktop-text; #000000; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .app-shell-surface; line 748; ../src/styles/themes/pixel.css#L748 | CSS token --w95-text; #000000; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .mobile-layout; line 1475; ../src/styles/themes/pixel.css#L1475 | CSS token --w95-black; #000; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2208; ../src/styles/themes/pixel.css#L2208"
+      "description": "Source references: CSS token --foreground; 0 0% 0%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 67; ../src/styles/themes/pixel-desk.css#L67 | CSS token --card-foreground; 0 0% 0%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 69; ../src/styles/themes/pixel-desk.css#L69 | CSS token --popover-foreground; 0 0% 0%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 71; ../src/styles/themes/pixel-desk.css#L71 | CSS token --secondary-foreground; 0 0% 0%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 75; ../src/styles/themes/pixel-desk.css#L75 | CSS token --pixel-desktop-text; #000000; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .app-shell-surface; line 748; ../src/styles/themes/pixel-desk.css#L748 | CSS token --w95-text; #000000; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .mobile-layout; line 1475; ../src/styles/themes/pixel-desk.css#L1475 | CSS token --w95-black; #000; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2208; ../src/styles/themes/pixel-desk.css#L2208"
     },
     {
       "name": "pixel/card",
@@ -2471,7 +2471,7 @@
           "opacity": 1
         }
       ],
-      "description": "Source references: CSS token --card; 0 0% 78%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 68; ../src/styles/themes/pixel.css#L68 | CSS token --popover; 0 0% 78%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 70; ../src/styles/themes/pixel.css#L70 | CSS token --secondary; 0 0% 78%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 74; ../src/styles/themes/pixel.css#L74"
+      "description": "Source references: CSS token --card; 0 0% 78%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 68; ../src/styles/themes/pixel-desk.css#L68 | CSS token --popover; 0 0% 78%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 70; ../src/styles/themes/pixel-desk.css#L70 | CSS token --secondary; 0 0% 78%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 74; ../src/styles/themes/pixel-desk.css#L74"
     },
     {
       "name": "pixel/muted",
@@ -2486,7 +2486,7 @@
           "opacity": 1
         }
       ],
-      "description": "Source references: CSS token --muted; 0 0% 70%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 76; ../src/styles/themes/pixel.css#L76"
+      "description": "Source references: CSS token --muted; 0 0% 70%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 76; ../src/styles/themes/pixel-desk.css#L76"
     },
     {
       "name": "pixel/muted-foreground",
@@ -2501,7 +2501,7 @@
           "opacity": 1
         }
       ],
-      "description": "Source references: CSS token --muted-foreground; 0 0% 24%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 77; ../src/styles/themes/pixel.css#L77"
+      "description": "Source references: CSS token --muted-foreground; 0 0% 24%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 77; ../src/styles/themes/pixel-desk.css#L77"
     },
     {
       "name": "pixel/border",
@@ -2516,7 +2516,7 @@
           "opacity": 1
         }
       ],
-      "description": "Source references: CSS token --border; 0 0% 54%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 80; ../src/styles/themes/pixel.css#L80"
+      "description": "Source references: CSS token --border; 0 0% 54%; :where(:is(html, body):is([data-theme=\"pixel-desk\"], .theme-pixel-desk, .pixel-desk, .theme-pixel)); line 80; ../src/styles/themes/pixel-desk.css#L80"
     },
     {
       "name": "pixel/pixel-desktop-bg",
@@ -2531,7 +2531,7 @@
           "opacity": 1
         }
       ],
-      "description": "Source references: CSS token --pixel-desktop-bg; #c3c3c3; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .app-shell-surface; line 742; ../src/styles/themes/pixel.css#L742 | CSS token --w95-bg; #c3c3c3; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .mobile-layout; line 1467; ../src/styles/themes/pixel.css#L1467 | CSS token --w95-face; #c3c3c3; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2205; ../src/styles/themes/pixel.css#L2205"
+      "description": "Source references: CSS token --pixel-desktop-bg; #c3c3c3; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .app-shell-surface; line 742; ../src/styles/themes/pixel-desk.css#L742 | CSS token --w95-bg; #c3c3c3; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .mobile-layout; line 1467; ../src/styles/themes/pixel-desk.css#L1467 | CSS token --w95-face; #c3c3c3; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2205; ../src/styles/themes/pixel-desk.css#L2205"
     },
     {
       "name": "pixel/pixel-desktop-panel",
@@ -2546,7 +2546,7 @@
           "opacity": 1
         }
       ],
-      "description": "Source references: CSS token --pixel-desktop-panel; #dedede; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .app-shell-surface; line 743; ../src/styles/themes/pixel.css#L743 | CSS token --w95-panel; #dedede; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .mobile-layout; line 1468; ../src/styles/themes/pixel.css#L1468 | CSS token --w95-face-light; #dedede; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2206; ../src/styles/themes/pixel.css#L2206 | CSS token --w95-inner-face; #dedede; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2212; ../src/styles/themes/pixel.css#L2212"
+      "description": "Source references: CSS token --pixel-desktop-panel; #dedede; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .app-shell-surface; line 743; ../src/styles/themes/pixel-desk.css#L743 | CSS token --w95-panel; #dedede; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .mobile-layout; line 1468; ../src/styles/themes/pixel-desk.css#L1468 | CSS token --w95-face-light; #dedede; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2206; ../src/styles/themes/pixel-desk.css#L2206 | CSS token --w95-inner-face; #dedede; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2212; ../src/styles/themes/pixel-desk.css#L2212"
     },
     {
       "name": "pixel/gd-widget-header-bg",
@@ -2561,7 +2561,7 @@
           "opacity": 1
         }
       ],
-      "description": "Source references: CSS token --pixel-desktop-title; #0f0086; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .app-shell-surface; line 744; ../src/styles/themes/pixel.css#L744 | CSS token --w95-title; #0f0086; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .mobile-layout; line 1469; ../src/styles/themes/pixel.css#L1469 | CSS token --gd-widget-header-bg; var(--w95-title); :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .mobile-layout; line 1471; ../src/styles/themes/pixel.css#L1471 | CSS token --w95-status-accent; var(--w95-title); & .alert-center-item.tone-info; line 1756; ../src/styles/themes/pixel.css#L1756 | CSS token --w95-navy; #0f0086; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2210; ../src/styles/themes/pixel.css#L2210 | CSS token --gd-widget-header-bg; var(--w95-navy); :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2215; ../src/styles/themes/pixel.css#L2215"
+      "description": "Source references: CSS token --pixel-desktop-title; #0f0086; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .app-shell-surface; line 744; ../src/styles/themes/pixel-desk.css#L744 | CSS token --w95-title; #0f0086; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .mobile-layout; line 1469; ../src/styles/themes/pixel-desk.css#L1469 | CSS token --gd-widget-header-bg; var(--w95-title); :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .mobile-layout; line 1471; ../src/styles/themes/pixel-desk.css#L1471 | CSS token --w95-status-accent; var(--w95-title); & .alert-center-item.tone-info; line 1756; ../src/styles/themes/pixel-desk.css#L1756 | CSS token --w95-navy; #0f0086; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2210; ../src/styles/themes/pixel-desk.css#L2210 | CSS token --gd-widget-header-bg; var(--w95-navy); :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2215; ../src/styles/themes/pixel-desk.css#L2215"
     },
     {
       "name": "pixel/pixel-desktop-dark",
@@ -2576,7 +2576,7 @@
           "opacity": 1
         }
       ],
-      "description": "Source references: CSS token --pixel-desktop-dark; #404040; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .app-shell-surface; line 747; ../src/styles/themes/pixel.css#L747 | CSS token --w95-dark; #404040; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .mobile-layout; line 1474; ../src/styles/themes/pixel.css#L1474"
+      "description": "Source references: CSS token --pixel-desktop-dark; #404040; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .app-shell-surface; line 747; ../src/styles/themes/pixel-desk.css#L747 | CSS token --w95-dark; #404040; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ) .mobile-layout; line 1474; ../src/styles/themes/pixel-desk.css#L1474"
     },
     {
       "name": "pixel/w95-status-accent",
@@ -2591,7 +2591,7 @@
           "opacity": 1
         }
       ],
-      "description": "Source references: CSS token --w95-status-accent; #ad3030; & .alert-center-item.tone-danger; line 1748; ../src/styles/themes/pixel.css#L1748"
+      "description": "Source references: CSS token --w95-status-accent; #ad3030; & .alert-center-item.tone-danger; line 1748; ../src/styles/themes/pixel-desk.css#L1748"
     },
     {
       "name": "pixel/w95-status-accent/variant-e661b5",
@@ -2606,7 +2606,7 @@
           "opacity": 1
         }
       ],
-      "description": "Source references: CSS token --w95-status-accent; #916700; & .alert-center-item.tone-warning; line 1752; ../src/styles/themes/pixel.css#L1752"
+      "description": "Source references: CSS token --w95-status-accent; #916700; & .alert-center-item.tone-warning; line 1752; ../src/styles/themes/pixel-desk.css#L1752"
     },
     {
       "name": "pixel/w95-status-accent/variant-2d56b3",
@@ -2621,7 +2621,7 @@
           "opacity": 1
         }
       ],
-      "description": "Source references: CSS token --w95-status-accent; #176b49; & .alert-center-item.tone-success; line 1760; ../src/styles/themes/pixel.css#L1760"
+      "description": "Source references: CSS token --w95-status-accent; #176b49; & .alert-center-item.tone-success; line 1760; ../src/styles/themes/pixel-desk.css#L1760"
     },
     {
       "name": "pixel/w95-gray",
@@ -2636,7 +2636,7 @@
           "opacity": 1
         }
       ],
-      "description": "Source references: CSS token --w95-gray; #808080; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2209; ../src/styles/themes/pixel.css#L2209 | CSS token --w95-inner-line; #808080; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2213; ../src/styles/themes/pixel.css#L2213"
+      "description": "Source references: CSS token --w95-gray; #808080; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2209; ../src/styles/themes/pixel-desk.css#L2209 | CSS token --w95-inner-line; #808080; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2213; ../src/styles/themes/pixel-desk.css#L2213"
     },
     {
       "name": "pixel/w95-teal",
@@ -2651,7 +2651,7 @@
           "opacity": 1
         }
       ],
-      "description": "Source references: CSS token --w95-teal; #008080; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2211; ../src/styles/themes/pixel.css#L2211"
+      "description": "Source references: CSS token --w95-teal; #008080; :is( html[data-theme=\"pixel-desk\"], body[data-theme=\"pixel-desk\"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel ); line 2211; ../src/styles/themes/pixel-desk.css#L2211"
     },
     {
       "name": "pink-diary/gd-app-bg",
@@ -5001,7 +5001,7 @@
           "blendMode": "NORMAL"
         }
       ],
-      "description": "themes/pixel.css --w95-shadow-raised; square Windows bevel"
+      "description": "themes/pixel-desk.css --w95-shadow-raised; square Windows bevel"
     },
     {
       "name": "pixel-desk/surface-pressed",
@@ -5075,7 +5075,7 @@
           "blendMode": "NORMAL"
         }
       ],
-      "description": "pixel.css --w95-shadow-pressed; pressed surface"
+      "description": "pixel-desk.css --w95-shadow-pressed; pressed surface"
     },
     {
       "name": "pink-diary/legacy/raised-bevel",

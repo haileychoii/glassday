@@ -6,7 +6,7 @@
  * 화면 연결:
  * - Settings: src/components/settings/SettingsModal.tsx
  * - Memo editor: src/components/widgets/MemoWidget.tsx
- * - Font faces: src/styles/fonts.css 및 public/fonts
+ * - Font faces: src/styles/foundation/fonts.css 및 public/fonts
  *
  * 저장:
  * - APP_FONT_STORAGE_KEY는 Dashboard interface 전체의 font 선택이다.

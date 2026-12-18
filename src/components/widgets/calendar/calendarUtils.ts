@@ -29,6 +29,24 @@ export const addDays = (value: string, amount: number) => {
   return toLocalDateInput(date);
 };
 
+/**
+ * Month/Week 그리드용 날짜 파서. MonthCalendar.tsx와 WeekTimeline.tsx가
+ * 똑같은 코드를 각자 갖고 있던 것을 여기 하나로 모았다.
+ * 위의 parseDate와 달리 "YYYY-MM"처럼 월/일이 빠진 값도 1로 채워서
+ * Invalid Date 대신 그 달 1일을 돌려준다(두 컴포넌트의 기존 동작 그대로).
+ */
+export const parseDateParts = (dateString: string) => {
+  const [year, month, day] = dateString.split("-").map(Number);
+  return new Date(year, (month ?? 1) - 1, day ?? 1);
+};
+
+/** parseDateParts 기준으로 날짜를 amount일 이동한 "YYYY-MM-DD". Month/Week 그리드가 쓴다. */
+export const shiftDateParts = (dateString: string, amount: number) => {
+  const date = parseDateParts(dateString);
+  date.setDate(date.getDate() + amount);
+  return toLocalDateInput(date);
+};
+
 export const addMonths = (value: string, amount: number) => {
   const date = parseDate(value);
   date.setMonth(date.getMonth() + amount);
@@ -81,16 +99,6 @@ export const getMonthDates = (value: string) => {
   };
 };
 
-export const chunkWeeks = (dates: string[]) => {
-  const weeks: string[][] = [];
-
-  for (let i = 0; i < dates.length; i += 7) {
-    weeks.push(dates.slice(i, i + 7));
-  }
-
-  return weeks;
-};
-
 export const eventTouchesDate = (event: CalendarEvent, date: string) => {
   return event.startDate <= date && event.endDate >= date;
 };
@@ -112,28 +120,78 @@ export const sortEvents = (events: CalendarEvent[]) => {
   });
 };
 
+/* ------------------------------------------------------------
+   Event time / range labels (shared by every calendar surface)
+   ------------------------------------------------------------
+   이 블록의 함수들은 "일정 시간이 화면에 어떻게 적히는가"를 한곳에서 정한다.
+   예전에는 Day 목록, Week 목록, Today Focus 위젯이 각자 문자열을 만들어서
+   - Day/Week 카드: "2026-11-24 09:00 → 2026-12-13 10:00" (너무 길다)
+   - Today Focus  : "09:00–23:59" (여러 날 일정이 매일 9시~자정처럼 보였다)
+   처럼 서로 다르고 틀린 표시가 나왔다.
+
+   사용처:
+   - src/components/widgets/CalendarWidget.tsx      (Day / Week 목록 카드)
+   - src/components/widgets/TodayFocusWidget.tsx    (홈 Calendar 미니 목록)
+   - src/components/widgets/calendar/MonthCalendar.tsx (hover/tap 미리보기)
+   앱 언어는 영어로 통일하므로 월 이름도 영어 약어(Dec)를 쓴다. */
+
+const MONTH_SHORT_LABELS = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+
+/** "2026-12-13" → "Dec 13". 올해가 아니면 "Dec 13, 2027"처럼 연도를 붙인다. */
+export const formatShortDate = (value: string, now = new Date()) => {
+  const parsed = parseDate(value);
+  const label = `${MONTH_SHORT_LABELS[parsed.getMonth()]} ${parsed.getDate()}`;
+
+  return parsed.getFullYear() === now.getFullYear()
+    ? label
+    : `${label}, ${parsed.getFullYear()}`;
+};
+
+/** 시작일과 종료일이 다른 "여러 날 일정"인지. Month 막대/Week 묶음 판단에도 쓴다. */
+export const isMultiDayEvent = (event: CalendarEvent) =>
+  event.startDate !== event.endDate;
+
+/**
+ * 일정 전체 기간 라벨.
+ * - 하루 일정 : "09:00–10:00"
+ * - 여러 날   : "Nov 24 09:00 → Dec 13 10:00" (ISO 날짜 대신 짧은 영어 날짜)
+ * Day 목록 카드 아래 줄, Month 미리보기 등 "기간 전체"를 보여줄 곳에서 쓴다.
+ */
 export const formatEventTime = (event: CalendarEvent) => {
-  if (event.startDate === event.endDate) {
+  if (!isMultiDayEvent(event)) {
     return `${event.startTime}–${event.endTime}`;
   }
 
-  return `${event.startDate} ${event.startTime} → ${event.endDate} ${event.endTime}`;
+  return `${formatShortDate(event.startDate)} ${event.startTime} → ${formatShortDate(
+    event.endDate
+  )} ${event.endTime}`;
 };
 
-export const getWeekdayLabel = (date: string) => {
-  const labels = ["일", "월", "화", "수", "목", "금", "토"];
-  return labels[parseDate(date).getDay()];
-};
+/**
+ * "특정 날짜(viewDate)에서 이 일정이 어떤 상태인지" 라벨.
+ * 여러 날 일정을 하루 단위 목록(Today Focus, Week의 날짜별 묶음)에 넣을 때 쓴다.
+ * - 하루 일정           : "09:00–10:00"
+ * - 시작일              : "Starts 09:00 · until Dec 13"
+ * - 종료일(마감일)      : "Ends today 10:00"
+ * - 중간 날짜           : "Until Dec 13 10:00"
+ */
+export const formatEventTimeForDate = (event: CalendarEvent, viewDate: string) => {
+  if (!isMultiDayEvent(event)) {
+    return `${event.startTime}–${event.endTime}`;
+  }
 
-export const getShortDateLabel = (date: string) => {
-  const parsed = parseDate(date);
-  return `${parsed.getMonth() + 1}/${parsed.getDate()}`;
-};
+  if (viewDate === event.startDate) {
+    return `Starts ${event.startTime} · until ${formatShortDate(event.endDate)}`;
+  }
 
-export const getMinutesFromTime = (time: string) => {
-  const [hour = "0", minute = "0"] = time.split(":");
+  if (viewDate === event.endDate) {
+    return `Ends today ${event.endTime}`;
+  }
 
-  return Number(hour) * 60 + Number(minute);
+  return `Until ${formatShortDate(event.endDate)} ${event.endTime}`;
 };
 
 export const clamp = (value: number, min: number, max: number) => {

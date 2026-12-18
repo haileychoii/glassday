@@ -1,0 +1,458 @@
+/* ============================================================
+   GLASSDAY — SHARED WIDGET SYSTEM
+
+   Runtime owners / 실행 주체:
+   - Web desktop: App.tsx -> AppShell.tsx -> DashboardGrid.tsx
+   - Tauri desktop: the same AppShell/DashboardGrid tree with `isTauri()` mode
+   - Mobile web: App.tsx -> MobileLayout.tsx -> MobileDashboard.tsx
+
+   Component owners / 컴포넌트 연결:
+   - GlassCard.tsx owns the shared header/body DOM contract.
+   - WidgetSlot.tsx moves the persistent widget host between layouts.
+   - widgetHostContext.ts keeps a widget mounted while its slot changes.
+   - Each `src/styles/widgets/*.css` file owns inner content only: the layouts
+     rendered inside `.widget-frame__body` (cards, lists, charts, controls).
+   - This file owns ordinary desktop frame geometry: direct header/body
+     children, title, subtitle, icon slot, header gap, and body start.
+   - To change shared desktop spacing, edit semantic values in
+     foundation/layout-tokens.css. The selectors below connect those values to the DOM.
+
+   Theme contract / 테마 계약:
+   - themes/*.css own semantic color/material tokens; this shared frame rule
+     applies those values to every widget root.
+   - They must not redefine widget root margin, header/body padding, header
+     height, icon slot, or title/subtitle size. The final rules in this file
+     normalize those properties after every theme layer has loaded.
+   - Pixel, Retro, and Pink Diary keep their square/rounded shapes, colors,
+     borders, shadows, and materials. Their frame geometry still uses the same
+     spacing tokens as every other desktop theme.
+   - Mobile has a separate hierarchy; edit mobile*.css for phone-only changes.
+   - Widget styles own only the content inside the shared body. There are no
+     per-widget desktop frame density exceptions.
+   ============================================================ */
+
+/* ============================================================
+   Narrow-grid safety
+
+   Narrow cards need width safety, but that is part of the shared frame
+   contract, not a separate responsive stylesheet.
+   ============================================================ */
+
+@media (min-width: 768px) {
+  .glass-card.widget-frame > .widget-frame__header,
+  .glass-card.widget-frame > .widget-frame__body,
+  .glass-card.widget-frame .widget-frame__title-group,
+  .glass-card.widget-frame .widget-frame__actions {
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .glass-card.widget-frame .widget-frame__actions {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .glass-card.widget-frame .widget-frame__actions > *,
+  .glass-card.widget-frame :where(input, select, textarea) {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* ============================================================
+   Final desktop Widget Frame contract
+
+   These selectors run after every theme and widget stylesheet (see the final
+   imports in index.css). The theme root is part of selector weight so older
+   theme rules cannot silently reinstate different frame dimensions.
+
+   Target map:
+   - `.dashboard-grid-item > .glass-card/.career-widget`: one widget root.
+   - direct `__header` / `__body`: the shared title row and content viewport.
+   - title/subtitle/icon slots: shared typography and alignment inside header.
+   - DashboardGrid.tsx owns the gap between root cards; root margin is always 0.
+   - Theme CSS still owns the root/header/body colors, borders, shadows, and
+     corner shape. Widget CSS still owns layout inside the body.
+   ============================================================ */
+/* This frame contract applies to the desktop shell at every supported window
+   width. Portrait phone UI has no dashboard-grid-item and uses widget-frame/widget-size-mobile.css. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
+    > :is(.glass-card, .widget-frame, .career-widget) {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: var(--gd-widget-frame-bg, var(--gd-surface-bg)) !important;
+    /* Theme surface tokens dress every shared frame uniformly. Hard themes
+       keep their own stronger raised/recessed border recipe. */
+    border-color: var(--gd-surface-border);
+    box-shadow: var(--gd-surface-shadow);
+    backdrop-filter: var(--gd-surface-filter);
+    -webkit-backdrop-filter: var(--gd-surface-filter);
+  }
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
+    > .glass-card.widget-frame {
+    position: relative !important;
+    display: grid !important;
+    grid-template-rows: minmax(calc(var(--gd-widget-header-icon-size) + var(--gd-widget-header-pad-top) + var(--gd-widget-header-pad-bottom)), auto)
+      minmax(0, 1fr) !important;
+  }
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
+    > :is(.glass-card, .widget-frame, .career-widget)
+    > :where(.glass-card-header, .widget-card-header, .widget-frame__header) {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: calc(var(--gd-widget-header-icon-size) + var(--gd-widget-header-pad-top) + var(--gd-widget-header-pad-bottom)) !important;
+    max-height: none !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    padding: var(--gd-widget-header-pad-top) var(--gd-widget-pad-x)
+      var(--gd-widget-header-pad-bottom) !important;
+    gap: var(--gd-widget-header-gap) !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    text-align: left !important;
+    position: relative !important;
+    z-index: 2 !important;
+    isolation: isolate !important;
+  }
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
+    > :is(.glass-card, .widget-frame, .career-widget)
+    > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
+    > :where(.glass-card-title-group, .widget-card-title-group, .widget-frame__title-group) {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    min-height: var(--gd-widget-header-icon-size) !important;
+    display: flex !important;
+    flex: 1 1 auto !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: var(--gd-widget-title-group-gap) !important;
+    margin: 0 auto 0 0 !important;
+    text-align: left !important;
+  }
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
+    > :is(.glass-card, .widget-frame, .career-widget)
+    > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
+    :where(.glass-card-copy, .widget-card-copy, .widget-frame__copy) {
+    min-width: 0 !important;
+    min-height: var(--gd-widget-header-icon-size) !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: var(--gd-widget-copy-gap) !important;
+    justify-content: center !important;
+    text-align: left !important;
+  }
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
+    > :is(.glass-card, .widget-frame, .career-widget)
+    > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
+    :where(.glass-card-icon, .widget-card-icon, .widget-frame__icon) {
+    box-sizing: border-box !important;
+    width: var(--gd-widget-header-icon-size) !important;
+    min-width: var(--gd-widget-header-icon-size) !important;
+    height: var(--gd-widget-header-icon-size) !important;
+    min-height: var(--gd-widget-header-icon-size) !important;
+    flex: 0 0 var(--gd-widget-header-icon-size) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
+    > :is(.glass-card, .widget-frame, .career-widget)
+    > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
+    :where(.glass-card-title, .widget-card-title, .widget-frame__title) {
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    font-size: var(--gd-widget-title-size) !important;
+    line-height: var(--gd-widget-title-line-height) !important;
+    font-weight: var(--gd-widget-title-weight) !important;
+    letter-spacing: var(--gd-widget-title-tracking) !important;
+    width: 100% !important;
+    text-align: left !important;
+  }
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
+    > :is(.glass-card, .widget-frame, .career-widget)
+    > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
+    :where(.glass-card-subtitle, .widget-card-subtitle, .widget-frame__subtitle) {
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    font-size: var(--gd-widget-subtitle-size) !important;
+    line-height: var(--gd-widget-subtitle-line-height) !important;
+    font-weight: var(--gd-widget-subtitle-weight) !important;
+    letter-spacing: var(--gd-widget-subtitle-tracking) !important;
+    display: block !important;
+    width: 100% !important;
+    text-align: left !important;
+  }
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
+    > :is(.glass-card, .widget-frame, .career-widget)
+    > :where(.glass-card-body, .widget-card-body, .widget-frame__body, .career-widget__body) {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: var(--gd-widget-content-gap-top) var(--gd-widget-pad-x)
+      var(--gd-widget-pad-y) !important;
+  }
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
+    > :is(.glass-card, .widget-frame, .career-widget)
+    > :where(.glass-card-actions, .widget-frame__actions) {
+    min-width: 0 !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+  }
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+    :is(.dashboard-grid-item > .widget-instance-root, .dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
+    > :is(.glass-card, .widget-frame, .career-widget)
+    > :where(.glass-card-header, .widget-card-header, .widget-frame__header)
+    :where(.glass-icon-box, .glass-card-icon, .widget-card-icon, .widget-frame__icon) svg {
+    width: clamp(14px, 0.75vw, 16px) !important;
+    height: clamp(14px, 0.75vw, 16px) !important;
+    /* 굵은 선 아이콘의 바깥쪽이 svg 칸 경계에서 잘리지 않게 (모바일 widget-size-mobile.css 와 같은 이유). */
+    overflow: visible !important;
+    /* 모서리 둥글림이 svg 에 붙으면(공통 둥근 모서리 규칙 등) 그림이 작은 원 모양으로 깎인다. 아이콘 그림 자체는 모서리를 두지 않는다. */
+    border-radius: 0 !important;
+    clip-path: none !important;
+  }
+
+/* GlassCard.tsx renders the action rail. Memo, Calendar and Money use the
+   optional action-group wrapper. Journal's date field keeps its own width.
+   Figma: Widget/Frame → Actions, horizontal Auto Layout, fixed square buttons.
+   버튼 수는 위젯이 결정합니다. 공통 레일이 버튼 한 변과 사이 간격을
+   결정하므로 아이콘이 Plus에서 Check로 바뀌어도 크기는 바뀌지 않습니다. */
+html body .widget-frame > .widget-frame__header .widget-frame__actions,
+.widget-frame__action-group {
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: var(--gd-widget-action-gap) !important;
+}
+
+.widget-frame__action-group {
+  display: flex;
+}
+
+html body .glass-card.widget-frame > .widget-frame__header
+  .widget-frame__actions button {
+  box-sizing: border-box !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  flex: 0 0 var(--gd-widget-action-size) !important;
+  width: var(--gd-widget-action-size) !important;
+  min-width: var(--gd-widget-action-size) !important;
+  max-width: var(--gd-widget-action-size) !important;
+  height: var(--gd-widget-action-size) !important;
+  min-height: var(--gd-widget-action-size) !important;
+  max-height: var(--gd-widget-action-size) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1;
+}
+
+html body .glass-card.widget-frame > .widget-frame__header
+  .widget-frame__actions button > svg {
+  width: var(--gd-widget-action-glyph) !important;
+  height: var(--gd-widget-action-glyph) !important;
+}
+
+/* The in-app Journal utility window owns its titlebar. Keep the widget's
+   date controls in the window action rail without repeating the title. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .calendar-full-view-layer, .money-full-view-layer)
+  > .daily-journal-widget--floating > .widget-frame__header {
+  display: none !important;
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .floating-window .daily-journal-widget--floating > .widget-frame__header {
+  display: none !important;
+}
+
+
+/* ============================================================
+   Per-widget size exceptions / 위젯별 크기 예외
+   ------------------------------------------------------------
+   EN: Theme and widget CSS must not set a widget's size or spacing.
+       The few unavoidable per-widget cases live here, at the bottom of
+       the widget size file, so there is still only one owner. Most of
+       them only make a widget's root element fill the frame it is given.
+   KO: 테마·위젯 CSS 는 위젯 크기·여백을 정하지 않는다. 어쩔 수 없는
+       위젯별 예외만 이 파일 맨 아래에 모은다(담당 파일은 하나).
+       대부분은 위젯 루트가 받은 칸을 꽉 채우게 하는 규칙이다.
+   ============================================================ */
+
+/* from widgets/calendar.css */
+.calendar-widget-frame {
+  height: 100%;
+  min-height: 0;
+}
+
+/* from widgets/calendar.css */
+.calendar-widget-frame {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding-top: 0 !important;
+  gap: var(--gd-sp-2) !important;
+}
+
+/* from widgets/calendar.css */
+.calendar-widget-frame:has(.calendar-view-body.is-month-view) {
+  gap: var(--gd-sp-2) !important;
+}
+
+/* from widgets/calendar.css */
+.calendar-full-view-layer > .calendar-widget-card {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+/* from widgets/calendar.css */
+.calendar-full-view-layer .calendar-widget-frame {
+  height: 100%;
+  min-height: 0;
+}
+
+@container gd-widget (max-width: 560px) {
+  /* from widgets/calendar.css */
+  .calendar-widget-frame {
+    padding-top: 0 !important;
+    gap: var(--gd-widget-section-gap) !important;
+  }
+}
+
+@container calendar-widget (max-height: 470px) {
+  /* from widgets/calendar.css */
+  .calendar-widget-frame {
+    gap: var(--gd-sp-2) !important;
+  }
+}
+
+/* from widgets/career.css */
+.career-widget {
+  height: 100%;
+  min-height: 0;
+}
+
+/* from widgets/diary-workspace.css */
+.diary-view-nav > .diary-nav-add-widget {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+/* from widgets/habit-tracker.css */
+.habit-tracker-widget > .widget-frame__body {
+  min-width: 0;
+}
+
+/* from widgets/journal.css */
+.daily-journal-widget {
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* from widgets/journal.css */
+.daily-journal-widget > .widget-frame__body {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* from widgets/memo.css */
+.memo-widget {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+/* from widgets/memo.css */
+.memo-widget > .widget-frame__body {
+  height: auto;
+  min-height: 0;
+}
+
+/* from widgets/memo.css */
+.memo-widget > .widget-frame__body,
+.memo-widget .memo-app,
+.memo-widget .memo-workspace {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* from widgets/money.css */
+.money-widget {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* from widgets/money.css */
+.money-full-view-layer > .money-widget {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+
+/* from widgets/study.css */
+.study-widget > .glass-card-body,
+.study-widget > .widget-frame__body {
+  min-height: 0;
+}
+
+/* from widgets/timer.css */
+.timer-widget {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* from widgets/today-focus.css */
+.today-focus-widget {
+  min-width: 0;
+}
+
+/* from widgets/today-focus.css */
+.today-focus-widget {
+  min-height: 0 !important;
+}

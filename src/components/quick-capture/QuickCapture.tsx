@@ -10,7 +10,7 @@
  * Connections:
  * - Host: src/App.tsx
  * - Persistence: src/lib/quickCapture.ts
- * - Style: src/styles/command.css
+ * - Style: src/styles/app/command-palette.css
  *
  * UX:
  * - Default capture goes to Inbox.
@@ -234,7 +234,7 @@ export const QuickCapture = ({
             }
           }}
           className="quick-capture-input"
-          placeholder="내일 AXA 지원서 제출, 점심 12,000원, 나중에 볼 URL..."
+          placeholder="Submit AXA application tomorrow, lunch ₩12,000, a URL to read later..."
           rows={5}
         />
 

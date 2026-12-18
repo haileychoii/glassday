@@ -123,7 +123,7 @@ const getCareerAlerts = (): AlertItem[] => {
     .flatMap((item): AlertItem[] => {
       const deadline = item.deadline || item.applicationEndDate;
       const dday = getDday(deadline);
-      const company = item.company || "지원 회사";
+      const company = item.company || "Company";
       const role = item.role || "Application";
 
       const alerts: AlertItem[] = [];
@@ -131,11 +131,11 @@ const getCareerAlerts = (): AlertItem[] => {
       if (dday !== null && dday >= 0 && dday <= 7) {
         alerts.push({
           id: `career-deadline-${item.id ?? company}`,
-          title: `${company} 마감 임박`,
+          title: `${company} deadline soon`,
           description:
             dday === 0
-              ? `${role} 지원 마감이 오늘이야.`
-              : `${role} 지원 마감까지 ${dday}일 남았어.`,
+              ? `The ${role} application closes today.`
+              : `${dday} days left to apply for ${role}.`,
           meta: getDdayText(deadline),
           tone: dday <= 1 ? "danger" : "warning",
           icon: <BriefcaseBusiness className="w-4 h-4" />,
@@ -158,8 +158,8 @@ const getCareerAlerts = (): AlertItem[] => {
       ) {
         alerts.push({
           id: `career-cl-${item.id ?? company}`,
-          title: `${company} 자소서 미완료`,
-          description: `아직 ${unfinishedCoverLetters}개 문항이 완료되지 않았어.`,
+          title: `${company} cover letter unfinished`,
+          description: `${unfinishedCoverLetters} questions are not done yet.`,
           meta: getDdayText(deadline),
           tone: dday <= 2 ? "danger" : "warning",
           icon: <FileText className="w-4 h-4" />,
@@ -169,8 +169,8 @@ const getCareerAlerts = (): AlertItem[] => {
       if (item.status === "Interview") {
         alerts.push({
           id: `career-interview-${item.id ?? company}`,
-          title: `${company} 면접 준비`,
-          description: `${role} 면접 단계야. 질문/답변 기록을 정리해두면 좋아.`,
+          title: `${company} interview prep`,
+          description: `${role} is at the interview stage. Organize your question and answer notes.`,
           meta: "Interview",
           tone: "info",
           icon: <CalendarClock className="w-4 h-4" />,
@@ -191,8 +191,8 @@ const getStudyAlerts = (): AlertItem[] => {
     return [
       {
         id: "study-empty",
-        title: "Study Planner 준비됨",
-        description: "오늘 할 일이나 10분 공부 기록을 시작하면 여기에 반영돼.",
+        title: "Study Planner ready",
+        description: "Start a task or a 10-minute study block and it shows here.",
         meta: "Study",
         tone: "info",
         icon: <BookOpen className="w-4 h-4" />,
@@ -211,8 +211,8 @@ const getStudyAlerts = (): AlertItem[] => {
   if (minutes === 0) {
     alerts.push({
       id: "study-no-record-today",
-      title: "오늘 공부 기록 없음",
-      description: "과목을 고르고 첫 10분 칸을 기록해봐.",
+      title: "No study logged today",
+      description: "Pick a subject and log your first 10-minute block.",
       meta: "Today",
       tone: "warning",
       icon: <Clock3 className="w-4 h-4" />,
@@ -220,8 +220,8 @@ const getStudyAlerts = (): AlertItem[] => {
   } else if (progress < 50) {
     alerts.push({
       id: "study-low-progress-today",
-      title: "오늘 공부 목표 진행 중",
-      description: `오늘 목표 대비 ${progress}% 진행했어.`,
+      title: "Today's study goal in progress",
+      description: `${progress}% of today's goal done.`,
       meta: `${minutes}/${day.goalMinutes}m`,
       tone: "warning",
       icon: <BookOpen className="w-4 h-4" />,
@@ -231,8 +231,8 @@ const getStudyAlerts = (): AlertItem[] => {
   if (unfinishedTasks > 0) {
     alerts.push({
       id: "study-tasks-today",
-      title: "Study 체크리스트 남음",
-      description: `아직 ${unfinishedTasks}개 할 일이 남아 있어.`,
+      title: "Study checklist remaining",
+      description: `${unfinishedTasks} tasks left.`,
       meta: "Checklist",
       tone: "info",
       icon: <CheckCircle2 className="w-4 h-4" />,
@@ -251,8 +251,8 @@ const getJournalAlerts = (): AlertItem[] => {
     return [
       {
         id: "journal-empty-today",
-        title: "오늘 회고 없음",
-        description: "Daily Journal에 오늘 업무/공부/회고를 남겨봐.",
+        title: "No reflection today",
+        description: "Add today's work, study or reflection to the Daily Journal.",
         meta: "Journal",
         tone: "info",
         icon: <Sparkles className="w-4 h-4" />,
@@ -270,8 +270,8 @@ const getJournalAlerts = (): AlertItem[] => {
     return [
       {
         id: "journal-not-filled",
-        title: "Journal 내용 부족",
-        description: "오늘 기록이 아직 비어 있어. 한 줄이라도 적어두면 좋아.",
+        title: "Journal is light",
+        description: "Today's entry is still empty. Even one line helps.",
         meta: "Today",
         tone: "info",
         icon: <Sparkles className="w-4 h-4" />,
@@ -282,8 +282,8 @@ const getJournalAlerts = (): AlertItem[] => {
   return [
     {
       id: "journal-complete",
-      title: "Journal 기록 완료",
-      description: "오늘 기록이 남아 있어. 필요하면 해시태그로 자소서 소재를 모아봐.",
+      title: "Journal done",
+      description: "Today's entry is saved. Use hashtags to collect cover letter material.",
       meta: "Done",
       tone: "success",
       icon: <CheckCircle2 className="w-4 h-4" />,
@@ -303,7 +303,7 @@ const buildAlerts = (): AlertItem[] => {
       {
         id: "all-clear",
         title: "All clear",
-        description: "급한 알림이 없어. 지금은 계획대로만 가면 돼.",
+        description: "Nothing urgent. Just follow the plan.",
         meta: "Good",
         tone: "success",
         icon: <CheckCircle2 className="w-4 h-4" />,

@@ -1,98 +1,170 @@
-/* =========================================================
-   CALENDAR
-   Widget-local styles for:
-   - day / week / month views
-   - calendar cells, labels, and event rows
-   - calendar-specific content density
-========================================================= */
+/* ============================================================
+   Calendar 위젯 — 배치 (widgets/calendar.css)
+   ============================================================
+   무엇을 담나
+     일정 위젯. 상단 날짜 이동·보기 전환(Day/Week/Month), 일정 목록, 주간 시간표, 월 달력, 일정
+     편집 창, Google Calendar 연결 줄로 이루어진다.
+     이 파일은 위젯 "내용물"의 크기·간격·정렬·글자 크기 단계만 담는다.
+     색은 여기 두지 않는다. 위젯 바깥 틀(제목줄, 바깥 여백)도 여기 두지 않는다.
 
-/* =========================================================
-   1. Shared labels and month-grid primitives
-========================================================= */
+   함께 보는 파일
+     - 색·배경·테두리: src/styles/themes/widgets/calendar.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/CalendarWidget.tsx (월 보기: calendar/MonthCalendar.tsx, 주·일 보기: calendar/WeekTimeline.tsx, 색 고르기: calendar/EventColorPicker.tsx)
+     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-size-and-spacing.css
+     - 글자 크기 단계(--gd-widget-text-*) / 간격(--gd-sp-*): src/styles/foundation/layout-tokens.css,
+       src/styles/foundation/design-tokens.css
 
-.calendar-current-label {
-  font-size: 12px;
-  font-weight: 700;
-  color: hsl(var(--foreground) / 0.72);
-}
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다.
+     - "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - @container / @media 블록은 위젯 폭·화면 폭이 좁을 때만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
 
-.calendar-widget-card {
-  --gd-calendar-month-row-min: 48px;
-  --gd-calendar-range-lane-size: 9px;
-}
+   목차
+      1. 위젯 뼈대와 크기 변수
+      2. 상단 도구줄
+      3. 일정 목록 (Day 보기)
+      4. 주간 시간표 (Week 보기)
+      5. 여러 날 일정 막대
+      6. 월 달력 (Month 보기)
+      7. "+N개 더" 목록
+      8. 일정 편집 창
+      9. Google Calendar 연결 줄
+   ============================================================ */
 
-.calendar-month-weekday {
-  height: 22px;
-  font-size: 10px;
-  font-weight: 700;
-  color: hsl(var(--foreground) / 0.42);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-
-
-.calendar-month-cell:hover {
-  background: hsl(0 0% 100% / 0.38);
-}
-
-.calendar-month-cell.is-muted {
-  opacity: 0.42;
-}
-
-.calendar-month-cell.is-today {
-  border-color: hsl(var(--primary) / 0.52);
-  background: hsl(var(--primary) / 0.1);
-}
-
-.calendar-month-day-number {
-  font-size: 11px;
-  font-weight: 800;
-  color: hsl(var(--foreground) / 0.75);
-  margin-bottom: var(--gd-widget-section-gap-tight);
-}
-
-
+/* ============================================================
+   1. 위젯 뼈대와 크기 변수
+   ------------------------------------------------------------
+   위젯 컨테이너와 월 달력·주간 시간표가 쓰는 크기 변수(--gd-calendar-*).
+   색: src/styles/themes/widgets/calendar.css 의 같은 이름 섹션
+   ============================================================ */
 
 .calendar-widget-toolbar {
-  display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--gd-widget-gap-tight);
 }
 
 .calendar-widget-frame {
-  height: 100%;
-  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--gd-widget-stack-gap);
   overflow: hidden;
 }
 
+/* 기존 좁은 자소서 row 스타일 무력화 */
+
+/* Pixel Desk select 검정 방지 */
+
+/* This final section intentionally wins over older month-calendar patches in
+   this file. The goal is to keep the calendar header readable at small sizes
+   and let month rows shrink with the widget height instead of forcing a tall
+   card all the time. */
+
+.calendar-widget-frame {
+  box-sizing: border-box !important;
+  /* First-section alignment
+     GlassCard already owns the gap below the shared title row.
+     Calendar 내부에서 상단 여백을 한 번 더 더하지 않도록 0으로 유지한다. */
+  overflow-x: hidden !important;
+}
+
+/* Keep the real widget title visible even when the card gets narrow. The
+   shared theme owns its title and subtitle colors. */
+
+.calendar-widget-card .glass-card-copy {
+  min-width: 0 !important;
+}
+
+.calendar-widget-card {
+  container-type: size;
+  container-name: gd-widget calendar-widget;
+  --gd-calendar-month-row-min: clamp(42px, 8cqw, 58px);
+  --gd-calendar-range-lane-size: clamp(5px, 1.15cqw, 8px);
+  --gd-calendar-month-chip-height: clamp(13px, 2.6cqw, 17px);
+  --gd-calendar-month-gap: clamp(3px, 0.75cqw, 7px);
+  --gd-calendar-week-time-col: 38px;
+  --gd-calendar-week-day-min: 60px;
+}
+
+.calendar-widget-toolbar > div:first-child {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Month-only vertical fit.
+   The shared calendar frame stays comfortable for Day/Week. Month view gets
+   a tighter title-to-grid rhythm so the six calendar rows receive more height
+   without shrinking the event chips themselves. / 월간 화면만 상단 간격을 압축한다. */
+
+/* Event and cell corners use the shared widget radius hierarchy. */
+
+/* Full Calendar view: keep the same widget/data tree, but move its card above
+ * the dashboard so month and week layouts can use the whole available screen. */
+
+.calendar-full-view-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482500;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  padding: max(10px, env(safe-area-inset-top))
+    max(10px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom))
+    max(10px, env(safe-area-inset-left));
+  overflow: hidden;
+  overscroll-behavior: contain;
+  isolation: isolate;
+}
+
+.calendar-full-view-layer > .calendar-widget-card {
+  display: grid !important;
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  border-radius: var(--gd-radius-panel);
+}
+
+/* A portal has no dashboard slot to provide a definite content height. */
+
+.calendar-full-view-layer .widget-frame__body {
+  overflow: hidden !important;
+}
+
+/* Full-view workspace: reserve the viewport for the calendar and keep the
+   underlying dashboard text out of the reading surface. */
+
+.calendar-full-view-layer .calendar-widget-toolbar {
+  padding-bottom: var(--gd-sp-2);
+}
+
+.calendar-full-view-layer :is(button, input, .calendar-view-toggle, .calendar-month-day-cell) {
+  border-radius: var(--gd-radius-control) !important;
+}
+
+/* ============================================================
+   2. 상단 도구줄
+   ------------------------------------------------------------
+   날짜 입력칸, ‹ › 이동 버튼, Today 버튼, Day/Week/Month 전환, 현재 기간 라벨.
+   색: src/styles/themes/widgets/calendar.css 의 같은 이름 섹션
+   ============================================================ */
+
 .calendar-view-body {
-  flex: 1 1 auto;
   min-height: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  flex: 1 1 0 !important;
+  padding-top: var(--gd-sp-half) !important;
+  overflow-x: hidden !important;
+  overflow-y: hidden !important;
 }
 
 .calendar-date-input {
   height: var(--gd-control-height-md);
   padding: 0 var(--gd-widget-gap);
-  font-size: 12px;
-  background: hsl(0 0% 100% / 0.34);
-  border: 1px solid hsl(0 0% 100% / 0.46);
-  outline: none;
+  font-size: var(--gd-widget-text-meta);
 }
 
 .calendar-nav-button {
   width: 32px;
   height: var(--gd-control-height-md);
-  background: hsl(0 0% 100% / 0.34);
-  border: 1px solid hsl(0 0% 100% / 0.46);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -100,43 +172,127 @@
 
 /* Calendar period shortcut beside the date controls, matching the compact
    Today action in the wide schedule reference without changing shared widgets. */
+
 .calendar-today-button {
   height: var(--gd-control-height-md);
   flex: 0 0 auto;
   padding-inline: var(--gd-widget-gap);
-  border: 1px solid hsl(var(--foreground) / 0.12);
-  color: hsl(var(--foreground) / 0.72);
-  background: hsl(0 0% 100% / 0.42);
-  font-size: 11px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 650;
   white-space: nowrap;
 }
 
-.calendar-today-button:hover {
-  background: hsl(0 0% 100% / 0.72);
-}
-
-.calendar-view-toggle {
-  height: 32px;
-  background: hsl(0 0% 100% / 0.3);
-  border: 1px solid hsl(0 0% 100% / 0.42);
-  padding: 3px;
-  display: flex;
-  gap: var(--gd-space-2xs);
-}
-
 .calendar-view-button {
-  height: 24px;
-  padding: 0 var(--gd-widget-gap);
-  font-size: 11px;
-  color: hsl(var(--foreground) / 0.52);
   text-transform: capitalize;
 }
 
-.calendar-view-button.is-active {
-  background: hsl(var(--foreground));
-  color: hsl(var(--background));
+/* Day / Week / Month 전체 토글 바 */
+
+.calendar-view-toggle {
+  height: 36px !important;
+  padding: var(--gd-sp-1) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: var(--gd-sp-1) !important;
 }
+
+/* Day / Week / Month 버튼 기본 */
+
+.calendar-view-button {
+  height: 28px !important;
+  min-width: 58px !important;
+  padding: 0 var(--gd-sp-3) !important;
+  font-size: var(--gd-widget-text-caption) !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* 선택된 Day */
+
+/* hover */
+
+/* 캘린더 날짜 라벨 */
+
+.calendar-current-label {
+  font-size: var(--gd-widget-text-item) !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.02em !important;
+  margin-top: var(--gd-sp-half) !important;
+}
+
+.calendar-widget-toolbar,
+.calendar-current-label,
+.calendar-view-body,
+.calendar-sync-preview {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* Month view should consume the available body height first, and only scroll
+   after the rows have already compressed as much as the content allows. */
+
+.calendar-view-body.is-month-view {
+  overflow-y: auto !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  padding-top: 0 !important;
+}
+
+/* Keep view mode and Edit as one compact, right-aligned toolbar group. */
+
+.calendar-view-tools {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--gd-sp-2);
+}
+
+.calendar-widget-toolbar > div:first-child .calendar-date-input {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+/* Month/Week의 최소 column 폭은 view body 안에서만 scroll된다.
+   430px 미만에서도 day cell 자체가 겹치지 않고 event chip을 읽을 수 있다. */
+
+@container calendar-widget (max-width: 430px) {
+  .calendar-view-body.is-month-view {
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
+
+  .calendar-view-body.is-month-view .calendar-month-board {
+    width: 420px !important;
+    min-width: 420px !important;
+    max-width: none !important;
+  }
+}
+
+.calendar-widget-frame:has(.calendar-view-body.is-month-view) .calendar-current-label {
+  margin-top: 0 !important;
+  line-height: 1.05 !important;
+}
+
+.calendar-full-view-layer .calendar-view-body {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.calendar-full-view-layer .calendar-current-label {
+  font-size: var(--gd-widget-text-input);
+  font-weight: 750;
+  padding-block: var(--gd-sp-2);
+}
+
+/* ============================================================
+   3. 일정 목록 (Day 보기)
+   ------------------------------------------------------------
+   일정 한 줄: 왼쪽 색 막대, 제목, 시간·장소, Career 배지, 대기·완료 표시.
+   색: src/styles/themes/widgets/calendar.css 의 같은 이름 섹션
+   ============================================================ */
 
 .calendar-event-list {
   flex: 1;
@@ -150,388 +306,127 @@
 .calendar-event-item {
   width: 100%;
   padding: var(--gd-widget-panel-pad);
-  background: hsl(0 0% 100% / 0.25);
-  border: 1px solid hsl(0 0% 100% / 0.38);
   text-align: left;
   transition: 160ms ease;
 }
 
+/* 일정 색 막대(Day 목록 줄 왼쪽): 줄 안쪽 왼쪽 4px 지점에 폭 4px, 위아래 8px 띄운 둥근 막대.
+   색은 themes/widgets/calendar.css 가 --event-color 로 칠한다(Pixel Desk 는 막대 없음).
+   줄 왼쪽 여백(12px 이상) 안에 들어가므로 글자 위치는 바뀌지 않는다. */
+.calendar-event-item {
+  position: relative;
+}
+html:not([data-theme="pixel-desk"]) .calendar-event-item::before {
+  content: "";
+  position: absolute;
+  left: var(--gd-sp-1);
+  top: var(--gd-sp-2);
+  bottom: var(--gd-sp-2);
+  width: 4px;
+  border-radius: var(--gd-radius-pill);
+}
+
 .calendar-event-item:hover {
-  background: hsl(0 0% 100% / 0.4);
   transform: translateY(-1px);
 }
 
 .calendar-event-title {
   font-size: var(--gd-widget-item-font-size);
   line-height: var(--gd-widget-item-line-height);
-  font-weight: 700;
-  color: hsl(var(--foreground) / 0.86);
 }
 
 .calendar-event-time {
   margin-top: var(--gd-widget-item-copy-gap);
   font-size: var(--gd-widget-meta-font-size);
   line-height: var(--gd-widget-meta-line-height);
-  color: hsl(var(--foreground) / 0.5);
 }
 
 .calendar-event-location {
-  margin-top: 2px;
-  font-size: 11px;
-  color: hsl(var(--foreground) / 0.42);
+  margin-top: var(--gd-sp-half);
 }
 
 .calendar-career-badge {
-  font-size: 10px;
-  padding: 3px 7px;
-  background:
-    linear-gradient(
-      135deg,
-      hsl(248 100% 94% / 0.68),
-      hsl(0 0% 100% / 0.18)
-    );
-  border: 1px solid hsl(248 100% 86% / 0.58);
-  color: hsl(248 48% 38%);
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.72),
-    0 8px 20px -16px hsl(248 50% 40% / 0.18);
+  font-size: var(--gd-widget-text-caption);
+  padding: var(--gd-sp-1) var(--gd-sp-2);
 }
+
 /* ---------------------- */
 
 .calendar-pending-badge {
-  font-size: 10px;
-  padding: 3px 7px;
-  background:
-    linear-gradient(
-      135deg,
-      hsl(42 100% 90% / 0.62),
-      hsl(0 0% 100% / 0.16)
-    );
-  border: 1px solid hsl(42 100% 78% / 0.5);
-  color: hsl(35 76% 34%);
-  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.66);
+  font-size: var(--gd-widget-text-caption);
+  padding: var(--gd-sp-1) var(--gd-sp-2);
 }
 
 .calendar-empty-state {
   padding: var(--gd-widget-panel-pad);
-  background: hsl(0 0% 100% / 0.16);
-  border: 1px dashed hsl(0 0% 100% / 0.32);
-  font-size: 12px;
-  color: hsl(var(--foreground) / 0.44);
-}
-
-.calendar-sync-preview {
-  flex: 0 0 auto;
-  padding: var(--gd-widget-panel-pad);
-  margin-top: var(--gd-widget-stack-gap);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--gd-widget-stack-gap);
-}
-
-.calendar-sync-button {
-  height: 25px;
-  padding: 0 10px;
-  background: hsl(0 0% 100% / 0.32);
-  border: 1px solid hsl(0 0% 100% / 0.42);
-  font-size: 11px;
-}
-
-.calendar-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 999900;
-  display: block;
-  padding: 0;
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  pointer-events: auto;
-}
-
-
-
-
-.calendar-modal-header {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--gd-space-2xl);
-  margin-bottom: var(--gd-space-xl);
-}
-/* ------------- */
-.calendar-modal-body {
-  display: grid;
-  gap: var(--gd-widget-stack-gap);
-}
-
-.calendar-detail-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gd-widget-stack-gap);
-}
-
-.calendar-field {
-  display: grid;
-  gap: var(--gd-widget-inline-gap);
-}
-
-.calendar-field span {
-  font-size: 11px;
-  color: hsl(var(--foreground) / 0.5);
-  font-weight: 700;
-}
-
-.calendar-field input,
-.calendar-field textarea {
-  width: 100%;
-  background: hsl(0 0% 100% / 0.36);
-  border: 1px solid hsl(0 0% 100% / 0.48);
-  outline: none;
-  padding: 10px 12px;
-  font-size: 13px;
-}
-
-.calendar-field input {
-  height: 38px;
-}
-
-.calendar-field textarea {
-  min-height: 110px;
-  resize: vertical;
-  line-height: 1.55;
-}
-
-.calendar-modal-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--gd-widget-stack-gap);
-  margin-top: var(--gd-space-2xs);
+  font-size: var(--gd-widget-text-meta);
 }
 
 .calendar-danger-button,
 .calendar-done-button {
   height: 36px;
-  padding: 0 13px;
-  border: 1px solid hsl(0 0% 100% / 0.48);
+  padding: 0 var(--gd-sp-3);
   display: inline-flex;
   align-items: center;
   gap: var(--gd-widget-section-gap);
-  font-size: 12px;
-}
-
-.calendar-danger-button {
-  background: hsl(0 80% 96% / 0.72);
-  color: hsl(0 70% 45%);
-}
-
-.calendar-done-button {
-  background: hsl(var(--foreground));
-  color: hsl(var(--background));
+  font-size: var(--gd-widget-text-meta);
 }
 
 .calendar-managed-note {
   min-height: 36px;
-  padding: 0 12px;
-  background: hsl(0 0% 100% / 0.28);
-  border: 1px solid hsl(0 0% 100% / 0.42);
+  padding: 0 var(--gd-sp-3);
   display: inline-flex;
   align-items: center;
   gap: var(--gd-widget-section-gap);
-  font-size: 11px;
-  color: hsl(var(--foreground) / 0.56);
+  font-size: var(--gd-widget-text-caption);
 }
 
-.career-sync-hint {
-  margin-top: var(--gd-widget-stack-gap);
-  padding: var(--gd-widget-gap) var(--gd-widget-panel-pad);
-  background: hsl(0 0% 100% / 0.24);
-  border: 1px solid hsl(0 0% 100% / 0.34);
-  font-size: 12px;
-  color: hsl(var(--foreground) / 0.58);
-} 
+/* 날짜 input / nav 버튼 글자 선명하게 */
 
-.calendar-month-board {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  gap: var(--gd-widget-stack-gap);
-  overflow: hidden;
+/* Day view 이벤트 카드 */
+
+/* 이벤트 제목 */
+
+.calendar-event-title {
+  font-weight: 850 !important;
+  letter-spacing: -0.025em !important;
 }
 
-.calendar-month-weekdays {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: var(--gd-widget-inline-gap);
+/* 이벤트 시간 */
+
+.calendar-event-time {
+  font-weight: 700 !important;
 }
 
+/* 이벤트 장소 */
 
-
-.calendar-month-weeks {
-  min-height: 0;
-  overflow: auto;
-  display: grid;
-  grid-template-rows: repeat(6, minmax(78px, 1fr));
-  gap: var(--gd-widget-inline-gap);
+.calendar-event-location {
+  font-size: var(--gd-widget-text-caption) !important;
+  font-weight: 650 !important;
 }
 
-.calendar-month-week-row {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: var(--gd-widget-inline-gap);
-  min-height: 78px;
+/* Career badge */
+
+.calendar-career-badge {
+  font-weight: 850 !important;
 }
 
-.calendar-month-day-cell {
-  position: relative;
-  min-width: 0;
-  min-height: 78px;
-  padding: 7px 0;
-  background:
-    linear-gradient(
-      135deg,
-      hsl(0 0% 100% / 0.3),
-      hsl(0 0% 100% / 0.11)
-    );
-  border: 1px solid hsl(0 0% 100% / 0.42);
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.52),
-    0 10px 26px -22px hsl(220 35% 30% / 0.16);
-  overflow: hidden;
-  backdrop-filter: blur(12px) saturate(160%);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-}
-
-.calendar-month-day-cell.is-muted {
-  opacity: 0.42;
-}
-
-.calendar-month-day-cell.is-today {
-  border-color: hsl(var(--primary) / 0.55);
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.68),
-    0 0 0 2px hsl(var(--primary) / 0.1);
-}
-
-.calendar-month-day-cell.is-selected {
-  background:
-    linear-gradient(
-      135deg,
-      hsl(225 100% 96% / 0.5),
-      hsl(0 0% 100% / 0.16)
-    );
-}
-
-.calendar-month-day-top {
-  width: 100%;
-  height: 18px;
-  padding: 0 7px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  font-size: 11px;
-  font-weight: 800;
-  color: hsl(var(--foreground) / 0.72);
-}
-
-.calendar-month-count {
-  min-width: 16px;
-  height: 16px;
-  padding: 0 5px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 9px;
-  background: hsl(0 0% 100% / 0.5);
-  border: 1px solid hsl(0 0% 100% / 0.55);
-  color: hsl(var(--foreground) / 0.52);
-}
-
-.calendar-range-stack {
-  display: grid;
-  gap: 3px;
-  margin-top: 5px;
-  min-width: 0;
-}
-
-.calendar-range-chip {
-  /* height: 17px;
-  width: calc(100% + 6px);
-  margin-left: -3px; */
-  padding: 0 7px;
-  font-size: 9px;
-  font-weight: 800;
-  line-height: 17px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: hsl(225 35% 20% / 0.78);
-  border-top: 1px solid hsl(0 0% 100% / 0.5);
-  border-bottom: 1px solid hsl(220 40% 70% / 0.12);
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.62),
-    0 6px 16px -14px hsl(220 35% 30% / 0.18);
-}
-
-.calendar-range-chip.is-start {
-  margin-left: 4px;
-  width: calc(100% - 1px);
-  padding-left: 8px;
-}
-
-.calendar-range-chip.is-end {
-  width: calc(100% - 4px);
-}
-
-.calendar-range-chip.is-start.is-end {
-  width: calc(100% - 8px);
-  margin-left: 4px;
-}
-
-.calendar-range-chip.is-middle {
-  color: transparent;
-}
-
-.calendar-month-more {
-  height: 15px;
-  padding: 0 7px;
-  font-size: 9px;
-  font-weight: 700;
-  color: hsl(var(--foreground) / 0.4);
-}
-
-/* ================================
-   Calendar Week Timeline
-   ================================ */
+/* ============================================================
+   4. 주간 시간표 (Week 보기)
+   ------------------------------------------------------------
+   요일 머리줄, 시간 눈금, 시간 칸 위 일정 블록.
+   색: src/styles/themes/widgets/calendar.css 의 같은 이름 섹션
+   ============================================================ */
 
 .calendar-week-timeline {
-  --calendar-week-outer-line: hsl(var(--foreground) / 0.14);
-  --calendar-week-major-line: hsl(var(--foreground) / 0.12);
-  --calendar-week-minor-line: hsl(var(--foreground) / 0.075);
-  --calendar-week-column-line: hsl(var(--foreground) / 0.095);
 
   flex: 1;
   min-height: 0;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  overflow: hidden;
-  border: 1px solid var(--calendar-week-outer-line);
-  background:
-    linear-gradient(180deg, hsl(0 0% 100% / 0.12), hsl(0 0% 100% / 0.07));
+  min-width: 0 !important;
 }
 
 .calendar-week-header {
   display: grid;
-  grid-template-columns: 48px repeat(7, minmax(86px, 1fr));
-  min-width: 650px;
-  border-bottom: 1px solid var(--calendar-week-major-line);
-}
-
-.calendar-week-time-spacer {
-  border-right: 1px solid var(--calendar-week-column-line);
 }
 
 .calendar-week-day-header {
@@ -540,21 +435,12 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 2px;
-  font-size: 11px;
-  border-right: 1px solid var(--calendar-week-column-line);
+  gap: var(--gd-sp-half);
+  font-size: var(--gd-widget-text-caption);
 }
 
 .calendar-week-day-header strong {
-  font-size: 12px;
-}
-
-.calendar-week-day-header.is-today {
-  color: hsl(var(--primary));
-}
-
-.calendar-week-day-header.is-selected {
-  background: hsl(0 0% 100% / 0.28);
+  font-size: var(--gd-widget-text-meta);
 }
 
 .calendar-week-scroll {
@@ -564,20 +450,15 @@
 
 .calendar-week-grid {
   display: grid;
-  grid-template-columns: 48px 1fr;
-  min-height: 972px;
 }
 
 .calendar-week-times {
   display: grid;
-  grid-template-rows: repeat(18, 54px);
-  border-right: 1px solid var(--calendar-week-column-line);
 }
 
 .calendar-week-time {
-  font-size: 9px;
-  color: hsl(var(--foreground) / 0.4);
-  padding-top: 4px;
+  font-size: var(--gd-widget-text-caption);
+  padding-top: var(--gd-sp-1);
   text-align: center;
 }
 
@@ -589,31 +470,6 @@
 
 .calendar-week-day-column {
   position: relative;
-  border-right: 1px solid var(--calendar-week-column-line);
-}
-
-.calendar-week-day-column.is-selected {
-  background: hsl(0 0% 100% / 0.12);
-}
-
-.calendar-week-hour-line {
-  height: 54px;
-  border-bottom: 1px solid var(--calendar-week-major-line);
-  /*
-   * Time-reading guide:
-   * Every theme receives both hour and half-hour lines. Theme overrides can
-   * change color, but should not remove these structural dividers.
-   * 한국어: weekly 보기에서 시간 위치를 바로 읽을 수 있도록 모든 테마에
-   * 시간선과 30분 보조선을 기본으로 제공한다.
-   */
-  background-image:
-    linear-gradient(
-      to bottom,
-      transparent calc(50% - 0.5px),
-      var(--calendar-week-minor-line) calc(50% - 0.5px),
-      var(--calendar-week-minor-line) calc(50% + 0.5px),
-      transparent calc(50% + 0.5px)
-    );
 }
 
 .calendar-week-event {
@@ -621,91 +477,31 @@
   left: 5px;
   right: 5px;
   z-index: 3;
-  padding: 6px 7px;
+  padding: var(--gd-sp-2) var(--gd-sp-2);
   overflow: hidden;
   text-align: left;
-  font-size: 10px;
-  color: hsl(225 35% 20% / 0.82);
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.7),
-    0 8px 20px -14px hsl(220 35% 30% / 0.24);
+  font-size: var(--gd-widget-text-caption);
 }
 
 .calendar-week-event strong {
   display: block;
-  font-size: 10px;
+  font-size: var(--gd-widget-text-caption);
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.calendar-week-event span {
-  display: block;
-  margin-top: 2px;
-  font-size: 9px;
-  opacity: 0.72;
-}
-
-/* --------- */
-
-/* ================================
-   Calendar Event Color Picker
-   ================================ */
-
-.event-color-picker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 10px;
-  background: hsl(0 0% 100% / 0.22);
-  border: 1px solid hsl(0 0% 100% / 0.42);
-}
-
-.event-color-chip {
-  width: 24px;
-  height: 24px;
-  border: 2px solid hsl(0 0% 100% / 0.82);
-  box-shadow:
-    0 4px 12px hsl(220 20% 20% / 0.14),
-    inset 0 1px 0 hsl(0 0% 100% / 0.88);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: hsl(220 24% 18% / 0.72);
-}
-
-.event-color-chip.is-active {
-  outline: 2px solid hsl(var(--primary) / 0.52);
-  outline-offset: 2px;
-}
-
-.calendar-week-event {
-  border: 1px solid hsl(0 0% 100% / 0.62);
-  color: hsl(225 28% 22% / 0.72);
-  backdrop-filter: blur(8px) saturate(135%);
-  -webkit-backdrop-filter: blur(8px) saturate(135%);
-}
-
-.calendar-week-event strong {
-  color: hsl(225 30% 18% / 0.78);
-}
-
-.calendar-week-event span {
-  color: hsl(225 20% 30% / 0.62);
-}
-
 /* The marker belongs to today's column and follows the same 44px-per-hour
    coordinate used by event blocks. The small dark pill keeps its time legible
    above the event surface, as in the weekly planner reference. */
+
 .calendar-week-current-time {
   position: absolute;
   z-index: 8;
   left: 0;
   right: 0;
   height: 3px;
-  background: #ff453a;
-  box-shadow: 0 0 0 1px hsl(0 0% 100% / 0.78), 0 1px 5px hsl(0 0% 0% / 0.3);
   pointer-events: none;
 }
 
@@ -716,337 +512,67 @@
   top: -3px;
   width: 9px;
   height: 9px;
-  background: #ff453a;
-  border: 1px solid #ffffff;
-  border-radius: 50%;
-  box-shadow: 0 1px 4px hsl(0 0% 0% / 0.34);
-}
-
-.calendar-week-current-time > span {
-  position: absolute;
-  left: 6px;
-  top: -13px;
-  padding: 3px 7px;
-  color: #ffffff;
-  background: #c9342b;
-  border: 1px solid hsl(0 0% 100% / 0.82);
-  border-radius: var(--gd-radius-control);
-  box-shadow: 0 2px 6px hsl(0 0% 0% / 0.3);
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.3;
-  white-space: nowrap;
-}
-
-/* Once the widget itself is wide, let all seven columns fill the available
-   frame and give event labels a little more room. Narrow cards retain their
-   existing scrollable minimum-column behavior. */
-@container calendar-widget (min-width: 760px) {
-
-  .calendar-week-header,
-  .calendar-week-days,
-  .calendar-week-all-day-grid {
-    min-width: 100%;
-  }
-
-  .calendar-week-event {
-    padding: 8px 9px;
-    font-size: 11px;
-  }
-
-  .calendar-week-event strong {
-    font-size: 11px;
-  }
-
-  .calendar-week-event span {
-    font-size: 10px;
-  }
-}
-
-.calendar-range-chip {
-  color: hsl(225 30% 20% / 0.68);
-  border: 1px solid hsl(0 0% 100% / 0.48);
-}
-
-/* ================================
-   Calendar modal clipping / spacing fix
-   ================================ */
-
-.calendar-modal-window {
-  width: min(620px, calc(100vw - 48px)) !important;
-  max-height: min(760px, calc(100vh - 48px)) !important;
-  overflow: hidden !important;
-  box-sizing: border-box !important;
-}
-
-@media (max-width: 768px) {
-  .calendar-detail-grid { grid-template-columns: 1fr !important; }
-  .calendar-modal-window {
-    width: calc(100vw - 28px) !important;
-    max-height: calc(100vh - 28px) !important;
-  }
-  .calendar-modal-body {
-    max-height: calc(100vh - 112px) !important;
-    padding: 16px !important;
-  }
-}
-
-@media (max-width: 720px) {
-  .calendar-detail-grid {
-    grid-template-columns: 1fr !important;
-  }
-
-  .calendar-modal-actions {
-    align-items: stretch !important;
-    flex-direction: column !important;
-  }
-
-  .calendar-danger-button,
-  .calendar-done-button {
-    width: 100% !important;
-    justify-content: center !important;
-  }
-}
-
-.calendar-modal-header {
-  min-height: 76px !important;
-  padding: 22px 24px 18px 24px !important;
-  display: flex !important;
-  align-items: flex-start !important;
-  justify-content: space-between !important;
-  gap: 16px !important;
-  box-sizing: border-box !important;
-}
-
-.calendar-modal-header > div {
-  min-width: 0 !important;
-  padding-left: 0 !important;
-}
-
-.calendar-modal-header .glass-button {
-  flex-shrink: 0 !important;
-}
-
-.calendar-modal-body {
-  padding: 18px 24px 24px 24px !important;
-  max-height: calc(min(760px, calc(100vh - 48px)) - 76px) !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  box-sizing: border-box !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 14px !important;
-}
-
-.calendar-detail-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 14px !important;
-}
-
-.calendar-field {
-  min-width: 0 !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-.calendar-field input,
-.calendar-field textarea {
-  width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-.event-color-picker {
-  width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-.calendar-modal-actions {
-  padding-top: 2px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 12px !important;
-}
-
-/* =========================================================
-   Calendar view toggle visibility fix
-   ========================================================= */
-
-.calendar-view-toggle {
-  height: 34px !important;
-  padding: 3px !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 3px !important;
-  background: hsl(220 18% 12% / 0.92) !important;
-  border: 1px solid hsl(220 18% 20% / 0.18) !important;
-}
-
-.calendar-view-button {
-  height: 28px !important;
-  min-width: 54px !important;
-  padding: 0 12px !important;
-  font-size: 11px !important;
-  font-weight: 700 !important;
-  color: hsl(220 12% 58%) !important;
-  background: transparent !important;
-}
-
-.calendar-view-button.is-active {
-  color: hsl(220 18% 16%) !important;
-  background: hsl(0 0% 100% / 0.96) !important;
-  box-shadow:
-    0 8px 18px -12px hsl(220 20% 12% / 0.38),
-    inset 0 1px 0 hsl(0 0% 100% / 0.92) !important;
-}
-
-.calendar-view-button:not(.is-active):hover {
-  color: hsl(0 0% 100% / 0.88) !important;
-}
-
-/* =========================================================
-   Calendar Week all-day range bars
-   ========================================================= */
-
-.calendar-week-timeline {
-  grid-template-rows: auto auto minmax(0, 1fr) !important;
-  background:
-    linear-gradient(
-      180deg,
-      hsl(0 0% 100% / 0.58),
-      hsl(220 50% 98% / 0.42)
-    ) !important;
-  border: 1px solid hsl(220 18% 82% / 0.48) !important;
-  box-shadow:
-    0 22px 70px -58px hsl(220 28% 30% / 0.42),
-    inset 0 1px 0 hsl(0 0% 100% / 0.88) !important;
+  border-radius: var(--gd-radius-circle);
 }
 
 .calendar-week-all-day {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  min-height: 42px;
-  border-bottom: 1px solid hsl(220 18% 82% / 0.36);
-  background: hsl(0 0% 100% / 0.38);
   position: sticky;
   top: 0;
-  z-index: 8;
+  display: grid !important;
+  grid-template-columns: 48px minmax(0, 1fr) !important;
+  z-index: 20 !important;
 }
 
 .calendar-week-all-day-label {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-top: 2px;
-  font-size: 9px;
-  font-weight: 800;
-  color: hsl(var(--foreground) / 0.36);
-  border-right: 1px solid hsl(220 18% 82% / 0.34);
+  padding-top: var(--gd-sp-half);
 }
-
-.calendar-week-all-day-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(86px, 1fr));
-  min-width: 602px;
-  align-items: center;
-  gap: 0;
-  padding: 7px 6px;
-  overflow: hidden;
-}
-
-.calendar-week-range-bar {
-  height: 24px;
-  min-width: 0;
-  margin: 0 2px;
-  padding: 0 10px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font-size: 10px;
-  font-weight: 800;
-  color: hsl(225 30% 20% / 0.78);
-  border: 1px solid hsl(0 0% 100% / 0.7);
-  box-shadow:
-    0 10px 24px -18px hsl(220 28% 24% / 0.26),
-    inset 0 1px 0 hsl(0 0% 100% / 0.74);
-}
-
-.calendar-week-all-day-empty {
-  grid-column: 1 / -1;
-  font-size: 10px;
-  color: hsl(var(--foreground) / 0.34);
-}
-
-/* =========================================================
-   Calendar Week: fixed all-day range row
-   ========================================================= */
 
 .calendar-week-timeline {
   display: grid !important;
   grid-template-rows: auto auto minmax(0, 1fr) !important;
   overflow: hidden !important;
-}
-
-.calendar-week-all-day {
-  display: grid !important;
-  grid-template-columns: 48px minmax(0, 1fr) !important;
-  min-height: 44px !important;
-  border-bottom: 1px solid hsl(220 18% 82% / 0.36) !important;
-  background: hsl(0 0% 100% / 0.42) !important;
-  z-index: 20 !important;
 }
 
 .calendar-week-all-day-label {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  font-size: 9px !important;
+  font-size: var(--gd-widget-text-caption) !important;
   font-weight: 800 !important;
-  color: hsl(var(--foreground) / 0.42) !important;
-  border-right: 1px solid hsl(220 18% 82% / 0.34) !important;
 }
 
 .calendar-week-all-day-grid {
   display: grid !important;
   grid-template-columns: repeat(7, minmax(86px, 1fr)) !important;
   min-width: 602px !important;
-  align-items: center !important;
   gap: 0 !important;
-  padding: 7px 6px !important;
+  padding: var(--gd-sp-2) var(--gd-sp-2) !important;
   overflow: hidden !important;
 }
 
 .calendar-week-range-bar {
   height: 24px !important;
   min-width: 0 !important;
-  margin: 0 2px !important;
-  padding: 0 10px !important;
+  margin: 0 var(--gd-sp-half) !important;
+  padding: 0 var(--gd-sp-2) !important;
   display: flex !important;
   align-items: center !important;
   overflow: hidden !important;
   white-space: nowrap !important;
   text-overflow: ellipsis !important;
-  font-size: 10px !important;
+  font-size: var(--gd-widget-text-caption) !important;
   font-weight: 800 !important;
-  color: hsl(225 30% 20% / 0.78) !important;
-  border: 1px solid hsl(0 0% 100% / 0.7) !important;
-  box-shadow:
-    0 10px 24px -18px hsl(220 28% 24% / 0.26),
-    inset 0 1px 0 hsl(0 0% 100% / 0.74) !important;
 }
 
 .calendar-week-all-day-empty {
   grid-column: 1 / -1 !important;
-  font-size: 10px !important;
-  color: hsl(var(--foreground) / 0.34) !important;
+  font-size: var(--gd-widget-text-caption) !important;
 }
 
 /* Empty all-day state: do not reserve a full event row when there is nothing
    to show. The normal all-day height remains unchanged when range events exist.
    일정이 하나도 없을 때만 빈 행을 접어 시간표가 위로 올라오게 한다. */
+
 .calendar-week-all-day:has(.calendar-week-all-day-empty) {
   min-height: 26px !important;
   height: 26px !important;
@@ -1054,799 +580,294 @@
 
 .calendar-week-all-day:has(.calendar-week-all-day-empty) .calendar-week-all-day-grid {
   min-height: 0 !important;
-  padding: 3px 6px !important;
+  padding: var(--gd-sp-1) var(--gd-sp-2) !important;
 }
 
 .calendar-week-all-day:has(.calendar-week-all-day-empty) .calendar-week-all-day-label {
   padding: 0 !important;
 }
 
-/* old range chips가 week column 안에서 보이면 숨김 */
-.calendar-week-day-column .calendar-range-stack,
-.calendar-week-day-column .calendar-range-chip {
-  display: none !important;
-}
-
-/* =========================================================
-   Calendar Month: continuous range bars
-   ========================================================= */
-
-.calendar-month-board {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr);
-  gap: 8px;
-  overflow: hidden;
-}
-
-.calendar-month-title-row {
-  height: 24px;
-  display: flex;
-  align-items: center;
-  font-size: 13px;
-  font-weight: 800;
-  color: hsl(var(--foreground) / 0.68);
-}
-
-.calendar-month-weekdays {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.calendar-month-weeks {
-  min-height: 0;
-  overflow: auto;
-  display: grid;
-  grid-template-rows: repeat(6, minmax(88px, 1fr));
-  gap: 6px;
-}
-
-.calendar-month-week-row {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
-  min-height: 88px;
-}
-
-.calendar-month-day-cell {
-  position: relative;
-  z-index: 1;
+.calendar-view-tools > .calendar-week-edit-toggle {
+  flex: 0 0 auto;
+  justify-self: end;
+  width: max-content;
   min-width: 0;
-  min-height: 88px;
-  padding: 7px;
-  text-align: left;
-  overflow: hidden;
-  background:
-    linear-gradient(
-      180deg,
-      hsl(0 0% 100% / 0.54),
-      hsl(220 50% 98% / 0.28)
-    ) !important;
-  border: 1px solid hsl(220 18% 82% / 0.48) !important;
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.8),
-    0 10px 26px -24px hsl(220 35% 30% / 0.2) !important;
 }
 
-.calendar-month-day-cell.is-muted {
-  opacity: 0.44;
+.calendar-week-header {
+  grid-template-columns:
+    var(--gd-calendar-week-time-col)
+    repeat(7, minmax(var(--gd-calendar-week-day-min), 1fr)) !important;
+  min-width: calc(
+    var(--gd-calendar-week-time-col) +
+      (var(--gd-calendar-week-day-min) * 7)
+  ) !important;
 }
 
-.calendar-month-day-cell.is-today {
-  border-color: hsl(var(--primary) / 0.45) !important;
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.82),
-    0 0 0 2px hsl(var(--primary) / 0.08) !important;
+.calendar-week-grid {
+  grid-template-columns: var(--gd-calendar-week-time-col) 1fr !important;
+  min-width: calc(
+    var(--gd-calendar-week-time-col) +
+      (var(--gd-calendar-week-day-min) * 7)
+  ) !important;
+  min-height: 792px !important;
 }
 
-.calendar-month-day-cell.is-selected {
-  background:
-    linear-gradient(
-      180deg,
-      hsl(var(--primary) / 0.09),
-      hsl(0 0% 100% / 0.34)
-    ) !important;
+.calendar-week-days,
+.calendar-week-all-day-grid {
+  grid-template-columns: repeat(7, minmax(var(--gd-calendar-week-day-min), 1fr)) !important;
+  min-width: calc(var(--gd-calendar-week-day-min) * 7) !important;
 }
 
-.calendar-month-day-top {
-  position: relative;
-  z-index: 5;
-  height: 18px;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 11px;
-  font-weight: 800;
-  color: hsl(var(--foreground) / 0.62);
+.calendar-week-time-spacer,
+.calendar-week-times,
+.calendar-week-all-day-label {
+  width: var(--gd-calendar-week-time-col) !important;
 }
 
-.calendar-month-count {
-  min-width: 16px;
-  height: 16px;
-  padding: 0 5px;
+.calendar-week-day-header {
+  min-width: 0 !important;
+}
+
+/* Calendar density + color input polish
+   Month/Week keeps the saved events intact but collapses overflow into +N
+   affordances, matching Google Calendar-style dense schedules.
+   많은 일정은 데이터는 유지하고 화면에서만 +N으로 압축해 작은 위젯 높이를 지킨다. */
+
+.calendar-month-more-chip,
+.calendar-week-more-bar,
+.calendar-week-more-timed {
+  min-width: 0 !important;
+  font-size: var(--gd-widget-text-caption) !important;
+  font-weight: 850 !important;
+}
+
+.calendar-week-all-day {
+  min-height: 68px !important;
+}
+
+.calendar-week-all-day-grid {
+  align-items: start !important;
+  grid-auto-rows: 24px !important;
+  row-gap: var(--gd-sp-1) !important;
+}
+
+.calendar-week-more-bar {
+  height: 22px !important;
+  padding: 0 var(--gd-sp-2) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+.calendar-week-times {
+  grid-template-rows: repeat(18, 44px) !important;
+}
+
+.calendar-week-hour-line {
+  height: 44px !important;
+}
+
+.calendar-week-more-timed {
+  position: sticky !important;
+  top: 4px !important;
+  left: 6px !important;
+  z-index: 5 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 18px !important;
+  padding: 0 var(--gd-sp-2) !important;
+}
+
+/* Week edit blocks
+   A lightweight scheduling layer for creating new events from 30-minute visual
+   slots. Existing event edits still happen in the normal event modal.
+   / 주간 편집 모드의 빠른 일정 생성 레이어. */
+
+.calendar-week-edit-toggle {
+  min-height: 30px;
+  padding: 0 var(--gd-sp-2);
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  font-size: 9px;
-  background: hsl(0 0% 100% / 0.56);
-  border: 1px solid hsl(220 18% 82% / 0.44);
-  color: hsl(var(--foreground) / 0.5);
+  gap: var(--gd-sp-2);
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 850;
 }
 
-.calendar-month-single-events {
-  position: relative;
-  z-index: 8;
-  display: grid;
-  gap: 3px;
-  margin-top: 28px;
+.calendar-week-day-column.is-editing {
+  cursor: crosshair;
 }
 
-.calendar-month-single-chip {
-  height: 18px;
-  min-width: 0;
-  padding: 0 8px;
-  display: block;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font-size: 9px;
-  font-weight: 800;
-  color: hsl(225 30% 20% / 0.72);
-  border: 1px solid hsl(0 0% 100% / 0.7);
-  box-shadow:
-    0 8px 18px -16px hsl(220 28% 24% / 0.24),
-    inset 0 1px 0 hsl(0 0% 100% / 0.74);
-}
-
-.calendar-month-range-layer {
+.calendar-week-edit-grid {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 32px;
-  z-index: 10;
+  inset: 0;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-rows: repeat(36, 22px);
   pointer-events: none;
+  z-index: 0;
+}
+
+.calendar-week-edit-selection {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.calendar-week-event-resize-handle {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 3px;
+  height: 7px;
+  cursor: ns-resize;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.calendar-week-event:hover .calendar-week-event-resize-handle,
+.calendar-week-event.is-focused .calendar-week-event-resize-handle {
+  opacity: 1;
+}
+
+/* A narrow widget cannot fit a seven-column time grid. Use the same events in
+   a complete Monday–Sunday list at any viewport size, including narrow laptop
+   widgets and the full-view portal on a phone. */
+
+.calendar-week-compact { display: none; }
+
+/* (삭제됨) .calendar-week-navigation-label / .calendar-current-label.is-week-view
+   Week 보기에서 date input 대신 범위 텍스트를 넣던 규칙. 지금은 모든 보기가 같은
+   date input을 쓰고, Week 범위는 .calendar-current-label에 표시한다
+   (CalendarWidget.tsx의 "보기 범위 라벨" 주석 참고). */
+
+.calendar-week-compact-day { display: grid; gap: var(--gd-sp-2); padding: var(--gd-sp-2) var(--gd-sp-half) var(--gd-sp-3); }
+
+.calendar-week-compact-date {
+  width: 100%; min-height: 30px; padding: var(--gd-sp-1) var(--gd-sp-2);
+  display: flex; align-items: center; justify-content: space-between;
+  text-align: left; font-size: var(--gd-widget-text-meta); font-weight: 750;
+  border-radius: var(--gd-radius-control);
+}
+
+.calendar-week-compact-event {
+  min-width: 0; width: 100%; padding: var(--gd-sp-2) var(--gd-sp-2);
+  display: grid; gap: var(--gd-sp-1); text-align: left;
+  border-radius: var(--gd-radius-control);
+}
+
+.calendar-week-compact-event small { min-width: 0; font-size: var(--gd-widget-text-caption); }
+
+.calendar-week-compact-empty { margin: 0; padding: var(--gd-sp-1) var(--gd-sp-2); font-size: var(--gd-widget-text-caption); }
+
+/* Week compact 보강 (CalendarWidget.tsx "Week compact list" 블록과 짝)
+   - .is-static        : "This week" 묶음 머리줄. 날짜 버튼이 아니라 클릭되지 않는 제목.
+   - .is-today         : 오늘 날짜 머리줄을 primary 색으로 구분.
+   - -event-title      : 일정 제목 + Career 배지를 한 줄에 놓는 행(Day 목록 카드와 같은 배치).
+   - scrollbar-gutter  : 스크롤바가 생겨도 첫 카드만 폭이 좁아지지 않도록 공간을 항상 확보.
+     (예전 스크린샷에서 "Mon, Dec 7"과 첫 카드만 오른쪽 끝이 어긋났던 원인) */
+
+.calendar-week-compact { scrollbar-gutter: stable; }
+
+.calendar-week-compact-date.is-static { cursor: default; }
+
+.calendar-week-compact-event-title {
+  min-width: 0; display: flex; align-items: center; gap: var(--gd-sp-2); flex-wrap: wrap;
+}
+
+@container calendar-widget (max-width: 680px) {
+  .calendar-week-compact { display: grid; flex: 1 1 0; min-height: 0; overflow-y: auto; align-content: start; }
+  .calendar-week-timeline { display: none !important; }
+}
+
+/* ============================================================
+   5. 여러 날 일정 막대
+   ------------------------------------------------------------
+   며칠에 걸친 일정을 가로 막대로 이어 그리는 부분 (주·월 보기 공통).
+   색: src/styles/themes/widgets/calendar.css 의 같은 이름 섹션
+   ============================================================ */
+
+.calendar-range-chip.is-start {
+  margin-left: var(--gd-sp-1);
+  width: calc(100% - 1px);
+  padding-left: var(--gd-sp-2);
+}
+
+.calendar-range-chip.is-end {
+  width: calc(100% - 4px);
+}
+
+.calendar-range-chip.is-start.is-end {
+  width: calc(100% - 8px);
+  margin-left: var(--gd-sp-1);
+}
+
+/* old range chips가 week column 안에서 보이면 숨김 */
+
+.calendar-week-day-column .calendar-range-chip {
+  display: none !important;
 }
 
 .calendar-month-range-layer .calendar-range-chip {
   pointer-events: auto;
   height: 22px !important;
   min-width: 0 !important;
-  margin: 0 2px !important;
-  padding: 0 10px !important;
+  margin: 0 var(--gd-sp-half) !important;
+  padding: 0 var(--gd-sp-2) !important;
   display: flex !important;
   align-items: center !important;
   overflow: hidden !important;
   white-space: nowrap !important;
   text-overflow: ellipsis !important;
-  font-size: 10px !important;
+  font-size: var(--gd-widget-text-caption) !important;
   font-weight: 850 !important;
-  color: hsl(225 30% 20% / 0.78) !important;
-  border: 1px solid hsl(0 0% 100% / 0.7) !important;
-  box-shadow:
-    0 10px 24px -18px hsl(220 28% 24% / 0.26),
-    inset 0 1px 0 hsl(0 0% 100% / 0.74) !important;
 }
 
 .calendar-month-range-layer .calendar-range-chip.is-start {
-  margin-left: 6px !important;
-  border-top-left-radius: 999px !important;
-  border-bottom-left-radius: 999px !important;
+  margin-left: var(--gd-sp-2) !important;
+  border-top-left-radius: var(--gd-radius-pill) !important;
+  border-bottom-left-radius: var(--gd-radius-pill) !important;
 }
 
 .calendar-month-range-layer .calendar-range-chip.is-end {
-  margin-right: 6px !important;
-  border-top-right-radius: 999px !important;
-  border-bottom-right-radius: 999px !important;
+  margin-right: var(--gd-sp-2) !important;
+  border-top-right-radius: var(--gd-radius-pill) !important;
+  border-bottom-right-radius: var(--gd-radius-pill) !important;
 }
 
 .calendar-month-range-layer .calendar-range-chip.is-start-end,
 .calendar-month-range-layer .calendar-range-chip.is-start.is-end {
-  margin-left: 6px !important;
-  margin-right: 6px !important;
-}
-
-.calendar-month-range-layer .calendar-range-chip.is-middle {
-  color: transparent !important;
-}
-
-/* =========================================================
-   Month Calendar — thin range bars + hover preview
-========================================================= */
-
-.calendar-month-title-row {
-  display: none !important;
-}
-
-.calendar-month-board {
-  position: relative !important;
-  width: 100% !important;
-  min-width: 0 !important;
-}
-
-.calendar-month-weekdays {
-  display: grid !important;
-  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
-  gap: 8px !important;
-  margin-bottom: 8px !important;
-}
-
-.calendar-month-weekday {
-  font-size: 11px !important;
-  font-weight: 750 !important;
-  text-align: center !important;
-  color: hsl(var(--muted-foreground) / 0.74) !important;
-}
-
-.calendar-month-weeks {
-  display: grid !important;
-  gap: 8px !important;
-}
-
-.calendar-month-week-row {
-  position: relative !important;
-  display: grid !important;
-  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
-  gap: 8px !important;
-  min-height: 80px !important;
-}
-
-.calendar-month-day-cell {
-  position: relative !important;
-  min-width: 0 !important;
-  min-height: 80px !important;
-  padding: 9px 8px 8px !important;
-  cursor: pointer !important;
-  overflow: hidden !important;
-
-  background:
-    linear-gradient(
-      180deg,
-      hsl(0 0% 100% / 0.22),
-      hsl(0 0% 100% / 0.1)
-    ) !important;
-  border: 1px solid hsl(0 0% 100% / 0.38) !important;
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.42),
-    0 8px 22px hsl(250 40% 40% / 0.04) !important;
-}
-
-.calendar-month-day-cell.is-muted {
-  opacity: 0.42 !important;
-}
-
-.calendar-month-day-cell.is-today {
-  border-color: hsl(var(--primary) / 0.32) !important;
-}
-
-.calendar-month-day-cell.is-selected {
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.56),
-    0 0 0 1px hsl(var(--primary) / 0.28),
-    0 12px 26px hsl(var(--primary) / 0.1) !important;
-}
-
-.calendar-month-day-top {
-  position: relative !important;
-  z-index: 2 !important;
-  height: 18px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 4px !important;
-  font-size: 11px !important;
-  font-weight: 750 !important;
-  color: hsl(var(--foreground) / 0.68) !important;
-}
-
-.calendar-month-count {
-  min-width: 17px !important;
-  height: 17px !important;
-  padding: 0 5px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  font-size: 9px !important;
-  font-weight: 850 !important;
-  color: hsl(var(--foreground) / 0.58) !important;
-  background: hsl(0 0% 100% / 0.32) !important;
-  border: 1px solid hsl(0 0% 100% / 0.42) !important;
-}
-
-/* range bar가 차지하는 줄 수만큼 single event를 아래로 내림 */
-.calendar-month-single-events {
-  position: relative !important;
-  z-index: 3 !important;
-  margin-top: calc((var(--range-lanes, 0) * 17px) + 7px) !important;
-  display: grid !important;
-  gap: 4px !important;
-  min-width: 0 !important;
-}
-
-.calendar-month-single-chip {
-  width: 100% !important;
-  height: 18px !important;
-  min-height: 18px !important;
-  padding: 0 7px !important;
-  border: 0 !important;
-  display: block !important;
-  overflow: hidden !important;
-
-  font-size: 9px !important;
-  line-height: 18px !important;
-  font-weight: 750 !important;
-  text-align: left !important;
-  white-space: nowrap !important;
-  text-overflow: ellipsis !important;
-  color: hsl(246 28% 24% / 0.82) !important;
-
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.42),
-    0 4px 10px hsl(250 34% 34% / 0.05) !important;
-}
-
-.calendar-month-range-layer {
-  position: absolute !important;
-  left: 0 !important;
-  right: 0 !important;
-  top: 32px !important;
-  z-index: 4 !important;
-
-  display: grid !important;
-  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
-  grid-auto-rows: 14px !important;
-  gap: 3px 8px !important;
-
-  pointer-events: none !important;
+  margin-left: var(--gd-sp-2) !important;
+  margin-right: var(--gd-sp-2) !important;
 }
 
 .calendar-range-chip {
-  height: 14px !important;
-  min-height: 14px !important;
-  padding: 0 7px !important;
-  border: 0 !important;
   display: block !important;
   overflow: hidden !important;
-  pointer-events: auto !important;
-
-  font-size: 8.5px !important;
-  line-height: 14px !important;
   font-weight: 800 !important;
   text-align: left !important;
   white-space: nowrap !important;
   text-overflow: ellipsis !important;
-  color: hsl(246 30% 25% / 0.78) !important;
-
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.42),
-    0 4px 8px hsl(250 34% 34% / 0.045) !important;
-}
-
-/* Hover preview */
-.calendar-month-event-preview {
-  position: fixed !important;
-  z-index: 100000 !important;
-  width: 300px !important;
-  max-width: calc(100vw - 28px) !important;
-  padding: 14px 15px !important;
-
-  background:
-    linear-gradient(
-      145deg,
-      hsl(0 0% 100% / 0.82),
-      hsl(0 0% 100% / 0.54)
-    ) !important;
-  border: 1px solid hsl(0 0% 100% / 0.68) !important;
-  box-shadow:
-    0 22px 54px hsl(250 38% 24% / 0.16),
-    inset 0 1px 0 hsl(0 0% 100% / 0.74) !important;
-  backdrop-filter: blur(22px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
-
-  pointer-events: none !important;
-}
-
-.calendar-month-event-preview-title {
-  font-size: 14px !important;
-  line-height: 1.28 !important;
-  font-weight: 900 !important;
-  letter-spacing: -0.03em !important;
-  color: hsl(246 32% 18% / 0.94) !important;
-  margin-bottom: 7px !important;
-}
-
-.calendar-month-event-preview-time,
-.calendar-month-event-preview-line {
-  font-size: 12px !important;
-  line-height: 1.45 !important;
-  font-weight: 700 !important;
-  color: hsl(246 18% 34% / 0.72) !important;
-}
-
-.calendar-month-event-preview-badge {
-  width: fit-content !important;
-  margin-top: 8px !important;
-  padding: 4px 8px !important;
-  font-size: 10px !important;
-  font-weight: 850 !important;
-  color: hsl(258 42% 34% / 0.9) !important;
-  background: hsl(258 100% 94% / 0.72) !important;
-  border: 1px solid hsl(258 100% 88% / 0.7) !important;
-}
-
-.calendar-month-event-preview-notes {
-  margin-top: 8px !important;
-  max-height: 72px !important;
-  overflow: hidden !important;
-  font-size: 11px !important;
-  line-height: 1.45 !important;
-  color: hsl(246 18% 34% / 0.62) !important;
-}
-
-/* Pastel theme month calendar tone */
-html[data-theme="pastel"] .calendar-month-day-cell,
-body[data-theme="pastel"] .calendar-month-day-cell,
-html.theme-pastel .calendar-month-day-cell,
-body.theme-pastel .calendar-month-day-cell {
-  background:
-    linear-gradient(
-      135deg,
-      hsl(330 100% 98% / 0.34),
-      hsl(215 100% 98% / 0.3)
-    ) !important;
-  border-color: hsl(0 0% 100% / 0.46) !important;
-}
-
-/* Mobile */
-@media (max-width: 900px) {
-  .calendar-month-week-row,
-  .calendar-month-day-cell {
-    min-height: 94px !important;
-  }
-
-  .calendar-month-range-layer {
-    top: 30px !important;
-    grid-auto-rows: 12px !important;
-  }
-
-  .calendar-range-chip {
-    height: 12px !important;
-    min-height: 12px !important;
-    font-size: 0 !important;
-    padding: 0 4px !important;
-  }
-
-  .calendar-month-single-events {
-    margin-top: calc((var(--range-lanes, 0) * 15px) + 6px) !important;
-  }
-
-  .calendar-month-single-chip {
-    height: 16px !important;
-    min-height: 16px !important;
-    line-height: 16px !important;
-    font-size: 8px !important;
-  }
-}
-
-/* =========================================================
-   Calendar view toggle + event readability fix
-   Day / Week / Month 검정 pill 제거 + 글자 선명하게
-========================================================= */
-
-/* Day / Week / Month 전체 토글 바 */
-.calendar-view-toggle {
-  height: 36px !important;
-  padding: 4px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 4px !important;
-  background:
-    linear-gradient(
-      145deg,
-      hsl(0 0% 100% / 0.44),
-      hsl(0 0% 100% / 0.2)
-    ) !important;
-  border: 1px solid hsl(0 0% 100% / 0.52) !important;
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.72),
-    0 10px 24px hsl(245 35% 35% / 0.08) !important;
-  backdrop-filter: blur(18px) saturate(145%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
-}
-
-/* Day / Week / Month 버튼 기본 */
-.calendar-view-button {
-  height: 28px !important;
-  min-width: 58px !important;
-  padding: 0 13px !important;
-
-  border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-
-  color: hsl(246 22% 28% / 0.68) !important;
-  font-size: 11px !important;
-  font-weight: 850 !important;
-  letter-spacing: -0.02em !important;
-}
-
-/* 선택된 Day */
-.calendar-view-button.is-active {
-  color: hsl(246 28% 18% / 0.95) !important;
-  background:
-    linear-gradient(
-      145deg,
-      hsl(0 0% 100% / 0.92),
-      hsl(0 0% 100% / 0.62)
-    ) !important;
-  border: 1px solid hsl(0 0% 100% / 0.7) !important;
-  box-shadow:
-    0 8px 18px hsl(245 35% 35% / 0.1),
-    inset 0 1px 0 hsl(0 0% 100% / 0.9) !important;
-}
-
-/* hover */
-.calendar-view-button:hover {
-  color: var(--gd-widget-item-ink) !important;
-  background: hsl(0 0% 100% / 0.32) !important;
-}
-
-/* 캘린더 날짜 라벨 */
-.calendar-current-label {
-  color: hsl(246 22% 28% / 0.78) !important;
-  font-size: 13px !important;
-  font-weight: 850 !important;
-  letter-spacing: -0.02em !important;
-}
-
-/* 날짜 input / nav 버튼 글자 선명하게 */
-.calendar-date-input,
-.calendar-nav-button {
-  color: hsl(246 24% 22% / 0.86) !important;
-  background:
-    linear-gradient(
-      145deg,
-      hsl(0 0% 100% / 0.46),
-      hsl(0 0% 100% / 0.22)
-    ) !important;
-  border: 1px solid hsl(0 0% 100% / 0.5) !important;
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.62),
-    0 8px 20px hsl(245 35% 35% / 0.06) !important;
-}
-
-/* Day view 이벤트 카드 */
-.calendar-event-item {
-  color: hsl(246 24% 20% / 0.88) !important;
-  background:
-    linear-gradient(
-      145deg,
-      hsl(0 0% 100% / 0.34),
-      hsl(0 0% 100% / 0.14)
-    ) !important;
-  border: 1px solid hsl(0 0% 100% / 0.38) !important;
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.44),
-    0 10px 26px hsl(245 35% 35% / 0.055) !important;
-}
-
-/* 이벤트 제목 */
-.calendar-event-title {
-  color: hsl(246 28% 18% / 0.88) !important;
-  font-weight: 850 !important;
-  letter-spacing: -0.025em !important;
-}
-
-/* 이벤트 시간 */
-.calendar-event-time {
-  color: var(--gd-widget-meta-ink) !important;
-  font-weight: 700 !important;
-}
-
-/* 이벤트 장소 */
-.calendar-event-location {
-  color: hsl(246 16% 38% / 0.62) !important;
-  font-size: 11px !important;
-  font-weight: 650 !important;
-}
-
-/* Career badge */
-.calendar-career-badge {
-  color: hsl(258 42% 38% / 0.9) !important;
-  background: hsl(258 100% 94% / 0.78) !important;
-  border: 1px solid hsl(258 100% 86% / 0.74) !important;
-  font-weight: 850 !important;
-}
-
-/* Pastel에서 더 예쁘게 */
-html[data-theme="pastel"] .calendar-view-toggle,
-body[data-theme="pastel"] .calendar-view-toggle,
-html.theme-pastel .calendar-view-toggle,
-body.theme-pastel .calendar-view-toggle {
-  background:
-    linear-gradient(
-      145deg,
-      hsl(330 100% 98% / 0.64),
-      hsl(215 100% 98% / 0.34)
-    ) !important;
-  border-color: hsl(0 0% 100% / 0.58) !important;
-}
-
-html[data-theme="pastel"] .calendar-view-button.is-active,
-body[data-theme="pastel"] .calendar-view-button.is-active,
-html.theme-pastel .calendar-view-button.is-active,
-body.theme-pastel .calendar-view-button.is-active {
-  background:
-    linear-gradient(
-      135deg,
-      hsl(0 0% 100% / 0.92),
-      hsl(330 100% 97% / 0.66)
-    ) !important;
-  color: hsl(246 28% 18% / 0.94) !important;
-}
-
-/* Glass에서도 검정 pill 방지 */
-html[data-theme="glass"] .calendar-view-toggle,
-body[data-theme="glass"] .calendar-view-toggle,
-html.theme-glass .calendar-view-toggle,
-body.theme-glass .calendar-view-toggle {
-  background:
-    linear-gradient(
-      145deg,
-      hsl(0 0% 100% / 0.38),
-      hsl(0 0% 100% / 0.16)
-    ) !important;
-  border-color: hsl(0 0% 100% / 0.46) !important;
-}
-
-html[data-theme="glass"] .calendar-view-button,
-body[data-theme="glass"] .calendar-view-button,
-html.theme-glass .calendar-view-button,
-body.theme-glass .calendar-view-button {
-  color: hsl(248 28% 18% / 0.68) !important;
-}
-
-html[data-theme="glass"] .calendar-view-button.is-active,
-body[data-theme="glass"] .calendar-view-button.is-active,
-html.theme-glass .calendar-view-button.is-active,
-body.theme-glass .calendar-view-button.is-active {
-  color: hsl(248 30% 16% / 0.94) !important;
-  background:
-    linear-gradient(
-      135deg,
-      hsl(0 0% 100% / 0.8),
-      hsl(270 100% 96% / 0.48)
-    ) !important;
-}
-
-/* =========================================================
-   Month Calendar — thinner soft range bars
-   연속 일정 막대 얇게 + 단일 일정이 위에 올라오게
-========================================================= */
-
-/* 주 row 높이는 유지하되 range bar가 차지하는 높이만 줄임 */
-.calendar-month-week-row {
-  min-height: 112px !important;
-}
-
-/* 단일/당일 일정은 range bar보다 위 */
-.calendar-month-single-events {
-  position: relative !important;
-  z-index: 8 !important;
-  margin-top: calc((var(--range-lanes, 0) * 12px) + 8px) !important;
-}
-
-/* range layer는 뒤로 */
-.calendar-month-range-layer {
-  top: 33px !important;
-  z-index: 3 !important;
-  grid-auto-rows: 9px !important;
-  gap: 3px 8px !important;
-  pointer-events: none !important;
-}
-
-/* 연속 일정 막대 자체를 훨씬 얇게 */
-.calendar-range-chip,
-.calendar-range-chip.is-soft-range {
-  height: 9px !important;
-  min-height: 9px !important;
-  max-height: 9px !important;
-
-  padding: 0 6px !important;
-  border: 0 !important;
-
-  font-size: 0 !important;
-  line-height: 9px !important;
-
-  opacity: 0.46 !important;
-  filter: saturate(0.92) brightness(1.04) !important;
-
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.38),
-    0 3px 7px hsl(250 34% 34% / 0.035) !important;
-
-  pointer-events: auto !important;
-}
-
-/* 제목은 hover 전에는 거의 안 보이게 */
-.calendar-range-chip {
-  color: transparent !important;
-}
-
-/* hover하면 막대가 살짝 선명해지고 제목이 보임 */
-.calendar-range-chip:hover {
-  height: 15px !important;
-  min-height: 15px !important;
-  max-height: 15px !important;
-
-  opacity: 0.9 !important;
-  z-index: 20 !important;
-
-  font-size: 9px !important;
-  line-height: 15px !important;
-  color: hsl(246 30% 22% / 0.84) !important;
-
-  filter: saturate(1.04) brightness(1.02) !important;
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.52),
-    0 8px 16px hsl(250 34% 34% / 0.08) !important;
-}
-
-/* 단일 일정 칩은 확실히 위에 떠 보이게 */
-.calendar-month-single-chip {
-  position: relative !important;
-  z-index: 12 !important;
-
-  height: 18px !important;
-  min-height: 18px !important;
-  line-height: 18px !important;
-
-  opacity: 0.96 !important;
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.52),
-    0 5px 12px hsl(250 34% 34% / 0.075) !important;
-}
-
-/* 단일 일정 hover는 더 위로 */
-.calendar-month-single-chip:hover {
-  z-index: 30 !important;
-  transform: translateY(-1px) !important;
-  filter: saturate(1.06) brightness(1.02) !important;
-}
-
-/* 셀 내부 날짜/count는 가장 위쪽 */
-.calendar-month-day-top {
-  z-index: 14 !important;
-}
-
-/* range bar가 career여도 너무 진하게 나오지 않게 */
-.calendar-range-chip.is-career {
-  opacity: 0.42 !important;
 }
 
 /* career range hover 시만 선명하게 */
+
 .calendar-range-chip.is-career:hover {
   opacity: 0.9 !important;
 }
 
+/* — Pastel 테마 전용 — */
+
 /* 여러 줄 range가 있어도 너무 공간 많이 안 먹게 */
-.calendar-month-single-events {
-  margin-top: calc((var(--range-lanes, 0) * 12px) + 7px) !important;
-}
 
 /* Pastel에서는 range가 배경색처럼 더 부드럽게 */
+
 html[data-theme="pastel"] .calendar-range-chip,
 body[data-theme="pastel"] .calendar-range-chip,
 html.theme-pastel .calendar-range-chip,
 body.theme-pastel .calendar-range-chip {
   opacity: 0.4 !important;
-  filter: saturate(0.88) brightness(1.05) !important;
 }
 
 html[data-theme="pastel"] .calendar-range-chip:hover,
@@ -1854,16 +875,268 @@ body[data-theme="pastel"] .calendar-range-chip:hover,
 html.theme-pastel .calendar-range-chip:hover,
 body.theme-pastel .calendar-range-chip:hover {
   opacity: 0.88 !important;
-  filter: saturate(1.04) brightness(1.02) !important;
+}
+
+/* — 모든 테마 공통 — */
+
+.calendar-range-chip.has-single-overlap:hover {
+  opacity: 0.9 !important;
+}
+
+/* — Pixel Desk 테마 전용 — */
+
+/* Pixel Desk: 단일 일정도 색상 유지 */
+
+/* Pixel Desk hover */
+
+.theme-pixel .calendar-range-chip:hover,
+html[data-theme="pixel-desk"] .calendar-range-chip:hover,
+body[data-theme="pixel-desk"] .calendar-range-chip:hover,
+html.theme-pixel-desk .calendar-range-chip:hover,
+body.theme-pixel-desk .calendar-range-chip:hover {
+  opacity: 0.95 !important;
+  font-size: var(--gd-widget-text-caption) !important;
+}
+
+/* ※ 이 규칙은 "4. 주간 시간표 (Week 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+)
+  :is(.calendar-event-item:hover, .calendar-week-event:hover, .calendar-week-range-bar:hover, .calendar-month-single-chip:hover, .calendar-range-chip:hover) {
+  opacity: 0.96 !important;
+}
+
+/* — 모든 테마 공통 — */
+
+.calendar-month-single-chip:hover,
+.calendar-month-range-layer .calendar-range-chip:hover {
+  opacity: 1 !important;
+}
+
+/* ============================================================
+   6. 월 달력 (Month 보기)
+   ------------------------------------------------------------
+   요일 머리줄, 날짜 칸, 날짜 숫자, 칸 안 일정 칩.
+   색: src/styles/themes/widgets/calendar.css 의 같은 이름 섹션
+   ============================================================ */
+
+.calendar-month-weekday {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--gd-widget-text-caption) !important;
+  font-weight: 750 !important;
+  text-align: center !important;
+}
+
+.calendar-month-day-number {
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 800;
+  margin-bottom: var(--gd-widget-section-gap-tight);
+}
+
+.calendar-month-day-top {
+  width: 100%;
+  padding: 0;
+}
+
+.calendar-month-board {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: var(--gd-sp-2);
+  overflow: hidden;
+}
+
+.calendar-month-day-cell {
+  z-index: 1;
+  text-align: left;
+}
+
+.calendar-month-single-chip {
+  min-width: 0;
+}
+
+.calendar-month-board {
+  position: relative !important;
+}
+
+.calendar-month-weekdays {
+  display: grid !important;
+}
+
+.calendar-month-week-row {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+}
+
+.calendar-month-day-cell {
+  position: relative !important;
+  min-width: 0 !important;
+  min-height: 80px !important;
+  padding: var(--gd-sp-2) var(--gd-sp-2) var(--gd-sp-2) !important;
+  cursor: pointer !important;
+  overflow: hidden !important;
+}
+
+.calendar-month-day-cell.is-muted {
+  opacity: 0.42 !important;
+}
+
+.calendar-month-day-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: var(--gd-sp-1) !important;
+  font-weight: 750 !important;
+}
+
+/* range bar가 차지하는 줄 수만큼 single event를 아래로 내림 */
+
+.calendar-month-single-events {
+  display: grid !important;
+  min-width: 0 !important;
+}
+
+.calendar-month-single-chip {
+  width: 100% !important;
+  display: block !important;
+  overflow: hidden !important;
+  font-weight: 750 !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+}
+
+.calendar-month-range-layer {
+  position: absolute !important;
+
+  display: grid !important;
+}
+
+/* Hover preview */
+
+.calendar-month-event-preview {
+  position: fixed !important;
+  z-index: 100000 !important;
+  max-width: calc(100vw - 28px) !important;
+
+  pointer-events: none !important;
+}
+
+.calendar-month-event-preview-title {
+  line-height: 1.28 !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.03em !important;
+}
+
+.calendar-month-event-preview-time {
+  line-height: 1.45 !important;
+  font-weight: 700 !important;
+}
+
+.calendar-month-event-preview-badge {
+  width: fit-content !important;
+  margin-top: var(--gd-sp-2) !important;
+  padding: var(--gd-sp-1) var(--gd-sp-2) !important;
+  font-size: var(--gd-widget-text-caption) !important;
+  font-weight: 850 !important;
+}
+
+.calendar-month-event-preview-notes {
+  margin-top: var(--gd-sp-2) !important;
+  max-height: 72px !important;
+  overflow: hidden !important;
+  font-size: var(--gd-widget-text-caption) !important;
+  line-height: 1.45 !important;
+}
+
+/* Pastel theme month calendar tone */
+
+/* Mobile */
+
+@media (max-width: 900px) {
+  .calendar-month-week-row,
+  .calendar-month-day-cell {
+    min-height: 94px !important;
+  }
+
+  .calendar-range-chip {
+    font-size: 0 !important;
+    padding: 0 var(--gd-sp-1) !important;
+  }
+
+  .calendar-month-single-chip {
+    height: 16px !important;
+    min-height: 16px !important;
+    line-height: 16px !important;
+    font-size: var(--gd-widget-text-caption) !important;
+  }
+}
+
+/* ※ 이 규칙은 "5. 여러 날 일정 막대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+/* Pastel에서 더 예쁘게 */
+
+/* Glass에서도 검정 pill 방지 */
+
+/* 주 row 높이는 유지하되 range bar가 차지하는 높이만 줄임 */
+
+/* 단일/당일 일정은 range bar보다 위 */
+
+/* range layer는 뒤로 */
+
+/* 연속 일정 막대 자체를 훨씬 얇게 */
+
+.calendar-range-chip,
+.calendar-range-chip.is-soft-range {
+  height: 9px !important;
+  min-height: 9px !important;
+  max-height: 9px !important;
+
+  padding: 0 var(--gd-sp-2) !important;
+
+  font-size: 0 !important;
+  line-height: 9px !important;
+
+  opacity: 0.46 !important;
+
+  pointer-events: auto !important;
+}
+
+/* 제목은 hover 전에는 거의 안 보이게 */
+
+/* hover하면 막대가 살짝 선명해지고 제목이 보임 */
+
+/* 단일 일정 칩은 확실히 위에 떠 보이게 */
+
+/* 단일 일정 hover는 더 위로 */
+
+/* 셀 내부 날짜/count는 가장 위쪽 */
+
+/* range bar가 career여도 너무 진하게 나오지 않게 */
+
+.calendar-range-chip.is-career {
+  opacity: 0.42 !important;
 }
 
 /* 모바일은 더 얇게 */
+
 @media (max-width: 900px) {
-  .calendar-month-range-layer {
-    top: 31px !important;
-    grid-auto-rows: 7px !important;
-    gap: 2px 6px !important;
-  }
 
   .calendar-range-chip,
   .calendar-range-chip.is-soft-range {
@@ -1879,111 +1152,63 @@ body.theme-pastel .calendar-range-chip:hover {
     height: 12px !important;
     min-height: 12px !important;
     max-height: 12px !important;
-    font-size: 8px !important;
+    font-size: var(--gd-widget-text-caption) !important;
     line-height: 12px !important;
   }
-
-  .calendar-month-single-events {
-    margin-top: calc((var(--range-lanes, 0) * 10px) + 6px) !important;
-  }
 }
-
-.calendar-range-chip.has-single-overlap {
-  opacity: 0.28 !important;
-  filter: saturate(0.76) brightness(1.08) !important;
-}
-
-.calendar-range-chip.has-single-overlap:hover {
-  opacity: 0.9 !important;
-  filter: saturate(1.04) brightness(1.02) !important;
-}
-
-/* =========================================================
-   FINAL FIX: Month calendar range overlap + Pixel event color
-========================================================= */
 
 /* Keep month rows compact and predictable even when the widget gets shorter. */
+
 .calendar-month-week-row {
-  min-height: calc(
-    var(--gd-calendar-month-row-min, 48px) +
-      (var(--range-lanes, 0) * var(--gd-calendar-range-lane-size, 9px))
-  ) !important;
-  height: auto !important;
   align-items: stretch !important;
 }
 
 /* Day cells should follow the same compact height budget. */
-.calendar-month-week-row > .calendar-month-day-cell {
-  min-height: calc(
-    var(--gd-calendar-month-row-min, 48px) +
-      (var(--range-lanes, 0) * var(--gd-calendar-range-lane-size, 9px))
-  ) !important;
-  height: auto !important;
-}
 
 /* Range bars stay inside the cell instead of bleeding into the next row. */
+
 .calendar-month-range-layer {
-  top: 24px !important;
   z-index: 3 !important;
-  grid-auto-rows: var(--gd-calendar-range-lane-size, 9px) !important;
-  gap: 2px 8px !important;
   pointer-events: none !important;
 }
 
+/* ※ 이 규칙은 "5. 여러 날 일정 막대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 /* 연속 일정 막대: 얇게, 부드럽게, 반투명 */
+
 .calendar-range-chip {
-  height: 8px !important;
-  min-height: 8px !important;
-  max-height: 8px !important;
-  padding: 0 6px !important;
+  padding: 0 var(--gd-sp-2) !important;
 
   font-size: 0 !important;
   line-height: 8px !important;
-
-  color: transparent !important;
-  opacity: 0.38 !important;
-
-  background: var(--event-color, hsl(248 100% 94% / 0.72)) !important;
-  border: 0 !important;
-
-  filter: saturate(0.86) brightness(1.06) !important;
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.38),
-    0 2px 6px hsl(250 34% 34% / 0.035) !important;
 
   pointer-events: auto !important;
 }
 
 /* 단일/당일 일정은 연속 일정 위에 올라오게 */
+
 .calendar-month-single-events {
   position: relative !important;
   z-index: 10 !important;
-  margin-top: calc(
-    (var(--range-lanes, 0) * (var(--gd-calendar-range-lane-size, 9px) + 1px)) +
-      6px
-  ) !important;
 }
 
 /* 단일 일정 chip 색상도 CSS 변수로 강제 */
+
 .calendar-month-single-chip {
   position: relative !important;
   z-index: 12 !important;
 
-  background: var(--event-color, hsl(210 100% 94% / 0.82)) !important;
-
-  height: 18px !important;
-  min-height: 18px !important;
-  line-height: 18px !important;
-
   opacity: 0.96 !important;
-  color: hsl(246 28% 20% / 0.82) !important;
-
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.52),
-    0 5px 12px hsl(250 34% 34% / 0.075) !important;
 }
 
+/* ※ 이 규칙은 "5. 여러 날 일정 막대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 /* 연속 일정 hover하면 제목만 잠깐 보이게 */
+
 .calendar-range-chip:hover {
   height: 15px !important;
   min-height: 15px !important;
@@ -1992,79 +1217,54 @@ body.theme-pastel .calendar-range-chip:hover {
   z-index: 30 !important;
   opacity: 0.9 !important;
 
-  font-size: 9px !important;
+  font-size: var(--gd-widget-text-caption) !important;
   line-height: 15px !important;
-  color: hsl(246 30% 22% / 0.84) !important;
-
-  filter: saturate(1.04) brightness(1.02) !important;
 }
 
 /* 단일 일정 hover는 더 위로 */
+
 .calendar-month-single-chip:hover {
   z-index: 40 !important;
   transform: translateY(-1px) !important;
-  filter: saturate(1.06) brightness(1.02) !important;
 }
+
+/* ※ 이 규칙은 "5. 여러 날 일정 막대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 /* 단일 일정과 겹치는 연속 일정은 더 뒤로 물러남 */
+
 .calendar-range-chip.has-single-overlap {
   opacity: 0.24 !important;
-  filter: saturate(0.72) brightness(1.08) !important;
-}
-
-.calendar-range-chip.has-single-overlap:hover {
-  opacity: 0.9 !important;
-  filter: saturate(1.04) brightness(1.02) !important;
 }
 
 /* 날짜/카운트는 항상 위 */
+
 .calendar-month-day-top {
   position: relative !important;
   z-index: 14 !important;
 }
 
+/* ※ 이 규칙은 "5. 여러 날 일정 막대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+/* — Pixel Desk 테마 전용 — */
+
 /* Pixel Desk: 기존 button background !important를 이김 */
+
 .theme-pixel .calendar-range-chip,
 html[data-theme="pixel-desk"] .calendar-range-chip,
 body[data-theme="pixel-desk"] .calendar-range-chip,
 html.theme-pixel-desk .calendar-range-chip,
 body.theme-pixel-desk .calendar-range-chip {
-  background: var(--event-color, #fff3b0) !important;
   opacity: 0.5 !important;
-  border-top: 1px solid #ffffff !important;
-  border-left: 1px solid #ffffff !important;
-  border-right: 1px solid #808080 !important;
-  border-bottom: 1px solid #808080 !important;
-  box-shadow: none !important;
 }
 
-/* Pixel Desk: 단일 일정도 색상 유지 */
-.theme-pixel .calendar-month-single-chip,
-html[data-theme="pixel-desk"] .calendar-month-single-chip,
-body[data-theme="pixel-desk"] .calendar-month-single-chip,
-html.theme-pixel-desk .calendar-month-single-chip,
-body.theme-pixel-desk .calendar-month-single-chip {
-  background: var(--event-color, #dcecff) !important;
-  color: #111111 !important;
-  border-top: 1px solid #ffffff !important;
-  border-left: 1px solid #ffffff !important;
-  border-right: 1px solid #808080 !important;
-  border-bottom: 1px solid #808080 !important;
-  box-shadow: none !important;
-}
-
-/* Pixel Desk hover */
-.theme-pixel .calendar-range-chip:hover,
-html[data-theme="pixel-desk"] .calendar-range-chip:hover,
-body[data-theme="pixel-desk"] .calendar-range-chip:hover,
-html.theme-pixel-desk .calendar-range-chip:hover,
-body.theme-pixel-desk .calendar-range-chip:hover {
-  opacity: 0.95 !important;
-  color: #111111 !important;
-  font-size: 9px !important;
-}
+/* — 모든 테마 공통 — */
 
 /* 모바일에서는 더 얇게 */
+
 @media (max-width: 900px) {
   .calendar-month-week-row {
     min-height: calc(92px + (var(--range-lanes, 0) * 10px)) !important;
@@ -2077,7 +1277,7 @@ body.theme-pixel-desk .calendar-range-chip:hover {
   .calendar-month-range-layer {
     top: 31px !important;
     grid-auto-rows: 7px !important;
-    gap: 2px 6px !important;
+    gap: var(--gd-sp-half) var(--gd-sp-2) !important;
   }
 
   .calendar-range-chip {
@@ -2091,313 +1291,6 @@ body.theme-pixel-desk .calendar-range-chip:hover {
   }
 }
 
-/* =========================================================
-   Career Cover Letter — editable question + answer limit
-========================================================= */
-
-.career-cover-section {
-  min-width: 0 !important;
-}
-
-.career-section-subtitle {
-  margin: 4px 0 0 !important;
-  font-size: 11px !important;
-  font-weight: 650 !important;
-  color: hsl(var(--muted-foreground) / 0.72) !important;
-}
-
-.career-cover-wide-list {
-  width: 100% !important;
-  display: grid !important;
-  gap: 14px !important;
-}
-
-.career-cover-wide-row {
-  width: 100% !important;
-  min-width: 0 !important;
-  display: grid !important;
-  gap: 12px !important;
-  padding: 14px !important;
-  background: hsl(0 0% 100% / 0.22) !important;
-  border: 1px solid hsl(0 0% 100% / 0.36) !important;
-}
-
-.career-cover-wide-row.is-over-limit {
-  border-color: hsl(350 82% 72% / 0.68) !important;
-  box-shadow: 0 10px 26px hsl(350 65% 48% / 0.08) !important;
-}
-
-.career-cover-question-line {
-  width: 100% !important;
-  min-width: 0 !important;
-  display: grid !important;
-  grid-template-columns: 24px minmax(0, 1fr) 128px 104px 36px !important;
-  align-items: start !important;
-  gap: 10px !important;
-}
-
-.career-cover-icon {
-  width: 16px !important;
-  height: 16px !important;
-  margin-top: 13px !important;
-  color: hsl(var(--foreground) / 0.68) !important;
-}
-
-.career-cover-question-input {
-  width: 100% !important;
-  min-width: 0 !important;
-  min-height: 42px !important;
-  height: auto !important;
-  padding: 11px 13px !important;
-
-  font-size: 13px !important;
-  font-weight: 750 !important;
-  line-height: 1.45 !important;
-
-  resize: none !important;
-  overflow: hidden !important;
-  white-space: pre-wrap !important;
-
-  color: hsl(var(--foreground) / 0.9) !important;
-  background: hsl(0 0% 100% / 0.38) !important;
-  border: 1px solid hsl(0 0% 100% / 0.46) !important;
-
-  field-sizing: content;
-}
-
-.career-cover-question-input:focus,
-.career-cover-answer-textarea:focus,
-.career-cover-strategy-textarea:focus,
-.career-cover-limit-field input:focus {
-  outline: none !important;
-  border-color: hsl(var(--primary) / 0.44) !important;
-  background: hsl(0 0% 100% / 0.54) !important;
-}
-
-.career-cover-status-select {
-  width: 128px !important;
-  min-width: 128px !important;
-  height: 42px !important;
-  padding: 0 12px !important;
-
-  font-size: 12px !important;
-  font-weight: 850 !important;
-
-  color: hsl(246 28% 18% / 0.92) !important;
-  background: hsl(0 0% 100% / 0.82) !important;
-  border: 1px solid hsl(0 0% 100% / 0.58) !important;
-}
-
-.career-cover-status-select option {
-  color: #241f35 !important;
-  background: #fff8fc !important;
-  font-weight: 750 !important;
-}
-
-.career-cover-status-select:focus {
-  outline: none !important;
-  color: hsl(246 28% 18% / 0.96) !important;
-  background: #ffffff !important;
-  border-color: hsl(var(--primary) / 0.42) !important;
-}
-
-.career-cover-limit-field {
-  min-width: 0 !important;
-  display: grid !important;
-  gap: 4px !important;
-}
-
-.career-cover-limit-field span {
-  font-size: 9px !important;
-  font-weight: 850 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
-  color: hsl(var(--muted-foreground) / 0.72) !important;
-}
-
-.career-cover-limit-field input {
-  width: 100% !important;
-  height: 42px !important;
-  padding: 0 10px !important;
-  font-size: 12px !important;
-  font-weight: 800 !important;
-  color: hsl(var(--foreground) / 0.9) !important;
-  background: hsl(0 0% 100% / 0.38) !important;
-  border: 1px solid hsl(0 0% 100% / 0.46) !important;
-}
-
-.career-cover-writing-line {
-  width: 100% !important;
-  min-width: 0 !important;
-  display: grid !important;
-  grid-template-columns: 1fr !important;
-  gap: 12px !important;
-}
-
-.career-cover-writing-field {
-  min-width: 0 !important;
-  display: grid !important;
-  gap: 7px !important;
-}
-
-.career-cover-writing-header {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 10px !important;
-}
-
-.career-cover-writing-header span {
-  font-size: 11px !important;
-  font-weight: 850 !important;
-  color: hsl(var(--muted-foreground) / 0.78) !important;
-}
-
-.career-cover-writing-header strong {
-  font-size: 11px !important;
-  font-weight: 900 !important;
-  color: hsl(var(--foreground) / 0.58) !important;
-}
-
-.career-cover-writing-header strong.is-over {
-  color: hsl(350 72% 46% / 0.95) !important;
-}
-
-.career-cover-answer-textarea,
-.career-cover-strategy-textarea {
-  width: 100% !important;
-  min-width: 0 !important;
-  height: auto !important;
-  resize: none !important;
-  overflow: hidden !important;
-
-  padding: 12px 13px !important;
-
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  font-weight: 650 !important;
-
-  color: hsl(var(--foreground) / 0.88) !important;
-  background: hsl(0 0% 100% / 0.34) !important;
-  border: 1px solid hsl(0 0% 100% / 0.42) !important;
-
-  field-sizing: content;
-}
-
-.career-cover-answer-textarea {
-  min-height: 132px !important;
-}
-
-.career-cover-strategy-textarea {
-  min-height: 96px !important;
-}
-
-.career-cover-limit-warning {
-  margin-top: -2px !important;
-  font-size: 11px !important;
-  font-weight: 850 !important;
-  color: hsl(350 72% 46% / 0.94) !important;
-}
-
-/* 기존 좁은 자소서 row 스타일 무력화 */
-.career-cl-header,
-.career-cl-item {
-  width: 100% !important;
-}
-
-.career-cl-header input {
-  width: 100% !important;
-  min-width: 0 !important;
-}
-
-/* Pixel Desk select 검정 방지 */
-html[data-theme="pixel-desk"] .career-cover-status-select,
-body[data-theme="pixel-desk"] .career-cover-status-select,
-html.theme-pixel-desk .career-cover-status-select,
-body.theme-pixel-desk .career-cover-status-select {
-  color: #111111 !important;
-  background: #ffffff !important;
-}
-
-html[data-theme="pixel-desk"] .career-cover-status-select option,
-body[data-theme="pixel-desk"] .career-cover-status-select option,
-html.theme-pixel-desk .career-cover-status-select option,
-body.theme-pixel-desk .career-cover-status-select option {
-  color: #111111 !important;
-  background: #ffffff !important;
-}
-
-@media (max-width: 768px) {
-  .career-cover-question-line {
-    grid-template-columns: 22px minmax(0, 1fr) 36px !important;
-  }
-
-  .career-cover-status-select,
-  .career-cover-limit-field {
-    grid-column: 2 / -1 !important;
-    width: 100% !important;
-    min-width: 0 !important;
-  }
-
-  .career-cover-limit-field input {
-    width: 100% !important;
-  }
-}
-
-/* =========================================================
-   Calendar widget final fit
-========================================================= */
-
-/* This final section intentionally wins over older month-calendar patches in
-   this file. The goal is to keep the calendar header readable at small sizes
-   and let month rows shrink with the widget height instead of forcing a tall
-   card all the time. */
-
-.calendar-widget-frame {
-  box-sizing: border-box !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  /* First-section alignment
-     GlassCard already owns the gap below the shared title row.
-     Calendar 내부에서 상단 여백을 한 번 더 더하지 않도록 0으로 유지한다. */
-  padding-top: 0 !important;
-  gap: 10px !important;
-  overflow-x: hidden !important;
-}
-
-.calendar-widget-toolbar,
-.calendar-current-label,
-.calendar-view-body,
-.calendar-sync-preview {
-  box-sizing: border-box !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-}
-
-.calendar-current-label {
-  margin-top: 2px !important;
-}
-
-.calendar-view-body {
-  flex: 1 1 0 !important;
-  padding-top: 2px !important;
-  overflow-x: hidden !important;
-  overflow-y: hidden !important;
-}
-
-.calendar-sync-preview {
-  margin-top: auto !important;
-  padding-top: 10px !important;
-}
-
-/* Keep the real widget title visible even when the card gets narrow. The
-   shared theme owns its title and subtitle colors. */
-.calendar-widget-card .glass-card-copy {
-  min-width: 0 !important;
-}
-
 .calendar-month-board {
   box-sizing: border-box !important;
   width: 100% !important;
@@ -2409,15 +1302,8 @@ body.theme-pixel-desk .career-cover-status-select option {
   scrollbar-gutter: auto;
 }
 
-/* Month view should consume the available body height first, and only scroll
-   after the rows have already compressed as much as the content allows. */
-.calendar-view-body.is-month-view {
-  overflow-y: auto !important;
-}
-
 .calendar-view-body.is-month-view .calendar-month-board {
   flex: 1 1 auto !important;
-  min-height: 0 !important;
 }
 
 .calendar-month-weekdays,
@@ -2431,39 +1317,17 @@ body.theme-pixel-desk .career-cover-status-select option {
 
 .calendar-month-weekdays {
   grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
-  gap: clamp(3px, 0.7vw, 7px) !important;
-  margin-bottom: 6px !important;
 }
 
 .calendar-month-weeks {
-  height: 100% !important;
   grid-template-rows: repeat(6, minmax(0, 1fr)) !important;
   grid-auto-rows: minmax(0, 1fr) !important;
-  gap: clamp(4px, 0.8vw, 7px) !important;
   overflow: visible !important;
-  align-content: stretch !important;
-}
-
-.calendar-month-week-row {
-  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
-  gap: clamp(4px, 0.8vw, 7px) !important;
-  min-height: calc(
-    var(--gd-calendar-month-row-min) +
-      (var(--range-lanes, 0) * var(--gd-calendar-range-lane-size))
-  ) !important;
-  height: auto !important;
-  overflow: hidden !important;
 }
 
 .calendar-month-week-row > .calendar-month-day-cell {
   box-sizing: border-box !important;
   min-width: 0 !important;
-  min-height: calc(
-    var(--gd-calendar-month-row-min) +
-      (var(--range-lanes, 0) * var(--gd-calendar-range-lane-size))
-  ) !important;
-  height: auto !important;
-  padding: 8px clamp(4px, 0.8vw, 8px) 7px !important;
 }
 
 .calendar-month-day-top,
@@ -2474,7 +1338,6 @@ body.theme-pixel-desk .career-cover-status-select option {
 }
 
 .calendar-month-single-events {
-  margin-top: calc((var(--range-lanes, 0) * 11px) + 8px) !important;
   overflow: hidden !important;
 }
 
@@ -2482,9 +1345,12 @@ body.theme-pixel-desk .career-cover-status-select option {
   left: 0 !important;
   right: 0 !important;
   grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
-  gap: 3px clamp(4px, 0.8vw, 7px) !important;
   overflow: hidden !important;
 }
+
+/* ※ 이 규칙은 "5. 여러 날 일정 막대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 .calendar-month-single-chip,
 .calendar-range-chip {
@@ -2495,55 +1361,15 @@ body.theme-pixel-desk .career-cover-status-select option {
   text-overflow: ellipsis !important;
 }
 
-/* Small calendar cards need their toolbar and sync preview to stack inside the
-   widget instead of depending on global override rules. */
-@container gd-widget (max-width: 620px) {
-  .calendar-widget-toolbar {
-    align-items: stretch !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-
-  .calendar-widget-toolbar > div:first-child,
-  .calendar-widget-toolbar > .calendar-view-tools,
-  .calendar-date-input {
-    width: 100% !important;
-  }
-
-  .calendar-view-tools > .calendar-view-toggle {
-    width: auto !important;
-    flex: 1 1 0;
-  }
-
-  .calendar-view-toggle {
-    justify-content: space-between !important;
-  }
-
-  .calendar-view-button {
-    flex: 1 1 0 !important;
-  }
-
-  .calendar-sync-preview {
-    margin-top: var(--gd-widget-stack-gap) !important;
-    align-items: stretch !important;
-    flex-direction: column !important;
-  }
-}
-
 @container gd-widget (max-width: 560px) {
-  .calendar-widget-frame {
-    /* Body start spacing belongs to the shared frame; only the calendar's
-       internal section rhythm remains widget-specific. */
-    padding-top: 0 !important;
-    gap: var(--gd-widget-section-gap) !important;
-  }
 
   .calendar-month-weekdays,
   .calendar-month-week-row {
-    gap: 4px !important;
+    gap: var(--gd-sp-1) !important;
   }
 
   .calendar-month-weeks {
-    gap: 5px !important;
+    gap: var(--gd-sp-1) !important;
   }
 
   .calendar-month-week-row {
@@ -2558,11 +1384,11 @@ body.theme-pixel-desk .career-cover-status-select option {
       max(40px, var(--gd-calendar-month-row-min) - 4px) +
         (var(--range-lanes, 0) * max(7px, var(--gd-calendar-range-lane-size) - 1px))
     ) !important;
-    padding: 7px 4px 6px !important;
+    padding: var(--gd-sp-2) var(--gd-sp-1) var(--gd-sp-2) !important;
   }
 
   .calendar-month-range-layer {
-    gap: 2px 4px !important;
+    gap: var(--gd-sp-half) var(--gd-sp-1) !important;
   }
 
   .calendar-month-single-events {
@@ -2583,7 +1409,7 @@ body.theme-pixel-desk .career-cover-status-select option {
       max(42px, var(--gd-calendar-month-row-min) - 2px) +
         (var(--range-lanes, 0) * max(7px, var(--gd-calendar-range-lane-size)))
     ) !important;
-    padding: 7px 4px 6px !important;
+    padding: var(--gd-sp-2) var(--gd-sp-1) var(--gd-sp-2) !important;
   }
 
   .calendar-month-single-events {
@@ -2594,11 +1420,11 @@ body.theme-pixel-desk .career-cover-status-select option {
 @container gd-widget (max-width: 700px) {
   .calendar-month-weekdays,
   .calendar-month-week-row {
-    gap: 4px !important;
+    gap: var(--gd-sp-1) !important;
   }
 
   .calendar-month-weeks {
-    gap: 5px !important;
+    gap: var(--gd-sp-1) !important;
   }
 
   .calendar-month-week-row {
@@ -2613,12 +1439,12 @@ body.theme-pixel-desk .career-cover-status-select option {
       max(38px, var(--gd-calendar-month-row-min) - 8px) +
         (var(--range-lanes, 0) * max(6px, var(--gd-calendar-range-lane-size) - 1px))
     ) !important;
-    padding: 6px 3px 5px !important;
+    padding: var(--gd-sp-2) var(--gd-sp-1) var(--gd-sp-1) !important;
   }
 
   .calendar-month-day-top {
     height: 16px !important;
-    padding: 0 4px !important;
+    padding: 0 var(--gd-sp-1) !important;
   }
 
   .calendar-month-single-events {
@@ -2626,86 +1452,10 @@ body.theme-pixel-desk .career-cover-status-select option {
   }
 }
 
-/* ============================================================
-   [Figma Mapping] Calendar Widget + Event Floating Window
-   TSX: CalendarWidget.tsx, calendar/MonthCalendar.tsx, WeekTimeline.tsx,
-        EventColorPicker.tsx
-   Frames: Date Toolbar, View Toggle, Day List/Week Timeline/Month Grid, Sync Footer.
-   Floating: .calendar-floating-window -> Title Bar -> .calendar-modal-body Scroll Container.
-   Responsive: Calendar root/container 크기에 따라 day cell과 week column을 재배치한다.
-   Event color는 theme token이 아니라 CalendarEvent.color data에서 온다.
-   ============================================================ */
-/* =========================================================
-   Calendar responsive stabilization
-   This final block owns only the sizing-sensitive pieces:
-   - month rows/cells that must not overlap when widget height gets shorter
-   - week columns that should expose Mon-Fri in narrow widgets
-   - the event detail floating window skin
-========================================================= */
-
-.calendar-widget-card {
-  container-type: size;
-  container-name: gd-widget calendar-widget;
-  --gd-calendar-month-row-min: clamp(42px, 8cqw, 58px);
-  --gd-calendar-range-lane-size: clamp(5px, 1.15cqw, 8px);
-  --gd-calendar-month-chip-height: clamp(13px, 2.6cqw, 17px);
-  --gd-calendar-month-gap: clamp(3px, 0.75cqw, 7px);
-  --gd-calendar-week-time-col: 38px;
-  --gd-calendar-week-day-min: 60px;
-}
-
-/* Toolbar density
-   Date navigation과 Segmented Control은 서로 다른 control group이다.
-   충분한 폭에서는 같은 행, 좁은 폭에서는 group 단위 두 행만 사용하며
-   개별 button은 절대 세로로 쌓지 않는다. */
-.calendar-widget-toolbar {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center !important;
-  gap: 8px !important;
-  flex-wrap: nowrap !important;
-}
-
-/* Keep view mode and Edit as one compact, right-aligned toolbar group. */
-.calendar-view-tools {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-.calendar-view-tools > .calendar-view-toggle {
-  flex: 0 1 auto;
-  min-width: 0;
-}
-
-.calendar-view-tools > .calendar-week-edit-toggle {
-  flex: 0 0 auto;
-  justify-self: end;
-  width: max-content;
-  min-width: 0;
-}
-
-.calendar-widget-toolbar > div:first-child {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-}
-
-.calendar-widget-toolbar > div:first-child .calendar-date-input {
-  min-width: 0;
-  flex: 1 1 auto;
-}
-
-.calendar-view-body.is-month-view {
-  min-height: 0 !important;
-  overflow: hidden !important;
-}
-
 .calendar-view-body.is-month-view .calendar-month-board {
   height: 100% !important;
   min-height: 0 !important;
+  gap: var(--gd-sp-1) !important;
 }
 
 .calendar-month-weekdays {
@@ -2758,26 +1508,21 @@ body.theme-pixel-desk .career-cover-status-select option {
   font-size: clamp(9px, 1.9cqw, 11px) !important;
 }
 
-.calendar-month-count {
-  min-width: clamp(13px, 2.8cqw, 16px) !important;
-  height: clamp(13px, 2.8cqw, 16px) !important;
-  padding: 0 4px !important;
-  font-size: clamp(8px, 1.5cqw, 9px) !important;
-}
-
 .calendar-month-range-layer {
   top: clamp(19px, 4.2cqw, 24px) !important;
   grid-auto-rows: var(--gd-calendar-range-lane-size) !important;
   gap: 2px var(--gd-calendar-month-gap) !important;
 }
 
+/* ※ 이 규칙은 "5. 여러 날 일정 막대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 .calendar-range-chip {
   height: var(--gd-calendar-range-lane-size) !important;
   min-height: var(--gd-calendar-range-lane-size) !important;
   max-height: var(--gd-calendar-range-lane-size) !important;
-  background: color-mix(in srgb, var(--event-color, #bfcfff) 88%, transparent) !important;
   opacity: 0.58 !important;
-  filter: saturate(1.08) brightness(0.98) !important;
 }
 
 .calendar-month-single-events {
@@ -2785,7 +1530,7 @@ body.theme-pixel-desk .career-cover-status-select option {
     (var(--range-lanes, 0) * (var(--gd-calendar-range-lane-size) + 2px)) +
       clamp(4px, 1cqw, 7px)
   ) !important;
-  gap: 2px !important;
+  gap: var(--gd-sp-half) !important;
 }
 
 .calendar-month-single-chip {
@@ -2794,19 +1539,856 @@ body.theme-pixel-desk .career-cover-status-select option {
   line-height: var(--gd-calendar-month-chip-height) !important;
   padding: 0 clamp(4px, 1cqw, 7px) !important;
   font-size: clamp(8px, 1.55cqw, 9px) !important;
-  background: color-mix(in srgb, var(--event-color, #bfcfff) 90%, white 10%) !important;
-  color: hsl(230 28% 18% / 0.86) !important;
 }
 
-@container calendar-widget (max-height: 470px) {
-  .calendar-widget-frame {
-    gap: 6px !important;
+.calendar-view-body.is-month-view .calendar-month-weekdays {
+  margin-bottom: var(--gd-sp-half) !important;
+  line-height: 1 !important;
+}
+
+.calendar-month-more-chip {
+  height: 18px !important;
+  padding: 0 var(--gd-sp-2) !important;
+  line-height: 18px !important;
+  text-align: left !important;
+}
+
+/* Calendar overflow popover
+   Shared by Month + Week +N affordances. It turns hidden schedule counts into
+   clickable rows that open the existing event editor instead of acting as a
+   passive tooltip. / 겹친 일정 +N을 실제 편집 가능한 목록으로 바꾼다. */
+
+.calendar-overflow-preview,
+.calendar-month-event-preview {
+  z-index: 100000 !important;
+}
+
+/* ※ 이 규칙은 "5. 여러 날 일정 막대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+/* — Pixel Desk 테마 전용 — */
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+)
+  .calendar-range-chip {
+  opacity: 0.72 !important;
+}
+
+/* — 모든 테마 공통 — */
+
+/* Event color contract / 일정 색상 계약
+   MonthCalendar.tsx supplies --event-color from the saved event color. Keep
+   that color visible in the resting state; theme chrome must not turn every
+   event into a gray chip. Hover deepens the same color without changing layout. */
+
+.calendar-month-single-chip,
+.calendar-month-range-layer .calendar-range-chip {
+  opacity: 0.92 !important;
+  transition: filter 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+}
+
+/* Existing hover details remain intentionally small so they do not cover the
+   month grid. / 일정 위에 뜨는 정보는 달력 가독성을 위해 작은 팝업으로 둔다. */
+
+.calendar-month-event-preview {
+  width: min(230px, calc(100vw - 24px)) !important;
+  padding: var(--gd-sp-2) var(--gd-sp-2) !important;
+}
+
+.calendar-month-event-preview-title {
+  margin-bottom: var(--gd-sp-1) !important;
+  font-size: var(--gd-widget-text-meta) !important;
+}
+
+.calendar-month-event-preview-time {
+  font-size: var(--gd-widget-text-caption) !important;
+}
+
+/* Aurora is a dark wallpaper theme. These day cards used fixed dark ink that
+   was intended for pale glass, so give Aurora's event details light ink on a
+   deeper, calmer card while preserving the event-color stripe and Career tag. */
+
+/*
+   Day 목록 카드 왼쪽 색 줄 (Pixel Desk 제외 모든 테마)
+   대상: CalendarWidget.tsx Day 보기의 .calendar-event-item (<button>).
+   TSX는 style="--event-color: …; border-left: 6px solid …"를 인라인으로 주지만,
+   이 파일 위쪽과 late-fixes-layout-and-themes.css의 ".calendar-event-item
+   { border-left: 1px solid rgba(255,255,255,.38) !important }" 같은 규칙이
+   !important로 인라인 값을 이겨서, Pastel 등에서 홈 화면 카드의 일정 색 줄이 사라졌다.
+   Week compact 카드(.calendar-week-compact-event)는 4px 색 줄이 있으므로 같은 모양으로 맞춘다.
+   Pixel Desk는 카드 전체를 일정 색으로 칠하고 Win95 3D 테두리를 쓰므로
+   (themes/pixel-desk.css "일정 카드 색상" 블록) 여기서 제외한다.
+   :not(#gd-calendar-stripe-guard)는 우선순위 보정용(ID 1개)이며 실제 id와 무관하다.
+ */
+
+/*
+   Month view — today / selected / narrow mode / agenda
+   짝 파일: src/components/widgets/calendar/MonthCalendar.tsx
+   (파일 상단 주석의 "좁은 화면 모드" 설명과 같은 구조)
+   1) 날짜 숫자 원의 기본 모양(가운데 정렬). 크기·모서리는 "6-A. 월 보기 배치"가,
+      오늘/선택한 날 색은 themes/widgets/calendar.css "6-A. 월 보기 색"이 정한다.
+ */
+
+.calendar-month-day-cell .calendar-month-day-number {
+  display: inline-grid;
+  place-items: center;
+}
+
+/* 2) 넓은 화면 기본값: 색 점과 agenda 목록은 숨긴다(칩/막대 그리드를 그대로 사용). */
+
+.calendar-month-dots,
+.calendar-month-agenda {
+  display: none;
+}
+
+/* — Pixel Desk 테마 전용 — */
+
+/* Pixel Desk 점: 둥근 점 대신 각진 2px 테두리 사각형(모든 모서리 0 규칙) */
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"]) .calendar-month-dot {
+  border-radius: 0;
+}
+
+/* ============================================================
+   7. "+N개 더" 목록
+   ------------------------------------------------------------
+   한 칸에 다 못 보여준 일정을 펼쳐 보는 작은 창.
+   색: src/styles/themes/widgets/calendar.css 의 같은 이름 섹션
+   ============================================================ */
+
+.calendar-overflow-preview {
+  position: fixed;
+  width: min(310px, calc(100vw - 24px));
+  padding: var(--gd-sp-2);
+  display: grid;
+  gap: var(--gd-sp-2);
+}
+
+.calendar-overflow-preview-list {
+  display: grid;
+  gap: var(--gd-sp-2);
+}
+
+.calendar-overflow-preview-item {
+  width: 100%;
+  min-width: 0;
+  padding: var(--gd-sp-2) var(--gd-sp-2);
+  display: grid;
+  gap: var(--gd-sp-1);
+  text-align: left;
+}
+
+/* ============================================================
+   8. 일정 편집 창
+   ------------------------------------------------------------
+   일정 추가·수정 창: 입력칸, 색 고르기, 삭제 버튼.
+   색: src/styles/themes/widgets/calendar.css 의 같은 이름 섹션
+   ============================================================ */
+
+/* ------------- */
+
+.calendar-field {
+  display: grid;
+  gap: var(--gd-widget-inline-gap);
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.calendar-field span {
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 700;
+}
+
+.calendar-field input,
+.calendar-field textarea {
+  padding: var(--gd-sp-2) var(--gd-sp-3);
+  font-size: var(--gd-widget-text-item);
+}
+
+.calendar-field input {
+  height: 38px;
+}
+
+.calendar-field textarea {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.calendar-modal-actions {
+  margin-top: var(--gd-space-2xs);
+}
+
+/* ※ 이 규칙은 "4. 주간 시간표 (Week 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.calendar-week-event span {
+  display: block;
+  margin-top: var(--gd-sp-half);
+  font-size: var(--gd-widget-text-caption);
+  opacity: 0.72;
+}
+
+/* --------- */
+
+.event-color-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gd-sp-2);
+  padding: var(--gd-sp-2);
+}
+
+.event-color-chip {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ※ 이 규칙은 "4. 주간 시간표 (Week 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.calendar-week-current-time > span {
+  position: absolute;
+  left: 6px;
+  top: -13px;
+  padding: var(--gd-sp-1) var(--gd-sp-2);
+  border-radius: var(--gd-radius-control);
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* Once the widget itself is wide, let all seven columns fill the available
+   frame and give event labels a little more room. Narrow cards retain their
+   existing scrollable minimum-column behavior. */
+
+@container calendar-widget (min-width: 760px) {
+
+  .calendar-week-header,
+  .calendar-week-days,
+  .calendar-week-all-day-grid {
+    min-width: 100%;
+  }
+
+  .calendar-week-event {
+    padding: var(--gd-sp-2) var(--gd-sp-2);
+    font-size: var(--gd-widget-text-caption);
+  }
+
+  .calendar-week-event strong {
+    font-size: var(--gd-widget-text-caption);
+  }
+
+  .calendar-week-event span {
+    font-size: var(--gd-widget-text-caption);
+  }
+}
+
+@media (max-width: 768px) {
+  .calendar-detail-grid { grid-template-columns: 1fr !important; }
+  .calendar-modal-body {
+    max-height: calc(100vh - 112px) !important;
+    padding: var(--gd-sp-4) !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .calendar-detail-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .calendar-modal-actions {
+    align-items: stretch !important;
+    flex-direction: column !important;
+  }
+
+  .calendar-danger-button,
+  .calendar-done-button {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+
+.calendar-modal-body {
+  padding: var(--gd-sp-4) var(--gd-sp-6) var(--gd-sp-6) var(--gd-sp-6) !important;
+  max-height: calc(min(760px, calc(100vh - 48px)) - 76px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--gd-sp-4) !important;
+}
+
+.calendar-detail-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: var(--gd-sp-4) !important;
+}
+
+.calendar-field input,
+.calendar-field textarea {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.event-color-picker {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.calendar-modal-actions {
+  padding-top: var(--gd-sp-half) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: var(--gd-sp-3) !important;
+}
+
+.calendar-floating-window .floating-window-body {
+  overflow: hidden !important;
+  padding: 0 !important;
+}
+
+.calendar-floating-window .calendar-modal-body {
+  height: 100% !important;
+  max-height: none !important;
+  padding: var(--gd-sp-4) !important;
+  display: grid !important;
+  align-content: start !important;
+  gap: var(--gd-sp-3) !important;
+  overflow: auto !important;
+}
+
+.calendar-floating-window .calendar-detail-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: var(--gd-sp-3) !important;
+}
+
+.calendar-floating-window {
+  container-type: inline-size;
+  container-name: calendar-floating-window;
+}
+
+@container calendar-floating-window (max-width: 620px) {
+  .calendar-floating-window .calendar-detail-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ※ 이 규칙은 "7. "+N개 더" 목록" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.calendar-overflow-preview > strong {
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 900;
+}
+
+.calendar-overflow-preview-item strong,
+.calendar-overflow-preview-item span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-overflow-preview-item strong {
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 850;
+}
+
+.calendar-overflow-preview-item span {
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 700;
+}
+
+/* Week time-grid clarity
+   This is the all-theme readability layer for Weekly view. The base component
+   renders hour guides as elements; this layer adds quiet 30-minute rails to the
+   day columns themselves so time placement remains readable in glass, Mac,
+   Pixel, and Retro themes. / 모든 테마에서 주간 보기의 1시간선과 30분 보조선이
+   보이도록 컬럼 배경에 시간표 기준선을 추가한다. */
+
+.event-color-picker {
+  align-items: center !important;
+}
+
+.event-color-custom-chip {
+  position: relative !important;
+  width: 24px !important;
+  height: 24px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
+}
+
+.event-color-custom-chip input {
+  position: absolute !important;
+  inset: 0 !important;
+  opacity: 0 !important;
+  cursor: pointer !important;
+}
+
+.event-color-hex-field {
+  min-width: 104px !important;
+  display: inline-grid !important;
+  grid-template-columns: auto minmax(72px, 1fr) !important;
+  align-items: center !important;
+  gap: var(--gd-sp-2) !important;
+  padding: var(--gd-sp-1) var(--gd-sp-2) !important;
+}
+
+.event-color-hex-field span {
+  font-size: var(--gd-widget-text-caption) !important;
+  font-weight: 850 !important;
+}
+
+.event-color-hex-field input {
+  width: 78px !important;
+  height: 22px !important;
+  padding: 0 !important;
+  font-size: var(--gd-widget-text-caption) !important;
+  font-weight: 800 !important;
+}
+
+/* ※ 이 규칙은 "4. 주간 시간표 (Week 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.calendar-week-compact-date span { font-size: var(--gd-widget-text-caption); font-weight: 650; }
+
+.calendar-week-compact-event strong { min-width: 0; font-size: var(--gd-widget-text-meta); overflow-wrap: anywhere; }
+
+/* ※ 이 규칙은 "6. 월 달력 (Month 보기)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+/* ============================================================
+   6-A. 월 보기 배치 — iOS 캘린더 "Details" 방식 (넓은 화면)
+   ------------------------------------------------------------
+   짝 파일: src/components/widgets/calendar/MonthCalendar.tsx
+            (MAX_EVENT_LINES / MAX_RANGE_LANES 줄 예산과 같은 숫자를 쓴다)
+   색:     src/styles/themes/widgets/calendar.css "6-A" 섹션
+           (주 구분선, 오늘/선택일 숫자 원, 일정 칩 색)
+
+   예전 구조의 문제:
+   - 칸마다 카드(배경+테두리+간격)를 둬서 화면이 바둑판처럼 복잡했다.
+   - 기간 막대 층(.calendar-month-range-layer)의 top을 clamp(19px, 4.2cqw, 24px)
+     같은 "어림값"으로 정해서, 날짜 숫자 높이·칸 여백과 맞지 않았다.
+     그래서 막대가 날짜 숫자 바로 옆/위로 올라가 보였다.
+   - 하루 일정 칩의 margin-top도 다른 어림값(lane 높이 + 2px)이라 막대와 어긋났다.
+
+   새 구조 (Apple 캘린더 월 보기와 같은 원리):
+   - 칸은 배경 없이 평평하게 두고, 주(행) 위쪽에만 얇은 구분선을 긋는다.
+   - 한 칸 = [날짜 숫자 원] + [일정 줄 × 최대 3].
+   - 막대 층의 top과 칩의 시작 위치를 "같은 토큰"으로 계산한다:
+       막대 top      = 칸 위 여백 + 숫자 높이 + 숫자 아래 간격
+       칩 margin-top = (그 주의 막대 줄 수) × (줄 높이 + 줄 간격)
+     → 막대와 칩이 항상 같은 줄 격자 위에 놓인다.
+   - 막대에도 제목을 보여 준다(시작 칸 또는 주의 첫 칸에서만).
+
+   :not(#gd-month-v2)는 위쪽에 쌓여 있는 옛 !important 규칙을 이기기 위한
+   우선순위 보정(ID 1개)이며 실제 id와 무관하다. 바로 아래 "좁은 화면 모드"
+   블록(:not(#gd-month-guard), 더 뒤에 있음)이 520px 이하에서 이 블록을 이긴다.
+   ============================================================ */
+
+.calendar-widget-card {
+  /* 월 보기 줄 격자 토큰 (모두 4pt 격자; 줄 간격만 2px 반 칸) */
+  --gd-calendar-month-pad: var(--gd-sp-1);          /* 칸 안쪽 위/좌우 여백 4px */
+  --gd-calendar-month-number: 24px;                  /* 날짜 숫자 원 지름 */
+  --gd-calendar-month-number-gap: var(--gd-sp-1);   /* 숫자 원 ↔ 첫 일정 줄 4px */
+  --gd-calendar-month-line: 16px;                    /* 일정 줄 하나(막대/칩) 높이 */
+  --gd-calendar-month-line-gap: var(--gd-sp-half);  /* 일정 줄 사이 2px */
+  --gd-calendar-event-radius: 4px;                   /* 막대/칩 모서리 (Pixel Desk는 0) */
+}
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"]) .calendar-widget-card {
+  --gd-calendar-event-radius: 0px;
+}
+
+/* 요일 머리줄: 칸 사이 간격 없음(아래 주 행과 같은 7열 격자). */
+.calendar-month-weekdays:not(#gd-month-v2) {
+  gap: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* 주 목록: 행 사이 간격 0 — 구분선(테마 파일)이 행을 나눈다. */
+.calendar-month-weeks:not(#gd-month-v2) {
+  gap: 0 !important;
+}
+
+/* 주 행: 열 간격 0, 높이 = 숫자 + 일정 3줄이 딱 들어가는 최소 높이.
+   남는 높이는 flex로 나눠 가진다(행이 많아도 위젯이 짧으면 스크롤). */
+.calendar-month-week-row:not(#gd-month-v2) {
+  gap: 0 !important;
+  /* 구분선이 직선으로 보이도록 공통 inset-card 모서리 규칙(widget-corner-radius.css)을 끈다. */
+  border-radius: 0 !important;
+  --gd-calendar-month-row-fit: calc(
+    var(--gd-calendar-month-pad) * 2 + var(--gd-calendar-month-number) +
+      var(--gd-calendar-month-number-gap) +
+      3 * (var(--gd-calendar-month-line) + var(--gd-calendar-month-line-gap))
+  );
+  flex: 1 0 var(--gd-calendar-month-row-fit) !important;
+  min-height: var(--gd-calendar-month-row-fit) !important;
+}
+
+/* 날짜 칸: 카드가 아니라 평평한 클릭 영역. 배경/테두리는 테마 파일에서 지운다. */
+.calendar-month-week-row > .calendar-month-day-cell:not(#gd-month-v2) {
+  min-height: 0 !important;
+  height: 100% !important;
+  padding: var(--gd-calendar-month-pad) var(--gd-sp-half) !important;
+  border-radius: 0 !important;
+}
+
+/* 날짜 숫자 줄: 가운데 정렬(iOS 월 보기와 같음). */
+.calendar-month-day-cell .calendar-month-day-top:not(#gd-month-v2) {
+  height: var(--gd-calendar-month-number) !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  font-size: var(--gd-widget-text-caption) !important;
+}
+
+/* 날짜 숫자 원: 오늘/선택일이면 테마 파일이 원을 칠한다. */
+.calendar-month-day-cell .calendar-month-day-number:not(#gd-month-v2) {
+  width: var(--gd-calendar-month-number);
+  min-width: var(--gd-calendar-month-number);
+  height: var(--gd-calendar-month-number);
+  margin: 0;
+  border-radius: var(--gd-radius-circle);
+  font-size: var(--gd-widget-text-meta);
+  font-weight: var(--gd-weight-semibold, 600);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 기간 막대 층: 숫자 원 바로 아래, 하루 칩과 같은 줄 격자에서 시작한다. */
+.calendar-month-week-row > .calendar-month-range-layer:not(#gd-month-v2) {
+  top: calc(
+    var(--gd-calendar-month-pad) + var(--gd-calendar-month-number) +
+      var(--gd-calendar-month-number-gap)
+  ) !important;
+  grid-auto-rows: var(--gd-calendar-month-line) !important;
+  gap: var(--gd-calendar-month-line-gap) 0 !important;
+}
+
+/* 기간 막대: 하루 칩과 같은 높이·글자 크기, 제목이 보인다.
+   이어지는 칸 사이에는 끊김이 없고, 시작/끝 칸에서만 2px 들여 쓰고 둥글린다. */
+.calendar-month-range-layer .calendar-range-chip:not(#gd-month-v2) {
+  height: var(--gd-calendar-month-line) !important;
+  min-height: var(--gd-calendar-month-line) !important;
+  max-height: var(--gd-calendar-month-line) !important;
+  margin: 0 !important;
+  padding: 0 var(--gd-sp-1) !important;
+  font-size: var(--gd-widget-text-caption) !important;
+  font-weight: var(--gd-weight-semibold, 600) !important;
+  line-height: var(--gd-calendar-month-line) !important;
+  text-align: left !important;
+  opacity: 1 !important;
+  transform: none !important;
+  border-radius: 0 !important;
+}
+
+.calendar-month-range-layer .calendar-range-chip.is-start:not(#gd-month-v2) {
+  margin-left: var(--gd-sp-half) !important;
+  border-top-left-radius: var(--gd-calendar-event-radius) !important;
+  border-bottom-left-radius: var(--gd-calendar-event-radius) !important;
+}
+
+.calendar-month-range-layer .calendar-range-chip.is-end:not(#gd-month-v2) {
+  margin-right: var(--gd-sp-half) !important;
+  border-top-right-radius: var(--gd-calendar-event-radius) !important;
+  border-bottom-right-radius: var(--gd-calendar-event-radius) !important;
+}
+
+/* hover 때 막대가 커지던 옛 동작(높이 9→15px)은 줄 격자를 흔들어서 끈다. */
+.calendar-month-range-layer .calendar-range-chip:not(#gd-month-v2):hover {
+  height: var(--gd-calendar-month-line) !important;
+  min-height: var(--gd-calendar-month-line) !important;
+  max-height: var(--gd-calendar-month-line) !important;
+  font-size: var(--gd-widget-text-caption) !important;
+  line-height: var(--gd-calendar-month-line) !important;
+}
+
+/* 하루 일정 칩 목록: 그 주 막대 줄 수만큼 아래에서 시작한다
+   (--range-lanes는 MonthCalendar.tsx가 주 행 style로 넘겨 준다). */
+.calendar-month-day-cell .calendar-month-single-events:not(#gd-month-v2) {
+  margin-top: calc(
+    var(--gd-calendar-month-number-gap) +
+      var(--range-lanes, 0) *
+      (var(--gd-calendar-month-line) + var(--gd-calendar-month-line-gap))
+  ) !important;
+  display: grid !important;
+  grid-auto-rows: var(--gd-calendar-month-line) !important;
+  gap: var(--gd-calendar-month-line-gap) !important;
+}
+
+/* 하루 일정 칩 / "+N" 버튼: 한 줄, 넘치면 말줄임(…). */
+.calendar-month-single-events :is(.calendar-month-single-chip, .calendar-month-more-chip):not(#gd-month-v2) {
+  height: var(--gd-calendar-month-line) !important;
+  min-height: var(--gd-calendar-month-line) !important;
+  line-height: var(--gd-calendar-month-line) !important;
+  padding: 0 var(--gd-sp-1) !important;
+  font-size: var(--gd-widget-text-caption) !important;
+  font-weight: var(--gd-weight-semibold, 600) !important;
+  border-radius: var(--gd-calendar-event-radius) !important;
+  transform: none !important;
+}
+
+/* "+N"은 칩이 아니라 보조 글자(iOS의 "2 more"와 같은 역할). */
+.calendar-month-single-events .calendar-month-more-chip:not(#gd-month-v2) {
+  width: fit-content !important;
+  padding: 0 var(--gd-sp-1) !important;
+}
+
+/* ※ 이 블록 아래부터는 기존 "좁은 화면 모드"(520px 이하) 규칙이 이어진다. */
+
+/* 3) 좁은 화면 모드 (위젯 폭 520px 이하 = 모바일 홈, 모바일 전체 화면, 좁은 노트북 위젯)
+      - 칸 안의 칩(.calendar-month-single-events)과 기간 막대 층(.calendar-month-range-layer)을
+        숨기고 색 점만 보여 준다 → 칸 아래에서 칩/+N이 잘리던 문제 해소.
+      - 그리드 아래에 선택한 날 agenda 목록을 보여 준다.
+      - 줄 높이를 고정값 대신 내용 기준(auto)으로 줄여 agenda가 들어갈 공간을 만든다. */
+
+@container calendar-widget (max-width: 520px) {
+  .calendar-month-day-cell :is(.calendar-month-single-events):not(#gd-month-guard),
+  .calendar-month-week-row > .calendar-month-range-layer:not(#gd-month-guard) {
+    display: none !important;
+  }
+
+  .calendar-view-body.is-month-view:not(#gd-month-guard) {
+    overflow-y: auto;
+  }
+
+  .calendar-view-body.is-month-view .calendar-month-board:not(#gd-month-guard) {
+    height: auto !important;
+    min-height: 0 !important;
+    /* 위쪽 규칙의 고정 min-width(약 420px) 때문에 홈 위젯(내부 폭 약 330px)에서
+       보드 전체가 오른쪽으로 넘쳐 토/일 열과 agenda 카드가 잘렸다. 부모 폭에 맞춘다. */
+    min-width: 0 !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column;
+    gap: var(--gd-sp-2);
+  }
+
+  .calendar-view-body.is-month-view .calendar-month-weeks:not(#gd-month-guard) {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    grid-template-rows: none !important;
+    grid-auto-rows: auto !important;
+  }
+
+  .calendar-view-body.is-month-view .calendar-month-week-row:not(#gd-month-guard) {
+    /* 넓은 화면용 "숫자 + 일정 3줄" 최소 높이(6-A 블록의 flex-basis)를 풀어서
+       좁은 화면에서는 숫자 + 색 점 높이만큼만 차지하게 한다. */
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    grid-template-rows: auto !important;
+  }
+
+  /* 7개 열이 위젯 폭 안에서 줄어들 수 있게(minmax(0, 1fr)) 강제한다.
+     위쪽 규칙의 칸 min-width 때문에 홈 위젯(약 360px)에서 토/일 열이 잘려 나갔다. */
+  .calendar-view-body.is-month-view :is(.calendar-month-weekdays, .calendar-month-week-row):not(#gd-month-guard) {
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  .calendar-view-body.is-month-view .calendar-month-day-cell:not(#gd-month-guard) {
+    min-width: 0 !important;
+    min-height: 46px !important;
+    height: auto !important;
+    padding: var(--gd-sp-1) var(--gd-sp-half) !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gd-sp-1);
+    grid-row: 1 !important;
+  }
+
+  .calendar-month-day-cell .calendar-month-day-top:not(#gd-month-guard) {
+    justify-content: center !important;
+    width: 100%;
+  }
+
+  .calendar-month-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gd-sp-1);
+    min-height: 8px;
+  }
+
+  .calendar-month-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--gd-radius-pill);
+  }
+
+  /* agenda 목록: Week compact 카드(.calendar-week-compact-event)와 같은 모양 */
+  .calendar-month-agenda {
+    display: grid;
+    gap: var(--gd-sp-2);
+    padding-top: var(--gd-sp-1);
+  }
+
+  .calendar-month-agenda-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: var(--gd-sp-half) var(--gd-sp-half) 0;
+    font-size: var(--gd-widget-text-meta);
+    font-weight: 750;
+  }
+
+  .calendar-month-agenda-title span {
+    font-size: var(--gd-widget-text-caption);
+    font-weight: var(--gd-weight-semibold);
+  }
+
+  .calendar-month-agenda-item {
+    min-width: 0;
+    width: 100%;
+    padding: var(--gd-sp-2) var(--gd-sp-2);
+    display: grid;
+    gap: var(--gd-sp-1);
+    text-align: left;
+    border-radius: var(--gd-radius-control);
+  }
+
+  .calendar-month-agenda-item strong {
+    min-width: 0;
+    font-size: var(--gd-widget-text-meta);
+    overflow-wrap: anywhere;
+  }
+
+  .calendar-month-agenda-item small {
+    font-size: var(--gd-widget-text-caption);
+  }
+}
+
+/* ============================================================
+   9. Google Calendar 연결 줄
+   ------------------------------------------------------------
+   위젯 맨 아래 "Google Calendar Sync / Connect" 줄.
+   색: src/styles/themes/widgets/calendar.css 의 같은 이름 섹션
+   ============================================================ */
+
+.calendar-sync-preview {
+  flex: 0 0 auto;
+  padding: var(--gd-widget-panel-pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gd-widget-stack-gap);
+  /* 위 요소와의 간격은 부모 .calendar-widget-frame 의 gap 이 만든다.
+     margin-top: auto 는 "간격"이 아니라 남는 높이가 있을 때 이 줄을 맨 아래로 미는 용도다
+     (남는 높이가 없으면 0 이 되어 부모 gap 만 남는다). 그래서 좁은 화면/모바일에서
+     margin-top 을 숫자로 다시 주지 않는다 — 주면 gap + margin 이 겹쳐 두 배가 된다. */
+  margin-top: auto !important;
+}
+
+.calendar-sync-button {
+  height: 25px;
+  padding: 0 var(--gd-sp-2);
+  font-size: var(--gd-widget-text-caption);
+}
+
+/* 연동 기능이 준비되기 전까지 Connect 버튼은 disabled(CalendarWidget.tsx Sync Footer).
+   테마별 버튼 면은 그대로 두고 투명도와 커서만 바꿔 "아직 누를 수 없음"을 표시한다. */
+
+.calendar-sync-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ※ 이 규칙은 "2. 상단 도구줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+/* Small calendar cards need their toolbar and sync preview to stack inside the
+   widget instead of depending on global override rules. */
+
+@container gd-widget (max-width: 620px) {
+  .calendar-widget-toolbar {
+    align-items: stretch !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .calendar-widget-toolbar > div:first-child,
+  .calendar-widget-toolbar > .calendar-view-tools,
+  .calendar-date-input {
+    width: 100% !important;
+  }
+
+  .calendar-view-tools > .calendar-view-toggle {
+    width: auto !important;
+    flex: 1 1 0;
+  }
+
+  .calendar-view-toggle {
+    justify-content: space-between !important;
+  }
+
+  .calendar-view-button {
+    flex: 1 1 0 !important;
   }
 
   .calendar-sync-preview {
-    padding: 8px 10px !important;
-    margin-top: 0 !important;
+    align-items: stretch !important;
+    flex-direction: column !important;
   }
+}
+
+/* ※ 이 규칙은 "1. 위젯 뼈대와 크기 변수" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+/* Toolbar density
+   Date navigation과 Segmented Control은 서로 다른 control group이다.
+   충분한 폭에서는 같은 행, 좁은 폭에서는 group 단위 두 행만 사용하며
+   개별 button은 절대 세로로 쌓지 않는다. */
+
+.calendar-widget-toolbar {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center !important;
+  gap: var(--gd-sp-2) !important;
+  flex-wrap: nowrap !important;
+}
+
+/* ※ 이 규칙은 "2. 상단 도구줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.calendar-view-tools > .calendar-view-toggle {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+/* ※ 이 규칙은 "1. 위젯 뼈대와 크기 변수" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+@container calendar-widget (max-height: 470px) {
+
 
   .calendar-widget-frame {
     --gd-calendar-month-row-min: clamp(36px, 7cqw, 44px);
@@ -2821,7 +2403,7 @@ body.theme-pixel-desk .career-cover-status-select option {
   }
 
   .calendar-current-label {
-    font-size: 10px !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
 
   .calendar-widget-frame {
@@ -2833,88 +2415,9 @@ body.theme-pixel-desk .career-cover-status-select option {
   }
 }
 
-.calendar-week-timeline {
-  min-width: 0 !important;
-}
-
-.calendar-week-header {
-  grid-template-columns:
-    var(--gd-calendar-week-time-col)
-    repeat(7, minmax(var(--gd-calendar-week-day-min), 1fr)) !important;
-  min-width: calc(
-    var(--gd-calendar-week-time-col) +
-      (var(--gd-calendar-week-day-min) * 7)
-  ) !important;
-}
-
-.calendar-week-grid {
-  grid-template-columns: var(--gd-calendar-week-time-col) 1fr !important;
-  min-width: calc(
-    var(--gd-calendar-week-time-col) +
-      (var(--gd-calendar-week-day-min) * 7)
-  ) !important;
-}
-
-.calendar-week-days,
-.calendar-week-all-day-grid {
-  grid-template-columns: repeat(7, minmax(var(--gd-calendar-week-day-min), 1fr)) !important;
-  min-width: calc(var(--gd-calendar-week-day-min) * 7) !important;
-}
-
-.calendar-week-time-spacer,
-.calendar-week-times,
-.calendar-week-all-day-label {
-  width: var(--gd-calendar-week-time-col) !important;
-}
-
-.calendar-week-day-header {
-  min-width: 0 !important;
-}
-
-.calendar-week-event,
-.calendar-week-range-bar {
-  color: hsl(230 30% 18% / 0.86) !important;
-  background: color-mix(in srgb, var(--event-color, #bfcfff) 92%, white 8%) !important;
-}
-
-.calendar-floating-window {
-  background:
-    linear-gradient(145deg, hsl(0 0% 100% / 0.88), hsl(245 32% 96% / 0.74)) !important;
-  border-color: hsl(0 0% 100% / 0.72) !important;
-  backdrop-filter: blur(34px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(34px) saturate(165%) !important;
-}
-
-.calendar-floating-window .floating-window-body {
-  overflow: hidden !important;
-  padding: 0 !important;
-}
-
-.calendar-floating-window .calendar-modal-body {
-  height: 100% !important;
-  max-height: none !important;
-  padding: 16px !important;
-  display: grid !important;
-  align-content: start !important;
-  gap: 12px !important;
-  overflow: auto !important;
-}
-
-.calendar-floating-window .calendar-detail-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 12px !important;
-}
-
-.calendar-floating-window .calendar-field input,
-.calendar-floating-window .calendar-field textarea {
-  background: hsl(0 0% 100% / 0.48) !important;
-  border-color: hsl(0 0% 100% / 0.58) !important;
-}
-
-.calendar-floating-window .event-color-picker {
-  background: hsl(0 0% 100% / 0.34) !important;
-  border-color: hsl(0 0% 100% / 0.48) !important;
-}
+/* ※ 이 규칙은 "2. 상단 도구줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 @container calendar-widget (max-width: 520px) {
   .calendar-widget-frame {
@@ -2950,7 +2453,6 @@ body.theme-pixel-desk .career-cover-status-select option {
   .calendar-sync-preview {
     flex-direction: row !important;
     align-items: center !important;
-    padding: 8px 10px !important;
     margin-top: 0 !important;
   }
 
@@ -2960,11 +2462,11 @@ body.theme-pixel-desk .career-cover-status-select option {
 
   .calendar-week-day-header {
     height: 40px !important;
-    font-size: 10px !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
 
   .calendar-week-day-header strong {
-    font-size: 10px !important;
+    font-size: var(--gd-widget-text-caption) !important;
   }
 }
 
@@ -2972,7 +2474,6 @@ body.theme-pixel-desk .career-cover-status-select option {
   .calendar-sync-preview {
     flex-direction: row !important;
     align-items: center !important;
-    padding: 8px 10px !important;
     margin-top: 0 !important;
   }
 
@@ -2981,665 +2482,9 @@ body.theme-pixel-desk .career-cover-status-select option {
   }
 }
 
-/* Month/Week의 최소 column 폭은 view body 안에서만 scroll된다.
-   430px 미만에서도 day cell 자체가 겹치지 않고 event chip을 읽을 수 있다. */
-@container calendar-widget (max-width: 430px) {
-  .calendar-view-body.is-month-view {
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-  }
-
-  .calendar-view-body.is-month-view .calendar-month-board {
-    width: 420px !important;
-    min-width: 420px !important;
-    max-width: none !important;
-  }
-}
-
-/* Month-only vertical fit.
-   The shared calendar frame stays comfortable for Day/Week. Month view gets
-   a tighter title-to-grid rhythm so the six calendar rows receive more height
-   without shrinking the event chips themselves. / 월간 화면만 상단 간격을 압축한다. */
-.calendar-widget-frame:has(.calendar-view-body.is-month-view) {
-  gap: 6px !important;
-}
-
-.calendar-widget-frame:has(.calendar-view-body.is-month-view) .calendar-current-label {
-  margin-top: 0 !important;
-  line-height: 1.05 !important;
-}
-
-.calendar-view-body.is-month-view {
-  padding-top: 0 !important;
-}
-
-.calendar-view-body.is-month-view .calendar-month-board {
-  gap: 3px !important;
-}
-
-.calendar-view-body.is-month-view .calendar-month-weekdays {
-  margin-bottom: 2px !important;
-  line-height: 1 !important;
-}
-
-.calendar-floating-window {
-  container-type: inline-size;
-  container-name: calendar-floating-window;
-}
-
-@container calendar-floating-window (max-width: 620px) {
-  .calendar-floating-window .calendar-detail-grid {
-    grid-template-columns: 1fr !important;
-  }
-}
-
-html[data-theme="glass-dark"] .calendar-floating-window,
-body[data-theme="glass-dark"] .calendar-floating-window,
-html.theme-glass-dark .calendar-floating-window,
-body.theme-glass-dark .calendar-floating-window,
-html[data-theme="aurora"] .calendar-floating-window,
-body[data-theme="aurora"] .calendar-floating-window,
-html.theme-aurora .calendar-floating-window,
-body.theme-aurora .calendar-floating-window {
-  background:
-    linear-gradient(145deg, rgb(25 31 49 / 0.86), rgb(10 14 25 / 0.78)) !important;
-  border-color: rgb(184 202 246 / 0.24) !important;
-}
-
-html[data-theme="glass-dark"] .calendar-floating-window .calendar-field input,
-html[data-theme="glass-dark"] .calendar-floating-window .calendar-field textarea,
-html[data-theme="glass-dark"] .calendar-floating-window .event-color-picker,
-body[data-theme="glass-dark"] .calendar-floating-window .calendar-field input,
-body[data-theme="glass-dark"] .calendar-floating-window .calendar-field textarea,
-body[data-theme="glass-dark"] .calendar-floating-window .event-color-picker,
-html.theme-glass-dark .calendar-floating-window .calendar-field input,
-html.theme-glass-dark .calendar-floating-window .calendar-field textarea,
-html.theme-glass-dark .calendar-floating-window .event-color-picker,
-body.theme-glass-dark .calendar-floating-window .calendar-field input,
-body.theme-glass-dark .calendar-floating-window .calendar-field textarea,
-body.theme-glass-dark .calendar-floating-window .event-color-picker {
-  background: rgb(255 255 255 / 0.12) !important;
-  border-color: rgb(190 208 250 / 0.18) !important;
-  color: rgb(239 244 255 / 0.92) !important;
-}
-
-/* Calendar density + color input polish
-   Month/Week keeps the saved events intact but collapses overflow into +N
-   affordances, matching Google Calendar-style dense schedules.
-   많은 일정은 데이터는 유지하고 화면에서만 +N으로 압축해 작은 위젯 높이를 지킨다. */
-.calendar-month-more-chip,
-.calendar-week-more-bar,
-.calendar-week-more-timed {
-  min-width: 0 !important;
-  border: 1px solid hsl(0 0% 100% / 0.48) !important;
-  background: hsl(0 0% 100% / 0.38) !important;
-  color: hsl(var(--foreground) / 0.62) !important;
-  font-size: 9px !important;
-  font-weight: 850 !important;
-  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.54) !important;
-}
-
-.calendar-month-more-chip {
-  height: 18px !important;
-  padding: 0 7px !important;
-  line-height: 18px !important;
-  text-align: left !important;
-}
-
-.calendar-week-all-day {
-  min-height: 68px !important;
-}
-
-.calendar-week-all-day-grid {
-  align-items: start !important;
-  grid-auto-rows: 24px !important;
-  row-gap: 3px !important;
-}
-
-.calendar-week-more-bar {
-  height: 22px !important;
-  padding: 0 10px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-}
-
-.calendar-week-grid {
-  min-height: 792px !important;
-}
-
-.calendar-week-times {
-  grid-template-rows: repeat(18, 44px) !important;
-}
-
-.calendar-week-hour-line {
-  height: 44px !important;
-}
-
-.calendar-week-more-timed {
-  position: sticky !important;
-  top: 4px !important;
-  left: 6px !important;
-  z-index: 5 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  height: 18px !important;
-  padding: 0 7px !important;
-}
-
-/* Calendar overflow popover
-   Shared by Month + Week +N affordances. It turns hidden schedule counts into
-   clickable rows that open the existing event editor instead of acting as a
-   passive tooltip. / 겹친 일정 +N을 실제 편집 가능한 목록으로 바꾼다. */
-.calendar-overflow-preview,
-.calendar-month-event-preview {
-  z-index: 100000 !important;
-}
-
-.calendar-overflow-preview {
-  position: fixed;
-  width: min(310px, calc(100vw - 24px));
-  padding: 10px;
-  display: grid;
-  gap: 8px;
-  border: 1px solid hsl(0 0% 100% / 0.48);
-  background:
-    linear-gradient(145deg, hsl(var(--card) / 0.92), hsl(var(--card) / 0.78));
-  box-shadow:
-    0 18px 46px hsl(230 22% 18% / 0.24),
-    inset 0 1px 0 hsl(0 0% 100% / 0.58);
-  backdrop-filter: blur(18px) saturate(130%);
-  -webkit-backdrop-filter: blur(18px) saturate(130%);
-}
-
-.calendar-overflow-preview > strong {
-  font-size: 11px;
-  font-weight: 900;
-  color: hsl(var(--foreground) / 0.88);
-}
-
-.calendar-overflow-preview-list {
-  display: grid;
-  gap: 6px;
-}
-
-.calendar-overflow-preview-item {
-  width: 100%;
-  min-width: 0;
-  padding: 8px 9px;
-  display: grid;
-  gap: 3px;
-  text-align: left;
-  border: 1px solid hsl(0 0% 100% / 0.38);
-  background: hsl(0 0% 100% / 0.3);
-  color: hsl(var(--foreground) / 0.78);
-}
-
-.calendar-overflow-preview-item:hover {
-  background: hsl(0 0% 100% / 0.48);
-  color: hsl(var(--foreground) / 0.94);
-}
-
-.calendar-overflow-preview-item strong,
-.calendar-overflow-preview-item span {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.calendar-overflow-preview-item strong {
-  font-size: 11px;
-  font-weight: 850;
-}
-
-.calendar-overflow-preview-item span {
-  font-size: 9.5px;
-  font-weight: 700;
-  color: hsl(var(--muted-foreground) / 0.78);
-}
-
-/* Week edit blocks
-   A lightweight scheduling layer for creating new events from 30-minute visual
-   slots. Existing event edits still happen in the normal event modal.
-   / 주간 편집 모드의 빠른 일정 생성 레이어. */
-.calendar-week-edit-toggle {
-  min-height: 30px;
-  border: 1px solid hsl(0 0% 100% / 0.42);
-  padding: 0 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: hsl(0 0% 100% / 0.28);
-  color: hsl(var(--foreground) / 0.68);
-  font-size: 10.5px;
-  font-weight: 850;
-}
-
-.calendar-week-edit-toggle.is-active {
-  background: hsl(var(--primary) / 0.16);
-  border-color: hsl(var(--primary) / 0.3);
-  color: hsl(var(--primary));
-}
-
-.calendar-week-day-column.is-editing {
-  cursor: crosshair;
-}
-
-.calendar-week-edit-grid {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-rows: repeat(36, 22px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.calendar-week-edit-grid span {
-  border-bottom: 1px dashed hsl(var(--foreground) / 0.08);
-}
-
-.calendar-week-day-column.is-editing:hover .calendar-week-edit-grid {
-  background: hsl(var(--primary) / 0.05);
-}
-
-.calendar-week-edit-selection {
-  position: absolute;
-  left: 6px;
-  right: 6px;
-  border: 1px solid hsl(var(--primary) / 0.38);
-  background: hsl(var(--primary) / 0.16);
-  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.46);
-  pointer-events: none;
-  z-index: 2;
-}
-
-.calendar-week-edit-selection.is-resizing {
-  background: hsl(42 90% 60% / 0.2);
-  border-color: hsl(42 84% 48% / 0.44);
-}
-
-.calendar-week-event:hover,
-.calendar-week-event.is-focused {
-  outline: 2px solid hsl(var(--primary) / 0.38);
-  outline-offset: 2px;
-  filter: brightness(1.03) saturate(1.04);
-}
-
-.calendar-week-event-resize-handle {
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 3px;
-  height: 7px;
-  background: hsl(0 0% 100% / 0.5);
-  border: 1px solid hsl(var(--foreground) / 0.12);
-  cursor: ns-resize;
-  opacity: 0;
-  transition: opacity 120ms ease;
-}
-
-.calendar-week-event:hover .calendar-week-event-resize-handle,
-.calendar-week-event.is-focused .calendar-week-event-resize-handle {
-  opacity: 1;
-}
-
-/* Week time-grid clarity
-   This is the all-theme readability layer for Weekly view. The base component
-   renders hour guides as elements; this layer adds quiet 30-minute rails to the
-   day columns themselves so time placement remains readable in glass, Mac,
-   Pixel, and Retro themes. / 모든 테마에서 주간 보기의 1시간선과 30분 보조선이
-   보이도록 컬럼 배경에 시간표 기준선을 추가한다. */
-.calendar-week-timeline {
-  --calendar-week-major-line: hsl(var(--foreground) / 0.16);
-  --calendar-week-minor-line: hsl(var(--foreground) / 0.08);
-  --calendar-week-column-line: hsl(var(--foreground) / 0.12);
-}
-
-.calendar-week-grid {
-  border-top: 1px solid var(--calendar-week-major-line);
-}
-
-.calendar-week-time {
-  border-bottom: 1px solid var(--calendar-week-major-line);
-  background:
-    linear-gradient(
-      to bottom,
-      transparent calc(50% - 0.5px),
-      var(--calendar-week-minor-line) calc(50% - 0.5px),
-      var(--calendar-week-minor-line) calc(50% + 0.5px),
-      transparent calc(50% + 0.5px)
-    );
-}
-
-.calendar-week-day-column {
-  background-image:
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 21px,
-      var(--calendar-week-minor-line) 21px,
-      var(--calendar-week-minor-line) 22px,
-      transparent 22px,
-      transparent 43px,
-      var(--calendar-week-major-line) 43px,
-      var(--calendar-week-major-line) 44px
-    );
-}
-
-.calendar-week-day-column.is-selected {
-  background-image:
-    linear-gradient(hsl(var(--primary) / 0.06), hsl(var(--primary) / 0.06)),
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 21px,
-      var(--calendar-week-minor-line) 21px,
-      var(--calendar-week-minor-line) 22px,
-      transparent 22px,
-      transparent 43px,
-      var(--calendar-week-major-line) 43px,
-      var(--calendar-week-major-line) 44px
-    );
-}
-
-.event-color-picker {
-  align-items: center !important;
-}
-
-.event-color-custom-chip {
-  position: relative !important;
-  width: 24px !important;
-  height: 24px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  overflow: hidden !important;
-  cursor: pointer !important;
-  color: hsl(var(--foreground) / 0.58) !important;
-  background: hsl(0 0% 100% / 0.48) !important;
-  border: 2px solid hsl(0 0% 100% / 0.82) !important;
-  box-shadow:
-    0 4px 12px hsl(220 20% 20% / 0.1),
-    inset 0 1px 0 hsl(0 0% 100% / 0.86) !important;
-}
-
-.event-color-custom-chip input {
-  position: absolute !important;
-  inset: 0 !important;
-  opacity: 0 !important;
-  cursor: pointer !important;
-}
-
-.event-color-hex-field {
-  min-width: 104px !important;
-  display: inline-grid !important;
-  grid-template-columns: auto minmax(72px, 1fr) !important;
-  align-items: center !important;
-  gap: 6px !important;
-  padding: 3px 6px !important;
-  background: hsl(0 0% 100% / 0.28) !important;
-  border: 1px solid hsl(0 0% 100% / 0.42) !important;
-}
-
-.event-color-hex-field span {
-  font-size: 9px !important;
-  font-weight: 850 !important;
-  color: hsl(var(--foreground) / 0.44) !important;
-}
-
-.event-color-hex-field input {
-  width: 78px !important;
-  height: 22px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  outline: 0 !important;
-  background: transparent !important;
-  font-size: 10px !important;
-  font-weight: 800 !important;
-  color: hsl(var(--foreground) / 0.74) !important;
-}
-
-/* =========================================================
-   Pixel Desk final event color bridge
-   Calendar has several late responsive rules and the Pixel theme has hard
-   Win98 panel backgrounds. Keep event surfaces data-colored in every view.
-   / Month, Week, Day 모두 일정별 --event-color가 마지막에 보이도록 한다.
-========================================================= */
-
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-)
-  :is(
-    .calendar-event-item,
-    .calendar-week-event,
-    .calendar-week-range-bar,
-    .calendar-range-chip,
-    .calendar-month-single-chip
-  ) {
-  background:
-    color-mix(in srgb, var(--event-color, #fff3b0) 86%, #ffffff 14%) !important;
-  color: #111111 !important;
-  border-top: 1px solid #ffffff !important;
-  border-left: 1px solid #ffffff !important;
-  border-right: 1px solid #606060 !important;
-  border-bottom: 1px solid #606060 !important;
-  box-shadow:
-    inset 1px 1px 0 color-mix(in srgb, var(--event-color, #fff3b0) 28%, #ffffff 72%) !important;
-  filter: saturate(1.05) brightness(1.02) !important;
-}
-
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-)
-  .calendar-range-chip {
-  opacity: 0.72 !important;
-}
-
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-)
-  :is(.calendar-event-item:hover, .calendar-week-event:hover, .calendar-week-range-bar:hover, .calendar-month-single-chip:hover, .calendar-range-chip:hover) {
-  background:
-    color-mix(in srgb, var(--event-color, #fff3b0) 96%, #ffffff 4%) !important;
-  opacity: 0.96 !important;
-  filter: saturate(1.18) brightness(1.03) !important;
-}
-
-:is(
-  html[data-theme="pixel-desk"],
-  body[data-theme="pixel-desk"],
-  html.theme-pixel-desk,
-  body.theme-pixel-desk,
-  html.pixel-desk,
-  body.pixel-desk,
-  html.theme-pixel,
-  body.theme-pixel
-)
-  :is(.calendar-event-item, .calendar-week-event, .calendar-week-range-bar, .calendar-month-single-chip)
-  :is(strong, span, .calendar-event-title, .calendar-event-time, .calendar-event-location) {
-  color: #111111 !important;
-}
-
-/* Event color contract / 일정 색상 계약
-   MonthCalendar.tsx supplies --event-color from the saved event color. Keep
-   that color visible in the resting state; theme chrome must not turn every
-   event into a gray chip. Hover deepens the same color without changing layout. */
-.calendar-month-single-chip,
-.calendar-month-range-layer .calendar-range-chip {
-  background: var(--event-color, #bfd8ff) !important;
-  opacity: 0.92 !important;
-  color: hsl(230 28% 18% / 0.9) !important;
-  border-color: color-mix(in srgb, var(--event-color, #bfd8ff) 72%, #ffffff 28%) !important;
-  filter: saturate(1.08) brightness(1.02) !important;
-  transition: filter 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
-}
-
-.calendar-month-single-chip:hover,
-.calendar-month-range-layer .calendar-range-chip:hover {
-  background: color-mix(in srgb, var(--event-color, #bfd8ff) 78%, #6c557d 22%) !important;
-  opacity: 1 !important;
-  filter: saturate(1.3) brightness(0.94) !important;
-  box-shadow:
-    0 6px 14px color-mix(in srgb, var(--event-color, #bfd8ff) 42%, transparent),
-    inset 0 1px 0 rgb(255 255 255 / 0.72) !important;
-}
-
-/* Existing hover details remain intentionally small so they do not cover the
-   month grid. / 일정 위에 뜨는 정보는 달력 가독성을 위해 작은 팝업으로 둔다. */
-.calendar-month-event-preview {
-  width: min(230px, calc(100vw - 24px)) !important;
-  padding: 9px 10px !important;
-}
-
-.calendar-month-event-preview-title {
-  margin-bottom: 4px !important;
-  font-size: 12px !important;
-}
-
-.calendar-month-event-preview-time,
-.calendar-month-event-preview-line {
-  font-size: 10px !important;
-}
-
-/* Event and cell corners use the shared widget radius hierarchy. */
-
-/* Full Calendar view: keep the same widget/data tree, but move its card above
- * the dashboard so month and week layouts can use the whole available screen. */
-.calendar-full-view-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 2147482500;
-  display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  padding: max(10px, env(safe-area-inset-top))
-    max(10px, env(safe-area-inset-right))
-    max(10px, env(safe-area-inset-bottom))
-    max(10px, env(safe-area-inset-left));
-  background: hsl(var(--background) / 0.28);
-  backdrop-filter: blur(34px) saturate(145%);
-  -webkit-backdrop-filter: blur(34px) saturate(145%);
-  overflow: hidden;
-  overscroll-behavior: contain;
-  isolation: isolate;
-}
-
-.calendar-full-view-layer > .calendar-widget-card {
-  display: grid !important;
-  grid-template-rows: auto minmax(0, 1fr) !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  max-height: none !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  color: hsl(var(--foreground));
-  border-radius: var(--gd-radius-panel, 16px);
-}
-
-/* A portal has no dashboard slot to provide a definite content height. */
-.calendar-full-view-layer .widget-frame__body {
-  overflow: hidden !important;
-}
-
-.calendar-full-view-layer .calendar-widget-frame {
-  height: 100%;
-  min-height: 0;
-}
-
-.calendar-full-view-layer .calendar-view-body {
-  flex: 1 1 0;
-  min-height: 0;
-}
-
-.calendar-full-view-layer .calendar-current-label {
-  color: hsl(var(--foreground) / 0.85);
-}
-
-/* A narrow widget cannot fit a seven-column time grid. Use the same events in
-   a complete Monday–Sunday list at any viewport size, including narrow laptop
-   widgets and the full-view portal on a phone. */
-.calendar-week-compact { display: none; }
-.calendar-week-navigation-label {
-  min-width: 0; flex: 1 1 auto; text-align: center;
-  font-size: 13px; font-weight: 750; white-space: nowrap;
-  overflow: hidden; text-overflow: ellipsis;
-}
-.calendar-current-label.is-week-view { display: none; }
-.calendar-week-compact-day { display: grid; gap: 6px; padding: 9px 2px 12px; border-bottom: 1px solid var(--gd-inner-border); }
-.calendar-week-compact-date {
-  width: 100%; min-height: 30px; padding: 3px 8px;
-  display: flex; align-items: center; justify-content: space-between;
-  text-align: left; font-size: 12px; font-weight: 750;
-  background: var(--gd-inner-bg); border: 1px solid var(--gd-inner-border);
-  border-radius: var(--gd-radius-control);
-}
-.calendar-week-compact-day.is-selected .calendar-week-compact-date { color: hsl(var(--primary)); }
-.calendar-week-compact-date span { font-size: 11px; font-weight: 650; opacity: .72; }
-.calendar-week-compact-event {
-  min-width: 0; width: 100%; padding: 8px 10px;
-  display: grid; gap: 3px; text-align: left;
-  background: var(--gd-inner-bg); border: 1px solid var(--gd-inner-border);
-  border-left: 4px solid var(--event-color, hsl(var(--primary)));
-  border-radius: var(--gd-radius-control);
-}
-.calendar-week-compact-event strong { min-width: 0; font-size: 12px; overflow-wrap: anywhere; }
-.calendar-week-compact-event small { min-width: 0; font-size: 10px; opacity: .72; }
-.calendar-week-compact-empty { margin: 0; padding: 5px 10px; font-size: 11px; opacity: .65; }
-@container calendar-widget (max-width: 680px) {
-  .calendar-week-compact { display: grid; flex: 1 1 0; min-height: 0; overflow-y: auto; align-content: start; }
-  .calendar-week-timeline { display: none !important; }
-}
-
-/* Full-view workspace: reserve the viewport for the calendar and keep the
-   underlying dashboard text out of the reading surface. */
-html body .calendar-full-view-layer > .calendar-widget-card {
-  background: hsl(var(--background) / 0.96) !important;
-  backdrop-filter: blur(56px) saturate(145%) !important;
-  -webkit-backdrop-filter: blur(56px) saturate(145%) !important;
-}
-
-.calendar-full-view-layer .calendar-widget-toolbar {
-  padding-bottom: 10px;
-  border-bottom: 1px solid hsl(var(--foreground) / 0.10);
-}
-
-.calendar-full-view-layer :is(button, input, .calendar-view-toggle, .calendar-month-day-cell) {
-  border-radius: var(--gd-radius-control) !important;
-}
-
-.calendar-full-view-layer .calendar-current-label {
-  font-size: 16px;
-  font-weight: 750;
-  padding-block: 6px;
-}
-
-@supports (backdrop-filter: blur(1px)) {
-  html body .calendar-full-view-layer > .calendar-widget-card {
-    backdrop-filter: blur(56px) saturate(145%) !important;
-  }
-}
+/* ※ 이 규칙은 "2. 상단 도구줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 @media (max-width: 767px) {
   .calendar-full-view-layer {
@@ -3651,20 +2496,20 @@ html body .calendar-full-view-layer > .calendar-widget-card {
 
   .calendar-full-view-layer .calendar-widget-toolbar {
     grid-template-columns: minmax(0, 1fr) !important;
-    gap: 10px !important;
+    gap: var(--gd-sp-2) !important;
   }
 
   .calendar-full-view-layer .calendar-widget-toolbar > div:first-child {
     display: grid !important;
     grid-template-columns: 32px minmax(0, 1fr) 32px auto;
-    gap: 5px;
+    gap: var(--gd-sp-1);
   }
 
   .calendar-full-view-layer .calendar-date-input {
     width: 100%;
-    font-size: 13px !important;
+    font-size: var(--gd-widget-text-item) !important;
     height: 34px;
-    padding-inline: 6px;
+    padding-inline: var(--gd-sp-2);
     text-align: center;
   }
 
@@ -3673,27 +2518,27 @@ html body .calendar-full-view-layer > .calendar-widget-card {
   .calendar-full-view-layer .calendar-nav-button,
   .calendar-full-view-layer .calendar-today-button {
     height: 32px;
-    font-size: 10px;
+    font-size: var(--gd-widget-text-caption);
   }
 
   .calendar-full-view-layer .calendar-view-tools {
     justify-content: space-between;
-    gap: 6px;
+    gap: var(--gd-sp-2);
   }
   .calendar-full-view-layer .calendar-view-toggle {
     height: 30px;
     flex: 1;
-    padding: 2px;
+    padding: var(--gd-sp-half);
   }
   .calendar-full-view-layer .calendar-view-button {
     height: 24px;
     min-height: 24px;
-    padding-inline: 8px;
-    font-size: 10px;
+    padding-inline: var(--gd-sp-2);
+    font-size: var(--gd-widget-text-caption);
   }
   .calendar-full-view-layer .calendar-week-edit-toggle {
     min-height: 30px;
-    font-size: 10px;
+    font-size: var(--gd-widget-text-caption);
   }
 
   .calendar-full-view-layer .calendar-view-body.is-month-view {
@@ -3708,42 +2553,273 @@ html body .calendar-full-view-layer > .calendar-widget-card {
   }
 
   .calendar-full-view-layer :is(.calendar-month-weekdays, .calendar-month-week-row) {
-    column-gap: 3px !important;
+    column-gap: var(--gd-sp-1) !important;
   }
 
   .calendar-full-view-layer .calendar-month-week-row > .calendar-month-day-cell {
-    padding-inline: 3px !important;
+    padding-inline: var(--gd-sp-1) !important;
   }
 
   .calendar-full-view-layer .calendar-sync-preview {
-    padding: 10px 0 !important;
-    border-top: 1px solid hsl(var(--foreground) / 0.10);
-    font-size: 11px;
+    padding: var(--gd-sp-2) 0 !important;
+    font-size: var(--gd-widget-text-caption);
   }
 }
 
-/* Aurora is a dark wallpaper theme. These day cards used fixed dark ink that
-   was intended for pale glass, so give Aurora's event details light ink on a
-   deeper, calmer card while preserving the event-color stripe and Career tag. */
-:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
-  :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-event-item {
-  color: #f6f7ff !important;
-  background: linear-gradient(145deg, rgb(28 34 59 / 0.94), rgb(19 24 44 / 0.92)) !important;
-  border-color: rgb(194 207 255 / 0.3) !important;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 8px 20px rgb(0 0 0 / 0.18) !important;
+/* ---------------------------------------------------------
+   노트북 모드 (.app-shell-surface.is-laptop) — 일(Day) 목록을 촘촘하게
+   ---------------------------------------------------------
+   예전에는 widget-frame/widget-size-compact-laptop.css 에 있었다. 그 파일은 모든 위젯 공통 규칙
+   (본문 버튼·입력칸 크기)만 두고, Calendar 고유 클래스는 여기로 옮겼다.
+   연결: 노트북 모드 전환 = app/layout-modes.css 와 DashboardGrid.tsx,
+         글자 크기 토큰 = foundation/layout-tokens.css "9-1. 노트북 모드",
+         화면 = components/widgets/calendar/CalendarWidget.tsx.
+   선택자 우선순위가 높고(.app-shell-surface.is-laptop .calendar-widget-card …) 대부분 !important
+   라서, 파일을 앞으로 옮겨도 결과는 같다 (노트북 모드 computed style 비교로 확인). */
+/* CalendarWidget.tsx day list: keep the company/action title readable in one
+   line, with its time below. The list owns overflow, not the event button. */
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-current-label {
+  font-size: var(--gd-widget-text-caption) !important;
+  margin-top: 0 !important;
 }
 
-:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
-  :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-event-title {
-  color: #ffffff !important;
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-list {
+  gap: var(--gd-sp-1);
 }
 
-:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
-  :is(.calendar-widget-card, .calendar-full-view-layer) :is(.calendar-event-time, .calendar-event-location) {
-  color: #e1e6fa !important;
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-item {
+  padding: var(--gd-sp-1) var(--gd-sp-2) !important;
+  min-height: 40px !important;
+  overflow: hidden;
 }
 
-:is(html[data-theme="aurora"], body[data-theme="aurora"], html.theme-aurora, body.theme-aurora)
-  :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-current-label {
-  color: #f2f4ff !important;
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-item > div,
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-item > div > div:first-child {
+  min-width: 0;
+}
+
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--gd-widget-text-caption) !important;
+  line-height: 1.2;
+  font-weight: 700 !important;
+}
+
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-time,
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-event-location {
+  margin-top: 1px;
+  font-size: var(--gd-widget-text-caption) !important;
+  line-height: 1.2;
+  font-weight: 500 !important;
+}
+
+.app-shell-surface.is-laptop .calendar-widget-card .calendar-career-badge {
+  flex: 0 0 auto;
+  padding: 1px var(--gd-sp-1);
+  font-size: var(--gd-widget-text-caption) !important;
+}
+
+/* ============================================================
+   날짜 이동 줄 + 보기 전환 줄 (모든 테마 · 모든 화면 공통 배치)
+   ------------------------------------------------------------
+   구조: components/widgets/CalendarWidget.tsx
+     .calendar-widget-toolbar
+       ├ .calendar-date-row      [‹  Dec 13, 2026  ›] [Today]
+       │   ├ .calendar-date-stepper  (‹ · 날짜 · › 를 한 덩어리 캡슐로)
+       │   │   └ .calendar-date-picker > span 글자 + 투명 date input
+       │   └ .calendar-today-button  (테두리 없는 글자 버튼)
+       └ .calendar-view-tools    [Day | Week | Month] [✎ Edit]
+   왜: 예전엔 네 개가 따로 된 상자라 높이(32/36/40)·모양이 제각각이었고, 휴대폰에서 date input
+       글자만 16px(iOS 확대 방지)로 커져 "너무 어색"하다는 피드백을 여러 번 받았다.
+       두 줄 모두 높이 32px(--gd-control-height-sm), 안쪽 버튼 28px, 글자 13px(item) 로 통일.
+   이 파일은 크기·배치만. 색·테두리는 themes/widgets/calendar.css 같은 이름 섹션.
+   모서리는 widget-frame/widget-corner-radius.css 토큰 → Pixel Desk 는 자동으로 0.
+   예전 규칙이 여러 파일(app/controls.css, responsive/*, 이 파일 위쪽)에 흩어져 있어
+   가짜 id(#gd-cal-bar)로 특정도를 올려 이 섹션 하나가 최종 배치를 정하게 했다.
+   ============================================================ */
+.calendar-widget-toolbar:not(#gd-cal-bar) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: var(--gd-sp-2) !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* ── 1줄: 날짜 이동 ── */
+.calendar-widget-toolbar > .calendar-date-row:not(#gd-cal-bar) {
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--gd-sp-2) !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.calendar-date-row > .calendar-date-stepper:not(#gd-cal-bar) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: var(--gd-control-height-sm) !important;
+  padding: 2px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0 !important;
+  border-radius: var(--gd-radius-control) !important;
+}
+
+/* 캡슐 안의 ‹ › : 28px 정사각, 캡슐보다 한 단계 작은 모서리 */
+.calendar-date-stepper > .calendar-nav-button:not(#gd-cal-bar) {
+  flex: 0 0 28px !important;
+  width: 28px !important;
+  min-width: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: calc(var(--gd-radius-control) - 2px) !important;
+}
+
+/* 가운데 날짜: 글자(span)는 보이기만, 투명 input 이 위를 덮어 눌림을 받는다 */
+.calendar-date-stepper > .calendar-date-picker:not(#gd-cal-bar) {
+  position: relative !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer;
+}
+
+.calendar-date-picker > .calendar-date-picker-label:not(#gd-cal-bar) {
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+  font-size: var(--gd-widget-text-item) !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.calendar-date-picker > .calendar-date-input:not(#gd-cal-bar) {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+  border: 0 !important;
+  cursor: pointer;
+}
+
+/* 데스크톱 브라우저는 input 아무 곳이나 눌러도 달력이 열리도록 표시 아이콘을 칸 전체로 늘린다 */
+.calendar-date-picker > .calendar-date-input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.calendar-date-row > .calendar-today-button:not(#gd-cal-bar) {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: var(--gd-control-height-sm) !important;
+  min-height: var(--gd-control-height-sm) !important;
+  padding: 0 var(--gd-sp-3) !important;
+  font-size: var(--gd-widget-text-item) !important;
+  font-weight: 600 !important;
+  border-radius: var(--gd-radius-control) !important;
+}
+
+/* ── 2줄: 보기 전환 + Edit ── */
+.calendar-widget-toolbar > .calendar-view-tools:not(#gd-cal-bar) {
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--gd-sp-2) !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+.calendar-view-tools > .calendar-view-toggle:not(#gd-cal-bar) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  height: var(--gd-control-height-sm) !important;
+  min-height: var(--gd-control-height-sm) !important;
+  padding: 2px !important;
+  display: flex !important;
+  gap: 2px !important;
+  border-radius: var(--gd-radius-control) !important;
+}
+
+.calendar-view-toggle > .calendar-view-button:not(#gd-cal-bar) {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 var(--gd-sp-2) !important;
+  font-size: var(--gd-widget-text-item) !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  border-radius: calc(var(--gd-radius-control) - 2px) !important;
+}
+
+.calendar-view-tools > .calendar-week-edit-toggle:not(#gd-cal-bar) {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: var(--gd-control-height-sm) !important;
+  min-height: var(--gd-control-height-sm) !important;
+  padding: 0 var(--gd-sp-3) !important;
+  gap: var(--gd-sp-1) !important;
+  font-size: var(--gd-widget-text-item) !important;
+  font-weight: 600 !important;
+  border-radius: var(--gd-radius-control) !important;
+}
+
+/* 3-B) 전체 보기(모바일): 좁아도 점 대신 칸 안에 일정 제목을 보여 준다(월간 달력 앱 형태).
+   좁은 모드(3) 다음에 둬야 덮어쓴다. 크기는 달력 내부 레이아웃이라 이 파일 담당. */
+@container calendar-widget (max-width: 520px) {
+  .calendar-widget.is-full-view .calendar-month-day-cell .calendar-month-single-events:not(#gd-month-guard) {
+    display: flex !important;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    overflow: hidden !important;
+  }
+  .calendar-widget.is-full-view .calendar-month-week-row > .calendar-month-range-layer:not(#gd-month-guard) {
+    display: grid !important;
+  }
+  .calendar-widget.is-full-view .calendar-month-dots:not(#gd-month-guard) {
+    display: none !important;
+  }
+  .calendar-widget.is-full-view .calendar-view-body.is-month-view .calendar-month-day-cell:not(#gd-month-guard) {
+    min-height: 96px !important;
+    align-items: stretch;
+    padding: var(--gd-sp-1) 2px !important;
+  }
+  .calendar-widget.is-full-view .calendar-month-day-cell .calendar-month-day-top:not(#gd-month-guard) {
+    justify-content: center !important;
+  }
+  .calendar-widget.is-full-view :is(.calendar-month-single-chip, .calendar-range-chip, .calendar-month-more-chip):not(#gd-month-guard) {
+    padding: 2px 3px !important;
+    font-size: 10px !important;
+    line-height: 1.25 !important;
+    border-radius: 4px !important;
+  }
+  .calendar-widget.is-full-view .calendar-month-single-chip:not(#gd-month-guard) {
+    white-space: normal !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    word-break: keep-all;
+  }
 }

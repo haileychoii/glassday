@@ -72,25 +72,25 @@ const createId = () => {
 const createDefaultStages = (): CareerStage[] => [
   {
     id: createId(),
-    label: "서류 제출",
+    label: "Application submitted",
     status: "todo",
     kind: "document-submit",
   },
   {
     id: createId(),
-    label: "서류 발표",
+    label: "Document screening result",
     status: "todo",
     kind: "document-result",
   },
   {
     id: createId(),
-    label: "필기 전형",
+    label: "Written exam",
     status: "todo",
     kind: "written-exam",
   },
-  { id: createId(), label: "1차 면접", status: "todo", kind: "interview-1" },
-  { id: createId(), label: "2차 면접", status: "todo", kind: "interview-2" },
-  { id: createId(), label: "최종 결과", status: "todo", kind: "final-result" },
+  { id: createId(), label: "Interview 1", status: "todo", kind: "interview-1" },
+  { id: createId(), label: "Interview 2", status: "todo", kind: "interview-2" },
+  { id: createId(), label: "Final result", status: "todo", kind: "final-result" },
 ];
 
 const normalizeCareerStageDateMode = (
@@ -157,7 +157,7 @@ const normalizeCoverLetterItems = (
     return value.map((item) => ({
       id: typeof item?.id === "string" ? item.id : createId(),
       question:
-        typeof item?.question === "string" ? item.question : "자소서 문항",
+        typeof item?.question === "string" ? item.question : "Cover letter question",
       status:
         item?.status === "drafting" || item?.status === "done"
           ? item.status
@@ -282,11 +282,11 @@ const defaultApplications: CareerItem[] = [
     applicationEndTime: "23:59",
     postingUrl: "",
     jobDescription: "",
-    coverLetterQuestions: ["지원 동기", "직무 관련 경험"],
+    coverLetterQuestions: ["Why this company", "Relevant experience"],
     coverLetterItems: [
       {
         id: createId(),
-        question: "지원 동기",
+        question: "Why this company",
         status: "todo",
         answer: "",
         strategy: "",
@@ -295,7 +295,7 @@ const defaultApplications: CareerItem[] = [
       },
       {
         id: createId(),
-        question: "직무 관련 경험",
+        question: "Relevant experience",
         status: "todo",
         answer: "",
         strategy: "",
@@ -326,12 +326,12 @@ const defaultApplications: CareerItem[] = [
     applicationEndTime: "23:59",
     postingUrl: "",
     jobDescription:
-      "IFRS17 Valuation, Treaty, Confirmation Letter, LCF, ER Grouping 관련 경험 정리",
-    coverLetterQuestions: ["영어 문서 활용 경험", "IFRS17 Valuation 경험"],
+      "Summarize experience with IFRS17 Valuation, Treaty, Confirmation Letter, LCF, ER Grouping",
+    coverLetterQuestions: ["Working with English documents", "IFRS17 Valuation experience"],
     coverLetterItems: [
       {
         id: createId(),
-        question: "영어 문서 활용 경험",
+        question: "Working with English documents",
         status: "todo",
         answer: "",
         strategy: "",
@@ -340,7 +340,7 @@ const defaultApplications: CareerItem[] = [
       },
       {
         id: createId(),
-        question: "IFRS17 Valuation 경험",
+        question: "IFRS17 Valuation experience",
         status: "todo",
         answer: "",
         strategy: "",
@@ -438,7 +438,7 @@ const createCareerStageCalendarEvent = (
     location: career.location,
     notes: [
       career.role,
-      stage.dateText ? `예정 시기: ${stage.dateText}` : "",
+      stage.dateText ? `Expected: ${stage.dateText}` : "",
       stage.notes,
       career.postingUrl ? `Posting: ${career.postingUrl}` : "",
     ]
@@ -463,7 +463,7 @@ const createCareerApplicationCalendarEvent = (
 
   return {
     id: `career-${career.id}`,
-    title: `${career.company || "Company"} · 서류 접수`,
+    title: `${career.company || "Company"} · Application period`,
     startDate: startDate || endDate,
     startTime: career.applicationStartTime || "09:00",
     endDate: endDate || startDate,

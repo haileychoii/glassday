@@ -1,113 +1,153 @@
+/* ============================================================
+   Diary 위젯 — 배치 (widgets/diary-workspace.css)
+   ============================================================
+   무엇을 담나
+     Diary 탭 전체 화면. 왼쪽 달력·기록 목록, 가운데 일기 페이지(글·사진·스티커·위젯 조각을 자유 배치),
+     아래 그리기 도구줄, 오른쪽 속성·레이어 패널로 이루어진다.
+     이 파일은 위젯 "내용물"의 크기·간격·정렬·글자 크기 단계만 담는다.
+     색은 여기 두지 않는다. 위젯 바깥 틀(제목줄, 바깥 여백)도 여기 두지 않는다.
+
+   함께 보는 파일
+     - 색·배경·테두리: src/styles/themes/widgets/diary-workspace.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/DiaryWorkspace.tsx (사진 자르기: DiaryImageEditor.tsx)
+     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-size-and-spacing.css
+     - 글자 크기 단계(--gd-widget-text-*) / 간격(--gd-sp-*): src/styles/foundation/layout-tokens.css,
+       src/styles/foundation/design-tokens.css
+
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다.
+     - "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - @container / @media 블록은 위젯 폭·화면 폭이 좁을 때만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
+
+   목차
+      1. 화면 뼈대와 왼쪽 목록
+      2. 보기 전환과 기간 이동
+      3. 일기 페이지(편집 화면)
+      4. 페이지 위 조각
+      5. 위젯 조각
+      6. 그리기 도구줄
+      7. 색 고르기
+      8. 스티커
+      9. 속성·레이어 패널
+     10. 사진 자르기
+   ============================================================ */
+
+/* ============================================================
+   1. 화면 뼈대와 왼쪽 목록
+   ------------------------------------------------------------
+   Diary 탭 전체 배치, "My diary" 왼쪽 패널: 미니 달력, 오늘의 페이지 버튼, 기록한 날 목록.
+   색: src/styles/themes/widgets/diary-workspace.css 의 같은 이름 섹션
+   ============================================================ */
+
 /* Diary owns notebook/editor geometry. Theme materials inherit semantic tokens;
    paper and stickers keep user-selected colors, independent of app theme. */
+
 .diary-workspace {
-  --diary-accent: #d7839e;
   display: flex;
   align-items: flex-start;
   width: 100%;
   min-width: 0;
   min-height: 100%;
-  color: hsl(var(--foreground));
   font-family: "Apple SD Gothic Neo", "Pretendard", sans-serif;
 }
+
 .diary-workspace *,
 .diary-workspace *::before,
 .diary-workspace *::after {
   box-sizing: border-box;
 }
+
 .diary-workspace button,
 .diary-workspace input,
 .diary-workspace select,
 .diary-workspace textarea {
   font: inherit;
 }
+
 .diary-workspace button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 6px;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  color: inherit;
+  gap: var(--gd-sp-2);
+  padding: var(--gd-sp-2);
+  border-radius: var(--gd-radius-control);
   cursor: pointer;
 }
-.diary-workspace button:hover {
-  background: hsl(var(--foreground) / 0.06);
-}
+
 .diary-workspace button:disabled {
   opacity: 0.3;
   cursor: default;
 }
-.diary-workspace button:focus-visible,
-.diary-workspace input:focus-visible,
-.diary-workspace select:focus-visible,
-.diary-workspace textarea:focus-visible {
-  outline: 2px solid var(--diary-accent);
-  outline-offset: 3px;
-}
+
 .diary-workspace button svg {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
 }
+
 .diary-library {
   position: sticky;
   top: 0;
   width: 220px;
   flex: 0 0 220px;
-  padding: 28px 20px;
+  padding: var(--gd-sp-8) var(--gd-sp-5);
 }
+
 .diary-library-title {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  margin-bottom: 35px;
+  gap: var(--gd-sp-1);
+  margin-bottom: 36px;
 }
+
 .diary-library-title > span {
   font-family: Georgia, serif;
-  font-size: 27px;
+  font-size: var(--gd-widget-text-display);
   letter-spacing: -1px;
 }
+
 .diary-library-title > small {
-  color: hsl(var(--muted-foreground));
-  font-size: 11px;
+  font-size: var(--gd-widget-text-caption);
 }
+
 .diary-month-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
-  font-size: 12px;
+  margin-bottom: var(--gd-sp-3);
+  font-size: var(--gd-widget-text-meta);
 }
+
 .diary-mini-calendar {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   text-align: center;
-  gap: 6px 0;
+  gap: var(--gd-sp-2) 0;
 }
+
 .diary-mini-calendar small {
-  padding-block: 6px;
-  color: hsl(var(--muted-foreground));
-  font-size: 10px;
+  padding-block: var(--gd-sp-2);
+  font-size: var(--gd-widget-text-caption);
 }
+
 .diary-mini-calendar button {
   position: relative;
   aspect-ratio: 1;
   padding: 0;
-  border-radius: 50%;
-  font-size: 11px;
+  border-radius: var(--gd-radius-circle);
+  font-size: var(--gd-widget-text-caption);
 }
+
 .diary-mini-calendar button[data-recorded="true"]::after {
   content: "";
   position: absolute;
   bottom: 2px;
   width: 3px;
   height: 3px;
-  border-radius: 50%;
-  background: var(--diary-accent);
+  border-radius: var(--gd-radius-circle);
 }
+
 .diary-mini-calendar button[data-pages]:not([data-pages="0"]):not([data-pages="1"])::before {
   content: attr(data-pages);
   position: absolute;
@@ -115,196 +155,324 @@
   right: -2px;
   min-width: 12px;
   height: 12px;
-  padding-inline: 2px;
-  border-radius: 8px;
-  background: hsl(var(--card));
-  color: var(--diary-accent);
-  font-size: 8px;
+  padding-inline: var(--gd-sp-half);
+  border-radius: var(--gd-radius-control);
+  font-size: var(--gd-widget-text-caption);
   line-height: 12px;
-  box-shadow: 0 0 0 1px hsl(var(--border));
 }
+
 .diary-mini-calendar button[data-ink="true"] {
   font-weight: 700;
   text-decoration: underline;
-  text-decoration-color: var(--diary-accent);
   text-underline-offset: 3px;
 }
-.diary-mini-calendar button.is-selected {
-  background: var(--diary-accent);
-  color: white;
-}
-.diary-mini-calendar button.is-selected::after {
-  background: white;
-}
+
 .diary-library .diary-today {
   width: 100%;
-  margin-top: 16px;
-  border: 1px solid hsl(var(--border));
-  font-size: 11px;
-  padding: 9px;
+  margin-top: var(--gd-sp-4);
+  font-size: var(--gd-widget-text-caption);
+  padding: var(--gd-sp-2);
 }
+
 .diary-recent {
   display: grid;
-  gap: 5px;
-  margin-top: 36px;
+  /* "기록한 날" 라벨과 그 아래 날짜 버튼들 사이 간격을 gap 하나(8px)로만 만든다.
+     예전에는 gap 4px + 라벨 margin-bottom 8px 이 더해져 라벨 아래만 12px 이었다. */
+  gap: var(--gd-sp-2);
+  /* 위 "오늘의 페이지" 버튼과의 거리. 36px 은 4pt 단계에 없어 가장 가까운 32px 로 맞춘다. */
+  margin-top: var(--gd-sp-8);
 }
+
 .diary-recent > small {
-  margin-bottom: 7px;
-  font-size: 10px;
-  color: hsl(var(--muted-foreground));
+  font-size: var(--gd-widget-text-caption);
 }
+
 .diary-recent button {
   justify-content: space-between;
-  padding: 10px;
-  font-size: 12px;
+  padding: var(--gd-sp-2);
+  font-size: var(--gd-widget-text-meta);
 }
+
 .diary-recent button small {
-  font-size: 10px;
-  color: hsl(var(--muted-foreground));
+  font-size: var(--gd-widget-text-caption);
 }
-.diary-recent .is-current {
-  background: hsl(var(--foreground) / 0.05);
+
+/* The notebook is a document, not app chrome: its paper, ink and photo crops
+   are independent of the dashboard theme, including Pixel Desk. */
+
+.diary-workspace.diary-local-light {
+  --foreground: 230 8% 20%;
+  --background: 40 20% 98%;
+  --card: 0 0% 100%;
+  --border: 230 8% 86%;
+  --muted-foreground: 230 5% 45%;
 }
+
+.diary-workspace.diary-local-dark {
+  --foreground: 0 0% 92%;
+  --background: 225 5% 14%;
+  --card: 225 5% 19%;
+  --border: 225 4% 30%;
+  --muted-foreground: 225 5% 70%;
+}
+
+.diary-month-habits article {
+  padding: var(--gd-sp-4);
+  border-radius: var(--gd-radius-widget);
+}
+
+.diary-month-habits article > header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--gd-sp-2);
+  font-size: var(--gd-widget-text-caption);
+}
+
+.diary-local-dark {color-scheme:dark}
+
+/* ============================================================
+   2. 보기 전환과 기간 이동
+   ------------------------------------------------------------
+   일간·주간·월간 전환, 날짜 ‹ › 이동, 주간·월간 모아보기.
+   색: src/styles/themes/widgets/diary-workspace.css 의 같은 이름 섹션
+   ============================================================ */
+
+.diary-week-habit > header strong {
+  overflow: hidden;
+  font-size: var(--gd-widget-text-item);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diary-week-habit > header span {
+  flex: 0 0 auto;
+  font-size: var(--gd-widget-text-caption);
+}
+
+.diary-week-habit-days button small {
+  font-size: var(--gd-widget-text-caption);
+}
+
+.diary-week-habit-days button > span {
+  display: grid;
+  place-items: center;
+  width: clamp(24px, 3vw, 32px);
+  aspect-ratio: 1;
+  border-radius: var(--gd-radius-circle);
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 650;
+}
+
+.diary-day-overview > button > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gd-sp-1);
+}
+
+/* ※ 이 규칙은 "1. 화면 뼈대와 왼쪽 목록" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-month-habits article > div {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--gd-sp-1);
+}
+
+/* ============================================================
+   3. 일기 페이지(편집 화면)
+   ------------------------------------------------------------
+   가운데 종이 영역, 페이지 넘김, 일괄 편집, 선택 표시.
+   색: src/styles/themes/widgets/diary-workspace.css 의 같은 이름 섹션
+   ============================================================ */
+
 .diary-studio {
   position: relative;
   flex: 1 1 0;
   min-width: 0;
-  padding: 24px 24px 110px;
+  padding: var(--gd-sp-6) var(--gd-sp-6) 112px;
 }
+
 .diary-page-header {
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
+  gap: var(--gd-sp-3);
   max-width: 1000px;
-  margin: 0 auto 20px;
+  /* 세로 간격 규칙 (.diary-studio 안의 줄들):
+     각 줄은 "아래쪽 margin 하나"로만 다음 줄과 띄운다. 위쪽 margin·음수 margin 은 쓰지 않는다.
+       .diary-view-nav    ↓ 12px (모바일 8px)
+       .diary-page-header ↓ 12px (모바일 8px)   ← 이 값
+       .diary-page-strip  ↓ 16px (모바일 8px)
+     예전에는 header 아래 20px 을 주고 strip 에 -8px 을 줘서 12px 을 만들었고,
+     모바일에서는 header 를 -24px 끌어올려 위의 일간/주간/월간 탭과 겹쳤다. */
+  margin: 0 auto var(--gd-sp-3);
 }
+
 .diary-page-header > div:first-child {
   grid-column: 2;
   text-align: center;
 }
+
 .diary-page-previous {
   grid-column: 1;
   grid-row: 1;
 }
+
 .diary-page-header h2 {
-  font-size: 18px;
+  font-size: var(--gd-widget-text-hero);
   font-weight: 650;
   letter-spacing: -0.6px;
-  margin: 4px 0 0;
+  margin: var(--gd-sp-1) 0 0;
 }
+
 .diary-page-header small {
-  color: hsl(var(--muted-foreground));
-  font-size: 10px;
+  font-size: var(--gd-widget-text-caption);
   letter-spacing: 0.06em;
 }
+
 .diary-page-actions {
   grid-column: 3;
   justify-self: end;
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: var(--gd-sp-half);
 }
+
+/* 헤더 오른쪽 날짜 선택 input: 글자 없이 달력 아이콘만 보이는 32px 버튼으로 쓴다.
+   font-size: 0 만으로는 부족하다 — 모바일(responsive/mobile-app-shell.css)은 iOS 확대 방지를 위해
+   input 글자를 16px 로 강제하므로 "12" 같은 날짜 조각이 아이콘 옆에 잘려 보였다.
+   그래서 날짜 글자 영역(::-webkit-datetime-edit) 자체를 숨긴다. */
 .diary-page-actions input {
-  border: 0;
   width: 32px;
-  background: transparent;
-  color: inherit;
   font-size: 0;
 }
+
+.diary-page-actions input::-webkit-datetime-edit,
+.diary-page-actions input::-webkit-datetime-edit-fields-wrapper {
+  display: none;
+}
+
 .diary-page-actions input::-webkit-calendar-picker-indicator {
   width: 16px;
   height: 16px;
   opacity: 0.65;
   cursor: pointer;
 }
+
 .diary-page-add {
   white-space: nowrap;
-  border: 1px solid hsl(var(--border)) !important;
-  font-size: 10px !important;
+  font-size: var(--gd-widget-text-caption) !important;
 }
+
 .diary-page-add svg {
   width: 13px;
   height: 13px;
 }
+
 .diary-page-strip {
   display: flex;
+  /* 좁은 폭(노트북 모드 약 320px)에서는 묶음째 다음 줄로 넘긴다.
+     예전에는 줄바꿈이 없어서 각 묶음 "안의 글자"가 두 줄로 깨졌다
+     ("All pages / for this day", "1 / ↵ 1", "Page / turn"). */
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: var(--gd-sp-2) var(--gd-sp-4);
   max-width: 1000px;
-  margin: -8px auto 18px;
-  color: hsl(var(--muted-foreground));
-  font-size: 10px;
+  margin: 0 auto var(--gd-sp-4);
+  font-size: var(--gd-widget-text-caption);
 }
+
 .diary-page-strip > div {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gd-sp-2);
 }
+
+/* 쪽 넘김 화살표(좌/우 아이콘 버튼)만 원형이다. */
 .diary-page-strip button {
   min-width: 28px;
   min-height: 28px;
-  border: 1px solid hsl(var(--border));
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
 }
+
+/* 글자 버튼("All pages for this day" / "Back to page"): 원형 반경(50%)을 받으면 가로로 긴
+   버튼이 타원이 되므로 컨트롤 반경(12px)의 둥근 사각형으로 둔다. 글자는 한 줄 유지. */
+.diary-page-strip > button {
+  padding: 0 var(--gd-sp-3);
+  border-radius: var(--gd-radius-control);
+  white-space: nowrap;
+}
+
+/* "1 / 1", "Page turn" 도 한 줄 유지 */
+.diary-page-strip :is(strong, label) {
+  white-space: nowrap;
+}
+
+/* 쪽 넘김 방향 아이콘 버튼(DiaryWorkspace.tsx .diary-page-flow-toggle, ⇆/⇅).
+   줄에 바로 놓인 버튼이라 위 "> button" 글자 버튼 규칙(가로 여백·둥근 사각형)을 받는데,
+   아이콘 하나뿐이라 쪽 넘김 화살표와 같은 원형으로 되돌린다. */
+.diary-page-strip > .diary-page-flow-toggle {
+  padding: 0;
+  border-radius: var(--gd-radius-circle);
+}
+
 .diary-page-strip button:disabled {
   opacity: 0.35;
   cursor: default;
 }
+
 .diary-page-strip svg {
   width: 14px;
   height: 14px;
 }
+
 .diary-page-strip strong {
-  color: hsl(var(--foreground));
   font-variant-numeric: tabular-nums;
 }
+
 .diary-page-strip label {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--gd-sp-2);
 }
+
 .diary-page-strip select {
-  border: 1px solid hsl(var(--border));
-  border-radius: 10px;
-  padding: 5px 8px;
-  background: hsl(var(--card));
-  color: inherit;
+  border-radius: var(--gd-radius-control);
+  padding: var(--gd-sp-1) var(--gd-sp-2);
 }
+
 .diary-arrange-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--gd-sp-2);
   width: min(100%, 1000px);
-  margin: 0 auto 12px;
-  padding: 8px;
-  border: 1px solid hsl(var(--border));
-  border-radius: 14px;
-  background: hsl(var(--card));
-  box-shadow: 0 3px 12px #1818220d;
-  font-size: 11px;
+  margin: 0 auto var(--gd-sp-3);
+  padding: var(--gd-sp-2);
+  border-radius: var(--gd-radius-card);
+  font-size: var(--gd-widget-text-caption);
 }
+
 .diary-arrange-actions > span {
-  padding-inline: 4px;
-  color: hsl(var(--muted-foreground));
+  padding-inline: var(--gd-sp-1);
   white-space: nowrap;
 }
+
 .diary-arrange-actions > label {
   display: flex;
   align-items: center;
 }
+
 .diary-arrange-actions input[type="date"] {
   width: 130px;
-  padding: 5px 7px;
-  border: 1px solid hsl(var(--border));
-  border-radius: 8px;
-  background: hsl(var(--background));
-  color: inherit;
-  font-size: 11px;
+  padding: var(--gd-sp-1) var(--gd-sp-2);
+  border-radius: var(--gd-radius-control);
+  font-size: var(--gd-widget-text-caption);
 }
+
 .diary-selection-mark {
   position: absolute;
   z-index: 3;
@@ -314,61 +482,65 @@
   place-items: center;
   width: 22px;
   height: 22px;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: #2580ed;
-  color: #fff;
+  border-radius: var(--gd-radius-circle);
 }
+
 .diary-selection-mark svg {
   width: 13px;
   height: 13px;
 }
+
 .diary-paper-scroll {
   max-width: 1000px;
   margin: auto;
 }
+
 .diary-paper {
   position: relative;
   width: 100%;
   container-type: inline-size;
-  background-color: #fff;
-  color: #303139;
-  border-radius: 5px;
-  box-shadow:
-    0 2px 5px #24252404,
-    0 12px 40px #24252408;
+  border-radius: var(--gd-radius-control);
   isolation: isolate;
   overflow: hidden;
 }
-.diary-paper--grid,
-.diary-paper--lines {
-  background-image: none !important;
-}
-@keyframes diary-page-in-horizontal {
-  from { opacity: 0.75; transform: translateX(12px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-@keyframes diary-page-in-vertical {
-  from { opacity: 0.75; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+
 .diary-paper.page-flow-horizontal {
   animation: diary-page-in-horizontal 180ms ease-out;
 }
+
 .diary-paper.page-flow-vertical {
   animation: diary-page-in-vertical 180ms ease-out;
 }
+
 @media (prefers-reduced-motion: reduce) {
   .diary-paper.page-flow-horizontal,
   .diary-paper.page-flow-vertical {
     animation: none;
   }
 }
+
 .diary-paper.tool-pen,
 .diary-paper.tool-eraser {
   touch-action: none;
   cursor: crosshair;
 }
+
+/* ※ 이 규칙은 "2. 보기 전환과 기간 이동" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-period-habit.is-month > div {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+/* ============================================================
+   4. 페이지 위 조각
+   ------------------------------------------------------------
+   페이지에 올린 글·사진·앨범·노래·날씨·기분·위치·별점·시계 조각.
+   색: src/styles/themes/widgets/diary-workspace.css 의 같은 이름 섹션
+   ============================================================ */
+
 .diary-piece {
   position: absolute;
   display: flex;
@@ -377,7 +549,6 @@
   flex-direction: column;
   gap: 0.6cqw;
   border-radius: 3cqw;
-  box-shadow: 0 0.25cqw 1cqw #1818220c;
   padding: 1.6cqw;
   cursor: grab;
   touch-action: none;
@@ -385,67 +556,69 @@
   line-height: 1.4;
   transform-origin: center;
 }
-.diary-piece.is-selected {
-  outline: 1.5px solid #b285be;
-  outline-offset: 4px;
-}
+
 .diary-is-arranging .diary-piece {
-  outline: 1px dashed #b285be;
-  outline-offset: 2px;
   cursor: grab;
 }
+
 .diary-is-arranging .diary-piece:active {
   cursor: grabbing;
 }
+
 .diary-is-arranging .diary-piece > * {
   pointer-events: none !important;
 }
+
 .diary-is-arranging .diary-piece > .diary-piece-resize {
   pointer-events: auto !important;
 }
+
 .diary-piece-resize {
   position: absolute;
   right: -10px;
   bottom: -10px;
   width: 22px;
   height: 22px;
-  background: #fff !important;
-  border: 2px solid #b285be !important;
-  border-radius: 50% !important;
+  border-radius: var(--gd-radius-circle) !important;
   cursor: nwse-resize !important;
-  box-shadow: 0 1px 3px #0002;
 }
+
 .diary-piece--text,
 .diary-piece--deco {
-  box-shadow: none;
   align-items: flex-start;
   justify-content: flex-start;
 }
+
 .diary-piece--deco {
   align-items: center;
   justify-content: center;
   padding: 0;
 }
+
 .diary-written {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   width: 100%;
 }
+
 .diary-piece.style-handwriting {
   font-family: "EFDiary", "Apple SD Gothic Neo", sans-serif;
 }
+
 .diary-piece.style-roundfont {
   font-family: "Arial Rounded MT Bold", "Apple SD Gothic Neo", "Pretendard", sans-serif;
 }
+
 .diary-piece.style-serif {
   font-family: Georgia, "Noto Serif KR", serif;
 }
+
 .diary-piece--photo {
   padding: 0;
   gap: 0;
   overflow: visible;
-  background: transparent;
 }
+
 .diary-piece--photo > img {
   width: 100%;
   height: 100%;
@@ -453,18 +626,20 @@
   pointer-events: none;
   border-radius: inherit;
 }
+
 .diary-photo-caption {
   display: none;
 }
+
 .diary-piece--photo.style-polaroid {
   padding: 1.1cqw 1.1cqw 4.6cqw;
   border-radius: 0.4cqw;
-  box-shadow: 0 0.5cqw 2cqw #27221b1f;
-  background: white;
 }
+
 .diary-piece--photo.style-polaroid > img {
   border-radius: 0.3cqw;
 }
+
 .diary-piece--photo.style-polaroid .diary-photo-caption {
   display: block;
   position: absolute;
@@ -474,46 +649,52 @@
   text-align: center;
   font-family: "EFDiary", cursive;
 }
+
 .diary-piece--photo.style-circle {
-  border-radius: 50%;
+  border-radius: var(--gd-radius-circle);
 }
+
 .diary-piece--photo.style-cutout {
   border-radius: 0;
-  box-shadow: none;
 }
+
 .diary-piece--photo.style-cutout > img {
   object-fit: contain;
 }
+
 .diary-piece--music {
   flex-direction: row;
   gap: 1.4cqw;
   padding: 1.2cqw;
   border-radius: 2cqw;
 }
+
 .diary-album {
   width: 7cqw;
   height: 7cqw;
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  background: #f2c5d2;
-  color: #fff;
   border-radius: 1.2cqw;
   overflow: hidden;
 }
+
 .diary-album svg {
   width: 4cqw;
   height: 4cqw;
 }
+
 .diary-album img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
+
 .diary-song {
   flex: 1;
   min-width: 0;
 }
+
 .diary-song strong,
 .diary-song small {
   display: block;
@@ -521,59 +702,66 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+
 .diary-song strong {
   font-size: 1.7cqw;
 }
+
 .diary-song small {
   font-size: 1.1cqw;
   opacity: 0.6;
 }
+
 .diary-song small span {
   float: right;
 }
+
 .diary-song-track {
   height: 0.3cqw;
-  background: currentColor;
   opacity: 0.2;
   border-radius: 1cqw;
   margin: 0.7cqw 0;
 }
+
 .diary-weather-symbol {
   width: 4.5cqw;
   height: 4.5cqw;
-  color: #e9b65d;
 }
+
 .diary-temperature {
   font-size: 4.7cqw;
   font-weight: 500;
   line-height: 1;
 }
+
 .diary-date-number {
   font-size: 6.5cqw;
   font-weight: 600;
   line-height: 1.1;
 }
+
 .diary-piece--date small {
-  color: #d7886d;
   font-size: 1.6cqw;
 }
+
 .diary-stars {
   display: flex;
-  color: #eab54b;
 }
+
 .diary-stars button {
   padding: 0.3cqw;
 }
+
 .diary-stars button svg {
   width: 3.3cqw;
   height: 3.3cqw;
 }
+
 .diary-mood-face {
   width: 7cqw;
   height: 7cqw;
-  color: #e9b749;
-  fill: #fff1b6;
 }
+
 .diary-location-mark {
   width: 100%;
   flex: 1;
@@ -581,22 +769,27 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: #eaf0e8;
   border-radius: 1.5cqw;
-  color: #769a83;
   gap: 1cqw;
 }
+
 .diary-location-mark svg {
   width: 4cqw;
   height: 4cqw;
 }
+
 .diary-location-mark span {
   font-size: 1.5cqw;
 }
+
 .diary-piece--place a {
   font-size: 1.4cqw;
-  color: inherit;
 }
+
+/* ※ 이 규칙은 "3. 일기 페이지(편집 화면)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 .diary-ink {
   position: absolute;
   inset: 0;
@@ -605,6 +798,7 @@
   pointer-events: none;
   overflow: visible;
 }
+
 .diary-live-ink {
   position: absolute;
   inset: 0;
@@ -613,1082 +807,63 @@
   height: 100%;
   pointer-events: none;
 }
+
 .diary-extend {
-  margin: 18px auto;
+  margin: var(--gd-sp-4) auto;
   width: 100%;
   opacity: 0.55;
-  font-size: 11px !important;
-}
-.diary-tool-mount { display: none; }
-.diary-tool-mount.is-active { z-index: 45; }
-.diary-tool-mount--top.is-active,
-.diary-tool-mount--bottom.is-active {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  width: min(100%, 1000px);
-  margin-inline: auto;
-}
-.diary-tool-mount--top.is-active { margin-top: -14px; margin-bottom: 12px; }
-.diary-tool-mount--bottom.is-active { margin-top: 12px; }
-.diary-tool-mount--left.is-active,
-.diary-tool-mount--right.is-active {
-  position: absolute;
-  display: block;
-  width: 96px;
-  z-index: 45;
-}
-.diary-tools-shell {
-  position: relative;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0;
-}
-.diary-tools {
-  position: relative;
-  bottom: auto;
-  z-index: auto;
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 5px;
-  width: max-content;
-  max-width: 100%;
-  margin: 0;
-  padding: 8px 12px;
-  background: hsl(var(--card));
-  border: 1px solid hsl(var(--border) / 0.6);
-  border-radius: 18px;
-  box-shadow: 0 8px 30px #24252418;
-  overflow-x: auto;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-}
-.diary-tools::-webkit-scrollbar {
-  display: none;
-}
-.diary-tools > button,
-.diary-tools > select,
-.diary-tools > input {
-  flex: 0 0 auto;
-}
-.diary-tools button {
-  width: 34px;
-  height: 34px;
-  flex: 0 0 auto;
-}
-.diary-tools .diary-toolbar-grip {
-  cursor: grab;
-  touch-action: none;
-  color: hsl(var(--muted-foreground));
-}
-.diary-tools .diary-toolbar-grip:active { cursor: grabbing; }
-.diary-tool-mount--left .diary-tools,
-.diary-tool-mount--right .diary-tools {
-  flex-direction: column;
-  align-items: center;
-  width: 96px;
-  max-width: 96px;
-  max-height: min(76dvh, 780px);
-  overflow-x: hidden;
-  overflow-y: auto;
-  padding: 8px 6px;
-}
-.diary-tool-mount--left .diary-tools .diary-tool-modes,
-.diary-tool-mount--right .diary-tools .diary-tool-modes,
-.diary-tool-mount--left .diary-tools .diary-quick-colors,
-.diary-tool-mount--right .diary-tools .diary-quick-colors {
-  flex-direction: column;
-}
-.diary-tool-mount--left .diary-tools .diary-quick-colors,
-.diary-tool-mount--right .diary-tools .diary-quick-colors {
-  flex-wrap: wrap;
-  max-height: 112px;
-  justify-content: center;
-}
-.diary-tool-mount--left .diary-tools .diary-zoom-control,
-.diary-tool-mount--right .diary-tools .diary-zoom-control {
-  flex-direction: column;
-}
-.diary-tools .diary-widget-add-button {
-  width: auto;
-  min-width: 58px;
-  padding-inline: 9px;
-  gap: 3px;
-  font-size: 11px;
-  font-weight: 650;
-}
-.diary-tools .diary-widget-add-button svg {
-  width: 16px;
-  height: 16px;
-}
-.diary-tool-modes {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 3px;
-  padding: 3px;
-  border: 1px solid hsl(var(--border) / 0.72);
-  border-radius: 15px;
-  background: hsl(var(--foreground) / 0.035);
-}
-.diary-tools .diary-tool-modes button {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-}
-.diary-tools .diary-tool-modes button svg {
-  width: 23px;
-  height: 23px;
-  stroke-width: 2.1;
-}
-.diary-tools .diary-tool-modes button[aria-pressed="true"] {
-  color: var(--diary-accent);
-  background: color-mix(in srgb, var(--diary-accent) 20%, hsl(var(--card)));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--diary-accent) 38%, transparent);
-}
-.diary-tools button[aria-pressed="true"],
-.diary-tools button[aria-expanded="true"] {
-  background: color-mix(in srgb, var(--diary-accent) 18%, hsl(var(--card)));
-  color: var(--diary-accent);
-}
-.diary-tools i {
-  height: 20px;
-  width: 1px;
-  background: hsl(var(--border));
-  margin: 0 3px;
-}
-.diary-tools input[type="range"] {
-  width: 50px;
-  accent-color: var(--diary-accent);
-}
-.diary-tools input[type="color"] {
-  width: 26px;
-  height: 26px;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  border-radius: 50%;
-  overflow: hidden;
-  cursor: pointer;
-}
-.diary-tools select {
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font-size: 11px;
-  max-width: 70px;
-}
-.diary-zoom-control {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex: 0 0 auto;
-  color: hsl(var(--muted-foreground));
-  font-size: 10px;
-  font-variant-numeric: tabular-nums;
-}
-.diary-tools .diary-zoom-control input[type="range"] {
-  width: 72px;
-  min-width: 56px;
-  accent-color: var(--diary-accent);
-}
-.diary-tools .diary-zoom-control input[type="range"]:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-.diary-quick-colors {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  flex: 0 0 auto;
-  padding-inline: 2px;
-}
-.diary-tools .diary-quick-colors button {
-  width: 17px;
-  height: 17px;
-  min-width: 17px;
-  min-height: 17px;
-  padding: 0;
-  border: 1px solid #7775;
-  border-radius: 50%;
-}
-.diary-tools .diary-quick-colors button[aria-pressed="true"] {
-  outline: 2px solid var(--diary-accent);
-  outline-offset: 2px;
-}
-.diary-tools .diary-current-color-picker {
-  position: relative;
-  display: grid;
-  flex: 0 0 31px;
-  width: 31px;
-  height: 31px;
-  place-items: center;
-  padding: 0;
-  overflow: hidden;
-  border: 1.5px solid hsl(var(--border));
-  border-radius: 50%;
-  background: hsl(var(--card));
-  color: hsl(var(--foreground));
-  box-shadow: inset 0 0 0 2px hsl(var(--card));
-  cursor: pointer;
-}
-.diary-current-color-picker svg { z-index: 1; width: 17px; height: 17px; pointer-events: none; }
-.diary-current-color-picker i {
-  position: absolute;
-  right: 1px;
-  bottom: 1px;
-  z-index: 2;
-  width: 10px;
-  height: 10px;
-  border: 1.5px solid hsl(var(--card));
-  border-radius: 50%;
-  pointer-events: none;
-}
-.diary-current-color-picker:hover { border-color: var(--diary-accent); }
-.diary-palette-editor {
-  position: absolute;
-  z-index: 85;
-  top: calc(100% + 8px);
-  left: 50%;
-  box-sizing: border-box;
-  width: max-content;
-  max-width: calc(100vw - 20px);
-  padding: 10px 12px;
-  border: 1px solid hsl(var(--border));
-  border-radius: 16px;
-  background: hsl(var(--card));
-  color: hsl(var(--foreground));
-  box-shadow: 0 10px 34px #17171c26;
-  transform: translateX(-50%);
-}
-.diary-palette-editor-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  min-height: 26px;
-  margin-bottom: 8px;
-  font-size: 12px;
-}
-.diary-palette-editor-head button {
-  display: grid;
-  flex: 0 0 26px;
-  width: 26px;
-  height: 26px;
-  place-items: center;
-  padding: 4px;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  color: hsl(var(--muted-foreground));
-  cursor: pointer;
-}
-.diary-palette-editor-head button:hover { background: hsl(var(--muted)); }
-.diary-palette-editor-head svg { width: 15px; height: 15px; }
-.diary-palette-editor-swatches {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
-  padding: 2px;
-}
-.diary-palette-editor-swatches button {
-  flex: 0 0 25px;
-  width: 25px;
-  height: 25px;
-  padding: 0;
-  border: 1px solid hsl(var(--border));
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px #0001;
-  cursor: pointer;
-}
-.diary-custom-color-picker { width: min(270px, calc(100vw - 32px)); }
-.diary-color-field {
-  position: relative;
-  width: 100%;
-  height: 112px;
-  overflow: hidden;
-  border: 1px solid hsl(var(--border) / .65);
-  border-radius: 12px;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  background-image: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent);
-  touch-action: none;
-  user-select: none;
-  cursor: crosshair;
-}
-.diary-color-field i {
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  border: 2px solid white;
-  border-radius: 50%;
-  box-shadow: 0 1px 3px #0008;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-.diary-color-hue, .diary-color-hex {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 10px;
-  font-size: 11px;
-  color: hsl(var(--muted-foreground));
-}
-.diary-color-hue span, .diary-color-hex span { flex: 0 0 auto; font-weight: 600; }
-.diary-color-hue input { flex: 1; min-width: 80px; accent-color: var(--diary-accent); }
-.diary-color-hex input {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  height: 32px;
-  padding: 7px 9px;
-  border: 1px solid hsl(var(--border));
-  border-radius: 9px;
-  background: hsl(var(--background));
-  color: hsl(var(--foreground));
-  font: 12px ui-monospace, monospace;
-  text-transform: uppercase;
-}
-.diary-color-picker-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 10px;
-}
-.diary-color-picker-actions button {
-  min-width: 50px;
-  padding: 6px 12px;
-  border: 0;
-  border-radius: 10px;
-  background: hsl(var(--muted));
-  font-size: 12px;
-  cursor: pointer;
-}
-.diary-color-picker-actions button:last-child { background: var(--diary-accent); color: white; }
-.diary-color-picker-actions button:disabled { opacity: .45; cursor: not-allowed; }
-.diary-tool-popover {
-  position: absolute;
-  z-index: 80;
-  left: 50%;
-  top: calc(100% + 8px);
-  bottom: auto;
-  margin: 0;
-  width: max-content;
-  max-width: min(94vw, 440px);
-  padding: 10px;
-  border: 1px solid hsl(var(--border));
-  border-radius: 17px;
-  background: hsl(var(--card));
-  color: hsl(var(--foreground));
-  box-shadow: 0 10px 34px #17171c26;
-  transform: translateX(-50%);
-}
-.diary-popover-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 24px;
-  margin-bottom: 6px;
-  color: hsl(var(--muted-foreground));
-}
-.diary-popover-head > strong svg,
-.diary-popover-head > button svg {
-  width: 15px;
-  height: 15px;
-}
-.diary-popover-head > button {
-  width: 24px;
-  height: 24px;
-  padding: 3px;
-}
-.diary-brush-types,
-.diary-brush-options,
-.diary-page-options {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-.diary-brush-types {
-  padding-bottom: 7px;
-  border-bottom: 1px solid hsl(var(--border));
-}
-.diary-tool-popover .diary-brush-types button,
-.diary-tool-popover .diary-brush-options button {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-}
-.diary-tool-popover button[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--diary-accent) 30%, hsl(var(--card)));
-  color: var(--diary-accent);
-  box-shadow: inset 0 0 0 1.5px var(--diary-accent);
-}
-.diary-brush-types svg,
-.diary-brush-options svg {
-  width: 18px;
-  height: 18px;
-}
-.diary-brush-options {
-  padding-top: 7px;
-}
-.diary-brush-options button i {
-  display: block;
-  border-radius: 50%;
-  background: currentColor;
-}
-.diary-tool-popover input[type="range"] {
-  width: 76px;
-  min-width: 56px;
-  accent-color: var(--diary-accent);
-}
-.diary-page-options {
-  flex-wrap: wrap;
-  max-width: 370px;
-}
-.diary-paper-tones {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding-inline: 3px;
-}
-.diary-tool-popover .diary-paper-tones button {
-  width: 19px;
-  height: 19px;
-  min-width: 19px;
-  padding: 0;
-  border: 1px solid #8888;
-  border-radius: 50%;
-}
-.diary-tool-popover .diary-paper-tones button[aria-pressed="true"] {
-  outline: 2px solid var(--diary-accent);
-  outline-offset: 2px;
-}
-.diary-page-options select {
-  max-width: 100px;
-  padding: 7px 8px;
-  border: 1px solid hsl(var(--border));
-  border-radius: 9px;
-  background: hsl(var(--card));
-  color: inherit;
-  font-size: 11px;
-}
-.diary-page-options input[type="color"] {
-  flex: 0 0 26px;
-  width: 26px;
-  height: 26px;
-}
-.diary-save-status {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  justify-content: center;
-  font-size: 10px;
-  color: hsl(var(--muted-foreground));
-  margin-top: 12px;
-}
-.diary-save-status svg {
-  width: 12px;
-  height: 12px;
-}
-.diary-sticker-tray {
-  position: sticky;
-  bottom: 105px;
-  margin: -200px auto 30px;
-  z-index: 45;
-  max-width: 480px;
-  padding: 18px;
-  background: hsl(var(--card));
-  color: hsl(var(--foreground));
-  border: 1px solid hsl(var(--border));
-  border-radius: 20px;
-  box-shadow: 0 12px 40px #1818221a;
-}
-.diary-widget-tray {
-  position: fixed;
-  left: 50%;
-  bottom: max(84px, calc(env(safe-area-inset-bottom) + 72px));
-  width: min(480px, calc(100vw - 24px));
-  max-height: min(62dvh, 520px);
-  margin: 0;
-  overflow: auto;
-  overscroll-behavior: contain;
-  transform: translateX(-50%);
-  z-index: 110;
-}
-.diary-sticker-tray header,
-.diary-inspector header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-  font-size: 13px;
-}
-.diary-sticker-tray > div {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
-.diary-sticker-tray > div button {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  font-size: 11px;
-}
-.diary-sticker-tray > div button > span {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  background: #eedbd043;
-  border-radius: 14px;
-  font-size: 25px;
-}
-.diary-sticker-tray > small {
-  display: block;
-  color: hsl(var(--muted-foreground));
-  font-size: 10px;
-  margin-top: 16px;
-}
-.diary-layer-tray {
-  max-width: min(560px, calc(100vw - 24px));
-}
-.diary-layer-tray > header {
-  gap: 6px;
-}
-.diary-layer-list {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  gap: 5px !important;
-}
-.diary-layer-row {
-  min-width: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 6px;
-  padding: 4px;
-  border: 1px solid hsl(var(--border) / 0.75);
-  background: hsl(var(--background) / 0.55);
-}
-.diary-layer-row.is-active {
-  outline: 2px solid var(--diary-accent);
-  outline-offset: -2px;
-}
-.diary-sticker-tray .diary-layer-row button {
-  min-width: 0;
-  min-height: 30px;
-  display: inline-flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 4px 6px;
-  font-size: 11px;
-}
-.diary-sticker-tray .diary-layer-select {
-  justify-content: flex-start;
-  overflow: hidden;
-}
-.diary-layer-select > span:nth-child(2) {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.diary-layer-select small {
-  margin-left: auto;
-  color: hsl(var(--muted-foreground));
-}
-.diary-layer-position {
-  width: 19px;
-  height: 19px;
-  display: inline-grid;
-  place-items: center;
-  flex: 0 0 auto;
-  border: 1px solid hsl(var(--border));
-  font-size: 9px;
-}
-.diary-layer-actions {
-  display: flex;
-  gap: 3px;
-}
-.diary-sticker-tray .diary-layer-actions button {
-  width: 28px;
-  min-width: 28px;
-  padding: 4px;
-}
-.diary-layer-actions svg {
-  width: 14px;
-  height: 14px;
-}
-.diary-layer-actions button:disabled {
-  opacity: 0.35;
-}
-.diary-inspector {
-  position: fixed;
-  z-index: 60;
-  top: 110px;
-  right: 26px;
-  border-radius: 16px;
-  box-shadow: 0 8px 36px #0002;
-  width: 220px;
-  flex: 0 0 220px;
-  max-height: calc(100dvh - 110px);
-  overflow-y: auto;
-  padding: 24px 16px;
-  background: hsl(var(--card) / 0.8);
-  border-left: 1px solid hsl(var(--border) / 0.5);
-}
-.diary-inspector label {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 7px;
-  margin-bottom: 13px;
-  font-size: 11px;
-  color: hsl(var(--muted-foreground));
-}
-.diary-inspector :is(textarea, input:not([type="color"]), select) {
-  width: 100%;
-  min-width: 0;
-  background: hsl(var(--background) / 0.7);
-  color: hsl(var(--foreground));
-  border: 1px solid hsl(var(--border));
-  border-radius: 8px;
-  padding: 7px;
-  font-size: 12px;
-}
-.diary-inspector textarea {
-  min-height: 90px;
-  resize: vertical;
-}
-.diary-inspector .diary-habit-settings {
-  margin: 12px 0 16px;
-  padding-top: 12px;
-  border-top: 1px solid hsl(var(--border));
-}
-.diary-inspector .diary-habit-color {
-  align-items: center;
-}
-.diary-inspector .diary-habit-color input[type="color"] {
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  overflow: hidden;
-}
-.diary-inspector .diary-habit-delete {
-  width: 100%;
-  color: #c75d70;
-}
-.diary-inspector input[type="range"] {
-  padding: 0;
-  accent-color: var(--diary-accent);
-}
-.diary-inspector a {
-  display: block;
-  font-size: 11px;
-  margin-bottom: 12px;
-  color: inherit;
-}
-.diary-colors {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-bottom: 16px;
-}
-.diary-colors button,
-.diary-colors input {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 1px solid #8883;
-  padding: 0;
-}
-.diary-layer-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-}
-.diary-layer-actions button {
-  font-size: 10px;
-  border: 1px solid hsl(var(--border));
-}
-.diary-layer-actions button svg {
-  width: 13px;
-  height: 13px;
-}
-.diary-error {
-  color: #bd394e;
-  font-size: 12px;
-}
-@media (max-width: 1100px) {
-  .diary-library {
-    width: 180px;
-    flex-basis: 180px;
-    padding: 20px 12px;
-  }
-  .diary-inspector {
-    width: 200px;
-    flex-basis: 200px;
-  }
-  .diary-studio {
-    padding: 20px 14px 100px;
-  }
-}
-@media (max-width: 800px) {
-  .diary-library {
-    display: none;
-  }
-  .diary-inspector {
-    position: fixed;
-    z-index: 100;
-    top: auto;
-    bottom: 85px;
-    right: 16px;
-    max-height: 50dvh;
-    width: min(280px, calc(100vw - 32px));
-    border: 1px solid hsl(var(--border));
-    border-radius: 18px;
-    box-shadow: 0 8px 36px #0002;
-  }
-  .diary-studio {
-    padding: 16px 10px 100px;
-  }
-  .diary-page-header h2 {
-    font-size: 15px;
-  }
-  .diary-page-actions input {
-    width: 32px;
-    font-size: 0;
-  }
-  .diary-tools {
-    padding: 7px;
-    gap: 2px;
-  }
-  .diary-tools button {
-    width: 30px;
-    height: 30px;
-  }
-  .diary-tools .diary-tool-modes button {
-    width: 40px;
-    height: 40px;
-  }
-  .diary-tools button svg {
-    width: 16px;
-    height: 16px;
-  }
-}
+  font-size: var(--gd-widget-text-caption) !important;
+}
+
+.diary-studio--tools-left { padding-left: 112px; }
+
+.diary-studio--tools-right { padding-right: 112px; }
+
 .diary-clock-value {
   font-size: 4.3cqw;
   line-height: 1.2;
   letter-spacing: -0.15cqw;
   white-space: nowrap;
 }
-.diary-piece--clock > small {
-  font-size: 1.4cqw;
-  opacity: 0.65;
-}
+
+/* ※ 이 규칙은 "3. 일기 페이지(편집 화면)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 .diary-paper-scroll {
   overflow-x: auto;
 }
-.diary-inspector .diary-replace-image {
-  width: 100%;
-  border: 1px solid hsl(var(--border));
-  font-size: 12px;
-  margin-bottom: 14px;
-}
-/* The notebook is a document, not app chrome: its paper, ink and photo crops
-   are independent of the dashboard theme, including Pixel Desk. */
-.diary-workspace.diary-local-light {
-  --foreground: 230 8% 20%;
-  --background: 40 20% 98%;
-  --card: 0 0% 100%;
-  --border: 230 8% 86%;
-  --muted-foreground: 230 5% 45%;
-  --diary-accent: #d7839e;
-  background: #f7f7f7;
-  color: #303139;
-}
-.diary-workspace.diary-local-dark {
-  --foreground: 0 0% 92%;
-  --background: 225 5% 14%;
-  --card: 225 5% 19%;
-  --border: 225 4% 30%;
-  --muted-foreground: 225 5% 70%;
-  --diary-accent: #c96e89;
-  background: #242526;
-  color: #ececec;
-}
-.diary-view-nav {
-  display: grid;
-  grid-template-columns: 34px 1fr 34px;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
-  font-size: 12px;
-}
-.diary-view-nav > div {
-  display: flex;
-  justify-self: center;
-  border-radius: 22px;
-  background: hsl(var(--foreground) / 0.05);
-  padding: 4px;
-}
-.diary-view-nav > .diary-calendar-toggle {
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: 1px solid hsl(var(--border) / 0.7);
-  border-radius: 50%;
-  color: hsl(var(--muted-foreground));
-}
-.diary-view-nav > .diary-calendar-toggle svg,
-.diary-nav-add-widget svg {
-  width: 17px;
-  height: 17px;
-}
-.diary-view-nav > .diary-nav-add-widget {
-  grid-column: 3;
-  grid-row: 1;
-  justify-self: end;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border-radius: 50%;
-  color: var(--diary-accent);
-}
-.diary-view-nav button[aria-pressed="true"] {
-  background: hsl(var(--card));
-  border-radius: 20px;
-  padding-inline: 20px;
-  box-shadow: 0 1px 5px #0001;
-}
-.diary-week-habits {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 320px));
-  justify-content: center;
-  gap: 12px;
-  width: min(100%, 1000px);
-  margin: 0 auto 16px;
-}
-.diary-week-habit {
-  min-width: 0;
-  padding: 14px 16px 12px;
-  border: 1px solid hsl(var(--border));
-  border-radius: 20px;
-  background: hsl(var(--card));
-  box-shadow: 0 3px 14px #1818220a;
-}
-.diary-week-habit > header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.diary-week-habit > header strong {
-  overflow: hidden;
-  font-size: 13px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.diary-week-habit > header span {
-  flex: 0 0 auto;
-  color: hsl(var(--muted-foreground));
-  font-size: 10px;
-}
-.diary-week-habit-days {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 5px;
-}
-.diary-week-habit-days button {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 0;
-}
-.diary-week-habit-days button small {
-  color: hsl(var(--muted-foreground));
-  font-size: 9px;
-}
-.diary-week-habit-days button > span {
-  display: grid;
-  place-items: center;
-  width: clamp(24px, 3vw, 32px);
-  aspect-ratio: 1;
-  border: 1.5px solid var(--habit-accent);
-  border-radius: 50%;
-  color: var(--habit-accent);
-  font-size: 11px;
-  font-weight: 650;
-}
-.diary-week-habit-days button.is-complete > span {
-  background: var(--habit-accent);
-  color: white;
-}
-.diary-week-habit-days button:disabled {
-  opacity: 0.3;
-}
-.is-calendar-collapsed .diary-library {
-  display: none;
-}
-.is-hidden {
-  display: none;
-}
-.diary-overview {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 80px;
-}
-.diary-overview > button {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  min-height: 140px;
-  border: 1px solid hsl(var(--border));
-  border-radius: 16px;
-  background: hsl(var(--card));
-  overflow: hidden;
-}
+
+/* ※ 이 규칙은 "2. 보기 전환과 기간 이동" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 .diary-overview strong {
-  font-size: 12px;
+  font-size: var(--gd-widget-text-meta);
 }
-.diary-overview small {
-  font-size: 10px;
-  max-height: 50px;
-  overflow: hidden;
-}
+
 .diary-overview img {
   width: 100%;
   max-height: 100px;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: var(--gd-radius-control);
 }
-.diary-day-overview {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 10px;
-  max-width: 1050px;
-  margin: 0 auto 32px;
-}
-.diary-day-overview > button {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 6px;
-  min-height: 150px;
-  padding: 12px;
-  border: 1px solid hsl(var(--border));
-  border-radius: 18px;
-  background: hsl(var(--card));
-  text-align: left;
-}
+
 .diary-day-overview strong {
-  font-size: 12px;
+  font-size: var(--gd-widget-text-meta);
 }
-.diary-day-overview span,
-.diary-day-overview small {
-  color: hsl(var(--muted-foreground));
-  font-size: 10px;
-}
-.diary-day-overview > button > div {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 4px;
-}
+
 .diary-day-overview img {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 9px;
+  border-radius: var(--gd-radius-control);
 }
-.diary-month-habits {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 10px;
-  max-width: 1050px;
-  margin: 0 auto 18px;
-}
-.diary-month-habits article {
-  padding: 14px;
-  border: 1px solid hsl(var(--border));
-  border-radius: 20px;
-  background: hsl(var(--card));
-}
-.diary-month-habits article > header {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 10px;
-  font-size: 11px;
-}
-.diary-month-habits article > header small {
-  color: hsl(var(--muted-foreground));
-}
-.diary-month-habits article > div {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
-}
-.diary-month-habits button {
-  aspect-ratio: 1;
-  padding: 0;
-  border-radius: 50%;
-  background: hsl(var(--muted) / 0.5);
-  font-size: 9px;
-}
-.diary-month-habits button.is-complete,
-.diary-period-habit button.is-complete {
-  background: var(--habit-accent, #e8759b);
-  color: #fff;
-}
-.diary-period-habit > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 8px;
-}
-.diary-period-habit.is-month > div {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-}
-.diary-period-habit button {
-  min-width: 22px;
-  min-height: 22px;
-  border-radius: 50%;
-  background: hsl(var(--muted) / 0.5);
-  font-size: 8px;
-}
-.diary-period-habit button:disabled,
-.diary-month-habits button:disabled {
-  opacity: 0.35;
-}
-.diary-tools {
-  max-width: 100%;
-}
-.diary-tool-option {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-size: 10px;
-}
-.diary-sticker-tray img {
-  max-width: 80px;
-  max-height: 90px;
-  object-fit: contain;
-}
+
 html body .diary-workspace .diary-paper .diary-piece {
   border-radius: var(--diary-widget-radius, 2.22cqw) !important;
-  color: inherit;
 }
+
 html body .diary-workspace .diary-paper .diary-piece:is(
     .diary-piece--checklist,
     .diary-piece--habit,
@@ -1704,10 +879,9 @@ html body .diary-workspace .diary-paper .diary-piece:is(
     .diary-piece--mood,
     .diary-piece--place
   ) {
-  background: transparent !important;
-  box-shadow: none;
   isolation: isolate;
 }
+
 html body .diary-workspace .diary-paper .diary-piece:is(
     .diary-piece--checklist,
     .diary-piece--habit,
@@ -1728,30 +902,1507 @@ html body .diary-workspace .diary-paper .diary-piece:is(
   inset: calc(var(--diary-widget-gap, 0.89cqw) / 2);
   z-index: -1;
   border-radius: inherit;
-  background: var(--diary-piece-surface, #fff);
-  box-shadow: 0 0.25cqw 1cqw #1818220c;
   pointer-events: none;
 }
+
 html body .diary-workspace .diary-paper .diary-piece--photo.style-circle {
-  border-radius: 50% !important;
+  border-radius: var(--gd-radius-circle) !important;
 }
+
 html body .diary-workspace .diary-paper .diary-piece--photo.style-polaroid {
   border-radius: 0.4cqw !important;
 }
+
 html body .diary-workspace .diary-paper .diary-piece--photo.style-cutout {
   border-radius: 0 !important;
 }
+
 html body .diary-workspace .diary-paper .diary-piece img {
   border-radius: inherit !important;
 }
+
 html body .diary-workspace .diary-paper .diary-written {
   font-family: inherit !important;
-  color: inherit !important;
 }
+
+/* ============================================================
+   5. 위젯 조각
+   ------------------------------------------------------------
+   페이지에 붙인 할 일·습관·공부 기록 같은 위젯 조각.
+   색: src/styles/themes/widgets/diary-workspace.css 의 같은 이름 섹션
+   ============================================================ */
+
+.diary-tools .diary-widget-add-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.diary-inspector .diary-habit-color {
+  align-items: center;
+}
+
+.diary-habit-dot{width:6cqw;height:6cqw;border-radius:var(--gd-radius-circle)!important;font-size:3cqw!important}
+
+/* ============================================================
+   6. 그리기 도구줄
+   ------------------------------------------------------------
+   아래 도구줄: 선택·글자·사진 도구, 펜·형광펜·붓, 확대, 빠른 도구.
+   색: src/styles/themes/widgets/diary-workspace.css 의 같은 이름 섹션
+   ============================================================ */
+
+.diary-tool-mount { display: none; }
+
+.diary-tool-mount.is-active { z-index: 45; }
+
+.diary-tool-mount--top.is-active,
+.diary-tool-mount--bottom.is-active {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: min(100%, 1000px);
+  margin-inline: auto;
+}
+
+.diary-tool-mount--top.is-active { margin: var(--gd-sp-2) auto var(--gd-sp-3); }
+
+.diary-tool-mount--bottom.is-active { margin: var(--gd-sp-3) auto 0; }
+
+.diary-tool-mount--top.is-active .diary-tools-shell,
+.diary-tool-mount--bottom.is-active .diary-tools-shell {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.diary-tool-mount--left.is-active,
+.diary-tool-mount--right.is-active {
+  position: absolute;
+  display: block;
+  width: 96px;
+  z-index: 45;
+}
+
+.diary-tools-shell {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+}
+
+.diary-tools {
+  position: relative;
+  bottom: auto;
+  z-index: auto;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--gd-sp-1);
+  width: fit-content;
+  margin: 0;
+  padding: var(--gd-sp-2) var(--gd-sp-3);
+  border-radius: var(--gd-radius-widget);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+.diary-tools::-webkit-scrollbar { display: none; }
+
+.diary-tools > * { max-width: 100%; }
+
+.diary-tools > button,
+.diary-tools > select,
+.diary-tools > input {
+  flex: 0 0 auto;
+}
+
+.diary-tools button {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+}
+
+.diary-tools .diary-toolbar-grip {
+  cursor: grab;
+  touch-action: none;
+}
+
+.diary-tools .diary-toolbar-grip:active { cursor: grabbing; }
+
+.diary-tool-mount--left .diary-tools,
+.diary-tool-mount--right .diary-tools {
+  flex-direction: column;
+  align-items: center;
+  width: 96px;
+  max-width: 96px;
+  max-height: min(78dvh, calc(100dvh - 24px));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--gd-sp-2) var(--gd-sp-2);
+}
+
+.diary-tool-mount--left .diary-tools .diary-tool-modes,
+.diary-tool-mount--right .diary-tools .diary-tool-modes,
+.diary-tool-mount--left .diary-tools .diary-quick-colors,
+.diary-tool-mount--right .diary-tools .diary-quick-colors {
+  flex-direction: column;
+}
+
+.diary-tool-mount--left .diary-tools .diary-quick-colors,
+.diary-tool-mount--right .diary-tools .diary-quick-colors {
+  flex-wrap: wrap;
+  max-height: 112px;
+  justify-content: center;
+}
+
+.diary-tool-mount--left .diary-tools .diary-zoom-control,
+.diary-tool-mount--right .diary-tools .diary-zoom-control {
+  flex-direction: column;
+}
+
+/* ※ 이 규칙은 "5. 위젯 조각" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-tools .diary-widget-add-button {
+  width: auto;
+  min-width: 58px;
+  padding-inline: var(--gd-sp-2);
+  gap: var(--gd-sp-1);
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 650;
+}
+
+.diary-tool-modes {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--gd-sp-1);
+  padding: var(--gd-sp-1);
+  border-radius: var(--gd-radius-card);
+}
+
+.diary-tools .diary-tool-modes button {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--gd-radius-control);
+}
+
+.diary-tools .diary-tool-modes button svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.1;
+}
+
+.diary-tools i {
+  height: 20px;
+  width: 1px;
+  margin: 0 var(--gd-sp-1);
+}
+
+.diary-tools input[type="range"] {
+  width: 50px;
+}
+
+.diary-tools input[type="color"] {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: var(--gd-radius-circle);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.diary-tools select {
+  font-size: var(--gd-widget-text-caption);
+}
+
+.diary-zoom-control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gd-sp-1);
+  flex: 0 0 auto;
+  font-size: var(--gd-widget-text-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.diary-tools .diary-zoom-control input[type="range"] {
+  width: 72px;
+  min-width: 56px;
+}
+
+.diary-tools .diary-zoom-control input[type="range"]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.diary-quick-colors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gd-sp-1);
+  flex: 0 1 auto;
+  max-width: 100%;
+  padding-inline: var(--gd-sp-half);
+}
+
+.diary-tools .diary-quick-colors button {
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  min-height: 17px;
+  padding: 0;
+  border-radius: var(--gd-radius-circle);
+}
+
+.diary-tool-mount--left.is-active .diary-tool-popover {
+  top: 0;
+  left: calc(100% + 8px);
+  right: auto;
+  transform: none;
+}
+
+.diary-tool-mount--right.is-active .diary-tool-popover {
+  top: 0;
+  right: calc(100% + 8px);
+  left: auto;
+  transform: none;
+}
+
+/* 도구줄이 아래에 붙어 있을 때(휴대폰 기본) 펜·브러시 설정창은 도구줄 "위"로 띄운다.
+   예전엔 도구줄 아래로 열려서 화면 맨 아래(하단 탭 바 뒤)로 밀려났고,
+   페이지가 더 내려가지 않아 설정창 아래쪽을 볼 수 없었다 ("아래로 스크롤이 안 돼" 피드백).
+   위로 열면 종이 위에 떠서 스크롤 없이 다 보인다. 위·옆 도구줄은 위의 기존 규칙 그대로. */
+.diary-tool-mount--bottom.is-active .diary-tool-popover {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+.diary-brush-types::-webkit-scrollbar,
+.diary-brush-options::-webkit-scrollbar,
+.diary-brush-colors::-webkit-scrollbar { display: none; }
+
+.diary-tool-popover .diary-brush-types button,
+.diary-tool-popover .diary-brush-options button {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--gd-radius-control);
+}
+
+.diary-brush-colors > label,
+.diary-brush-colors > .diary-brush-color-control {
+  display: flex;
+  align-items: center;
+  gap: var(--gd-sp-1);
+  font-size: var(--gd-widget-text-caption);
+  white-space: nowrap;
+}
+
+.diary-brush-color-chip:disabled { opacity: .45; cursor: not-allowed; }
+
+.diary-brush-colors input[type="color"] {
+  width: 30px;
+  height: 30px;
+  padding: var(--gd-sp-half);
+  border-radius: var(--gd-radius-control);
+}
+
+.diary-brush-colors input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+}
+
+.diary-brush-colors .diary-brush-border-width {
+  flex: 0 0 auto;
+}
+
+.diary-brush-colors .diary-brush-border-width input[type="range"] {
+  flex: 1;
+  width: 100%;
+  min-width: 90px;
+}
+
+.diary-brush-colors output,
+.diary-brush-size-value {
+  font-size: var(--gd-widget-text-caption);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.diary-brush-options button i {
+  display: block;
+  border-radius: var(--gd-radius-circle);
+}
+
+.diary-tool-popover input[type="range"] {
+  width: 76px;
+  min-width: 56px;
+}
+
+/* ※ 이 규칙은 "3. 일기 페이지(편집 화면)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-page-options select {
+  max-width: 100px;
+  padding: var(--gd-sp-2) var(--gd-sp-2);
+  border-radius: var(--gd-radius-control);
+  font-size: var(--gd-widget-text-caption);
+}
+
+.diary-page-options input[type="color"] {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+}
+
+/* ※ 이 규칙은 "5. 위젯 조각" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-inspector .diary-habit-settings {
+  margin: var(--gd-sp-3) 0 var(--gd-sp-4);
+  padding-top: var(--gd-sp-3);
+}
+
+.diary-inspector .diary-habit-color input[type="color"] {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: var(--gd-radius-circle);
+  overflow: hidden;
+}
+
+.diary-inspector .diary-habit-delete {
+  width: 100%;
+}
+
+/* ※ 이 규칙은 "1. 화면 뼈대와 왼쪽 목록" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-view-nav > .diary-calendar-toggle {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: var(--gd-radius-circle);
+}
+
+/* ※ 이 규칙은 "2. 보기 전환과 기간 이동" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-view-nav > .diary-nav-add-widget {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  border-radius: var(--gd-radius-circle);
+}
+
+/* ※ 이 규칙은 "1. 화면 뼈대와 왼쪽 목록" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.is-calendar-collapsed .diary-library {
+  display: none;
+}
+
+.diary-tools {
+  max-width: 100%;
+}
+
+.diary-tools select{min-width:64px;max-width:110px}
+
+.diary-tool-option {white-space:nowrap}
+
+/* ※ 이 규칙은 "3. 일기 페이지(편집 화면)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+/* Reserve a real gutter for vertical tool docks at every viewport size. */
+
+.diary-workspace .diary-studio--tools-left { padding-left: 112px; }
+
+.diary-workspace .diary-studio--tools-right { padding-right: 112px; }
+
 @media (max-width: 800px) {
+  .diary-tool-mount--top.is-active .diary-tools,
+  .diary-tool-mount--bottom.is-active .diary-tools {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    gap: var(--gd-sp-1);
+    overflow: visible;
+    padding: var(--gd-sp-2);
+  }
+  .diary-tool-mount--top.is-active .diary-tool-row,
+  .diary-tool-mount--bottom.is-active .diary-tool-row {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    /* 예전에는 한 줄로 두고 가로 스크롤(스크롤 막대 숨김)을 썼다. 폰 폭(약 356px)에
+       도구 420px, 색 견본 613px가 들어가지 않아 오른쪽 펜 묶음과 색이 "잘린" 것처럼
+       보였고, 스크롤된다는 표시도 없었다. 이제 남는 도구는 다음 줄로 넘긴다. */
+    flex-wrap: wrap;
+    gap: var(--gd-sp-1);
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: visible;
+  }
+  /* 줄바꿈이 생기면 세로 구분선(<i>)이 줄 끝에 혼자 남아서, 좁은 화면에서는 숨긴다. */
+  .diary-tool-mount--top.is-active .diary-tool-row > i,
+  .diary-tool-mount--bottom.is-active .diary-tool-row > i {
+    display: none;
+  }
+  .diary-tool-mount--top.is-active .diary-tool-row > *,
+  .diary-tool-mount--bottom.is-active .diary-tool-row > * {
+    flex: 0 0 auto;
+  }
+  .diary-tool-mount--top.is-active .diary-quick-colors,
+  .diary-tool-mount--bottom.is-active .diary-quick-colors {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .diary-tool-mount--left.is-active .diary-tool-row,
+  .diary-tool-mount--right.is-active .diary-tool-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gd-sp-1);
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   7. 색 고르기
+   ------------------------------------------------------------
+   현재 색, 색 팔레트, 사용자 색, 색 선택 팝업.
+   색: src/styles/themes/widgets/diary-workspace.css 의 같은 이름 섹션
+   ============================================================ */
+
+.diary-tools .diary-current-color-picker {
+  position: relative;
+  display: grid;
+  flex: 0 0 31px;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--gd-radius-circle);
+  cursor: pointer;
+}
+
+.diary-current-color-picker svg { z-index: 1; width: 17px; height: 17px; pointer-events: none; }
+
+.diary-current-color-picker i {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  z-index: 2;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--gd-radius-circle);
+  pointer-events: none;
+}
+
+.diary-palette-editor {
+  position: absolute;
+  z-index: 85;
+  top: calc(100% + 8px);
+  left: 50%;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 20px);
+  padding: var(--gd-sp-2) var(--gd-sp-3);
+  border-radius: var(--gd-radius-card);
+  transform: translateX(-50%);
+}
+
+.diary-tool-mount--left.is-active .diary-palette-editor {
+  top: 0;
+  left: calc(100% + 8px);
+  transform: none;
+}
+
+.diary-tool-mount--right.is-active .diary-palette-editor {
+  top: 0;
+  right: calc(100% + 8px);
+  left: auto;
+  transform: none;
+}
+
+.diary-palette-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--gd-sp-2);
+  min-height: 26px;
+  margin-bottom: var(--gd-sp-2);
+  font-size: var(--gd-widget-text-meta);
+}
+
+.diary-palette-editor-head strong { margin-right: auto; }
+
+.diary-palette-editor-head button {
+  display: grid;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  padding: var(--gd-sp-1);
+  border-radius: var(--gd-radius-control);
+  cursor: pointer;
+}
+
+.diary-palette-editor-head svg { width: 15px; height: 15px; }
+
+.diary-palette-editor-swatches {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--gd-sp-2);
+  padding: var(--gd-sp-half);
+}
+
+.diary-palette-editor-swatches button {
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border-radius: var(--gd-radius-circle);
+  cursor: pointer;
+}
+
+.diary-custom-color-picker { width: min(270px, calc(100vw - 32px)); }
+
+.diary-color-field {
+  position: relative;
+  width: 100%;
+  height: 112px;
+  overflow: hidden;
+  border-radius: var(--gd-radius-control);
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+
+.diary-color-field i {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: var(--gd-radius-circle);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* 색 견본 격자: 한 줄 12색 (DiaryWorkspace.tsx 의 gridHues 개수와 같아야 줄이 맞는다).
+   칸 사이 간격은 1px — 색이 촘촘히 붙어 보여야 비교가 쉽다는 피드백("간격 줄여")에 맞췄다. */
+.diary-color-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: var(--gd-sp-2);
+  overflow: hidden;
+  border-radius: var(--gd-radius-control);
+}
+
+.diary-color-grid button,
+.diary-color-grid button:hover,
+.diary-color-grid button:active,
+.diary-color-grid button[aria-pressed="true"] {
+  aspect-ratio: 1.15;
+  min-width: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.diary-color-grid button[aria-pressed="true"] {
+  position: relative;
+  z-index: 1;
+}
+
+.diary-color-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gd-sp-2);
+  margin: var(--gd-sp-2) 0 var(--gd-sp-2);
+}
+
+.diary-color-compare-item {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: var(--gd-sp-1) var(--gd-sp-2);
+  min-width: 0;
+  padding: var(--gd-sp-2);
+  border-radius: var(--gd-radius-control);
+}
+
+.diary-color-compare-item > span {
+  grid-column: 1 / -1;
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 650;
+}
+
+.diary-color-compare-item > i {
+  display: block;
+  width: 36px;
+  height: 24px;
+  border-radius: var(--gd-radius-control);
+}
+
+.diary-color-compare-item > code {
+  overflow: hidden;
+  font: 11px ui-monospace, monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Selected 쪽 HEX 입력칸 (DiaryWorkspace.tsx 의 .diary-color-hex-input).
+   Previous 의 <code> 와 같은 자리·글꼴로 보이되, 눌러서 바로 고칠 수 있다.
+   테두리·바탕 색은 themes/widgets/diary-workspace.css 의 같은 선택자. */
+.diary-color-compare-item > .diary-color-hex-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 24px;
+  padding: 0 var(--gd-sp-1);
+  border-radius: calc(var(--gd-radius-control) - 4px);
+  font: 12px ui-monospace, monospace;
+  text-transform: uppercase;
+}
+
+/* 색 슬라이더(상태바) 세 줄: Hue / Sat / Light.
+   - 색상 칸(.diary-color-field) 바로 아래에 둬서 손가락으로 끌어 자유롭게 색을 고른다.
+   - 막대는 기본 range 모양을 지우고 16px 높이 둥근 막대 + 20px 동그란 손잡이로 다시 그린다.
+   - 막대 바탕 그라데이션·손잡이 색은 themes/widgets/diary-workspace.css 의 .diary-color-slider. */
+.diary-color-sliders {
+  display: grid;
+  gap: var(--gd-sp-2);
+  margin-top: var(--gd-sp-3);
+}
+
+.diary-color-slider {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--gd-sp-2);
+  font-size: var(--gd-widget-text-caption);
+}
+
+.diary-color-slider span { font-weight: 600; }
+
+.diary-color-slider input {
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  border-radius: var(--gd-radius-pill, 999px);
+  appearance: none;
+  -webkit-appearance: none;
+  touch-action: pan-y;
+  cursor: pointer;
+}
+
+.diary-color-slider input::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--gd-radius-circle);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.diary-color-slider input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--gd-radius-circle);
+}
+
+.diary-color-picker-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--gd-sp-2);
+  margin-top: var(--gd-sp-2);
+}
+
+.diary-color-picker-actions button {
+  min-width: 50px;
+  padding: var(--gd-sp-2) var(--gd-sp-3);
+  border-radius: var(--gd-radius-control);
+  font-size: var(--gd-widget-text-meta);
+  cursor: pointer;
+}
+
+.diary-color-picker-actions button:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ※ 이 규칙은 "6. 그리기 도구줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-tool-popover {
+  position: absolute;
+  z-index: 80;
+  left: 50%;
+  top: calc(100% + 8px);
+  bottom: auto;
+  margin: 0;
+  width: max-content;
+  max-width: min(96vw, 440px);
+  padding: var(--gd-sp-2);
+  border-radius: var(--gd-radius-card);
+  transform: translateX(-50%);
+}
+
+.diary-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+  margin-bottom: var(--gd-sp-2);
+}
+
+.diary-popover-head > strong svg,
+.diary-popover-head > button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.diary-popover-head > button {
+  width: 24px;
+  height: 24px;
+  padding: var(--gd-sp-1);
+}
+
+/* ※ 이 규칙은 "6. 그리기 도구줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-brush-types,
+.diary-brush-options,
+.diary-page-options {
+  display: flex;
+  align-items: center;
+  gap: var(--gd-sp-1);
+}
+
+.diary-brush-types,
+.diary-brush-options,
+.diary-brush-colors {
+  flex-wrap: nowrap;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+.diary-brush-types > *,
+.diary-brush-options > *,
+.diary-brush-colors > * { flex: 0 0 auto; }
+
+.diary-brush-types {
+  padding-bottom: var(--gd-sp-2);
+}
+
+/* 펜 종류 줄 안에서 "펜 종류"와 "선 끝 모양(O/ㅁ)" 버튼 묶음을 가르는 세로선.
+   DiaryWorkspace.tsx 에서 펜·형광펜 설정창일 때만 나온다. 색은 themes/widgets/diary-workspace.css. */
+.diary-brush-types-divider {
+  display: block;
+  width: 1px;
+  height: 20px;
+  margin: 0 var(--gd-sp-1);
+}
+
+.diary-brush-types svg,
+.diary-brush-options svg {
+  width: 18px;
+  height: 18px;
+}
+
+.diary-brush-options {
+  padding-top: var(--gd-sp-2);
+}
+
+.diary-brush-colors {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--gd-sp-2) var(--gd-sp-3);
+  padding: var(--gd-sp-2) var(--gd-sp-half);
+}
+
+.diary-brush-color-chip {
+  width: 30px;
+  height: 30px;
+  padding: var(--gd-sp-1);
+  border-radius: var(--gd-radius-control);
+}
+
+.diary-brush-color-chip > i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--gd-radius-control);
+}
+
+/* ※ 이 규칙은 "3. 일기 페이지(편집 화면)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-page-options {
+  flex-wrap: wrap;
+  max-width: 370px;
+}
+
+.diary-paper-tones {
+  display: flex;
+  align-items: center;
+  gap: var(--gd-sp-2);
+  padding-inline: var(--gd-sp-1);
+}
+
+.diary-tool-popover .diary-paper-tones button {
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+  padding: 0;
+  border-radius: var(--gd-radius-circle);
+}
+
+/* ※ 이 규칙은 "6. 그리기 도구줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-save-status {
+  display: flex;
+  align-items: center;
+  gap: var(--gd-sp-1);
+  justify-content: center;
+  font-size: var(--gd-widget-text-caption);
+  margin-top: var(--gd-sp-3);
+}
+
+.diary-save-status svg {
+  width: 12px;
+  height: 12px;
+}
+
+.diary-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gd-sp-2);
+  margin-bottom: var(--gd-sp-4);
+}
+
+.diary-colors button,
+.diary-colors input {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--gd-radius-circle);
+  padding: 0;
+}
+
+/* ※ 이 규칙은 "2. 보기 전환과 기간 이동" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-view-nav {
+  display: grid;
+  grid-template-columns: 34px 1fr 34px;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--gd-sp-3);
+  margin-bottom: var(--gd-sp-3);
+  font-size: var(--gd-widget-text-meta);
+}
+
+.diary-week-habits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 320px));
+  justify-content: center;
+  gap: var(--gd-sp-3);
+  width: min(100%, 1000px);
+  margin: 0 auto var(--gd-sp-4);
+}
+
+.diary-week-habit {
+  min-width: 0;
+  padding: var(--gd-sp-4) var(--gd-sp-4) var(--gd-sp-3);
+  border-radius: var(--gd-radius-widget);
+}
+
+.diary-week-habit-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--gd-sp-1);
+}
+
+.diary-week-habit-days button {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gd-sp-1);
+  padding: 0;
+}
+
+.diary-overview {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--gd-sp-2);
+  margin-bottom: 80px;
+}
+
+.diary-overview > button {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 140px;
+  border-radius: var(--gd-radius-card);
+  overflow: hidden;
+}
+
+.diary-day-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--gd-sp-2);
+  max-width: 1050px;
+  margin: 0 auto var(--gd-sp-8);
+}
+
+.diary-day-overview > button {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--gd-sp-2);
+  min-height: 150px;
+  padding: var(--gd-sp-3);
+  border-radius: var(--gd-radius-widget);
+  text-align: left;
+}
+
+/* ※ 이 규칙은 "1. 화면 뼈대와 왼쪽 목록" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-month-habits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--gd-sp-2);
+  max-width: 1050px;
+  margin: 0 auto var(--gd-sp-4);
+}
+
+/* ============================================================
+   8. 스티커
+   ------------------------------------------------------------
+   스티커 서랍과 스티커 조각.
+   색: src/styles/themes/widgets/diary-workspace.css 의 같은 이름 섹션
+   ============================================================ */
+
+.diary-sticker-tray {
+  position: sticky;
+  bottom: 105px;
+  margin: -200px auto var(--gd-sp-8);
+  z-index: 45;
+  max-width: 480px;
+  padding: var(--gd-sp-4);
+  border-radius: var(--gd-radius-widget);
+}
+
+/* ※ 이 규칙은 "5. 위젯 조각" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-widget-tray {
+  position: fixed;
+  left: 50%;
+  bottom: max(84px, calc(env(safe-area-inset-bottom) + 72px));
+  width: min(480px, calc(100vw - 24px));
+  max-height: min(62dvh, 520px);
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  transform: translateX(-50%);
+  z-index: 110;
+}
+
+.diary-sticker-tray header,
+.diary-inspector header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--gd-sp-4);
+  font-size: var(--gd-widget-text-item);
+}
+
+.diary-sticker-tray > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gd-sp-2);
+}
+
+.diary-sticker-tray > div button {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gd-sp-2);
+  font-size: var(--gd-widget-text-caption);
+}
+
+.diary-sticker-tray > div button > span {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--gd-radius-card);
+  font-size: var(--gd-widget-text-display);
+}
+
+.diary-sticker-tray > small {
+  display: block;
+  font-size: var(--gd-widget-text-caption);
+  margin-top: var(--gd-sp-4);
+}
+
+/* ※ 이 규칙은 "4. 페이지 위 조각" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-piece--clock > small {
+  font-size: 1.4cqw;
+  opacity: 0.65;
+}
+
+/* ※ 이 규칙은 "2. 보기 전환과 기간 이동" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-view-nav > div {
+  display: flex;
+  justify-self: center;
+  border-radius: var(--gd-radius-app);
+  padding: var(--gd-sp-1);
+}
+
+.diary-overview small {
+  font-size: var(--gd-widget-text-caption);
+  max-height: 50px;
+  overflow: hidden;
+}
+
+.diary-day-overview span,
+.diary-day-overview small {
+  font-size: var(--gd-widget-text-caption);
+}
+
+.diary-period-habit > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gd-sp-1);
+  margin-top: var(--gd-sp-2);
+}
+
+.diary-sticker-tray img {
+  max-width: 80px;
+  max-height: 90px;
+  object-fit: contain;
+}
+
+/* ============================================================
+   9. 속성·레이어 패널
+   ------------------------------------------------------------
+   오른쪽 선택 조각 속성(inspector), 레이어 순서, 사진 바꾸기.
+   색: src/styles/themes/widgets/diary-workspace.css 의 같은 이름 섹션
+   ============================================================ */
+
+.diary-layer-tray {
+  max-width: min(560px, calc(100vw - 24px));
+}
+
+.diary-layer-tray > header {
+  gap: var(--gd-sp-2);
+}
+
+.diary-layer-list {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: var(--gd-sp-1) !important;
+}
+
+.diary-layer-row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--gd-sp-2);
+  padding: var(--gd-sp-1);
+}
+
+.diary-sticker-tray .diary-layer-row button {
+  min-width: 0;
+  min-height: 30px;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gd-sp-1);
+  padding: var(--gd-sp-1) var(--gd-sp-2);
+  font-size: var(--gd-widget-text-caption);
+}
+
+.diary-sticker-tray .diary-layer-select {
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.diary-layer-select > span:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diary-layer-select small {
+  margin-left: auto;
+}
+
+.diary-layer-position {
+  width: 19px;
+  height: 19px;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  font-size: var(--gd-widget-text-caption);
+}
+
+.diary-sticker-tray .diary-layer-actions button {
+  width: 28px;
+  min-width: 28px;
+  padding: var(--gd-sp-1);
+}
+
+.diary-layer-actions svg {
+  width: 14px;
+  height: 14px;
+}
+
+.diary-layer-actions button:disabled {
+  opacity: 0.35;
+}
+
+.diary-inspector {
+  position: fixed;
+  z-index: 60;
+  top: 110px;
+  right: 26px;
+  border-radius: var(--gd-radius-card);
+  width: 220px;
+  flex: 0 0 220px;
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+  padding: var(--gd-sp-6) var(--gd-sp-4);
+}
+
+.diary-inspector label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gd-sp-2);
+  margin-bottom: var(--gd-sp-3);
+  font-size: var(--gd-widget-text-caption);
+}
+
+.diary-inspector :is(textarea, input:not([type="color"]), select) {
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--gd-radius-control);
+  padding: var(--gd-sp-2);
+  font-size: var(--gd-widget-text-meta);
+}
+
+.diary-inspector textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.diary-inspector input[type="range"] {
+  padding: 0;
+}
+
+.diary-inspector a {
+  display: block;
+  font-size: var(--gd-widget-text-caption);
+  margin-bottom: var(--gd-sp-3);
+}
+
+.diary-layer-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gd-sp-2);
+}
+
+.diary-layer-actions button {
+  font-size: var(--gd-widget-text-caption);
+}
+
+.diary-layer-actions button svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ※ 이 규칙은 "1. 화면 뼈대와 왼쪽 목록" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+@media (max-width: 1100px) {
+  .diary-library {
+    width: 180px;
+    flex-basis: 180px;
+    padding: var(--gd-sp-5) var(--gd-sp-3);
+  }
+  .diary-inspector {
+    width: 200px;
+    flex-basis: 200px;
+  }
+  .diary-studio {
+    padding: var(--gd-sp-5) var(--gd-sp-4) 100px;
+  }
+}
+
+/* ※ 이 규칙은 "3. 일기 페이지(편집 화면)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+@media (max-width: 800px) {
+  .diary-library {
+    display: none;
+  }
+  .diary-inspector {
+    position: fixed;
+    z-index: 100;
+    top: auto;
+    bottom: 85px;
+    right: 16px;
+    max-height: 50dvh;
+    width: min(280px, calc(100vw - 32px));
+    border-radius: var(--gd-radius-widget);
+  }
+  .diary-studio {
+    padding: var(--gd-sp-2) var(--gd-sp-2) 100px;
+  }
+  .diary-studio--tools-left { padding-left: 112px; }
+  .diary-studio--tools-right { padding-right: 112px; }
+  .diary-page-header h2 {
+    font-size: var(--gd-widget-text-copy);
+  }
+  .diary-page-actions input {
+    width: 32px;
+    font-size: 0;
+  }
+  .diary-tools {
+    padding: var(--gd-sp-2);
+    gap: var(--gd-sp-half);
+  }
+  .diary-tools button {
+    width: 30px;
+    height: 30px;
+  }
+  .diary-tools .diary-tool-modes button {
+    width: 30px;
+    height: 30px;
+  }
+  .diary-tools button svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.diary-inspector .diary-replace-image {
+  width: 100%;
+  font-size: var(--gd-widget-text-meta);
+  margin-bottom: var(--gd-sp-4);
+}
+
+/* ※ 이 규칙은 "1. 화면 뼈대와 왼쪽 목록" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-view-nav > .diary-calendar-toggle svg,
+.diary-nav-add-widget svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ※ 이 규칙은 "2. 보기 전환과 기간 이동" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-view-nav button[aria-pressed="true"] {
+  border-radius: var(--gd-radius-widget);
+  padding-inline: var(--gd-sp-5);
+}
+
+.diary-week-habit > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--gd-sp-2);
+  margin-bottom: var(--gd-sp-2);
+}
+
+.diary-week-habit-days button:disabled {
+  opacity: 0.3;
+}
+
+/* ※ 이 규칙은 "1. 화면 뼈대와 왼쪽 목록" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-month-habits button {
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: var(--gd-radius-circle);
+  font-size: var(--gd-widget-text-caption);
+}
+
+/* ※ 이 규칙은 "2. 보기 전환과 기간 이동" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-period-habit button {
+  min-width: 22px;
+  min-height: 22px;
+  border-radius: var(--gd-radius-circle);
+  font-size: var(--gd-widget-text-caption);
+}
+
+/* ※ 이 규칙은 "1. 화면 뼈대와 왼쪽 목록" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-period-habit button:disabled,
+.diary-month-habits button:disabled {
+  opacity: 0.35;
+}
+
+/* ※ 이 규칙은 "5. 위젯 조각" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-functional label{display:flex;align-items:center;gap:.8cqw}
+
+.diary-functional input[type=checkbox]{width:2cqw;height:2cqw}
+
+.diary-study-cells button{height:2.6cqw;border-radius:.5cqw!important}
+
+/* ============================================================
+   10. 사진 자르기
+   ------------------------------------------------------------
+   DiaryImageEditor 사진 자르기 화면과 오류 안내.
+   색: src/styles/themes/widgets/diary-workspace.css 의 같은 이름 섹션
+   ============================================================ */
+
+.diary-error {
+  font-size: var(--gd-widget-text-meta);
+}
+
+.diary-crop-panel {
+  width: min(640px, 100%);
+  max-height: 90dvh;
+  overflow: auto;
+  padding: var(--gd-sp-5);
+  border-radius: var(--gd-radius-widget);
+}
+
+.diary-crop-panel header,
+.diary-crop-panel footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gd-sp-3);
+}
+
+.diary-crop-panel p,
+.diary-crop-panel small {
+  font-size: var(--gd-widget-text-meta);
+}
+
+.diary-crop-stage {
+  position: relative;
+  touch-action: none;
+  width: 100%;
+  margin: var(--gd-sp-4) 0;
+}
+
+.diary-crop-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.diary-crop-stage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.diary-crop-stage svg * {
+  stroke-width: 0.5;
+}
+
+/* ============================================================
+   11. 그 밖의 규칙
+   ------------------------------------------------------------
+   위 영역 어디에도 속하지 않는 규칙 (여러 영역에 걸친 선택자 등).
+   ============================================================ */
+
+@keyframes diary-page-in-horizontal {
+  from { opacity: 0.75; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes diary-page-in-vertical {
+  from { opacity: 0.75; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.is-hidden {
+  display: none;
+}
+
+/* ※ 이 규칙은 "6. 그리기 도구줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-tool-option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gd-sp-1);
+  font-size: var(--gd-widget-text-caption);
+}
+
+/* ※ 이 규칙은 "3. 일기 페이지(편집 화면)" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+@media (max-width: 800px) {
+  /* 모바일: 위 세 줄(탭 / 날짜 헤더 / 페이지 줄) 아래 간격을 모두 8px 하나로 맞춘다. */
+  .diary-view-nav { margin-bottom: var(--gd-sp-2); }
   .diary-page-header {
     grid-template-columns: 30px minmax(0, 1fr) auto;
-    gap: 4px;
+    gap: var(--gd-sp-1);
+    margin-bottom: var(--gd-sp-2);
   }
   .diary-page-header > div:first-child,
   .diary-page-actions {
@@ -1766,12 +2417,12 @@ html body .diary-workspace .diary-paper .diary-written {
   }
   .diary-page-strip {
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 0;
+    gap: var(--gd-sp-1) var(--gd-sp-2);
+    margin-bottom: var(--gd-sp-2);
   }
   .diary-day-overview {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
+    gap: var(--gd-sp-2);
   }
   .diary-month-habits {
     grid-template-columns: minmax(0, 1fr);
@@ -1780,74 +2431,158 @@ html body .diary-workspace .diary-paper .diary-written {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .diary-view-nav {
-    gap: 4px;
-    font-size: 10px;
+    gap: var(--gd-sp-1);
+    font-size: var(--gd-widget-text-caption);
   }
   .diary-view-nav button[aria-pressed="true"] {
-    padding-inline: 12px;
+    padding-inline: var(--gd-sp-3);
   }
 }
+
+/* ※ 이 규칙은 "10. 사진 자르기" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 .diary-crop-overlay {
   position: fixed;
   inset: 0;
   z-index: 2147482900;
   display: grid;
   place-items: center;
-  background: #0007;
-  padding: 20px;
+  padding: var(--gd-sp-5);
 }
-.diary-crop-panel {
-  width: min(640px, 100%);
-  max-height: 90dvh;
-  overflow: auto;
-  background: hsl(var(--card));
-  color: hsl(var(--foreground));
-  padding: 20px;
-  border-radius: 20px;
-}
-.diary-crop-panel header,
-.diary-crop-panel footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-.diary-crop-panel p,
-.diary-crop-panel small {
-  font-size: 12px;
-}
-.diary-crop-stage {
-  position: relative;
-  touch-action: none;
-  width: 100%;
-  margin: 16px 0;
-  background: repeating-conic-gradient(#ccc 0% 25%, #eee 0% 50%) 0/20px 20px;
-}
-.diary-crop-stage img {
-  display: block;
-  width: 100%;
-  height: auto;
-  pointer-events: none;
-}
-.diary-crop-stage svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.diary-crop-stage svg * {
-  fill: #ac80d54d;
-  stroke: #9d54d9;
-  stroke-width: 0.5;
-}
+
+/* ※ 이 규칙은 "5. 위젯 조각" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
 .diary-functional{width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;gap:1cqw;font-size:1.8cqw}
-.diary-functional label{display:flex;align-items:center;gap:.8cqw}
-.diary-functional input[type=checkbox]{accent-color:var(--diary-accent);width:2cqw;height:2cqw}
-.diary-habit-dot{width:6cqw;height:6cqw;border:2px solid var(--habit-accent)!important;border-radius:50%!important;font-size:3cqw!important}
-.diary-habit-dot.is-complete{background:var(--habit-accent)!important;color:white!important}
+
 .diary-study-cells{display:grid;grid-template-columns:repeat(8,1fr);gap:.4cqw}
-.diary-study-cells button{height:2.6cqw;border:1px solid #b0b0b0!important;border-radius:.5cqw!important}
-.diary-study-cells button[aria-pressed=true]{background:#9bc8b2!important}
-.diary-local-dark {color-scheme:dark}
-.diary-tools select{min-width:64px;max-width:110px}
-.diary-tool-option {white-space:nowrap}
+
+/* ※ 이 규칙은 "1. 화면 뼈대와 왼쪽 목록" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.diary-mobile-palette-swatches { display: none; }
+
+/* ※ 이 규칙은 "7. 색 고르기" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+@media (max-width: 800px) {
+  .diary-workspace .diary-palette-editor.diary-custom-color-picker {
+    position: fixed;
+    z-index: 1100;
+    top: auto;
+    right: 10px;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    left: 10px;
+    width: auto;
+    max-width: none;
+    max-height: min(74dvh, 660px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--gd-sp-3);
+    border-radius: var(--gd-radius-widget);
+    transform: none;
+  }
+  /* 색 창 안의 빠른 색 칩 줄 (휴대폰)
+     - 예전엔 38px 칩이 8px 간격으로 가로 스크롤돼 한 화면에 7개쯤만 보이고 나머지는 잘렸다
+       ("간격 줄이고 칩 하나 더, 한 화면에 다 보이게" 피드백).
+     - 이제 스크롤 없이 한 줄 8칸 격자로 창 폭에 맞춰 칩 크기가 정해지고, 8개가 넘으면 다음 줄로 내려간다.
+       간격은 4px(--gd-sp-1). 칩 테두리·바탕 색은 themes/widgets/diary-workspace.css 의 같은 선택자. */
+  .diary-custom-color-picker .diary-mobile-palette-swatches {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: var(--gd-sp-1);
+    margin: var(--gd-sp-2) 0 var(--gd-sp-half);
+    padding: var(--gd-sp-1) 0 var(--gd-sp-2);
+  }
+  /* 칩은 flex 로 가운데 정렬한다. grid 로 두면 안쪽 색 점의 % 폭이 내용 크기(0)를 기준으로 잡혀
+     점이 가는 세로선처럼 찌그러졌다. 색 점은 칩 폭의 72% 정사각형. */
+  .diary-custom-color-picker .diary-mobile-palette-swatches button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1;
+    padding: 0;
+    border-radius: var(--gd-radius-control);
+  }
+  .diary-mobile-palette-swatches button > i {
+    display: block;
+    flex: 0 0 auto;
+    width: 72%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: var(--gd-radius-control);
+  }
+  .diary-custom-color-picker .diary-color-field {
+    height: clamp(96px, 15dvh, 132px);
+  }
+  /* 색 견본 격자 (휴대폰)
+     - 색은 DiaryWorkspace.tsx 에서 한 줄 12개씩(맨 윗줄 흰→검정, 아래 12줄 톤별) 만든다.
+       노랑을 넣으려고 10칸→12칸으로 늘렸고, 칸 사이는 1px 로 붙였다
+       (화면 폭 390 기준 칸 약 26px).
+     - 격자 자체의 스크롤(최대 높이 25dvh)을 없앴다. 색 창도 스크롤되는데 격자가 따로
+       스크롤되면, 격자 위에서 밀 때 격자만 움직여 창 끝(HEX·Apply)까지 못 내려갔다
+       ("끝까지 스크롤이 안 된다" 피드백). 이제 창 하나만 스크롤된다. */
+  .diary-custom-color-picker .diary-color-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1px;
+    max-height: none;
+    padding: var(--gd-sp-1);
+    overflow: visible;
+    touch-action: auto;
+  }
+  .diary-custom-color-picker .diary-color-grid button {
+    min-height: 0;
+    aspect-ratio: 1;
+    border-radius: calc(var(--gd-radius-control) - 4px);
+    touch-action: manipulation;
+  }
+  .diary-custom-color-picker .diary-color-compare-item > i {
+    width: 42px;
+    height: 28px;
+  }
+  .diary-custom-color-picker .diary-color-compare-item > code {
+    font-size: var(--gd-widget-text-caption);
+  }
+  /* 휴대폰 HEX 입력칸: iOS 는 16px 보다 작은 입력칸을 누르면 화면을 확대해 버려서 16px 로 둔다
+     (responsive/screen-size-breakpoints.css 의 16px 입력 규칙과 같은 이유). 칸 높이도 손가락에 맞게 28px. */
+  .diary-custom-color-picker .diary-color-compare-item > .diary-color-hex-input {
+    height: 28px;
+    font-size: 16px;
+  }
+  .diary-custom-color-picker .diary-color-picker-actions button {
+    min-height: 40px;
+  }
+  /* Cancel / Apply 줄은 색 창 맨 아래에 항상 붙어 보이게 한다.
+     색 창은 화면 높이의 74% 까지만 크고 안쪽이 스크롤되는데, Apply 가 스크롤 맨 끝에 있어서
+     휴대폰에서는 창 아래로 가려져 보이지 않았다. 색을 고른 뒤 X 로 닫으면 적용이 안 돼
+     "색상 변경이 적용 안 된다"는 피드백이 나왔다.
+     sticky bottom 으로 스크롤과 상관없이 창 아래쪽에 고정한다. 뒤 내용이 비치지 않게
+     바탕은 창과 같은 색(themes/widgets/diary-workspace.css 의 .diary-color-picker-actions 바탕 규칙)을 쓴다.
+     위 여백은 고정 줄과 내용 사이 간격, 아래 음수 여백은 창 안쪽 여백(--gd-sp-3)까지 바탕을 채우는 용도. */
+  .diary-custom-color-picker .diary-color-picker-actions {
+    position: sticky;
+    bottom: calc(var(--gd-sp-3) * -1);
+    z-index: 2;
+    margin-bottom: calc(var(--gd-sp-3) * -1);
+    padding: var(--gd-sp-2) 0 var(--gd-sp-3);
+  }
+}
+
+/* ※ 이 규칙은 "6. 그리기 도구줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+/* Keep the desktop toolbar as one movable row. On phones, the horizontal dock
+   becomes two independently scrollable rows; side docks remain vertical. */
+
+.diary-tool-row { display: contents; }

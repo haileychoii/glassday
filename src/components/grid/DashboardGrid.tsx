@@ -24,10 +24,10 @@
  *       └─ useDashboardTabs.ts
  *
  * [관련 CSS]
- * - dashboard-grid.css
- * - layout-modes.css
- * - responsive.css
- * - shared-layout-and-theme-fixes.css
+ * - app/dashboard-grid.css
+ * - app/layout-modes.css
+ * - responsive/screen-size-breakpoints.css
+ * - fixes/late-fixes-layout-and-themes.css
  *
  * [Grid 규칙]
  * - 모든 desktop Breakpoint는 같은 12-column 좌표계
@@ -89,6 +89,7 @@ import {
 
 import {
   defaultDashboardTabs,
+  isDiaryTabId,
 } from "../../constants/dashboardTabs";
 
 import "react-grid-layout/css/styles.css";
@@ -118,10 +119,10 @@ const BREAKPOINTS = {
 /*
  * React Grid Layout geometry / Grid 라이브러리에 필요한 수치 설정:
  * - rowHeight: layout mode별 세로 셀 높이. 저장된 y/h 좌표의 실제 픽셀 크기를 정한다.
- * - `--gd-widget-outer-gap` in layout-tokens.css: shared card-to-card gap.
+ * - `--gd-widget-outer-gap` in foundation/layout-tokens.css: shared card-to-card gap.
  *
  * React Grid Layout은 margin을 숫자 prop으로 요구한다. CSS의 공통 spacing token을
- * 읽어 숫자로 넘기므로 간격의 원본은 layout-tokens.css 한 곳에 둔다.
+ * 읽어 숫자로 넘기므로 간격의 원본은 foundation/layout-tokens.css 한 곳에 둔다.
  */
 const readDashboardWidgetGap = (): number => {
   const token = getComputedStyle(document.documentElement)
@@ -153,7 +154,7 @@ const GRID_SETTINGS = {
    * The CSS token is passed below as React Grid Layout's two-axis `margin` prop.
    * This distance is outside each `.glass-card`; do not change a widget's
    * body padding to move cards farther apart. Change `--gd-widget-outer-gap`
-   * in layout-tokens.css to update the shared card gap; `rowHeight` remains
+   * in foundation/layout-tokens.css to update the shared card gap; `rowHeight` remains
    * a layout engine measurement, not visual widget padding.
    */
   wide: {
@@ -228,7 +229,7 @@ const FOCUSED_WIDGETS_BY_TAB: Record<
 
   career: ["career", "calendar"],
 
-  study: ["study", "timer", "calendar"],
+  study: ["study", "timer"],
 
   memo: ["memo", "journal"],
 
@@ -1915,7 +1916,7 @@ const DashboardCanvas = ({
   /* ----------------------------------------------------------
      M. CSS GRID VARIABLES
 
-     연결: src/styles/dashboard-grid.css
+     연결: src/styles/app/dashboard-grid.css
 
      Grid의 실제 숫자와 CSS 배경 격자가
      서로 일치하도록 CSS 변수로 전달한다.
@@ -2240,8 +2241,8 @@ const DashboardCanvas = ({
                       <button
                         type="button"
                         className="widget-top-button"
-                        title="맨 위로 배치"
-                        aria-label={`${widget?.label ?? widgetId} 맨 위로 배치`}
+                        title="Move to top"
+                        aria-label={`Move ${widget?.label ?? widgetId} to top`}
                         onPointerDown={(event) => event.stopPropagation()}
                         onMouseDown={(event) => event.stopPropagation()}
                         onClick={(event) => {
@@ -2271,7 +2272,7 @@ const DashboardCanvas = ({
                         }}
                       >
                         <ArrowUpToLine size={15} aria-hidden="true" />
-                        <span>맨 위</span>
+                        <span>Top</span>
                       </button>
 
                       {/* Workspace에서 위젯 제거 */}
@@ -2356,8 +2357,12 @@ export const DashboardGrid = (
     onEditValidationChange,
   } = props;
 
-  const isDiaryWorkspace =
-    activeTab.id === "diary" || activeTab.label.trim().toLowerCase() === "diary";
+  /* Diary 화면(DiaryWorkspace)을 띄울지는 탭의 "고유 id"로만 판단한다.
+     기본 Diary 탭의 id는 저장 호환 때문에 "life"다(src/constants/dashboardTabs.ts).
+     예전에는 탭 이름이 "Diary"이기만 해도 일기장을 띄워서, 사용자가 새로 만든
+     6번째 탭(원래 빈 화면이 기본값, useDashboardTabs.ts createNewTab)도 이름에 따라
+     일기장이 되어 버렸다. 짝 코드: src/components/mobile/MobileDashboard.tsx */
+  const isDiaryWorkspace = isDiaryTabId(activeTab.id);
 
 
   useEffect(() => {

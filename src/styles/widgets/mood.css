@@ -1,18 +1,37 @@
 /* ============================================================
-   [Figma Mapping] Mood Widget
-   TSX: src/components/widgets/MoodWidget.tsx
-   Frame: Vertical Metric Row list.
-   Component Set: Metric Row / score 1..5 / Read Only · Editing.
-   container-name:mood-widget 기준으로 row density를 조절하며 body가 Scroll Container다.
-   metric별 dot accent와 Widget/row surface는 theme override와 함께 적용된다.
+   Mood 위젯 — 배치 (widgets/mood.css)
+   ============================================================
+   무엇을 담나
+     컨디션 기록 위젯. Energy · Focus · Sleepiness · Stress · Appetite 다섯
+     줄을 1~5 단계로 고른다.
+     이 파일은 위젯 "내용물"의 크기·간격·정렬·글자 크기 단계만 담는다.
+     색은 여기 두지 않는다. 위젯 바깥 틀(제목줄, 바깥 여백)도 여기 두지 않는다.
+
+   함께 보는 파일
+     - 색·배경·테두리: src/styles/themes/widgets/mood.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/MoodWidget.tsx
+     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-size-and-spacing.css
+     - 글자 크기 단계(--gd-widget-text-*) / 간격(--gd-sp-*): src/styles/foundation/layout-tokens.css,
+       src/styles/foundation/design-tokens.css
+
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다.
+     - "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - @container / @media 블록은 위젯 폭·화면 폭이 좁을 때만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
+
+   목차
+      1. 위젯 뼈대와 목록
+      2. 기록 한 줄
+      3. 1~5 단계 버튼
    ============================================================ */
-/* =========================================================
-   MOOD
-   Widget-local styles for:
-   - metric row spacing
-   - theme-aware active dot colors
-   - consistent label/value contrast across themes
-========================================================= */
+
+/* ============================================================
+   1. 위젯 뼈대와 목록
+   ------------------------------------------------------------
+   다섯 줄 목록과 줄 사이 간격.
+   색: src/styles/themes/widgets/mood.css 의 같은 이름 섹션
+   ============================================================ */
 
 .mood-widget .glass-card-body {
   container-type: inline-size;
@@ -26,21 +45,37 @@
 .mood-list {
   min-width: 0;
   display: grid;
-  gap: var(--gd-widget-stack-gap, 8px);
+  gap: var(--gd-widget-stack-gap);
 }
 
+/* Wide variant: use the available width for parallel metric rows instead of
+   stretching five short rows across a mostly empty panel. */
+
+@container mood-widget (min-width: 640px) {
+  .mood-list {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+  }
+
+  .mood-reset-button {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ============================================================
+   2. 기록 한 줄
+   ------------------------------------------------------------
+   줄 틀, 항목 이름, 오른쪽 "3/5 Steady" 값, 항목별 강조색(--mood-accent).
+   색: src/styles/themes/widgets/mood.css 의 같은 이름 섹션
+   ============================================================ */
+
 .mood-row {
-  --mood-accent: hsl(var(--primary));
-  --mood-surface: hsl(0 0% 100% / 0.18);
   min-width: 0;
   min-height: 64px;
-  padding: var(--gd-widget-panel-pad, 10px);
+  padding: var(--gd-widget-panel-pad);
   display: grid;
   grid-template-rows: auto auto;
   align-content: center;
-  gap: 8px;
-  background: var(--mood-surface);
-  border: 1px solid hsl(0 0% 100% / 0.34);
+  gap: var(--gd-sp-2);
 }
 
 .mood-row-heading {
@@ -48,40 +83,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-}
-
-.mood-row[data-metric="energy"] {
-  --mood-accent: #b37cff;
-}
-
-.mood-row[data-metric="focus"] {
-  --mood-accent: #7aaeff;
-}
-
-.mood-row[data-metric="sleepiness"] {
-  --mood-accent: #f0bf74;
-}
-
-.mood-row[data-metric="stress"] {
-  --mood-accent: #79d0a5;
-}
-
-.mood-row[data-metric="appetite"] {
-  --mood-accent: #f295b3;
-}
-
-.mood-label,
-.mood-value {
-  color: hsl(var(--foreground) / 0.78);
+  gap: var(--gd-sp-2);
 }
 
 .mood-label {
   min-width: 0;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-size: 11px;
+  gap: var(--gd-sp-2);
+  font-size: var(--gd-widget-text-caption);
   font-weight: 750;
   line-height: 1.1;
   overflow: hidden;
@@ -93,7 +103,6 @@
   width: 14px;
   height: 14px;
   flex: 0 0 auto;
-  color: var(--mood-accent);
 }
 
 .mood-value {
@@ -101,9 +110,9 @@
   display: inline-flex;
   align-items: baseline;
   justify-content: flex-end;
-  gap: 6px;
+  gap: var(--gd-sp-2);
   text-align: right;
-  font-size: 10px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 750;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -111,21 +120,39 @@
 }
 
 .mood-value strong {
-  color: hsl(var(--foreground) / 0.88);
-  font-size: 11px;
+  font-size: var(--gd-widget-text-caption);
 }
 
 .mood-value > span {
-  color: hsl(var(--muted-foreground) / 0.84);
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* — Pixel Desk 테마 전용 — */
+
+html[data-theme="pixel-desk"] .mood-row,
+body[data-theme="pixel-desk"] .mood-row,
+html.theme-pixel-desk .mood-row,
+body.theme-pixel-desk .mood-row,
+html.theme-pixel .mood-row,
+body.theme-pixel .mood-row {
+  padding: var(--gd-sp-1) var(--gd-sp-2);
+  /* Pixel Desk mood rows use Win98 raised panels while keeping the metric
+     color visible. / 회색 평면 패널이 아니라 지표색이 보이는 입체 패널로 둔다. */
+}
+
+/* ============================================================
+   3. 1~5 단계 버튼
+   ------------------------------------------------------------
+   단계 버튼 줄과 선택된 단계, 초기화 버튼.
+   색: src/styles/themes/widgets/mood.css 의 같은 이름 섹션
+   ============================================================ */
 
 .mood-track {
   min-width: 0;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 5px;
+  gap: var(--gd-sp-1);
 }
 
 .mood-dot {
@@ -133,10 +160,7 @@
   height: 24px;
   display: grid;
   place-items: center;
-  color: hsl(var(--foreground) / 0.62);
-  background: hsl(0 0% 100% / 0.26);
-  border: 1px solid hsl(var(--foreground) / 0.1);
-  font-size: 10px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 750;
   transition:
     color 140ms ease,
@@ -153,199 +177,47 @@
   opacity: 0.82;
 }
 
-.mood-dot-active {
-  color: color-mix(in srgb, var(--mood-accent) 72%, #242336 28%);
-  background: color-mix(in srgb, var(--mood-accent) 28%, white 72%);
-  border-color: color-mix(in srgb, var(--mood-accent) 38%, transparent);
-}
-
-.mood-dot.is-selected {
-  color: white;
-  background: var(--mood-accent);
-  border-color: color-mix(in srgb, var(--mood-accent) 76%, black 24%);
-  box-shadow: 0 2px 8px -4px color-mix(in srgb, var(--mood-accent) 70%, transparent);
-}
-
-.mood-dot:focus-visible {
-  outline: 2px solid var(--mood-accent);
-  outline-offset: 2px;
-}
-
 .mood-reset-button {
   min-width: 0;
-  padding-top: 2px;
+  padding-top: var(--gd-sp-half);
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-size: 11px;
+  gap: var(--gd-sp-2);
+  font-size: var(--gd-widget-text-caption);
   font-weight: 750;
-  color: hsl(var(--muted-foreground) / 0.78);
   transition: color 140ms ease;
 }
 
-.mood-reset-button:hover {
-  color: hsl(var(--foreground) / 0.9);
-}
-
-html[data-theme="glass-dark"] .mood-row,
-body[data-theme="glass-dark"] .mood-row,
-html.theme-glass-dark .mood-row,
-body.theme-glass-dark .mood-row,
-html[data-theme="aurora"] .mood-row,
-body[data-theme="aurora"] .mood-row,
-html.theme-aurora .mood-row,
-body.theme-aurora .mood-row {
-  background: rgba(34, 40, 61, 0.24);
-  border-color: rgba(166, 181, 225, 0.16);
-}
-
-html[data-theme="glass-dark"] .mood-label,
-body[data-theme="glass-dark"] .mood-label,
-html.theme-glass-dark .mood-label,
-body.theme-glass-dark .mood-label,
-html[data-theme="glass-dark"] .mood-value,
-body[data-theme="glass-dark"] .mood-value,
-html.theme-glass-dark .mood-value,
-body.theme-glass-dark .mood-value,
-html[data-theme="aurora"] .mood-label,
-body[data-theme="aurora"] .mood-label,
-html.theme-aurora .mood-label,
-body.theme-aurora .mood-label,
-html[data-theme="aurora"] .mood-value,
-body[data-theme="aurora"] .mood-value,
-html.theme-aurora .mood-value,
-body.theme-aurora .mood-value {
-  color: rgba(236, 240, 255, 0.84);
-}
-
-html[data-theme="pixel-desk"] .mood-row,
-body[data-theme="pixel-desk"] .mood-row,
-html.theme-pixel-desk .mood-row,
-body.theme-pixel-desk .mood-row,
-html.theme-pixel .mood-row,
-body.theme-pixel .mood-row {
-  padding: 5px 7px;
-  /* Pixel Desk mood rows use Win98 raised panels while keeping the metric
-     color visible. / 회색 평면 패널이 아니라 지표색이 보이는 입체 패널로 둔다. */
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--mood-accent) 32%, #f4f4ec 68%),
-      color-mix(in srgb, var(--mood-accent) 22%, #d4d0c8 78%)
-    ) !important;
-  border-top: 2px solid #ffffff !important;
-  border-left: 2px solid #ffffff !important;
-  border-right: 2px solid #404040 !important;
-  border-bottom: 2px solid #404040 !important;
-  box-shadow:
-    inset 1px 1px 0 #f7f7f7,
-    inset -1px -1px 0 #808080 !important;
-}
-
-html[data-theme="pixel-desk"] .mood-dot,
-body[data-theme="pixel-desk"] .mood-dot,
-html.theme-pixel-desk .mood-dot,
-body.theme-pixel-desk .mood-dot,
-html.theme-pixel .mood-dot,
-body.theme-pixel .mood-dot {
-  background: color-mix(in srgb, var(--mood-accent) 16%, #b8b8b0 84%);
-  border-top: 1px solid #808080;
-  border-left: 1px solid #808080;
-  border-right: 1px solid #ffffff;
-  border-bottom: 1px solid #ffffff;
-}
-
-html[data-theme="pixel-desk"] .mood-dot-active,
-body[data-theme="pixel-desk"] .mood-dot-active,
-html.theme-pixel-desk .mood-dot-active,
-body.theme-pixel-desk .mood-dot-active,
-html.theme-pixel .mood-dot-active,
-body.theme-pixel .mood-dot-active {
-  background: var(--mood-accent) !important;
-  border-top-color: #ffffff !important;
-  border-left-color: #ffffff !important;
-  border-right-color: #404040 !important;
-  border-bottom-color: #404040 !important;
-  box-shadow:
-    inset 1px 1px 0 color-mix(in srgb, var(--mood-accent) 50%, #ffffff 50%),
-    inset -1px -1px 0 color-mix(in srgb, var(--mood-accent) 72%, #404040 28%) !important;
-}
-
-html[data-theme="mac-core"] .mood-row,
-body[data-theme="mac-core"] .mood-row,
-html.theme-mac-core .mood-row,
-body.theme-mac-core .mood-row {
-  /* Preserve per-metric color inside Mac Core.
-     mac-core.css gives inner rows a system material with !important, so this
-     later widget rule deliberately restores the Mood accent layer. /
-     mac-core의 공통 row 재질보다 Mood 지표 색상이 우선 보이도록 한다. */
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--mood-accent) 14%, white 86%),
-      color-mix(in srgb, var(--mood-accent) 7%, white 93%)
-    ) !important;
-  border-color: color-mix(in srgb, var(--mood-accent) 32%, white 68%) !important;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.88),
-    0 10px 22px -20px color-mix(in srgb, var(--mood-accent) 34%, transparent) !important;
-}
-
-html[data-theme="mac-core"] .mood-dot,
-body[data-theme="mac-core"] .mood-dot,
-html.theme-mac-core .mood-dot,
-body.theme-mac-core .mood-dot {
-  background: color-mix(in srgb, var(--mood-accent) 18%, #d7dbe3 82%);
-}
-
-html[data-theme="mac-core"] .mood-dot-active,
-body[data-theme="mac-core"] .mood-dot-active,
-html.theme-mac-core .mood-dot-active,
-body.theme-mac-core .mood-dot-active {
-  background: var(--mood-accent) !important;
-  box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--mood-accent) 22%, transparent),
-    0 8px 18px -12px color-mix(in srgb, var(--mood-accent) 72%, transparent) !important;
-}
+/* ※ 이 규칙은 "2. 기록 한 줄" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 @container mood-widget (max-width: 360px) {
   .mood-list {
-    gap: 6px;
+    gap: var(--gd-sp-2);
   }
 
   .mood-row {
     min-height: 58px;
-    gap: 6px;
-    padding: 7px;
+    gap: var(--gd-sp-2);
+    padding: var(--gd-sp-2);
   }
 
   .mood-label {
-    font-size: 10px;
+    font-size: var(--gd-widget-text-caption);
   }
 
   .mood-value {
-    gap: 4px;
-    font-size: 9px;
+    gap: var(--gd-sp-1);
+    font-size: var(--gd-widget-text-caption);
   }
 
   .mood-value strong {
-    font-size: 10px;
+    font-size: var(--gd-widget-text-caption);
   }
 
   .mood-dot {
     height: 22px;
-    font-size: 9px;
-  }
-}
-
-/* Wide variant: use the available width for parallel metric rows instead of
-   stretching five short rows across a mostly empty panel. */
-@container mood-widget (min-width: 640px) {
-  .mood-list {
-    grid-template-columns: repeat(2, minmax(220px, 1fr));
-  }
-
-  .mood-reset-button {
-    grid-column: 1 / -1;
+    font-size: var(--gd-widget-text-caption);
   }
 }

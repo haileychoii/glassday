@@ -1,20 +1,35 @@
 /* ============================================================
-   [Figma Mapping] Alert Center Widget
-   TSX: src/components/widgets/AlertCenterWidget.tsx
-   Root: .alert-center-widget (공통 데스크톱 Widget Frame은 widget-system.css)
-   Frames: Scrollable Alert List -> Alert Row -> Icon/Content/Severity.
-   Variants: .tone-danger/.tone-warning/.tone-info/.tone-success.
-   행의 표면과 글자색은 이 위젯 파일이 공통 semantic surface 토큰을 연결한다.
-   ============================================================ */
-/* =========================================================
-   ALERT CENTER LAYOUT
-   This file only controls list flow and responsive row geometry.
-   The active theme supplies shared surface tokens; severity colors remain semantic.
-========================================================= */
+   Alert Center 위젯 — 배치 (widgets/alert-center.css)
+   ============================================================
+   무엇을 담나
+     마감·일정·기록 누락 알림을 한 목록으로 보여주는 위젯 (상단바 알림함 아이콘과 같은 내용).
+     이 파일은 위젯 "내용물"의 크기·간격·정렬·글자 크기 단계만 담는다.
+     색은 여기 두지 않는다. 위젯 바깥 틀(제목줄, 바깥 여백)도 여기 두지 않는다.
 
-/* =========================================================
-   1. Alert list and card rows
-========================================================= */
+   함께 보는 파일
+     - 색·배경·테두리: src/styles/themes/widgets/alert-center.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/AlertCenterWidget.tsx
+     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-size-and-spacing.css
+     - 글자 크기 단계(--gd-widget-text-*) / 간격(--gd-sp-*): src/styles/foundation/layout-tokens.css,
+       src/styles/foundation/design-tokens.css
+
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다.
+     - "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - @container / @media 블록은 위젯 폭·화면 폭이 좁을 때만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
+
+   목차
+      1. 알림 목록
+      2. 알림 카드
+   ============================================================ */
+
+/* ============================================================
+   1. 알림 목록
+   ------------------------------------------------------------
+   알림 카드 목록과 카드 사이 간격.
+   색: src/styles/themes/widgets/alert-center.css 의 같은 이름 섹션
+   ============================================================ */
 
 .alert-center-widget {
   container-type: size;
@@ -28,9 +43,34 @@
   display: grid;
   grid-auto-rows: max-content;
   align-content: start;
-  gap: var(--gd-widget-stack-gap);
+  /* 카드 사이 간격은 이 gap 하나뿐이다 (layout-tokens.css --gd-widget-section-gap = 8px).
+     예전에는 gap 0 + 형제 margin-top(* + *) 로 띄웠는데, 넓은 화면의 2열 grid 에서
+     첫 줄 두 번째 카드까지 margin-top 을 받아 한 칸 아래로 어긋났다. */
+  gap: var(--gd-widget-section-gap);
   overflow: auto;
 }
+
+/* Wide Alert Center
+   Figma: Alert List / two-column responsive grid. Short alert rows keep their
+   content height instead of stretching into empty panels, while wider cards
+   use the spare width to expose two alerts side by side. */
+
+@container alert-center-widget (min-width: 640px) {
+  .alert-center-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Alert row and marker appearance uses shared theme roles. This component
+   owns which elements receive those roles, while themes own their values. */
+
+
+/* ============================================================
+   2. 알림 카드
+   ------------------------------------------------------------
+   카드 한 장: 왼쪽 아이콘 원, 제목, 설명, 오른쪽 출처 배지(Study/Today). 위험 알림 강조색 포함.
+   색: src/styles/themes/widgets/alert-center.css 의 같은 이름 섹션
+   ============================================================ */
 
 .alert-center-item {
   min-height: 62px;
@@ -56,12 +96,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--gd-sp-2);
 }
 
 .alert-center-title-row strong {
   min-width: 0;
-  font-size: 12px;
+  font-size: var(--gd-widget-text-meta);
   font-weight: 900;
   white-space: nowrap;
   overflow: hidden;
@@ -71,32 +111,29 @@
 .alert-center-title-row span {
   flex-shrink: 0;
   height: 22px;
-  padding: 0 7px;
+  padding: 0 var(--gd-sp-2);
   display: inline-flex;
   align-items: center;
-  font-size: 10px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 850;
 }
 
 .alert-center-content p {
-  margin-top: 4px;
-  font-size: 11px;
+  margin-top: var(--gd-sp-1);
+  font-size: var(--gd-widget-text-caption);
   line-height: 1.35;
 }
 
 /* Compact Alert list
    Severity icon + content + danger marker의 3-column 관계는 유지하고,
    작은 card에서도 metadata 때문에 action/description이 밀리지 않게 한다. */
-@container alert-center-widget (max-width: 420px) {
-  .alert-center-list {
-    gap: 7px;
-  }
 
+@container alert-center-widget (max-width: 420px) {
   .alert-center-item {
     min-height: 54px;
     grid-template-columns: 30px minmax(0, 1fr) 14px;
-    gap: 8px;
-    padding: 9px 10px;
+    gap: var(--gd-sp-2);
+    padding: var(--gd-sp-2) var(--gd-sp-2);
   }
 
   .alert-center-icon {
@@ -122,49 +159,13 @@
 @container alert-center-widget (max-height: 300px) {
   .alert-center-item {
     min-height: 48px;
-    padding-block: 7px;
+    padding-block: var(--gd-sp-2);
   }
 
   .alert-center-content p {
-    margin-top: 2px;
+    margin-top: var(--gd-sp-half);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-}
-
-/* Wide Alert Center
-   Figma: Alert List / two-column responsive grid. Short alert rows keep their
-   content height instead of stretching into empty panels, while wider cards
-   use the spare width to expose two alerts side by side. */
-@container alert-center-widget (min-width: 640px) {
-  .alert-center-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-
-/* Alert row and marker appearance uses shared theme roles. This component
-   owns which elements receive those roles, while themes own their values. */
-.alert-center-item {
-  color: hsl(var(--foreground));
-  background: var(--gd-widget-panel-bg);
-  border: 1px solid var(--gd-widget-panel-border);
-  box-shadow: var(--gd-widget-panel-shadow);
-}
-
-:is(.alert-center-icon, .alert-center-title-row span) {
-  color: hsl(var(--foreground));
-  background: var(--gd-widget-control-bg);
-  border: 1px solid var(--gd-widget-control-border);
-}
-.alert-center-title-row strong { color: hsl(var(--foreground)); }
-.alert-center-content p { color: hsl(var(--muted-foreground)); }
-.alert-center-danger-icon { color: hsl(var(--destructive, 0 72% 42%)); }
-
-/* Alert rows use the shared section interval so list spacing is independent
-   of whether the widget is rendered in a narrow or wide grid cell. */
-.alert-center-list { gap: 0 !important; }
-.alert-center-list > * + * {
-  margin-top: var(--gd-widget-section-margin-y) !important;
 }

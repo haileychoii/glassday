@@ -68,7 +68,6 @@ import { DashboardGrid } from "./components/grid/DashboardGrid";
 import { CommandPalette } from "./components/command/CommandPalette";
 import { QuickCapture } from "./components/quick-capture/QuickCapture";
 import { SettingsModal } from "./components/settings/SettingsModal";
-import { GlobalSyncIndicator } from "./components/sync/GlobalSyncIndicator";
 
 /* 06. DATA PROVIDERS */
 
@@ -103,8 +102,10 @@ import {
 } from "./constants/themes";
 
 import {
+  applyGlassStyle,
   applyMobileTabLabelsVisibility,
   applyScrollbarVisibility,
+  getSavedGlassStyle,
   getSavedMobileTabLabelsVisibility,
   getSavedScrollbarVisibility,
 } from "./constants/uiPreferences";
@@ -423,6 +424,8 @@ function GlassdayApp() {
     applyMobileTabLabelsVisibility(
       getSavedMobileTabLabelsVisibility()
     );
+    /* Glass 테마 유리 재질(Frosted / Clear / Blur). constants/uiPreferences.ts 참고. */
+    applyGlassStyle(getSavedGlassStyle());
   }, []);
 
 
@@ -627,7 +630,8 @@ function GlassdayApp() {
      - DashboardGrid 편집 모드 전환
 
      Mobile:
-     - MobileWidgetEditor 열기 / 닫기
+     - MobileLayout/MobileDashboard의 editMode 켜기 / 끄기
+       (위젯 편집 UI는 MobileDashboard 안에서 바로 보인다)
 
      실제 위젯 좌표 저장은 DashboardGrid에서 담당한다.
   ---------------------------------------------------------- */
@@ -848,8 +852,6 @@ function GlassdayApp() {
               onClose={() => setQuickCaptureOpen(false)}
               onCaptured={setCaptureStatus}
             />
-
-            <GlobalSyncIndicator />
 
             {/* Quick Capture 저장 완료 알림 */}
 

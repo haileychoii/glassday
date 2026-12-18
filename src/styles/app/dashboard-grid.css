@@ -1,0 +1,792 @@
+/* ============================================================
+   [Figma Mapping] Dashboard Grid Canvas + Edit Interaction
+
+   연결 컴포넌트: src/components/grid/DashboardGrid.tsx
+   외부 engine: react-grid-layout / react-resizable
+
+   Figma 구조:
+   - Dashboard Canvas = 12-column layout frame
+   - Grid Item = Widget instance frame
+   - Edit Variant = dimmed canvas + selected outline + move/resize handles
+
+   이 파일은 Widget 위치/크기/drag/resize presentation만 담당한다.
+   Widget 내부 typography, body layout, scroll은 widgets/*.css에서 관리한다.
+   Grid 숫자의 Source of Truth는 DashboardGrid.tsx와 gridDefaults.ts다.
+   ============================================================ */
+
+/* =========================================================
+   1. Dashboard canvas
+========================================================= */
+
+.dashboard-tab-space {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  position: relative;
+
+  box-sizing: border-box;
+  padding: var(--gd-shell-pad-top) var(--gd-shell-pad-x) var(--gd-shell-pad-bottom);
+  overflow-x: hidden;
+}
+
+.dashboard-edit-canvas {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  position: relative;
+
+  overflow: visible;
+
+  box-sizing: border-box;
+}
+
+/* Keep enough canvas height visible to show the 16-row edit grid. */
+.dashboard-edit-canvas.is-editing {
+  min-height: var(--gd-grid-min-height, calc(16 * 52px + 15 * 12px));
+}
+
+/* =========================================================
+   2. 12-column visual grid
+========================================================= */
+
+.dashboard-edit-canvas.is-editing::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: 0;
+
+  min-height: 100%;
+
+  pointer-events: none;
+
+  border-radius: var(--gd-radius-widget);
+
+  background-image:
+    linear-gradient(
+      to right,
+      hsl(var(--foreground) / 0.09) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      hsl(var(--foreground) / 0.09) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    8.333333% 100%,
+    100% calc(var(--gd-grid-row-height, 52px) + var(--gd-grid-gap-y, 12px));
+
+  /* Match React Grid Layout's vertical containerPadding so the first visible
+     row begins after its top safety gutter; horizontal columns stay anchored. */
+  background-position:
+    0 0,
+    0 var(--gd-grid-gap-y, 12px);
+}
+
+/* =========================================================
+   3. React Grid Layout
+========================================================= */
+
+.dashboard-rgl,
+.react-grid-layout {
+  width: 100% !important;
+  min-width: 0 !important;
+
+  position: relative !important;
+
+  z-index: 1;
+
+  overflow: visible !important;
+
+  box-sizing: border-box !important;
+}
+
+/* React Grid Layout owns runtime transforms and positioning. */
+.react-grid-item {
+
+  overflow: visible !important;
+
+  box-sizing: border-box !important;
+}
+
+/* =========================================================
+   4. Widget wrapper only
+   This layer only owns outer widget placement and clipping.
+========================================================= */
+
+.dashboard-grid-item {
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  position: relative;
+
+  padding: 0;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+
+  transition:
+    opacity 160ms ease,
+    filter 160ms ease,
+    transform 160ms ease;
+}
+
+/* =========================================================
+   5. Edit mode visual state
+========================================================= */
+
+/* =========================================================
+   EDIT MODE SELECTION
+   This layer only changes emphasis and selection affordances.
+   Widget internals still belong to their own CSS files.
+========================================================= */
+
+/* Dim all widgets first so the active one stands out. */
+.dashboard-tab-space.is-editing .dashboard-grid-item {
+  opacity: 0.52;
+  filter: saturate(0.72);
+
+  transition:
+    opacity 160ms ease,
+    filter 160ms ease;
+}
+
+/* Restore full emphasis on the selected widget. */
+.dashboard-tab-space.is-editing
+  .dashboard-grid-item.is-selected {
+  opacity: 1;
+  filter: none;
+}
+
+/* Visual emphasis ring for the selected widget in edit mode. */
+.dashboard-tab-space.is-editing
+  .dashboard-grid-item.is-selected::after {
+  content: "";
+
+  position: absolute;
+  inset: 5px;
+
+  z-index: 80;
+
+  border: 2px solid hsl(var(--primary) / 0.72);
+
+  pointer-events: none;
+}
+
+/* Keep the active widget fully legible while dragging/resizing. */
+.dashboard-tab-space.is-editing
+  .react-grid-item.react-draggable-dragging
+  .dashboard-grid-item,
+.dashboard-tab-space.is-editing
+  .react-grid-item.react-resizable-resizing
+  .dashboard-grid-item {
+  opacity: 1;
+  filter: none;
+}
+/* =========================================================
+   6. Invisible move surface
+
+   Widgets are not draggable by their live UI directly.
+   In edit mode we lay a transparent drag surface over the card.
+
+   The outer 14px stays free so resize handles remain easy to grab.
+========================================================= */
+
+.widget-move-surface {
+  position: absolute;
+
+  top: 14px;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+
+  z-index: 30;
+
+  cursor: grab;
+
+  background: transparent;
+
+  touch-action: none;
+
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.widget-move-surface:active {
+  cursor: grabbing;
+}
+
+/* =========================================================
+   7. Edit label
+========================================================= */
+
+.widget-edit-label {
+  position: absolute;
+
+  top: 16px;
+  left: 18px;
+
+  z-index: 45;
+
+  max-width: calc(100% - 82px);
+
+  padding: 5px 9px;
+
+  border-radius: var(--gd-radius-pill);
+
+  pointer-events: none;
+
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 850;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  color: hsl(var(--foreground) / 0.82);
+
+  background: hsl(var(--background) / 0.76);
+
+  border:
+    1px solid
+    hsl(var(--foreground) / 0.12);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* =========================================================
+   8. Remove button
+========================================================= */
+
+.widget-remove-button {
+  position: absolute;
+
+  top: 14px;
+  right: 16px;
+
+  z-index: 50;
+
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+
+  padding: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: var(--gd-radius-pill);
+}
+
+.widget-top-button {
+  position: absolute;
+  top: 14px;
+  right: 50px;
+  z-index: 50;
+  width: 54px;
+  height: 28px;
+  min-width: 54px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11px;
+  line-height: 1;
+  border-radius: var(--gd-radius-button);
+}
+
+/* =========================================================
+   9. Dragging / resizing layer
+========================================================= */
+
+.react-grid-item.react-draggable-dragging,
+.react-grid-item.react-resizable-resizing {
+  z-index: 100 !important;
+}
+
+/* =========================================================
+   10. Placeholder
+
+   Shows the target slot while moving or resizing.
+   Real collision handling still belongs to React Grid Layout.
+========================================================= */
+
+.react-grid-item.react-grid-placeholder {
+  z-index: 2 !important;
+}
+
+/* =========================================================
+   11. Resize handles
+========================================================= */
+
+.dashboard-tab-space.is-editing
+.react-resizable-handle {
+
+  transform: none !important;
+  background-color: transparent !important;
+
+  transition: opacity 120ms ease;
+}
+
+/* Show edge handles only when the card is interactive enough to use them. */
+.dashboard-tab-space.is-editing
+.react-grid-item:hover
+.react-resizable-handle,
+.dashboard-tab-space.is-editing
+.react-grid-item:has(.dashboard-grid-item.is-selected)
+.react-resizable-handle,
+.dashboard-tab-space.is-editing
+.react-grid-item.react-resizable-resizing
+.react-resizable-handle {
+  opacity: 1;
+}
+
+/* Remove the library's default corner triangle art. */
+.dashboard-tab-space.is-editing
+.react-resizable-handle::after {
+  content: "";
+
+  position: absolute;
+
+  border: 0 !important;
+}
+
+/* =========================================================
+   12. Top edge
+========================================================= */
+
+.react-resizable-handle-n {
+  top: -6px !important;
+  left: 18px !important;
+  right: 18px !important;
+
+  width: auto !important;
+  height: 14px !important;
+
+  cursor: ns-resize;
+}
+
+.react-resizable-handle-n::after {
+  left: 0;
+  right: 0;
+  top: 6px;
+
+  height: 2px;
+
+  border-radius: var(--gd-radius-pill);
+
+  background:
+    hsl(var(--primary) / 0.72);
+}
+
+/* =========================================================
+   13. Bottom edge
+========================================================= */
+
+.react-resizable-handle-s {
+  bottom: -6px !important;
+  left: 18px !important;
+  right: 18px !important;
+
+  width: auto !important;
+  height: 14px !important;
+
+  cursor: ns-resize;
+}
+
+.react-resizable-handle-s::after {
+  left: 0;
+  right: 0;
+  bottom: 6px;
+
+  height: 2px;
+
+  border-radius: var(--gd-radius-pill);
+
+  background:
+    hsl(var(--primary) / 0.72);
+}
+
+/* =========================================================
+   14. Left edge
+========================================================= */
+
+.react-resizable-handle-w {
+  left: -6px !important;
+  top: 18px !important;
+  bottom: 18px !important;
+
+  width: 14px !important;
+  height: auto !important;
+
+  cursor: ew-resize;
+}
+
+.react-resizable-handle-w::after {
+  top: 0;
+  bottom: 0;
+  left: 6px;
+
+  width: 2px;
+
+  border-radius: var(--gd-radius-pill);
+
+  background:
+    hsl(var(--primary) / 0.72);
+}
+
+/* =========================================================
+   15. Right edge
+========================================================= */
+
+.react-resizable-handle-e {
+  right: -6px !important;
+  top: 18px !important;
+  bottom: 18px !important;
+
+  width: 14px !important;
+  height: auto !important;
+
+  cursor: ew-resize;
+}
+
+.react-resizable-handle-e::after {
+  top: 0;
+  bottom: 0;
+  right: 6px;
+
+  width: 2px;
+
+  border-radius: var(--gd-radius-pill);
+
+  background:
+    hsl(var(--primary) / 0.72);
+}
+
+/* =========================================================
+   16. Corner handles
+========================================================= */
+
+.react-resizable-handle-nw,
+.react-resizable-handle-ne,
+.react-resizable-handle-sw,
+.react-resizable-handle-se {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+.react-resizable-handle-nw {
+  top: -7px !important;
+  left: -7px !important;
+
+  cursor: nwse-resize;
+}
+
+.react-resizable-handle-ne {
+  top: -7px !important;
+  right: -7px !important;
+
+  cursor: nesw-resize;
+}
+
+.react-resizable-handle-sw {
+  bottom: -7px !important;
+  left: -7px !important;
+
+  cursor: nesw-resize;
+}
+
+.react-resizable-handle-se {
+  right: -7px !important;
+  bottom: -7px !important;
+
+  cursor: nwse-resize;
+}
+
+.react-resizable-handle-nw::after,
+.react-resizable-handle-ne::after,
+.react-resizable-handle-sw::after,
+.react-resizable-handle-se::after {
+  inset: 5px;
+
+  border-radius: var(--gd-radius-control);
+
+  background:
+    hsl(var(--primary) / 0.78);
+}
+
+/* =========================================================
+   17. Reflow animation
+========================================================= */
+
+/* Only non-active widgets should animate when reflowing around changes. */
+.react-grid-item.cssTransforms {
+  transition: transform 180ms ease;
+}
+
+.react-grid-item.react-draggable-dragging,
+.react-grid-item.react-resizable-resizing {
+  transition: none !important;
+}
+
+/* =========================================================
+   EDIT MODE RESIZE HANDLES
+   Resize affordances only. Widget visuals stay in widget CSS.
+========================================================= */
+
+.dashboard-tab-space.is-editing .react-grid-item {
+  overflow: visible !important;
+}
+
+/* Compatibility pass: some handle rules need higher priority after RGL injects them. */
+.dashboard-tab-space.is-editing .react-resizable-handle {
+  position: absolute !important;
+
+  z-index: 999 !important;
+
+  display: block !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  opacity: 0;
+
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Reveal handles on hover or while a resize is already in progress. */
+.dashboard-tab-space.is-editing
+  .react-grid-item:hover
+  .react-resizable-handle,
+.dashboard-tab-space.is-editing
+  .react-grid-item.react-resizable-resizing
+  .react-resizable-handle {
+  opacity: 1;
+}
+
+/* Top edge */
+.dashboard-tab-space.is-editing .react-resizable-handle-n {
+  left: 18px !important;
+  right: 18px !important;
+
+  width: auto !important;
+  height: 14px !important;
+
+  cursor: ns-resize !important;
+}
+
+/* Bottom edge */
+.dashboard-tab-space.is-editing .react-resizable-handle-s {
+  left: 18px !important;
+  right: 18px !important;
+
+  width: auto !important;
+  height: 14px !important;
+
+  cursor: ns-resize !important;
+}
+
+/* Left edge */
+.dashboard-tab-space.is-editing .react-resizable-handle-w {
+  top: 18px !important;
+  bottom: 18px !important;
+
+  width: 14px !important;
+  height: auto !important;
+
+  cursor: ew-resize !important;
+}
+
+/* Right edge */
+.dashboard-tab-space.is-editing .react-resizable-handle-e {
+  top: 18px !important;
+  bottom: 18px !important;
+
+  width: 14px !important;
+  height: auto !important;
+
+  cursor: ew-resize !important;
+}
+
+/* Corner handles */
+
+.dashboard-tab-space.is-editing .react-resizable-handle-nw {
+  top: -8px !important;
+  left: -8px !important;
+  cursor: nwse-resize !important;
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-ne {
+  top: -8px !important;
+  right: -8px !important;
+  cursor: nesw-resize !important;
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-sw {
+  bottom: -8px !important;
+  left: -8px !important;
+  cursor: nesw-resize !important;
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-se {
+  right: -8px !important;
+  bottom: -8px !important;
+  cursor: nwse-resize !important;
+}
+
+/* Keep the active manipulated item above neighbors. */
+.react-grid-item.react-resizable-resizing,
+.react-grid-item.react-draggable-dragging {
+  z-index: 1000 !important;
+}
+
+/* Placeholder marks the next occupied slot during edit interactions. */
+.react-grid-item.react-grid-placeholder {
+  opacity: 1 !important;
+
+  background: hsl(var(--primary) / 0.12) !important;
+
+  border:
+    1px solid
+    hsl(var(--primary) / 0.42) !important;
+
+}
+
+/* =========================================================
+   Final edit interaction overrides
+========================================================= */
+
+.dashboard-tab-space.is-editing .dashboard-grid-item {
+  cursor: grab;
+}
+
+.dashboard-tab-space.is-editing
+  .react-grid-item.react-draggable-dragging
+  .dashboard-grid-item {
+  cursor: grabbing;
+}
+
+.dashboard-tab-space.is-editing .dashboard-grid-item :is(button, input, textarea, select, a) {
+  cursor: auto;
+}
+
+.dashboard-tab-space.is-editing .dashboard-grid-item.is-selected::after {
+  border-color: hsl(var(--primary) / 0.9);
+  box-shadow:
+    0 0 0 4px hsl(var(--primary) / 0.14),
+    0 18px 42px -30px hsl(var(--primary) / 0.7);
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle {
+  pointer-events: auto !important;
+}
+
+.dashboard-tab-space.is-editing
+  .react-grid-item:has(.dashboard-grid-item.is-selected)
+  .react-resizable-handle {
+  opacity: 1;
+}
+
+.dashboard-tab-space.is-editing
+  .react-grid-item.dashboard-grid-item.is-selected
+  .react-resizable-handle {
+  opacity: 1;
+}
+
+/* Selected-widget resize targets are touch-sized as well as easy to see.
+   The inner pills identify which edge changes width or height; the larger
+   invisible hit area makes dragging practical on a landscape touchscreen. */
+.dashboard-tab-space.is-editing .react-resizable-handle {
+  touch-action: none;
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-n,
+.dashboard-tab-space.is-editing .react-resizable-handle-s {
+  left: 16px !important;
+  right: 16px !important;
+  height: 32px !important;
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-n {
+  top: -16px !important;
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-s {
+  bottom: -16px !important;
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-n::after,
+.dashboard-tab-space.is-editing .react-resizable-handle-s::after {
+  top: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: 50% !important;
+  width: 42px !important;
+  height: 5px !important;
+  border-radius: var(--gd-radius-pill) !important;
+  background: hsl(var(--primary) / 0.88) !important;
+  transform: translate(-50%, -50%);
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-w,
+.dashboard-tab-space.is-editing .react-resizable-handle-e {
+  top: 16px !important;
+  bottom: 16px !important;
+  width: 32px !important;
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-w {
+  left: -16px !important;
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-e {
+  right: -16px !important;
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-w::after,
+.dashboard-tab-space.is-editing .react-resizable-handle-e::after {
+  top: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: 50% !important;
+  width: 5px !important;
+  height: 42px !important;
+  border-radius: var(--gd-radius-pill) !important;
+  background: hsl(var(--primary) / 0.88) !important;
+  transform: translate(-50%, -50%);
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-nw,
+.dashboard-tab-space.is-editing .react-resizable-handle-ne,
+.dashboard-tab-space.is-editing .react-resizable-handle-sw,
+.dashboard-tab-space.is-editing .react-resizable-handle-se {
+  width: 32px !important;
+  height: 32px !important;
+}
+
+.dashboard-tab-space.is-editing .react-resizable-handle-nw::after,
+.dashboard-tab-space.is-editing .react-resizable-handle-ne::after,
+.dashboard-tab-space.is-editing .react-resizable-handle-sw::after,
+.dashboard-tab-space.is-editing .react-resizable-handle-se::after {
+  inset: 9px !important;
+  width: 14px;
+  height: 14px;
+  border: 2px solid hsl(var(--background) / 0.94) !important;
+  border-radius: var(--gd-radius-circle) !important;
+  background: hsl(var(--primary) / 0.92) !important;
+  box-shadow: 0 1px 5px hsl(var(--foreground) / 0.22);
+}

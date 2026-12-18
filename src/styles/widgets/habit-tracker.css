@@ -1,213 +1,54 @@
+/* ============================================================
+   Habit Tracker 위젯 — 배치 (widgets/habit-tracker.css)
+   ============================================================
+   무엇을 담나
+     매일 지키는 습관과 연속 기록 위젯. 오늘 달성률, 습관 목록과 체크, 습관 추가·편집 폼, 주간·히트맵
+     기록으로 이루어진다.
+     이 파일은 위젯 "내용물"의 크기·간격·정렬·글자 크기 단계만 담는다.
+     색은 여기 두지 않는다. 위젯 바깥 틀(제목줄, 바깥 여백)도 여기 두지 않는다.
+
+   함께 보는 파일
+     - 색·배경·테두리: src/styles/themes/widgets/habit-tracker.css  ← 섹션 이름이 이 파일과 같다
+     - 화면을 그리는 컴포넌트: src/components/widgets/HabitTrackerWidget.tsx
+     - 위젯 공통 틀(제목줄·여백): src/styles/widget-frame/widget-size-and-spacing.css
+     - 글자 크기 단계(--gd-widget-text-*) / 간격(--gd-sp-*): src/styles/foundation/layout-tokens.css,
+       src/styles/foundation/design-tokens.css
+
+   읽는 법
+     - 섹션은 화면의 위에서 아래 순서다.
+     - "— Pixel Desk 테마 전용 —" 같은 표시 아래 규칙은 그 테마에서만 적용된다.
+     - @container / @media 블록은 위젯 폭·화면 폭이 좁을 때만 적용된다.
+     - 규칙 순서가 결과에 영향을 주는 곳은 "※" 주석으로 이유를 적었다.
+
+   목차
+      1. 위젯 뼈대
+      2. 오늘 달성률
+      3. 습관 목록
+      4. 습관 추가·편집
+      5. 기록 보기
+      6. 모바일 전용 화면
+   ============================================================ */
+
+/* ============================================================
+   1. 위젯 뼈대
+   ------------------------------------------------------------
+   위젯 본문 스크롤 영역.
+   색: src/styles/themes/widgets/habit-tracker.css 의 같은 이름 섹션
+   ============================================================ */
+
 .habit-tracker-widget {
   container-name: habit-tracker;
   container-type: inline-size;
 }
 
 .habit-tracker-widget > .widget-frame__body {
-  min-width: 0;
   overflow: auto;
 }
 
 .habit-tracker__content {
   display: grid;
-  gap: 14px;
+  gap: var(--gd-sp-4);
   min-width: 0;
-}
-
-.habit-tracker__progress {
-  display: grid;
-  gap: 8px;
-}
-
-.habit-tracker__progress-copy {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  color: hsl(var(--muted-foreground));
-  font-size: 12px;
-}
-
-.habit-tracker__progress-copy strong {
-  color: hsl(var(--foreground));
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-}
-
-.habit-tracker__progress-track {
-  height: 7px;
-  overflow: hidden;
-  background: var(--gd-widget-panel-bg, hsl(var(--muted) / 0.45));
-}
-
-.habit-tracker__progress-track > span {
-  display: block;
-  height: 100%;
-  background: hsl(var(--primary));
-  transition: width 220ms ease;
-}
-
-.habit-tracker__list {
-  display: grid;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.habit-tracker__item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  min-height: 52px;
-  padding: 7px 8px;
-  border: 1px solid var(--gd-widget-panel-border, hsl(var(--border) / 0.5));
-  background: var(--gd-widget-panel-bg, hsl(var(--card) / 0.5));
-}
-
-.habit-tracker__check {
-  display: grid;
-  flex: 0 0 30px;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  color: hsl(var(--primary-foreground));
-  border: 1px solid var(--gd-widget-control-border, hsl(var(--border)));
-  background: var(--gd-widget-control-bg, hsl(var(--background) / 0.5));
-  cursor: pointer;
-  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
-}
-
-.habit-tracker__check:active {
-  transform: scale(0.94);
-}
-
-.habit-tracker__check.is-complete {
-  border-color: hsl(var(--primary));
-  background: hsl(var(--primary));
-}
-
-.habit-tracker__name {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  color: hsl(var(--foreground));
-  font-size: 13px;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.habit-tracker__name.is-complete {
-  color: hsl(var(--muted-foreground));
-}
-
-.habit-tracker__streak {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 3px;
-  color: hsl(var(--muted-foreground));
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-}
-
-.habit-tracker__streak svg {
-  color: hsl(var(--primary));
-}
-
-.habit-tracker__remove,
-.habit-tracker__add-toggle {
-  display: inline-grid;
-  flex: 0 0 auto;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  color: hsl(var(--muted-foreground));
-  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.55));
-  background: var(--gd-widget-control-bg, hsl(var(--card) / 0.6));
-  cursor: pointer;
-  transition: color 160ms ease, background 160ms ease, transform 160ms ease;
-}
-
-.habit-tracker__remove:hover,
-.habit-tracker__add-toggle:hover {
-  color: hsl(var(--foreground));
-}
-
-.habit-tracker__add-toggle {
-  width: var(--mobile-widget-action-size, 40px);
-  height: var(--mobile-widget-action-size, 40px);
-  color: hsl(var(--foreground));
-}
-
-.habit-tracker__empty {
-  display: grid;
-  justify-items: center;
-  gap: 12px;
-  padding: 20px 12px;
-  color: hsl(var(--muted-foreground));
-  border: 1px dashed var(--gd-widget-panel-border, hsl(var(--border) / 0.55));
-  text-align: center;
-  font-size: 13px;
-}
-
-.habit-tracker__empty button,
-.habit-tracker__form button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 38px;
-  padding: 0 12px;
-  color: hsl(var(--primary-foreground));
-  border: 0;
-  background: hsl(var(--primary));
-  font-size: 12px;
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.habit-tracker__form {
-  display: flex;
-  gap: 8px;
-  min-width: 0;
-}
-
-.habit-tracker__form input {
-  flex: 1 1 auto;
-  width: 100%;
-  min-width: 0;
-  min-height: 40px;
-  padding: 0 12px;
-  color: hsl(var(--foreground));
-  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.55));
-  outline: none;
-  background: var(--gd-widget-control-bg, hsl(var(--background) / 0.5));
-}
-
-.habit-tracker__form input:focus-visible,
-.habit-tracker__check:focus-visible,
-.habit-tracker__remove:focus-visible,
-.habit-tracker__add-toggle:focus-visible,
-.habit-tracker__empty button:focus-visible,
-.habit-tracker__form button:focus-visible {
-  outline: 2px solid hsl(var(--primary));
-  outline-offset: 2px;
-}
-
-.habit-tracker__form button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-/* Mobile turns the plain checklist into an at-a-glance weekly tracker.
- * Its surfaces still use the active theme's shared widget tokens. */
-.habit-tracker__mobile {
-  display: none;
 }
 
 .mobile-layout .habit-tracker__content {
@@ -219,100 +60,282 @@
   overflow: visible;
 }
 
-.mobile-layout .habit-tracker__mobile {
+/* ============================================================
+   2. 오늘 달성률
+   ------------------------------------------------------------
+   "오늘의 달성 0 / 0" 숫자와 진행 막대.
+   색: src/styles/themes/widgets/habit-tracker.css 의 같은 이름 섹션
+   ============================================================ */
+
+.habit-tracker__progress {
   display: grid;
-  gap: 10px;
+  gap: var(--gd-sp-2);
+}
+
+.habit-tracker__progress-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gd-sp-3);
+  font-size: var(--gd-widget-text-meta);
+}
+
+.habit-tracker__progress-copy strong {
+  font-size: var(--gd-widget-text-item);
+  font-variant-numeric: tabular-nums;
+}
+
+.habit-tracker__progress-track {
+  height: 7px;
+  overflow: hidden;
+}
+
+.habit-tracker__progress-track > span {
+  display: block;
+  height: 100%;
+  transition: width 220ms ease;
+}
+
+/* ============================================================
+   3. 습관 목록
+   ------------------------------------------------------------
+   습관 한 줄: 체크 버튼, 이름, 연속 일수, 삭제 버튼. 빈 상태 안내.
+   색: src/styles/themes/widgets/habit-tracker.css 의 같은 이름 섹션
+   ============================================================ */
+
+.habit-tracker__list {
+  display: grid;
+  gap: var(--gd-sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.habit-tracker__item {
+  display: flex;
+  align-items: center;
+  gap: var(--gd-sp-2);
+  min-width: 0;
+  min-height: 52px;
+  padding: var(--gd-sp-2) var(--gd-sp-2);
+}
+
+.habit-tracker__check {
+  display: grid;
+  flex: 0 0 30px;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.habit-tracker__check:active {
+  transform: scale(0.94);
+}
+
+.habit-tracker__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--gd-widget-text-item);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.habit-tracker__streak {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--gd-sp-1);
+  font-size: var(--gd-widget-text-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.habit-tracker__remove,
+.habit-tracker__add-toggle {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  cursor: pointer;
+  transition: color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.habit-tracker__empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--gd-sp-3);
+  padding: var(--gd-sp-5) var(--gd-sp-3);
+  text-align: center;
+  font-size: var(--gd-widget-text-item);
+}
+
+.habit-tracker__empty button,
+.habit-tracker__form button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gd-sp-2);
+  min-height: 38px;
+  padding: 0 var(--gd-sp-3);
+  font-size: var(--gd-widget-text-meta);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+@container habit-tracker (max-width: 340px) {
+  .habit-tracker__item {
+    gap: var(--gd-sp-2);
+    padding-inline: var(--gd-sp-2);
+  }
+
+  .habit-tracker__name {
+    font-size: var(--gd-widget-text-meta);
+  }
+}
+
+/* ============================================================
+   4. 습관 추가·편집
+   ------------------------------------------------------------
+   "습관 추가" 버튼, 추가 폼, 편집 화면, 사용자 정의 입력.
+   색: src/styles/themes/widgets/habit-tracker.css 의 같은 이름 섹션
+   ============================================================ */
+
+.habit-tracker__add-toggle {
+  width: var(--mobile-widget-action-size, 40px);
+  height: var(--mobile-widget-action-size, 40px);
+}
+
+.habit-tracker__form {
+  display: flex;
+  gap: var(--gd-sp-2);
   min-width: 0;
 }
 
-.habit-tracker__mobile-summary {
+.habit-tracker__form input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 var(--gd-sp-3);
+}
+
+.habit-tracker__form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.habit-tracker__edit-form {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 3px 8px;
-  padding: 10px 12px;
-  border: 1px solid var(--gd-inner-border, hsl(var(--border) / 0.5));
-  background: var(--gd-inner-bg, hsl(var(--card) / 0.5));
-}
-
-.habit-tracker__mobile-summary > div:first-child {
-  display: grid;
-  gap: 2px;
-}
-
-.habit-tracker__mobile-summary > div:first-child > span {
-  color: hsl(var(--muted-foreground));
-  font-size: 11px;
-}
-
-.habit-tracker__mobile-summary > div:first-child > strong {
-  color: hsl(var(--foreground));
-  font-size: 20px;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
-.habit-tracker__mobile-summary > div:first-child > strong small {
-  color: hsl(var(--muted-foreground));
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.habit-tracker__mobile-percent {
-  color: hsl(var(--foreground));
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-}
-
-.habit-tracker__mobile-progress {
-  grid-column: 1 / -1;
-  height: 5px;
-  overflow: hidden;
-  background: hsl(var(--foreground) / 0.1);
-}
-
-.habit-tracker__mobile-progress > span {
-  display: block;
-  height: 100%;
-  background: hsl(var(--primary));
-  transition: width 180ms ease;
-}
-
-.habit-tracker__mobile-form {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gd-sp-2);
+  min-width: 0;
   margin: 0;
-  gap: 6px;
 }
 
-.habit-tracker__mobile-form input {
-  height: 36px;
-  min-height: 36px;
-  padding: 0 9px;
-  font-size: 13px;
-  line-height: 18px;
+.habit-tracker__edit-color-row {
+  display: flex;
+  align-items: center;
+  gap: var(--gd-sp-2);
+  min-width: 0;
 }
 
-.habit-tracker__mobile-form button {
-  flex: 0 0 auto;
-  min-height: 36px;
-  height: 36px;
-  padding-inline: 10px;
-  font-size: 11px;
+.habit-tracker__edit-color-label {
+  flex: none;
+  font-size: var(--gd-widget-text-meta);
+  font-weight: 650;
 }
+
+.habit-tracker__edit-colors {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--gd-sp-2);
+  min-width: 0;
+  padding: var(--gd-sp-half) 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.habit-tracker__edit-colors::-webkit-scrollbar { display: none; }
+
+.habit-tracker__edit-close {
+  display: grid;
+  flex: 0 0 32px;
+  place-items: center;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.habit-tracker__edit-form .habit-tracker__edit-colors button {
+  flex: 0 0 24px;
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  min-height: 24px;
+}
+
+.habit-tracker__custom-color {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gd-sp-1);
+  min-height: 32px;
+  padding: var(--gd-sp-half) var(--gd-sp-2) var(--gd-sp-half) var(--gd-sp-half);
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.habit-tracker__custom-color input[type="color"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 24px;
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  min-height: 24px;
+  padding: var(--gd-sp-half);
+  cursor: pointer;
+}
+
+.habit-tracker__custom-color input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.habit-tracker__edit-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ============================================================
+   5. 기록 보기
+   ------------------------------------------------------------
+   주간 기록 줄, 날짜 칸, 히트맵, 지난 기록.
+   색: src/styles/themes/widgets/habit-tracker.css 의 같은 이름 섹션
+   ============================================================ */
 
 .habit-tracker__week-heading {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
-  padding: 0 2px;
-  color: hsl(var(--foreground));
-  font-size: 12px;
+  gap: var(--gd-sp-2);
+  padding: 0 var(--gd-sp-half);
+  font-size: var(--gd-widget-text-meta);
   font-weight: 700;
 }
 
 .habit-tracker__week-heading > span:last-child {
-  color: hsl(var(--muted-foreground));
-  font-size: 11px;
+  font-size: var(--gd-widget-text-caption);
   font-weight: 550;
   font-variant-numeric: tabular-nums;
 }
@@ -326,218 +349,17 @@
 }
 
 .habit-tracker__week-labels {
-  margin-top: -5px;
-  color: hsl(var(--muted-foreground));
-  font-size: 10px;
+  margin-top: calc(var(--gd-sp-1) * -1);
+  font-size: var(--gd-widget-text-caption);
   font-weight: 600;
-}
-
-.habit-tracker__mobile-list {
-  display: grid;
-  gap: 8px;
-  margin: -7px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.habit-tracker__mobile-card {
-  display: grid;
-  gap: 7px;
-  min-width: 0;
-  padding: 9px 9px 7px;
-  border: 1px solid var(--gd-inner-border, hsl(var(--border) / 0.48));
-  background: var(--gd-inner-bg, hsl(var(--card) / 0.48));
-  box-shadow: var(--gd-widget-panel-shadow, none);
-}
-
-.habit-tracker__mobile-card-head {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-}
-
-.habit-tracker__mobile-mark {
-  display: grid;
-  flex: 0 0 28px;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  color: var(--habit-accent);
-  background: color-mix(in srgb, var(--habit-accent) 14%, transparent);
-}
-
-.habit-tracker__mobile-name {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  color: hsl(var(--foreground));
-  font-size: 13px;
-  font-weight: 700;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.habit-tracker__mobile-streak {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  flex: none;
-  color: hsl(var(--muted-foreground));
-  font-size: 10px;
-  font-variant-numeric: tabular-nums;
-}
-
-.habit-tracker__mobile-streak svg { color: var(--habit-accent); }
-
-.habit-tracker__edit-toggle,
-.habit-tracker__edit-form button {
-  display: grid;
-  flex: 0 0 32px;
-  place-items: center;
-  width: 32px;
-  min-width: 32px;
-  height: 32px;
-  min-height: 32px;
-  padding: 0;
-  color: hsl(var(--muted-foreground));
-  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.5));
-  background: var(--gd-widget-control-bg, hsl(var(--background) / 0.4));
-  cursor: pointer;
-}
-
-.habit-tracker__edit-form {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
-  min-width: 0;
-  margin: 0;
-}
-
-.habit-tracker__edit-color-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.habit-tracker__edit-color-label {
-  flex: none;
-  color: hsl(var(--muted-foreground));
-  font-size: 12px;
-  font-weight: 650;
-}
-
-.habit-tracker__edit-colors {
-  display: flex;
-  flex: 1 1 auto;
-  align-items: center;
-  flex-wrap: nowrap;
-  gap: 6px;
-  min-width: 0;
-  padding: 2px 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.habit-tracker__edit-colors::-webkit-scrollbar { display: none; }
-
-.habit-tracker__edit-close {
-  display: grid;
-  flex: 0 0 32px;
-  place-items: center;
-  width: 32px;
-  min-width: 32px;
-  height: 32px;
-  min-height: 32px;
-  padding: 0;
-  color: hsl(var(--muted-foreground));
-  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.5));
-  background: var(--gd-widget-control-bg, hsl(var(--background) / 0.4));
-  cursor: pointer;
-}
-
-.habit-tracker__edit-form .habit-tracker__edit-colors button {
-  flex: 0 0 24px;
-  width: 24px;
-  min-width: 24px;
-  height: 24px;
-  min-height: 24px;
-  border: 2px solid transparent;
-  background: var(--habit-swatch);
-}
-
-.habit-tracker__edit-form .habit-tracker__edit-colors button.is-selected {
-  border-color: hsl(var(--foreground));
-  box-shadow: inset 0 0 0 2px var(--gd-widget-control-bg, white);
-}
-
-.habit-tracker__custom-color {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 32px;
-  padding: 2px 7px 2px 2px;
-  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.5));
-  color: hsl(var(--muted-foreground));
-  font-size: 11px;
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.habit-tracker__custom-color input[type="color"] {
-  appearance: none;
-  -webkit-appearance: none;
-  flex: 0 0 24px;
-  width: 24px;
-  min-width: 24px;
-  height: 24px;
-  min-height: 24px;
-  padding: 2px;
-  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.55));
-  background: transparent;
-  cursor: pointer;
-}
-
-.habit-tracker__custom-color input[type="color"]::-webkit-color-swatch-wrapper {
-  padding: 0;
-}
-
-.habit-tracker__custom-color input[type="color"]::-webkit-color-swatch {
-  border: 0;
-}
-
-.habit-tracker__edit-form > input {
-  width: 100%;
-  min-width: 0;
-  height: 36px;
-  padding: 0 9px;
-  color: hsl(var(--foreground));
-  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.55));
-  outline: none;
-  background: var(--gd-widget-control-bg, hsl(var(--background) / 0.5));
-  font-size: 13px;
-  line-height: 18px;
-}
-
-.habit-tracker__edit-form :is(input, button, .habit-tracker__custom-color):focus-visible {
-  outline: 2px solid hsl(var(--primary));
-  outline-offset: 2px;
-}
-
-.habit-tracker__edit-form button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
 }
 
 .habit-tracker__history-toggle {
   flex: none;
   min-width: 38px;
   min-height: 32px;
-  padding: 0 5px;
-  color: hsl(var(--primary));
-  border: 0;
-  background: transparent;
-  font-size: 10px;
+  padding: 0 var(--gd-sp-1);
+  font-size: var(--gd-widget-text-caption);
   font-weight: 700;
   cursor: pointer;
 }
@@ -549,59 +371,23 @@
   min-width: 0;
   height: 40px;
   padding: 0;
-  border: 0;
-  background: transparent;
   cursor: pointer;
-}
-
-.habit-tracker__day > span {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  color: hsl(var(--muted-foreground));
-  border: 1px solid var(--gd-widget-control-border, hsl(var(--border) / 0.48));
-  background: var(--gd-widget-control-bg, hsl(var(--background) / 0.32));
-  font-size: 10px;
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
 }
 
 .habit-tracker__day:active > span { transform: scale(0.9); }
 
-.habit-tracker__day.is-complete > span {
-  color: white;
-  border-color: var(--habit-accent);
-  background: var(--habit-accent);
-}
-
-.habit-tracker__day.is-today > span {
-  outline: 2px solid color-mix(in srgb, var(--habit-accent) 45%, transparent);
-  outline-offset: 2px;
-}
-
 .habit-tracker__day:disabled { cursor: default; opacity: 0.36; }
-
-.habit-tracker__day:focus-visible,
-.habit-tracker__history-toggle:focus-visible,
-.habit-tracker__heatmap-cell:focus-visible {
-  outline: 2px solid hsl(var(--primary));
-  outline-offset: 2px;
-}
 
 .habit-tracker__heatmap-wrap {
   display: grid;
-  gap: 7px;
-  padding: 8px 2px 2px;
-  border-top: 1px solid var(--gd-inner-border, hsl(var(--border) / 0.45));
+  gap: var(--gd-sp-2);
+  padding: var(--gd-sp-2) var(--gd-sp-half) var(--gd-sp-half);
 }
 
 .habit-tracker__heatmap-caption {
   display: flex;
   justify-content: space-between;
-  color: hsl(var(--muted-foreground));
-  font-size: 10px;
+  font-size: var(--gd-widget-text-caption);
   font-variant-numeric: tabular-nums;
 }
 
@@ -609,71 +395,229 @@
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   justify-items: center;
-  gap: 4px;
+  gap: var(--gd-sp-1);
 }
 
 .habit-tracker__heatmap-cell {
   width: min(100%, 28px);
   aspect-ratio: 1;
   padding: 0;
-  border: 1px solid transparent;
-  background: hsl(var(--foreground) / 0.08);
   cursor: pointer;
 }
 
-.habit-tracker__heatmap-cell.is-complete {
-  background: color-mix(in srgb, var(--habit-accent) 84%, white);
+/* ============================================================
+   6. 모바일 전용 화면
+   ------------------------------------------------------------
+   휴대폰에서만 쓰는 습관 카드 배치.
+   색: src/styles/themes/widgets/habit-tracker.css 의 같은 이름 섹션
+   ============================================================ */
+
+/* Mobile turns the plain checklist into an at-a-glance weekly tracker.
+ * Its surfaces still use the active theme's shared widget tokens. */
+
+.habit-tracker__mobile {
+  display: none;
 }
 
-.habit-tracker__heatmap-cell.is-today { border-color: var(--habit-accent); }
+.mobile-layout .habit-tracker__mobile {
+  display: grid;
+  gap: var(--gd-sp-2);
+  min-width: 0;
+}
+
+.habit-tracker__mobile-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--gd-sp-1) var(--gd-sp-2);
+  padding: var(--gd-sp-2) var(--gd-sp-3);
+}
+
+.habit-tracker__mobile-summary > div:first-child {
+  display: grid;
+  gap: var(--gd-sp-half);
+}
+
+.habit-tracker__mobile-summary > div:first-child > span {
+  font-size: var(--gd-widget-text-caption);
+}
+
+.habit-tracker__mobile-summary > div:first-child > strong {
+  font-size: var(--gd-widget-text-hero);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.habit-tracker__mobile-summary > div:first-child > strong small {
+  font-size: var(--gd-widget-text-item);
+  font-weight: 600;
+}
+
+.habit-tracker__mobile-percent {
+  font-size: var(--gd-widget-text-copy);
+  font-variant-numeric: tabular-nums;
+}
+
+.habit-tracker__mobile-progress {
+  grid-column: 1 / -1;
+  height: 5px;
+  overflow: hidden;
+}
+
+.habit-tracker__mobile-progress > span {
+  display: block;
+  height: 100%;
+  transition: width 180ms ease;
+}
+
+.habit-tracker__mobile-form {
+  margin: 0;
+  gap: var(--gd-sp-2);
+}
+
+.habit-tracker__mobile-form input {
+  height: 36px;
+  min-height: 36px;
+  padding: 0 var(--gd-sp-2);
+  font-size: var(--gd-widget-text-item);
+  line-height: 18px;
+}
+
+.habit-tracker__mobile-form button {
+  flex: 0 0 auto;
+  min-height: 36px;
+  height: 36px;
+  padding-inline: var(--gd-sp-2);
+  font-size: var(--gd-widget-text-caption);
+}
+
+.habit-tracker__mobile-list {
+  display: grid;
+  gap: var(--gd-sp-2);
+  margin: calc(var(--gd-sp-2) * -1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.habit-tracker__mobile-card {
+  display: grid;
+  gap: var(--gd-sp-2);
+  min-width: 0;
+  padding: var(--gd-sp-2) var(--gd-sp-2) var(--gd-sp-2);
+}
+
+.habit-tracker__mobile-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--gd-sp-2);
+  min-width: 0;
+}
+
+.habit-tracker__mobile-mark {
+  display: grid;
+  flex: 0 0 28px;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+}
+
+.habit-tracker__mobile-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--gd-widget-text-item);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.habit-tracker__mobile-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gd-sp-half);
+  flex: none;
+  font-size: var(--gd-widget-text-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ※ 이 규칙은 "4. 습관 추가·편집" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.habit-tracker__edit-toggle,
+.habit-tracker__edit-form button {
+  display: grid;
+  flex: 0 0 32px;
+  place-items: center;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.habit-tracker__edit-form > input {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 var(--gd-sp-2);
+  font-size: var(--gd-widget-text-item);
+  line-height: 18px;
+}
+
+/* ※ 이 규칙은 "5. 기록 보기" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
+
+.habit-tracker__day > span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
 
 .habit-tracker__mobile-empty {
   display: grid;
   justify-items: center;
-  gap: 8px;
-  padding: 18px 10px;
-  color: hsl(var(--muted-foreground));
+  gap: var(--gd-sp-2);
+  padding: var(--gd-sp-4) var(--gd-sp-2);
   text-align: center;
-  font-size: 12px;
+  font-size: var(--gd-widget-text-meta);
 }
 
 .habit-tracker__mobile-empty button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: var(--gd-sp-1);
   min-height: 40px;
-  padding: 0 12px;
-  color: hsl(var(--primary-foreground));
-  border: 0;
-  background: hsl(var(--primary));
-  font-size: 12px;
+  padding: 0 var(--gd-sp-3);
+  font-size: var(--gd-widget-text-meta);
   font-weight: 700;
   cursor: pointer;
 }
 
 @media (max-width: 360px) {
-  .habit-tracker__mobile-card { padding-inline: 6px; }
-  .habit-tracker__mobile-card-head { gap: 5px; }
-  .habit-tracker__mobile-streak { font-size: 9px; }
-  .habit-tracker__history-toggle { min-width: 34px; padding-inline: 3px; }
+  .habit-tracker__mobile-card { padding-inline: var(--gd-sp-2); }
+  .habit-tracker__mobile-card-head { gap: var(--gd-sp-1); }
+  .habit-tracker__mobile-streak { font-size: var(--gd-widget-text-caption); }
+  .habit-tracker__history-toggle { min-width: 34px; padding-inline: var(--gd-sp-1); }
 }
 
-@container habit-tracker (max-width: 340px) {
-  .habit-tracker__item {
-    gap: 7px;
-    padding-inline: 6px;
-  }
-
-  .habit-tracker__name {
-    font-size: 12px;
-  }
-}
+/* ※ 이 규칙은 "1. 위젯 뼈대" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 /* Pick the weekly mobile composition from the widget's own width, not from
    the browser's device breakpoint. A narrow Habit Tracker column in a wide
    or Laptop landscape dashboard gets the same readable portrait cards as the
    phone layout, while a wider column keeps the compact checklist. */
+
 @container habit-tracker (max-width: 500px) {
   .habit-tracker__content {
     display: none;
@@ -681,10 +625,14 @@
 
   .habit-tracker__mobile {
     display: grid;
-    gap: 10px;
+    gap: var(--gd-sp-2);
     min-width: 0;
   }
 }
+
+/* ※ 이 규칙은 "3. 습관 목록" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게
+   적용돼야 결과가 같아서 이 섹션에 둔다 (바로 아래부터 같은 이유의 규칙이 이어진다).
+   앞으로 옮기면 화면이 달라질 수 있다. */
 
 @media (prefers-reduced-motion: reduce) {
   .habit-tracker__progress-track > span,

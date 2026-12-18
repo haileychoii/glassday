@@ -45,6 +45,7 @@ import {
   Eraser,
   Lock,
   Maximize2,
+  Pencil,
   Play,
   Plus,
   RotateCcw,
@@ -158,6 +159,9 @@ export const StudyWidget = () => {
   const [selectedDate, setSelectedDate] = useState(today);
   const [selectedTool, setSelectedTool] =
     useState<StudyPaintTool>("economics");
+  /* Subject to return to when the eraser is switched off.
+     지우개를 끌 때 돌아갈 과목. */
+  const lastSubjectToolRef = useRef<StudyPlannerSubjectId>("economics");
   const [taskSubjectId, setTaskSubjectId] =
     useState<StudyPlannerSubjectId>("economics");
   const [taskText, setTaskText] = useState("");
@@ -174,6 +178,10 @@ export const StudyWidget = () => {
 
   const paintingRef = useRef(false);
   const paintToolRef = useRef<StudyPaintTool>(selectedTool);
+  /* Tool used by the drag in progress. A drag that starts on a filled cell
+     erases; one that starts on an empty cell paints.
+     / 지금 드래그가 쓰는 도구. 칠해진 칸에서 시작하면 지우기, 빈 칸에서 시작하면 칠하기. */
+  const dragToolRef = useRef<StudyPaintTool>(selectedTool);
   const paintedSlotsRef = useRef<Set<number>>(new Set());
 
   const selectedDay = useMemo(
@@ -318,6 +326,7 @@ export const StudyWidget = () => {
       };
     });
 
+    lastSubjectToolRef.current = subjectId;
     setSelectedTool(subjectId);
     setTaskSubjectId(subjectId);
     setSubjectDraft(null);
@@ -372,7 +381,7 @@ export const StudyWidget = () => {
   }, [activeTimer, setStoredPlanner, today]);
 
   const paintSlot = useCallback(
-    (slotIndex: number, tool = paintToolRef.current) => {
+    (slotIndex: number, tool = dragToolRef.current) => {
       if (paintedSlotsRef.current.has(slotIndex)) return;
       paintedSlotsRef.current.add(slotIndex);
 
@@ -384,8 +393,8 @@ export const StudyWidget = () => {
           if (!(slotKey in nextBlocks)) return day;
           delete nextBlocks[slotKey];
         } else {
-          /* Brush painting is deterministic: drag fills every visited cell in
-             the selected subject color. Use the eraser to clear a filled cell. */
+          /* Brush painting: drag fills every visited empty cell in the selected
+             subject color. / 선택한 과목 색으로 지나간 칸을 칠한다. */
           if (nextBlocks[slotKey] === tool) return day;
           nextBlocks[slotKey] = tool;
         }
@@ -443,9 +452,14 @@ export const StudyWidget = () => {
       ...history.slice(-19),
       { ...selectedDay.blocks },
     ]);
+    /* Pressing or dragging from a filled cell erases it, so the eraser tool
+       is optional. / 칠해진 칸을 누르거나 그 칸에서 드래그하면 지운다(지우개 선택 불필요). */
+    const startsOnFilledCell = String(slotIndex) in selectedDay.blocks;
+    dragToolRef.current =
+      startsOnFilledCell ? "erase" : paintToolRef.current;
     paintingRef.current = true;
     paintedSlotsRef.current.clear();
-    paintSlot(slotIndex);
+    paintSlot(slotIndex, dragToolRef.current);
   };
 
   const addTask = (event: FormEvent<HTMLFormElement>) => {
@@ -491,11 +505,11 @@ export const StudyWidget = () => {
 
   const startTimer = () => {
     if (selectedDate !== today) {
-      window.alert("실시간 타이머는 오늘 날짜에서만 사용할 수 있어요.");
+      window.alert("The live timer only works on today's date.");
       return;
     }
     if (selectedTool === "erase") {
-      window.alert("타이머를 시작할 과목을 먼저 선택해 주세요.");
+      window.alert("Choose a subject before starting the timer.");
       return;
     }
 
@@ -505,7 +519,7 @@ export const StudyWidget = () => {
       nowMinutes < STUDY_START_HOUR * 60 ||
       nowMinutes >= STUDY_END_HOUR * 60
     ) {
-      window.alert("타이머 기록 시간은 오전 6시부터 자정까지예요.");
+      window.alert("The timer records between 6 AM and midnight.");
       return;
     }
 
@@ -525,7 +539,7 @@ export const StudyWidget = () => {
     const endedAt = Date.now();
     const slotIndexes = getTimerSlotIndexes(activeTimer, endedAt);
     if (slotIndexes.length === 0) {
-      window.alert("오전 6시부터 자정 사이에 기록할 시간이 없어요.");
+      window.alert("There's no time to record between 6 AM and midnight.");
       setStoredPlanner((current) => ({
         ...normalizeStudyPlannerStorage(current),
         activeTimer: null,
@@ -542,7 +556,7 @@ export const StudyWidget = () => {
     if (
       conflicts.length > 0 &&
       !window.confirm(
-        `${conflicts.length}개의 10분 칸에 다른 과목이 있어요. 현재 타이머 과목으로 덮어쓸까요?`
+        `${conflicts.length} 10-minute blocks already have another subject. Overwrite them with the timer's subject?`
       )
     ) {
       return;
@@ -575,7 +589,7 @@ export const StudyWidget = () => {
     if (isTimelineLocked) return;
     if (
       Object.keys(selectedDay.blocks).length > 0 &&
-      !window.confirm("선택한 날짜의 10분 기록을 모두 지울까요?")
+      !window.confirm("Clear all 10-minute records for this date?")
     ) {
       return;
     }
@@ -610,17 +624,17 @@ export const StudyWidget = () => {
         {/* Figma Frame: Summary Metrics / 모든 container size의 상단 기준선 */}
         <section className="study10-summary" aria-label="Study summary">
           <div className="study10-summary-card">
-            <span>오늘 공부</span>
+            <span>Studied today</span>
             <strong>{formatStudyMinutes(totalMinutes)}</strong>
           </div>
           <div className="study10-summary-card">
-            <span>할 일</span>
+            <span>Tasks</span>
             <strong>
               {completedTasks}/{selectedDay.tasks.length}
             </strong>
           </div>
           <div className="study10-summary-card study10-summary-card--goal">
-            <label htmlFor={`${idPrefix}-goal`}>목표</label>
+            <label htmlFor={`${idPrefix}-goal`}>Goal</label>
             <div className="study10-goal-line">
               <input
                 id={`${idPrefix}-goal`}
@@ -648,7 +662,7 @@ export const StudyWidget = () => {
         <section className="study10-date-bar" aria-label="Study date">
           <button
             type="button"
-            className="study10-icon-button"
+            className="study10-icon-button gd-hit-target"
             onClick={() => setSelectedDate((date) => addDays(date, -1))}
             aria-label="Previous date"
           >
@@ -669,11 +683,11 @@ export const StudyWidget = () => {
             onClick={() => setSelectedDate(today)}
             disabled={selectedDate === today}
           >
-            오늘
+            Today
           </button>
           <button
             type="button"
-            className="study10-icon-button"
+            className="study10-icon-button gd-hit-target"
             onClick={() => setSelectedDate((date) => addDays(date, 1))}
             aria-label="Next date"
           >
@@ -690,41 +704,6 @@ export const StudyWidget = () => {
                 className="study10-subject-control"
                 style={getSubjectStyle(subject.color)}
               >
-                <label
-                  className="study10-subject-color-picker"
-                  title={`${subject.label} 색상 선택`}
-                >
-                  <input
-                    type="color"
-                    value={subject.color}
-                    aria-label={`${subject.label} 색상 선택`}
-                    disabled={isTimelineLocked}
-                    onChange={(event) => {
-                      const color = event.target.value.toUpperCase();
-                      setStoredPlanner((current) => {
-                        const normalized = normalizeStudyPlannerStorage(current);
-                        return {
-                          ...normalized,
-                          subjectColors: {
-                            ...normalized.subjectColors,
-                            [subject.id]: color,
-                          },
-                          subjectSettings: {
-                            ...normalized.subjectSettings,
-                            [subject.id]: {
-                              ...normalized.subjectSettings[subject.id],
-                              color,
-                            },
-                          },
-                          customSubjects: normalized.customSubjects.map((item) =>
-                            item.id === subject.id ? { ...item, color } : item
-                          ),
-                        };
-                      });
-                    }}
-                  />
-                  <span className="study10-subject-dot" aria-hidden="true" />
-                </label>
                 <button
                   type="button"
                   className={cn(
@@ -736,13 +715,14 @@ export const StudyWidget = () => {
                       openSubjectEditor(subject.id);
                       return;
                     }
+                    lastSubjectToolRef.current = subject.id;
                     setSelectedTool(subject.id);
                   }}
                   aria-pressed={selectedTool === subject.id}
                   title={
                     selectedTool === subject.id
-                      ? `${subject.label} 설정 열기`
-                      : `${subject.label} 선택 · ${formatStudyMinutes(
+                      ? `Open ${subject.label} settings`
+                      : `Select ${subject.label} · ${formatStudyMinutes(
                           subjectTotals[subject.id] ?? 0
                         )}`
                   }
@@ -752,35 +732,40 @@ export const StudyWidget = () => {
                     {formatStudyMinutes(subjectTotals[subject.id] ?? 0)}
                   </small>
                 </button>
+                {/* 과목 수정(이름·색) 연필: 지금 고른 과목 칩에만 보인다.
+                    항상 모든 칩에 연필이 있으면 지저분하다는 피드백으로, 고른 칩에서만 꺼낸다.
+                    과목 색은 칩 바탕 자체로 보여 주고(themes/widgets/study.css),
+                    색·이름 변경은 이 연필로 여는 과목 설정 창에서 한다.
+                    배치: widgets/study.css 맨 끝 "과목 칩" 섹션. */}
+                {selectedTool === subject.id && (
+                  <button
+                    type="button"
+                    className="study10-subject-edit"
+                    onClick={() => openSubjectEditor(subject.id)}
+                    aria-label={`Edit ${subject.label}`}
+                    title={`Edit ${subject.label}`}
+                    disabled={isTimelineLocked}
+                  >
+                    <Pencil aria-hidden="true" />
+                  </button>
+                )}
               </div>
             ))}
             <button
               type="button"
               className="study10-subject-tool study10-subject-add-tool"
               onClick={openNewSubjectEditor}
-              aria-label="새 과목 추가"
-              title="새 과목 추가"
+              aria-label="Add subject"
+              title="Add subject"
             >
               <Plus />
-              <span>과목</span>
-            </button>
-            <button
-              type="button"
-              className={cn(
-                "study10-subject-tool study10-eraser-tool",
-                selectedTool === "erase" && "is-active"
-              )}
-              onClick={() => setSelectedTool("erase")}
-              aria-pressed={selectedTool === "erase"}
-            >
-              <Eraser />
-              <span>지우개</span>
+              <span>Subject</span>
             </button>
           </div>
 
           <div className={cn("study10-timer", activeTimer && "is-running")}>
             <div className="study10-timer-copy">
-              <span>{activeTimer ? getSubject(activeTimer.subjectId).label : "실시간 기록"}</span>
+              <span>{activeTimer ? getSubject(activeTimer.subjectId).label : "Live timer"}</span>
               <strong>
                 {activeTimer ? formatElapsedTimer(timerSeconds) : "00:00:00"}
               </strong>
@@ -793,7 +778,7 @@ export const StudyWidget = () => {
               disabled={!activeTimer && selectedDate !== today}
             >
               {activeTimer ? <CircleStop /> : <Play />}
-              <span>{activeTimer ? "종료" : "시작"}</span>
+              <span>{activeTimer ? "Stop" : "Start"}</span>
             </button>
           </div>
         </section>
@@ -803,17 +788,36 @@ export const StudyWidget = () => {
           <section className="study10-panel study10-timeline-panel">
             <div className="study10-panel-heading">
               <div>
-                <span>10분 시간표</span>
+                <span>10-minute timeline</span>
                 <small>06:00–24:00</small>
               </div>
               <div className="study10-panel-actions">
+                {/* Eraser lives with the timeline tools (tapping a filled cell also erases).
+                    지우개는 타임라인 도구 옆에 둔다(칠한 칸을 눌러도 지워진다). */}
                 <button
                   type="button"
-                  className="study10-icon-button"
+                  className={cn(
+                    "study10-icon-button gd-hit-target study10-eraser-tool",
+                    selectedTool === "erase" && "is-active"
+                  )}
+                  onClick={() =>
+                    setSelectedTool((tool) =>
+                      tool === "erase" ? lastSubjectToolRef.current : "erase"
+                    )
+                  }
+                  aria-pressed={selectedTool === "erase"}
+                  aria-label="Eraser"
+                  title="Eraser"
+                >
+                  <Eraser />
+                </button>
+                <button
+                  type="button"
+                  className="study10-icon-button gd-hit-target"
                   onClick={undoTimeline}
                   disabled={isTimelineLocked || timelineHistory.length === 0}
-                  aria-label="마지막 시간표 편집 되돌리기"
-                  title="되돌리기"
+                  aria-label="Undo last timeline edit"
+                  title="Undo"
                 >
                   <Undo2 />
                 </button>
@@ -825,20 +829,20 @@ export const StudyWidget = () => {
                   )}
                   onClick={() => setIsTimelineLocked((locked) => !locked)}
                   aria-label={
-                    isTimelineLocked ? "시간표 잠금 해제" : "시간표 잠금"
+                    isTimelineLocked ? "Unlock timeline" : "Lock timeline"
                   }
                   aria-pressed={isTimelineLocked}
-                  title={isTimelineLocked ? "잠금 해제" : "편집 잠금"}
+                  title={isTimelineLocked ? "Unlock" : "Lock editing"}
                 >
                   {isTimelineLocked ? <Lock /> : <Unlock />}
                 </button>
                 <button
                   type="button"
-                  className="study10-icon-button"
+                  className="study10-icon-button gd-hit-target"
                   onClick={clearTimeline}
                   disabled={isTimelineLocked}
-                  aria-label="선택한 날짜 시간표 전체 지우기"
-                  title="전체 지우기"
+                  aria-label="Clear this date's timeline"
+                  title="Clear all"
                 >
                   <RotateCcw />
                 </button>
@@ -870,7 +874,7 @@ export const StudyWidget = () => {
                         startMinutes
                       )}–${formatClockMinutes(
                         startMinutes + STUDY_SLOT_MINUTES
-                      )} · ${subject?.label ?? "미기록"}`;
+                      )} · ${subject?.label ?? "Not recorded"}`;
 
                       return (
                         <button
@@ -910,8 +914,8 @@ export const StudyWidget = () => {
             <section className="study10-panel study10-task-panel">
               <div className="study10-panel-heading">
                 <div>
-                  <span>오늘 할 일</span>
-                  <small>{completedTasks}/{selectedDay.tasks.length} 완료</small>
+                  <span>Today's tasks</span>
+                  <small>{completedTasks}/{selectedDay.tasks.length} done</small>
                 </div>
               </div>
 
@@ -932,7 +936,7 @@ export const StudyWidget = () => {
                 <input
                   value={taskText}
                   onChange={(event) => setTaskText(event.target.value)}
-                  placeholder="공부할 내용"
+                  placeholder="What to study"
                   aria-label="Study task"
                 />
                 <label className="study10-estimate-input">
@@ -944,7 +948,7 @@ export const StudyWidget = () => {
                     onChange={(event) => setTaskEstimate(event.target.value)}
                     aria-label="Estimated minutes"
                   />
-                  <span>분</span>
+                  <span>min</span>
                 </label>
                 <button
                   type="submit"
@@ -957,7 +961,7 @@ export const StudyWidget = () => {
 
               <div className="study10-task-list">
                 {selectedDay.tasks.length === 0 ? (
-                  <p className="study10-empty">오늘 할 일을 추가해 보세요.</p>
+                  <p className="study10-empty">Add a task for today.</p>
                 ) : (
                   selectedDay.tasks.map((task) => {
                     const subject = getSubject(task.subjectId);
@@ -992,7 +996,7 @@ export const StudyWidget = () => {
                         </div>
                         <button
                           type="button"
-                          className="study10-task-delete"
+                          className="study10-task-delete gd-hit-target"
                           onClick={() => removeTask(task.id)}
                           aria-label={`Delete ${task.text}`}
                         >
@@ -1009,8 +1013,8 @@ export const StudyWidget = () => {
             <section className="study10-panel study10-note-panel">
               <div className="study10-panel-heading">
                 <div>
-                  <span>오늘 메모</span>
-                  <small>막힌 부분 · 내일 복습 · 컨디션</small>
+                  <span>Today's note</span>
+                  <small>Stuck points · review tomorrow · how you feel</small>
                 </div>
               </div>
               <textarea
@@ -1021,19 +1025,19 @@ export const StudyWidget = () => {
                     note: event.target.value,
                   }))
                 }
-                placeholder="짧게 기록해 두면 내일 바로 이어갈 수 있어요."
+                placeholder="A short note helps you pick up tomorrow."
                 aria-label="Daily study note"
               />
             </section>
 
             {(selectedDay.legacyRecords?.length ?? 0) > 0 && (
               <section className="study10-legacy-note">
-                이전 Study 기록 {formatStudyMinutes(
+                Earlier Study records ({formatStudyMinutes(
                   selectedDay.legacyRecords?.reduce(
                     (sum, record) => sum + record.minutes,
                     0
                   ) ?? 0
-                )}이 오늘 합계에 포함되어 있어요.
+                )}) are included in today's total.
               </section>
             )}
           </div>
@@ -1056,7 +1060,7 @@ export const StudyWidget = () => {
               className="study10-subject-dialog"
               role="dialog"
               aria-modal="true"
-              aria-label={subjectDraft.isNew ? "새 과목 추가" : "과목 설정"}
+              aria-label={subjectDraft.isNew ? "Add subject" : "Subject settings"}
               style={getSubjectStyle(subjectDraft.color)}
               onPointerDown={(event) => event.stopPropagation()}
             >
@@ -1064,22 +1068,22 @@ export const StudyWidget = () => {
                 <div>
                   <span>{subjectDraft.isNew ? "NEW SUBJECT" : "SUBJECT"}</span>
                   <strong>
-                    {subjectDraft.name.trim() || "새 과목"}
+                    {subjectDraft.name.trim() || "New subject"}
                   </strong>
                 </div>
                 <button
                   type="button"
-                  className="study10-subject-dialog-close"
+                  className="study10-subject-dialog-close gd-hit-target"
                   onClick={commitSubjectDraft}
-                  aria-label="과목 설정 저장 후 닫기"
-                  title="저장 후 닫기"
+                  aria-label="Save subject settings and close"
+                  title="Save and close"
                 >
                   <X />
                 </button>
               </header>
 
               <div className="study10-subject-total">
-                <span>전체 공부 시간</span>
+                <span>Total study time</span>
                 <strong>
                   {formatStudyMinutes(
                     subjectDraft.subjectId
@@ -1090,7 +1094,7 @@ export const StudyWidget = () => {
               </div>
 
               <label className="study10-subject-dialog-field">
-                <span>과목명</span>
+                <span>Subject name</span>
                 <input
                   value={subjectDraft.name}
                   maxLength={24}
@@ -1099,13 +1103,13 @@ export const StudyWidget = () => {
                       draft ? { ...draft, name: event.target.value } : draft
                     )
                   }
-                  placeholder="과목 이름"
+                  placeholder="Subject name"
                   autoFocus
                 />
               </label>
 
               <label className="study10-subject-dialog-field study10-subject-color-field">
-                <span>색상</span>
+                <span>Color</span>
                 <div>
                   <input
                     type="color"
@@ -1115,14 +1119,14 @@ export const StudyWidget = () => {
                         draft ? { ...draft, color: event.target.value } : draft
                       )
                     }
-                    aria-label="과목 색상 선택"
+                    aria-label="Choose subject color"
                   />
                   <code>{subjectDraft.color.toUpperCase()}</code>
                 </div>
               </label>
 
               <label className="study10-subject-dialog-field">
-                <span>과목 메모</span>
+                <span>Subject note</span>
                 <textarea
                   value={subjectDraft.note}
                   onChange={(event) =>
@@ -1130,7 +1134,7 @@ export const StudyWidget = () => {
                       draft ? { ...draft, note: event.target.value } : draft
                     )
                   }
-                  placeholder="목표, 교재, 자주 막히는 부분을 적어두세요."
+                  placeholder="Goals, textbooks, parts you often get stuck on."
                 />
               </label>
 
@@ -1139,7 +1143,7 @@ export const StudyWidget = () => {
                 className="study10-subject-dialog-apply"
                 onClick={commitSubjectDraft}
               >
-                {subjectDraft.isNew ? "과목 추가" : "변경사항 적용"}
+                {subjectDraft.isNew ? "Add subject" : "Apply changes"}
               </button>
             </section>
           </div>,
@@ -1153,7 +1157,7 @@ export const StudyWidget = () => {
       <GlassCard
         className="study-widget"
         title="Study Planner"
-        subtitle={`${formatStudyMinutes(totalMinutes)} · 목표 ${progress}%`}
+        subtitle={`${formatStudyMinutes(totalMinutes)} · Goal ${progress}%`}
         icon={<BookOpenCheck className="w-4 h-4" />}
         actions={
           <button

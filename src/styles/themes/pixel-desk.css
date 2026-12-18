@@ -1,0 +1,2464 @@
+/* 크기 규칙 점검(위젯 길이·여백은 widget-frame/ 담당): 이 파일에는 위젯 카드 크기 규칙이 없다.
+   남은 크기 값은 예외: 픽셀 아이콘(16/24/28/32/36px)은 도트가 깨지지 않게 정수 배율로 고정,
+   Win95 스크롤바 16px, 상단바·사이드바 버튼 높이는 위젯이 아닌 앱 크롬. */
+/* ============================================================================
+ * GLASSDAY / PIXEL DESK — 공유 테마 (PC + 모바일 공통 기반)
+ * 파일: src/styles/themes/pixel-desk.css
+ * ============================================================================
+ *
+ * [연결 파일]
+ * src/styles/index.css에서 이 테마 파일을 마지막에 한 번 불러온다.
+ * 이 파일 하나가 Pixel의 색상, 창, 위젯, 버튼, PC·모바일 공통 규칙을 담당한다.
+ * widgets/*.css와 mobile.css는 위젯 기능과 화면 배치만 담당한다.
+ *
+ * [화면 연결]
+ * App.tsx → Desktop 대시보드 / MobileDashboard.tsx
+ *   → WidgetSlot.tsx → widget-instance-root → GlassCard.tsx
+ *      ├─ .widget-frame__header (실제 제목/아이콘/조작 버튼)
+ *      └─ .widget-frame__body   (위젯 본문)
+ *
+ * [테마 규칙]
+ * 1. Pixel 테마 전용 색, 비트맵 글꼴, 95CSS 창 표면과 컨트롤을 이 파일에서 관리한다.
+ * 2. 실제 제목줄은 공통 .widget-frame__header 하나를 사용한다.
+ * 3. 위젯 CSS는 기능과 내용 배치만 맡고 Pixel 색·테두리를 따로 정하지 않는다.
+ * 4. PC와 모바일은 같은 Pixel 표면 규칙과 네모 모서리를 사용한다.
+ *
+ * [주의]
+ * 기존 버튼 이벤트 / 위젯 저장 데이터 / 데스크톱 Grid 배치는 건드리지 않음.
+ * 휴대폰 브라우저의 '데스크톱 사이트' 모드를 고려하여 화면 너비(@media)가 아닌
+ * body:has(.mobile-layout)를 기준으로 모바일 여부를 판정한다.
+ * 별도 DOM wrapper는 추가하지 않는다.
+ *
+ * [브라우저 지원]
+ * :is(), :where(), :has()는 기존 프로젝트에서도 사용 중인 최신 CSS 선택자.
+ * ============================================================================ */
+
+/* ================================
+   Theme: Pixel Desk
+   Retro 90s OS Desktop
+   ================================ */
+
+/* =========================================================
+   Root variables
+   실제 테마명이 pixel-desk여도, 예전 theme-pixel이어도 둘 다 대응
+========================================================= */
+
+/* Keep Pixel tokens more specific than the global :root defaults. The old
+   :where() selector had zero specificity, so foundation/base.css silently won and
+   component colors (active tabs, rings, and controls) ignored the Pixel palette. */
+:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel) {
+  /* Shared semantic surface roles resolve to native solid Pixel panels. */
+  --gd-app-bg: hsl(var(--card));
+  --gd-app-border: hsl(var(--border));
+  --gd-app-shadow: none;
+  --gd-app-filter: none;
+  --gd-surface-bg: hsl(var(--card));
+  --gd-surface-border: hsl(var(--border));
+  --gd-surface-shadow: none;
+  --gd-surface-filter: none;
+  --gd-widget-frame-bg: var(--gd-surface-bg);
+  --gd-inner-bg: hsl(var(--card));
+  --gd-inner-border: hsl(var(--border));
+  --gd-control-bg: hsl(var(--secondary));
+  --gd-control-border: hsl(var(--border));
+  --gd-control-active-bg: hsl(var(--accent));
+  --gd-widget-panel-bg: var(--gd-inner-bg);
+  --gd-widget-panel-border: var(--gd-inner-border);
+  --gd-widget-panel-shadow: none;
+  --gd-widget-control-bg: var(--gd-control-bg);
+  --gd-widget-control-border: var(--gd-control-border);
+  --gd-widget-control-active-bg: var(--gd-control-active-bg);
+
+  --background: 174 100% 25%;
+  --foreground: 0 0% 0%;
+  --card: 0 0% 78%;
+  --primary: 240 100% 25%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 78%;
+  --muted: 0 0% 70%;
+  --muted-foreground: 0 0% 24%;
+  --accent: 240 100% 25%;
+  --border: 0 0% 54%;
+  --ring: 240 100% 25%;
+
+  /* Default Pixel Desk type
+     Settings writes --glassday-app-font inline, so this is only the theme
+     default. / 사용자가 Settings에서 고른 폰트가 있으면 그 값이 우선한다. */
+  --pixel-font-stack:
+    "Mona12",
+    "MonaS12",
+    "RoundedFixedsys",
+    "NeoDunggeunmo",
+    "DungGeunMo",
+    "MS Sans Serif",
+    "Tahoma",
+    "Arial",
+    sans-serif;
+  --glassday-app-font: var(--pixel-font-stack);
+
+  font-family: var(--glassday-app-font) !important;
+}
+
+/* =========================================================
+   Global background / font
+========================================================= */
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)),
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) body,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) #root {
+  background: #008080 !important;
+  background-image: none !important;
+  color: #000000 !important;
+  font-family: var(--glassday-app-font) !important;
+}
+
+/* 배경 장식 제거 */
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .bg-glass-gradient {
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+}
+
+/* =========================================================
+   App shell / sidebar
+========================================================= */
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .liquid-shell,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .glass-panel {
+  background: #c0c0c0 !important;
+  border-top: 2px solid #ffffff !important;
+  border-left: 2px solid #ffffff !important;
+  border-right: 2px solid #000 !important;
+  border-bottom: 2px solid #000 !important;
+  box-shadow:
+    1px 1px 0 #c0c0c0 inset,
+    -1px -1px 0 #808080 inset !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/*
+   DashboardGrid.tsx renders widgets inside AppShell.tsx's .app-shell-main.
+   EN: Keep the window chrome gray, but expose the classic Win95 teal on the
+   canvas behind every widget; their own light faces remain readable.
+   KO: 창 테두리와 사이드바는 회색으로 두고, 모든 위젯 뒤 작업 공간만
+   윈도우 95 청록색으로 통일한다. 위젯 본문은 밝은 색을 유지한다.
+*/
+html[data-theme="pixel-desk"] .app-shell-main {
+  background: #008080 !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) aside {
+  background: #c0c0c0 !important;
+  border-right: 2px solid #808080 !important;
+  box-shadow:
+    1px 0 0 #ffffff inset,
+    -1px 0 0 #000 inset !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* =========================================================
+   Topbar
+========================================================= */
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .topbar {
+  position: relative !important;
+  /* 아래 2px 진회색 선은 border 대신 배경 맨 아래 2px 줄로 그린다.
+     border 는 상단바 높이를 72 → 74px 로 늘려 모든 테마 공통 규격과 어긋난다. */
+  background:
+    linear-gradient(to top, #000 2px, transparent 2px),
+    #c0c0c0 !important;
+  border-bottom: 0 !important;
+  box-shadow:
+    0 1px 0 #ffffff inset,
+    0 -3px 0 -1px #808080 inset !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: visible !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .topbar-actions {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  gap: 8px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .topbar-title p {
+  display: none !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .layout-mode-toggle {
+  gap: 0 !important;
+  padding: 0 !important;
+  background: #c0c0c0 !important;
+  border-top: 2px solid #ffffff !important;
+  border-left: 2px solid #ffffff !important;
+  border-right: 2px solid #000 !important;
+  border-bottom: 2px solid #000 !important;
+  box-shadow:
+    1px 1px 0 #c0c0c0 inset,
+    -1px -1px 0 #808080 inset !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .layout-mode-button {
+  height: 26px !important;
+  padding: 0 8px !important;
+  box-shadow: none !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .theme-segmented-control {
+  background: #c0c0c0 !important;
+  border-top: 2px solid #ffffff !important;
+  border-left: 2px solid #ffffff !important;
+  border-right: 2px solid #000 !important;
+  border-bottom: 2px solid #000 !important;
+  box-shadow:
+    1px 1px 0 #c0c0c0 inset,
+    -1px -1px 0 #808080 inset !important;
+  backdrop-filter: none !important;
+}
+
+/* =========================================================
+   Typography
+========================================================= */
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)),
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .glass-card,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) aside,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) main,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) button,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) input,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) textarea,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) select {
+  font-family: var(--glassday-app-font) !important;
+  letter-spacing: 0 !important;
+  text-shadow: none !important;
+}
+
+/* Mona12 is the Pixel Desk UI font. Memo text is the one intentional
+   exception: use the font saved for that note in its title and editor. */
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) :is(.memo-title-input, .memo-title-view, .memo-editor, .memo-editor *) {
+  font-family: var(--memo-title-font, var(--memo-font-family, inherit)) !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) :is(.memo-note-title, .memo-note-preview) {
+  font-family: var(--memo-note-font, inherit) !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-font-select option {
+  font-family: var(--memo-option-font, inherit) !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) h1,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) h2,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) h3,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) strong,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .font-semibold,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .font-bold {
+  font-weight: 700 !important;
+  color: #000000 !important;
+  letter-spacing: -0.02em !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) p,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) span,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) small,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .text-muted-foreground {
+  color: #000 !important;
+}
+
+/* =========================================================
+   Buttons / inputs
+========================================================= */
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) button:not(.mobile-career-row__main),
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .glass-button,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .theme-segment-button,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .topbar-action-button,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .calendar-nav-button,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .calendar-view-button,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .widget-picker-button,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .sidebar-tab-item {
+  background: #c0c0c0 !important;
+  color: #000000 !important;
+  border-top: 2px solid #ffffff !important;
+  border-left: 2px solid #ffffff !important;
+  border-right: 2px solid #000 !important;
+  border-bottom: 2px solid #000 !important;
+  box-shadow:
+    1px 1px 0 #c0c0c0 inset,
+    -1px -1px 0 #808080 inset !important;
+  transform: none !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) button:not(.mobile-career-row__main):active,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .glass-button:active,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .theme-segment-button:active {
+  border-top-color: #000 !important;
+  border-left-color: #000 !important;
+  border-right-color: #ffffff !important;
+  border-bottom-color: #ffffff !important;
+  box-shadow:
+    1px 1px 0 #808080 inset,
+    -1px -1px 0 #c0c0c0 inset !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) input,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) textarea,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) select,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-editor,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .calendar-date-input,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .theme-select-mobile {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-top: 2px solid #000 !important;
+  border-left: 2px solid #000 !important;
+  border-right: 2px solid #ffffff !important;
+  border-bottom: 2px solid #ffffff !important;
+  box-shadow:
+    1px 1px 0 #808080 inset,
+    -1px -1px 0 #c0c0c0 inset !important;
+  outline: none !important;
+}
+
+/* Pixel sidebar rail
+   The outer item is only a layout slot. The actual visible button is
+   sidebar-tab-main, so the rounded default pill cannot overlap the square
+   Windows-98 button frame. */
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .sidebar-tab-item {
+  min-height: 28px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+:is(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .app-mode-stage.is-laptop-mode .sidebar-tab-item {
+  min-height: 28px !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .sidebar-tab-main {
+  /* 높이는 공통 사이드바 탭 규칙을 따른다(예전 30px 고정 → 접힌 탭에서 아이콘이 끼었다). */
+  padding: 0 8px !important;
+  background: #c0c0c0 !important;
+  color: #000000 !important;
+  border-top: 2px solid #ffffff !important;
+  border-left: 2px solid #ffffff !important;
+  border-right: 2px solid #000 !important;
+  border-bottom: 2px solid #000 !important;
+  box-shadow:
+    1px 1px 0 #c0c0c0 inset,
+    -1px -1px 0 #808080 inset !important;
+}
+
+/* 접힌 사이드바 탭: 크기는 공통 규칙(다른 테마와 같은 48×40 버튼)을 따른다.
+   예전에는 여기서 28×28로 줄여서 28px 비트맵 아이콘이 버튼을 꽉 채워 "끼어" 보였다.
+   (테마 파일은 색·질감만 — 크기 규칙은 두지 않는다.) */
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .sidebar-tab-item.is-collapsed .sidebar-tab-main {
+  padding: 0 !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .sidebar-tab-item.is-active {
+  background: transparent !important;
+  color: inherit !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .sidebar-tab-item.is-active .sidebar-tab-main {
+  background: #000080 !important;
+  color: #ffffff !important;
+  border-top: 2px solid #000 !important;
+  border-left: 2px solid #000 !important;
+  border-right: 2px solid #ffffff !important;
+  border-bottom: 2px solid #ffffff !important;
+  box-shadow: none !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .sidebar-tab-item.is-active * {
+  color: #ffffff !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .workspace-theme-icon-pixel-desk {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+/* =========================================================
+   Grid / card rectangle fix
+========================================================= */
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .react-grid-item,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .dashboard-grid-item {
+  overflow: visible !important;
+  clip-path: none !important;
+  box-shadow: none !important;
+}
+
+/* Pixel changes the card's Win95 surface and bevel; title geometry remains shared. */
+/* =========================================================
+   Widget window
+========================================================= */
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .glass-card:where(:not(body:has(.mobile-layout) *)) {
+  overflow: hidden !important;
+  clip-path: none !important;
+
+  background: #c0c0c0 !important;
+  background-image: none !important;
+
+  /* Win95 창 테두리는 inset box-shadow 로만 그린다(테두리 두께로 크기를 바꾸지 않음). */
+  border: 0 !important;
+
+  box-shadow:
+    inset -1px -1px 0 #000,
+    inset 1px 1px 0 #c0c0c0,
+    inset -2px -2px 0 #808080,
+    inset 2px 2px 0 #fff !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* The shared GlassCard header is the only title bar; no pseudo controls. */
+
+/* =========================================================
+   Floating windows / modals
+========================================================= */
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-window,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .settings-modal-window,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .career-modal-window,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .floating-window {
+  background: #c0c0c0 !important;
+  border-top: 2px solid #ffffff !important;
+  border-left: 2px solid #ffffff !important;
+  border-right: 2px solid #000 !important;
+  border-bottom: 2px solid #000 !important;
+  box-shadow:
+    1px 1px 0 #c0c0c0 inset,
+    -1px -1px 0 #808080 inset,
+    8px 8px 0 rgb(0 0 0 / 0.34) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-window-titlebar,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .settings-modal-header,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .career-modal-header,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .floating-window-titlebar {
+  background: #000080 !important;
+  color: #ffffff !important;
+  border-bottom: 2px solid #000000 !important;
+}
+
+/* Settings title legibility
+   Target the actual heading because shared Settings typography can assign its
+   own foreground color after the titlebar color is inherited. / 공통 Settings
+   글자색과 충돌해도 Pixel Desk 제목은 흰색 픽셀 음영을 유지한다. */
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) :is(
+  .settings-modal-header h2,
+  .settings-header h2,
+  .settings-titlebar h2
+) {
+  color: #ffffff !important;
+  text-shadow:
+    1px 1px 0 #000000,
+    0 -1px 0 rgb(255 255 255 / 0.18) !important;
+}
+
+/* Floating window titles are separate children, so they cannot rely on the
+   titlebar's inherited color. / 플로팅 창 제목은 자식 요소라 타이틀바의 흰색을
+   상속하지 못할 수 있으므로 Pixel Desk에서 직접 흰색으로 지정한다. */
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .floating-window-title {
+  color: #ffffff !important;
+  text-shadow:
+    1px 1px 0 #000000,
+    0 -1px 0 rgb(255 255 255 / 0.2) !important;
+}
+
+/* =========================================================
+   Memo-specific
+========================================================= */
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-note-item::before {
+  display: none !important;
+  content: none !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-color-chip,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-note-color,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-note-color-chip,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-note-accent {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+
+  border-top: 1px solid #ffffff !important;
+  border-left: 1px solid #ffffff !important;
+  border-right: 1px solid #606060 !important;
+  border-bottom: 1px solid #606060 !important;
+
+  box-shadow: none !important;
+}
+
+/* Memo color dots use the palette chosen for each saved note in MemoWidget.tsx.
+   Do not derive their color from list position; that would hide the user's choice. */
+
+/* Memo editor */
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-workspace {
+  background:
+    color-mix(in srgb, var(--memo-paper-color, #fff7cf) 24%, var(--w95-bg, #c0c0c0) 76%) !important;
+  overflow: hidden !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-editor-shell {
+  background: var(--w95-bg, #c0c0c0) !important;
+  border: none !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-editor-label {
+  color: #111111 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-editor {
+  background:
+    var(
+      --memo-paper-surface,
+      linear-gradient(180deg, #fffef8, #f7f2dd)
+    ) !important;
+  color: #111111 !important;
+
+  border-top: 2px solid #424242 !important;
+  border-left: 2px solid #424242 !important;
+  border-right: 2px solid color-mix(in srgb, var(--memo-paper-border, #ffffff) 36%, #ffffff) !important;
+  border-bottom: 2px solid color-mix(in srgb, var(--memo-paper-border, #ffffff) 36%, #ffffff) !important;
+
+  box-shadow:
+    inset 1px 1px 0 #808080,
+    inset -1px -1px 0 #f7f7f7 !important;
+
+  overflow: auto !important;
+  scrollbar-color: #c0c0c0 var(--w95-bg, #d4d0c8) !important;
+}
+
+/* Pixel memo scroll targets:
+   memo has nested list/editor panes, so each scrollable child needs an
+   explicit overflow rule instead of relying only on the outer widget window. */
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-widget .memo-list-panel,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-widget .memo-note-list,
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .memo-widget .memo-editor {
+  scrollbar-color: #c0c0c0 var(--w95-bg, #d4d0c8) !important;
+}
+
+/* Calendar and memo color chips follow the shared square Pixel radius. */
+
+/* settings preview */
+.settings-theme-preview.theme-pixel,
+.settings-theme-preview.theme-pixel-desk {
+  background:
+    linear-gradient(#000080, #000080) 0 0 / 100% 14px no-repeat,
+    #c0c0c0 !important;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #000;
+  border-bottom: 2px solid #000;
+}
+
+/* =========================================================
+   Workspace header
+========================================================= */
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) .dashboard-tab-header {
+  display: none !important;
+}
+
+/* =========================================================
+   Mobile
+========================================================= */
+
+@media (max-width: 768px) {
+
+  :where(
+    html[data-theme="pixel-desk"],
+    body[data-theme="pixel-desk"],
+    html.theme-pixel-desk,
+    body.theme-pixel-desk,
+    html.pixel-desk,
+    body.pixel-desk,
+    html.theme-pixel,
+    body.theme-pixel
+  ) .theme-button-group {
+    display: none !important;
+  }
+
+  :where(
+    html[data-theme="pixel-desk"],
+    body[data-theme="pixel-desk"],
+    html.theme-pixel-desk,
+    body.theme-pixel-desk,
+    html.pixel-desk,
+    body.pixel-desk,
+    html.theme-pixel,
+    body.theme-pixel
+  ) .theme-select-mobile {
+    display: inline-flex !important;
+  }
+}
+
+/* Scrollbar */
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) {
+  scrollbar-color: #c0c0c0 #d4d0c8;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) ::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) ::-webkit-scrollbar-track {
+  background: #d4d0c8;
+  border-top: 1px solid #808080;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #dcdcdc, #bdbdbd);
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #000;
+  border-bottom: 2px solid #000;
+}
+
+:where(:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk, .pixel-desk, .theme-pixel)) ::-webkit-scrollbar-corner {
+  background: #d4d0c8;
+}
+
+/* ============================================================================
+ * PIXEL THEME SECTION: Desktop Pixel parity
+ * Kept in this file so the single Pixel theme has one stylesheet entry point.
+ * ============================================================================ */
+
+/* ============================================================================
+ * PIXEL DESK DESKTOP PARITY
+ *
+ * EN: Reuse the visual language from Pixel theme rules in this file on the desktop shell.
+ * This file intentionally changes only color, surface, border, radius, and
+ * state treatment. Grid dimensions, widget sizes, and content behavior stay
+ * owned by the existing layout/widget files.
+ *
+ * KO: Pixel theme rules in this file의 색상·표면·테두리 문법을 데스크톱에도 적용한다.
+ * 크기, 비율, 배치, 데이터 동작은 기존 레이아웃/위젯 CSS가 담당하므로
+ * 이 파일에서는 변경하지 않는다.
+ *
+ * Source relationship:
+ * - Mobile reference: src/styles/Pixel theme rules in this file
+ * - Desktop shell: src/components/layout/AppShell.tsx
+ * - Desktop widgets: src/components/grid/DashboardGrid.tsx + GlassCard.tsx
+ * ============================================================================ */
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface {
+  --pixel-desktop-bevel-width: 2px;
+  --pixel-desktop-flat-width: 1px;
+  --pixel-desktop-bg: #c0c0c0;
+  --pixel-desktop-panel: #c0c0c0;
+  --pixel-desktop-title: #000080;
+  --pixel-desktop-light: #ffffff;
+  --pixel-desktop-shadow: #808080;
+  --pixel-desktop-dark: #000;
+  --pixel-desktop-text: #000000;
+
+  background: var(--pixel-desktop-bg) !important;
+  background-image: none !important;
+  border: var(--pixel-desktop-bevel-width) solid !important;
+  border-color:
+    var(--pixel-desktop-light)
+    var(--pixel-desktop-dark)
+    var(--pixel-desktop-dark)
+    var(--pixel-desktop-light) !important;
+  box-shadow: none !important;
+  color: var(--pixel-desktop-text);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* The app canvas stays teal, matching the mobile Pixel Desk desktop. */
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface .app-shell-main {
+  background: #008080 !important;
+  background-image: none !important;
+}
+
+/* Sidebar and topbar use the same gray taskbar surface as mobile controls. */
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface :is(aside, .topbar) {
+  background: var(--pixel-desktop-bg) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/*
+ * EN: Use the real widget header instead of a second dark decorative frame.
+ * KO: 실제 위젯 제목줄만 남기고, 뒤에 겹치는 장식 프레임은 제거한다.
+ */
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface .glass-card {
+  background: var(--pixel-desktop-bg) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface .widget-frame__body {
+  background: var(--pixel-desktop-bg) !important;
+  background-image: none !important;
+  color: var(--pixel-desktop-text);
+}
+
+/* Desktop widget shell size, header spacing, title typography, and body inset
+   are intentionally absent here. foundation/layout-tokens.css + widget-frame/widget-size-and-spacing.css own
+   those shared measurements; Pixel owns only its color, border, shadow, and
+   square-window appearance. Pixel mobile content sizing stays in responsive/mobile-app-shell.css. */
+
+/* Shared inner panels: same light gray surface, no glossy gradients. */
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface :is(
+  .journal-summary-card,
+  .journal-section,
+  .journal-task-item,
+  .journal-score-inline,
+  .alert-item,
+  .alert-summary-card,
+  .today-focus-hero,
+  .today-focus-section,
+  .today-focus-task,
+  .today-focus-mini-item,
+  .today-focus-career-item,
+  .today-focus-memo,
+  .today-focus-alert,
+  .calendar-event-item,
+  .calendar-month-day-cell,
+  .career-card,
+  .career-list-item,
+  .career-summary-card,
+  .money-detail-card,
+  .money-transaction-row,
+  .memo-list-panel,
+  .memo-note-item,
+  .mood-row,
+  .study-task,
+  .timer-widget-main-card
+) {
+  background: var(--pixel-desktop-panel) !important;
+  background-image: none !important;
+  border: var(--pixel-desktop-flat-width) solid var(--pixel-desktop-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Buttons retain Win95 raised/inset states, but no longer use black outlines. */
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface :is(button, .glass-button, .money-pill, .calendar-view-button, .career-filter-pill) {
+  background: var(--pixel-desktop-bg) !important;
+  background-image: none !important;
+  color: var(--pixel-desktop-text) !important;
+  border: var(--pixel-desktop-bevel-width) solid !important;
+  border-color:
+    var(--pixel-desktop-light)
+    var(--pixel-desktop-dark)
+    var(--pixel-desktop-dark)
+    var(--pixel-desktop-light) !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface :is(
+  button:hover,
+  .glass-button:hover,
+  .money-pill:hover,
+  .calendar-view-button:hover,
+  .career-filter-pill:hover
+) {
+  background: var(--pixel-desktop-panel) !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface :is(
+  button:active,
+  .glass-button.is-active,
+  .calendar-view-button.is-active,
+  .money-pill.is-active,
+  .career-filter-pill.is-active
+) {
+  background: var(--pixel-desktop-title) !important;
+  color: var(--pixel-desktop-light) !important;
+  border-color:
+    var(--pixel-desktop-dark)
+    var(--pixel-desktop-light)
+    var(--pixel-desktop-light)
+    var(--pixel-desktop-dark) !important;
+}
+
+/* Inputs follow Pixel theme rules in this file's white inset field treatment. */
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+  textarea,
+  select
+) {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: var(--pixel-desktop-text) !important;
+  border: 0 !important;
+  box-shadow: var(--w95-shadow-input) !important;
+}
+
+/*
+ * Supplied asset: public/pixel-icons/*.png
+ *
+ * EN: Each transparent crop is rendered as a real image, so neighboring
+ * sprite cells can never leak into a workspace icon.
+ * KO: 아이콘을 개별 투명 PNG로 잘라 사용해 다른 셀 조각이 섞이지 않는다.
+ */
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface .pixel-tab-icon {
+  display: block !important;
+  flex: 0 0 28px !important;
+  width: 28px !important;
+  min-width: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  image-rendering: pixelated;
+}
+
+/* Main widget title icons reuse the supplied Windows 95 artwork. */
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface :is(
+  .today-focus-widget .widget-frame__icon,
+  .alert-center-widget .widget-frame__icon,
+  .calendar-widget-card .widget-frame__icon,
+  .career-widget .widget-frame__icon,
+  .daily-journal-widget .widget-frame__icon,
+  .memo-widget .widget-frame__icon,
+  .study-widget .widget-frame__icon,
+  .timer-widget .widget-frame__icon,
+  .money-widget .widget-frame__icon,
+  .habit-tracker-widget .widget-frame__icon,
+  .mood-widget .widget-frame__icon
+) {
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 26px 26px !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface :is(.today-focus-widget .widget-frame__icon) {
+  background-image: url("/pixel-icons/today.png") !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface .alert-center-widget .widget-frame__icon {
+  background-image: url("/pixel-icons/alerts.png") !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface .calendar-widget-card .widget-frame__icon {
+  background-image: url("/pixel-icons/calendar.png") !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface .career-widget .widget-frame__icon {
+  background-image: url("/pixel-icons/career.png") !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface :is(
+  .daily-journal-widget .widget-frame__icon,
+  .memo-widget .widget-frame__icon
+) {
+  background-image: url("/pixel-icons/diary.png") !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface .study-widget .widget-frame__icon {
+  background-image: url("/pixel-icons/study.png") !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface .timer-widget .widget-frame__icon {
+  background-image: url("/pixel-icons/timer.png") !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface .money-widget .widget-frame__icon {
+  background-image: url("/pixel-icons/money.png") !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface :is(
+  .habit-tracker-widget .widget-frame__icon
+) {
+  background-image: url("/pixel-icons/life.png") !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface .mood-widget .widget-frame__icon {
+  background-image: url("/pixel-icons/mood.png") !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .app-shell-surface :is(
+  .today-focus-widget,
+  .alert-center-widget,
+  .calendar-widget-card,
+  .career-widget,
+  .daily-journal-widget,
+  .memo-widget,
+  .study-widget,
+  .timer-widget,
+  .money-widget,
+  .habit-tracker-widget,
+  .mood-widget
+) .widget-frame__icon > svg {
+  display: none !important;
+}
+
+/* Final Windows 95 frame rule for desktop widget contents.
+ * Outer windows and real controls keep a 2px bevel; inset content rows keep
+ * one 1px outline. This removes legacy per-widget inset shadows and widths. */
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) .app-shell-surface :is(
+  .journal-summary-card,
+  .journal-section,
+  .journal-task-item,
+  .journal-score-inline,
+  .alert-item,
+  .alert-summary-card,
+  .today-focus-hero,
+  .today-focus-section,
+  .today-focus-task,
+  .today-focus-mini-item,
+  .today-focus-career-item,
+  .today-focus-memo,
+  .today-focus-alert,
+  .calendar-event-item,
+  .calendar-month-day-cell,
+  .career-card,
+  .career-list-item,
+  .career-summary-card,
+  .money-detail-card,
+  .money-transaction-row,
+  .memo-list-panel,
+  .memo-note-item,
+  .mood-row,
+  .study-task,
+  .timer-widget-main-card
+) {
+  border-width: var(--pixel-desktop-flat-width, 1px) !important;
+  border-style: solid !important;
+  border-color: var(--pixel-desktop-shadow) !important;
+  box-shadow: none !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) .app-shell-surface :is(button, .glass-button, [role="button"]):not(
+  [class*="row"], [class*="item"], [class*="card"], [class*="task"]
+) {
+  border: 0 !important;
+  box-shadow: var(--w95-shadow-raised) !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) .app-shell-surface :is(button, .glass-button, [role="button"]):is(
+  .is-active, [aria-pressed="true"], :active
+) {
+  box-shadow: var(--w95-shadow-pressed) !important;
+}
+
+/* ============================================================================
+ * PIXEL THEME SECTION: Shared Pixel widget headers
+ * Kept in this file so the single Pixel theme has one stylesheet entry point.
+ * ============================================================================ */
+
+/* Pixel title text inherits the shared title-bar color. Keep this selector for
+   aliases in older saved dashboards; the shared surface is in
+   src/styles/themes/app/widget-header.css. */
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) :is(
+  .widget-frame__header,
+  .glass-card-header,
+  .widget-card-header
+) :is(
+  .widget-frame__title,
+  .widget-frame__subtitle,
+  .widget-frame__title-group,
+  .widget-frame__copy,
+  .widget-frame__icon,
+  .widget-frame__actions,
+  h3,
+  p
+) {
+  color: var(--w95-light, var(--pixel-desktop-light, #fff)) !important;
+}
+
+/* ============================================================================
+ * PIXEL THEME SECTION: Mobile Pixel layout and controls
+ * Kept in this file so the single Pixel theme has one stylesheet entry point.
+ * ============================================================================ */
+
+/* ============================================================================
+ * GLASSDAY — MOBILE PIXEL DESK / WINDOWS 95
+ * 파일: src/styles/Pixel theme rules in this file
+ * ============================================================================
+ *
+ * [목적]
+ * Pixel Desk 모바일 위젯의 제목줄, 아이콘, 색상, 테두리를 통일한다.
+ * 다른 테마나 PC 화면에는 영향을 주지 않는다.
+ *
+ * [실제 파일 연결]
+ *
+ * src/styles/index.css
+ *   └─ Pixel theme rules in this file (현재 파일, 마지막 import)
+ *
+ * src/components/mobile/MobileDashboard.tsx
+ *   └─ WidgetSlot.tsx → shared widgetHostContext host
+ *       └─ .widget-instance-root → existing CalendarWidget/CareerWidget
+ *           └─ GlassCard.tsx → .glass-card
+ *
+ * [일반 위젯]
+ * GlassCard.tsx는 Today, Alert, Journal, Timer, Memo, Money 등에서 공유.
+ * 실제 제목줄: .widget-frame__header
+ * 실제 본문:   .widget-frame__body
+ *
+ * [기존 오류의 원인]
+ * 이전 CSS는 .mobile-widget-slot > .glass-card를 선택했다.
+ * 실제 DOM에는 중간에 .widget-instance-root가 있으므로 불일치했다.
+ * 그 결과 기존 pixel-desk.css의 가짜 제목줄이 그대로 표시됐다.
+ *
+ * [수정 원칙]
+ * - React/JSX 요소 추가 없음
+ * - 기존 데이터 및 이벤트 핸들러 변경 없음
+ * - Windows 95 스타일 토큰 하나로 통일
+ * - 위젯별 예외는 꼭 필요한 곳에만 작성
+ * ============================================================================ */
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+) .mobile-layout {
+
+  /* =========================================================
+   * 1. 공통 디자인 토큰
+   *
+   * Figma 디자인 시스템에서도 같은 이름 사용 가능.
+   * ========================================================= */
+
+  --w95-bg: #c0c0c0;
+  --w95-panel: #c0c0c0;
+  --w95-title: #000080;
+  --w95-light: #ffffff;
+  --gd-widget-header-bg: var(--w95-title);
+  --gd-widget-header-color: var(--w95-light);
+  --w95-shadow: #808080;
+  --w95-dark: #000000;
+  --w95-text: #000000;
+  /* Every Pixel frame uses one measurable stroke vocabulary. */
+  --w95-bevel-width: 2px;
+  --w95-flat-width: 1px;
+  /* The shared mobile frame runs later in index.css; zero radius tokens keep
+   * its geometry rule aligned with this theme instead of reintroducing pills. */
+
+  background: #008080;
+  color: var(--w95-text);
+
+  /* =========================================================
+   * 3. 모든 위젯의 바깥 창
+   *
+   * 기본 위젯은 중간에 widget-instance-root가 있으므로
+   * 직접 자식(>) 대신 하위 선택자를 사용한다.
+   *
+   * Calendar/Career도 다른 위젯과 같은 인스턴스 및 GlassCard를 사용한다.
+   * ========================================================= */
+
+  & :is(.mobile-widget-slot .glass-card) {
+    min-width: 0;
+
+    background: var(--w95-bg) !important;
+    background-image: none !important;
+
+    border: var(--w95-bevel-width) solid !important;
+    border-color:
+      var(--w95-light)
+      var(--w95-dark)
+      var(--w95-dark)
+      var(--w95-light) !important;
+
+    /* The light/dark border edges already form the Win95 raised bevel.
+     * Adding inset shadows here draws a second frame around every widget. */
+    box-shadow: none !important;
+
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* =========================================================
+   * 4. GlassCard 가짜 제목줄 제거
+   *
+   * 파일: src/styles/themes/pixel-desk.css
+   *
+   * ::before → 남색 장식용 줄
+   * ::after  → 클릭할 수 없는 _ □ × 모양
+   *
+   * 실제 헤더가 있으므로 두 가짜 요소는 모바일에서 제거.
+   * ========================================================= */
+
+  /* =========================================================
+   * 5. Shared GlassCard frame
+   *
+   * 모든 위젯이 같은 GlassCard 제목줄과 본문 틀을 사용한다.
+   * 모바일 CSS는 가용 폭에 맞춰 내부 레이아웃만 조정한다.
+   * ========================================================= */
+
+  /* themes/app/widget-header.css supplies the common title surface; this file only
+   * provides Pixel's navy and white theme tokens. */
+
+  /* Shared responsive/mobile-app-shell.css shared geometry section owns title alignment and icon dimensions.
+   * Pixel uses the exact same 26px artwork and no SVG glyph as laptop. */
+
+  & :is(.widget-frame__icon) {
+    border: 0 !important;
+    background: transparent !important;
+
+    color: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  /* Laptop Pixel headers use the bundled Win95 artwork at 26px. Use that same
+     asset in every mobile widget title, including standalone cards. */
+  & :is(
+    .today-focus-widget,
+    .alert-center-widget,
+    .calendar-widget-card,
+    .career-widget,
+    .daily-journal-widget,
+    .memo-widget,
+    .study-widget,
+    .timer-widget,
+    .money-widget,
+    .habit-tracker-widget,
+    .mood-widget
+  ) .widget-frame__icon {
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 26px 26px !important;
+  }
+
+  & :is(.today-focus-widget) .widget-frame__icon {
+    background-image: url("/pixel-icons/today.png") !important;
+  }
+  & .alert-center-widget .widget-frame__icon {
+    background-image: url("/pixel-icons/alerts.png") !important;
+  }
+  & :is(.calendar-widget-card) .widget-frame__icon {
+    background-image: url("/pixel-icons/calendar.png") !important;
+  }
+  & :is(.career-widget) .widget-frame__icon {
+    background-image: url("/pixel-icons/career.png") !important;
+  }
+  & :is(.daily-journal-widget, .memo-widget) .widget-frame__icon {
+    background-image: url("/pixel-icons/diary.png") !important;
+  }
+  & .study-widget .widget-frame__icon {
+    background-image: url("/pixel-icons/study.png") !important;
+  }
+  & .timer-widget .widget-frame__icon {
+    background-image: url("/pixel-icons/timer.png") !important;
+  }
+  & .money-widget .widget-frame__icon {
+    background-image: url("/pixel-icons/money.png") !important;
+  }
+  & .habit-tracker-widget .widget-frame__icon {
+    background-image: url("/pixel-icons/life.png") !important;
+  }
+  & .mood-widget .widget-frame__icon {
+    background-image: url("/pixel-icons/mood.png") !important;
+  }
+  & :is(
+    .today-focus-widget,
+    .alert-center-widget,
+    .calendar-widget-card,
+    .career-widget,
+    .daily-journal-widget,
+    .memo-widget,
+    .study-widget,
+    .timer-widget,
+    .money-widget,
+    .habit-tracker-widget,
+    .mood-widget
+  ) .widget-frame__icon > svg {
+    display: none !important;
+  }
+
+  /* 모든 제목 글씨 12px, 흰색 */
+
+  & :is(.widget-frame__title) {
+    color: #ffffff !important;
+  }
+
+  /* 좁은 휴대폰에서 제목이 두 줄로 내려가지 않도록 한다. */
+
+  & .widget-frame__title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* =========================================================
+   * 8. 제목줄 오른쪽 버튼
+   *
+   * Alert 새로고침, Timer 확대, Memo 편집,
+   * Study/Calendar/Career 전체 보기.
+   *
+   * 기존 버튼의 onClick 기능은 유지한다.
+   * ========================================================= */
+
+  & :is(.widget-frame__actions button) {
+    border: var(--w95-bevel-width) solid !important;
+    border-color:
+      var(--w95-light)
+      var(--w95-dark)
+      var(--w95-dark)
+      var(--w95-light) !important;
+
+    background: var(--w95-bg) !important;
+    color: var(--w95-text) !important;
+
+    box-shadow: none !important;
+  }
+
+  /* =========================================================
+   * 9. 위젯 본문 배경
+   *
+   * .widget-frame__body는 GlassCard의 두 번째 행이다.
+   * Pixel 테마에서 지정한 beige 배경 대신 회색을 사용한다.
+   * ========================================================= */
+
+  & .mobile-widget-slot .glass-card > .widget-frame__body {
+    background: var(--w95-bg) !important;
+  }
+
+  /* =========================================================
+   * 10. Calendar / Study / Career 내부 패널
+   *
+   * Calendar → 선택 날짜 요약
+   * Study    → 공부 시간 / 완료한 할 일
+   * Career   → 지원 현황 / 다음 일정
+   *
+   * 기능 데이터와 의미 있는 상태 색상은 유지한다.
+   * ========================================================= */
+
+  /* Career rows retain their content color; the shared inner-panel rule below
+     owns their border and corners. */
+
+  /* =========================================================
+   * 11. Daily Journal 베이지 배경 제거
+   *
+   * 모바일 Pixel Journal surface는 이 파일에서 직접 통일한다.
+   * ========================================================= */
+
+  & .daily-journal-widget :is(
+    .journal-summary-card,
+    .journal-score-inline,
+    .journal-section,
+    .journal-task-item,
+    .journal-clip-item,
+    .journal-library-item,
+    .journal-empty-box
+  ) {
+    border: var(--w95-flat-width) solid var(--w95-shadow) !important;
+
+    background: var(--w95-panel) !important;
+    background-image: none !important;
+
+    box-shadow: none !important;
+  }
+
+  /* =========================================================
+   * 12. Alert Center 파스텔 배경 제거
+   *
+   * AlertCenterWidget.tsx → .alert-center-item
+   *
+   * 기존 tone별 그라데이션을 없애고
+   * 위험/경고/정보/성공은 왼쪽 강조선으로만 표현한다.
+   * ========================================================= */
+
+  & .alert-center-item {
+    border: var(--w95-flat-width) solid var(--w95-shadow) !important;
+    background-image: none !important;
+
+    box-shadow: none !important;
+  }
+
+  & .alert-center-item.tone-danger {
+    --w95-status-accent: #ad3030;
+  }
+
+  & .alert-center-item.tone-warning {
+    --w95-status-accent: #916700;
+  }
+
+  & .alert-center-item.tone-info {
+    --w95-status-accent: var(--w95-title);
+  }
+
+  & .alert-center-item.tone-success {
+    --w95-status-accent: #176b49;
+  }
+
+  & .alert-center-item {
+    border-left-width: var(--w95-flat-width) !important;
+    background:
+      linear-gradient(90deg, var(--w95-status-accent, var(--w95-panel)) 0 4px, var(--w95-panel) 4px) !important;
+  }
+
+  & :is(
+    .alert-center-icon,
+    .alert-center-title-row span
+  ) {
+    background: var(--w95-bg) !important;
+    box-shadow: none !important;
+  }
+
+  /* =========================================================
+   * 13. Timer 기본 배경 / 위젯 프레임
+   *
+   * 파일: TimerWidget.tsx
+   *       widgets/timer.css
+   *       responsive/mobile-app-shell.css Timer section
+   *
+   * Timer의 현재 베이지색은 기존 Pixel 테마에서 온다.
+   * 바깥 창과 원형 시계의 배경을 통일한다.
+   * ========================================================= */
+
+  & [data-widget-id="timer"] .timer-widget {
+    background: var(--w95-bg) !important;
+  }
+
+  /* =========================================================
+   * 15. 공통 입체 버튼
+   *
+   * 각 위젯의 버튼 기능은 변경하지 않는다.
+   * Pixel Desk에서만 외형을 Windows 95로 통일한다.
+   * ========================================================= */
+
+  & :is(
+    .money-pill,
+    .money-section-tab,
+    .timer-widget-mode-button,
+    .timer-widget-primary,
+    .timer-widget-secondary,
+    .journal-add-row button,
+    .journal-score-stepper button
+  ) {
+    border: var(--w95-bevel-width) solid !important;
+
+    border-color:
+      var(--w95-light)
+      var(--w95-dark)
+      var(--w95-dark)
+      var(--w95-light) !important;
+
+    background: var(--w95-bg) !important;
+    color: var(--w95-text) !important;
+
+    box-shadow: none !important;
+  }
+
+  /* 선택된 상태는 남색 음각 버튼 */
+
+  & :is(
+    .money-pill.is-active,
+    .money-section-tab.is-active,
+    .timer-widget-mode-button.is-active
+  ) {
+    border-color:
+      var(--w95-dark)
+      var(--w95-light)
+      var(--w95-light)
+      var(--w95-dark) !important;
+
+    background: var(--w95-title) !important;
+    color: #ffffff !important;
+  }
+
+  /* =========================================================
+   * 16. 모바일 상단 / 하단 메뉴
+   *
+   * src/components/layout/MobileLayout.tsx
+   * Windows 95의 회색 Taskbar 스타일.
+   * ========================================================= */
+
+  & .mobile-header {
+    background: var(--w95-bg) !important;
+
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  & .mobile-header-actions button {
+    border: var(--w95-bevel-width) solid !important;
+
+    border-color:
+      var(--w95-light)
+      var(--w95-dark)
+      var(--w95-dark)
+      var(--w95-light) !important;
+
+    background: var(--w95-bg) !important;
+    color: var(--w95-text) !important;
+  }
+
+  /* Match the original mobile dock: free icons on one shared taskbar. */
+  & .mobile-navigation {
+    border: 0 !important;
+    border-top: 1px solid rgb(255 255 255 / 0.36) !important;
+    background: rgb(223 211 239 / 0.68) !important;
+    box-shadow: 0 -10px 24px rgb(43 25 76 / 0.12) !important;
+    backdrop-filter: blur(18px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+  }
+
+  & :is(.mobile-navigation-item, .mobile-navigation-action) {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #4f4565 !important;
+  }
+
+  & .mobile-navigation-item[aria-current="page"] {
+    background: transparent !important;
+    color: #4f4565 !important;
+  }
+
+  & .mobile-navigation-action {
+    border: 0 !important;
+    background: transparent !important;
+    color: #df4f92 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  & .mobile-navigation-action svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  /* Picker glyphs and the resize grip are controls, not Windows buttons;
+   * keep their icon itself visible without drawing a frame around it. */
+  & :is(.mobile-tab-icon-choice, .mobile-widget-size-controls button) {
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--w95-text) !important;
+    box-shadow: none !important;
+  }
+
+  & .mobile-tab-icon-picker {
+    color: var(--w95-text) !important;
+    background: var(--w95-bg) !important;
+    border: var(--w95-bevel-width) solid !important;
+    border-color:
+      var(--w95-light)
+      var(--w95-dark)
+      var(--w95-dark)
+      var(--w95-light) !important;
+    box-shadow: var(--w95-shadow-raised) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  & .mobile-tab-icon-choice > img {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  /* Pixel PNGs have transparent margins. Render them larger than the 22px
+   * desktop tab slot so the glyph reads clearly in the phone taskbar. */
+  & .mobile-navigation-item > :is(svg, img, .workspace-theme-icon) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    flex: 0 0 36px !important;
+  }
+
+  /* Pressed bevel marks the current icon target without covering the icon. */
+  & .mobile-navigation-item[aria-pressed="true"] {
+    border: 0 !important;
+    background: rgb(255 255 255 / 0.34) !important;
+    color: #4f4565 !important;
+    outline: 2px solid #ffcf52 !important;
+    outline-offset: -4px !important;
+    box-shadow: var(--w95-shadow-pressed) !important;
+  }
+
+  & .mobile-navigation-item[aria-pressed="true"]::after {
+    background: #ffcf52 !important;
+  }
+
+  /* The selected icon scope is a pressed Win95 button, not just bold text. */
+  & .mobile-tab-icon-picker .workspace-icon-scope-control button[aria-pressed="true"] {
+    justify-content: center !important;
+    color: #ffffff !important;
+    background: var(--w95-title) !important;
+    border-color:
+      var(--w95-dark)
+      var(--w95-light)
+      var(--w95-light)
+      var(--w95-dark) !important;
+    box-shadow: var(--w95-shadow-pressed) !important;
+  }
+
+  /* Keep the label and check mark white even if a nested theme rule colors
+   * button contents independently from the selected button itself. */
+  & .mobile-tab-icon-picker .workspace-icon-scope-control button[aria-pressed="true"] > :is(span, svg) {
+    color: #ffffff !important;
+  }
+
+  & .mobile-navigation-item > .pixel-tab-icon {
+    display: block !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    image-rendering: pixelated !important;
+  }
+
+  /* The generic flat-row pass keeps 1px borders for most lists. Memo's note
+   * cards are raised Windows panels, so preserve the shared 2px bevel here. */
+  & .mobile-widget-slot .memo-widget .memo-note-item {
+    border: var(--w95-bevel-width) solid !important;
+    border-color:
+      var(--w95-light)
+      var(--w95-dark)
+      var(--w95-dark)
+      var(--w95-light) !important;
+    box-shadow: none !important;
+  }
+
+  /* =========================================================
+   * 17. 입력창
+   *
+   * Memo / Money / Journal / Study 등.
+   *
+   * 버튼과 달리 입력창은 흰색 Inset Border 사용.
+   * ========================================================= */
+
+  & .mobile-widget-slot :is(
+    input:not(.study10-estimate-input input):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+    textarea,
+    select
+  ) {
+
+    background: #ffffff !important;
+    border-color:
+      var(--w95-shadow)
+      var(--w95-light)
+      var(--w95-light)
+      var(--w95-shadow) !important;
+  }
+
+  /* Pixel Desk is intentionally rectangular: only corners change here.
+   * Shared spacing, typography, widths, and control sizes stay in the common layer.
+   * Pixel Desk에서는 모서리만 직각으로 만들고 공통 간격·글자·치수는 유지합니다. */
+
+  /* =========================================================
+   * 18. Windows 95 border grammar
+   *
+   * Window / actionable button = one 2px raised bevel.
+   * Inset information surfaces = one 1px flat outline.
+   * Form fields = one 2px recessed border.
+   * This final pass removes old per-widget inset shadows that doubled frames.
+   * ========================================================= */
+
+  & .mobile-widget-slot :is(button, [role="button"], .glass-button):not(.mobile-career-row__main) {
+    border: 0 !important;
+    box-shadow: var(--w95-shadow-raised) !important;
+  }
+
+  & .mobile-widget-slot :is(.study10-summary-card, .study10-timer, .study10-panel, .study10-task-row, .study10-slot, .study10-empty, .journal-summary-card, .journal-score-inline, .journal-section, .journal-task-item, .journal-clip-item, .journal-library-item, .journal-empty-box, .memo-note-item, .alert-center-item, .money-detail-card, .today-focus-hero, .today-focus-section, .today-focus-task, .today-focus-mini-item, .today-focus-career-item, .today-focus-memo, .today-focus-alert) {
+    border: var(--w95-flat-width) solid var(--w95-shadow) !important;
+    box-shadow: none !important;
+  }
+
+  & .mobile-widget-slot :is(
+    input:not(.study10-estimate-input input):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+    textarea,
+    select
+  ) {
+    border: 0 !important;
+    box-shadow: var(--w95-shadow-input) !important;
+  }
+
+  & .mobile-widget-slot :is(button, [role="button"], .glass-button):not(.mobile-career-row__main):is(
+    .is-active, [aria-pressed="true"], :active
+  ) {
+    box-shadow: var(--w95-shadow-pressed) !important;
+  }
+}
+
+/* ============================================================================
+ * PIXEL THEME SECTION: 95CSS surfaces and controls
+ * Kept in this file so the single Pixel theme has one stylesheet entry point.
+ * ============================================================================ */
+
+/*
+ * Pixel Desk component surfaces, adapted from the 95CSS framework:
+ * https://yoshimannaert.github.io/95CSS/
+ *
+ * This is deliberately scoped to Pixel Desk. We reuse its gray palette and
+ * layered inset shadows without importing its global reset or global element
+ * selectors, which would affect every other Glassday theme.
+ *
+ * 95CSS shadow roles:
+ * - raised: normal buttons and windows
+ * - pressed: active buttons and selected controls
+ * - input: white, recessed form fields
+ */
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) {
+  --w95-face: #c0c0c0;
+  --w95-face-light: #c0c0c0;
+  --w95-white: #fff;
+  --w95-black: #000;
+  --w95-gray: #808080;
+  --w95-navy: #000080;
+  --w95-inner-face: #c0c0c0;
+  --w95-inner-line: #808080;
+  /* Pixel Desk has one radius rule: every widget surface is square. */
+  --gd-widget-header-bg: var(--w95-navy);
+  --gd-widget-header-color: var(--w95-white);
+
+  --w95-shadow-raised:
+    inset -2px -2px 0 var(--w95-black),
+    inset 2px 2px 0 var(--w95-white),
+    inset -4px -4px 0 var(--w95-gray),
+    inset 4px 4px 0 var(--w95-face-light);
+  --w95-shadow-pressed:
+    inset -2px -2px 0 var(--w95-white),
+    inset 2px 2px 0 var(--w95-black),
+    inset -4px -4px 0 var(--w95-face-light),
+    inset 4px 4px 0 var(--w95-gray);
+  --w95-shadow-input:
+    inset -2px -2px 0 var(--w95-white),
+    inset 2px 2px 0 var(--w95-gray),
+    inset -4px -4px 0 var(--w95-face),
+    inset 4px 4px 0 var(--w95-black);
+  /* Win95 창 테두리: 바깥(면/검정) + 안쪽(흰/회색). inset 이라 크기 불변. */
+  --w95-shadow-window:
+    inset -1px -1px 0 var(--w95-black),
+    inset 1px 1px 0 var(--w95-face),
+    inset -2px -2px 0 var(--w95-gray),
+    inset 2px 2px 0 var(--w95-white);
+  /* 상태칸: 바깥 한 겹만 들어감. */
+  --w95-shadow-status:
+    inset -1px -1px 0 var(--w95-white),
+    inset 1px 1px 0 var(--w95-gray);
+  /* 그룹 박스/구분선: 바깥 들어감 + 안쪽 튀어나옴(홈). */
+  --w95-shadow-groove:
+    inset -1px -1px 0 var(--w95-white),
+    inset 1px 1px 0 var(--w95-gray),
+    inset -2px -2px 0 var(--w95-gray),
+    inset 2px 2px 0 var(--w95-white);
+  /* Shared raised edge on every blue widget title bar. */
+  --w95-shadow-titlebar:
+    inset 2px 2px 0 rgb(255 255 255 / 0.62),
+    inset -2px -2px 0 #000040;
+}
+
+/* The outer widget is the dialog/window surface; the real shared titlebar
+   remains owned by themes/app/widget-header.css. */
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.mobile-layout, .app-shell-surface) :is(
+  .mobile-widget-slot .glass-card,
+  .glass-card
+) {
+  background-color: var(--w95-face);
+  background-image: none;
+}
+
+/* One interior panel rule for every widget. Earlier theme files had separate
+   Journal, Study, Timer, Money, and Career surface treatments; this shared
+   95CSS gray panel removes those mismatched fills and stroke weights. */
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.mobile-layout, .app-shell-surface) :is(.today-focus-hero, .today-focus-section, .today-focus-task, .today-focus-mini-item, .today-focus-career-item, .today-focus-memo, .today-focus-alert, .alert-center-item, .alert-item, .alert-summary-card, .calendar-event-item, .calendar-month-day-cell, .career-summary-card, .career-card, .career-list-item, .journal-summary-card, .journal-score-inline, .journal-section, .journal-task-item, .journal-clip-item, .journal-library-item, .money-detail-card, .money-transaction-row, .memo-list-panel, .memo-note-item, .memo-workspace, .mood-row, .study10-summary-card, .study10-timer, .study10-panel, .study10-task-row, .study10-subject-total, .study10-empty, .timer-widget-main-card) {
+  border: 1px solid var(--w95-inner-line) !important;
+  background: var(--w95-inner-face) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Actual controls share the same raised face and pressed state. Today Focus's
+   pinned memo is a linked summary row, so it stays in the flat inner-panel
+   group above instead of looking like a separate raised button. */
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.mobile-layout, .app-shell-surface) :is(button:not(.mobile-career-row__main):not(.today-focus-memo), [role="button"]:not(.mobile-career-row__main):not(.today-focus-memo), .glass-button, .career-icon-button, .settings-theme-card) {
+  border: 0;
+  background-color: var(--w95-face);
+  box-shadow: var(--w95-shadow-raised);
+}
+
+/* Inline task text stays borderless inside its Windows-style row; treating it
+   like a separate inset field makes Pixel Desk's compact Korean text cramped. */
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) .mobile-layout .mobile-widget-slot :is(
+  .daily-journal-widget .journal-task-item > input,
+  .today-focus-task-input
+) {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.mobile-layout, .app-shell-surface) :is(button:not(.mobile-career-row__main), [role="button"]:not(.mobile-career-row__main), .glass-button, .career-icon-button, .settings-theme-card):is(:active, .is-active, [aria-pressed="true"], [aria-selected="true"]) {
+  box-shadow: var(--w95-shadow-pressed);
+}
+
+/* Text fields use the 95CSS recessed white surface. Widget panels themselves
+   keep the standard gray face; only actual editable controls are white. */
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.mobile-layout, .app-shell-surface) :is(
+  input:not(.study10-estimate-input input):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+  textarea, select, [contenteditable="true"]
+) {
+  border: 0;
+  background-color: var(--w95-white);
+  box-shadow: var(--w95-shadow-input);
+}
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.mobile-layout, .app-shell-surface) :is(.widget-frame__header) {
+  background: var(--w95-navy);
+  color: var(--w95-white);
+  border: 0;
+  box-shadow: var(--gd-widget-header-shadow) !important;
+}
+
+/* Header action keys have a gray face: arrows and their labels are black. */
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.mobile-layout, .app-shell-surface)
+  :is(.widget-frame__header)
+  button,
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.mobile-layout, .app-shell-surface)
+  :is(.widget-frame__header)
+  button svg {
+  color: var(--w95-black) !important;
+}
+
+/* Memo's writing area is the intentional exception to standard white fields:
+   it inherits the common gray window face and its own chosen font. */
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.mobile-layout, .app-shell-surface) .memo-editor {
+  background-color: var(--w95-face);
+  box-shadow: var(--w95-shadow-input);
+}
+
+/* Pixel Desk shape tokens are centralized in widget-frame/widget-corner-radius.css. */
+
+/* =========================================================
+   Pixel Desk final event color bridge
+   Calendar has several late responsive rules and the Pixel theme has hard
+   Win98 panel backgrounds. Keep event surfaces data-colored in every view.
+   / Month, Week, Day 모두 일정별 --event-color가 마지막에 보이도록 한다.
+========================================================= */
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+)
+  :is(
+    .calendar-event-item,
+    .calendar-week-event,
+    .calendar-week-range-bar,
+    .calendar-range-chip,
+    .calendar-month-single-chip
+  ) {
+  background:
+    color-mix(in srgb, var(--event-color, #fff3b0) 86%, #ffffff 14%) !important;
+  color: #111111 !important;
+  border-top: 1px solid #ffffff !important;
+  border-left: 1px solid #ffffff !important;
+  border-right: 1px solid #606060 !important;
+  border-bottom: 1px solid #606060 !important;
+  box-shadow:
+    inset 1px 1px 0 color-mix(in srgb, var(--event-color, #fff3b0) 28%, #ffffff 72%) !important;
+  filter: saturate(1.05) brightness(1.02) !important;
+}
+
+/* Pixel Desk: 일정 카드 색상이 "버튼 기본 회색"에 지지 않게 하기
+   ------------------------------------------------------------
+   대상: CalendarWidget.tsx의 Day 목록 카드(.calendar-event-item),
+         Week compact 카드(.calendar-week-compact-event),
+         MonthCalendar.tsx의 좁은 화면 agenda 카드(.calendar-month-agenda-item). 모두 <button>이고,
+         style="--event-color: ..."로 일정 색을 받는다.
+   문제: 이 파일의 ".app-shell-surface button" 계열 규칙(Windows 95 버튼 면 #d4d0c8)이
+         더 높은 우선순위로 덮어써서, 홈 화면(app shell 안)에서는 카드가 회색으로 나오고
+         전체 화면 보기(.calendar-full-view-layer, body로 portal되어 shell 밖)에서만
+         일정 색이 보였다.
+   해결: 바로 위 규칙과 같은 색 공식을 :not(#gd-calendar-event-guard)로 한 번 더 선언한다.
+         없는 id를 부정하는 선택자라 의미는 없고 "ID 1개"만큼 우선순위를 올려서,
+         파일 순서와 상관없이 버튼 기본 면 규칙을 이긴다. 모서리(radius 0)와
+         테두리 모양은 위 규칙을 그대로 따른다. */
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+)
+  :is(.calendar-event-item, .calendar-week-compact-event, .calendar-month-agenda-item):not(#gd-calendar-event-guard) {
+  background:
+    color-mix(in srgb, var(--event-color, #fff3b0) 86%, #ffffff 14%) !important;
+  background-color: color-mix(in srgb, var(--event-color, #fff3b0) 86%, #ffffff 14%) !important;
+  color: #111111 !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+)
+  .calendar-range-chip {
+  opacity: 0.72 !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+)
+  :is(.calendar-event-item:hover, .calendar-week-event:hover, .calendar-week-range-bar:hover, .calendar-month-single-chip:hover, .calendar-range-chip:hover) {
+  background:
+    color-mix(in srgb, var(--event-color, #fff3b0) 96%, #ffffff 4%) !important;
+  opacity: 0.96 !important;
+  filter: saturate(1.18) brightness(1.03) !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+)
+  :is(.calendar-event-item, .calendar-week-event, .calendar-week-range-bar, .calendar-month-single-chip)
+  :is(strong, span, .calendar-event-title, .calendar-event-time, .calendar-event-location) {
+  color: #111111 !important;
+}
+
+/* Pixel Desk small-web fallback
+   This applies only to the pre-MobileLayout web shell at 768-920px. The
+   dedicated mobile shell has its matching surface in responsive/mobile-app-shell.css. / 768~920px
+   구간의 Pixel 탭도 투명한 바가 아니라 실제 윈도우 패널처럼 보이게 한다. */
+@media (max-width: 920px) {
+  :is(
+    html[data-theme="pixel-desk"],
+    body[data-theme="pixel-desk"],
+    html.theme-pixel-desk,
+    body.theme-pixel-desk,
+    html.pixel-desk,
+    body.pixel-desk,
+    html.theme-pixel,
+    body.theme-pixel
+  ) .app-mode-stage .topbar,
+  :is(
+    html[data-theme="pixel-desk"],
+    body[data-theme="pixel-desk"],
+    html.theme-pixel-desk,
+    body.theme-pixel-desk,
+    html.pixel-desk,
+    body.pixel-desk,
+    html.theme-pixel,
+    body.theme-pixel
+  ) .app-mode-stage .topbar-inner {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  :is(
+    html[data-theme="pixel-desk"],
+    body[data-theme="pixel-desk"],
+    html.theme-pixel-desk,
+    body.theme-pixel-desk,
+    html.pixel-desk,
+    body.pixel-desk,
+    html.theme-pixel,
+    body.theme-pixel
+  ) .app-mode-stage .topbar-mobile-workspaces {
+    margin-inline: 0 !important;
+    padding: 4px 8px 5px !important;
+    background: #c0c0c0 !important;
+    border-top: 2px solid #fff !important;
+    border-bottom: 2px solid #000 !important;
+    box-shadow: inset 1px 1px 0 #c0c0c0, inset -1px -1px 0 #808080 !important;
+  }
+
+  :is(
+    html[data-theme="pixel-desk"],
+    body[data-theme="pixel-desk"],
+    html.theme-pixel-desk,
+    body.theme-pixel-desk,
+    html.pixel-desk,
+    body.pixel-desk,
+    html.theme-pixel,
+    body.theme-pixel
+  ) .app-mode-stage .topbar-mobile-workspaces .sidebar-tab-main {
+    height: 32px !important;
+    padding-inline: 6px !important;
+    font-size: 11px !important;
+  }
+
+  :is(
+    html[data-theme="pixel-desk"],
+    body[data-theme="pixel-desk"],
+    html.theme-pixel-desk,
+    body.theme-pixel-desk,
+    html.pixel-desk,
+    body.pixel-desk,
+    html.theme-pixel,
+    body.theme-pixel
+  ) .app-mode-stage .topbar-title h1 {
+    font-size: 15px !important;
+  }
+
+}
+
+/* Sidebar.tsx and Topbar.tsx: one Win95 frame per control. The broad button
+   skin above also catches the outer sidebar slot and both segmented children;
+   KO: 바깥 슬롯/안쪽 버튼의 이중 테두리와 둥근 모서리를 제거한다. */
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .sidebar-tab-item {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .sidebar-tab-main {
+  border-radius: 0 !important;
+  background: #c0c0c0 !important;
+}
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .sidebar-tab-item.is-active .sidebar-tab-main {
+  background: #000080 !important;
+  color: #ffffff !important;
+}
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .layout-mode-toggle {
+  border-radius: 0 !important;
+  gap: 0 !important;
+}
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .layout-mode-button {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .layout-mode-button.is-active {
+  background: #000080 !important;
+  color: #ffffff !important;
+}
+
+/* Calendar event form: keep the titlebar copy legible and preserve the
+   selected palette colors against Pixel's generic gray button skin. */
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .mobile-layout .calendar-floating-window .floating-window-title,
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .mobile-layout .calendar-floating-window .floating-window-subtitle {
+  color: #ffffff !important;
+  text-shadow: 1px 1px 0 #000000 !important;
+}
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .mobile-layout .calendar-floating-window .event-color-picker {
+  gap: var(--gd-sp-1) !important;
+  padding: var(--gd-sp-2) !important;
+}
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .mobile-layout .calendar-floating-window .event-color-chip {
+  background: var(--calendar-swatch-color) !important;
+  background-color: var(--calendar-swatch-color) !important;
+  border: 2px solid #000 !important;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #808080 !important;
+}
+
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk)
+  .mobile-layout .calendar-floating-window .event-color-chip.is-active {
+  outline: 2px solid #f04d93 !important;
+  outline-offset: 1px !important;
+}
+
+/* Diary's own color picker chips must keep their actual swatch colors instead
+   of inheriting Pixel's standard gray button face. */
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel)
+  .diary-workspace .diary-color-grid button,
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel)
+  .diary-workspace .diary-color-grid button:hover,
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel)
+  .diary-workspace .diary-color-grid button:active,
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel)
+  .diary-workspace .diary-color-grid button[aria-pressed="true"] {
+  background: var(--diary-picker-color, #c0c0c0) !important;
+  background-color: var(--diary-picker-color, #c0c0c0) !important;
+  background-image: none !important;
+}
+:is(html[data-theme="pixel-desk"], body[data-theme="pixel-desk"], html.theme-pixel-desk, body.theme-pixel-desk, html.pixel-desk, body.pixel-desk, html.theme-pixel, body.theme-pixel)
+  .diary-workspace .diary-color-grid button[aria-pressed="true"] {
+  outline: 2px solid #000000 !important;
+  outline-offset: -3px !important;
+}
+
+/* ============================================================
+   Pixel Desk: 선택된 보기 탭(Day / Week / Month) 구분
+   ============================================================
+   대상: CalendarWidget.tsx의 .calendar-view-toggle 안 버튼 3개.
+         현재 보기 버튼에 .is-active + aria-pressed="true"가 붙는다.
+   문제: 위쪽 규칙은 선택된 버튼에 "눌린 inset 그림자"만 주어서,
+         회색 면이 그대로인 채 1px 그림자 방향만 바뀌어 거의 구분되지 않았다.
+   해결: Windows 95의 "켜진 토글 버튼"처럼 흰색/회색 2px 체크무늬(dither) 면을
+         깔고, 눌린 그림자는 유지한다. 모서리는 Pixel Desk 규칙대로 0이다.
+   :not(#gd-view-toggle-guard)는 버튼 기본 면 규칙(!important 다수)을 이기기 위한
+   우선순위 보정용이며 실제 id와는 무관하다. */
+:is(
+  html[data-theme="pixel-desk"],
+  body[data-theme="pixel-desk"],
+  html.theme-pixel-desk,
+  body.theme-pixel-desk,
+  html.pixel-desk,
+  body.pixel-desk,
+  html.theme-pixel,
+  body.theme-pixel
+)
+  .calendar-view-toggle .calendar-view-button.is-active:not(#gd-view-toggle-guard) {
+  background:
+    repeating-conic-gradient(#ffffff 0 25%, #c0c0c0 0 50%) 0 0 / 2px 2px !important;
+  box-shadow:
+    inset 1px 1px 0 #000000,
+    inset 2px 2px 0 #808080,
+    inset -1px -1px 0 #ffffff !important;
+  color: #000000 !important;
+}
+
+
+/* ------------------------------------------------------------
+   Pixel Desk: 사용자가 고른 색(Diary 색 견본, Calendar 일정 색)을 회색 컨트롤 규칙보다 우선 — 색
+   (예전에는 widget-frame/widget-corner-radius.css 에 섞여 있었다. 모서리 값만 그 파일에 남겼다.)
+   ------------------------------------------------------------ */
+
+/* Pixel Desk keeps its raised gray controls, while user-picked colors remain
+   visible in diary tools and calendar event surfaces. This lives in the final
+   shared layer so generic Pixel control rules cannot flatten these colors. */
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer)
+  .diary-tools .diary-quick-colors button {
+  background: var(--diary-swatch-color) !important;
+  background-image: none !important;
+  border: 1px solid color-mix(in srgb, var(--diary-swatch-color) 68%, #000 32%) !important;
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.62), inset -1px -1px 0 rgb(0 0 0 / 0.28) !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer)
+  .diary-tools input.diary-quick-color-picker {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer)
+  .event-color-chip {
+  background: var(--calendar-swatch-color) !important;
+  background-image: none !important;
+  border: 2px solid #fff !important;
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.56), inset -1px -1px 0 rgb(0 0 0 / 0.22) !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer)
+  :is(.calendar-event-item, .calendar-week-event, .calendar-week-range-bar,
+      .calendar-range-chip, .calendar-month-single-chip) {
+  background: color-mix(in srgb, var(--event-color, #f5c56b) 82%, #fff 18%) !important;
+  background-image: none !important;
+  color: #111 !important;
+  filter: saturate(1.28) !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer)
+  .calendar-event-item {
+  border-left: 6px solid var(--event-color, #f5c56b) !important;
+}
+
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer)
+  :is(.calendar-week-event, .calendar-week-range-bar, .calendar-range-chip,
+      .calendar-month-single-chip) {
+  border: 1px solid color-mix(in srgb, var(--event-color, #f5c56b) 76%, #333 24%) !important;
+}
+
+/* Win95 선택 항목(테마 카드): 남색 바탕 위 흰 글자. 색만 칠하고 크기는 건드리지 않는다. */
+:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk) .settings-theme-card.is-active,
+:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk) .settings-theme-card.is-active :is(strong, small) {
+  color: #fff !important;
+}
+
+/* Win95 사용 불가: 회색 글자 + 오른쪽 아래 흰 그림자(새긴 글자). 색만 바꿈. */
+:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk) :is(button, input, select, textarea, [role="button"]):disabled,
+:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk) [aria-disabled="true"] {
+  color: #808080 !important;
+  text-shadow: 1px 1px 0 #fff !important;
+  opacity: 1 !important;
+}
+
+/* Win95 포커스: 점선 사각형. outline 은 레이아웃에 영향 없음. */
+:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk) :is(button, [role="button"], a, input, select, textarea, .settings-theme-card):focus-visible {
+  outline: 1px dotted #000 !important;
+  outline-offset: -4px !important;
+}

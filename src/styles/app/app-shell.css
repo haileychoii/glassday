@@ -1,0 +1,1489 @@
+
+/* ============================================================
+   GLASSDAY — APP LAYOUT
+   파일: src/styles/app/app-shell.css
+   ============================================================
+
+   [연결 컴포넌트]
+   - SettingsModal.tsx
+   - AppShell.tsx
+   - Sidebar.tsx
+   - Topbar.tsx
+   - WorkspaceTabsNav.tsx
+   - DashboardGrid.tsx
+
+   [담당 영역]
+   01. Settings Window
+   02. Settings Responsive Layout
+   03. Sidebar
+   04. Workspace Tabs
+   05. Tauri Window Controls
+   06. Tauri Application Layout
+
+   실제 Tauri 창의 배경 및 외곽 Radius는
+   desktop-window.css에서 관리한다.
+
+   ============================================================ */
+
+/* ============================================================
+   01. SETTINGS WINDOW
+
+   연결: src/components/settings/SettingsModal.tsx
+
+   Figma:
+   - Window Root
+   - Header
+   - Navigation Tabs
+   - Scroll Body
+   - Settings Card
+   ============================================================ */
+
+.settings-modal-window,
+.settings-window,
+.settings-panel {
+  width: min(860px, calc(100vw - 40px)) !important;
+  max-width: 860px !important;
+
+  height: min(760px, calc(100vh - 48px)) !important;
+  max-height: calc(100vh - 48px) !important;
+
+  display: grid !important;
+  grid-template-rows: auto auto minmax(0, 1fr) !important;
+  /*
+   * EN: Prevent the two auto rows (header and section tabs) from stretching
+   * into the free height of the fixed modal. Only the scroll body should own
+   * the remaining space.
+   * KO: 고정 높이 Settings 창에서 헤더와 탭 행이 남는 공간을 나눠 갖지
+   * 않도록 한다. 남은 높이는 설정 본문과 스크롤 영역에만 사용한다.
+   */
+  align-content: start !important;
+
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+/* Settings Header */
+
+.settings-modal-header,
+.settings-header,
+.settings-titlebar {
+  min-height: 64px !important;
+  height: auto !important;
+
+  padding: 16px 18px 10px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* 제목 및 아이콘 그룹 */
+
+.settings-modal-title-wrap {
+  min-width: 0 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+}
+
+/* Settings Navigation Tabs */
+
+.settings-section-tabs {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  padding: 8px 10px 5px;
+
+  overflow-x: auto;
+
+  border-bottom: 1px solid hsl(var(--border) / 0.72);
+  background: hsl(var(--background) / 0.3);
+
+  scrollbar-width: thin;
+}
+
+.settings-section-tab {
+  min-width: max-content;
+  min-height: 30px;
+
+  padding: 0 9px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  border: 1px solid transparent;
+
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+
+  flex: 1 0 auto;
+}
+
+.settings-section-tab svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+}
+
+.settings-section-tab:hover {
+  background: hsl(var(--muted) / 0.72);
+  color: hsl(var(--foreground));
+}
+
+.settings-section-tab.is-active {
+  border-color: hsl(var(--primary) / 0.28);
+  background: hsl(var(--primary) / 0.14);
+  color: hsl(var(--foreground));
+}
+
+.settings-section-tab:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 1px;
+}
+
+/* Settings Header Icon */
+
+.settings-modal-icon,
+.settings-icon {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  flex-shrink: 0 !important;
+
+  /* 설정창 제목 옆 톱니바퀴 상자. 모서리가 없어서 각진 사각형으로 보였다.
+     컨트롤 단계 반경(12px)을 쓴다 — Pixel Desk는 토큰이 0이라 각진 채로 남는다. */
+  border-radius: var(--gd-radius-control) !important;
+}
+
+/* Settings Header Text */
+
+.settings-modal-title-text,
+.settings-modal-title-wrap > div:last-child {
+  min-width: 0 !important;
+
+  display: grid !important;
+  gap: 4px !important;
+}
+
+.settings-modal-header h2,
+.settings-header h2,
+.settings-titlebar h2 {
+  margin: 0 !important;
+
+  font-size: 14px !important;
+  line-height: 1.1 !important;
+  font-weight: 850 !important;
+}
+
+.settings-modal-header p,
+.settings-header p,
+.settings-titlebar p {
+  margin: 0 !important;
+
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+}
+
+/* Settings Close Button */
+
+.settings-close-button,
+.settings-modal-header > button,
+.settings-header > button,
+.settings-titlebar > button {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+
+  padding: 0 !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  flex-shrink: 0 !important;
+  margin-left: auto !important;
+}
+
+/* Settings Scroll Body */
+
+.settings-modal-body,
+.settings-body,
+.settings-content {
+  min-height: 0 !important;
+
+  padding: 12px 16px 16px !important;
+
+  display: grid !important;
+  align-content: start !important;
+  gap: 12px !important;
+
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+
+  box-sizing: border-box !important;
+}
+
+/* Settings Inner Section */
+
+.settings-section,
+.settings-card {
+  width: 100% !important;
+  min-width: 0 !important;
+
+  padding: 14px !important;
+
+  display: grid !important;
+  gap: 12px !important;
+
+  box-sizing: border-box !important;
+}
+
+.settings-section-title,
+.settings-card-title {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+
+  margin: 0 !important;
+
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  font-weight: 850 !important;
+}
+
+/* ============================================================
+   SETTINGS — THEME CARDS
+
+   설정창의 테마 선택 카드 및 색상 미리보기
+   ============================================================ */
+
+.settings-theme-grid {
+  width: 100% !important;
+
+  display: grid !important;
+  grid-template-columns:
+    repeat(auto-fit, minmax(156px, 1fr)) !important;
+
+  gap: 10px !important;
+  align-items: stretch !important;
+}
+
+.settings-theme-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 112px !important;
+
+  padding: 10px !important;
+
+  display: grid !important;
+  /* 1행 = 미리보기 그림, 2행 = 테마 이름, 3행 = 설명.
+     예전에는 1행을 38px로 고정했는데, 미리보기 그림 높이는 app/settings-dialog.css
+     (.settings-theme-preview 68px)가 정해서 그림이 2행까지 내려와 테마 이름을 덮었다.
+     그림 높이를 그대로 따르도록 auto로 둔다. */
+  grid-template-rows: auto auto auto !important;
+
+  align-content: start !important;
+  gap: 6px !important;
+
+  text-align: left !important;
+
+  overflow: hidden !important;
+
+  box-sizing: border-box !important;
+}
+
+.settings-theme-preview {
+  width: 100% !important;
+  height: 38px !important;
+  min-height: 38px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+
+  padding: 0 8px !important;
+
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.settings-theme-preview > span {
+  display: block !important;
+
+  flex: 1 1 0 !important;
+
+  height: 18px !important;
+  min-width: 0 !important;
+
+}
+
+.settings-theme-card strong {
+  margin: 0 !important;
+
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  font-weight: 850 !important;
+}
+
+.settings-theme-card small {
+  margin: 0 !important;
+
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+  font-weight: 600 !important;
+}
+
+/* ============================================================
+   SETTINGS — AUTH / BACKUP / RESET
+
+   로그인, 데이터 백업, 복원, 초기화
+   ============================================================ */
+
+.settings-action-grid,
+.settings-backup-grid {
+  width: 100% !important;
+
+  display: grid !important;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(240px, 1fr)) !important;
+
+  gap: 14px !important;
+}
+
+.settings-auth-actions {
+  grid-template-columns:
+    repeat(5, minmax(0, 1fr)) !important;
+
+  gap: 10px !important;
+}
+
+.settings-reset-grid {
+  width: 100% !important;
+
+  display: grid !important;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(190px, 1fr)) !important;
+
+  gap: 12px !important;
+}
+
+.settings-action-card,
+.settings-backup-button,
+.settings-reset-button {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 62px !important;
+
+  padding: 12px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+
+  text-align: left !important;
+
+  box-sizing: border-box !important;
+}
+
+.settings-action-card > div,
+.settings-backup-button > div,
+.settings-reset-button > div {
+  min-width: 0 !important;
+
+  display: grid !important;
+  gap: 3px !important;
+}
+
+.settings-action-card strong,
+.settings-backup-button strong,
+.settings-reset-button strong {
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  font-weight: 850 !important;
+}
+
+.settings-action-card span,
+.settings-backup-button span,
+.settings-reset-button span {
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+}
+
+/* Cloud Sync */
+
+.settings-sync-box {
+  width: 100% !important;
+  min-width: 0 !important;
+
+  padding: 12px !important;
+
+  box-sizing: border-box !important;
+}
+
+.settings-status {
+  width: 100% !important;
+  min-width: 0 !important;
+
+  padding: 10px 12px !important;
+
+  font-size: 11px !important;
+  font-weight: 750 !important;
+}
+
+/* Pixel Desk / Retro의 직각 Settings Card */
+
+/* ============================================================
+   02. SETTINGS RESPONSIVE LAYOUT
+
+   모바일 및 작은 앱 창에서 Settings 크기를 조절한다.
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+  .settings-modal-window,
+  .settings-window,
+  .settings-panel {
+    width: calc(100vw - 24px) !important;
+    max-height: calc(100vh - 24px) !important;
+  }
+
+  .settings-modal-header,
+  .settings-header,
+  .settings-titlebar {
+    min-height: 78px !important;
+
+    padding: 14px 16px !important;
+  }
+
+  .settings-modal-body,
+  .settings-body,
+  .settings-content {
+    padding: 16px !important;
+    gap: 14px !important;
+  }
+
+  .settings-section-tabs {
+    padding-inline:
+      max(10px, env(safe-area-inset-left));
+
+    gap: 4px;
+  }
+
+  .settings-section-tab {
+    flex: 0 0 auto;
+
+    min-height: 36px;
+
+    padding-inline: 10px;
+  }
+
+  .settings-section,
+  .settings-card {
+    padding: 18px !important;
+  }
+
+  .settings-theme-grid,
+  .settings-auth-actions {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 520px) {
+
+  .settings-theme-grid,
+  .settings-action-grid,
+  .settings-backup-grid,
+  .settings-auth-actions,
+  .settings-reset-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ============================================================
+   03. SIDEBAR BASE LAYOUT
+
+   연결: src/components/layout/Sidebar.tsx
+
+   Figma:
+   - Sidebar Root
+   - Brand
+   - Workspace Navigation
+   - Workspace Tab
+   ============================================================ */
+
+aside {
+  --sidebar-width: clamp(198px, 17vw, 200px);
+
+  flex: 0 0 var(--sidebar-width);
+
+  width: var(--sidebar-width);
+  min-width: 180px;
+  max-width: 200px;
+
+  min-height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+}
+
+aside > div:first-child {
+  flex-shrink: 0;
+}
+
+aside nav,
+aside .sidebar-workspace-list {
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar-tab-main span,
+.sidebar-tab-main strong,
+.sidebar-tab-input {
+  min-width: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Sidebar Application Frame */
+
+.app-sidebar,
+.sidebar {
+  --sidebar-width: var(--gd-sidebar-width-expanded);
+
+  flex: 0 0 var(--sidebar-width);
+
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  max-width: var(--sidebar-width);
+
+  min-height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+}
+
+/* 접힌 Sidebar */
+
+.app-sidebar[data-collapsed="true"],
+.sidebar[data-collapsed="true"] {
+  --sidebar-width: var(--gd-sidebar-width-collapsed);
+
+  min-width: var(--sidebar-width);
+  max-width: var(--sidebar-width);
+}
+
+/* Sidebar Brand */
+
+.sidebar-brand {
+  height: var(--gd-sidebar-brand-height);
+  min-height: var(--gd-sidebar-brand-height);
+
+  padding: 0 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-shrink: 0;
+}
+
+.sidebar-brand-copy {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sidebar-collapse-button {
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+
+  padding: 0;
+
+  flex-shrink: 0;
+
+  display: inline-grid;
+  place-items: center;
+}
+
+.sidebar-brand-title {
+  font-size: 20px;
+  line-height: 1.1;
+  font-weight: 760;
+
+  letter-spacing: -0.035em;
+}
+
+.sidebar-brand-subtitle {
+  margin-top: 4px;
+
+  font-size: 12.5px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+/* Sidebar Scroll Body */
+
+.sidebar-body {
+  flex: 1 1 auto;
+
+  min-height: 0;
+
+  padding: var(--gd-sidebar-body-pad);
+
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Collapsed Sidebar */
+
+:is(.app-sidebar, .sidebar)[data-collapsed="true"]
+.sidebar-brand {
+  /* One child remains after the brand text is hidden, so space-between would
+     pin the collapse button to the left. Center it explicitly. */
+  padding-inline: 0;
+  justify-content: center;
+}
+
+:is(.app-sidebar, .sidebar)[data-collapsed="true"]
+.sidebar-collapse-button {
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  min-height: 30px;
+  margin: 0;
+  flex: 0 0 30px;
+}
+
+:is(.app-sidebar, .sidebar)[data-collapsed="true"]
+:is(
+  .sidebar-brand-copy,
+  .sidebar-section-title,
+  .sidebar-add-button
+) {
+  display: none;
+}
+
+:is(.app-sidebar, .sidebar)[data-collapsed="true"]
+.sidebar-body {
+  padding: 10px 6px 12px;
+}
+
+:is(.app-sidebar, .sidebar)[data-collapsed="true"]
+.sidebar-section-header {
+  justify-content: center;
+
+  padding: 0;
+  margin-bottom: 10px;
+}
+
+/* Workspace Section Header */
+
+.sidebar-section-header {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-bottom: 12px;
+  padding: 0 8px;
+}
+
+.sidebar-section-title {
+  min-width: 0;
+
+  font-size: 12.5px;
+  line-height: 1.2;
+  font-weight: 760;
+}
+
+.sidebar-add-button {
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+
+  padding: 0;
+
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   04. WORKSPACE NAVIGATION
+
+   연결:
+   - Sidebar.tsx
+   - WorkspaceTabsNav.tsx
+   - WorkspaceTabIcon.tsx
+   ============================================================ */
+
+.sidebar-workspace-list {
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--gd-sidebar-section-gap);
+
+  overflow: visible;
+}
+
+.sidebar-workspace-list-collapsed {
+  align-items: center;
+}
+
+/* Workspace Tab Frame */
+
+.sidebar-tab-item {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  flex: 0 0 auto;
+}
+
+.sidebar-tab-item.is-collapsed {
+  justify-content: center;
+}
+
+.sidebar-tab-main {
+  flex: 1 1 auto;
+
+  min-width: 0;
+  height: 42px;
+
+  padding: 0 12px;
+
+  display: flex;
+  align-items: center;
+  gap: var(--gd-sidebar-tab-icon-gap);
+
+  text-align: left;
+
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 720;
+
+  border: 1px solid transparent;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.sidebar-tab-item.is-collapsed .sidebar-tab-main {
+  width: min(100%, 40px);
+  height: 40px;
+
+  padding: 0;
+
+  justify-content: center;
+
+}
+
+/* Workspace Tab Icon */
+
+.sidebar-tab-icon {
+  width: 18px;
+  min-width: 18px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+.sidebar-tab-item.is-collapsed .sidebar-tab-icon {
+  width: 100%;
+  min-width: 0;
+}
+
+.sidebar-tab-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Mac Core 사이드바 단색 아이콘: macOS 사이드바 기호 크기(중간 크기 행 ≈ 18px). */
+.sidebar-tab-icon svg.workspace-theme-icon-mac-core {
+  width: 18px;
+  height: 18px;
+}
+
+.sidebar-tab-item.is-collapsed .sidebar-tab-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Collapsed navigation still needs a clear visual target. Keep the icon
+   centered in the 40px tab instead of inheriting the small expanded icon size.
+   Pixel PNGs use their fixed 28px transparent canvas; Lucide/emoji use 22px. */
+.sidebar-tab-item.is-collapsed .workspace-theme-icon {
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  min-height: 22px !important;
+  font-size: 18px !important;
+}
+
+.sidebar-tab-item.is-collapsed .workspace-theme-icon-pixel-desk,
+.sidebar-tab-item.is-collapsed .pixel-tab-icon {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+}
+
+/* Workspace Tab Label */
+
+.sidebar-tab-label,
+.sidebar-tab-main span:last-child {
+  min-width: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Theme-specific Workspace Icons */
+
+.workspace-theme-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 24px;
+
+  font-size: 16px;
+  line-height: 1;
+
+  background: transparent;
+  box-shadow: none;
+}
+
+/* User-selected tab artwork is a square image inside a fixed-size icon slot.
+   Preserve that canvas in narrow landscape navigation instead of letting a
+   flex row squeeze its width or stretch its height. */
+.workspace-theme-icon.workspace-custom-icon {
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  object-position: center;
+}
+
+.workspace-theme-icon-pastel,
+.workspace-theme-icon-glass-light {
+  color: hsl(var(--foreground) / 0.82);
+}
+
+.workspace-theme-icon-glass-dark {
+  color: hsl(0 0% 100% / 0.92);
+
+  filter:
+    drop-shadow(0 0 10px rgb(180 220 255 / 0.18));
+}
+
+.workspace-theme-icon-aurora {
+  color: hsl(0 0% 100% / 0.96);
+
+  filter:
+    drop-shadow(0 0 10px rgb(132 214 255 / 0.22))
+    drop-shadow(0 0 14px rgb(199 126 255 / 0.16));
+}
+
+/* Mac Core 이모지 아이콘(휴대폰 화면 등 span)만 28px 상자. 데스크톱 사이드바는
+   WorkspaceTabIcon.tsx 가 단색 svg 아이콘을 넣으므로 아래 svg 규칙(18px)을 따른다. */
+span.workspace-theme-icon-mac-core {
+  width: 28px;
+  height: 28px;
+
+  min-width: 28px;
+  min-height: 28px;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 20px;
+  line-height: 1;
+  text-align: center;
+  transform: none;
+}
+
+.workspace-theme-icon-pixel-desk {
+  width: 22px;
+  height: 22px;
+
+  color: #111111;
+
+  image-rendering: pixelated;
+}
+
+.workspace-theme-icon-retro {
+  width: 22px;
+  height: 22px;
+
+  font-size: 18px;
+
+  image-rendering: auto;
+}
+
+/* Active Workspace Tab */
+
+.sidebar-tab-item.is-active .sidebar-tab-main {
+  color: hsl(var(--foreground) / 0.96);
+
+  background:
+    linear-gradient(
+      135deg,
+      hsl(var(--primary) / 0.2),
+      hsl(var(--primary) / 0.1)
+    );
+
+  border-color: hsl(var(--primary) / 0.22);
+
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.3),
+    0 8px 20px hsl(var(--primary) / 0.14);
+}
+
+.sidebar-tab-item.is-active
+:is(
+  .sidebar-tab-icon,
+  .sidebar-tab-label,
+  .sidebar-tab-main span:last-child
+) {
+  color: inherit;
+}
+
+/* Workspace Rename Input */
+
+.sidebar-tab-input {
+  min-width: 0;
+  width: 100%;
+
+  background: transparent;
+
+  outline: none;
+  border: 0;
+
+  font-size: 14px;
+  font-weight: 720;
+}
+
+/* Workspace Delete Button */
+
+.sidebar-tab-delete {
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+
+  margin-right: 6px;
+  padding: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   WEB SIDEBAR RESPONSIVE
+
+   920px 이하 일반 웹에서는 가로 Workspace 메뉴를 사용한다.
+
+   Tauri의 Sidebar는 아래 Native Layout에서 별도로 유지한다.
+   ============================================================ */
+
+@media (max-width: 920px) {
+
+  aside {
+    flex: 0 0 auto;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+
+    min-height: auto;
+  }
+
+  aside nav,
+  aside .sidebar-workspace-list {
+    flex-direction: row;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .sidebar-tab-item {
+    width: auto;
+    min-width: 112px;
+  }
+
+  .app-sidebar,
+  .sidebar {
+    display: none;
+  }
+}
+
+/* ============================================================
+   05. TAURI — WINDOW CONTROLS
+
+   연결: src/components/layout/Topbar.tsx
+
+   별도의 Windows Titlebar를 만들지 않고
+   기존 Glassday Topbar를 활용한다.
+   ============================================================ */
+
+/* =========================================================
+   4. Topbar base layout
+   Shared structure lives here; theme look stays in theme CSS
+========================================================= */
+
+.topbar {
+  position: relative;
+  z-index: 50;
+  width: 100%;
+  min-height: var(--gd-topbar-min-height);
+  overflow: visible;
+}
+
+.topbar-inner {
+  width: 100%;
+  min-height: var(--gd-topbar-min-height);
+  padding: 0 var(--gd-topbar-pad-x);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--gd-topbar-gap);
+}
+
+.topbar-heading {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: nowrap;
+}
+
+.topbar-title {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.topbar-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.topbar-sparkle {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.topbar-title h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-actions {
+  margin-left: auto;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  visibility: visible;
+  opacity: 1;
+  position: relative;
+  z-index: 60;
+  overflow: visible;
+}
+
+.app-shell-main {
+  padding: var(--gd-main-pad-y) var(--gd-main-pad-x);
+}
+
+.topbar.is-tauri-topbar {
+  position: relative;
+}
+
+/* 실제 Windows 창을 이동하는 영역 */
+
+.tauri-topbar-drag-region {
+  flex: 1 1 auto;
+
+  align-self: stretch;
+
+  min-width: 32px;
+
+  user-select: none;
+  app-region: drag;
+
+  cursor: grab;
+}
+
+.tauri-topbar-drag-region:active {
+  cursor: grabbing;
+}
+
+/* Topbar 내부 요소의 불필요한 크기 증가 방지 */
+
+.is-tauri-topbar .topbar-actions {
+  flex: 0 0 auto;
+}
+
+.is-tauri-topbar .topbar-title {
+  flex: 0 1 auto;
+
+  min-width: 0;
+}
+
+/* ============================================================
+   06. TAURI — NATIVE APPLICATION LAYOUT
+
+   연결:
+   - AppShell.tsx
+   - DashboardGrid.tsx
+   - app/desktop-window.css
+   - app/layout-modes.css
+
+   구조:
+   .tauri-app-window
+     .app-shell-surface
+       .app-shell-columns
+         .app-sidebar
+         .app-shell-main-column
+           .topbar
+           .app-shell-main
+             DashboardGrid
+
+   실제 창의 가로 및 세로 크기에 맞춰 배치한다.
+
+   외곽 Radius와 Host의 position은
+   desktop-window.css에서 관리한다.
+   ============================================================ */
+
+/* 실제 Glassday App Surface */
+
+.tauri-app-window > .app-shell-surface {
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+
+  /* 개별 테마 스타일이 없을 때 사용하는 기본 Glass 재질 */
+
+  border: 1px solid hsl(0 0% 100% / 0.34);
+
+  background:
+    linear-gradient(
+      135deg,
+      hsl(0 0% 100% / 0.32),
+      hsl(225 42% 92% / 0.16)
+    );
+}
+
+/* KO: 네이티브 창 크기는 호스트가 정하므로 미리보기 높이를 강제하지 않는다.
+   EN: The native host owns window size; do not force the preview-frame height here. */
+
+.tauri-app-window > .app-shell-surface.is-laptop {
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Sidebar + Main Column */
+
+.tauri-app-window .app-shell-surface > .app-shell-columns {
+  display: flex;
+
+  flex-direction: row !important;
+
+  width: 100%;
+  height: 100% !important;
+
+  min-width: 0;
+  min-height: 0 !important;
+
+  gap: 0;
+}
+
+/* Tauri 환경에서는 모바일 반응형 CSS로
+   Sidebar가 사라지지 않도록 유지한다. */
+
+.tauri-app-window
+.app-shell-columns > :is(.app-sidebar, .sidebar) {
+  --sidebar-width: var(--gd-sidebar-width-expanded);
+
+  display: flex !important;
+  flex-direction: column !important;
+
+  flex: 0 0 var(--sidebar-width) !important;
+
+  width: var(--sidebar-width) !important;
+  min-width: var(--sidebar-width) !important;
+  max-width: var(--sidebar-width) !important;
+
+  height: 100%;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+/* Tauri Collapsed Sidebar */
+
+.tauri-app-window
+.app-shell-columns
+> :is(.app-sidebar, .sidebar)[data-collapsed="true"] {
+  --sidebar-width:
+    var(--gd-sidebar-width-collapsed) !important;
+}
+
+/* Tauri Workspace Navigation */
+
+.tauri-app-window
+:is(.app-sidebar, .sidebar)
+:is(nav, .sidebar-workspace-list) {
+  flex-direction: column !important;
+
+  min-width: 0;
+  min-height: 0;
+}
+
+.tauri-app-window
+:is(.app-sidebar, .sidebar)
+.sidebar-tab-item {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Main Column
+
+   Sidebar의 너비를 제외한 나머지 공간만 사용한다.
+   위젯이 창의 가로 경계를 넘어가지 않도록 한다.
+*/
+
+.tauri-app-window
+.app-shell-columns > .app-shell-main-column {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1 1 0 !important;
+
+  width: 0 !important;
+  height: 100%;
+
+  min-width: 0 !important;
+  min-height: 0 !important;
+
+  max-width: 100%;
+
+  overflow: hidden;
+}
+
+/* Dashboard Main Scroll Area
+
+   실제 위젯 크기는 DashboardGrid.tsx가 계산한다.
+   가로 스크롤은 제한하고 세로 스크롤은 허용한다.
+*/
+
+.tauri-app-window .app-shell-main {
+  flex: 1 1 0;
+
+  width: 100%;
+  max-width: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding:
+    var(--gd-main-pad-y)
+    var(--gd-main-pad-x);
+
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+
+  scrollbar-gutter: stable;
+
+  overscroll-behavior: contain;
+
+  box-sizing: border-box;
+}
+
+/* Dashboard 공통 여백 */
+
+.tauri-app-window .dashboard-tab-space {
+  width: 100%;
+  max-width: 100%;
+
+  min-width: 0;
+
+  padding:
+    var(--gd-shell-pad-top)
+    var(--gd-shell-pad-x)
+    var(--gd-shell-pad-bottom) !important;
+
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   TAURI — COMPACT TOPBAR
+   ============================================================ */
+
+.tauri-app-window .topbar {
+  flex-shrink: 0;
+
+  min-width: 0;
+}
+
+.tauri-app-window .topbar,
+.tauri-app-window .topbar-inner {
+  min-height: var(--gd-topbar-min-height, 48px) !important;
+}
+
+.tauri-app-window .topbar-inner {
+  display: flex !important;
+  flex-direction: row !important;
+
+  align-items: center;
+
+  min-width: 0;
+
+  padding: 0 12px !important;
+
+  gap: var(--gd-topbar-gap, 8px);
+}
+
+.tauri-app-window .topbar-title-row {
+  min-width: 0;
+}
+
+.tauri-app-window .topbar-title {
+  flex: 1 1 auto;
+
+  min-width: 0;
+
+  padding-top: 0 !important;
+}
+
+.tauri-app-window .topbar-title h1 {
+  max-width: 260px;
+
+  font-size: 16px !important;
+  line-height: 1.1;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tauri-app-window .topbar-title p {
+  display: none;
+}
+
+.tauri-app-window .topbar-actions {
+  flex-shrink: 0;
+
+  min-width: 0;
+
+  padding-top: 0 !important;
+}
+
+.tauri-app-window .topbar-action-button {
+  height: 28px !important;
+
+  padding-inline: 9px !important;
+}
+
+/* Tauri는 Sidebar를 사용하므로 모바일 Workspace Bar 숨김 */
+
+.tauri-app-window .topbar-mobile-workspaces {
+  display: none !important;
+}
+
+/* 실제 앱에는 웹 미리보기 Frame과
+   기존 가상 Window Control을 렌더링하지 않는다. */
+
+.tauri-app-window
+:is(
+  .laptop-preview-stage,
+  .laptop-preview-frame,
+  .laptop-preview-window,
+  .laptop-preview-chrome,
+  .tauri-drag-region
+) {
+  display: none !important;
+}
+
+/* Workspace 이름 편집 중 아이콘 선택 버튼 */
+.sidebar-tab-main > button.sidebar-tab-icon {
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}

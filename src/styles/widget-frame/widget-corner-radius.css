@@ -1,0 +1,509 @@
+/*
+ * Shared corner-radius system for the app shell and every widget.
+ *
+ * Figma mapping:
+ *   App frame       → --gd-radius-app
+ *   Widget frame    → --gd-radius-widget
+ *   Inset surfaces  → --gd-radius-card
+ *   Controls        → --gd-radius-control
+ *   Pills / circles → --gd-radius-pill / --gd-radius-circle
+ *
+ * This file is imported last by index.css. Theme files own color, border,
+ * shadow, and glass material only. Widget styles own content/layout only.
+ * Pixel Desk is the one shape exception and sets the same tokens to zero.
+ *
+ * KO: 이 파일에는 "모서리 둥글기(border-radius)" 만 둔다. 기본은 둥근 모서리이고,
+ * Pixel Desk 만 아래 토큰을 0 으로 바꿔 모든 모서리가 각진다.
+ *   --gd-radius-app 24 (앱 창·떠 있는 창) > widget 20 (위젯 카드) > card 16 (위젯 안 상자)
+ *   > control 12 (버튼·입력칸), pill 999 (칩·배지), circle 50% (점·체크)
+ * 상자 이름 끝(-card, -item, -row, __empty …)으로 모서리 단계를 정하므로, 새 위젯도
+ * 클래스 이름만 규칙대로 지으면 따로 radius 를 쓸 필요가 없다.
+ * 색·크기 규칙은 여기 두지 않는다 (예전에 섞여 있던 Career 상태 선택칸 배치, Pixel 색 규칙은
+ * widgets/career.css, themes/widgets/career.css, themes/pixel-desk.css 로 옮겼다).
+ */
+
+:root {
+  /* Keep the shape visible on phone screens: shell 24 → widget 20 → inset 16
+     → control 12. Pixel Desk overrides this ladder to remain square. */
+  --gd-radius-app: 24px;
+  --gd-radius-widget: 20px;
+  --gd-radius-card: 16px;
+  --gd-radius-control: 12px;
+  /* Compatibility aliases for existing non-widget controls and primitives. */
+  --gd-radius-panel: var(--gd-radius-card);
+  --gd-radius-inner: var(--gd-radius-card);
+  --gd-radius-button: var(--gd-radius-control);
+  --gd-radius-pill: 999px;
+  --gd-radius-circle: 50%;
+}
+
+/* Pixel Desk's geometry is intentionally square across the whole interface. */
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) {
+  --gd-radius-app: 0px;
+  --gd-radius-widget: 0px;
+  --gd-radius-card: 0px;
+  --gd-radius-control: 0px;
+  --gd-radius-panel: 0px;
+  --gd-radius-inner: 0px;
+  --gd-radius-pill: 0px;
+  --gd-radius-circle: 0px;
+}
+
+/* App/window surfaces use one shared outer frame radius. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(
+    .app-shell-surface, .glass-panel, .liquid-shell, .floating-window,
+    .career-floating-window,
+    .settings-window, .settings-modal-window
+  ) {
+  border-radius: var(--gd-radius-app);
+}
+
+/* Mac Core window traffic lights are painted with a titlebar pseudo-element.
+   Give that shared decorative shape the circle token here so it stays circular
+   across every floating-window implementation. */
+:is(html, body):is([data-theme="mac-core"], .theme-mac-core)
+  :is(.floating-window-titlebar, .career-floating-titlebar)::before {
+  border-radius: var(--gd-radius-circle) !important;
+}
+
+/* Every desktop and mobile widget frame gets the same outer radius. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.app-shell-surface, .mobile-layout) :is(
+    .dashboard-grid-item > .glass-card,
+    .widget-instance-root,
+    .dashboard-grid-item > .career-widget,
+    .dashboard-grid-item > .widget-instance-root > .glass-card,
+    .dashboard-grid-item > .widget-instance-root > .career-widget,
+    .dashboard-grid-item > .memo-widget,
+    .dashboard-grid-item > .daily-journal-widget,
+    .dashboard-grid-item > .timer-widget,
+    .mobile-widget-slot > .glass-card,
+    .mobile-widget-slot > .widget-instance-root > .glass-card
+  ) {
+  border-radius: var(--gd-radius-widget);
+}
+
+/* 위젯 제목줄: 테마가 제목줄에 배경을 칠하면(Mac Core·Retro·Pink Diary·모바일) 위쪽 두 모서리가
+   카드 모서리와 같아야 카드 밖으로 각진 모서리가 튀어나오지 않는다. 아래 두 모서리는 본문과
+   붙으므로 0. (예전에는 클래스 이름에 "-card"가 들어 있어 우연히 16px 이 붙었다.) */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.app-shell-surface, .mobile-layout) .widget-frame > .widget-frame__header {
+  border-radius: var(--gd-radius-widget) var(--gd-radius-widget) 0 0;
+}
+
+/* Diary 탭 전체 작업 공간(DiaryWorkspace.tsx)은 위젯 슬롯 밖에 있지만 위젯 카드와
+   같은 바깥 모서리를 쓴다. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .diary-workspace {
+  border-radius: var(--gd-radius-widget);
+}
+
+/* React Grid's selection outline and empty placement preview follow the same
+   outer widget radius while keeping their borders/backgrounds in grid CSS. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-tab-space, .app-shell-surface)
+  :is(.dashboard-grid-item.is-selected::after, .react-grid-placeholder) {
+  border-radius: var(--gd-radius-widget);
+}
+
+/* 위젯 틀 자신은 제외한다. 틀(section.glass-card.widget-frame)과 그 바로 위 감싸개
+     (.widget-instance-root, 클래스에 dashboard-grid-item 도 붙는다)는 이름에 "-card"·"-item" 이
+     들어 있어 이 "안쪽 상자 16px" 규칙에 걸렸고, !important 라서 위 "위젯 틀 20px" 규칙을 이겨
+     모든 테마의 위젯 모서리가 16px 이었다 (제목줄은 20px 이라 서로 어긋났다).
+   (:not 은 ")" 바로 뒤에 붙여야 한다. 사이에 공백이 있으면 '자손' 선택자로 바뀐다.)
+   Semantic inset surfaces use one step down from the widget frame. The class
+   families cover current and future widgets without per-widget radius rules. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(
+    .dashboard-grid-item,
+    .mobile-widget-slot,
+    .floating-window,
+    .career-floating-window,
+    .settings-modal-window,
+    .settings-panel,
+    .calendar-full-view-layer,
+    .money-full-view-layer
+  )
+  :is(
+    [class$="-panel"], [class*="-panel "], [class$="__panel"], [class*="__panel "],
+    [class$="-card"], [class*="-card "], [class$="__card"], [class*="__card "],
+    [class$="-section"], [class*="-section "], [class$="__section"], [class*="__section "],
+    [class$="-item"], [class*="-item "], [class$="__item"], [class*="__item "],
+    [class$="-row"], [class*="-row "], [class$="__row"], [class*="__row "],
+    [class$="-workspace"], [class*="-workspace "],
+    [class$="__workspace"], [class*="__workspace "], [class$="-timeline"], [class*="-timeline "],
+    [class$="__timeline"], [class*="__timeline "], [class$="-board"], [class*="-board "],
+    [class$="__board"], [class*="__board "], [class$="-cell"], [class*="-cell "],
+    [class$="__cell"], [class*="__cell "], [class$="-preview"], [class*="-preview "],
+    [class$="__preview"], [class*="__preview "], [class$="-editor"], [class*="-editor "],
+    [class$="__editor"], [class*="__editor "], [class$="-bar"], [class*="-bar "],
+    [class$="__bar"], [class*="__bar "], [class$="-hero"], [class*="-hero "],
+    [class$="__hero"], [class*="__hero "], [class$="-all-day"], [class*="-all-day "],
+    [class$="__all-day"], [class*="__all-day "], [class$="-summary"], [class*="-summary "],
+    [class$="__summary"], [class*="__summary "], [class$="-day-column"], [class*="-day-column "],
+    [class$="__day-column"], [class*="__day-column "], [class$="-event"], [class*="-event "],
+    [class$="__event"], [class*="__event "], [class$="-block"], [class*="-block "],
+    [class$="__block"], [class*="__block "], [class$="-task"], [class*="-task "],
+    [class$="__task"], [class*="__task "], [class$="-note"], [class*="-note "],
+    [class$="__note"], [class*="__note "], [class$="-list"], [class*="-list "],
+    [class$="__list"], [class*="__list "], [class$="-group"], [class*="-group "],
+    [class$="__group"], [class*="__group "], [class$="-box"], [class*="-box "],
+    [class$="__box"], [class*="__box "], [class$="-empty"], [class*="-empty "],
+    [class$="__empty"], [class*="__empty "], [class$="-toolbar"], [class*="-toolbar "],
+    [class$="__toolbar"], [class*="__toolbar "], [class$="-tools"], [class*="-tools "],
+    [class$="__tools"], [class*="__tools "], [class$="-inline"], [class*="-inline "], [class$="-head"], [class*="-head "],
+    [class$="__inline"], [class*="__inline "]
+  ):not(.widget-frame, .widget-instance-root) {
+  border-radius: var(--gd-radius-card) !important;
+}
+
+/* 작은 색 표시: 글자 대신 "색"으로 정보를 주는 작은 요소.
+   예전에는 이 이름들이 어느 반지름 단계에도 속하지 않아 radius 0(각진 사각)으로 남았다.
+   - 점·표시·진행 막대(-dot, -mark, -progress): pill(양 끝 완전히 둥금).
+     정사각형 점은 원이 되고, 가로 진행 막대는 양 끝이 둥근 캡슐이 된다.
+   - 세로 색 막대(-color: .memo-note-color-dot 처럼 이름은 dot이어도 9×34px 막대인 것 포함,
+     .today-focus-color): pill로 두면 가는 타원(캡슐)처럼 보여서, 모서리만 살짝 둥근
+     사각형(4px)으로 둔다. min(4px, control 반경)이라 Pixel Desk(control=0)는 각진 채 유지.
+   - span/div/i 에만 적용한다(버튼·입력칸은 아래 컨트롤 규칙 12px 이 맡는다). */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window, .diary-workspace)
+  :is(
+    [class$="-dot"], [class*="-dot "],
+    [class$="-mark"], [class*="-mark "], [class$="-progress"], [class*="-progress "]
+  ):is(span, div, i) {
+  border-radius: var(--gd-radius-pill);
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window, .diary-workspace)
+  :is([class$="-color"], [class*="-color "], .memo-note-color-dot):is(span, div, i) {
+  border-radius: min(4px, var(--gd-radius-control));
+}
+
+/* Controls inside any widget share one radius, including Calendar's date
+   navigation, segmented view selector, Edit, and event editor fields. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(
+    .dashboard-grid-item,
+    .mobile-widget-slot,
+    .floating-window,
+    .career-floating-window,
+    .settings-modal-window,
+    .settings-panel,
+    .calendar-full-view-layer,
+    .money-full-view-layer
+  )
+  :is(button, input, textarea, select, [role="button"], .glass-button,
+    [class$="-input"], [class*="-input "], [class$="__input"], [class*="__input "],
+    [class$="-field"], [class*="-field "], [class$="__field"], [class*="__field "]) {
+  border-radius: var(--gd-radius-control);
+}
+
+/* Sidebar workspace tabs are controls too: rounded in every theme except
+   Pixel Desk, whose shared control token is zero. This also replaces the old
+   fixed 16px/14px values in app/app-shell.css for expanded and collapsed tabs. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.sidebar-tab-item, .sidebar-tab-main) {
+  border-radius: var(--gd-radius-control);
+}
+
+/* Preserve intentional silhouettes (chips and circular indicators) through
+   common shape tokens rather than individual widget declarations. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window, .career-floating-window, .settings-modal-window, .settings-panel, .calendar-full-view-layer)
+  :is(
+    [class$="-badge"], [class*="-badge "], [class$="__badge"], [class*="__badge "],
+    [class$="-chip"], [class*="-chip "], [class$="__chip"], [class*="__chip "],
+    [class$="-pill"], [class*="-pill "], [class$="__pill"], [class*="__pill "],
+    progress
+  ) {
+  border-radius: var(--gd-radius-pill) !important;
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window, .career-floating-window, .settings-modal-window, .settings-panel)
+  :is(
+    [class$="-avatar"], [class*="-avatar "], [class$="__avatar"], [class*="__avatar "],
+    [class$="-dot"], [class*="-dot "], [class$="__dot"], [class*="__dot "],
+    :is([class$="-check"], [class*="-check "], [class$="__check"], [class*="__check "]):not(button)
+  ) {
+  border-radius: var(--gd-radius-circle) !important;
+}
+
+/* Mood scores are wide controls, not circular dots. Keep their corners in
+   the control scale across desktop and mobile; Pixel's token remains 0px. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window)
+  .mood-widget .mood-dot {
+  border-radius: var(--gd-radius-control) !important;
+}
+
+/* The focus dial is a circular instrument inside the timer widget, not a card. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot)
+  .timer-widget-focus-stage {
+  border-radius: var(--gd-radius-circle);
+}
+
+/* Habit completion is a circular checkbox in rounded themes. Pixel Desk keeps
+   it square because its shared circle token is deliberately zero. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot)
+  .habit-tracker__check {
+  border-radius: var(--gd-radius-circle);
+}
+
+/* Mobile widget edit controls use the same control radius as widget buttons. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .mobile-widget-size-controls .mobile-widget-move-top {
+  border-radius: var(--gd-radius-control);
+}
+
+/* Shell actions sit outside widget slots and need their own shape contract.
+   Pixel Desk consumes the same tokens with zero radius. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .mobile-layout :is(.mobile-header-actions button, .mobile-navigation-action, .mobile-navigation-item) {
+  border-radius: var(--gd-radius-card) !important;
+}
+
+/* The primary Add action and Money's square header actions need a visibly
+   softer corner than ordinary controls. Pixel Desk resolves this token to 0. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.mobile-layout .mobile-navigation-action) {
+  border-radius: var(--gd-radius-app) !important;
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .calendar-full-view-layer)
+  :is(.today-focus-empty, .today-focus-alert) {
+  border-radius: var(--gd-radius-card) !important;
+}
+
+/* D-day tags are compact controls. Include desktop dashboard widgets as well
+   as mobile and calendar views so every theme applies the shared radius token. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .calendar-full-view-layer)
+  :is(.today-focus-dday, .career-dday-pill, .calendar-career-badge) {
+  border-radius: var(--gd-radius-control) !important;
+}
+
+/* Named surfaces without a generic -card/-panel suffix still belong to the
+   same shape system in both narrow laptop cards and the mobile layout. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window)
+  :is(.study10-timer, .study10-date-control, .alert-center-icon,
+    .today-focus-empty, .today-focus-alert) {
+  border-radius: var(--gd-radius-card) !important;
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window)
+  .alert-center-title-row > span {
+  border-radius: var(--gd-radius-pill) !important;
+}
+
+/* 이름 끝이 위 목록에 없는 실제 상자들 (모서리 감사에서 각진 채로 발견된 것):
+   - .today-focus-empty-memo  Today Focus "No pinned memo" 빈 상태 카드
+   - .journal-muted           Journal "No hashtags yet" 안내 칩
+   - input[type="range"]      Diary 확대/축소 슬라이더 막대 */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window, .diary-workspace)
+  .today-focus-empty-memo {
+  border-radius: var(--gd-radius-card) !important;
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window, .diary-workspace)
+  .journal-muted {
+  border-radius: var(--gd-radius-control) !important;
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  input[type="range"] {
+  border-radius: var(--gd-radius-pill);
+}
+
+/* Diary 탭 머리줄의 날짜 입력칸 같은 일반 입력칸. Diary 의 색 견본·체크박스·슬라이더는
+   각자 모양(원, 막대)이 있으므로 제외한다. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .diary-workspace :is(
+    input:not([type="range"]):not([type="color"]):not([type="checkbox"]):not([type="radio"]),
+    textarea, select
+  ) {
+  border-radius: var(--gd-radius-control);
+}
+
+/* Portal forms must use the same shape rules as forms inside dashboard slots. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.career-floating-window, .floating-window, .calendar-full-view-layer)
+  :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    textarea, select, button, .career-job-image-add) {
+  border-radius: var(--gd-radius-control) !important;
+}
+
+/* 캘린더 시간표 칸은 "컨트롤"이 아니라 격자다.
+   주간 보기의 날짜 머리칸(.calendar-week-day-header)과 날짜 열(.calendar-week-day-column)은
+   클릭할 수 있게 <button>으로 만들어져 있어서 바로 위 컨트롤 규칙(12px)을 받았고,
+   그래서 열 위아래가 카드처럼 둥글게 보였다. 격자 칸은 모서리 0.
+   일정 블록(시간 일정, 기간 막대, +N 막대)은 Apple 캘린더처럼 살짝만 둥글린다:
+   min(6px, control 반경) — Pixel Desk(control=0)는 각진 채 유지.
+   바로 위 "Portal forms" 규칙(모든 button 에 control 반경 !important)과 inset-card 규칙
+   (-header/-column 이름에 card 반경 !important)을 이겨야 해서 :not(#gd-cal-grid)로
+   우선순위를 올린다(ID 1개 보정, 실제 id와 무관).
+   짝 파일: src/components/widgets/calendar/WeekTimeline.tsx */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window, .calendar-full-view-layer)
+  :is(.calendar-week-day-header, .calendar-week-day-column):not(#gd-cal-grid) {
+  border-radius: 0 !important;
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .floating-window, .calendar-full-view-layer)
+  :is(.calendar-week-event, .calendar-week-range-bar, .calendar-week-more-bar):not(#gd-cal-grid) {
+  border-radius: min(6px, var(--gd-radius-control)) !important;
+}
+
+/* Settings surfaces use these shared roles instead of local/theme radii.
+   This keeps Pixel Desk square while the rounded themes retain the same
+   widget/control scale used elsewhere. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.settings-modal-window, .settings-window, .settings-panel)
+  :is(.settings-section-tabs, .settings-sync-box, .settings-status) {
+  border-radius: var(--gd-radius-card);
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .settings-modal-window .settings-theme-preview > span {
+  border-radius: var(--gd-radius-pill);
+}
+
+/* Timer mode/action buttons touch their clipped inner card edges in compact
+   layouts. Matching the card radius on all four corners prevents the first
+   and last buttons from appearing more rounded on just their outside edge. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  :is(.dashboard-grid-item, .mobile-widget-slot, .timer-floating-window)
+  :is(.timer-widget-mode-button, .timer-widget-primary, .timer-widget-secondary) {
+  border-radius: var(--gd-radius-card) !important;
+}
+.career-widget .career-list-meta > .career-status-control {
+  border-radius: var(--gd-radius-card) !important;
+}
+.career-widget .career-status-control > select.career-status-select {
+  border-radius: var(--gd-radius-card) !important;
+}
+.career-widget .career-list-meta > :is(.career-posting-link, span) {
+  border-radius: var(--gd-radius-card) !important;
+}
+
+/* Chart geometry must keep its own silhouette. The donut's center is a circle
+   inside the SVG ring, while store tracks and fills are rounded bars. */
+.money-widget .money-donut-center {
+  border-radius: 50% !important;
+}
+.money-widget :is(.money-store-track, .money-store-fill) {
+  border-radius: var(--gd-radius-control) !important;
+}
+
+/* Money also renders as a standalone mobile/full-view card. Scope its inner
+   shape contract to the widget itself so tabs, period controls, fields, chart
+   legends, and detail cards never fall through the dashboard-slot selectors.
+   Pixel Desk keeps square corners because its shared radius tokens are zero. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .money-widget :is(
+    [class$="-panel"], [class*="-panel "], [class$="__panel"], [class*="__panel "],
+    [class$="-card"], [class*="-card "], [class$="__card"], [class*="__card "],
+    [class$="-section"], [class*="-section "], [class$="__section"], [class*="__section "],
+    [class$="-item"], [class*="-item "], [class$="__item"], [class*="__item "],
+    [class$="-row"], [class*="-row "], [class$="__row"], [class*="__row "],
+    [class$="-list"], [class*="-list "], [class$="__list"], [class*="__list "],
+    .money-section-tabs, .money-period-control
+  ) {
+  border-radius: var(--gd-radius-card) !important;
+}
+
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .money-widget :is(button, input, textarea, select, [role="button"], .glass-button) {
+  border-radius: var(--gd-radius-control) !important;
+}
+
+/* The mobile Add Widget chooser uses the same outer/widget and inner/card
+   radii as the rest of the dashboard. Pixel Desk keeps its zero-radius shape. */
+body:has(.mobile-layout) .mobile-layout .mobile-widget-picker {
+  border-radius: var(--gd-radius-widget) !important;
+}
+
+body:has(.mobile-layout) .mobile-layout .mobile-widget-picker-option {
+  border-radius: var(--gd-radius-card) !important;
+}
+
+/* Study subject colors are narrow bars, not oval dots. Keep their four
+   corners lightly rounded; Pixel Desk's zero control radius stays square. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .study10-planner
+  :is(.study10-subject-dot, .study10-task-color) {
+  border-radius: min(2px, var(--gd-radius-control)) !important;
+}
+
+/* Diary workspace styles include literal 9px/50% radii for the default paper
+   theme. Pixel Desk stays square across widgets and all decorative shapes. */
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) .diary-workspace,
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) .diary-workspace *,
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) .diary-workspace *::before,
+:is(
+  html[data-theme="pixel-desk"], body[data-theme="pixel-desk"],
+  html.theme-pixel-desk, body.theme-pixel-desk,
+  html.pixel-desk, body.pixel-desk,
+  html.theme-pixel, body.theme-pixel
+) .diary-workspace *::after {
+  border-radius: 0 !important;
+}
+
+/* The mobile Add action is the single round floating control in the dock,
+   including Pixel Desk's otherwise square control system. */
+:is(html[data-theme], body[data-theme], html[class*="theme-"], body[class*="theme-"])
+  .mobile-layout .mobile-navigation-action {
+  border-radius: 50% !important;
+}
+
+/* Study 10-minute timeline slots / 스터디 10분 시간표 칸
+   EN: Small grid cells read as squares; the control radius (12px) made them pills.
+   KO: 작은 칸이라 컨트롤 반경(12px)이면 알약 모양이 된다 → 작은 반경으로 네모답게.
+   Pixel Desk stays 0 via min(). / 픽셀 데스크는 0 유지. */
+html body .study10-slot {
+  border-radius: min(6px, var(--gd-radius-control)) !important;
+}
+
+/* Study subject settings dialog / 스터디 과목 설정 창
+   EN: The dialog and its fields used to have no radius (square white box).
+   KO: 이 창과 입력칸에 모서리 값이 없어 네모난 흰 상자처럼 보였다. 단계 값을 그대로 쓴다.
+   (Pixel Desk 는 토큰이 0 이라 각진 채로 유지.) */
+html body .study10-subject-dialog:not(#gd-study-dialog) {
+  border-radius: var(--gd-radius-widget) !important;
+}
+
+html body .study10-subject-dialog:not(#gd-study-dialog)
+  :is(.study10-subject-total, .study10-subject-dialog-field input, .study10-subject-dialog-field textarea,
+      .study10-subject-color-field > div, .study10-subject-dialog-apply, .study10-subject-dialog-close) {
+  border-radius: var(--gd-radius-control) !important;
+}
