@@ -304,3 +304,92 @@
     min-height: 34px;
   }
 }
+
+/* ============================================================================
+ * [Figma] Money / Budget 탭 / Manage categories — 설정 앱 같은 목록으로 정리
+ * ============================================================================
+ * 대응: MoneyWidget.tsx 의 .money-category-manage-row ([색][이름][예산][삭제])
+ * 이전 문제: 줄마다 상자 4개(색 상자·이름 칸·예산 칸·삭제 버튼)가 떠 있어 무겁고 어색함.
+ * 바뀐 모습 (Unslop: 조용한 크롬, 얇은 구분선, 숫자 오른쪽 정렬):
+ *  - 줄 사이를 얇은 선으로 나눈 하나의 목록
+ *  - 색은 22px 동그라미, 이름·예산 칸은 평소엔 글자만 보이고 누르면 칸이 나타남
+ *  - 예산은 오른쪽 정렬 + 고정폭 숫자, 비어 있으면 흐린 "No budget"
+ *  - 삭제는 테두리 없는 흐린 휴지통 아이콘 (터치 영역 44px 유지)
+ * 모든 화면 폭에 적용 (폰만이 아니라 전체 화면 모드에도 자연스러움)
+ * ============================================================================ */
+.money-widget .money-category-manage-list {
+  gap: 0;
+}
+
+.money-widget .money-category-manage-row {
+  grid-template-columns: 22px minmax(0, 1fr) 96px 32px;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 4px;
+  border-bottom: 1px solid hsl(var(--foreground) / 0.08);
+}
+
+.money-widget .money-category-manage-row:last-child {
+  border-bottom: 0;
+}
+
+.money-widget .money-category-manage-row input[type="color"] {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.money-widget .money-category-manage-row input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.money-widget .money-category-manage-row input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 50%; }
+.money-widget .money-category-manage-row input[type="color"]::-moz-color-swatch { border: 0; border-radius: 50%; }
+
+.money-widget .money-category-manage-row input:not([type="color"]) {
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid transparent !important;
+  border-radius: 8px;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 15px;
+}
+
+.money-widget .money-category-manage-row input:not([type="color"]):focus {
+  border-color: hsl(var(--foreground) / 0.16) !important;
+  background: hsl(0 0% 100% / 0.4) !important;
+  outline: none;
+}
+
+.money-widget .money-category-manage-row input[type="number"] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
+}
+
+.money-widget .money-category-manage-row input[type="number"]::placeholder {
+  color: hsl(var(--foreground) / 0.32);
+}
+
+.money-widget .money-category-manage-row .money-icon-button {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: hsl(var(--foreground) / 0.4);
+}
+
+@media (max-width: 640px) and (orientation: portrait) {
+  .money-widget .money-category-manage-row {
+    grid-template-columns: 22px minmax(0, 1fr) 84px 32px;
+    gap: 8px;
+  }
+}
+
+/* 휴지통 아이콘은 목록 글자보다 작게 (16px) — 다른 위젯 목록의 삭제 아이콘과 같은 크기 */
+.money-widget .money-category-manage-row .money-icon-button svg {
+  width: 16px;
+  height: 16px;
+}

@@ -3347,7 +3347,7 @@ export const MoneyWidget = () => {
                         inputMode="numeric"
                         min={0}
                         value={category.budget || ""}
-                        placeholder="Budget"
+                        placeholder="No budget"
                         onChange={(event) =>
                           updateCategory(category.id, {
                             budget: Math.max(0, Number(event.target.value) || 0),
