@@ -4428,7 +4428,7 @@ body:has(.mobile-layout) .mobile-layout .calendar-event-list {
  * 문제: 버튼 4개(44px) + 제목이 카드 폭보다 넓어 오른쪽 버튼과 본문 편집기가 잘림.
  * 해결:
  *  - 헤더/본문을 카드 폭 안에 가두기 (min-width:0, max-width:100%)
- *  - 버튼 간격을 줄이고, 시각 크기는 38px, 터치 영역은 ::after 로 44px 유지
+ *  - 버튼 간격을 줄이고, 시각 크기는 34px, 앞쪽 문서 아이콘은 숨김, 터치 영역은 ::after 로 44px 유지
  *  - 제목/메모 개수는 말줄임
  * ============================================================================ */
 .mobile-layout .mobile-widget-slot[data-widget-id="memo"] :is(.widget-frame__header, .widget-frame__body) {
@@ -4452,12 +4452,17 @@ body:has(.mobile-layout) .mobile-layout .calendar-event-list {
   gap: 4px;
 }
 
+/* 버튼 크기는 widget-frame/widget-size-mobile.css 의 공용 변수로 정해지므로
+   Memo 칸에서만 변수 값을 34px 로 낮춘다 (터치 영역은 아래 ::after 로 보강) */
+.mobile-layout .mobile-widget-slot[data-widget-id="memo"] {
+  --mobile-widget-action-size: 34px;
+  --gd-mobile-widget-action-size: 34px;
+  --gd-widget-action-size: 34px;
+}
+
 .mobile-layout .mobile-widget-slot[data-widget-id="memo"] .memo-widget-header-action {
   position: relative;
-  width: 38px !important;
-  min-width: 38px !important;
-  height: 38px !important;
-  min-height: 38px !important;
+  width: 34px;
   padding: 0 !important;
   justify-content: center;
 }
@@ -4465,11 +4470,16 @@ body:has(.mobile-layout) .mobile-layout .calendar-event-list {
 .mobile-layout .mobile-widget-slot[data-widget-id="memo"] .memo-widget-header-action::after {
   content: "";
   position: absolute;
-  inset: -3px;
+  inset: -5px;
 }
 
 /* 본문 편집기는 카드 폭을 넘지 않는다 */
 .mobile-layout .mobile-widget-slot[data-widget-id="memo"] :is(.memo-app, .memo-workspace, .memo-editor) {
   max-width: 100%;
   box-sizing: border-box;
+}
+
+/* 좁은 폰에서 제목 "Memo" 가 잘리지 않도록 헤더 앞 아이콘을 숨긴다 */
+.mobile-layout .mobile-widget-slot[data-widget-id="memo"] .widget-frame__icon {
+  display: none;
 }
