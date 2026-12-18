@@ -1841,10 +1841,12 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
   max-width: none;
 
   margin: 0;
-  padding: 0;
+  /* 위·왼쪽 2px: 부모(.memo-app)의 overflow:hidden 에 첫 글자(새·P)가 잘리던 문제 */
+  padding: 2px 0 0 2px;
 
   font-size: var(--gd-widget-text-copy);
   line-height: 1.4;
+  letter-spacing: 0;
 }
 
 /* 메모 본문 미리보기 */
