@@ -754,8 +754,22 @@ html:not([data-theme="pixel-desk"]) .calendar-event-item::before {
 
 .calendar-week-compact-event {
   min-width: 0; width: 100%; padding: var(--gd-sp-2) var(--gd-sp-2);
+  padding-left: 22px; /* Day 카드와 같은 색 막대 자리 (막대 left 10px + 폭 4px + 8px) */
   display: grid; gap: var(--gd-sp-1); text-align: left;
   border-radius: var(--gd-radius-control);
+  position: relative;
+}
+
+/* Week 카드 색 막대: Day 카드(.calendar-event-item::before)와 같은 둥근 세로 막대.
+   색은 themes/widgets/calendar.css 가 --event-color 로 칠한다 (Pixel Desk 는 카드 전체 색). */
+html:not([data-theme="pixel-desk"]) .calendar-week-compact-event::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  bottom: 12px;
+  width: 4px;
+  border-radius: var(--gd-radius-pill);
 }
 
 .calendar-week-compact-event small { min-width: 0; font-size: var(--gd-widget-text-caption); }

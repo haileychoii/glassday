@@ -549,8 +549,12 @@ html:not([data-theme="pixel-desk"]) .calendar-event-item:not(#gd-calendar-stripe
 .calendar-week-compact-day.is-selected .calendar-week-compact-date { color: hsl(var(--primary)); }
 
 .calendar-week-compact-event {
+  /* 왼쪽 굵은 테두리 대신 Day 카드처럼 안쪽 둥근 막대(::before) 로 색을 표시 */
   background: var(--gd-inner-bg); border: 1px solid var(--gd-inner-border);
-  border-left: 4px solid var(--event-color, hsl(var(--primary)));
+}
+
+html:not([data-theme="pixel-desk"]) .calendar-week-compact-event::before {
+  background: var(--event-color, hsl(var(--primary)));
 }
 
 .calendar-week-compact-event small { color: hsl(var(--foreground) / var(--gd-label-secondary)); }
