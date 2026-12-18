@@ -993,48 +993,37 @@ const Sparkline = ({ values }: { values: number[] }) => {
   );
 };
 
-/* [Figma] Insight / Mini Donut — 타일용 작은 도넛 + 가운데 범례.
-   segments = [{label, value, color}] */
-const MiniDonut = ({
+/* [Figma] Insight / Proportion Bar — 타일용 "전체 중 비율" 막대 + 상위 3개 목록.
+   Handheld chart-type-selection: 6개 미만의 부분/전체는 도넛(각도)보다 막대(길이)가
+   한눈에 비교가 빠르다. 그래서 작은 타일에서는 도넛 대신 이 막대를 쓴다.
+     ┌██████████████▓▓▓▓▓░░┐   ← 한 줄 누적 막대 (조각 폭 = 비율)
+     ● Fixed       70%
+     ● Study       16%
+     ● Food         9%
+   segments = [{label, value, color}] (큰 순으로 정렬해서 넘긴다) */
+const ProportionBar = ({
   segments,
 }: {
   segments: Array<{ label: string; value: number; color: string }>;
 }) => {
   const total = segments.reduce((sum, item) => sum + item.value, 0);
-  const radius = 40;
-  const circumference = 2 * Math.PI * radius;
-  let offset = 0;
+  if (total <= 0) return <span className="money-proportion-empty">No spending yet</span>;
   return (
-    <div className="money-mini-donut">
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r={radius} fill="none" strokeWidth="9" className="money-donut-track" />
-        {total > 0 &&
-          segments.map((item) => {
-            const dash = (item.value / total) * circumference;
-            const circle = (
-              <circle
-                key={item.label}
-                cx="50"
-                cy="50"
-                r={radius}
-                fill="none"
-                stroke={item.color}
-                strokeWidth="9"
-                strokeLinecap="round"
-                strokeDasharray={`${Math.max(0, dash - 3)} ${circumference}`}
-                strokeDashoffset={-offset}
-                transform="rotate(-90 50 50)"
-              />
-            );
-            offset += dash;
-            return circle;
-          })}
-      </svg>
-      <ul className="money-mini-donut-legend">
-        {segments.slice(0, 4).map((item) => (
+    <div className="money-proportion">
+      <div className="money-proportion-bar" aria-hidden="true">
+        {segments.map((item) => (
+          <span
+            key={item.label}
+            style={{ width: `${(item.value / total) * 100}%`, background: item.color }}
+          />
+        ))}
+      </div>
+      <ul className="money-proportion-legend">
+        {segments.slice(0, 3).map((item) => (
           <li key={item.label}>
             <i style={{ background: item.color }} />
-            {item.label}
+            <span>{item.label}</span>
+            <b>{Math.round((item.value / total) * 100)}%</b>
           </li>
         ))}
       </ul>
@@ -2197,17 +2186,26 @@ export const MoneyWidget = () => {
                   onClick={() => setSection("spending")}
                 >
                   <span className="money-insight-title">
-                    <ReceiptText size={13} /> Trend
+                    <ReceiptText size={13} /> Spending trend
                   </span>
-                  <strong>
-                    {previousSpent > 0
-                      ? `${totalSpent >= previousSpent ? "+" : "-"}${Math.round(
-                          (Math.abs(totalSpent - previousSpent) / previousSpent) * 100
-                        )}%`
-                      : "—"}
-                  </strong>
+{/* KPI 카드 순서 (Handheld kpi-card-anatomy): 라벨 → 값 → 증감(방향 기호 + 비교 기간) → 추세선.
+                     지출은 "줄어드는 게 좋은" 값이라 ▼ = safe 초록, ▲ = over 빨강. */}
+                  <strong>{formatWonCompact(totalSpent)}</strong>
+                  {previousSpent > 0 ? (
+                    <span
+                      className={cn(
+                        "money-insight-delta",
+                        totalSpent > previousSpent ? "is-up" : "is-down"
+                      )}
+                    >
+                      {totalSpent > previousSpent ? "▲" : "▼"}{" "}
+                      {Math.round((Math.abs(totalSpent - previousSpent) / previousSpent) * 100)}% vs
+                      last period
+                    </span>
+                  ) : (
+                    <span className="money-insight-delta">No previous data</span>
+                  )}
                   <Sparkline values={dailySpending} />
-                  <em>vs previous period</em>
                 </button>
 
                 <button
@@ -2253,7 +2251,7 @@ export const MoneyWidget = () => {
                   <span className="money-insight-title">
                     <ShoppingBag size={13} /> Categories
                   </span>
-                  <MiniDonut
+                  <ProportionBar
                     segments={categoryBreakdown.map((item) => ({
                       label: item.label,
                       value: item.amount,
@@ -2266,11 +2264,11 @@ export const MoneyWidget = () => {
                   <span className="money-insight-title">
                     <ExternalLink size={13} /> Payment
                   </span>
-                  <MiniDonut
+                  <ProportionBar
                     segments={[
-                      { label: "Online", value: onlineSpent, color: "#f08fb4" },
-                      { label: "Offline", value: totalSpent - onlineSpent, color: "#c99be6" },
-                    ]}
+                      { label: "Online", value: onlineSpent, color: flowColors.fixed },
+                      { label: "Offline", value: totalSpent - onlineSpent, color: flowColors.variable },
+                    ].sort((x, y) => y.value - x.value)}
                   />
                 </div>
 

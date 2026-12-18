@@ -588,8 +588,10 @@ button.money-insight-tile {
 }
 
 /* 큰 값 (+6%, 135%, ₩22.3만) */
+/* Handheld hero-metric-emphasis: 화면에서 가장 큰 숫자는 요약 카드 금액 하나.
+   타일 값은 그 절반 정도(18px)로 낮춘다. */
 .money-insight-tile > strong {
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 900;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
@@ -640,91 +642,65 @@ button.money-insight-tile {
   line-height: 16px;
 }
 
-/* 미니 도넛: 링 안에 범례 */
-.money-mini-donut {
-  position: relative;
-  width: 100%;
-  max-width: 120px;
-  aspect-ratio: 1;
-  justify-self: center;
+/* [Figma] Insight / Proportion Bar — 한 줄 누적 막대 + 상위 3개 (도넛 대신, 길이로 비교) */
+.money-proportion {
+  display: grid;
+  gap: 8px;
 }
 
-.money-mini-donut svg {
-  width: 100%;
+.money-proportion-bar {
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  gap: 2px;
+}
+
+.money-proportion-bar > span {
+  min-width: 3px;
   height: 100%;
 }
 
-.money-mini-donut-legend {
-  position: absolute;
-  inset: 22%;
+.money-proportion-legend {
   margin: 0;
   padding: 0;
   list-style: none;
   display: grid;
-  align-content: center;
-  gap: 1px;
-  font-size: 9px;
-  font-weight: 750;
-}
-
-.money-mini-donut-legend li {
-  display: flex;
-  align-items: center;
   gap: 3px;
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.money-mini-donut-legend i {
-  flex: 0 0 5px;
-  height: 5px;
-  border-radius: 50%;
-}
-
-/* ------------------------------------------------------------
-   [Figma] Overview / Money Flow  (.money-flow-card / .money-sankey)
-   쓰는 곳: MoneyWidget.tsx → MoneyFlowSankey. Insight 그리드 아래 전체 폭 카드.
-   SVG 내부 좌표(viewBox 340×260)가 카드 폭에 맞춰 비율대로 늘어난다.
-   ------------------------------------------------------------ */
-.money-flow-card {
-  grid-column: 1 / -1;
-}
-
-.money-sankey {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.money-sankey-label {
-  font-size: 9px;
-  font-weight: 800;
-}
-
-.money-sankey-value {
-  font-size: 9px;
-  font-weight: 700;
-}
-
-.money-sankey-legend {
-  display: flex;
-  gap: 12px;
   font-size: 11px;
   font-weight: 750;
 }
 
-.money-sankey-legend span {
-  display: inline-flex;
+.money-proportion-legend li {
+  display: grid;
+  grid-template-columns: 6px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
 }
 
-.money-sankey-legend i {
-  width: 7px;
-  height: 7px;
+.money-proportion-legend i {
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
+}
+
+.money-proportion-legend span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 숫자 열: 오른쪽 정렬 + 고정폭 숫자 (Handheld numeric-column-alignment) */
+.money-proportion-legend b {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* 증감 줄: "▲ 12% vs last period" */
+.money-insight-delta {
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ============================================================

@@ -599,8 +599,30 @@ body.theme-glass-dark .money-insight-tile {
   color: var(--money-status-over-ink);
 }
 
-.money-mini-donut-legend {
+.money-proportion-bar {
+  background: hsl(var(--foreground) / 0.06);
+}
+
+.money-proportion-legend,
+.money-proportion-empty {
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
+}
+
+.money-proportion-legend b {
   color: hsl(var(--foreground) / var(--gd-label-primary));
+}
+
+/* 지출 증감: 늘면 over(빨강), 줄면 safe(초록). 기호 ▲▼ 가 같이 있어 색만으로 전달하지 않는다 */
+.money-insight-delta {
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
+}
+
+.money-insight-delta.is-up {
+  color: var(--money-status-over-ink);
+}
+
+.money-insight-delta.is-down {
+  color: var(--money-status-safe-ink);
 }
 
 /* [Figma] Overview / Money Flow — 색. 배치는 widgets/money.css 같은 이름 절 */
