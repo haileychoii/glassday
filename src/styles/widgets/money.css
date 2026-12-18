@@ -431,6 +431,301 @@
   gap: var(--gd-space-xs);
 }
 
+/* ------------------------------------------------------------
+   [Figma] Overview / Summary Card  (.money-summary-card)
+   쓰는 곳: MoneyWidget.tsx → Overview 탭 맨 위 <section className="... money-summary-card">
+   모든 화면 폭에서 가운데 정렬된 한 열 카드다 (모바일 레퍼런스 "이번 달 지출" 카드).
+   기존 .money-overview-hero 의 2열 배치를 이 카드에서는 덮어쓴다.
+   ------------------------------------------------------------ */
+
+.money-overview-hero.money-summary-card {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  text-align: center;
+  gap: var(--gd-sp-2);
+}
+
+/* 기간 칩 — 카드 맨 위 "2026.12" 같은 작은 알약 */
+.money-summary-period {
+  padding: 3px var(--gd-space-sm);
+  border-radius: 999px;
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 800;
+}
+
+/* 큰 지출 금액 — 카드의 주인공 숫자 */
+.money-overview-hero .money-summary-amount {
+  font-size: clamp(28px, 9cqi, 44px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.money-overview-hero p.money-summary-delta,
+.money-overview-hero p.money-summary-note {
+  margin: 0;
+}
+
+/* 예산 사용률 막대 — 위에 라벨/%, 아래에 얇은 트랙 */
+.money-budget-progress {
+  width: 100%;
+  display: grid;
+  gap: var(--gd-sp-1);
+}
+
+.money-budget-progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 800;
+}
+
+.money-budget-progress-head em {
+  font-style: normal;
+}
+
+.money-budget-progress-track {
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.money-budget-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 240ms ease;
+}
+
+/* 3칸 통계 타일 — Budget(편집 가능) / Left / Used */
+.money-summary-stats {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gd-space-xs);
+}
+
+.money-stat-tile {
+  min-width: 0;
+  min-height: 52px;
+  padding: var(--gd-space-xs) var(--gd-space-sm);
+  border-radius: 14px;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 2px;
+  text-align: left;
+}
+
+.money-stat-tile span {
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 800;
+}
+
+.money-stat-tile strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--gd-widget-text-meta);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.money-stat-tile.is-editable {
+  cursor: pointer;
+}
+
+.money-stat-tile input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 16px; /* 16px 미만이면 iOS Safari가 화면을 확대해 버린다 */
+  font-weight: 900;
+  outline: none;
+}
+
+/* ------------------------------------------------------------
+   [Figma] Overview / Insight Grid  (.money-insight-grid / .money-insight-tile)
+   쓰는 곳: MoneyWidget.tsx → Overview 탭, Summary 카드 바로 아래.
+   기본 2열 · 넓은 화면은 3열. 타일 하나 = 제목줄 + 큰 값 + (그래프 | 보조 문구).
+   ------------------------------------------------------------ */
+
+.money-insight-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--gd-space-xs);
+}
+
+.money-insight-tile {
+  min-width: 0;
+  min-height: 132px;
+  padding: 12px;
+  border-radius: 18px;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  align-content: start;
+  gap: 6px;
+  text-align: left;
+  font: inherit;
+}
+
+button.money-insight-tile {
+  cursor: pointer;
+}
+
+/* 제목줄: 작은 아이콘 + 이름 */
+.money-insight-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* 큰 값 (+6%, 135%, ₩22.3만) */
+.money-insight-tile > strong {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 아래 보조 문구 */
+.money-insight-tile > em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* 꺾은선 */
+.money-sparkline {
+  width: 100%;
+  height: 40px;
+}
+
+/* Budget use 막대 3줄: 굵은 알약 막대 안에 라벨 */
+.money-insight-bars {
+  display: grid;
+  gap: 4px;
+}
+
+.money-insight-bar {
+  position: relative;
+  height: 16px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.money-insight-bar > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  min-width: 14px;
+  border-radius: inherit;
+}
+
+.money-insight-bar > b {
+  position: relative;
+  display: block;
+  padding-left: 7px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 16px;
+}
+
+/* 미니 도넛: 링 안에 범례 */
+.money-mini-donut {
+  position: relative;
+  width: 100%;
+  max-width: 120px;
+  aspect-ratio: 1;
+  justify-self: center;
+}
+
+.money-mini-donut svg {
+  width: 100%;
+  height: 100%;
+}
+
+.money-mini-donut-legend {
+  position: absolute;
+  inset: 22%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  align-content: center;
+  gap: 1px;
+  font-size: 9px;
+  font-weight: 750;
+}
+
+.money-mini-donut-legend li {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.money-mini-donut-legend i {
+  flex: 0 0 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+/* ------------------------------------------------------------
+   [Figma] Overview / Money Flow  (.money-flow-card / .money-sankey)
+   쓰는 곳: MoneyWidget.tsx → MoneyFlowSankey. Insight 그리드 아래 전체 폭 카드.
+   SVG 내부 좌표(viewBox 340×260)가 카드 폭에 맞춰 비율대로 늘어난다.
+   ------------------------------------------------------------ */
+.money-flow-card {
+  grid-column: 1 / -1;
+}
+
+.money-sankey {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.money-sankey-label {
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.money-sankey-value {
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.money-sankey-legend {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.money-sankey-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.money-sankey-legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
 /* ============================================================
    4. Overview: 차트
    ------------------------------------------------------------
@@ -545,6 +840,33 @@
   text-align: right;
   font-size: var(--gd-widget-text-caption);
   font-weight: 800;
+}
+
+/* [Figma] Category Row — 비율 막대 (.money-category-bar)
+   행의 두 번째 줄 전체를 차지하는 얇은 막대. 안쪽 <span> 폭이 비율(%). */
+.money-category-row {
+  grid-template-columns: 10px minmax(0, 1fr) max-content max-content;
+  row-gap: 4px;
+  padding-block: var(--gd-space-xs);
+}
+
+.money-category-row em {
+  display: inline;
+}
+
+.money-category-bar {
+  grid-column: 2 / -1;
+  height: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: block;
+}
+
+.money-category-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--money-color);
 }
 
 .money-store-row {
@@ -983,6 +1305,48 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: var(--gd-widget-text-caption);
+}
+
+/* [Figma] Recurring Row — 누를 수 있는 이름 영역 (.money-recurring-main)
+   MoneyWidget.tsx 의 Recurring 탭 행 왼쪽(이름 + "Category · day N"). 누르면 편집기가 열린다. */
+.money-recurring-main {
+  min-width: 0;
+  display: grid;
+  gap: var(--gd-sp-1);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* [Figma] Recurring / Schedule Fields — "Repeats every [N][단위 ▾]" 한 줄 묶음
+   쓰는 곳: MoneyWidget.tsx → RecurringScheduleFields (추가 폼 + 행 편집 폼) */
+.money-schedule-fields {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--gd-space-xs);
+}
+
+/* 반복 지출 행의 주기 문구 줄 ("Monthly · day 10 · next 2026-12-20") */
+.money-recurring-row .money-recurring-schedule {
+  font-weight: 750;
+}
+
+/* [Figma] Recurring Row / Editing — 행 아래로 펼쳐지는 편집 폼.
+   행 grid 의 전체 폭(1 / -1)을 차지한다. */
+.money-recurring-row .money-recurring-editor {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gd-widget-section-gap);
+  padding-top: var(--gd-space-sm);
+}
+
+.money-recurring-row .money-recurring-editor label {
+  min-width: 0;
+  display: grid;
+  gap: var(--gd-sp-1);
 }
 
 /* ※ 이 규칙은 "3. Overview: 합계와 예산" 영역이지만, 같은 속성을 쓰는 앞 규칙보다 늦게

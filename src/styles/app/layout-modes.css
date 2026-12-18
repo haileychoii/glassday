@@ -181,6 +181,14 @@
   border-radius: var(--gd-radius-control);
 }
 
+/* Keep pixel artwork visually light inside the compact laptop sidebar buttons. */
+.app-shell-surface.is-laptop .sidebar-tab-item.is-collapsed .pixel-tab-icon {
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  min-height: 14px !important;
+}
+
 .app-shell-surface.is-laptop .sidebar-tab-icon svg {
   width: 14px;
   height: 14px;

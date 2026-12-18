@@ -59,6 +59,7 @@ import type {
   MoneyData,
   MoneyExpenseType,
   MoneyRecurringExpense,
+  MoneyRecurringUnit,
   MoneySection,
   MoneySpendingView,
   MoneyStorageShape,
@@ -129,6 +130,11 @@ type RecurringDraft = {
   subcategory: string;
   billingDay: string;
   active: boolean;
+  /** 첫 결제일 (date input 값) */
+  startDate: string;
+  /** "매 N" 의 N (문자열로 편집) */
+  intervalCount: string;
+  intervalUnit: MoneyRecurringUnit;
 };
 
 type PurchaseDraft = {
@@ -278,6 +284,141 @@ const getRecurringProjectionDate = (
   return formatInputDate(new Date(year, monthIndex, Math.min(billingDay, lastDay)));
 };
 
+/* ── 반복 주기 계산 ───────────────────────────────────────────
+   반복 지출 하나가 [start, end] 기간 안에서 실제로 결제되는 날짜 목록.
+   - 월/년 주기: 첫 결제일의 달부터 N개월(또는 N년)씩 건너뛰며 billingDay 일.
+     (31일인데 그 달이 30일까지면 30일로 당긴다)
+   - 일/주 주기: 첫 결제일부터 N일(또는 N×7일)씩 더한다.
+   - startDate 가 없는 예전 데이터: "매월 billingDay 일" 로 본다. */
+const getRecurringOccurrences = (
+  item: MoneyRecurringExpense,
+  start: string,
+  end: string
+): string[] => {
+  const unit = item.intervalUnit ?? "month";
+  const every = Math.max(1, item.intervalCount ?? 1);
+  const dates: string[] = [];
+  const startDate = parseInputDate(start);
+  const endDate = parseInputDate(end);
+
+  if (unit === "day" || unit === "week") {
+    const step = every * (unit === "week" ? 7 : 1);
+    let cursor = parseInputDate(item.startDate ?? start);
+    if (cursor < startDate) {
+      const daysBehind = Math.floor((startDate.getTime() - cursor.getTime()) / 86400000);
+      cursor = addDays(cursor, Math.floor(daysBehind / step) * step);
+    }
+    for (; cursor <= endDate; cursor = addDays(cursor, step)) {
+      const date = formatInputDate(cursor);
+      if (date >= start && date <= end) dates.push(date);
+    }
+    return dates;
+  }
+
+  const monthStep = unit === "year" ? every * 12 : every;
+  const anchor = item.startDate ? parseInputDate(item.startDate) : startDate;
+  const anchorIndex = anchor.getFullYear() * 12 + anchor.getMonth();
+  const startIndex = startDate.getFullYear() * 12 + startDate.getMonth();
+  const endIndex = endDate.getFullYear() * 12 + endDate.getMonth();
+  let index =
+    startIndex <= anchorIndex
+      ? anchorIndex
+      : anchorIndex + Math.floor((startIndex - anchorIndex) / monthStep) * monthStep;
+  for (; index <= endIndex; index += monthStep) {
+    const date = getRecurringProjectionDate(
+      Math.floor(index / 12),
+      index % 12,
+      item.billingDay
+    );
+    if (date >= start && date <= end && (!item.startDate || date >= item.startDate)) {
+      dates.push(date);
+    }
+  }
+  return dates;
+};
+
+/* 반복 지출 행에 보여줄 주기 문구. 예: "Monthly · day 10", "Every 2 weeks · from 2026-12-03" */
+const unitLabels: Record<MoneyRecurringUnit, [string, string]> = {
+  day: ["Daily", "days"],
+  week: ["Weekly", "weeks"],
+  month: ["Monthly", "months"],
+  year: ["Yearly", "years"],
+};
+
+const getRecurringScheduleLabel = (item: MoneyRecurringExpense) => {
+  const unit = item.intervalUnit ?? "month";
+  const every = Math.max(1, item.intervalCount ?? 1);
+  const cycle = every === 1 ? unitLabels[unit][0] : `Every ${every} ${unitLabels[unit][1]}`;
+  if (unit === "month") return `${cycle} · day ${item.billingDay}`;
+  if (unit === "year" && item.startDate) return `${cycle} · ${item.startDate.slice(5)}`;
+  return item.startDate ? `${cycle} · from ${item.startDate}` : cycle;
+};
+
+/* 다음 결제일 (오늘 포함, 2년 안에서 찾는다). 없으면 null */
+const getNextRecurringDate = (item: MoneyRecurringExpense) => {
+  const today = todayInput();
+  return (
+    getRecurringOccurrences(item, today, formatInputDate(addDays(parseInputDate(today), 730)))[0] ??
+    null
+  );
+};
+
+/* [Figma] Recurring / Schedule Fields — 추가 폼과 편집 폼이 같이 쓰는 주기 입력 묶음
+   [First payment (date)]  [Every (N)] [day/week/month/year ▾]
+   CSS: .money-schedule-fields (src/styles/widgets/money.css "8. Recurring") */
+const RecurringScheduleFields = ({
+  startDate,
+  intervalCount,
+  intervalUnit,
+  onChange,
+}: {
+  startDate: string;
+  intervalCount: string;
+  intervalUnit: MoneyRecurringUnit;
+  onChange: (patch: {
+    startDate?: string;
+    intervalCount?: string;
+    intervalUnit?: MoneyRecurringUnit;
+  }) => void;
+}) => (
+  <>
+    <label>
+      <span>First payment</span>
+      <input
+        type="date"
+        value={startDate}
+        onChange={(event) => onChange({ startDate: event.target.value })}
+      />
+    </label>
+    <label>
+      <span>Repeats every</span>
+      <div className="money-schedule-fields">
+        <input
+          type="number"
+          inputMode="numeric"
+          min={1}
+          max={365}
+          value={intervalCount}
+          onChange={(event) => onChange({ intervalCount: event.target.value })}
+          aria-label="Interval count"
+        />
+        <select
+          value={intervalUnit}
+          onChange={(event) =>
+            onChange({ intervalUnit: event.target.value as MoneyRecurringUnit })
+          }
+          aria-label="Interval unit"
+        >
+          <option value="day">day(s)</option>
+          <option value="week">week(s)</option>
+          <option value="month">month(s)</option>
+          <option value="year">year(s)</option>
+        </select>
+      </div>
+    </label>
+  </>
+);
+
 const hasMatchingManualFixedExpense = (
   transactions: MoneyTransaction[],
   recurring: MoneyRecurringExpense,
@@ -299,26 +440,14 @@ const projectRecurringTransactions = (
   transactions: MoneyTransaction[],
   range: MoneyDateRange
 ): MoneyDisplayTransaction[] => {
-  const rangeStart = parseInputDate(range.start);
-  const rangeEnd = parseInputDate(range.end);
   const projections: MoneyDisplayTransaction[] = [];
 
   recurringItems
     .filter((item) => item.active)
     .forEach((item) => {
-      for (
-        let cursor = new Date(rangeStart.getFullYear(), rangeStart.getMonth(), 1);
-        cursor <= rangeEnd;
-        cursor = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1)
-      ) {
-        const date = getRecurringProjectionDate(
-          cursor.getFullYear(),
-          cursor.getMonth(),
-          item.billingDay
-        );
-
-        if (date < range.start || date > range.end) continue;
-        if (hasMatchingManualFixedExpense(transactions, item, date)) continue;
+      /* 이 반복 지출이 range 안에서 결제되는 날짜들 (주기 규칙: getRecurringOccurrences) */
+      getRecurringOccurrences(item, range.start, range.end).forEach((date) => {
+        if (hasMatchingManualFixedExpense(transactions, item, date)) return;
 
         projections.push({
           id: `money-recurring-projection-${item.id}-${date}`,
@@ -336,7 +465,7 @@ const projectRecurringTransactions = (
           isRecurringProjection: true,
           recurringExpenseId: item.id,
         });
-      }
+      });
     });
 
   return projections;
@@ -397,6 +526,9 @@ const createDefaultRecurringDraft = (): RecurringDraft => ({
   subcategory: "Subscription",
   billingDay: "1",
   active: true,
+  startDate: todayInput(),
+  intervalCount: "1",
+  intervalUnit: "month",
 });
 
 const getDefaultPurchaseDraft = (item: MoneyWishlistItem): PurchaseDraft => ({
@@ -634,6 +766,11 @@ const SpendingDonut = ({
   );
 };
 
+/* [Figma] Overview / Category Legend
+   도넛 옆(넓은 화면) 또는 아래(모바일 세로)에 나오는 카테고리 목록.
+   각 행을 누르면 그 카테고리만 아래 "Category detail" 목록에 걸러진다(다시 누르면 해제).
+   배치 CSS: src/styles/widgets/money.css "4. Overview: 차트" (.money-category-row)
+   모바일 CSS: src/styles/responsive/money-mobile-portrait.css */
 const CategoryLegend = ({
   items,
   selectedCategory,
@@ -660,10 +797,17 @@ const CategoryLegend = ({
           )}
           style={{ "--money-color": item.color } as CSSProperties}
         >
+          {/* [Figma] Category Row 구조:
+             [● 색 점] [카테고리 이름 ........ 금액] [%]
+                       [━━━━━━━ 비율 막대 ━━━━━━━]
+             막대 폭 = 이 카테고리 비율(%). 색 = --money-color (카테고리 색). */}
           <span className="money-color-dot" />
-          <span>{item.label}</span>
+          <span className="money-category-name">{item.label}</span>
           <strong>{formatWon(item.amount)}</strong>
           <em>{item.percentage}%</em>
+          <span className="money-category-bar" aria-hidden="true">
+            <span style={{ width: `${Math.max(3, item.percentage)}%` }} />
+          </span>
         </button>
       ))
     )}
@@ -720,10 +864,13 @@ const TransactionList = ({
   transactions,
   onDelete,
   onEdit,
+  onEditRecurring,
 }: {
   transactions: MoneyDisplayTransaction[];
   onDelete?: (id: string) => void;
   onEdit?: (transaction: MoneyTransaction) => void;
+  /** 반복 지출에서 자동 생성된 행을 눌렀을 때 → Recurring 탭의 해당 항목 편집기를 연다 */
+  onEditRecurring?: (recurringId: string) => void;
 }) => {
   /* groupTransactionsByDate only needs the MoneyTransaction fields. The
      optional projection metadata is preserved on the original row objects,
@@ -759,7 +906,12 @@ const TransactionList = ({
                     transaction.isRecurringProjection && "is-recurring-projection"
                   )}
                   onClick={() => {
-                    if (transaction.isRecurringProjection) return;
+                    if (transaction.isRecurringProjection) {
+                      if (transaction.recurringExpenseId) {
+                        onEditRecurring?.(transaction.recurringExpenseId);
+                      }
+                      return;
+                    }
                     onEdit?.(transaction);
                   }}
                 >
@@ -809,6 +961,221 @@ const TransactionList = ({
   );
 };
 
+/* 좁은 타일용 짧은 금액 표기. 1만 이상은 "만" 단위 (₩74.7만, ₩100만).
+   전체 금액은 title 속성(길게 누르면 보임)으로 따로 준다. */
+const formatWonCompact = (value: number) => {
+  const abs = Math.abs(value);
+  if (abs < 10000) return formatWon(value);
+  const man = value / 10000;
+  const text = abs >= 1000000 ? Math.round(man).toLocaleString("ko-KR") : man.toFixed(1).replace(/\.0$/, "");
+  return `₩${text}만`;
+};
+
+/* [Figma] Insight / Sparkline — 지출 추세 타일 안의 꺾은선.
+   values = 기간 안의 하루별 지출 합. SVG 하나, 색은 currentColor (테마 파일에서 지정). */
+const Sparkline = ({ values }: { values: number[] }) => {
+  const max = Math.max(1, ...values);
+  const step = values.length > 1 ? 100 / (values.length - 1) : 100;
+  const points = values
+    .map((value, index) => `${(index * step).toFixed(2)},${(38 - (value / max) * 34).toFixed(2)}`)
+    .join(" ");
+  return (
+    <svg className="money-sparkline" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+      <polyline points={points} fill="none" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+};
+
+/* [Figma] Insight / Mini Donut — 타일용 작은 도넛 + 가운데 범례.
+   segments = [{label, value, color}] */
+const MiniDonut = ({
+  segments,
+}: {
+  segments: Array<{ label: string; value: number; color: string }>;
+}) => {
+  const total = segments.reduce((sum, item) => sum + item.value, 0);
+  const radius = 40;
+  const circumference = 2 * Math.PI * radius;
+  let offset = 0;
+  return (
+    <div className="money-mini-donut">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r={radius} fill="none" strokeWidth="9" className="money-donut-track" />
+        {total > 0 &&
+          segments.map((item) => {
+            const dash = (item.value / total) * circumference;
+            const circle = (
+              <circle
+                key={item.label}
+                cx="50"
+                cy="50"
+                r={radius}
+                fill="none"
+                stroke={item.color}
+                strokeWidth="9"
+                strokeLinecap="round"
+                strokeDasharray={`${Math.max(0, dash - 3)} ${circumference}`}
+                strokeDashoffset={-offset}
+                transform="rotate(-90 50 50)"
+              />
+            );
+            offset += dash;
+            return circle;
+          })}
+      </svg>
+      <ul className="money-mini-donut-legend">
+        {segments.slice(0, 4).map((item) => (
+          <li key={item.label}>
+            <i style={{ background: item.color }} />
+            {item.label}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+/* ============================================================
+   [Figma] Overview / Money Flow (Sankey)
+   레퍼런스 "돈의 흐름" 차트. 수입 데이터가 아직 없어 예산을 출발점으로 쓴다.
+     왼쪽 열   : Budget (예산. 지출이 예산보다 크면 지출 합계)
+     가운데 열 : Fixed(고정) / Variable(변동·일회성) / Left(남은 돈)
+     오른쪽 열 : 고정·변동 안의 카테고리별 금액 + Left
+   띠(link) 굵기 = 금액 비율. SVG 하나로 그리며 차트 라이브러리는 쓰지 않는다.
+   CSS: src/styles/widgets/money.css "[Figma] Overview / Money Flow"
+        색은 src/styles/themes/widgets/money.css 같은 이름 절
+   ============================================================ */
+type FlowNode = { key: string; label: string; value: number; color: string };
+
+const MoneyFlowSankey = ({
+  budget,
+  transactions,
+}: {
+  budget: number;
+  transactions: MoneyTransaction[];
+}) => {
+  const spent = getTotalAmount(transactions);
+  const total = Math.max(budget, spent, 1);
+  const W = 340;
+  const H = 260;
+  const gap = 6;
+  const nodeW = 10;
+  const colX = [0, 120, 236];
+
+  /* 가운데 열 */
+  const isFixed = (t: MoneyTransaction) => t.expenseType === "fixed";
+  const fixedTx = transactions.filter(isFixed);
+  const variableTx = transactions.filter((t) => !isFixed(t));
+  const left = Math.max(0, budget - spent);
+  const middle: FlowNode[] = [
+    { key: "fixed", label: "Fixed", value: getTotalAmount(fixedTx), color: "#e07a8a" },
+    { key: "variable", label: "Variable", value: getTotalAmount(variableTx), color: "#f0a6b7" },
+    { key: "left", label: "Left", value: left, color: "#7fcfa8" },
+  ].filter((node) => node.value > 0);
+
+  /* 오른쪽 열: 고정/변동 각각의 카테고리 (큰 순) + Left */
+  const byCategory = (list: MoneyTransaction[], parent: string) =>
+    getCategoryBreakdown(list).map((item) => ({
+      key: `${parent}-${item.key}`,
+      parent,
+      label: item.label,
+      value: item.amount,
+      color: item.color ?? "#c3b0e9",
+    }));
+  const right = [
+    ...byCategory(fixedTx, "fixed"),
+    ...byCategory(variableTx, "variable"),
+    ...(left > 0
+      ? [{ key: "left-end", parent: "left", label: "Left", value: left, color: "#7fcfa8" }]
+      : []),
+  ];
+
+  /* 열 하나의 노드 y 위치 계산: 금액 비율 높이 + 사이 간격 */
+  /* minH: 오른쪽 열은 라벨이 겹치지 않게 최소 11px 를 준다 (아주 작은 금액도 이름이 보이도록) */
+  const layout = <T extends { value: number }>(nodes: T[], minH = 2) => {
+    const usable = H - gap * Math.max(0, nodes.length - 1);
+    let y = 0;
+    return nodes.map((node) => {
+      const h = Math.max(minH, (node.value / total) * usable);
+      const placed = { ...node, y, h };
+      y += h + gap;
+      return placed;
+    });
+  };
+  const midPlaced = layout(middle);
+  const rightPlaced = layout(right, 11);
+  const sourceH = (Math.max(spent, budget) / total) * (H - gap * Math.max(0, middle.length - 1));
+
+  /* 두 노드 사이 띠: 위/아래 가장자리를 베지어 곡선으로 잇는다 */
+  const band = (x0: number, y0: number, x1: number, y1: number, h: number) => {
+    const mx = (x0 + x1) / 2;
+    return `M${x0},${y0} C${mx},${y0} ${mx},${y1} ${x1},${y1} L${x1},${y1 + h} C${mx},${y1 + h} ${mx},${y0 + h} ${x0},${y0 + h} Z`;
+  };
+
+  let sourceCursor = 0;
+  const midCursor: Record<string, number> = {};
+
+  if (spent <= 0 && budget <= 0) {
+    return <div className="money-empty">No budget or spending yet.</div>;
+  }
+
+  return (
+    <svg className="money-sankey" viewBox={`-2 -4 ${W + 4} ${H + 8}`} role="img" aria-label="Money flow">
+      {/* 띠: Budget → 가운데 */}
+      {midPlaced.map((node) => {
+        const path = band(colX[0] + nodeW, sourceCursor, colX[1], node.y, node.h);
+        sourceCursor += node.h;
+        return <path key={`l-${node.key}`} d={path} fill={node.color} className="money-sankey-link" />;
+      })}
+      {/* 띠: 가운데 → 오른쪽 */}
+      {rightPlaced.map((node) => {
+        const parent = midPlaced.find((m) => m.key === node.parent);
+        if (!parent) return null;
+        const offset = midCursor[parent.key] ?? 0;
+        midCursor[parent.key] = offset + node.h;
+        return (
+          <path
+            key={`r-${node.key}`}
+            d={band(colX[1] + nodeW, parent.y + offset, colX[2], node.y, node.h)}
+            fill={node.color}
+            className="money-sankey-link"
+          />
+        );
+      })}
+
+      {/* 노드 막대 + 라벨 */}
+      <rect x={colX[0]} y={0} width={nodeW} height={sourceH} rx={3} className="money-sankey-source" />
+      <text x={colX[0] + nodeW + 4} y={10} className="money-sankey-label">
+        {spent > budget ? "Spent" : "Budget"}
+      </text>
+      <text x={colX[0] + nodeW + 4} y={21} className="money-sankey-value">
+        {formatWonCompact(Math.max(spent, budget))}
+      </text>
+
+      {midPlaced.map((node) => (
+        <g key={`n-${node.key}`}>
+          <rect x={colX[1]} y={node.y} width={nodeW} height={node.h} rx={3} fill={node.color} />
+          <text x={colX[1] - 4} y={node.y + node.h / 2 + 3} textAnchor="end" className="money-sankey-label">
+            {node.label} {Math.round((node.value / total) * 100)}%
+          </text>
+        </g>
+      ))}
+
+      {rightPlaced.map((node) => (
+        <g key={`n-${node.key}`}>
+          <rect x={colX[2]} y={node.y} width={nodeW} height={node.h} rx={3} fill={node.color} />
+          {(
+            <text x={colX[2] + nodeW + 4} y={node.y + node.h / 2 + 3} className="money-sankey-label">
+              {node.label}{" "}
+              <tspan className="money-sankey-value">{formatWonCompact(node.value)}</tspan>
+            </text>
+          )}
+        </g>
+      ))}
+    </svg>
+  );
+};
+
 const Stars = ({ value }: { value: number }) => (
   <span className="money-stars" aria-label={`Need ${value} of 5`}>
     {"★".repeat(value)}
@@ -837,6 +1204,10 @@ export const MoneyWidget = () => {
     null
   );
   const defaultCustomRange = getMonthRangeFromDate(parseInputDate(todayInput()));
+  /* Summary 카드의 Budget 타일을 눌렀을 때 입력칸으로 바뀌는지 여부 (UI 전용) */
+  const [isBudgetEditing, setIsBudgetEditing] = useState(false);
+  /* Recurring 탭에서 지금 펼쳐서 편집 중인 반복 지출 id (없으면 null) */
+  const [editingRecurringId, setEditingRecurringId] = useState<string | null>(null);
   const [periodPreset, setPeriodPreset] = useState<MoneyPeriodPreset>("month");
   const [customStart, setCustomStart] = useState(defaultCustomRange.start);
   const [customEnd, setCustomEnd] = useState(defaultCustomRange.end);
@@ -916,6 +1287,29 @@ export const MoneyWidget = () => {
   );
 
   const totalSpent = getTotalAmount(periodTransactions);
+  /* ── Insight 타일용 파생 값 (Overview 2열 그리드) ── */
+  const fixedSpent = getTotalAmount(
+    periodTransactions.filter((transaction) => transaction.expenseType === "fixed")
+  );
+  const variableSpent = totalSpent - fixedSpent;
+  const onlineSpent = getTotalAmount(
+    periodTransactions.filter((transaction) => transaction.channel === "online")
+  );
+  /* 기간 안 하루별 지출 합 (Sparkline 데이터) */
+  const dailySpending = (() => {
+    const days: number[] = [];
+    const end = parseInputDate(selectedRange.end);
+    for (let cursor = parseInputDate(selectedRange.start); cursor <= end && days.length < 366; cursor = addDays(cursor, 1)) {
+      const date = formatInputDate(cursor);
+      days.push(getTotalAmount(periodTransactions.filter((item) => item.date === date)));
+    }
+    return days;
+  })();
+  /* 하루 예산 = 남은 예산 ÷ 이번 달 남은 날 수(오늘 포함) */
+  const daysLeftInMonth = (() => {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate() - now.getDate() + 1;
+  })();
   const previousSpent = getTotalAmount(previousPeriodTransactions);
   /* Overview recurring bridge:
      `periodTransactions` already includes virtual recurring rows. Keep a
@@ -928,6 +1322,10 @@ export const MoneyWidget = () => {
   );
   const recurringProjectionTotal = getTotalAmount(recurringProjectionTransactions);
   const budgetPercent = getBudgetPercentage(totalSpent, money.monthlyBudget);
+  /* 100%에서 자르지 않은 실제 사용률 (Insight "Budget use" 타일에서 135% 처럼 보여줌) */
+  const budgetPercentRaw =
+    money.monthlyBudget > 0 ? Math.round((totalSpent / money.monthlyBudget) * 100) : 0;
+  const dailyBudget = Math.max(0, money.monthlyBudget - totalSpent) / Math.max(1, daysLeftInMonth);
   const categoryBreakdown = getCategoryBreakdown(periodTransactions);
   const storeBreakdown = getStoreBreakdown(periodTransactions);
   const selectedCategoryTransactions = selectedCategory
@@ -1372,8 +1770,14 @@ export const MoneyWidget = () => {
       amount,
       category: recurringDraft.category,
       subcategory: normalizeMoneyLabel(recurringDraft.subcategory) || undefined,
-      billingDay: Math.min(31, Math.max(1, Number(recurringDraft.billingDay) || 1)),
+      /* 월/년 주기의 결제일 = 첫 결제일의 "일" */
+      billingDay: recurringDraft.startDate
+        ? parseInputDate(recurringDraft.startDate).getDate()
+        : Math.min(31, Math.max(1, Number(recurringDraft.billingDay) || 1)),
       active: recurringDraft.active,
+      startDate: recurringDraft.startDate || undefined,
+      intervalCount: Math.max(1, Number(recurringDraft.intervalCount) || 1),
+      intervalUnit: recurringDraft.intervalUnit,
     };
 
     setMoneyData((prev) => ({
@@ -1398,6 +1802,12 @@ export const MoneyWidget = () => {
           : item
       ),
     }));
+  };
+
+  /* 반복 지출 행(또는 거래 목록의 반복 지출 행)을 눌렀을 때: Recurring 탭으로 가서 그 행을 펼친다 */
+  const openRecurringEditor = (id: string) => {
+    setSection("recurring");
+    setEditingRecurringId((current) => (current === id ? null : id));
   };
 
   const removeRecurring = (id: string) => {
@@ -1514,35 +1924,244 @@ export const MoneyWidget = () => {
 
           {section === "overview" && (
             <div className="money-overview-grid">
-              <section className="money-detail-card money-overview-hero">
-                <div>
-                  <span className="money-kicker">Selected period</span>
-                  <h3>{selectedRange.label}</h3>
-                  <strong>{formatWon(totalSpent)}</strong>
-                  <p>{getPeriodDeltaLabel(totalSpent, previousSpent)}</p>
-                  {recurringProjectionTransactions.length > 0 && (
-                    <p>
-                      Includes {recurringProjectionTransactions.length} recurring ·{" "}
-                      {formatWon(recurringProjectionTotal)}
-                    </p>
+              {/* ── [Figma] Overview / Summary Card ───────────────────────
+                 화면: Overview 탭 맨 위 큰 카드 (모바일 레퍼런스의 "이번 달 지출" 카드)
+                 구조 (위→아래):
+                   .money-summary-period   기간 칩 (예: 2026.12)
+                   .money-kicker           "Spent" 작은 라벨
+                   .money-summary-amount   큰 지출 금액 (₩253,138)
+                   .money-summary-delta    지난 기간 대비 증감 문구
+                   .money-budget-progress  예산 사용률 막대 + 오른쪽 % 표시
+                   .money-summary-stats    3칸 타일: Budget(누르면 편집) / Left / Used
+                   .money-summary-note     반복 지출 포함 안내 (있을 때만)
+                 배치 CSS: src/styles/widgets/money.css "3. Overview: 합계와 예산"
+                 모바일 세로 CSS: src/styles/responsive/money-mobile-portrait.css
+                 색 CSS: src/styles/themes/widgets/money.css "3. Overview"
+              ─────────────────────────────────────────────────────────── */}
+              <section className="money-detail-card money-overview-hero money-summary-card">
+                <span className="money-summary-period">{selectedRange.label}</span>
+                <span className="money-kicker">Spent</span>
+                <strong className="money-summary-amount">{formatWon(totalSpent)}</strong>
+                <p className="money-summary-delta">
+                  {getPeriodDeltaLabel(totalSpent, previousSpent)}
+                </p>
+
+                {/* [Figma] Budget Progress Bar — 채워진 폭 = budgetPercent%.
+                   100% 이상이면 is-over 클래스로 경고색(테마 파일에서 지정). */}
+                <div
+                  className={cn(
+                    "money-budget-progress",
+                    budgetPercent >= 100 && "is-over"
                   )}
+                  role="progressbar"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={budgetPercent}
+                  aria-label="Monthly budget used"
+                >
+                  <div className="money-budget-progress-head">
+                    <span>Budget used</span>
+                    <em>{budgetPercent}%</em>
+                  </div>
+                  <div className="money-budget-progress-track">
+                    <div
+                      className="money-budget-progress-fill"
+                      style={{ width: `${budgetPercent}%` }}
+                    />
+                  </div>
                 </div>
 
-                <label className="money-budget-editor">
-                  <span>Monthly budget</span>
-                  <input
-                    type="number"
-                    min={0}
-                    value={money.monthlyBudget}
-                    onChange={(event) =>
-                      setMoneyData((prev) => ({
-                        ...prev,
-                        monthlyBudget: Number(event.target.value) || 0,
-                      }))
-                    }
+                {/* [Figma] Stat Tiles ×3 — 같은 컴포넌트(.money-stat-tile)의 3개 인스턴스.
+                   첫 번째(Budget)만 버튼이라 누르면 입력칸으로 바뀌어 바로 수정한다. */}
+                <div className="money-summary-stats">
+                  {isBudgetEditing ? (
+                    <label className="money-stat-tile is-editing">
+                      <span>Budget</span>
+                      <input
+                        type="number"
+                        inputMode="numeric"
+                        min={0}
+                        autoFocus
+                        value={money.monthlyBudget || ""}
+                        onChange={(event) =>
+                          setMoneyData((prev) => ({
+                            ...prev,
+                            monthlyBudget: Number(event.target.value) || 0,
+                          }))
+                        }
+                        onBlur={() => setIsBudgetEditing(false)}
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter" || event.key === "Escape") {
+                            setIsBudgetEditing(false);
+                          }
+                        }}
+                        aria-label="Monthly budget"
+                      />
+                    </label>
+                  ) : (
+                    <button
+                      type="button"
+                      className="money-stat-tile is-editable"
+                      onClick={() => setIsBudgetEditing(true)}
+                      title="Edit monthly budget"
+                    >
+                      <span>Budget</span>
+                      <strong title={formatWon(money.monthlyBudget)}>
+                        {formatWonCompact(money.monthlyBudget)}
+                      </strong>
+                    </button>
+                  )}
+                  <div className="money-stat-tile">
+                    <span>Left</span>
+                    <strong title={formatWon(Math.max(0, money.monthlyBudget - totalSpent))}>
+                      {formatWonCompact(Math.max(0, money.monthlyBudget - totalSpent))}
+                    </strong>
+                  </div>
+                  <div className="money-stat-tile">
+                    <span>Used</span>
+                    <strong>{budgetPercent}%</strong>
+                  </div>
+                </div>
+
+                {recurringProjectionTransactions.length > 0 && (
+                  <p className="money-summary-note">
+                    Includes {recurringProjectionTransactions.length} recurring ·{" "}
+                    {formatWon(recurringProjectionTotal)}
+                  </p>
+                )}
+              </section>
+
+              {/* ── [Figma] Overview / Insight Grid ─────────────────────────
+                 레퍼런스의 "통계" 화면처럼 작은 정사각 타일 6개를 2열로 깐다.
+                 각 타일 = .money-insight-tile (공통 컴포넌트), 위에 아이콘+제목, 아래 값/그래프.
+                   ① Trend        지난 기간 대비 % + 하루별 지출 꺾은선   → 누르면 Spending 탭
+                   ② Budget use   실제 사용률(100% 넘으면 그대로) + Total/Variable/Fixed 막대 → 누르면 예산 편집
+                   ③ Categories   카테고리 미니 도넛                    → 누르면 아래 차트 카드로 스크롤
+                   ④ Payment      온라인/오프라인 미니 도넛
+                   ⑤ Fixed costs  고정지출 합계                        → 누르면 Recurring 탭
+                   ⑥ Daily budget 남은 예산 ÷ 이번 달 남은 날
+                 배치: src/styles/widgets/money.css "[Figma] Overview / Insight Grid"
+                 색:   src/styles/themes/widgets/money.css 같은 이름 절
+              ─────────────────────────────────────────────────────────── */}
+              <div className="money-insight-grid">
+                <button
+                  type="button"
+                  className="money-insight-tile"
+                  onClick={() => setSection("spending")}
+                >
+                  <span className="money-insight-title">
+                    <ReceiptText size={13} /> Trend
+                  </span>
+                  <strong>
+                    {previousSpent > 0
+                      ? `${totalSpent >= previousSpent ? "+" : "-"}${Math.round(
+                          (Math.abs(totalSpent - previousSpent) / previousSpent) * 100
+                        )}%`
+                      : "—"}
+                  </strong>
+                  <Sparkline values={dailySpending} />
+                  <em>vs previous period</em>
+                </button>
+
+                <button
+                  type="button"
+                  className={cn("money-insight-tile", budgetPercentRaw >= 100 && "is-over")}
+                  onClick={() => setIsBudgetEditing(true)}
+                >
+                  <span className="money-insight-title">
+                    <Wallet size={13} /> Budget use
+                  </span>
+                  <strong>{budgetPercentRaw}%</strong>
+                  <div className="money-insight-bars">
+                    {[
+                      { label: "Total", value: totalSpent },
+                      { label: "Variable", value: variableSpent },
+                      { label: "Fixed", value: fixedSpent },
+                    ].map((bar) => (
+                      <span key={bar.label} className="money-insight-bar">
+                        <span
+                          style={{
+                            width: `${Math.min(
+                              100,
+                              money.monthlyBudget > 0 ? (bar.value / money.monthlyBudget) * 100 : 0
+                            )}%`,
+                          }}
+                        />
+                        <b>{bar.label}</b>
+                      </span>
+                    ))}
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  className="money-insight-tile"
+                  onClick={(event) =>
+                    event.currentTarget
+                      .closest(".money-overview-grid")
+                      ?.querySelector(".money-chart-card")
+                      ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                  }
+                >
+                  <span className="money-insight-title">
+                    <ShoppingBag size={13} /> Categories
+                  </span>
+                  <MiniDonut
+                    segments={categoryBreakdown.map((item) => ({
+                      label: item.label,
+                      value: item.amount,
+                      color: item.color ?? "#c3b0e9",
+                    }))}
                   />
-                  <em>{budgetPercent}% used</em>
-                </label>
+                </button>
+
+                <div className="money-insight-tile">
+                  <span className="money-insight-title">
+                    <ExternalLink size={13} /> Payment
+                  </span>
+                  <MiniDonut
+                    segments={[
+                      { label: "Online", value: onlineSpent, color: "#f08fb4" },
+                      { label: "Offline", value: totalSpent - onlineSpent, color: "#c99be6" },
+                    ]}
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  className="money-insight-tile"
+                  onClick={() => setSection("recurring")}
+                >
+                  <span className="money-insight-title">
+                    <Repeat size={13} /> Fixed costs
+                  </span>
+                  <strong title={formatWon(fixedSpent)}>{formatWonCompact(fixedSpent)}</strong>
+                  <em>{money.recurring.filter((item) => item.active).length} active recurring</em>
+                </button>
+
+                <div className="money-insight-tile">
+                  <span className="money-insight-title">
+                    <CalendarDays size={13} /> Daily budget
+                  </span>
+                  <strong title={formatWon(dailyBudget)}>{formatWonCompact(dailyBudget)}</strong>
+                  <em>{daysLeftInMonth} days left this month</em>
+                </div>
+              </div>
+
+              {/* [Figma] Overview / Money Flow 카드 — Insight 그리드 바로 아래, 전체 폭 */}
+              <section className="money-detail-card money-flow-card">
+                <div className="money-section-heading">
+                  <div>
+                    <span className="money-kicker">Flow</span>
+                    <h3>Money flow</h3>
+                  </div>
+                </div>
+                <MoneyFlowSankey budget={money.monthlyBudget} transactions={periodTransactions} />
+                <div className="money-sankey-legend">
+                  <span><i style={{ background: "#e07a8a" }} />Fixed</span>
+                  <span><i style={{ background: "#f0a6b7" }} />Variable</span>
+                  <span><i style={{ background: "#7fcfa8" }} />Left</span>
+                </div>
               </section>
 
               <section className="money-detail-card money-chart-card">
@@ -1599,6 +2218,7 @@ export const MoneyWidget = () => {
                 <TransactionList
                   transactions={selectedCategoryTransactions.slice(0, 8)}
                   onEdit={openTransactionEditor}
+                  onEditRecurring={openRecurringEditor}
                 />
               </section>
             </div>
@@ -1837,6 +2457,7 @@ export const MoneyWidget = () => {
                   transactions={visibleSpending}
                   onDelete={removeTransaction}
                   onEdit={openTransactionEditor}
+                  onEditRecurring={openRecurringEditor}
                 />
 
                 {editingExpenseDraft && (
@@ -2448,18 +3069,14 @@ export const MoneyWidget = () => {
                     />
                   </label>
 
-                  <label>
-                    <span>Billing day</span>
-                    <input
-                      type="number"
-                      min={1}
-                      max={31}
-                      value={recurringDraft.billingDay}
-                      onChange={(event) =>
-                        updateRecurringDraft("billingDay", event.target.value)
-                      }
-                    />
-                  </label>
+                  <RecurringScheduleFields
+                    startDate={recurringDraft.startDate}
+                    intervalCount={recurringDraft.intervalCount}
+                    intervalUnit={recurringDraft.intervalUnit}
+                    onChange={(patch) =>
+                      setRecurringDraft((prev) => ({ ...prev, ...patch }))
+                    }
+                  />
 
                   <label className="money-toggle-label">
                     <input
@@ -2488,15 +3105,36 @@ export const MoneyWidget = () => {
 
                 <div className="money-recurring-list">
                   {money.recurring.map((item) => (
-                    <article key={item.id} className="money-recurring-row">
-                      <div>
+                    /* [Figma] Recurring Row — Default / Editing 두 상태
+                       Default: 이름·메타·금액·Active 토글·삭제. 행(이름 영역)을 누르면 Editing.
+                       Editing: 행 아래에 .money-recurring-editor 폼이 펼쳐지고 바로 값이 저장된다.
+                       CSS: src/styles/widgets/money.css "8. Recurring" */
+                    <article
+                      key={item.id}
+                      className={cn(
+                        "money-recurring-row",
+                        editingRecurringId === item.id && "is-editing"
+                      )}
+                    >
+                      <button
+                        type="button"
+                        className="money-recurring-main"
+                        onClick={() => openRecurringEditor(item.id)}
+                        title="Edit recurring expense"
+                      >
                         <strong>{item.name}</strong>
                         <span>
                           {item.category}
-                          {item.subcategory ? ` · ${item.subcategory}` : ""} · day{" "}
-                          {item.billingDay}
+                          {item.subcategory ? ` · ${item.subcategory}` : ""}
                         </span>
-                      </div>
+                        {/* [Figma] Recurring Row / Schedule line — 주기 + 다음 결제일 */}
+                        <span className="money-recurring-schedule">
+                          {getRecurringScheduleLabel(item)}
+                          {item.active && getNextRecurringDate(item)
+                            ? ` · next ${getNextRecurringDate(item)}`
+                            : ""}
+                        </span>
+                      </button>
 
                       <strong>{formatWon(item.amount)}</strong>
 
@@ -2520,6 +3158,81 @@ export const MoneyWidget = () => {
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
+
+                      {editingRecurringId === item.id && (
+                        <div className="money-form money-recurring-editor">
+                          <label>
+                            <span>Name</span>
+                            <input
+                              value={item.name}
+                              onChange={(event) =>
+                                updateRecurring(item.id, { name: event.target.value })
+                              }
+                            />
+                          </label>
+                          <label>
+                            <span>Amount</span>
+                            <input
+                              type="number"
+                              inputMode="numeric"
+                              min={0}
+                              value={item.amount || ""}
+                              onChange={(event) =>
+                                updateRecurring(item.id, {
+                                  amount: Number(event.target.value) || 0,
+                                })
+                              }
+                            />
+                          </label>
+                          <label>
+                            <span>Category</span>
+                            <CategorySelect
+                              value={item.category}
+                              onChange={(value) =>
+                                updateRecurring(item.id, { category: value })
+                              }
+                            />
+                          </label>
+                          <label>
+                            <span>Subcategory</span>
+                            <SubcategoryInput
+                              value={item.subcategory ?? ""}
+                              onChange={(value) =>
+                                updateRecurring(item.id, { subcategory: value })
+                              }
+                              category={item.category}
+                              options={subcategoryOptionsByCategory[item.category]}
+                              scope={`recurring-edit-${item.id}`}
+                            />
+                          </label>
+                          <RecurringScheduleFields
+                            startDate={item.startDate ?? ""}
+                            intervalCount={String(item.intervalCount ?? 1)}
+                            intervalUnit={item.intervalUnit ?? "month"}
+                            onChange={(patch) =>
+                              updateRecurring(item.id, {
+                                ...(patch.startDate !== undefined && {
+                                  startDate: patch.startDate || undefined,
+                                  ...(patch.startDate && {
+                                    billingDay: parseInputDate(patch.startDate).getDate(),
+                                  }),
+                                }),
+                                ...(patch.intervalCount !== undefined && {
+                                  intervalCount: Math.max(1, Number(patch.intervalCount) || 1),
+                                }),
+                                ...(patch.intervalUnit && { intervalUnit: patch.intervalUnit }),
+                              })
+                            }
+                          />
+                          <button
+                            type="button"
+                            className="money-submit-button"
+                            onClick={() => setEditingRecurringId(null)}
+                          >
+                            Done
+                          </button>
+                        </div>
+                      )}
                     </article>
                   ))}
                 </div>

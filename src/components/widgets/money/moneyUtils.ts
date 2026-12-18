@@ -533,6 +533,18 @@ const normalizeRecurringExpense = (
     : undefined,
   billingDay: Math.min(31, Math.max(1, Math.round(item.billingDay || 1))),
   active: item.active !== false,
+  /* 주기 정보: 없으면 "매월 billingDay일" (예전 동작 그대로) */
+  intervalCount: Math.min(365, Math.max(1, Math.round(Number(item.intervalCount) || 1))),
+  intervalUnit:
+    item.intervalUnit === "day" ||
+    item.intervalUnit === "week" ||
+    item.intervalUnit === "year"
+      ? item.intervalUnit
+      : "month",
+  startDate:
+    typeof item.startDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item.startDate)
+      ? item.startDate
+      : undefined,
 });
 
 export const normalizeMoneyData = (value: MoneyStorageShape): MoneyData => {
