@@ -2400,9 +2400,13 @@ html[data-theme="pixel-desk"] .app-shell-main {
   html.theme-pixel-desk, body.theme-pixel-desk,
   html.pixel-desk, body.pixel-desk,
   html.theme-pixel, body.theme-pixel
-) :is(.app-shell-surface, .mobile-layout, .calendar-full-view-layer)
-  .event-color-chip {
+)
+  /* 일정 추가/수정 창(.calendar-modal)은 body 로 portal 되어 위 세 영역 밖에 있다.
+     그래서 Win95 버튼 회색(#d4d0c8)이 이겨 색상 칩이 전부 회색으로 보였다.
+     영역 제한을 없애고 :not(#…) 로 ID 1개만큼 우선순위를 올린다 (실제 id 와 무관). */
+  .event-color-chip:not(#gd-pixel-swatch-guard) {
   background: var(--calendar-swatch-color) !important;
+  background-color: var(--calendar-swatch-color) !important;
   background-image: none !important;
   border: 2px solid #fff !important;
   box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.56), inset -1px -1px 0 rgb(0 0 0 / 0.22) !important;
