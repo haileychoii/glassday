@@ -1691,6 +1691,9 @@ button.money-insight-tile {
 
 /* 상태 배지 (Safe / Caution / Over) */
 .money-category-budget-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   padding: 2px 8px;
   border-radius: 999px;
   font-style: normal;

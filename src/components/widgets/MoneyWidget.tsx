@@ -35,6 +35,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, FormEvent } from "react";
 import { createPortal } from "react-dom";
 import {
+  AlertCircle,
+  AlertTriangle,
   CalendarDays,
   Check,
   ExternalLink,
@@ -1052,6 +1054,14 @@ const MiniDonut = ({
    ============================================================ */
 type FlowNode = { key: string; label: string; value: number; color: string };
 
+/* Sankey 색: 고정/변동은 상태가 아니므로 상태 빨강을 쓰지 않는다 (Handheld: status-color-semantics).
+   남은 돈은 "좋은 상태"라 safe 초록 토큰과 같은 뜻으로 맞춘다. */
+const flowColors = {
+  fixed: "#9aa7e6",
+  variable: "#c7b5ef",
+  left: "var(--money-status-safe)",
+};
+
 const MoneyFlowSankey = ({
   budget,
   transactions,
@@ -1073,9 +1083,9 @@ const MoneyFlowSankey = ({
   const variableTx = transactions.filter((t) => !isFixed(t));
   const left = Math.max(0, budget - spent);
   const middle: FlowNode[] = [
-    { key: "fixed", label: "Fixed", value: getTotalAmount(fixedTx), color: "#e07a8a" },
-    { key: "variable", label: "Variable", value: getTotalAmount(variableTx), color: "#f0a6b7" },
-    { key: "left", label: "Left", value: left, color: "#7fcfa8" },
+    { key: "fixed", label: "Fixed", value: getTotalAmount(fixedTx), color: flowColors.fixed },
+    { key: "variable", label: "Variable", value: getTotalAmount(variableTx), color: flowColors.variable },
+    { key: "left", label: "Left", value: left, color: flowColors.left },
   ].filter((node) => node.value > 0);
 
   /* 오른쪽 열: 고정/변동 각각의 카테고리 (큰 순) + Left */
@@ -1091,7 +1101,7 @@ const MoneyFlowSankey = ({
     ...byCategory(fixedTx, "fixed"),
     ...byCategory(variableTx, "variable"),
     ...(left > 0
-      ? [{ key: "left-end", parent: "left", label: "Left", value: left, color: "#7fcfa8" }]
+      ? [{ key: "left-end", parent: "left", label: "Left", value: left, color: flowColors.left }]
       : []),
   ];
 
@@ -2295,9 +2305,9 @@ export const MoneyWidget = () => {
                 </div>
                 <MoneyFlowSankey budget={money.monthlyBudget} transactions={periodTransactions} />
                 <div className="money-sankey-legend">
-                  <span><i style={{ background: "#e07a8a" }} />Fixed</span>
-                  <span><i style={{ background: "#f0a6b7" }} />Variable</span>
-                  <span><i style={{ background: "#7fcfa8" }} />Left</span>
+                  <span><i style={{ background: flowColors.fixed }} />Fixed</span>
+                  <span><i style={{ background: flowColors.variable }} />Variable</span>
+                  <span><i style={{ background: flowColors.left }} />Left</span>
                 </div>
               </section>
 
@@ -3249,7 +3259,15 @@ export const MoneyWidget = () => {
                             </span>
                           </button>
                           {status !== "none" && (
+                            /* 배지 = 아이콘 + 글자 (색만으로 상태를 전하지 않는다) */
                             <em className="money-category-budget-badge">
+                              {status === "over" ? (
+                                <AlertTriangle className="w-3 h-3" aria-hidden="true" />
+                              ) : status === "caution" ? (
+                                <AlertCircle className="w-3 h-3" aria-hidden="true" />
+                              ) : (
+                                <Check className="w-3 h-3" aria-hidden="true" />
+                              )}
                               {status === "over" ? "Over" : status === "caution" ? "Caution" : "Safe"}
                             </em>
                           )}

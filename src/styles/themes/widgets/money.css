@@ -31,6 +31,34 @@
    ============================================================ */
 
 /* ============================================================
+   0. Money 상태 색 토큰 (Handheld: status-color-semantics / status-badges)
+   ------------------------------------------------------------
+   규칙: 상태 색은 아래 세 개뿐이고 뜻은 하나씩만 가진다. 장식용으로 쓰지 않는다.
+     --money-status-safe     초록  = 예산 안에서 안전 / 지출 감소 / 기록 완료
+     --money-status-caution  주황  = 주의 (예산 70% 이상)
+     --money-status-over     빨강  = 예산 초과 / 지출 증가
+   *-ink 는 같은 색의 진한 글자용(옅은 배지 배경 위 4.5:1 대비).
+   색만으로 뜻을 전하지 않는다 → 배지·증감에는 항상 아이콘(✓ ! ▲ ▼)이나 글자를 같이 쓴다.
+   쓰는 곳: Budget 탭 배지·막대, 요약 카드 예산 막대(초과), Trend 증감, 빠른 기록 완료 문구
+   ============================================================ */
+:root {
+  --money-status-safe: #5fbf8f;
+  --money-status-safe-ink: #23774f;
+  --money-status-caution: #eaa24f;
+  --money-status-caution-ink: #9a5a12;
+  --money-status-over: #e0607a;
+  --money-status-over-ink: #b42f4d;
+}
+
+body.theme-glass-dark,
+body.theme-aurora {
+  --money-status-safe-ink: #8fe0b6;
+  --money-status-caution-ink: #ffc27a;
+  --money-status-over-ink: #ff9aae;
+}
+
+
+/* ============================================================
    1. 위젯 뼈대와 공통 요소
    ------------------------------------------------------------
    위젯 본문 스크롤 영역, 카드 틀(.money-detail-card), 작은 제목(eyebrow), 버튼, 빈 상태,
@@ -489,7 +517,7 @@ body.theme-glass-dark .money-purchase-dialog {
 
 /* 예산 초과(100%) — 경고색 */
 .money-budget-progress.is-over .money-budget-progress-fill {
-  background: hsl(var(--destructive, 0 72% 58%));
+  background: var(--money-status-over);
 }
 
 .money-stat-tile {
@@ -563,11 +591,12 @@ body.theme-glass-dark .money-insight-tile {
   background: hsl(var(--primary) / 0.75);
 }
 
-.money-insight-bar:nth-child(2) > span { background: #d58fe0; }
-.money-insight-bar:nth-child(3) > span { background: #f2a66e; }
+/* 한 가지 강조색을 진하기만 다르게 (Handheld: premium-restraint — 강조색 하나) */
+.money-insight-bar:nth-child(2) > span { background: hsl(var(--primary) / 0.5); }
+.money-insight-bar:nth-child(3) > span { background: hsl(var(--primary) / 0.3); }
 
 .money-insight-tile.is-over > strong {
-  color: hsl(var(--destructive, 0 72% 58%));
+  color: var(--money-status-over-ink);
 }
 
 .money-mini-donut-legend {
@@ -628,13 +657,13 @@ body.theme-glass-dark .money-category-budget-row {
 }
 
 /* 막대·배지 색은 상태별 */
-.money-category-budget-row.is-safe .money-category-budget-track > span { background: #7fcfa8; }
-.money-category-budget-row.is-caution .money-category-budget-track > span { background: #f2b36e; }
-.money-category-budget-row.is-over .money-category-budget-track > span { background: #e0607a; }
+.money-category-budget-row.is-safe .money-category-budget-track > span { background: var(--money-status-safe); }
+.money-category-budget-row.is-caution .money-category-budget-track > span { background: var(--money-status-caution); }
+.money-category-budget-row.is-over .money-category-budget-track > span { background: var(--money-status-over); }
 
-.money-category-budget-row.is-safe .money-category-budget-badge { background: #7fcfa833; color: #2f8a62; }
-.money-category-budget-row.is-caution .money-category-budget-badge { background: #f2b36e33; color: #b06a1c; }
-.money-category-budget-row.is-over .money-category-budget-badge { background: #e0607a2e; color: #c23a58; }
+.money-category-budget-row.is-safe .money-category-budget-badge { background: color-mix(in srgb, var(--money-status-safe) 20%, transparent); color: var(--money-status-safe-ink); }
+.money-category-budget-row.is-caution .money-category-budget-badge { background: color-mix(in srgb, var(--money-status-caution) 20%, transparent); color: var(--money-status-caution-ink); }
+.money-category-budget-row.is-over .money-category-budget-badge { background: color-mix(in srgb, var(--money-status-over) 18%, transparent); color: var(--money-status-over-ink); }
 
 .money-category-manage-row input[type="color"] {
   box-shadow: 0 0 0 1px hsl(var(--foreground) / 0.12);
@@ -667,5 +696,5 @@ body.theme-glass-dark .money-quick-chip > button:first-child {
 }
 
 .money-quick-added {
-  color: #2f8a62;
+  color: var(--money-status-safe-ink);
 }
