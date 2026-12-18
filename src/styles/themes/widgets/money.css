@@ -594,3 +594,48 @@ body.theme-glass-dark .money-insight-tile {
 .money-sankey-legend {
   color: hsl(var(--foreground) / var(--gd-label-secondary));
 }
+
+/* ============================================================
+   9. Budget — 색 (배치: src/styles/widgets/money.css "9. Budget")
+   ============================================================ */
+.money-category-budget-row {
+  background: hsl(0 0% 100% / 0.34);
+  border: 1px solid hsl(0 0% 100% / 0.42);
+}
+
+body.theme-glass-dark .money-category-budget-row {
+  background: rgb(255 255 255 / 0.05);
+  border-color: rgb(184 202 246 / 0.16);
+}
+
+/* 아이콘 = 카테고리 색 옅게 + 글자 진하게 */
+.money-category-budget-icon {
+  background: color-mix(in srgb, var(--money-color) 55%, transparent);
+  color: hsl(var(--foreground) / 0.8);
+}
+
+.money-category-budget-copy {
+  color: hsl(var(--foreground) / var(--gd-label-primary));
+}
+
+.money-category-budget-copy span,
+.money-category-budget-editor {
+  color: hsl(var(--foreground) / var(--gd-label-secondary));
+}
+
+.money-category-budget-track {
+  background: hsl(var(--foreground) / 0.08);
+}
+
+/* 막대·배지 색은 상태별 */
+.money-category-budget-row.is-safe .money-category-budget-track > span { background: #7fcfa8; }
+.money-category-budget-row.is-caution .money-category-budget-track > span { background: #f2b36e; }
+.money-category-budget-row.is-over .money-category-budget-track > span { background: #e0607a; }
+
+.money-category-budget-row.is-safe .money-category-budget-badge { background: #7fcfa833; color: #2f8a62; }
+.money-category-budget-row.is-caution .money-category-budget-badge { background: #f2b36e33; color: #b06a1c; }
+.money-category-budget-row.is-over .money-category-budget-badge { background: #e0607a2e; color: #c23a58; }
+
+.money-category-manage-row input[type="color"] {
+  box-shadow: 0 0 0 1px hsl(var(--foreground) / 0.12);
+}

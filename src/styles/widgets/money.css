@@ -29,6 +29,7 @@
       6. 지출 입력·편집 폼
       7. Wishlist
       8. Recurring
+      9. Budget (카테고리별 예산 · 카테고리 관리) — 파일 맨 끝
    ============================================================ */
 
 /* ============================================================
@@ -1614,3 +1615,147 @@ button.money-insight-tile {
 
 /* Aurora's wallpaper is dark, so muted Money metadata needs a brighter floor
    in the full-view cards and recurring transaction rows. */
+
+/* ============================================================
+   9. Budget — 카테고리별 예산 · 카테고리 관리
+   ------------------------------------------------------------
+   쓰는 곳: MoneyWidget.tsx → section === "budget" (위쪽 탭의 돼지저금통 아이콘)
+   색: src/styles/themes/widgets/money.css "9. Budget"
+   모바일 세로: src/styles/responsive/money-mobile-portrait.css "H. Budget"
+   ============================================================ */
+
+/* 두 카드 배치: 넓으면 좌(예산 목록) 우(관리), 좁으면 위아래 */
+.money-budget-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--gd-widget-section-gap);
+  align-items: start;
+}
+
+.money-category-budget-list,
+.money-category-manage-list {
+  display: grid;
+  gap: var(--gd-space-xs);
+}
+
+/* [Figma] Category Budget Row
+   1줄: [아이콘 36px][이름/금액 (늘어남)][배지][연필]
+   2줄:            [━━━ 사용률 막대 (이름 아래부터 끝까지) ━━━]
+   3줄: 편집 중일 때만 예산 입력칸 */
+.money-category-budget-row {
+  min-width: 0;
+  padding: 10px 10px 10px 12px;
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 6px;
+}
+
+.money-category-budget-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.money-category-budget-copy {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.money-category-budget-copy strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--gd-widget-text-meta);
+  font-weight: 900;
+}
+
+.money-category-budget-copy span {
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 상태 배지 (Safe / Caution / Over) */
+.money-category-budget-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.money-category-budget-track {
+  grid-column: 2 / -1;
+  height: 5px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.money-category-budget-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.money-category-budget-editor {
+  grid-column: 2 / -1;
+  display: grid;
+  gap: 4px;
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 800;
+}
+
+/* [Figma] Category Manage Row: [색 28px][이름][예산 96px][삭제 34px] */
+.money-category-manage-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 96px 34px;
+  align-items: center;
+  gap: var(--gd-space-xs);
+}
+
+.money-category-manage-row input[type="color"] {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  background: none;
+}
+
+.money-category-manage-row input:not([type="color"]),
+.money-category-add input {
+  min-width: 0;
+  min-height: 34px;
+  padding: 0 var(--gd-space-sm);
+}
+
+/* 새 카테고리 추가 줄: [이름 입력 (늘어남)][Add] */
+.money-category-add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--gd-space-xs);
+  margin-top: var(--gd-space-sm);
+}
+
+.money-category-add .money-submit-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-inline: var(--gd-space-md, 12px);
+}

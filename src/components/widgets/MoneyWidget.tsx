@@ -41,6 +41,8 @@ import {
   Maximize2,
   Minimize2,
   Heart,
+  Pencil,
+  PiggyBank,
   Plus,
   ReceiptText,
   Repeat,
@@ -55,6 +57,7 @@ import { useLocalStorage } from "../../hooks/useLocalStorage";
 import { cn } from "../../lib/utils";
 import type {
   MoneyCategory,
+  MoneyCategoryDefinition,
   MoneyChannel,
   MoneyData,
   MoneyExpenseType,
@@ -85,6 +88,7 @@ import {
   groupTransactionsByDate,
   getActiveMoneyCategories,
   setActiveMoneyCategories,
+  moneyCategoryColorPalette,
   moneyStoreDefaults,
   normalizeMoneyHashtags,
   normalizeMoneyLabel,
@@ -1207,6 +1211,10 @@ export const MoneyWidget = () => {
   const defaultCustomRange = getMonthRangeFromDate(parseInputDate(todayInput()));
   /* Summary 카드의 Budget 타일을 눌렀을 때 입력칸으로 바뀌는지 여부 (UI 전용) */
   const [isBudgetEditing, setIsBudgetEditing] = useState(false);
+  /* Budget 탭: 예산 금액을 펼쳐서 편집 중인 카테고리 id */
+  const [editingCategoryBudgetId, setEditingCategoryBudgetId] = useState<string | null>(null);
+  /* Budget 탭 > Manage categories 의 "새 카테고리" 입력값 */
+  const [newCategoryLabel, setNewCategoryLabel] = useState("");
   /* Recurring 탭에서 지금 펼쳐서 편집 중인 반복 지출 id (없으면 null) */
   const [editingRecurringId, setEditingRecurringId] = useState<string | null>(null);
   const [periodPreset, setPeriodPreset] = useState<MoneyPeriodPreset>("month");
@@ -1814,6 +1822,68 @@ export const MoneyWidget = () => {
     setEditingRecurringId((current) => (current === id ? null : id));
   };
 
+  /* ── 카테고리 관리 (Budget 탭) ───────────────────────────── */
+  const updateCategory = (id: string, patch: Partial<MoneyCategoryDefinition>) => {
+    setMoneyData((prev) => ({
+      ...prev,
+      categories: prev.categories.map((category) =>
+        category.id === id ? { ...category, ...patch } : category
+      ),
+    }));
+  };
+
+  const addCategory = (event: FormEvent) => {
+    event.preventDefault();
+    const label = newCategoryLabel.trim();
+    if (!label) return;
+    setMoneyData((prev) => {
+      if (prev.categories.some((category) => category.label.toLowerCase() === label.toLowerCase())) {
+        return prev;
+      }
+      const used = new Set(prev.categories.map((category) => category.color));
+      const color =
+        moneyCategoryColorPalette.find((candidate) => !used.has(candidate)) ??
+        moneyCategoryColorPalette[prev.categories.length % moneyCategoryColorPalette.length];
+      const next: MoneyCategoryDefinition = {
+        id: createId("money-category"),
+        label,
+        color,
+        subcategories: [],
+        budget: 0,
+      };
+      /* "Other" 는 항상 맨 끝에 두고 그 앞에 새 카테고리를 넣는다 */
+      const others = prev.categories.filter((category) => category.id === "Other");
+      return {
+        ...prev,
+        categories: [...prev.categories.filter((category) => category.id !== "Other"), next, ...others],
+      };
+    });
+    setNewCategoryLabel("");
+  };
+
+  /* 카테고리 삭제: 그 카테고리를 쓰던 지출·위시리스트·반복지출·템플릿은 "Other" 로 옮긴다 */
+  const removeCategory = (id: string) => {
+    if (id === "Other") return;
+    const label = getCategoryDefinition(id).label;
+    if (!window.confirm(`Delete "${label}"? Its records move to Other.`)) return;
+    setMoneyData((prev) => ({
+      ...prev,
+      categories: prev.categories.filter((category) => category.id !== id),
+      transactions: prev.transactions.map((item) =>
+        item.category === id ? { ...item, category: "Other", subcategory: undefined } : item
+      ),
+      wishlist: prev.wishlist.map((item) =>
+        item.category === id ? { ...item, category: "Other", subcategory: undefined } : item
+      ),
+      recurring: prev.recurring.map((item) =>
+        item.category === id ? { ...item, category: "Other", subcategory: undefined } : item
+      ),
+      templates: prev.templates.map((item) =>
+        item.category === id ? { ...item, category: "Other", subcategory: "" } : item
+      ),
+    }));
+  };
+
   const removeRecurring = (id: string) => {
     setMoneyData((prev) => ({
       ...prev,
@@ -1863,7 +1933,7 @@ export const MoneyWidget = () => {
         <div className="money-detail">
           {/* Figma Component Set: Section Tab / Default · Selected */}
           <nav className="money-section-tabs" aria-label="Money sections">
-            {(["overview", "spending", "wishlist", "recurring"] as MoneySection[]).map(
+            {(["overview", "spending", "budget", "wishlist", "recurring"] as MoneySection[]).map(
               (item) => (
                 <button
                   key={item}
@@ -1876,6 +1946,7 @@ export const MoneyWidget = () => {
                   {item === "overview" && <ReceiptText className="w-3.5 h-3.5" />}
                   {item === "spending" && <ShoppingBag className="w-3.5 h-3.5" />}
                   {item === "wishlist" && <Heart className="w-3.5 h-3.5" />}
+                  {item === "budget" && <PiggyBank className="w-3.5 h-3.5" />}
                   {item === "recurring" && <Repeat className="w-3.5 h-3.5" />}
                   <span>{item[0].toUpperCase() + item.slice(1)}</span>
                 </button>
@@ -3014,6 +3085,185 @@ export const MoneyWidget = () => {
                 ) : (
                   <div className="money-empty">Select a wishlist item to edit.</div>
                 )}
+              </section>
+            </div>
+          )}
+
+          {/* ── [Figma] Budget 탭 ─────────────────────────────────────
+             레퍼런스 "예산" 화면. 두 카드로 구성:
+               ① Category budgets: 예산이 있는(또는 이번 기간에 쓴) 카테고리 행 목록
+                  행 = [색 아이콘][이름 / 쓴 돈 · 예산][상태 배지][연필]
+                       [━━━━━━ 사용률 막대 ━━━━━━]
+                  상태 배지: Safe(<70%) · Caution(70~99%) · Over(100%+)
+                  연필(또는 행)을 누르면 그 자리에서 예산 금액을 고친다.
+               ② Manage categories: 카테고리 이름·색·예산 편집, 추가, 삭제
+             배치: src/styles/widgets/money.css "9. Budget"
+             색:   src/styles/themes/widgets/money.css "9. Budget"
+             모바일 세로: src/styles/responsive/money-mobile-portrait.css "H. Budget"
+          ─────────────────────────────────────────────────────────── */}
+          {section === "budget" && (
+            <div className="money-budget-layout">
+              <section className="money-detail-card money-list-card">
+                <div className="money-section-heading">
+                  <div>
+                    <span className="money-kicker">{selectedRange.label}</span>
+                    <h3>Category budgets</h3>
+                  </div>
+                </div>
+
+                <div className="money-category-budget-list">
+                  {money.categories
+                    .map((category) => {
+                      const spent = getTotalAmount(
+                        periodTransactions.filter((item) => item.category === category.id)
+                      );
+                      return { category, spent, budget: category.budget ?? 0 };
+                    })
+                    .filter((row) => row.budget > 0 || row.spent > 0)
+                    .sort((a, b) => (b.budget > 0 ? 1 : 0) - (a.budget > 0 ? 1 : 0) || b.spent - a.spent)
+                    .map(({ category, spent, budget }) => {
+                      const percent = budget > 0 ? Math.round((spent / budget) * 100) : 0;
+                      const status =
+                        budget <= 0 ? "none" : percent >= 100 ? "over" : percent >= 70 ? "caution" : "safe";
+                      const isEditing = editingCategoryBudgetId === category.id;
+                      return (
+                        <article
+                          key={category.id}
+                          className={cn("money-category-budget-row", `is-${status}`)}
+                          style={{ "--money-color": category.color } as CSSProperties}
+                        >
+                          <span className="money-category-budget-icon" aria-hidden="true">
+                            {category.label.slice(0, 1)}
+                          </span>
+                          <button
+                            type="button"
+                            className="money-category-budget-copy"
+                            onClick={() => setEditingCategoryBudgetId(isEditing ? null : category.id)}
+                          >
+                            <strong>{category.label}</strong>
+                            <span>
+                              {formatWon(spent)}
+                              {budget > 0 ? ` / ${formatWon(budget)}` : " · no budget"}
+                            </span>
+                          </button>
+                          {status !== "none" && (
+                            <em className="money-category-budget-badge">
+                              {status === "over" ? "Over" : status === "caution" ? "Caution" : "Safe"}
+                            </em>
+                          )}
+                          <button
+                            type="button"
+                            className="money-icon-button gd-hit-target"
+                            onClick={() => setEditingCategoryBudgetId(isEditing ? null : category.id)}
+                            title={`Edit ${category.label} budget`}
+                          >
+                            <Pencil className="w-3.5 h-3.5" />
+                          </button>
+                          {budget > 0 && (
+                            <span className="money-category-budget-track" aria-hidden="true">
+                              <span style={{ width: `${Math.min(100, percent)}%` }} />
+                            </span>
+                          )}
+                          {isEditing && (
+                            <label className="money-category-budget-editor">
+                              <span>Monthly budget</span>
+                              <input
+                                type="number"
+                                inputMode="numeric"
+                                min={0}
+                                autoFocus
+                                value={category.budget || ""}
+                                placeholder="0 = no budget"
+                                onChange={(event) =>
+                                  updateCategory(category.id, {
+                                    budget: Math.max(0, Number(event.target.value) || 0),
+                                  })
+                                }
+                                onKeyDown={(event) => {
+                                  if (event.key === "Enter") setEditingCategoryBudgetId(null);
+                                }}
+                              />
+                            </label>
+                          )}
+                        </article>
+                      );
+                    })}
+                  {money.categories.every((category) => !category.budget) && (
+                    <div className="money-empty">
+                      No category budgets yet. Set one below in Manage categories.
+                    </div>
+                  )}
+                </div>
+              </section>
+
+              <section className="money-detail-card money-form-card">
+                <div className="money-section-heading">
+                  <div>
+                    <span className="money-kicker">Categories</span>
+                    <h3>Manage categories</h3>
+                  </div>
+                </div>
+
+                {/* [Figma] Category Manage Row: [색 선택][이름 입력][예산 입력][삭제] */}
+                <div className="money-category-manage-list">
+                  {money.categories.map((category) => (
+                    <div key={category.id} className="money-category-manage-row">
+                      <input
+                        type="color"
+                        value={category.color}
+                        onChange={(event) => updateCategory(category.id, { color: event.target.value })}
+                        aria-label={`${category.label} color`}
+                      />
+                      <input
+                        value={category.label}
+                        onChange={(event) => updateCategory(category.id, { label: event.target.value })}
+                        onBlur={(event) =>
+                          updateCategory(category.id, {
+                            label: event.target.value.trim() || category.id,
+                          })
+                        }
+                        aria-label="Category name"
+                      />
+                      <input
+                        type="number"
+                        inputMode="numeric"
+                        min={0}
+                        value={category.budget || ""}
+                        placeholder="Budget"
+                        onChange={(event) =>
+                          updateCategory(category.id, {
+                            budget: Math.max(0, Number(event.target.value) || 0),
+                          })
+                        }
+                        aria-label={`${category.label} monthly budget`}
+                      />
+                      {category.id === "Other" ? (
+                        <span className="money-category-manage-spacer" />
+                      ) : (
+                        <button
+                          type="button"
+                          className="money-icon-button gd-hit-target"
+                          onClick={() => removeCategory(category.id)}
+                          title={`Delete ${category.label}`}
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                <form className="money-category-add" onSubmit={addCategory}>
+                  <input
+                    value={newCategoryLabel}
+                    onChange={(event) => setNewCategoryLabel(event.target.value)}
+                    placeholder="New category (e.g. Pets)"
+                    aria-label="New category name"
+                  />
+                  <button type="submit" className="money-submit-button" disabled={!newCategoryLabel.trim()}>
+                    <Plus className="w-3.5 h-3.5" /> Add
+                  </button>
+                </form>
               </section>
             </div>
           )}

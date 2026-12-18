@@ -49,7 +49,8 @@ export type MoneyWishlistStatus =
   | "purchased"
   | "dropped";
 
-export type MoneySection = "overview" | "spending" | "wishlist" | "recurring";
+/** 위쪽 세그먼트 탭 5개. "budget" = 카테고리별 예산 + 카테고리 관리 */
+export type MoneySection = "overview" | "spending" | "budget" | "wishlist" | "recurring";
 
 export type MoneySpendingView =
   | "All"

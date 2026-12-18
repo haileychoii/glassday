@@ -29,6 +29,8 @@
      E. 도넛 + 카테고리 목록    .money-chart-layout / .money-category-row
      F. 가게별 막대            .money-store-row
      G. Recurring 행           .money-recurring-row
+     H. Budget 탭              .money-category-budget-row / .money-category-manage-row
+     I. 빠른 기록 칩            .money-quick-add
    ============================================================ */
 
 @media (max-width: 640px) and (orientation: portrait) {
@@ -55,7 +57,7 @@
      money.css 의 "좁으면 글자 숨김" 규칙을 여기서 되돌린다. */
   .money-widget .money-section-tabs {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr)); /* Overview·Spending·Budget·Wishlist·Recurring */
     gap: 4px;
     padding: 4px;
     border: 0;
@@ -269,5 +271,20 @@
 
   .money-widget .money-recurring-row .money-recurring-editor {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* ── H. Budget 탭 ──────────────────────────────────────────
+     카드 두 개를 위아래로, 관리 행은 예산칸을 좁게 */
+  .money-widget .money-budget-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .money-widget .money-category-manage-row {
+    grid-template-columns: 28px minmax(0, 1fr) 84px 34px;
+  }
+
+  /* 탭이 5개라 글자를 조금 줄인다 */
+  .money-widget .money-section-tab {
+    font-size: 10px;
   }
 }
