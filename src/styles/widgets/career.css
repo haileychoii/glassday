@@ -685,8 +685,7 @@ html body .mobile-layout .career-status-select {
 .career-modal-kicker {
   font-size: var(--gd-widget-text-caption);
   font-weight: 850;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0; /* 문장형 라벨: 대문자·넓은 자간 없음 */
 }
 
 .career-floating-title h2 {
@@ -718,8 +717,7 @@ html body .mobile-layout .career-status-select {
   margin-bottom: var(--gd-sp-3);
   font-size: var(--gd-widget-text-meta);
   font-weight: 850;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0; /* 문장형 라벨: 대문자·넓은 자간 없음 */
 }
 
 .career-field input,
@@ -1276,8 +1274,7 @@ html body .mobile-layout .career-status-select {
 .career-cover-limit-field span {
   font-size: var(--gd-widget-text-caption) !important;
   font-weight: 850 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
+  letter-spacing: 0 !important; /* 문장형 라벨 */
 }
 
 .career-cover-limit-field input {

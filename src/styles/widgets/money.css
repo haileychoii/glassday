@@ -140,8 +140,7 @@
   display: block;
   font-size: var(--gd-widget-text-caption);
   font-weight: 850;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0; /* 문장형 라벨: 대문자·넓은 자간 없음 */
 }
 
 .money-empty {

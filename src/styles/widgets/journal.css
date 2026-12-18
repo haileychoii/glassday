@@ -146,7 +146,6 @@
   font-size: var(--gd-widget-text-caption);
   font-weight: 750;
   line-height: 1.2;
-  text-transform: uppercase;
 }
 
 .journal-summary-card > strong {

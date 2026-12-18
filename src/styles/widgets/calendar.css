@@ -306,6 +306,7 @@
 .calendar-event-item {
   width: 100%;
   padding: var(--gd-widget-panel-pad);
+  padding-left: 22px; /* 왼쪽 색 막대(10px + 4px) 다음 8px 띄우고 글자 시작 */
   text-align: left;
   transition: 160ms ease;
 }
@@ -319,9 +320,9 @@
 html:not([data-theme="pixel-desk"]) .calendar-event-item::before {
   content: "";
   position: absolute;
-  left: var(--gd-sp-1);
-  top: var(--gd-sp-2);
-  bottom: var(--gd-sp-2);
+  left: 10px;
+  top: 12px;
+  bottom: 12px;
   width: 4px;
   border-radius: var(--gd-radius-pill);
 }

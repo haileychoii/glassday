@@ -135,10 +135,13 @@
   padding: var(--study10-panel-pad);
 }
 
+/* 머리 줄: [제목][버튼들]. 폭이 모자라면 버튼 줄이 제목 아래로 내려간다(폰에서 겹침 방지) */
 .study10-panel-heading {
   min-width: 0;
   min-height: 30px;
   display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--gd-sp-2);
   align-items: center;
   justify-content: space-between;
   gap: var(--study10-gap);
@@ -153,6 +156,7 @@
 
 .study10-panel-actions {
   flex: 0 0 auto;
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: var(--gd-sp-1);
@@ -261,9 +265,11 @@
   white-space: nowrap;
 }
 
+/* Goal 타일: [분 입력][달성 %] 는 항상 한 줄 */
 .study10-goal-line {
   min-width: 0;
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--study10-gap-tight);
@@ -280,6 +286,8 @@
 
 .study10-goal-line strong {
   font-size: var(--gd-widget-text-item);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .study10-progress {
@@ -638,6 +646,14 @@
 .study10-panel-heading span {
   font-size: var(--gd-widget-text-meta);
   font-weight: 780;
+  white-space: nowrap; /* "Today's note" 가 두 줄로 꺾이지 않게 */
+}
+
+/* 폰 세로: Today's note 설명(small)은 숨김 — 입력칸 placeholder 가 같은 안내를 한다 */
+@media (max-width: 640px) {
+  .study10-note-panel .study10-panel-heading small {
+    display: none;
+  }
 }
 
 /* ============================================================

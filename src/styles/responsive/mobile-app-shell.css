@@ -2800,25 +2800,29 @@ body:has(.mobile-layout)
    * pixel height unless mobile binds it to this fixed mobile slot. */
   body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="timer"]
     > .widget-instance-root {
+    /* 반응형: 칸 높이를 내용(모드 줄 + 원형 시계 + 버튼 줄)에 맞춰 늘린다.
+       예전엔 100% 고정이라 좁은 칸에서 가운데 원 높이가 0 이 되어 25:00 이 버튼 위에 겹쳤다. */
     width: 100% !important;
-    height: 100% !important;
+    height: auto !important;
     min-height: 0 !important;
-    max-height: 100% !important;
+    max-height: none !important;
   }
 
   /* Fill the timer card and its body so the controls use the full base height. */
   body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="timer"]
     > .widget-instance-root > .glass-card.timer-widget {
     display: grid !important;
-    grid-template-rows: var(--mobile-widget-header-height) minmax(0, 1fr) !important;
+    grid-template-rows: var(--mobile-widget-header-height) auto !important;
+    height: auto !important;
     overflow: hidden !important;
   }
 
   body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="timer"]
     > .widget-instance-root > .glass-card.timer-widget > .widget-frame__body {
     display: grid !important;
-    grid-template-rows: minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
     grid-row: 2 !important;
+    height: auto !important;
     align-self: stretch !important;
     box-sizing: border-box !important;
     overflow: hidden !important;
@@ -2830,12 +2834,14 @@ body:has(.mobile-layout)
     position: relative !important;
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-rows: minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
     width: 100% !important;
-    height: 100% !important;
+    height: auto !important;
     min-width: 0 !important;
     min-height: 0 !important;
     align-self: stretch !important;
+    /* timer.css 의 container-type: size 는 높이를 내용과 끊어 0 으로 만든다 → 폭 기준만 사용 */
+    container-type: inline-size !important;
   }
 
   :is(
@@ -2845,14 +2851,14 @@ body:has(.mobile-layout)
     position: relative !important;
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-rows: 40px minmax(0, 1fr) !important;
+    grid-template-rows: 40px auto !important;
     grid-row: 1 !important;
     align-items: stretch !important;
     justify-items: stretch !important;
     gap: var(--gd-mobile-space-2) !important;
     align-content: stretch !important;
     width: 100% !important;
-    height: 100% !important;
+    height: auto !important;
     min-width: 0 !important;
     min-height: 0 !important;
     padding: 0 0 calc(44px + var(--gd-mobile-space-2)) !important;
@@ -2907,7 +2913,7 @@ body:has(.mobile-layout)
     width: 100% !important;
     height: auto !important;
     min-width: 0 !important;
-    min-height: 0 !important;
+    min-height: clamp(132px, 42vw, 180px) !important; /* 원형 시계 자리: 폰 폭에 비례 */
     container-type: size !important;
     place-items: center !important;
   }
@@ -2917,7 +2923,7 @@ body:has(.mobile-layout)
     body:has(.mobile-layout) .timer-floating-window
   ) .timer-widget-layout:not(.is-settings-visible) .timer-widget-focus-stage {
     /* Fill the middle track while preserving a gap above the action row. */
-    --timer-stage-size: min(116px, 100cqi, 100cqb) !important;
+    --timer-stage-size: min(180px, 100cqi, 100cqb) !important;
     display: grid !important;
     place-items: center !important;
     width: var(--timer-stage-size) !important;
@@ -2951,7 +2957,7 @@ body:has(.mobile-layout)
     .mobile-layout [data-widget-id="timer"],
     body:has(.mobile-layout) .timer-floating-window
   ) .timer-widget-layout:not(.is-settings-visible) .timer-widget-clock {
-    font-size: clamp(28px, 8cqi, 32px) !important;
+    font-size: clamp(28px, 16cqb, 40px) !important;
     line-height: 1 !important;
     white-space: nowrap !important;
     word-break: keep-all !important;
@@ -4329,7 +4335,7 @@ body:has(.mobile-layout) .mobile-layout .mobile-navigation
 
   /* Give event and application titles breathing room from their retro borders. */
   body:has(.mobile-layout) .mobile-widget-slot[data-widget-id="calendar"] .calendar-event-item {
-    padding: var(--gd-sp-2) var(--gd-sp-3) !important;
+    padding: var(--gd-sp-2) var(--gd-sp-3) var(--gd-sp-2) 22px !important; /* 왼쪽: 색 막대 자리 */
     /* 색 표시는 테두리가 아니라 둥근 막대(::before, widgets/calendar.css) */
   }
 
@@ -4483,3 +4489,4 @@ body:has(.mobile-layout) .mobile-layout .calendar-event-list {
 .mobile-layout .mobile-widget-slot[data-widget-id="memo"] .widget-frame__icon {
   display: none;
 }
+

@@ -110,7 +110,9 @@
 @media (max-width: 767px) {
   /* from responsive/mobile-app-shell.css */
   .mobile-layout .mobile-dashboard > .mobile-widget-slot[data-widget-id="timer"] {
-    height: var(--gd-mobile-widget-timer-height) !important;
+    /* 반응형: 고정 높이 대신 최소 높이 — 내용이 길면 칸이 늘어난다 */
+    height: auto !important;
+    min-height: var(--gd-mobile-widget-timer-height) !important;
   }
 }
 
@@ -119,9 +121,9 @@
   body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="timer"]
       > .widget-instance-root > .glass-card.timer-widget {
     width: 100% !important;
-    height: 100% !important;
+    height: auto !important;
     min-height: 0 !important;
-    max-height: 100% !important;
+    max-height: none !important;
   }
 }
 
@@ -146,7 +148,7 @@
 @media (max-width: 767px) {
   /* from responsive/mobile-app-shell.css */
   body:has(.mobile-layout) :is(.calendar-widget-card, .calendar-full-view-layer) .calendar-event-item {
-    padding: var(--gd-sp-2) var(--gd-sp-3) !important;
+    padding: var(--gd-sp-2) var(--gd-sp-3) var(--gd-sp-2) 22px !important; /* 왼쪽: 색 막대 자리 */
   }
 }
 
