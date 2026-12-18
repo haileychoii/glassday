@@ -340,30 +340,3 @@ body:is([data-theme="retro"], .theme-retro) {
   background: var(--dc-butter) !important;
   box-shadow: var(--dc-outline), var(--dc-drop-small) !important;
 }
-
-/* [Figma] Pink Diary / 위젯 제목줄 — 레트로 창 버튼 장식
-   - 대응 화면: 모든 위젯 카드의 제목줄(.widget-frame__header / .glass-card-header) 왼쪽 위 구석
-   - 참고 이미지(DIGI CUTIE 스티커)의 픽셀 창 제목줄에 있는 작은 네모 버튼 3개(_ □ ×)를 흉내낸 순수 장식
-   - 그림(::after)이라 클릭되지 않고(pointer-events:none), 오른쪽 + 버튼·액션 버튼과 겹치지 않게 왼쪽 위 6px 에 둔다
-   - 쓰는 곳: components/widgets/* 의 위젯 프레임 헤더 (tsx 변경 없음) */
-:is(html, body):is([data-theme="retro"], .theme-retro) :is(.widget-frame__header, .glass-card-header):not(#gd-digi) {
-  position: relative;
-}
-
-:is(html, body):is([data-theme="retro"], .theme-retro) :is(.widget-frame__header, .glass-card-header):not(#gd-digi)::after {
-  content: "";
-  position: absolute;
-  top: 7px;
-  left: 12px;
-  width: 34px;
-  height: 7px;
-  pointer-events: none;
-  /* 7px 네모 3개(흰 칸 + 핑크 테두리), 사이 간격 6px */
-  background:
-    linear-gradient(var(--dc-white), var(--dc-white)) 1px 1px / 5px 5px no-repeat,
-    linear-gradient(var(--dc-white), var(--dc-white)) 14px 1px / 5px 5px no-repeat,
-    linear-gradient(var(--dc-pink-light), var(--dc-pink-light)) 27px 1px / 5px 5px no-repeat,
-    linear-gradient(var(--dc-ink), var(--dc-ink)) 0 0 / 7px 7px no-repeat,
-    linear-gradient(var(--dc-ink), var(--dc-ink)) 13px 0 / 7px 7px no-repeat,
-    linear-gradient(var(--dc-pink-hot), var(--dc-pink-hot)) 26px 0 / 7px 7px no-repeat;
-}
