@@ -5,7 +5,7 @@
  * 기준: 사용자가 보낸 참고 이미지 (DIGI CUTIE 스티커 시트, 핑크 픽셀 하트·START 버튼,
  *       핑크 게임기 홈 화면, "The Stitch Keeper" 핑크 레트로 창).
  * 참고 이미지 공통점 → 이 파일의 규칙:
- *   1) 진한 장미-자두색 외곽선(--dc-ink)으로 모든 카드·버튼 윤곽을 또렷하게 그린다.
+ *   1) 중간 핑크 외곽선(--dc-ink)으로 모든 카드·버튼 윤곽을 또렷하게 그린다.
  *   2) 그 아래 같은 계열의 "딱딱한 그림자"(번지지 않고 오른쪽 아래로 2~3px 밀린 면)로
  *      스티커가 종이 위에 붙은 듯한 입체감.
  *   3) 위젯 제목줄 = 레트로 창 제목 표시줄: 분홍 → 라벤더 가로 그라데이션 + 아래 외곽선.
@@ -22,10 +22,10 @@
 
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro) {
   /* ── Digi Cutie 팔레트 ── */
-  --dc-ink: #8e4466;          /* 외곽선·글자 강조: 진한 장미-자두 */
-  --dc-ink-soft: #d58aac;     /* 안쪽 칸 외곽선, 딱딱한 그림자 */
-  --dc-text: #4a2a3b;         /* 본문 글자 */
-  --dc-muted: #8a6377;        /* 보조 글자 */
+  --dc-ink: #e27fae;          /* 외곽선: 참고 이미지의 중간 핑크 (예전 진한 자두색 #8e4466 은 너무 무거움) */
+  --dc-ink-soft: #f3b6d1;     /* 안쪽 칸 외곽선, 딱딱한 그림자 */
+  --dc-text: #6a3d66;         /* 본문 글자: 자두-보라 (참고: 스티커 글씨) */
+  --dc-muted: #a7789f;        /* 보조 글자 */
   --dc-pink: #f9c9dc;         /* 기본 분홍 */
   --dc-pink-light: #fde6ef;   /* 연분홍 종이 */
   --dc-pink-strong: #ef8fb6;  /* 사탕 버튼 */
@@ -33,7 +33,7 @@
   --dc-lavender: #c9c4f3;     /* 라벤더 */
   --dc-periwinkle: #9a9be3;   /* 페리윙클 */
   --dc-cream: #fff8ee;        /* 크림 종이(창 안쪽) */
-  --dc-butter: #fdeec4;       /* 버터 크림 포인트 */
+  --dc-butter: #f6eefe;       /* 포인트 칸: 연라벤더 (참고 이미지엔 노랑 대신 라벤더·분홍) */
   --dc-white: #ffffff;
   /* 외곽선 + 딱딱한 그림자 묶음 (크기에 영향 없는 그림자만 사용) */
   --dc-outline: inset 0 0 0 2px var(--dc-ink);
@@ -75,9 +75,9 @@ body:is([data-theme="retro"], .theme-retro) {
   color: var(--dc-text) !important;
   background-color: var(--dc-pink-light) !important;
   background-image:
-    linear-gradient(rgb(255 255 255 / 0.7) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.7) 1px, transparent 1px),
-    linear-gradient(160deg, #fde3ee 0%, #f9d3e4 55%, #e9dcf8 100%) !important;
+    linear-gradient(rgb(243 182 209 / 0.45) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(243 182 209 / 0.45) 1px, transparent 1px),
+    linear-gradient(160deg, #fff5f9 0%, #fde8f1 60%, #f1ebfd 100%) !important; /* 흰 종이 위 분홍 모눈 */
   background-size: 24px 24px, 24px 24px, 100% 100% !important;
   background-attachment: fixed !important;
 }
