@@ -393,6 +393,12 @@
   .today-focus-section {
     padding: var(--gd-widget-panel-pad) !important;
   }
+
+  /* Calendar 일정 카드는 왼쪽 색 막대(left 10px, 폭 4px) 자리를 비워 둔다.
+     위 공통 padding 이 막대 자리를 덮어 막대가 글자 위에 겹치던 문제 수정. */
+  .calendar-event-item {
+    padding-left: 22px !important;
+  }
 }
 
 /* =========================================================
