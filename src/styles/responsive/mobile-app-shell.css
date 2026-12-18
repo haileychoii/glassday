@@ -4420,3 +4420,56 @@ body:has(.mobile-layout) .mobile-layout .calendar-event-list {
     padding: 0 !important;
   }
 }
+
+/* ============================================================================
+ * [Figma] Memo Widget / Header — 좁은 폰(≈360px) 넘침 방지
+ * ============================================================================
+ * 대응: MemoWidget.tsx 의 WidgetFrame actions (목록·추가·전체화면·편집 4개 버튼)
+ * 문제: 버튼 4개(44px) + 제목이 카드 폭보다 넓어 오른쪽 버튼과 본문 편집기가 잘림.
+ * 해결:
+ *  - 헤더/본문을 카드 폭 안에 가두기 (min-width:0, max-width:100%)
+ *  - 버튼 간격을 줄이고, 시각 크기는 38px, 터치 영역은 ::after 로 44px 유지
+ *  - 제목/메모 개수는 말줄임
+ * ============================================================================ */
+.mobile-layout .mobile-widget-slot[data-widget-id="memo"] :is(.widget-frame__header, .widget-frame__body) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mobile-layout .mobile-widget-slot[data-widget-id="memo"] .widget-frame__header > :first-child {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.mobile-layout .mobile-widget-slot[data-widget-id="memo"] .widget-frame__header :is(h2, h3, p) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobile-layout .mobile-widget-slot[data-widget-id="memo"] :is(.widget-frame__actions, .widget-frame__action-group) {
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+.mobile-layout .mobile-widget-slot[data-widget-id="memo"] .memo-widget-header-action {
+  position: relative;
+  width: 38px !important;
+  min-width: 38px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 !important;
+  justify-content: center;
+}
+
+.mobile-layout .mobile-widget-slot[data-widget-id="memo"] .memo-widget-header-action::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+}
+
+/* 본문 편집기는 카드 폭을 넘지 않는다 */
+.mobile-layout .mobile-widget-slot[data-widget-id="memo"] :is(.memo-app, .memo-workspace, .memo-editor) {
+  max-width: 100%;
+  box-sizing: border-box;
+}
