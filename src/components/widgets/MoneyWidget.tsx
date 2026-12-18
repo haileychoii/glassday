@@ -83,7 +83,8 @@ import {
   getSubcategories,
   getTotalAmount,
   groupTransactionsByDate,
-  moneyCategories,
+  getActiveMoneyCategories,
+  setActiveMoneyCategories,
   moneyStoreDefaults,
   normalizeMoneyHashtags,
   normalizeMoneyLabel,
@@ -623,7 +624,7 @@ const CategorySelect = ({
     onChange={(event) => onChange(event.target.value as MoneyCategory)}
     className={className}
   >
-    {moneyCategories.map((category) => (
+    {getActiveMoneyCategories().map((category) => (
       <option key={category.id} value={category.id}>
         {category.label}
       </option>
@@ -1253,6 +1254,9 @@ export const MoneyWidget = () => {
 
   // Normalize on read so old glassday.money data can coexist with the new model.
   const money = useMemo(() => normalizeMoneyData(storedMoney), [storedMoney]);
+  /* 사용자 카테고리 목록을 moneyUtils 의 공용 함수들(getCategoryDefinition 등)에 알려준다.
+     렌더 중 동기 대입이라 이 아래 모든 계산이 최신 목록을 본다. */
+  setActiveMoneyCategories(money.categories);
 
   // Every write goes through this helper so the persisted shape stays canonical.
   const setMoneyData = (updater: (data: MoneyData) => MoneyData) => {
@@ -1347,7 +1351,7 @@ export const MoneyWidget = () => {
       )
     : filteredSpending;
   const subcategoryOptionsByCategory = useMemo(() => {
-    return moneyCategories.reduce<Record<MoneyCategory, string[]>>(
+    return getActiveMoneyCategories().reduce<Record<MoneyCategory, string[]>>(
       (options, category) => {
         options[category.id] = getUniqueMoneyOptions([
           ...getSubcategories(category.id),
@@ -1366,7 +1370,7 @@ export const MoneyWidget = () => {
       },
       {} as Record<MoneyCategory, string[]>
     );
-  }, [money.recurring, money.transactions, money.wishlist]);
+  }, [money.categories, money.recurring, money.transactions, money.wishlist]);
   const filteredWishlist = filterWishlistByView(money.wishlist, wishlistView);
   const selectedWishlist =
     money.wishlist.find((item) => item.id === selectedWishlistId) ?? null;
@@ -1385,7 +1389,7 @@ export const MoneyWidget = () => {
         return {
           ...prev,
           category,
-          subcategory: subcategoryOptionsByCategory[category][0] ?? "",
+          subcategory: (subcategoryOptionsByCategory[category] ?? [])[0] ?? "",
         };
       }
 
@@ -1408,7 +1412,7 @@ export const MoneyWidget = () => {
         return {
           ...prev,
           category,
-          subcategory: subcategoryOptionsByCategory[category][0] ?? "",
+          subcategory: (subcategoryOptionsByCategory[category] ?? [])[0] ?? "",
         };
       }
 
@@ -1429,7 +1433,7 @@ export const MoneyWidget = () => {
         return {
           ...prev,
           category,
-          subcategory: subcategoryOptionsByCategory[category][0] ?? "",
+          subcategory: (subcategoryOptionsByCategory[category] ?? [])[0] ?? "",
         };
       }
 
@@ -2321,7 +2325,7 @@ export const MoneyWidget = () => {
                             updateExpenseDraft("subcategory", value)
                           }
                           category={expenseDraft.category}
-                          options={subcategoryOptionsByCategory[expenseDraft.category]}
+                          options={subcategoryOptionsByCategory[expenseDraft.category] ?? []}
                           scope="expense-add"
                         />
                       </label>
@@ -2541,7 +2545,7 @@ export const MoneyWidget = () => {
                           options={
                             subcategoryOptionsByCategory[
                               editingExpenseDraft.category
-                            ]
+                            ] ?? []
                           }
                           scope="expense-edit"
                         />
@@ -2731,7 +2735,7 @@ export const MoneyWidget = () => {
                           updateWishlistDraft("subcategory", value)
                         }
                         category={wishlistDraft.category}
-                        options={subcategoryOptionsByCategory[wishlistDraft.category]}
+                        options={subcategoryOptionsByCategory[wishlistDraft.category] ?? []}
                         scope="wishlist-add"
                       />
                     </label>
@@ -3064,7 +3068,7 @@ export const MoneyWidget = () => {
                         updateRecurringDraft("subcategory", value)
                       }
                       category={recurringDraft.category}
-                      options={subcategoryOptionsByCategory[recurringDraft.category]}
+                      options={subcategoryOptionsByCategory[recurringDraft.category] ?? []}
                       scope="recurring-add"
                     />
                   </label>
@@ -3201,7 +3205,7 @@ export const MoneyWidget = () => {
                                 updateRecurring(item.id, { subcategory: value })
                               }
                               category={item.category}
-                              options={subcategoryOptionsByCategory[item.category]}
+                              options={subcategoryOptionsByCategory[item.category] ?? []}
                               scope={`recurring-edit-${item.id}`}
                             />
                           </label>
@@ -3325,7 +3329,7 @@ export const MoneyWidget = () => {
                         ? {
                             ...prev,
                             category: value,
-                            subcategory: subcategoryOptionsByCategory[value][0] ?? "",
+                            subcategory: (subcategoryOptionsByCategory[value] ?? [])[0] ?? "",
                           }
                         : prev
                     )
@@ -3348,7 +3352,7 @@ export const MoneyWidget = () => {
                     )
                   }
                   category={purchaseDraft.category}
-                  options={subcategoryOptionsByCategory[purchaseDraft.category]}
+                  options={subcategoryOptionsByCategory[purchaseDraft.category] ?? []}
                   scope="purchase"
                 />
               </label>

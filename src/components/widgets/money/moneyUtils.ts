@@ -22,6 +22,7 @@ import type {
   MoneyCategoryDefinition,
   MoneyData,
   MoneyExpenseType,
+  MoneyQuickTemplate,
   MoneyRecurringExpense,
   MoneySpendingView,
   MoneyStorageShape,
@@ -111,6 +112,25 @@ export const moneyCategories: MoneyCategoryDefinition[] = [
 
 export const moneyCategoryIds = moneyCategories.map((category) => category.id);
 
+/* ── 현재 사용 중인 카테고리 목록 (사용자 편집본) ─────────────────────
+   카테고리는 이제 사용자가 추가·수정·삭제할 수 있어 MoneyData.categories 에 저장된다.
+   그런데 getCategoryDefinition / getCategoryBreakdown 같은 순수 함수는 여러 곳에서
+   인자 없이 불린다. 그래서 MoneyWidget 이 렌더할 때마다 setActiveMoneyCategories 로
+   현재 목록을 알려주고, 이 함수들은 그 목록을 읽는다. (화면에 Money 위젯은 하나뿐) */
+let activeMoneyCategories: MoneyCategoryDefinition[] = moneyCategories;
+
+export const setActiveMoneyCategories = (categories: MoneyCategoryDefinition[]) => {
+  activeMoneyCategories = categories.length > 0 ? categories : moneyCategories;
+};
+
+export const getActiveMoneyCategories = () => activeMoneyCategories;
+
+/* 새 카테고리 색 후보 (파스텔, 기존 색과 겹치지 않게 차례로 씀) */
+export const moneyCategoryColorPalette = [
+  "#F7D9C4", "#DBD0F0", "#F2C6DE", "#C9E4DE", "#8EECF5", "#A3C4F3",
+  "#BCD4E6", "#FAEDCB", "#CFBAF0", "#F9C6C9", "#B8D99A", "#F5BD8C",
+];
+
 export const moneyStoreDefaults = [
   "Coupang",
   "Ably",
@@ -184,11 +204,11 @@ export const wishlistViews: MoneyWishlistView[] = [
   "Purchased",
 ];
 
-export const quickExpenseTemplates = [
+export const quickExpenseTemplates: Omit<MoneyQuickTemplate, "id">[] = [
   {
     label: "Coffee",
     name: "Coffee",
-    category: "Food" as const,
+    category: "Food",
     subcategory: "Cafe",
     store: "Offline",
     expenseType: "variable" as const,
@@ -196,7 +216,7 @@ export const quickExpenseTemplates = [
   {
     label: "Lunch",
     name: "Lunch",
-    category: "Food" as const,
+    category: "Food",
     subcategory: "Lunch",
     store: "Offline",
     expenseType: "variable" as const,
@@ -204,7 +224,7 @@ export const quickExpenseTemplates = [
   {
     label: "Convenience",
     name: "Convenience store",
-    category: "Food" as const,
+    category: "Food",
     subcategory: "Convenience",
     store: "Offline",
     expenseType: "variable" as const,
@@ -212,7 +232,7 @@ export const quickExpenseTemplates = [
   {
     label: "Transport",
     name: "Transport",
-    category: "Transport" as const,
+    category: "Transport",
     subcategory: "",
     store: "Offline",
     expenseType: "variable" as const,
@@ -220,7 +240,7 @@ export const quickExpenseTemplates = [
   {
     label: "Webtoon",
     name: "Naver Webtoon cookies",
-    category: "Content" as const,
+    category: "Content",
     subcategory: "Webtoon",
     store: "Naver Store",
     expenseType: "one-time" as const,
@@ -232,8 +252,9 @@ export const quickExpenseTemplates = [
    These helpers are UI-safe and have no React dependency.
 ========================================================= */
 
+/* 카테고리 id 로 쓸 수 있는 값인지. 사용자 카테고리도 있으니 "비어 있지 않은 문자열"이면 통과 */
 const isMoneyCategory = (value: unknown): value is MoneyCategory => {
-  return typeof value === "string" && moneyCategoryIds.includes(value as MoneyCategory);
+  return typeof value === "string" && value.trim().length > 0;
 };
 
 const getToday = () => new Date().toISOString().slice(0, 10);
@@ -285,10 +306,15 @@ export const getMonthLabel = (monthKey: string) => {
   return `${year}.${month}`;
 };
 
-export const getCategoryDefinition = (category: MoneyCategory) => {
+/* id → 카테고리 정의. 삭제된 카테고리를 쓰던 예전 지출은 회색 + id 이름으로 보여준다. */
+export const getCategoryDefinition = (category: MoneyCategory): MoneyCategoryDefinition => {
   return (
-    moneyCategories.find((definition) => definition.id === category) ??
-    moneyCategories[moneyCategories.length - 1]
+    activeMoneyCategories.find((definition) => definition.id === category) ?? {
+      id: category,
+      label: category,
+      color: "#D2D2CF",
+      subcategories: [],
+    }
   );
 };
 
@@ -396,6 +422,11 @@ export const defaultMoneyData: MoneyData = {
   transactions: defaultTransactions(),
   wishlist: defaultWishlist(),
   recurring: defaultRecurring(),
+  categories: moneyCategories.map((category) => ({ ...category, budget: 0 })),
+  templates: quickExpenseTemplates.map((template, index) => ({
+    ...template,
+    id: `money-template-default-${index}`,
+  })),
   updatedAt: getIsoNow(),
 };
 
@@ -547,6 +578,50 @@ const normalizeRecurringExpense = (
       : undefined,
 });
 
+/* 저장된 카테고리 목록 정리. 없으면 기본 11개로 시작, "Other" 는 항상 맨 끝에 하나 있다. */
+const normalizeCategories = (value: unknown): MoneyCategoryDefinition[] => {
+  if (!Array.isArray(value) || value.length === 0) {
+    return moneyCategories.map((category) => ({ ...category }));
+  }
+  const seen = new Set<string>();
+  const list = value
+    .filter((item): item is MoneyCategoryDefinition => Boolean(item) && isMoneyCategory(item.id))
+    .filter((item) => (seen.has(item.id) ? false : (seen.add(item.id), true)))
+    .map((item) => ({
+      id: item.id,
+      label: (item.label || item.id).trim(),
+      color: typeof item.color === "string" && item.color ? item.color : "#D2D2CF",
+      subcategories: Array.isArray(item.subcategories) ? item.subcategories : [],
+      budget: Number.isFinite(Number(item.budget)) ? Math.max(0, Number(item.budget)) : 0,
+    }));
+  if (!list.some((item) => item.id === "Other")) {
+    list.push({ ...moneyCategories[moneyCategories.length - 1], budget: 0 });
+  }
+  return [...list.filter((item) => item.id !== "Other"), ...list.filter((item) => item.id === "Other")];
+};
+
+/* 저장된 빠른 기록 템플릿 정리. 없으면 기본 템플릿(Coffee, Lunch …)으로 시작 */
+const normalizeTemplates = (value: unknown): MoneyQuickTemplate[] => {
+  if (!Array.isArray(value)) {
+    return quickExpenseTemplates.map((template, index) => ({
+      ...template,
+      id: `money-template-default-${index}`,
+    }));
+  }
+  return value
+    .filter((item): item is MoneyQuickTemplate => Boolean(item) && typeof item.name === "string")
+    .map((item) => ({
+      id: item.id || createId("money-template"),
+      label: (item.label || item.name).trim(),
+      name: item.name,
+      category: isMoneyCategory(item.category) ? item.category : "Other",
+      subcategory: item.subcategory ?? "",
+      store: item.store ?? "",
+      expenseType: item.expenseType ?? "variable",
+      amount: Number(item.amount) > 0 ? Number(item.amount) : undefined,
+    }));
+};
+
 export const normalizeMoneyData = (value: MoneyStorageShape): MoneyData => {
   const legacy = value as LegacyMoneyData;
   const budget =
@@ -568,6 +643,8 @@ export const normalizeMoneyData = (value: MoneyStorageShape): MoneyData => {
     recurring: Array.isArray(value.recurring)
       ? value.recurring.map(normalizeRecurringExpense)
       : defaultMoneyData.recurring,
+    categories: normalizeCategories((value as Partial<MoneyData>).categories),
+    templates: normalizeTemplates((value as Partial<MoneyData>).templates),
     updatedAt: value.updatedAt ?? getIsoNow(),
   };
 };
@@ -597,7 +674,16 @@ export const getCategoryBreakdown = (
 ): MoneyBreakdownItem[] => {
   const total = getTotalAmount(transactions);
 
-  return moneyCategories
+  /* 목록에 없는(삭제된) 카테고리 지출도 빠지지 않게 실제 거래의 id 도 합친다 */
+  const ids = Array.from(
+    new Set([
+      ...activeMoneyCategories.map((category) => category.id),
+      ...transactions.map((transaction) => transaction.category),
+    ])
+  );
+
+  return ids
+    .map((id) => getCategoryDefinition(id))
     .map((category) => {
       const amount = transactions
         .filter((transaction) => transaction.category === category.id)

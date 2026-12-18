@@ -18,7 +18,8 @@
  * ============================================================
  */
 
-export type MoneyCategory =
+/** 기본 제공 카테고리 id. 앱을 처음 열면 이 목록으로 시작한다. */
+export type MoneyBuiltInCategory =
   | "Food"
   | "Fashion"
   | "Beauty"
@@ -30,6 +31,13 @@ export type MoneyCategory =
   | "Content"
   | "Gift"
   | "Other";
+
+/**
+ * 카테고리 id. 기본 카테고리 외에 사용자가 직접 만든 카테고리 id(문자열)도 허용한다.
+ * `(string & {})` 는 자동완성에 기본 id 를 계속 보여주기 위한 TypeScript 관용구.
+ * 실제 목록은 MoneyData.categories (Budget 탭 > Manage categories 에서 편집).
+ */
+export type MoneyCategory = MoneyBuiltInCategory | (string & {});
 
 export type MoneyChannel = "online" | "offline";
 
@@ -117,6 +125,10 @@ export type MoneyData = {
   transactions: MoneyTransaction[];
   wishlist: MoneyWishlistItem[];
   recurring: MoneyRecurringExpense[];
+  /** 사용자가 편집하는 카테고리 목록 (이름·색·예산). 예전 데이터엔 없어서 기본 목록으로 채운다. */
+  categories: MoneyCategoryDefinition[];
+  /** 빠른 기록 칩 목록. 예전 데이터엔 없어서 기본 템플릿으로 채운다. */
+  templates: MoneyQuickTemplate[];
   updatedAt: string;
 };
 
@@ -129,11 +141,27 @@ export type LegacyMoneyData = {
 
 export type MoneyStorageShape = Partial<MoneyData> & LegacyMoneyData;
 
+/** [Figma] Category — Budget 탭의 카테고리 행 하나 / 도넛 조각 하나 */
 export type MoneyCategoryDefinition = {
   id: MoneyCategory;
   label: string;
   color: string;
   subcategories: string[];
+  /** 이 카테고리의 월 예산 (원). 0 또는 없음 = 예산 미설정 */
+  budget?: number;
+};
+
+/** [Figma] Quick Template Chip — 자주 쓰는 지출을 한 번에 채우는 저장값 */
+export type MoneyQuickTemplate = {
+  id: string;
+  label: string;
+  name: string;
+  category: MoneyCategory;
+  subcategory: string;
+  store: string;
+  expenseType: MoneyExpenseType;
+  /** 저장해둔 기본 금액. 있으면 칩을 누르는 즉시 기록된다(원탭 기록). */
+  amount?: number;
 };
 
 export type MoneyBreakdownItem = {
