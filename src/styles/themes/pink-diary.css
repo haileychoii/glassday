@@ -153,7 +153,7 @@ body:is([data-theme="retro"], .theme-retro) {
 :is(html[data-theme="retro"], body[data-theme="retro"], html.theme-retro, body.theme-retro)
   :is(.glass-card, .widget-frame, .floating-window, .settings-modal) {
   color: var(--dc-text) !important;
-  background: var(--dc-cream) !important;
+  background: var(--dc-pink-light) !important; /* 창 몸통: 연분홍 (참고: 'start game?' 창) */
   border-color: transparent !important;
   box-shadow: var(--dc-outline), var(--dc-drop) !important;
   backdrop-filter: none !important;
@@ -306,13 +306,14 @@ body:is([data-theme="retro"], .theme-retro) {
 }
 
 :is(html, body):is([data-theme="retro"], .theme-retro) :is(.glass-card, .widget-frame):not(#gd-digi) {
-  background: var(--dc-cream) !important;
+  background: var(--dc-pink-light) !important; /* 창 몸통: 연분홍 (참고: 'start game?' 창) */
   border-color: transparent !important;
   box-shadow: var(--dc-outline), var(--dc-drop) !important;
 }
 
 :is(html, body):is([data-theme="retro"], .theme-retro) :is(.widget-frame__header, .glass-card-header):not(#gd-digi) {
-  background: linear-gradient(90deg, var(--dc-pink) 0%, var(--dc-lavender) 100%) !important;
+  /* 창 제목줄: 진분홍 띠 + 아래 2px 선 (참고: 픽셀 창 위쪽 분홍 막대) */
+  background: var(--dc-pink) !important;
   box-shadow: inset 2px 2px 0 var(--dc-ink), inset -2px 0 0 var(--dc-ink), inset 0 -2px 0 var(--dc-ink) !important;
   border-color: transparent !important;
 }
@@ -337,6 +338,28 @@ body:is([data-theme="retro"], .theme-retro) {
 }
 
 :is(html, body):is([data-theme="retro"], .theme-retro) .mobile-layout .today-focus-hero:not(#gd-digi) {
-  background: var(--dc-butter) !important;
+  background: var(--dc-white) !important;
   box-shadow: var(--dc-outline), var(--dc-drop-small) !important;
+}
+
+/* [Figma] Pink Diary / 픽셀 창(Window) 모양
+   - 대응 화면: 위젯 카드, 카드 안 칸(요약·목록), 버튼, 상단바 아이콘, 하단 탭 버튼
+   - 참고 이미지(핑크 폰 홈화면 'i love you' / 'start game?' 위젯, DIGI CUTIE 스티커)처럼
+     둥근 모서리 대신 각진 픽셀 창 + 딱딱한 핑크 그림자로 바꾼다. 크기·간격은 그대로.
+   - 사용자 색(일정 색 막대, 색상 칩)과 원형 체크/진행 링은 건드리지 않는다. */
+:is(html, body):is([data-theme="retro"], .theme-retro)
+  :is(.glass-card, .widget-frame, .widget-frame__header, .glass-card-header,
+      .today-focus-hero, .today-focus-section, .study10-summary-card, .career-summary-card,
+      .journal-summary-card, .journal-section, .alert-center-item,
+      .glass-button, .glass-input, input, textarea, select,
+      .mobile-navigation button, .mobile-navigation-action, .mobile-navigation button *:not(svg)):not(#gd-digi):not(#gd-px) {
+  border-radius: 0 !important;
+}
+
+/* 카드 안 칸: 흰 종이 + 연핑크 픽셀 테두리 */
+:is(html, body):is([data-theme="retro"], .theme-retro) .mobile-layout
+  :is(.today-focus-section, .study10-summary-card, .career-summary-card,
+      .journal-summary-card, .journal-section, .alert-center-item):not(#gd-digi):not(#gd-px) {
+  background: var(--dc-white) !important;
+  box-shadow: inset 0 0 0 2px var(--dc-ink-soft), 2px 2px 0 var(--dc-ink-soft) !important;
 }
