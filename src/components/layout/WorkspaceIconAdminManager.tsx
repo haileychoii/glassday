@@ -30,6 +30,9 @@ import { supabase } from "../../lib/supabase";
 import { getWorkspaceOutlineIcon } from "./workspaceOutlineIcons";
 import type { CSSProperties } from "react";
 
+/* 드래그 시작 시각 (이벤트 핸들러에서만 호출) */
+const nowMs = () => Date.now();
+
 const UPLOAD_BUCKET = "workspace-icon-uploads";
 
 const categories: Array<{ id: WorkspaceIconCollectionId; label: string }> = [
@@ -133,6 +136,8 @@ export const WorkspaceIconAdminManager = ({ catalog, onCancel, onSaved, classNam
   const [collection, setCollection] = useState<WorkspaceIconCollectionId>("pink-iphone");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [draggingId, setDraggingId] = useState<string | null>(null);
+  /* 지금 끌고 있는 아이콘이 속한 분류 — 렌더에서 ref 대신 이 상태를 읽는다 */
+  const [draggingCollection, setDraggingCollection] = useState<WorkspaceIconCollectionId | null>(null);
   const [dragPreview, setDragPreview] = useState<DragPreview | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [dropTargetId, setDropTargetId] = useState<string | null>(null);
@@ -307,6 +312,7 @@ export const WorkspaceIconAdminManager = ({ catalog, onCancel, onSaved, classNam
       if (drag.mode === "dragging") {
         revealNavigationForFullscreenDrag();
         setDraggingId(drag.id);
+        setDraggingCollection(drag.collection);
         setDragPreview({ src: drag.src, label: drag.label, x: event.clientX, y: event.clientY });
         pointerPositionRef.current = { x: event.clientX, y: event.clientY };
       }
@@ -427,7 +433,7 @@ export const WorkspaceIconAdminManager = ({ catalog, onCancel, onSaved, classNam
       startX: event.clientX,
       startY: event.clientY,
       lastY: event.clientY,
-      startedAt: Date.now(),
+      startedAt: nowMs(),
       pointerType: event.pointerType,
       mode: "pending",
       src: choice.src,
@@ -539,10 +545,8 @@ export const WorkspaceIconAdminManager = ({ catalog, onCancel, onSaved, classNam
 
   const currentCategory = categories.find((item) => item.id === collection);
   const selectedChoice = draft[collection].find((item) => item.id === selectedId);
-  const activeDrag = dragRef.current;
-  const isSortingCurrentCategory = Boolean(
-    draggingId && activeDrag?.mode === "dragging" && activeDrag.collection === collection
-  );
+  /* draggingId 는 mode 가 "dragging" 이 될 때만 채워지므로 mode 는 따로 확인하지 않는다 */
+  const isSortingCurrentCategory = Boolean(draggingId && draggingCollection === collection);
   const sourceIndex = isSortingCurrentCategory
     ? draft[collection].findIndex((item) => item.id === draggingId)
     : -1;

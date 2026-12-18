@@ -3,6 +3,7 @@
  * Existing Journal/Memo records and the old canvas snapshot remain untouched. */
 import {
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type PointerEvent as ReactPointerEvent,
@@ -115,6 +116,9 @@ type Piece = {
 };
 type DiaryLayer = { id: string; name: string; visible: boolean; locked: boolean };
 type ToolDock = "top" | "bottom" | "left" | "right";
+
+/* 획마다 다른 붓 모양 시드 (이벤트 핸들러에서만 호출) */
+const makeStrokeSeed = () => (Math.random() * 1e9) | 0;
 
 const makeSmoothStrokePath = (points: number[][]) => {
   if (points.length < 3) return points.length ? `M ${points.map(([x, y]) => `${x} ${y}`).join(" L ")} Z` : "";
@@ -864,7 +868,8 @@ export const DiaryWorkspace = () => {
         ? `week:${weekDates[0]}`
         : `month:${month}`;
   const page = draftPage ?? book[currentPageKey] ?? blank();
-  useEffect(() => {
+  /* 종이 폭 측정: 첫 화면을 그리기 전에 재도록 layout effect (렌더 중에 ref 를 읽지 않기 위해) */
+  useLayoutEffect(() => {
     const paper = paperRef.current;
     if (!paper) return;
     const measure = () => setPaperWidth(paper.getBoundingClientRect().width);
@@ -1739,7 +1744,7 @@ export const DiaryWorkspace = () => {
       // Keep one anchor until the pointer actually moves. Duplicated anchors
       // turn into a stamped circular dab in perfect-freehand.
       points: [[p.x, p.y, pointPressure]],
-      seed: (Math.random() * 1e9) | 0,
+      seed: makeStrokeSeed(),
     };
     gesture.current = {
       mode: "draw",
@@ -2948,7 +2953,7 @@ export const DiaryWorkspace = () => {
                   });
               const inkPath = makeSmoothStrokePath(inkOutline);
               const isWash = p.style === "watercolor";
-              const displayScale = (paperWidth || paperRef.current?.getBoundingClientRect().width || PAPER_WIDTH) / PAPER_WIDTH * pageScale;
+              const displayScale = (paperWidth || PAPER_WIDTH) / PAPER_WIDTH * pageScale;
               const customBrush = brushEngineImage(p, displayScale);
               return p.kind === "ink" ? (
                 <svg

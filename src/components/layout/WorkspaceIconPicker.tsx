@@ -100,20 +100,28 @@ export const WorkspaceIconPicker = ({
     return () => { active = false; };
   }, []);
 
-  useEffect(() => {
+  /* 입력(props)이 바뀌면 렌더 중에 초안을 맞춘다. 값이 객체일 수 있어 JSON 으로 비교한다. */
+  const draftSourceKey = JSON.stringify([contextLabel, draftValue ?? value, initialApplyToAllThemes]);
+  const [syncedDraftKey, setSyncedDraftKey] = useState(draftSourceKey);
+  if (syncedDraftKey !== draftSourceKey) {
+    setSyncedDraftKey(draftSourceKey);
     setDraftIcon(draftValue ?? value);
     setApplyToAllThemes(initialApplyToAllThemes);
-  }, [contextLabel, draftValue, initialApplyToAllThemes, value]);
+  }
 
-  useEffect(() => {
-    // Switching the tab being edited closes the manager and opens that tab's
-    // own picker, while preserving its staged icon draft in MobileNavigation.
+  // Switching the tab being edited closes the manager and opens that tab's
+  // own picker, while preserving its staged icon draft in MobileNavigation.
+  const [managerContext, setManagerContext] = useState(contextLabel);
+  if (managerContext !== contextLabel) {
+    setManagerContext(contextLabel);
     setAdminManagerOpen(false);
-  }, [contextLabel]);
+  }
 
-  useEffect(() => {
+  const [collectionTheme, setCollectionTheme] = useState(theme);
+  if (collectionTheme !== theme) {
+    setCollectionTheme(theme);
     setCollection(iconCollectionForTheme(theme));
-  }, [theme]);
+  }
 
   const choices = catalog[collection];
 

@@ -138,14 +138,17 @@ export const WorkspaceTabsNav = ({
     };
   }, []);
 
-  useEffect(() => {
-    // Closing edit mode also closes the icon editor and discards its preview.
+  // Closing edit mode also closes the icon editor and discards its preview.
+  // 편집 모드가 꺼지는 순간에만 렌더 중에 초기화한다.
+  const [wasEditMode, setWasEditMode] = useState(editMode);
+  if (wasEditMode !== editMode) {
+    setWasEditMode(editMode);
     if (!editMode) {
       setEditingIconTabId(null);
       setIconPreviewByTabId({});
       setPickerPosition(null);
     }
-  }, [editMode]);
+  }
 
   return (
     <>

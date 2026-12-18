@@ -132,10 +132,13 @@ const WallpaperSetting = ({ theme }: { theme: WallpaperTheme }) => {
   const [preview, setPreview] = useState<string | null>(() => getCustomWallpaper(theme));
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
+  /* 테마가 바뀌면 렌더 중에 미리보기를 그 테마 것으로 바꾼다 */
+  const [previewTheme, setPreviewTheme] = useState(theme);
+  if (previewTheme !== theme) {
+    setPreviewTheme(theme);
     setPreview(getCustomWallpaper(theme));
     setError(null);
-  }, [theme]);
+  }
 
   return (
     <div className="settings-toggle-row settings-wallpaper-row">

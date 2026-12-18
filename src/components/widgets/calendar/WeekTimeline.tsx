@@ -256,10 +256,13 @@ export const WeekTimeline = ({
   const weekEnd = addDays(weekStart, 6);
   const todayString = toDateString(currentTime);
 
-  useEffect(() => {
+  /* 주가 바뀌면 펼침·미리보기를 렌더 중에 닫는다 */
+  const [shownWeekStart, setShownWeekStart] = useState(weekStart);
+  if (shownWeekStart !== weekStart) {
+    setShownWeekStart(weekStart);
     setAllDayExpanded(false);
     setOverflowPreview(null);
-  }, [weekStart]);
+  }
 
   useEffect(() => {
     /* Keep the schedule's current-time marker moving while the dashboard stays

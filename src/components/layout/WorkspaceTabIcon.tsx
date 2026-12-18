@@ -1,3 +1,4 @@
+import { createElement } from "react";
 /**
  * Workspace tab icon shared by the desktop/Tauri and mobile-web navigation.
  * 데스크톱(Tauri)과 모바일 웹이 테마별 동일 아이콘 규칙을 사용하도록 연결합니다.
@@ -114,7 +115,8 @@ export const WorkspaceTabIcon = ({
 
   const OutlineIcon = getWorkspaceOutlineIcon(icon);
   if (OutlineIcon) {
-    return <OutlineIcon className={className} aria-hidden="true" />;
+    /* 고정된 아이콘 표에서 꺼낸 컴포넌트라 createElement 로 그린다 (렌더 중 새로 만드는 컴포넌트 아님) */
+    return createElement(OutlineIcon, { className, "aria-hidden": true });
   }
 
   if (mobile && (theme === "glass-light" || theme === "milky-frosted" || theme === "glass-dark")) {

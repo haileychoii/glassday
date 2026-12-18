@@ -4,7 +4,7 @@
  * Styles: styles/responsive/mobile-app-shell.css. / 모바일 웹 전용이며 Tauri에는 렌더링하지 않습니다.
  */
 import { Check, Inbox, Pencil, Search, Settings, Trash2 } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { DashboardTab, WorkspaceTabIconChange } from "../../types/workspace";
 import { MobileNavigation } from "./MobileNavigation";
 
@@ -43,10 +43,13 @@ export const MobileLayout = ({
   const activeTab = tabs.find((tab) => tab.id === activeTabId);
   const label = activeTab?.label ?? "Glassday";
   const [draftLabel, setDraftLabel] = useState(label);
-
-  useEffect(() => {
+  /* 탭이나 이름이 바뀌면 편집 초안을 렌더 중에 바로 맞춘다 (effect 로 다시 그리지 않음) */
+  const labelKey = `${activeTabId}\u0000${label}`;
+  const [draftLabelKey, setDraftLabelKey] = useState(labelKey);
+  if (draftLabelKey !== labelKey) {
+    setDraftLabelKey(labelKey);
     setDraftLabel(label);
-  }, [activeTabId, label]);
+  }
 
   useLayoutEffect(() => {
     const active = document.activeElement;

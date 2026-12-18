@@ -56,13 +56,12 @@ export const MobileNavigation = ({
     return () => window.removeEventListener("glassday-theme-change", handleThemeChange);
   }, []);
 
-  useEffect(() => {
-    // Leaving edit mode without Apply discards the whole temporary edit batch.
-    if (!editMode && (pickerTarget || Object.keys(draftIcons).length > 0)) {
-      setDraftIcons({});
-      setPickerTarget(null);
-    }
-  }, [editMode, pickerTarget, draftIcons]);
+  // Leaving edit mode without Apply discards the whole temporary edit batch.
+  // 렌더 중 조건부 갱신: 조건이 한 번 풀리면 다시 실행되지 않는다.
+  if (!editMode && (pickerTarget || Object.keys(draftIcons).length > 0)) {
+    setDraftIcons({});
+    setPickerTarget(null);
+  }
 
   useEffect(() => {
     navigationRef.current
