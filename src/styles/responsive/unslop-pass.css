@@ -1,0 +1,97 @@
+/* ============================================================================
+ * [Figma] Unslop 다듬기 — 모든 위젯 공통 (원래 디자인·테마 규칙은 유지)
+ * ============================================================================
+ * 파일 위치: src/styles/responsive/unslop-pass.css (src/styles/index.css 맨 끝에서 import)
+ * 참고: github.com/heydamir/unslop (AI 티 나는 UI 를 다듬는 규칙)
+ *
+ * 원칙: 유리 카드·무지갯빛 배경·테마 색·버튼 크기 토큰은 건드리지 않는다.
+ *       각 위젯 안의 "어색한 디테일" 만 고친다. 이 파일을 지우면 원래대로 돌아간다.
+ *
+ * 목차
+ *  A. 대문자+자간 라벨 → 문장형 (TODAY → Today)            [Unslop: Type]
+ *  B. Study: Goal 타일의 [180][0 %] 줄바꿈 깨짐             [Unslop: Spacing]
+ *  C. Study: 10-minute timeline 제목 위를 버튼이 덮는 문제   [Unslop: Layout]
+ * ============================================================================ */
+
+/* ── A. 대문자 라벨
+ * 쓰는 곳: TodayFocusWidget(.today-focus-kicker), MoneyWidget(.money-kicker),
+ *          CareerWidget(.career-section-title, .career-modal-kicker, .career-cover-limit-field span),
+ *          JournalWidget(.journal-summary-card > span), TimerWidget(설정/시간 팝오버 제목)
+ * 바뀜: 대문자 변환과 넓은 자간을 없애 "Today", "Paid this month" 처럼 읽히게 함.
+ *       글자 크기·색·굵기는 원래 파일 그대로. */
+:is(
+  .today-focus-kicker,
+  .money-kicker,
+  .career-section-title,
+  .career-modal-kicker,
+  .career-cover-limit-field span,
+  .journal-summary-card > span,
+  .timer-widget-settings-title,
+  .timer-widget-time-popover-title
+) {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+/* ── B. Study Goal 타일 (StudyWidget.tsx → .study10-summary-card--goal)
+ * 구조: [Goal 라벨] / [분 입력][달성 %] / [진행 막대]
+ * 문제: 좁은 타일에서 "%" 가 다음 줄로 떨어짐 → 입력칸 폭을 줄이고 한 줄 고정. */
+.study10-goal-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.study10-goal-line input {
+  width: 52px;
+  min-width: 0;
+  flex: 0 1 52px;
+  font-variant-numeric: tabular-nums;
+}
+
+.study10-goal-line strong {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── C. Study 패널 머리 (StudyWidget.tsx → .study10-panel-heading)
+ * 구조: [제목 + 시간대] [지우개·되돌리기·잠금·초기화 버튼들]
+ * 문제: 폰에서 버튼들이 제목 위로 겹침 → 공간이 부족하면 버튼 줄을 제목 아래로 내림. */
+.study10-panel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  row-gap: 8px;
+  column-gap: 8px;
+}
+
+.study10-panel-heading > :first-child {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.study10-panel-actions {
+  position: static !important;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+/* ── D. Calendar Day 목록 일정 카드 (CalendarWidget.tsx → .calendar-event-item)
+ * 구조: [왼쪽 색 막대 4px] [제목·시간·장소]
+ * 문제: 폰에서 카드 안쪽 여백이 좁아 색 막대가 글자에 붙고 반쯤 잘려 보였음.
+ * 해결: Week 보기 카드(.calendar-week-compact-event)처럼 막대를 카드 왼쪽 가장자리 안에
+ *       온전히 세우고, 글자는 막대에서 12px 띄움. 막대 색·모양은 원래 규칙 그대로. */
+/* 우선순위 보정: 모바일 규칙(widget-frame.css, mobile-app-shell.css)이 padding 을 !important 로
+   덮으므로 :not(#…) 로 ID 1개만큼 높인다 (실제 id 와 무관) */
+html:not([data-theme="pixel-desk"]) .calendar-event-item:not(#gd-unslop-calendar) {
+  padding-left: 22px !important;
+}
+
+html:not([data-theme="pixel-desk"]) .calendar-event-item:not(#gd-unslop-calendar)::before {
+  left: 10px !important;
+  top: 12px !important;
+  bottom: 12px !important;
+}

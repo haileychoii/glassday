@@ -201,3 +201,4 @@
 /* Money 위젯 — 핸드폰 세로 화면 전용 덮어쓰기 (대시보드 칸 + 전체 화면 모드 둘 다).
    앞의 모든 Money 규칙보다 나중에 와야 하므로 맨 끝에 둔다. */
 @import "./responsive/money-mobile-portrait.css";
+@import "./responsive/unslop-pass.css";
