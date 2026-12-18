@@ -423,7 +423,8 @@ body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="memo
 body:has(.mobile-layout) .mobile-layout .mobile-widget-slot[data-widget-id="memo"]
   > .widget-instance-root > .memo-widget > .widget-frame__body
   :is(.memo-title-input, .memo-title-view, .memo-editor) {
-  padding-inline: 0 !important;
+  /* 4px: 0 이면 부모 overflow:hidden 에 첫 글자 왼쪽(새·P)이 잘린다 */
+  padding-inline: 4px !important;
   margin-inline: 0 !important;
 }
 

@@ -1842,7 +1842,7 @@ body:has(.mobile-layout) .career-window-resize-handle { display: none !important
 
   margin: 0;
   /* 위·왼쪽 2px: 부모(.memo-app)의 overflow:hidden 에 첫 글자(새·P)가 잘리던 문제 */
-  padding: 2px 0 0 2px;
+  padding: 2px 0 0 4px;
 
   font-size: var(--gd-widget-text-copy);
   line-height: 1.4;
@@ -4488,7 +4488,18 @@ body:has(.mobile-layout) .mobile-layout .calendar-event-list {
 }
 
 /* 좁은 폰에서 제목 "Memo" 가 잘리지 않도록 헤더 앞 아이콘을 숨긴다 */
-.mobile-layout .mobile-widget-slot[data-widget-id="memo"] .widget-frame__icon {
-  display: none;
+/* 좁은 폰에서 "2 saved memos" 가 글자 중간에서 잘리던 문제: 넘치면 "…" 로 끝나게 한다 */
+
+
+.mobile-layout .mobile-widget-slot[data-widget-id="memo"] :is(.widget-frame__title-group, .widget-frame__copy) {
+  min-width: 0 !important;
+  flex: 1 1 auto;
+}
+
+.mobile-layout .mobile-widget-slot[data-widget-id="memo"] .widget-frame__copy > * {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
