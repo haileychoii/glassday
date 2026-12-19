@@ -1356,13 +1356,34 @@ export const MoneyWidget = () => {
     ? periodTransactions.filter((transaction) => transaction.category === selectedCategory)
     : periodTransactions;
   const filteredSpending = filterTransactionsByView(periodTransactions, spendingView);
-  const expenseTagOptions = useMemo(
-    () =>
-      getUniqueMoneyOptions(
-        periodTransactions.flatMap((transaction) => transaction.hashtags ?? [])
-      ),
-    [periodTransactions]
-  );
+  /* [Figma] Spending / 해시태그 필터 칩
+     태그가 계속 늘어나 칩이 여러 줄을 차지했다 → 이번 기간에 많이 쓴 순으로 정렬하고
+     처음엔 자주 쓰는 TAG_PREVIEW_COUNT 개만 보여 준다. 나머지는 "+N" 칩으로 펼치고 "Less" 로 접는다.
+     (선택한 태그가 접힌 쪽에 있어도 항상 보이게 앞줄에 붙인다) */
+  const expenseTagOptions = useMemo(() => {
+    const unique = getUniqueMoneyOptions(
+      periodTransactions.flatMap((transaction) => transaction.hashtags ?? [])
+    );
+    const count = new Map<string, number>();
+    periodTransactions.forEach((transaction) =>
+      (transaction.hashtags ?? []).forEach((tag) => {
+        const key = tag.toLowerCase();
+        count.set(key, (count.get(key) ?? 0) + 1);
+      })
+    );
+    return [...unique].sort(
+      (a, b) => (count.get(b.toLowerCase()) ?? 0) - (count.get(a.toLowerCase()) ?? 0)
+    );
+  }, [periodTransactions]);
+  const TAG_PREVIEW_COUNT = 6;
+  const [showAllExpenseTags, setShowAllExpenseTags] = useState(false);
+  const previewExpenseTags = expenseTagOptions.slice(0, TAG_PREVIEW_COUNT);
+  const shownExpenseTags = showAllExpenseTags
+    ? expenseTagOptions
+    : selectedExpenseTag && !previewExpenseTags.includes(selectedExpenseTag)
+      ? [...previewExpenseTags, selectedExpenseTag]
+      : previewExpenseTags;
+  const hiddenExpenseTagCount = expenseTagOptions.length - shownExpenseTags.length;
   const visibleSpending = selectedExpenseTag
     ? filteredSpending.filter((transaction) =>
         (transaction.hashtags ?? []).some(
@@ -2626,7 +2647,7 @@ export const MoneyWidget = () => {
                       #All
                     </button>
 
-                    {expenseTagOptions.map((tag) => (
+                    {shownExpenseTags.map((tag) => (
                       <button
                         key={tag}
                         type="button"
@@ -2643,6 +2664,17 @@ export const MoneyWidget = () => {
                         #{tag}
                       </button>
                     ))}
+
+                    {(hiddenExpenseTagCount > 0 || showAllExpenseTags) && expenseTagOptions.length > TAG_PREVIEW_COUNT && (
+                      <button
+                        type="button"
+                        className="money-pill money-hashtag-more gd-hit-target"
+                        aria-expanded={showAllExpenseTags}
+                        onClick={() => setShowAllExpenseTags((value) => !value)}
+                      >
+                        {showAllExpenseTags ? "Less" : `+${hiddenExpenseTagCount}`}
+                      </button>
+                    )}
                   </div>
                 )}
 

@@ -1812,3 +1812,11 @@ button.money-insight-tile {
   border-radius: 50%;
   flex: none;
 }
+
+/* [Figma] Spending / 해시태그 "+N · Less" 펼치기 칩
+   - 쓰는 곳: MoneyWidget.tsx .money-hashtag-filter-row 마지막 버튼
+   - 일반 태그와 구분되게 점선 테두리 + 보조 글자색 (색은 테마 변수 그대로) */
+.money-hashtag-more {
+  border-style: dashed !important;
+  opacity: 0.85;
+}
