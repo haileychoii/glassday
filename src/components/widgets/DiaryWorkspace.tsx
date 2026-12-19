@@ -303,6 +303,60 @@ const brushEngineImage = (piece: Piece, renderScale: number) => {
   byStyle.set(key, image);
   return image;
 };
+/* [Diary] 겹쳐 그린 몽글 브러시를 한 덩어리로 (구름·fluffy·puffy 그림자·outline)
+   - 예전: 획마다 따로 PNG 를 만들어 겹쳤다 → 뒤 획의 테두리/그림자가 앞 획 위에 그대로 보여
+     "따로 그린 두 줄"처럼 끊겨 보였다.
+   - 지금: 같은 레이어에서 연달아 그린, 같은 브러시·같은 색(diaryBrushEngine.canMerge) 획들을
+     엔진의 renderGroup 으로 한 번에 그린다 → 테두리·그림자를 먼저 모두 칠하고 속을 나중에 칠해
+     겹친 곳의 선이 사라지고 하나의 모양으로 이어진다.
+   - 묶음의 마지막 획(가장 위 z)에 합친 그림을 그리고, 나머지 획은 투명하게 남겨 지우개 클릭만 받는다. */
+type BrushEngineGroupWindow = Window & {
+  Brushes?: {
+    renderGroup?: (context: CanvasRenderingContext2D, strokes: BrushEngineStroke[]) => void;
+    canMerge?: (a: BrushEngineStroke, b: BrushEngineStroke) => boolean;
+  };
+};
+const brushGroupImageCache = new Map<string, string>();
+const canMergeBrushPieces = (a: Piece, b: Piece) => {
+  if (a.kind !== "ink" || b.kind !== "ink" || a.targetId || b.targetId) return false;
+  if (a.erasures?.length || b.erasures?.length) return false;
+  if ((a.layerId ?? DEFAULT_LAYER_ID) !== (b.layerId ?? DEFAULT_LAYER_ID)) return false;
+  if ((a.opacity ?? 1) !== (b.opacity ?? 1)) return false;
+  const engine = (window as BrushEngineGroupWindow).Brushes;
+  const sa = makeBrushEngineStroke(a);
+  const sb = makeBrushEngineStroke(b);
+  return !!(sa && sb && engine?.canMerge?.(sa, sb));
+};
+const brushEngineGroupImage = (pieces: Piece[], renderScale: number) => {
+  const leader = pieces[pieces.length - 1];
+  const renderGroup = (window as BrushEngineGroupWindow).Brushes?.renderGroup;
+  if (!renderGroup || renderScale <= 0) return null;
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, 3);
+  const key = [
+    pieces.map((piece) => `${piece.id}/${piece.points?.length ?? 0}/${piece.size}/${piece.color}/${piece.borderColor}/${piece.fillColor}`).join(","),
+    renderScale, pixelRatio, leader.w, leader.h,
+  ].join(":");
+  const cached = brushGroupImageCache.get(key);
+  if (cached) return cached;
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.ceil(leader.w * renderScale * pixelRatio));
+  canvas.height = Math.max(1, Math.ceil(leader.h * renderScale * pixelRatio));
+  const context = canvas.getContext("2d");
+  if (!context) return null;
+  context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  const strokes = pieces
+    .map((piece) => makeBrushEngineStroke({
+      ...piece,
+      points: (piece.points ?? []).map(([x, y, pressure]) => [x * renderScale, y * renderScale, pressure]),
+    }))
+    .filter((stroke): stroke is BrushEngineStroke => !!stroke);
+  renderGroup(context, strokes);
+  applyBrushOpacity(context, leader.opacity ?? 1);
+  const image = canvas.toDataURL("image/png");
+  if (brushGroupImageCache.size > 60) brushGroupImageCache.clear();
+  brushGroupImageCache.set(key, image);
+  return image;
+};
 const makeDefaultLayer = (): DiaryLayer => ({
   id: DEFAULT_LAYER_ID,
   name: "Layer 1",
@@ -2924,7 +2978,20 @@ export const DiaryWorkspace = () => {
         }}
           >
             <canvas ref={liveInkRef} className="diary-live-ink" aria-hidden="true" />
-            {page.pieces.map((p) => {
+            {(() => {
+              /* 연달아 그린 합칠 수 있는 몽글 브러시 획 묶음 계산 (위 brushEngineGroupImage 설명 참고) */
+              const mergeGroups = new Map<string, Piece[]>();
+              let run: Piece[] = [];
+              const flush = () => {
+                if (run.length > 1) run.forEach((piece) => mergeGroups.set(piece.id, run));
+                run = [];
+              };
+              page.pieces.forEach((piece) => {
+                if (run.length && canMergeBrushPieces(run[run.length - 1], piece)) run.push(piece);
+                else { flush(); run = [piece]; }
+              });
+              flush();
+              return page.pieces.map((p) => {
               const pageScale = Math.min(1, PAPER_WIDTH / page.height);
               const pageOffsetX = (PAPER_WIDTH - PAPER_WIDTH * pageScale) / 2;
               const layerId = p.layerId ?? DEFAULT_LAYER_ID;
@@ -2954,7 +3021,12 @@ export const DiaryWorkspace = () => {
               const inkPath = makeSmoothStrokePath(inkOutline);
               const isWash = p.style === "watercolor";
               const displayScale = (paperWidth || PAPER_WIDTH) / PAPER_WIDTH * pageScale;
-              const customBrush = brushEngineImage(p, displayScale);
+              const mergeGroup = mergeGroups.get(p.id);
+              const isMergeLeader = !!mergeGroup && mergeGroup[mergeGroup.length - 1].id === p.id;
+              const customBrush = mergeGroup
+                ? (isMergeLeader ? brushEngineGroupImage(mergeGroup, displayScale) : brushEngineImage(p, displayScale))
+                : brushEngineImage(p, displayScale);
+              const customBrushHidden = !!mergeGroup && !isMergeLeader;
               return p.kind === "ink" ? (
                 <svg
                   key={p.id}
@@ -3021,7 +3093,7 @@ export const DiaryWorkspace = () => {
                     </filter>}
                   </defs>}
                   <g mask={p.erasures?.length ? `url(#diary-erase-mask-${p.id})` : undefined}>
-                  {customBrush ? <image href={customBrush} x="0" y="0" width={p.targetId ? p.w : PAPER_WIDTH} height={p.targetId ? p.h : page.height} preserveAspectRatio="none" style={{ pointerEvents: tool === "eraser" && eraserMode !== "area" ? "visiblePainted" : "none" }} onPointerDown={(event) => eraseInkPointer(event, p)} /> : (p.style === "highlighter" || p.style === "straight") ? (
+                  {customBrush ? <image href={customBrush} opacity={customBrushHidden ? 0 : undefined} x="0" y="0" width={p.targetId ? p.w : PAPER_WIDTH} height={p.targetId ? p.h : page.height} preserveAspectRatio="none" style={{ pointerEvents: tool === "eraser" && eraserMode !== "area" ? "visiblePainted" : "none" }} onPointerDown={(event) => eraseInkPointer(event, p)} /> : (p.style === "highlighter" || p.style === "straight") ? (
                     p.style === "straight" ? <polyline
                       points={inkCenterline}
                       stroke={p.color}
@@ -3156,7 +3228,8 @@ export const DiaryWorkspace = () => {
                   )}
                 </article>
               );
-            })}
+            });
+            })()}
           </div>
         </div>
         {layersOpen && (
