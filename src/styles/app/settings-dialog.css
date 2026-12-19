@@ -625,25 +625,19 @@
 }
 
 .settings-theme-preview-retro .settings-preview-window {
-  background: #fbd0e3;
-  border-top: 2px solid #ffffff;
-  border-left: 2px solid #ffffff;
-  border-right: 2px solid #7e3e62;
-  border-bottom: 2px solid #7e3e62;
-  box-shadow:
-    inset 1px 1px 0 #ffd7e9,
-    3px 3px 0 rgb(126 62 98 / 0.24);
+  /* 실제 Pink Diary 와 같은 연분홍 창 + 부드러운 핑크 테두리 (예전 진한 자두색 테두리 제거) */
+  background: #fde4ef;
+  border: 2px solid #f29cc5;
+  box-shadow: 2px 2px 0 #f9cde1;
 }
 
 .settings-theme-preview-retro .settings-preview-titlebar {
   height: 17px;
   min-height: 17px;
   padding: 0 4px;
-  background: #e85f9f;
-  border-bottom: 2px solid #7e3e62;
-  box-shadow:
-    inset 1px 1px 0 rgb(255 255 255 / 0.38),
-    inset -1px -1px 0 rgb(126 62 98 / 0.46);
+  background: #f8c6dd;
+  border-bottom: 2px solid #f29cc5;
+  box-shadow: none;
 }
 
 .settings-theme-preview-retro .settings-preview-lights {
@@ -658,6 +652,7 @@
   border-left: 1px solid #ffffff;
   border-right: 1px solid #7e3e62;
   border-bottom: 1px solid #7e3e62;
+  border: 1px solid #f29cc5;
 }
 
 .settings-theme-preview-retro .settings-preview-title-chip {
@@ -929,3 +924,19 @@
   border: 1px solid hsl(var(--foreground) / 0.16);
 }
 .settings-wallpaper-row label.settings-toggle-button { cursor: pointer; }
+
+/* [Figma] Settings / 테마 미리보기 바 왼쪽 점 3개
+   - 쓰는 곳: SettingsModal.tsx 테마 카드 안 .settings-preview-lights > span
+   - 모든 테마는 동그라미, Pixel Desk 만 픽셀 네모 (각 테마 성격대로) */
+.settings-preview-lights > span {
+  border-radius: 50% !important;
+}
+
+.settings-theme-preview-pixel-desk .settings-preview-lights > span {
+  border-radius: 0 !important;
+}
+
+.settings-theme-preview-retro .settings-preview-lights > span {
+  border: 0 !important;
+  background: #ffffff !important;
+}

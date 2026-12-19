@@ -378,3 +378,88 @@ body:is([data-theme="retro"], .theme-retro) {
   color: var(--dc-white) !important;
   box-shadow: 2px 2px 0 var(--dc-ink-soft) !important;
 }
+
+/* [Figma] Pink Diary / Money 위젯 요약 타일 (Spending trend, Budget use, Categories, Payment, Fixed costs, Daily budget)
+   - 쓰는 곳: components/widgets/MoneyWidget.tsx 의 .money-insight-grid > .money-insight-tile
+   - 문제: 누를 수 있는 타일은 <button> 이라 테마의 '사탕 버튼' 분홍 그라데이션이 입혀지고,
+     <div> 타일(Payment, Daily budget)은 그대로라 6칸이 서로 달라 보였다. 금액도 연분홍이라 흐렸다.
+   → 모두 흰 칸 + 연핑크 테두리로 통일, 금액은 진한 글자색, 막대 이름(Total·Variable·Fixed)은 막대 위 진한 글씨. */
+:is(html, body):is([data-theme="retro"], .theme-retro) .money-insight-tile:not(#gd-digi) {
+  background: var(--dc-white) !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: inset 0 0 0 2px var(--dc-ink-soft) !important;
+  color: var(--dc-text) !important;
+}
+
+:is(html, body):is([data-theme="retro"], .theme-retro) .money-insight-tile strong:not(#gd-digi) {
+  color: #5a3550 !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
+}
+
+:is(html, body):is([data-theme="retro"], .theme-retro) .money-insight-bar:not(#gd-digi) {
+  background: var(--dc-pink-light) !important;
+}
+
+:is(html, body):is([data-theme="retro"], .theme-retro) .money-insight-bar > span:not(#gd-digi) {
+  background: var(--dc-pink-strong) !important;
+}
+
+:is(html, body):is([data-theme="retro"], .theme-retro) .money-insight-bar > b:not(#gd-digi) {
+  color: #5a3550 !important;
+  text-shadow: none !important;
+}
+
+/* [Figma] Pink Diary / 설정 창 (Settings)
+   - 쓰는 곳: components/*/SettingsModal.tsx — .settings-modal-window, .settings-section-tabs > .settings-section-tab, .settings-tab-panel
+   - 문제: 탭 6개가 전부 '사탕 버튼'이라 무겁고, 아래 본문은 회색 기본 배경이라 테마와 따로 놀았다
+   → 탭은 흰 칸 + 연핑크 테두리, 선택 탭만 진분홍. 본문은 연분홍 종이, 테마 카드는 흰 칸. */
+:is(html, body):is([data-theme="retro"], .theme-retro) :is(.settings-modal-body, .settings-tab-panel):not(#gd-digi) {
+  background: var(--dc-pink-light) !important;
+}
+
+:is(html, body):is([data-theme="retro"], .theme-retro) .settings-section-tabs:not(#gd-digi) {
+  background: var(--dc-pink-light) !important;
+  box-shadow: none !important;
+}
+
+:is(html, body):is([data-theme="retro"], .theme-retro) .settings-section-tab:not(#gd-digi) {
+  background: var(--dc-white) !important;
+  box-shadow: inset 0 0 0 2px var(--dc-ink-soft) !important;
+  color: var(--dc-text) !important;
+}
+
+:is(html, body):is([data-theme="retro"], .theme-retro) .settings-section-tab:is(.is-active, [aria-selected="true"]):not(#gd-digi) {
+  background: var(--dc-pink-hot) !important;
+  box-shadow: 2px 2px 0 var(--dc-ink-soft) !important;
+  color: var(--dc-white) !important;
+}
+
+:is(html, body):is([data-theme="retro"], .theme-retro) :is(.settings-section, .settings-theme-card):not(#gd-digi) {
+  background: var(--dc-white) !important;
+  box-shadow: inset 0 0 0 2px var(--dc-ink-soft) !important;
+}
+
+/* 설정: 선택 탭의 진한 자두색 테두리 제거, 선택된 테마 카드는 파란 대신 핑크 테두리,
+   Pink Diary 미리보기 막대도 실제 테마처럼 연핑크 (테마 버튼 규칙이 진분홍을 덮어써서 여기서 고정) */
+:is(html, body):is([data-theme="retro"], .theme-retro) .settings-section-tab.is-active:not(#gd-digi) {
+  border-color: transparent !important;
+  outline: 0 !important;
+}
+
+:is(html, body):is([data-theme="retro"], .theme-retro) .settings-theme-card.is-active:not(#gd-digi) {
+  border-color: var(--dc-pink-hot) !important;
+  box-shadow: inset 0 0 0 2px var(--dc-pink-hot) !important;
+  outline: 0 !important;
+}
+
+:is(html, body):is([data-theme="retro"], .theme-retro) .settings-theme-preview-retro :is(.settings-preview-window, .settings-preview-titlebar):not(#gd-digi) {
+  background: var(--dc-pink) !important;
+  border-color: var(--dc-ink) !important;
+  box-shadow: none !important;
+}
+
+:is(html, body):is([data-theme="retro"], .theme-retro) .settings-modal-window:not(#gd-digi) {
+  background: var(--dc-pink-light) !important;
+}
