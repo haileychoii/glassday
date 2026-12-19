@@ -412,7 +412,7 @@ body:is([data-theme="retro"], .theme-retro) {
 }
 
 /* [Figma] Pink Diary / 설정 창 (Settings)
-   - 쓰는 곳: components/*/SettingsModal.tsx — .settings-modal-window, .settings-section-tabs > .settings-section-tab, .settings-tab-panel
+   - 쓰는 곳: components/settings/SettingsModal.tsx — .settings-modal-window, .settings-section-tabs > .settings-section-tab, .settings-tab-panel
    - 문제: 탭 6개가 전부 '사탕 버튼'이라 무겁고, 아래 본문은 회색 기본 배경이라 테마와 따로 놀았다
    → 탭은 흰 칸 + 연핑크 테두리, 선택 탭만 진분홍. 본문은 연분홍 종이, 테마 카드는 흰 칸. */
 :is(html, body):is([data-theme="retro"], .theme-retro) :is(.settings-modal-body, .settings-tab-panel):not(#gd-digi) {
