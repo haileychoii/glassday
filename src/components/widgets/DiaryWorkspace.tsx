@@ -1334,7 +1334,32 @@ export const DiaryWorkspace = () => {
       points: sourcePoints.map(([x, y, p]) => [x * renderScale, y * renderScale, p]),
     };
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    drawBrushEngineStroke(context, livePiece);
+    /* 그리는 중에도 합쳐 보이게: 바로 앞에 연달아 그린 같은 브러시 획들(저장된 묶음)과
+       지금 획을 엔진 renderGroup 으로 함께 그린다. 미리보기 캔버스는 맨 위에 있으니
+       앞 획들을 다시 그려도 같은 모양이 덮일 뿐이고, 겹친 곳의 테두리·그림자가 바로 사라진다. */
+    const renderGroup = (window as BrushEngineGroupWindow).Brushes?.renderGroup;
+    const run: Piece[] = [];
+    if (renderGroup && !piece.targetId) {
+      const committed = page.pieces.filter((item) => item.id !== piece.id);
+      for (let index = committed.length - 1; index >= 0; index -= 1) {
+        const candidate = committed[index];
+        const next = run[0] ?? { ...piece, erasures: undefined };
+        if (!canMergeBrushPieces(candidate, next)) break;
+        run.unshift(candidate);
+      }
+    }
+    if (renderGroup && run.length) {
+      const strokes = [...run, piece]
+        .map((item) => makeBrushEngineStroke({
+          ...item,
+          points: (item.points ?? []).map(([x, y, p]) => [x * renderScale, y * renderScale, p]),
+        }))
+        .filter((stroke): stroke is BrushEngineStroke => !!stroke);
+      renderGroup(context, strokes);
+      applyBrushOpacity(context, piece.opacity ?? 1);
+    } else {
+      drawBrushEngineStroke(context, livePiece);
+    }
   };
   const updateToolSidePosition = (dock: ToolDock = toolDock) => {
     const studio = studioRef.current;
