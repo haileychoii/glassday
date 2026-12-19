@@ -184,6 +184,12 @@
     grid-template-rows: auto;
   }
 
+  /* [Figma] Money / 카드 모서리 통일: 요약 타일(button·div)과 아래 큰 카드(Money flow 등)를 같은 20px 로.
+     타일 중 <button> 은 테마의 공통 버튼 둥글기가 덮어써서 더 둥글게 보였다 → 특정도를 올려 고정. */
+  .money-widget :is(.money-insight-tile, .money-detail-card):not(#gd-money-radius) {
+    border-radius: 20px !important;
+  }
+
   /* ── E. 도넛 + 카테고리 목록 ───────────────────────────────
      옆으로 나란히 → 위아래로. 도넛은 가운데 크게, 목록은 한 줄에 하나. */
   .money-widget .money-chart-layout {
