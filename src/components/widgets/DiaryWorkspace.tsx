@@ -2,6 +2,7 @@
  * viewport size. Photos, editable stickers and ink share one ordered layer list.
  * Existing Journal/Memo records and the old canvas snapshot remain untouched. */
 import {
+  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -9,6 +10,8 @@ import {
   type PointerEvent as ReactPointerEvent,
   type TouchEvent as ReactTouchEvent,
   type CSSProperties,
+  type Dispatch,
+  type SetStateAction,
 } from "react";
 import {
   ArrowDown,
@@ -707,13 +710,77 @@ function initialBook(): Book {
   }
 }
 
+/* [Diary] 저장 공간 줄이기 (브라우저 저장소 약 5MB 를 앱 전체가 같이 쓴다)
+   1) 좌표 반올림: 획 점은 종이 좌표(가로 900)라 소수 첫째 자리면 화면에서 차이가 없다.
+      필압은 소수 둘째 자리. 예전엔 15자리 소수로 저장돼 획 데이터가 거의 두 배였다.
+   2) 완전히 지워진 획 삭제: 지우개는 원래 획 위에 "가리는 경로"를 얹는 방식이라
+      다 지운 획도 점 + 지운 경로가 그대로 남아 오히려 커졌다.
+      획의 모든 점이 지운 경로 안쪽(지우개 반지름 - 획 굵기 절반 이내)에 있으면 화면에 남는 게 없으므로 뺀다.
+   - 되돌리기 기록은 메모리에만 있고 저장되지 않으므로 여기서 다루지 않는다. */
+const roundTo = (value: number, digits: number) => {
+  const factor = 10 ** digits;
+  return Math.round(value * factor) / factor;
+};
+const compactPoints = (points: number[][]) =>
+  points.map((point) => point.map((value, index) => (typeof value === "number" ? roundTo(value, index < 2 ? 1 : 2) : value)));
+const pointToSegmentDistance = (point: number[], start: number[], end: number[]) => {
+  const dx = end[0] - start[0];
+  const dy = end[1] - start[1];
+  const lengthSquared = dx * dx + dy * dy;
+  const t = lengthSquared ? Math.max(0, Math.min(1, ((point[0] - start[0]) * dx + (point[1] - start[1]) * dy) / lengthSquared)) : 0;
+  return Math.hypot(point[0] - (start[0] + t * dx), point[1] - (start[1] + t * dy));
+};
+const isFullyErased = (piece: Piece) => {
+  const points = piece.points ?? [];
+  if (piece.kind !== "ink" || !points.length || !piece.erasures?.length) return false;
+  /* 구름·puffy 처럼 굵게 퍼지는 브러시는 실제 폭이 size 보다 넓어서 넉넉하게 본다 */
+  const halfWidth = piece.size * (customBrushType(piece.style) ? 1.1 : 0.6);
+  return points.every((point) => piece.erasures!.some((erasure) => {
+    const reach = erasure.radius - halfWidth;
+    if (reach <= 0 || !erasure.points?.length) return false;
+    if (erasure.points.length === 1) return Math.hypot(point[0] - erasure.points[0][0], point[1] - erasure.points[0][1]) <= reach;
+    for (let index = 1; index < erasure.points.length; index += 1) {
+      if (pointToSegmentDistance(point, erasure.points[index - 1], erasure.points[index]) <= reach) return true;
+    }
+    return false;
+  }));
+};
+const compactBook = (book: Book): Book => {
+  let changedBook = false;
+  const next: Book = {};
+  Object.entries(book).forEach(([key, page]) => {
+    if (!page?.pieces) { next[key] = page; return; }
+    let changedPage = false;
+    const pieces = page.pieces.flatMap((piece) => {
+      if (piece.kind !== "ink") return [piece];
+      if (isFullyErased(piece)) { changedPage = true; return []; }
+      const points = piece.points ? compactPoints(piece.points) : piece.points;
+      const erasures = piece.erasures?.map((erasure) => ({ ...erasure, points: compactPoints(erasure.points ?? []) }));
+      const same = JSON.stringify(points) === JSON.stringify(piece.points) && JSON.stringify(erasures) === JSON.stringify(piece.erasures);
+      if (same) return [piece];
+      changedPage = true;
+      return [{ ...piece, points, erasures }];
+    });
+    if (changedPage) { changedBook = true; next[key] = { ...page, pieces }; }
+    else next[key] = page;
+  });
+  return changedBook ? next : book;
+};
 export const DiaryWorkspace = () => {
   const { calendarEvents } = useDashboardData();
   const [fallback] = useState(initialBook);
-  const { value: book, setValue: setBook } = useLocalStorage<Book>(
+  const { value: book, setValue: setBookRaw } = useLocalStorage<Book>(
     "glassday.diary.pages.v2",
     fallback,
   );
+  /* 모든 저장 전에 compactBook 으로 줄인다 (위 설명). 처음 열 때 한 번도 정리해서 기존 기록도 줄인다. */
+  const setBook = useCallback<Dispatch<SetStateAction<Book>>>(
+    (value) => setBookRaw((previous) => compactBook(typeof value === "function" ? (value as (prev: Book) => Book)(previous) : value)),
+    [setBookRaw],
+  );
+  useEffect(() => {
+    setBook((previous) => previous);
+  }, [setBook]);
   const [date, setDate] = useState(todayString);
   const [dailyPageIndex, setDailyPageIndex] = useState(0);
   const [dailyPageFlow, setDailyPageFlow] = useState<"horizontal" | "vertical">("horizontal");
