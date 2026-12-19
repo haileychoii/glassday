@@ -2838,3 +2838,297 @@ body.theme-pixel-desk .calendar-range-chip {
     word-break: keep-all;
   }
 }
+
+/* ============================================================
+   9. 빠른 추가 창 (Quick add popover)
+   ------------------------------------------------------------
+   월간 날짜 칸 / 일간 시간표의 빈 자리를 누르면 뜨는 작은 입력창.
+   body 에 그려지는 떠 있는 창이라 위치는 JS(left/top), 크기·간격은 여기.
+   짝 파일: components/widgets/calendar/QuickAddPopover.tsx
+   색: src/styles/themes/widgets/calendar.css 의 같은 이름 섹션
+   ============================================================ */
+.calendar-quick-add {
+  position: fixed;
+  z-index: 2147483000;
+  display: grid;
+  gap: var(--gd-sp-2);
+  padding: var(--gd-sp-3);
+  box-sizing: border-box;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+}
+
+.calendar-quick-add-title,
+.calendar-quick-add-notes,
+.calendar-quick-add input[type="time"] {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 var(--gd-sp-2);
+  font-size: var(--gd-widget-text-item);
+}
+
+.calendar-quick-add-title {
+  height: 38px;
+  font-size: var(--gd-widget-text-copy);
+  font-weight: 700;
+}
+
+.calendar-quick-add-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gd-sp-2);
+  font-size: var(--gd-widget-text-caption);
+}
+
+.calendar-quick-add-date {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-quick-add-allday {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gd-sp-1);
+  cursor: pointer;
+}
+
+.calendar-quick-add-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gd-sp-2);
+}
+
+.calendar-quick-add-full,
+.calendar-quick-add-save {
+  height: 32px;
+  padding: 0 var(--gd-sp-3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gd-sp-1);
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ============================================================
+   10. 일간 시간표 (Day timeline, 넓은 위젯 전용)
+   ------------------------------------------------------------
+   왼쪽: 시간 줄 + 일정 블록, 오른쪽: 그날 일정 목록.
+   좁은 위젯(640px 미만)은 이 화면을 쓰지 않고 기존 일정 목록을 쓴다.
+   짝 파일: components/widgets/calendar/DayTimeline.tsx
+   색: src/styles/themes/widgets/calendar.css 의 같은 이름 섹션
+   ============================================================ */
+.calendar-day-board {
+  min-height: 0;
+  min-width: 0;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 26%, 300px);
+  gap: var(--gd-sp-3);
+}
+
+.calendar-day-main {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gd-sp-2);
+}
+
+.calendar-day-allday {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gd-sp-1);
+}
+
+.calendar-day-allday-chip {
+  max-width: 100%;
+  padding: var(--gd-sp-1) var(--gd-sp-3);
+  overflow: hidden;
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.calendar-day-scroll {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+.calendar-day-grid {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+}
+
+.calendar-day-rail {
+  display: grid;
+  grid-auto-rows: var(--day-hour-height);
+}
+
+.calendar-day-hour-label {
+  padding-top: var(--gd-sp-1);
+  font-size: var(--gd-widget-text-caption);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  padding-right: var(--gd-sp-2);
+}
+
+.calendar-day-lane {
+  position: relative;
+  min-width: 0;
+  cursor: cell;
+}
+
+.calendar-day-hour-row {
+  height: var(--day-hour-height);
+  box-sizing: border-box;
+}
+
+.calendar-day-block {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gd-sp-half);
+  padding: var(--gd-sp-1) var(--gd-sp-2);
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+}
+
+.calendar-day-block strong {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--gd-widget-text-item);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-day-block small {
+  font-size: var(--gd-widget-text-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-day-now {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 2px;
+  pointer-events: none;
+}
+
+.calendar-day-now::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.calendar-day-side {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gd-sp-2);
+  padding: var(--gd-sp-3);
+}
+
+.calendar-day-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gd-sp-2);
+  font-size: var(--gd-widget-text-meta);
+}
+
+.calendar-day-side-list {
+  min-height: 0;
+  flex: 1 1 auto;
+  display: grid;
+  align-content: start;
+  gap: var(--gd-sp-1);
+  overflow-y: auto;
+}
+
+.calendar-day-side-item {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--gd-sp-2);
+  padding: var(--gd-sp-2);
+  text-align: left;
+  cursor: pointer;
+}
+
+.calendar-day-side-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.calendar-day-side-text {
+  min-width: 0;
+  display: grid;
+}
+
+.calendar-day-side-text strong,
+.calendar-day-side-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-day-side-text strong {
+  font-size: var(--gd-widget-text-item);
+}
+
+.calendar-day-side-text small {
+  font-size: var(--gd-widget-text-caption);
+}
+
+.calendar-day-side-empty {
+  font-size: var(--gd-widget-text-caption);
+  line-height: 1.5;
+}
+
+.calendar-day-side-add {
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gd-sp-1);
+  font-size: var(--gd-widget-text-caption);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* 월간 칩의 시작 시각 (넓은 위젯 전용) / Month chip start time (wide only) */
+.calendar-month-chip-time {
+  margin-right: var(--gd-sp-1);
+  font-size: var(--gd-widget-text-caption);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  opacity: 0.62;
+}
+
+@container calendar-widget (max-width: 639px) {
+  .calendar-month-chip-time {
+    display: none;
+  }
+}

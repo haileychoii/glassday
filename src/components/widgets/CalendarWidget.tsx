@@ -50,6 +50,12 @@ import {
 import { EventColorPicker } from "./calendar/EventColorPicker";
 import { MonthCalendar } from "./calendar/MonthCalendar";
 import { WeekTimeline, type WeekBlockDraft } from "./calendar/WeekTimeline";
+import { DayTimeline } from "./calendar/DayTimeline";
+import {
+  QuickAddPopover,
+  type QuickAddDraft,
+  type QuickAddRequest,
+} from "./calendar/QuickAddPopover";
 import {
   addDays,
   addMonths,
@@ -112,6 +118,11 @@ const formatCalendarSubtitle = (selectedDate: string) => {
    decides the actual size, and no other widget's responsive rules change. */
 const CALENDAR_WEEK_VIEW_MIN_WIDTH = 760;
 
+/* Wide-only helpers (month cell click-to-add, Day time grid + side panel) switch on
+   at this widget width. Narrower widgets keep the compact list / agenda layouts.
+   넓은 위젯 전용 기능(칸 눌러 바로 추가, 일간 시간표 + 오른쪽 목록)이 켜지는 위젯 너비. */
+const CALENDAR_WIDE_FEATURES_MIN_WIDTH = 640;
+
 type DashboardDataWithCareerDetail = ReturnType<typeof useDashboardData> & {
   openCareerDetail?: (id: string) => void;
 };
@@ -145,12 +156,20 @@ export const CalendarWidget = () => {
   } = dashboardData;
 
   const [view, setView] = useState<CalendarView>("day");
-  const calendarFrameRef = useRef<HTMLDivElement>(null);
+  /* The frame element changes when the card moves into / out of the full-view portal,
+     so we keep it in state and let the observer re-attach to the new element.
+     전체 보기로 들어가거나 나올 때 카드가 다시 그려져 요소가 바뀌므로, state 로 들고 있다가
+     관찰자(ResizeObserver)를 새 요소에 다시 붙인다. */
+  const [calendarFrame, setCalendarFrame] = useState<HTMLDivElement | null>(null);
   const hasChosenViewRef = useRef(false);
   const [selectedDate, setSelectedDate] = useState(toLocalDateInput());
   const [editingId, setEditingId] = useState<string | null>(null);
   const [weekEditMode, setWeekEditMode] = useState(false);
   const [isFullView, setIsFullView] = useState(false);
+  /* Quick-add popover request (null = closed) and whether the widget is wide enough
+     for the wide-only features. / 빠른 추가 창 요청(null 이면 닫힘)과 넓은 화면 여부. */
+  const [quickAdd, setQuickAdd] = useState<QuickAddRequest | null>(null);
+  const [isWideWidget, setIsWideWidget] = useState(false);
 
   useEffect(() => {
     if (!isFullView) return;
@@ -162,7 +181,7 @@ export const CalendarWidget = () => {
   }, [isFullView]);
 
   useEffect(() => {
-    const frame = calendarFrameRef.current;
+    const frame = calendarFrame;
     if (!frame) return;
 
     /* Start compact calendars in Day view and expanded calendars in Week view.
@@ -170,7 +189,9 @@ export const CalendarWidget = () => {
        dragging the calendar wider updates this widget without affecting the
        rest of the dashboard. A manual Day/Week/Month choice always wins. */
     const observer = new ResizeObserver(([entry]) => {
-      if (hasChosenViewRef.current || !entry) return;
+      if (!entry) return;
+      setIsWideWidget(entry.contentRect.width >= CALENDAR_WIDE_FEATURES_MIN_WIDTH);
+      if (hasChosenViewRef.current) return;
       setView(
         entry.contentRect.width >= CALENDAR_WEEK_VIEW_MIN_WIDTH ? "week" : "day",
       );
@@ -178,7 +199,7 @@ export const CalendarWidget = () => {
 
     observer.observe(frame);
     return () => observer.disconnect();
-  }, []);
+  }, [calendarFrame]);
 
   const editingEvent = editingId
     ? calendarEvents.find((event) => event.id === editingId) ?? null
@@ -283,6 +304,25 @@ export const CalendarWidget = () => {
     setEditingId(newEvent.id);
   };
 
+  /* Quick add: save straight from the popover (title / time / memo / color), or hand the
+     draft to the full editor. / 빠른 추가: 팝오버에서 바로 저장하거나, 자세히 편집으로 넘긴다. */
+  const saveQuickAdd = (draft: QuickAddDraft, openEditor = false) => {
+    const newEvent = addCalendarEvent({
+      id: `manual-${Date.now()}`,
+      title: draft.title,
+      startDate: draft.startDate,
+      startTime: draft.startTime,
+      endDate: draft.endDate,
+      endTime: draft.endTime,
+      notes: draft.notes,
+      source: "manual",
+      color: draft.color,
+    });
+    setQuickAdd(null);
+    setSelectedDate(draft.startDate);
+    if (openEditor) setEditingId(newEvent.id);
+  };
+
   const createManualEventFromWeekBlock = (draft: WeekBlockDraft) => {
     /*
      * Week quick-draw bridge:
@@ -380,7 +420,7 @@ export const CalendarWidget = () => {
           </div>
         }
       >
-        <div ref={calendarFrameRef} className="calendar-widget-frame">
+        <div ref={setCalendarFrame} className="calendar-widget-frame">
           {/* Figma Frame: Date Toolbar / View Segmented Control */}
           <div className="calendar-widget-toolbar">
             {/* 날짜 이동 줄: [‹  Dec 13  ›] 한 덩어리 + Today 글자 버튼
@@ -510,6 +550,11 @@ export const CalendarWidget = () => {
                   setSelectedDate(date);
                 }}
                 onEventClick={openEvent}
+                onQuickAdd={
+                  isWideWidget
+                    ? (date, point) => setQuickAdd({ date, x: point.x, y: point.y })
+                    : undefined
+                }
               />
             ) : view === "week" ? (
               <>
@@ -630,6 +675,13 @@ export const CalendarWidget = () => {
                 onCreateBlock={createManualEventFromWeekBlock}
                 onResizeEvent={resizeEventFromWeekBlock}
               /></>
+            ) : isWideWidget ? (
+              <DayTimeline
+                date={selectedDate}
+                events={dayEvents}
+                onEventClick={openEvent}
+                onQuickAdd={setQuickAdd}
+              />
             ) : (
               <div className="calendar-event-list">
                 {dayEvents.length === 0 && (
@@ -724,6 +776,16 @@ export const CalendarWidget = () => {
             document.body,
           )
         : calendarCard}
+      {/* Figma Component: Quick Add Popover (click a day cell / time-grid spot) */}
+      {quickAdd && (
+        <QuickAddPopover
+          request={quickAdd}
+          initialColor={getRandomPastelEventColor()}
+          onSave={(draft) => saveQuickAdd(draft)}
+          onOpenFull={(draft) => saveQuickAdd(draft, true)}
+          onClose={() => setQuickAdd(null)}
+        />
+      )}
       {/* Figma Component: Event Floating Window / Manual · Career Managed Variant */}
       <FloatingWindow
         open={Boolean(editingEvent)}

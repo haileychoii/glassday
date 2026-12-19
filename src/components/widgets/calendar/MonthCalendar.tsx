@@ -46,6 +46,9 @@ type MonthCalendarProps = {
   onDateSelect?: (date: string) => void;
   onSelectEvent?: (event: CalendarEvent) => void;
   onEventClick?: (event: CalendarEvent) => void;
+  /** Wide widgets only: clicking an empty part of a day cell asks for a quick add there.
+      넓은 위젯 전용: 날짜 칸의 빈 곳을 누르면 그 자리에서 바로 일정을 추가하도록 요청한다. */
+  onQuickAdd?: (date: string, point: { x: number; y: number }) => void;
 };
 
 type MonthDay = {
@@ -162,6 +165,7 @@ export const MonthCalendar = ({
   onDateSelect,
   onSelectEvent,
   onEventClick,
+  onQuickAdd,
 }: MonthCalendarProps) => {
   const [hoverPreview, setHoverPreview] = useState<HoverPreview | null>(null);
 
@@ -383,7 +387,13 @@ export const MonthCalendar = ({
                     key={day.date}
                     role="button"
                     tabIndex={0}
-                    onClick={() => handleDateSelect(day.date)}
+                    onClick={(clickEvent) => {
+                      handleDateSelect(day.date);
+                      onQuickAdd?.(day.date, {
+                        x: clickEvent.clientX,
+                        y: clickEvent.clientY,
+                      });
+                    }}
                     onKeyDown={(event) => {
                       if (event.key === "Enter" || event.key === " ") {
                         event.preventDefault();
@@ -464,6 +474,14 @@ export const MonthCalendar = ({
                           }}
                           title={`${event.title} · ${event.startTime}-${event.endTime}`}
                         >
+                          {/* Start time prefix (wide widgets only; hidden by CSS when narrow).
+                              시작 시각 앞붙임 — 넓은 위젯에서만 보이고 좁으면 CSS 로 숨긴다. */}
+                          {event.startTime &&
+                            !(event.startTime === "00:00" && event.endTime === "23:59") && (
+                              <span className="calendar-month-chip-time">
+                                {event.startTime}
+                              </span>
+                            )}
                           {event.title}
                         </button>
                       ))}

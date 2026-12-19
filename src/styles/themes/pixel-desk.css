@@ -2466,3 +2466,12 @@ html[data-theme="pixel-desk"] .app-shell-main {
   outline: 1px dotted #000 !important;
   outline-offset: -4px !important;
 }
+
+/* Calendar day timeline (wide): Win95 buttons keep the gray face; the event color shows
+   as a thick left stripe so each block is still recognizable.
+   일간 시간표(넓은 화면): 회색 면은 그대로 두고 일정 색은 굵은 왼쪽 띠로 보여 준다.
+   (:not(#id) 로 앞에 오는 Pixel 단추 규칙의 !important 테두리를 이긴다) */
+:is(html, body):is([data-theme="pixel-desk"], .theme-pixel-desk)
+  :is(.calendar-day-block, .calendar-day-allday-chip, .calendar-day-side-item):not(#gd-day-stripe) {
+  border-left: 8px solid var(--event-color, #000080) !important;
+}
