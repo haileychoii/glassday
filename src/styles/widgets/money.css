@@ -1788,3 +1788,27 @@ button.money-insight-tile {
   font-size: var(--gd-widget-text-caption);
   font-weight: 800;
 }
+
+/* [Figma] Money flow / 범례 (Fixed · Variable · Left)
+   - 쓰는 곳: MoneyWidget.tsx 의 .money-sankey-legend > span > i(색 점)
+   - 배치 규칙이 없어 "FixedVariableLeft" 처럼 붙어 보였다 → 가로 줄, 사이 간격, 8px 색 점 */
+.money-sankey-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.money-sankey-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.money-sankey-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}

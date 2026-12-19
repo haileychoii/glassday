@@ -1094,21 +1094,31 @@ const MoneyFlowSankey = ({
       : []),
   ];
 
-  /* 열 하나의 노드 y 위치 계산: 금액 비율 높이 + 사이 간격 */
-  /* minH: 오른쪽 열은 라벨이 겹치지 않게 최소 11px 를 준다 (아주 작은 금액도 이름이 보이도록) */
-  const layout = <T extends { value: number }>(nodes: T[], minH = 2) => {
-    const usable = H - gap * Math.max(0, nodes.length - 1);
+  /* [Figma] Money flow / 높이 = 금액 비율
+     - 세 열 모두 같은 배율(scale)을 써야 띠 굵기가 부모·자식 사이에서 맞는다.
+       예전엔 오른쪽 열에 최소 11px 를 강제로 줘서 작은 카테고리가 실제보다 커 보이고,
+       열 전체가 그림 높이(H)를 넘어 아래가 잘렸다.
+     - 배율은 노드가 가장 많은 열(보통 오른쪽)의 간격을 빼고 계산 → 어떤 열도 H 를 넘지 않는다.
+     - 작은 금액은 막대는 실제 비율(최소 2px)대로, 이름표만 겹치지 않게 아래로 밀어 둔다. */
+  const scale = (H - gap * Math.max(0, Math.max(middle.length, right.length) - 1)) / total;
+  const layout = <T extends { value: number }>(nodes: T[]) => {
     let y = 0;
     return nodes.map((node) => {
-      const h = Math.max(minH, (node.value / total) * usable);
+      const h = Math.max(2, node.value * scale);
       const placed = { ...node, y, h };
       y += h + gap;
       return placed;
     });
   };
   const midPlaced = layout(middle);
-  const rightPlaced = layout(right, 11);
-  const sourceH = (Math.max(spent, budget) / total) * (H - gap * Math.max(0, middle.length - 1));
+  const rightPlaced = layout(right);
+  /* 오른쪽 이름표 y: 막대 가운데, 단 앞 이름표와 최소 12px 떨어지게 */
+  const rightLabelY: number[] = [];
+  rightPlaced.forEach((node, index) => {
+    const center = node.y + node.h / 2 + 3;
+    rightLabelY.push(index === 0 ? Math.max(9, center) : Math.max(center, rightLabelY[index - 1] + 12));
+  });
+  const sourceH = Math.max(spent, budget) * scale;
 
   /* 두 노드 사이 띠: 위/아래 가장자리를 베지어 곡선으로 잇는다 */
   const band = (x0: number, y0: number, x1: number, y1: number, h: number) => {
@@ -1135,7 +1145,7 @@ const MoneyFlowSankey = ({
   }
 
   return (
-    <svg className="money-sankey" viewBox={`-2 -4 ${W + 4} ${H + 8}`} role="img" aria-label="Money flow">
+    <svg className="money-sankey" viewBox={`-2 -4 ${W + 4} ${Math.max(H, (rightLabelY[rightLabelY.length - 1] ?? 0) + 4) + 8}`} role="img" aria-label="Money flow">
       {/* 띠: Budget → 가운데 */}
       {leftLinks.map((link) => (
         <path key={`l-${link.key}`} d={link.d} fill={link.color} className="money-sankey-link" />
@@ -1167,7 +1177,7 @@ const MoneyFlowSankey = ({
         <g key={`n-${node.key}`}>
           <rect x={colX[2]} y={node.y} width={nodeW} height={node.h} rx={3} fill={node.color} />
           {(
-            <text x={colX[2] + nodeW + 4} y={node.y + node.h / 2 + 3} className="money-sankey-label">
+            <text x={colX[2] + nodeW + 4} y={rightLabelY[rightPlaced.indexOf(node)]} className="money-sankey-label">
               {node.label}{" "}
               <tspan className="money-sankey-value">{formatWonCompact(node.value)}</tspan>
             </text>
