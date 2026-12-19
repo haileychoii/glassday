@@ -940,3 +940,95 @@
   border: 0 !important;
   background: #ffffff !important;
 }
+
+/* ============================================================
+   Storage usage (Settings > Backup) + Storage full notice
+   ------------------------------------------------------------
+   짝 파일: components/settings/SettingsModal.tsx (StorageUsagePanel),
+            components/common/StorageFullNotice.tsx
+   ============================================================ */
+.settings-storage-usage {
+  display: grid;
+  gap: var(--gd-sp-2);
+  margin-bottom: var(--gd-sp-3);
+  padding: var(--gd-sp-3);
+  border: 1px solid hsl(var(--border) / 0.6);
+  border-radius: var(--gd-radius-control);
+}
+
+.settings-storage-usage-head,
+.settings-storage-usage-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gd-sp-2);
+  font-size: var(--gd-widget-text-caption);
+}
+
+.settings-storage-usage-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--gd-radius-pill);
+  background: hsl(var(--foreground) / 0.1);
+}
+
+.settings-storage-usage-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: hsl(var(--primary));
+}
+
+.settings-storage-usage-bar span[data-level="high"] { background: #e8a33d; }
+.settings-storage-usage-bar span[data-level="full"] { background: #e5484d; }
+
+.settings-storage-usage-list {
+  display: grid;
+  gap: var(--gd-sp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.storage-full-notice {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 2147483200;
+  width: min(560px, calc(100vw - 24px));
+  box-sizing: border-box;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gd-sp-3);
+  padding: var(--gd-sp-3) var(--gd-sp-4);
+  color: #4a1d1d;
+  background: #fff1f0;
+  border: 1px solid #f3b4b0;
+  border-radius: var(--gd-radius-card);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.22);
+  font-size: var(--gd-widget-text-caption);
+}
+
+.storage-full-notice-body {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: grid;
+  gap: 2px;
+}
+
+.storage-full-notice-action {
+  flex: 0 0 auto;
+  padding: var(--gd-sp-1) var(--gd-sp-3);
+  font-weight: 800;
+  color: #fff;
+  background: #c93a35;
+  border-radius: var(--gd-radius-control);
+  cursor: pointer;
+}
+
+.storage-full-notice-close {
+  flex: 0 0 auto;
+  padding: var(--gd-sp-1);
+  cursor: pointer;
+}

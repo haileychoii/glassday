@@ -67,6 +67,7 @@ import { DashboardGrid } from "./components/grid/DashboardGrid";
 
 import { CommandPalette } from "./components/command/CommandPalette";
 import { QuickCapture } from "./components/quick-capture/QuickCapture";
+import { StorageFullNotice } from "./components/common/StorageFullNotice";
 import { SettingsModal } from "./components/settings/SettingsModal";
 
 /* 06. DATA PROVIDERS */
@@ -824,6 +825,9 @@ function GlassdayApp() {
               open={settingsOpen}
               onClose={() => setSettingsOpen(false)}
             />
+
+            {/* Storage full banner / 저장 공간 가득 참 안내 */}
+            <StorageFullNotice onOpenSettings={() => setSettingsOpen(true)} />
 
             <CommandPalette
               open={commandPaletteOpen}

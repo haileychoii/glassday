@@ -27,6 +27,8 @@
  * - Theme/font/storage key와 Supabase schema는 이 UI의 visual 변경과 별도 contract다.
  * ============================================================
  */
+import { STORAGE_GROUP_LABELS, formatChars } from "../common/StorageFullNotice";
+import { GLASSDAY_STORAGE_LIMIT_CHARS, getStorageUsage } from "../../lib/glassdayStorage";
 import {
   clearCustomWallpaper,
   getCustomWallpaper,
@@ -190,6 +192,43 @@ const WallpaperSetting = ({ theme }: { theme: WallpaperTheme }) => {
           </button>
         )}
       </div>
+    </div>
+  );
+};
+
+/* Browser storage usage per feature, so a full storage (often Diary drawings / photos)
+   is visible. / 기능별 브라우저 저장 공간 사용량 — 가득 찬 원인(대개 Diary)을 눈으로 확인한다. */
+const StorageUsagePanel = () => {
+  const [usage, setUsage] = useState(() => getStorageUsage());
+
+  useEffect(() => {
+    setUsage(getStorageUsage());
+  }, []);
+
+  const percent = Math.min(
+    100,
+    Math.round((usage.totalChars / GLASSDAY_STORAGE_LIMIT_CHARS) * 100)
+  );
+
+  return (
+    <div className="settings-storage-usage">
+      <div className="settings-storage-usage-head">
+        <strong>Storage used</strong>
+        <span>
+          {formatChars(usage.totalChars)} / {formatChars(GLASSDAY_STORAGE_LIMIT_CHARS)} ({percent}%)
+        </span>
+      </div>
+      <div className="settings-storage-usage-bar" aria-hidden="true">
+        <span style={{ width: `${percent}%` }} data-level={percent >= 90 ? "full" : percent >= 70 ? "high" : "ok"} />
+      </div>
+      <ul className="settings-storage-usage-list">
+        {usage.groups.slice(0, 5).map((item) => (
+          <li key={item.group}>
+            <span>{STORAGE_GROUP_LABELS[item.group] ?? item.group}</span>
+            <span>{formatChars(item.chars)}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 };
@@ -1002,6 +1041,8 @@ export const SettingsModal = ({ open, onClose }: SettingsModalProps) => {
               <Download className="w-4 h-4" />
               <span>Backup</span>
             </div>
+
+            <StorageUsagePanel />
 
             <div className="settings-action-grid settings-backup-grid">
               <button

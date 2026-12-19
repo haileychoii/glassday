@@ -29,6 +29,10 @@ import {
 
 export const GLASSDAY_STORAGE_PREFIX = "glassday.";
 export const GLASSDAY_STORAGE_EVENT = "glassday-storage-change";
+/** Fired when a write is rejected because browser storage is full. / 저장 공간이 가득 차 저장이 거부될 때. */
+export const GLASSDAY_STORAGE_FULL_EVENT = "glassday-storage-full";
+/** Browsers give about 5 million characters per site. / 브라우저는 사이트당 대략 500만 글자를 준다. */
+export const GLASSDAY_STORAGE_LIMIT_CHARS = 5_000_000;
 export const GLASSDAY_STORAGE_SNAPSHOT_VERSION = 3;
 export const GLASSDAY_LOCAL_SYNC_UPDATED_AT_KEY =
   "glassday.sync.localUpdatedAt.v1";
@@ -368,13 +372,22 @@ export const patchLocalStorageEvents = () => {
     originalSetItem.call(this, key, value);
 
     /* dashboard.tabs is omitted as a whole because layouts stay device-local,
-       but its shared identity/icon subset still needs to win sync conflicts. */
+       but its shared identity/icon subset still needs to win sync conflicts.
+       EN: The timestamp is a secondary write. When storage is nearly full it can fail
+           AFTER the real value was saved, so it must never throw (that used to abort
+           the caller and skip the change event).
+       KO: 시각 기록은 부가 저장이다. 저장 공간이 거의 찼을 때 진짜 값은 저장된 뒤에 이것만
+           실패할 수 있는데, 예외가 밖으로 나가면 호출한 쪽이 중단되고 변경 알림도 빠진다. */
     if (isCloudSyncAllowedKey(key) || key === DASHBOARD_TABS_STORAGE_KEY) {
-      originalSetItem.call(
-        this,
-        GLASSDAY_LOCAL_SYNC_UPDATED_AT_KEY,
-        new Date().toISOString()
-      );
+      try {
+        originalSetItem.call(
+          this,
+          GLASSDAY_LOCAL_SYNC_UPDATED_AT_KEY,
+          new Date().toISOString()
+        );
+      } catch {
+        /* storage full: skip the timestamp, keep the saved value */
+      }
     }
 
     if (key.startsWith(GLASSDAY_STORAGE_PREFIX)) {
@@ -389,11 +402,15 @@ export const patchLocalStorageEvents = () => {
     originalRemoveItem.call(this, key);
 
     if (isCloudSyncAllowedKey(key) || key === DASHBOARD_TABS_STORAGE_KEY) {
-      originalSetItem.call(
-        this,
-        GLASSDAY_LOCAL_SYNC_UPDATED_AT_KEY,
-        new Date().toISOString()
-      );
+      try {
+        originalSetItem.call(
+          this,
+          GLASSDAY_LOCAL_SYNC_UPDATED_AT_KEY,
+          new Date().toISOString()
+        );
+      } catch {
+        /* storage full: skip the timestamp */
+      }
     }
 
     if (key.startsWith(GLASSDAY_STORAGE_PREFIX)) {
@@ -412,4 +429,53 @@ export const patchLocalStorageEvents = () => {
   };
 
   storageEventsPatched = true;
+};
+
+
+/* ------------------------------------------------------------
+   Storage usage / 저장 공간 사용량
+   EN: Sums key + value length of every Glassday key, grouped by feature
+       (glassday.<group>.…), biggest first. Used by Settings > Backup and by the
+       "storage is full" notice.
+   KO: glassday.<기능>.… 키를 기능별로 묶어 글자 수를 합산해 큰 순서로 돌려준다.
+       설정 > Backup 의 사용량 표와 "저장 공간이 가득 참" 안내가 쓴다.
+   ------------------------------------------------------------ */
+export type StorageUsageGroup = { group: string; chars: number };
+export type StorageUsage = { totalChars: number; groups: StorageUsageGroup[] };
+
+export const getStorageUsage = (): StorageUsage => {
+  const byGroup = new Map<string, number>();
+  let totalChars = 0;
+
+  if (typeof window === "undefined") return { totalChars, groups: [] };
+
+  try {
+    const storage = window.localStorage;
+    for (let index = 0; index < storage.length; index += 1) {
+      const key = storage.key(index);
+      if (!key) continue;
+      const chars = key.length + (storage.getItem(key)?.length ?? 0);
+      totalChars += chars;
+      const group = key.startsWith(GLASSDAY_STORAGE_PREFIX)
+        ? key.split(".")[1] || "other"
+        : "other";
+      byGroup.set(group, (byGroup.get(group) ?? 0) + chars);
+    }
+  } catch {
+    /* storage unavailable */
+  }
+
+  return {
+    totalChars,
+    groups: [...byGroup.entries()]
+      .map(([group, chars]) => ({ group, chars }))
+      .sort((a, b) => b.chars - a.chars),
+  };
+};
+
+export const emitGlassdayStorageFull = (key: string) => {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(
+    new CustomEvent(GLASSDAY_STORAGE_FULL_EVENT, { detail: { key } })
+  );
 };

@@ -23,6 +23,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
 import {
   GLASSDAY_STORAGE_EVENT,
+  emitGlassdayStorageFull,
   type GlassdayStorageChangeDetail,
 } from "../lib/glassdayStorage";
 
@@ -155,6 +156,11 @@ export const useLocalStorage = <T,>(
           window.localStorage.setItem(key, JSON.stringify(safeNextValue));
         } catch (error) {
           console.warn(`useLocalStorage write error: ${key}`, error);
+          /* EN: The value is only kept in memory now and will be lost on reload, so tell
+                 the user (see StorageFullNotice) instead of failing silently.
+             KO: 이 값은 메모리에만 남아 새로고침하면 사라지므로, 조용히 실패하지 말고
+                 사용자에게 알린다(StorageFullNotice). */
+          emitGlassdayStorageFull(key);
         }
       }
 
